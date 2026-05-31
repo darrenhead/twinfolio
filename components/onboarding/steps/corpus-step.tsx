@@ -64,10 +64,23 @@ export function CorpusStep({ draft, update, serverFlags }: StepProps) {
 
   return (
     <div className="space-y-7">
-      <p className="text-sm leading-relaxed text-muted-foreground">
-        Your twin answers from what you give it here. The richest way is to let it interview you —
-        paste or upload works too. Skip it and add memory anytime from the admin.
-      </p>
+      {/* Keys first AND open — they're the prerequisite for the interview, chat,
+          and memory, so the fields must be visible/actionable, not hidden. */}
+      <CollapsibleSection
+        title="Connect your keys"
+        description="Needed for the interview, chat, and memory — saved to your environment, never shown again."
+        defaultOpen
+      >
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          Your twin <span className="font-medium text-foreground">talks</span> through OpenRouter and{" "}
+          <span className="font-medium text-foreground">remembers</span> through Gemini File Search —
+          a managed, no-database store.
+        </p>
+        <div className="space-y-2">
+          <KeyField provider="openrouter" label="OpenRouter API key" present={hasOpenRouter} onSaved={refresh} />
+          <KeyField provider="gemini" label="Gemini API key" present={hasGemini} onSaved={refresh} />
+        </div>
+      </CollapsibleSection>
 
       {/* HERO: the interview — the richest path. */}
       <section className="border-primary/30 bg-primary/[0.04] space-y-3 rounded-xl border p-4">
@@ -79,7 +92,7 @@ export function CorpusStep({ draft, update, serverFlags }: StepProps) {
           </h3>
           <p className="text-xs leading-relaxed text-muted-foreground">
             It asks about your work and turns your answers into rich corpus entries — the most
-            context you can give it, in a few minutes. Opens in a new tab; no indexing first.
+            context you can give it, in a few minutes. Opens in a new tab.
           </p>
         </div>
         <Button type="button" onClick={startInterview} disabled={!canInterview} className="w-fit">
@@ -87,18 +100,15 @@ export function CorpusStep({ draft, update, serverFlags }: StepProps) {
           Start interview
         </Button>
         {!canInterview ? (
-          <p className="text-xs text-muted-foreground">Add a Gemini key below to enable it.</p>
+          <p className="text-xs text-muted-foreground">Add a Gemini key above to enable it.</p>
         ) : null}
       </section>
 
-      {/* Quick alternative: paste or upload. */}
-      <section className="space-y-3 border-t border-border/50 pt-6">
-        <div className="space-y-0.5">
-          <h3 className="text-sm font-medium">Or add it yourself</h3>
-          <p className="text-xs text-muted-foreground">
-            A few lines is plenty to start — or drop in your résumé / a LinkedIn export.
-          </p>
-        </div>
+      {/* Or add it yourself — collapsible to keep the step calm. */}
+      <CollapsibleSection
+        title="Or add it yourself"
+        description="A few lines, or a résumé / LinkedIn export."
+      >
         <TextAreaField
           id="corpus-seed"
           label="Your story"
@@ -108,23 +118,6 @@ export function CorpusStep({ draft, update, serverFlags }: StepProps) {
           rows={4}
         />
         <StoryFiles contentFiles={contentFiles} onUploaded={refresh} />
-      </section>
-
-      {/* Keys + indexing — progressive disclosure. */}
-      <CollapsibleSection
-        title="Connect keys & index"
-        description="Needed before your twin can chat or remember. Keys save to your environment, never shown again."
-      >
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          Your twin <span className="font-medium text-foreground">talks</span> through OpenRouter and{" "}
-          <span className="font-medium text-foreground">remembers</span> through Gemini File Search —
-          a managed, no-database store.
-        </p>
-
-        <div className="space-y-2">
-          <KeyField provider="openrouter" label="OpenRouter API key" present={hasOpenRouter} onSaved={refresh} />
-          <KeyField provider="gemini" label="Gemini API key" present={hasGemini} onSaved={refresh} />
-        </div>
 
         {storeProvisioned ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -151,7 +144,7 @@ export function CorpusStep({ draft, update, serverFlags }: StepProps) {
             </Button>
             <p className="text-xs text-muted-foreground">
               {hasGemini
-                ? "Indexes your pasted story + any uploaded files. The interview indexes its own answers."
+                ? "Indexes your pasted story + any uploaded files."
                 : "Add a Gemini key above to index."}
             </p>
           </div>
