@@ -22,13 +22,6 @@ export function ReviewStep({ draft, themePayload, serverFlags }: StepProps) {
 
   return (
     <div className="space-y-8">
-      <header className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight">Review &amp; save</h2>
-        <p className="text-sm text-muted-foreground">
-          Here&rsquo;s what we&rsquo;ll write to your config. Use the Save button below to apply it.
-        </p>
-      </header>
-
       {/* Identity */}
       <Section title="Identity">
         <Row label="Name" value={persona.name || "—"} />

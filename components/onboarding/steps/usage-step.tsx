@@ -3,9 +3,7 @@
 import { ShieldCheck } from "lucide-react";
 
 import type { StepProps } from "@/components/onboarding/types";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { TextAreaField, TextField } from "@/components/onboarding/fields";
 import { Switch } from "@/components/ui/switch";
 
 /**
@@ -16,18 +14,19 @@ export function UsageStep({ draft, update }: StepProps) {
   const { usage } = draft;
   const { caps } = usage;
 
-  const setCap = (key: keyof typeof caps, value: number) =>
-    update("usage", { caps: { ...caps, [key]: value } });
+  const setCap = (key: keyof typeof caps, value: string) => {
+    const next = Number(value);
+    update("usage", {
+      caps: { ...caps, [key]: Number.isFinite(next) && next >= 0 ? next : 0 },
+    });
+  };
 
   return (
     <div className="space-y-8">
-      <header className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight">Usage &amp; limits</h2>
-        <p className="text-sm text-muted-foreground">
-          Your twin runs on <strong className="font-medium text-foreground">your</strong> AI budget.
-          These caps stop a single visitor — or a busy day — from running it dry.
-        </p>
-      </header>
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        Your twin runs on <strong className="font-medium text-foreground">your</strong> AI budget.
+        These caps stop a single visitor — or a busy day — from running it dry.
+      </p>
 
       {/* Enable toggle — borderless row with a subtle hover. */}
       <label
@@ -52,82 +51,49 @@ export function UsageStep({ draft, update }: StepProps) {
 
       {/* Caps */}
       <section className="grid gap-5 border-t border-border/50 pt-8 sm:grid-cols-3">
-        <CapField
+        <TextField
           id="cap-perVisitor"
           label="Per-visitor / day"
-          hint="Turns one visitor gets per day."
-          value={caps.perVisitorDailyTurns}
+          type="number"
+          inputMode="numeric"
           disabled={!usage.enabled}
+          value={String(caps.perVisitorDailyTurns)}
           onChange={(v) => setCap("perVisitorDailyTurns", v)}
+          hint="Turns one visitor gets per day."
         />
-        <CapField
+        <TextField
           id="cap-siteTurns"
           label="Site turns / day"
-          hint="Total turns across all visitors."
-          value={caps.siteDailyTurns}
+          type="number"
+          inputMode="numeric"
           disabled={!usage.enabled}
+          value={String(caps.siteDailyTurns)}
           onChange={(v) => setCap("siteDailyTurns", v)}
+          hint="Total turns across all visitors."
         />
-        <CapField
+        <TextField
           id="cap-siteTokens"
           label="Site tokens / day"
-          hint="Total tokens budget per day."
-          value={caps.siteDailyTokens}
+          type="number"
+          inputMode="numeric"
           disabled={!usage.enabled}
+          value={String(caps.siteDailyTokens)}
           onChange={(v) => setCap("siteDailyTokens", v)}
+          hint="Total tokens budget per day."
         />
       </section>
 
       {/* Limit message */}
-      <div className="space-y-1.5">
-        <Label htmlFor="usage-limitMessage">Limit-reached message</Label>
-        <Textarea
-          id="usage-limitMessage"
-          value={usage.limitMessage}
-          onChange={(e) => update("usage", { limitMessage: e.target.value })}
-          placeholder="This demo runs on the owner's own AI budget, which is spent for today. Please check back tomorrow."
-          rows={3}
-          disabled={!usage.enabled}
-        />
-        <p className="text-xs text-muted-foreground">
-          Shown to a visitor when any cap is reached.
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function CapField({
-  id,
-  label,
-  hint,
-  value,
-  disabled,
-  onChange,
-}: {
-  id: string;
-  label: string;
-  hint?: string;
-  value: number;
-  disabled?: boolean;
-  onChange: (value: number) => void;
-}) {
-  return (
-    <div className="space-y-1.5">
-      <Label htmlFor={id}>{label}</Label>
-      <Input
-        id={id}
-        type="number"
-        inputMode="numeric"
-        min={0}
-        value={Number.isFinite(value) ? value : 0}
-        disabled={disabled}
-        onChange={(e) => {
-          const next = Number(e.target.value);
-          onChange(Number.isFinite(next) && next >= 0 ? next : 0);
-        }}
+      <TextAreaField
+        id="usage-limitMessage"
+        label="Limit-reached message"
+        value={usage.limitMessage}
+        onChange={(v) => update("usage", { limitMessage: v })}
+        placeholder="This demo runs on the owner's own AI budget, which is spent for today. Please check back tomorrow."
+        rows={3}
+        disabled={!usage.enabled}
+        hint="Shown to a visitor when any cap is reached."
       />
-      {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
     </div>
   );
 }

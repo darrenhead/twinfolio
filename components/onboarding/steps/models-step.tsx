@@ -70,14 +70,6 @@ export function ModelsStep({ draft, update }: StepProps) {
 
   return (
     <div className="space-y-8">
-      <header className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight">Models</h2>
-        <p className="text-sm text-muted-foreground">
-          Choose the default model your twin replies with, and set the cheap / balanced / best
-          presets you can switch between later.
-        </p>
-      </header>
-
       {/* Default model */}
       <section className="space-y-2.5">
         <div className="flex items-center justify-between gap-3">

@@ -73,14 +73,12 @@ export function CorpusStep({ serverFlags }: StepProps) {
 
   return (
     <div className="space-y-8">
-      <header className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight">Memory &amp; corpus</h2>
-        <p className="text-sm text-muted-foreground">
-          Your twin runs on two keys. It <strong className="font-medium text-foreground">talks</strong>{" "}
-          through OpenRouter, and it <strong className="font-medium text-foreground">remembers</strong>{" "}
-          through Gemini File Search — a managed, no-database store you can update live.
-        </p>
-      </header>
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        Your twin runs on two keys. It{" "}
+        <strong className="font-medium text-foreground">talks</strong> through OpenRouter, and it{" "}
+        <strong className="font-medium text-foreground">remembers</strong> through Gemini File
+        Search — a managed, no-database store you can update live.
+      </p>
 
       {/* Two-key explainer — borderless, side by side. */}
       <section className="grid gap-x-8 gap-y-4 sm:grid-cols-2">

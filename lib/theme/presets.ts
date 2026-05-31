@@ -1,4 +1,6 @@
-import type { ThemePayload } from "./schema";
+import { autoFixToAA } from "./a11y";
+import { rotateHue } from "./color";
+import { COLOR_TOKENS, type ThemeMeta, type ThemePayload, type ThemeTokens } from "./schema";
 
 /**
  * Starter themes shipped with the Theme Studio. Each is a complete
@@ -263,10 +265,46 @@ export type PresetEntry = {
   payload: ThemePayload;
 };
 
+/** Rotate every color token in a mode by one shared angle, preserving the
+ *  palette's internal hue relationships (primary↔accent offset, etc.). */
+function rotateAllTokens(tokens: ThemeTokens, delta: number): ThemeTokens {
+  const out = { ...tokens } as Record<string, string>;
+  for (const key of COLOR_TOKENS) {
+    const v = out[key];
+    if (typeof v === "string") out[key] = rotateHue(v, delta);
+  }
+  return out as ThemeTokens;
+}
+
+/**
+ * Derive a cohesive preset by hue-rotating a known-good base and running the
+ * result through {@link autoFixToAA} — the same fixer the A11y panel and the
+ * "Surprise me" remixer use. This lets us ship a richer starter palette without
+ * hand-tuning ~64 tokens per theme: lightness/chroma (and therefore contrast)
+ * largely survive a hue rotation, and the fixer guarantees every pair lands AA.
+ */
+function remixPreset(
+  name: string,
+  base: ThemePayload,
+  delta: number,
+  overrides?: Partial<ThemeMeta>,
+): PresetEntry {
+  const rotated: ThemePayload = {
+    theme: { ...base.theme, ...overrides },
+    light: rotateAllTokens(base.light, delta),
+    dark: rotateAllTokens(base.dark, delta),
+  };
+  return { name, payload: autoFixToAA(rotated).payload };
+}
+
 export const PRESETS: PresetEntry[] = [
   { name: "Neutral", payload: NEUTRAL },
   { name: "Warm Editorial", payload: WARM_EDITORIAL },
   { name: "Vivid Tech", payload: VIVID_TECH },
+  // Hue-rotated from Vivid Tech (primary ≈ 264°), AA-fixed at build:
+  remixPreset("Ocean", VIVID_TECH, -54, { radius: "0.625rem", shadow: "soft" }), // → ~210° teal/blue
+  remixPreset("Forest", VIVID_TECH, -114, { radius: "0.5rem", shadow: "soft" }), // → ~150° green
+  remixPreset("Crimson", VIVID_TECH, 112, { radius: "0.375rem" }), // → ~16° red
 ];
 
 export const DEFAULT_PRESET = PRESETS[0];

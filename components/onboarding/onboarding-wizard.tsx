@@ -40,6 +40,10 @@ type StepDef = {
   title: string;
   blurb: string;
   icon: LucideIcon;
+  /** Show the live site preview pane alongside this step. Only the steps that
+   *  change something visual (Brand's theme, the final Review) earn it — the
+   *  rest stay single-column and calm. */
+  preview: boolean;
   Component: React.ComponentType<StepProps>;
 };
 
@@ -48,16 +52,18 @@ const STEPS: StepDef[] = [
     id: "identity",
     label: "Identity",
     title: "Who is your twin?",
-    blurb: "Name, role, bio, voice, and the projects it can speak to.",
+    blurb: "Just your name and role — your twin fills in the rest.",
     icon: User,
+    preview: false,
     Component: IdentityStep,
   },
   {
     id: "brand",
     label: "Brand",
     title: "Make it yours",
-    blurb: "Site name, tagline, links, and your theme.",
+    blurb: "Your site name, theme, and how visitors reach you.",
     icon: Palette,
+    preview: true,
     Component: BrandStep,
   },
   {
@@ -66,14 +72,16 @@ const STEPS: StepDef[] = [
     title: "Ground it in your story",
     blurb: "Connect a knowledge store so answers stay factual.",
     icon: FolderOpen,
+    preview: false,
     Component: CorpusStep,
   },
   {
     id: "models",
     label: "Models",
     title: "Choose the brain",
-    blurb: "Pick default and fallback models and routing.",
+    blurb: "Pick the model your twin replies with — and cheap / balanced / best presets.",
     icon: Cpu,
+    preview: false,
     Component: ModelsStep,
   },
   {
@@ -82,6 +90,7 @@ const STEPS: StepDef[] = [
     title: "Set your guardrails",
     blurb: "Daily caps so your AI budget stays in your control.",
     icon: Gauge,
+    preview: false,
     Component: UsageStep,
   },
   {
@@ -90,6 +99,7 @@ const STEPS: StepDef[] = [
     title: "Review & launch",
     blurb: "Confirm everything, then save and go live.",
     icon: ClipboardCheck,
+    preview: true,
     Component: ReviewStep,
   },
 ];
@@ -112,6 +122,9 @@ export function OnboardingWizard({
   const [saveError, setSaveError] = React.useState<string | null>(null);
   // Mobile: peek the live preview without leaving the form.
   const [showPreviewMobile, setShowPreviewMobile] = React.useState(false);
+  // Persona fields the owner has explicitly edited (across step remounts), so
+  // name/role auto-derivation never clobbers a hand-written greeting/headline.
+  const [touched, setTouched] = React.useState<ReadonlySet<string>>(() => new Set());
 
   const update = React.useCallback(
     <K extends keyof TwinfolioConfig>(section: K, patch: Partial<TwinfolioConfig[K]>) => {
@@ -120,10 +133,15 @@ export function OnboardingWizard({
     [],
   );
 
+  const markTouched = React.useCallback((key: string) => {
+    setTouched((prev) => (prev.has(key) ? prev : new Set(prev).add(key)));
+  }, []);
+
   const currentIndex = STEPS.findIndex((s) => s.id === stepId);
   const current = STEPS[currentIndex] ?? STEPS[0];
   const isFirst = currentIndex === 0;
   const isLast = currentIndex === STEPS.length - 1;
+  const showPreview = current.preview;
 
   // The form pane scrolls independently; jump it back to the top on a step
   // change rather than scrolling the (now non-scrolling) window.
@@ -148,16 +166,24 @@ export function OnboardingWizard({
     themePayload,
     setThemePayload,
     serverFlags,
+    touched,
+    markTouched,
   };
 
   const save = React.useCallback(async () => {
     setSaveState("saving");
     setSaveError(null);
+    // Default the site name to the persona name if the owner never set one —
+    // they no longer see a site-name field until the Brand step.
+    const finalDraft: TwinfolioConfig = {
+      ...draft,
+      site: { ...draft.site, name: draft.site.name?.trim() || draft.persona.name.trim() },
+    };
     try {
       const configRes = await fetch("/api/config", {
         method: "PUT",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(draft),
+        body: JSON.stringify(finalDraft),
       });
       if (!configRes.ok) {
         const detail = await safeError(configRes);
@@ -217,13 +243,25 @@ export function OnboardingWizard({
         </div>
       </header>
 
-      {/* ── Two-pane body: fills the space between header & footer. Each pane
-           owns its own scroll; the page itself never scrolls. ───────────── */}
-      <div className="mx-auto grid min-h-0 w-full max-w-[1400px] flex-1 grid-cols-1 md:grid-cols-[minmax(0,560px)_1fr] md:gap-8 md:px-8">
+      {/* ── Body: fills the space between header & footer. The preview pane is
+           per-step — only the steps that change something visual show it; the
+           rest are single-column and centered. Each pane owns its scroll; the
+           page itself never scrolls. ──────────────────────────────────────── */}
+      <div
+        className={cn(
+          "mx-auto grid min-h-0 w-full flex-1 grid-cols-1",
+          showPreview
+            ? "max-w-[1400px] md:grid-cols-[minmax(0,560px)_1fr] md:gap-8 md:px-8"
+            : "max-w-3xl",
+        )}
+      >
         {/* LEFT: active step form — its own scrollbar (overflow-y-auto). */}
         <main
           ref={formScrollRef}
-          className="flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain px-4 py-6 md:py-10"
+          className={cn(
+            "flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain px-4 py-6 md:py-10",
+            !showPreview && "mx-auto w-full max-w-2xl",
+          )}
         >
           <div className="mb-7">
             <h1 className="font-heading text-2xl font-semibold tracking-tight md:text-3xl">
@@ -235,44 +273,48 @@ export function OnboardingWizard({
           <StepComponent {...stepProps} />
 
           {/* Mobile preview toggle + peek — desktop has the persistent pane. */}
-          <div className="mt-10 md:hidden">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setShowPreviewMobile((v) => !v)}
-              className="w-full"
-            >
+          {showPreview ? (
+            <div className="mt-10 md:hidden">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setShowPreviewMobile((v) => !v)}
+                className="w-full"
+              >
+                {showPreviewMobile ? (
+                  <EyeOff className="size-4" aria-hidden />
+                ) : (
+                  <Eye className="size-4" aria-hidden />
+                )}
+                {showPreviewMobile ? "Hide preview" : "Preview your site"}
+              </Button>
               {showPreviewMobile ? (
-                <EyeOff className="size-4" aria-hidden />
-              ) : (
-                <Eye className="size-4" aria-hidden />
-              )}
-              {showPreviewMobile ? "Hide preview" : "Preview your site"}
-            </Button>
-            {showPreviewMobile ? (
-              <div className="border-border/60 bg-card mt-4 overflow-hidden rounded-xl border">
-                <PreviewPane draft={draft} themePayload={themePayload} />
-              </div>
-            ) : null}
-          </div>
+                <div className="border-border/60 bg-card mt-4 overflow-hidden rounded-xl border">
+                  <PreviewPane draft={draft} themePayload={themePayload} />
+                </div>
+              ) : null}
+            </div>
+          ) : null}
         </main>
 
         {/* RIGHT: live preview — a fixed region that fills its column and never
-             scrolls; the preview itself fills it. Desktop only. */}
-        <aside className="bg-muted/20 hidden min-h-0 border-l border-border/50 md:flex md:flex-col md:overflow-hidden">
-          <div className="flex min-h-0 flex-1 flex-col p-6">
-            <div className="mb-3 flex shrink-0 items-center gap-2">
-              <Eye className="text-muted-foreground size-4" aria-hidden />
-              <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-                Live preview
-              </span>
+             scrolls; the preview itself fills it. Desktop only, preview steps. */}
+        {showPreview ? (
+          <aside className="bg-muted/20 hidden min-h-0 border-l border-border/50 md:flex md:flex-col md:overflow-hidden">
+            <div className="flex min-h-0 flex-1 flex-col p-6">
+              <div className="mb-3 flex shrink-0 items-center gap-2">
+                <Eye className="text-muted-foreground size-4" aria-hidden />
+                <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+                  Live preview
+                </span>
+              </div>
+              <div className="border-border/60 bg-card min-h-0 flex-1 overflow-hidden rounded-2xl border shadow-sm">
+                <PreviewPane draft={draft} themePayload={themePayload} />
+              </div>
             </div>
-            <div className="border-border/60 bg-card min-h-0 flex-1 overflow-hidden rounded-2xl border shadow-sm">
-              <PreviewPane draft={draft} themePayload={themePayload} />
-            </div>
-          </div>
-        </aside>
+          </aside>
+        ) : null}
       </div>
 
       {/* ── Footer: Back / Next / Finish — pinned to the bottom of the fixed

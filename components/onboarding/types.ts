@@ -15,6 +15,10 @@ export type StepProps = {
   themePayload: ThemePayload | null; // chosen theme (null = keep current)
   setThemePayload: (p: ThemePayload) => void;
   serverFlags: ServerFlags;
+  /** Persona fields the owner has explicitly edited — auto-derivation (from
+   *  name + role) never overwrites a touched field. */
+  touched: ReadonlySet<string>;
+  markTouched: (key: string) => void;
 };
 
 export type StepId = "identity" | "brand" | "corpus" | "models" | "usage" | "review";

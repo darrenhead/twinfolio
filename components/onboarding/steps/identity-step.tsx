@@ -1,186 +1,168 @@
 "use client";
 
+import * as React from "react";
+
 import type { StepProps } from "@/components/onboarding/types";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
+import {
+  CollapsibleSection,
+  TextAreaField,
+  TextField,
+} from "@/components/onboarding/fields";
+
+/** First word of a name → "Sarah". */
+function firstNameOf(name: string): string {
+  const t = name.trim();
+  return t.split(/\s+/)[0] || t;
+}
+
+/** Persona fields we fill in automatically from name + role, so the step can
+ *  stay down to two inputs. Each is overwritten on every name/role change
+ *  UNLESS the owner has touched it in the advanced section below. */
+const DERIVED_KEYS = ["headline", "greeting", "heroSubtitle", "composerPlaceholder"] as const;
+type DerivedKey = (typeof DERIVED_KEYS)[number];
+
+function derivedValues(name: string, role: string): Record<DerivedKey, string> {
+  const first = firstNameOf(name);
+  const who = first ? `${first}'s AI twin` : "an AI twin";
+  return {
+    headline: role.trim(),
+    greeting: `Hi — I'm ${who}. Ask me about my work, how I think, or what I'm building.`,
+    heroSubtitle: "Ask me about my work, my taste, or what I'm building.",
+    composerPlaceholder: "What would you like to know?",
+  };
+}
 
 /**
- * Identity step — who the twin is and what the site is called.
- * Writes into `persona` (name/role/bio/voice/guardrails) and `site` (name/tagline).
+ * Identity step — deliberately minimal. The owner gives a name and a role;
+ * everything visitor-facing (greeting, headline, hero copy, composer prompt) is
+ * derived from those. The optional disclosure exposes the full voice controls
+ * for anyone who wants them now; the rest can be refined later in the admin,
+ * the Theme Studio, or by letting the twin interview them.
  */
-export function IdentityStep({ draft, update }: StepProps) {
-  const { persona, site } = draft;
+export function IdentityStep({ draft, update, touched, markTouched }: StepProps) {
+  const { persona } = draft;
+
+  /** Update name or role and re-derive any untouched dependent fields. */
+  const applyDerived = React.useCallback(
+    (base: Partial<typeof persona>, name: string, role: string) => {
+      const derived = derivedValues(name, role);
+      const patch: Partial<typeof persona> = { ...base };
+      for (const key of DERIVED_KEYS) {
+        if (!touched.has(key)) (patch as Record<DerivedKey, string>)[key] = derived[key];
+      }
+      update("persona", patch);
+    },
+    [touched, update],
+  );
+
+  /** Mark a field touched and write it — used by the advanced controls. */
+  const edit = React.useCallback(
+    (key: keyof typeof persona, value: string | string[]) => {
+      markTouched(key);
+      update("persona", { [key]: value } as Partial<typeof persona>);
+    },
+    [markTouched, update],
+  );
 
   return (
-    <div className="space-y-8">
-      <header className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight">Who is your twin?</h2>
-        <p className="text-sm text-muted-foreground">
-          This is the identity your AI speaks from. It shows up in the header, the hero, and the
-          system prompt that grounds every answer.
-        </p>
-      </header>
-
-      {/* Name + role */}
+    <div className="space-y-7">
+      {/* The only required inputs. */}
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field
+        <TextField
           id="persona-name"
-          label="Name"
-          hint="The person the twin represents."
+          label="Your name"
           value={persona.name}
-          onChange={(v) => update("persona", { name: v })}
+          onChange={(v) => applyDerived({ name: v }, v, persona.role)}
           placeholder="Ada Lovelace"
+          autoFocus
         />
-        <Field
+        <TextField
           id="persona-role"
-          label="Role"
-          hint="Your headline title or craft."
+          label="Role or craft"
           value={persona.role}
-          onChange={(v) => update("persona", { role: v })}
+          onChange={(v) => applyDerived({ role: v }, persona.name, v)}
           placeholder="Applied AI, UX Lead"
         />
       </div>
 
-      {/* Short bio */}
-      <div className="space-y-1.5">
-        <Label htmlFor="persona-shortBio">Short bio</Label>
-        <Textarea
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        That&rsquo;s all we need — your twin&rsquo;s greeting, headline, and hero copy are filled in
+        from this. Tweak anything below now, or refine it later in the admin, the Theme Studio, or by
+        letting your twin <span className="font-medium text-foreground">interview you</span>.
+      </p>
+
+      {/* Optional, collapsed by default. */}
+      <CollapsibleSection
+        title="Fine-tune voice & details"
+        description="Greeting, headline, bio, and guardrails — all optional."
+      >
+        <TextAreaField
           id="persona-shortBio"
+          label="Short bio"
           value={persona.shortBio}
-          onChange={(e) => update("persona", { shortBio: e.target.value })}
+          onChange={(v) => edit("shortBio", v)}
           placeholder="A sentence or two about who you are and what you build."
           rows={3}
+          hint="A grounding summary. Your full story lives in the corpus you sync later."
         />
-        <p className="text-xs text-muted-foreground">
-          A grounding summary. Your full story lives in the corpus you sync later.
-        </p>
-      </div>
 
-      {/* Header lines */}
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field
-          id="persona-headline"
-          label="Header headline"
-          hint='e.g. "Applied AI, UX Lead at Acme"'
-          value={persona.headline}
-          onChange={(v) => update("persona", { headline: v })}
-          placeholder="Applied AI, UX Lead at Acme"
-        />
-        <Field
-          id="persona-subheadline"
-          label="Header sub-line"
-          hint='e.g. "GenUX · LLM Evals · Autoraters"'
-          value={persona.subheadline}
-          onChange={(v) => update("persona", { subheadline: v })}
-          placeholder="GenUX · LLM Evals · Autoraters"
-        />
-      </div>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <TextField
+            id="persona-headline"
+            label="Header headline"
+            value={persona.headline}
+            onChange={(v) => edit("headline", v)}
+            placeholder="Applied AI, UX Lead at Acme"
+          />
+          <TextField
+            id="persona-subheadline"
+            label="Header sub-line"
+            value={persona.subheadline}
+            onChange={(v) => edit("subheadline", v)}
+            placeholder="GenUX · LLM Evals · Autoraters"
+          />
+        </div>
 
-      {/* Greeting */}
-      <div className="space-y-1.5">
-        <Label htmlFor="persona-greeting">Chat greeting</Label>
-        <Textarea
+        <TextAreaField
           id="persona-greeting"
+          label="Chat greeting"
           value={persona.greeting}
-          onChange={(e) => update("persona", { greeting: e.target.value })}
+          onChange={(v) => edit("greeting", v)}
           placeholder="Hi — I'm an AI version of {name}. Ask me about my work, projects, or background."
           rows={2}
+          hint="The first message a visitor sees when the chat opens."
         />
-        <p className="text-xs text-muted-foreground">
-          The first message a visitor sees when the chat opens.
-        </p>
-      </div>
 
-      {/* Positioning / voice */}
-      <div className="space-y-1.5">
-        <Label htmlFor="persona-positioning">Voice &amp; positioning</Label>
-        <Textarea
+        <TextAreaField
           id="persona-positioning"
+          label="Voice & positioning"
           value={persona.positioning}
-          onChange={(e) => update("persona", { positioning: e.target.value })}
+          onChange={(v) => edit("positioning", v)}
           placeholder="Answer in the first person, warmly and concisely. Stay grounded in retrieved context — never invent facts."
           rows={4}
+          hint="Free-text rules injected into the system prompt — tone, framing, and how to handle unknowns."
         />
-        <p className="text-xs text-muted-foreground">
-          Free-text rules injected into the system prompt. Tone, framing, and how to handle
-          unknowns.
-        </p>
-      </div>
 
-      {/* Guardrails (one per line) */}
-      <div className="space-y-1.5">
-        <Label htmlFor="persona-guardrails">Guardrails</Label>
-        <Textarea
+        <TextAreaField
           id="persona-guardrails"
+          label="Guardrails"
           value={persona.guardrails.join("\n")}
-          onChange={(e) =>
-            update("persona", {
-              guardrails: e.target.value
+          onChange={(v) =>
+            edit(
+              "guardrails",
+              v
                 .split("\n")
                 .map((line) => line.trim())
-                .filter((line) => line.length > 0),
-            })
+                .filter(Boolean),
+            )
           }
           placeholder={
             "Only state facts supported by the retrieved CONTEXT.\nNever fabricate employers, dates, or metrics.\nIf unsure, say so and offer to connect."
           }
           rows={4}
+          hint="One hard rule per line. Enforced strictly in the system prompt."
         />
-        <p className="text-xs text-muted-foreground">
-          One hard rule per line. These are enforced strictly in the system prompt.
-        </p>
-      </div>
-
-      {/* Site name + tagline */}
-      <div className="grid gap-5 border-t border-border/50 pt-8 sm:grid-cols-2">
-        <Field
-          id="site-name"
-          label="Site name"
-          hint="Shown in the title bar and metadata."
-          value={site.name}
-          onChange={(v) => update("site", { name: v })}
-          placeholder="Twinfolio"
-        />
-        <Field
-          id="site-tagline"
-          label="Tagline"
-          hint="A one-liner under the site name."
-          value={site.tagline}
-          onChange={(v) => update("site", { tagline: v })}
-          placeholder="An AI version of me, trained on my story."
-        />
-      </div>
-    </div>
-  );
-}
-
-/** Small labelled single-line input with helper text. */
-function Field({
-  id,
-  label,
-  hint,
-  value,
-  onChange,
-  placeholder,
-}: {
-  id: string;
-  label: string;
-  hint?: string;
-  value: string;
-  onChange: (value: string) => void;
-  placeholder?: string;
-}) {
-  return (
-    <div className="space-y-1.5">
-      <Label htmlFor={id}>{label}</Label>
-      <Input
-        id={id}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-      />
-      {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
+      </CollapsibleSection>
     </div>
   );
 }
