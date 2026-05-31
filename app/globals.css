@@ -6,6 +6,14 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Value-specific data variants used by the shadcn sidebar primitives. Without
+   these, Tailwind's bare `data-active:` matches `[data-active]` regardless of
+   value — and SidebarMenuButton renders data-active="false" (not omitted), so
+   EVERY menu item would get the active background. (darrenhead gets these from
+   `@import "shadcn/tailwind.css"`.) */
+@custom-variant data-active (&[data-active="true"]);
+@custom-variant data-open (&[data-state="open"]);
+
 @theme inline {
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);

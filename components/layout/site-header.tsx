@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Menu09Icon } from "@hugeicons/core-free-icons"
 
 import { SidebarToggle } from "@/components/controls/sidebar-trigger"
+import { ThemeToggle } from "@/components/site/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { config } from "@/lib/config"
 import { cn } from "@/lib/utils"
@@ -69,14 +70,17 @@ export function SiteHeader() {
           </div>
         </div>
 
-        <Button
-          asChild
-          className={cn("h-10 shrink-0 rounded-3xl px-4 text-sm font-medium shadow-sm")}
-        >
-          <Link href={cta.href} aria-label={cta.label}>
-            {cta.label}
-          </Link>
-        </Button>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <ThemeToggle />
+          <Button
+            asChild
+            className={cn("h-10 shrink-0 rounded-3xl px-4 text-sm font-medium shadow-sm")}
+          >
+            <Link href={cta.href} aria-label={cta.label}>
+              {cta.label}
+            </Link>
+          </Button>
+        </div>
       </div>
     </header>
   )

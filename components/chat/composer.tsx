@@ -196,7 +196,7 @@ export function Composer({
           aria-label="Message"
           placeholder={placeholder ?? DEFAULT_PLACEHOLDER}
           className={cn(
-            "placeholder:text-muted-foreground/80 relative z-0 max-h-[200px] min-h-[44px] w-full resize-none border-0 bg-transparent px-2 py-2.5 text-[17px] leading-relaxed outline-none md:text-base",
+            "placeholder:text-muted-foreground/80 relative z-0 max-h-[200px] min-h-[44px] w-full resize-none border-0 bg-transparent px-2 py-2 text-[17px] leading-7 outline-none md:text-base",
             "focus-visible:ring-0",
           )}
         />
