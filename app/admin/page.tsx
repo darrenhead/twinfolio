@@ -137,7 +137,7 @@ export default function AdminDashboardPage() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <QuickLink
-          href="/admin/onboarding"
+          href="/welcome"
           title="First-run wizard"
           body="A guided, resumable walkthrough of every step above."
         />

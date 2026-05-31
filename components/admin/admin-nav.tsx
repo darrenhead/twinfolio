@@ -33,7 +33,7 @@ type NavItem = {
 // pages under app/admin/* — do not drop any without removing its page.
 export const ADMIN_NAV: NavItem[] = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/onboarding", label: "Onboarding", icon: Sparkles },
+  { href: "/welcome", label: "Onboarding", icon: Sparkles },
   { href: "/admin/identity", label: "Identity", icon: User },
   { href: "/admin/branding", label: "Branding", icon: Palette },
   { href: "/admin/theme", label: "Theme", icon: Paintbrush },
