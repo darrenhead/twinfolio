@@ -33,6 +33,7 @@ import { ModelsStep } from "./steps/models-step";
 import { UsageStep } from "./steps/usage-step";
 import { ReviewStep } from "./steps/review-step";
 import { PreviewPane } from "./preview-pane";
+import { StepSwitcher } from "./step-switcher";
 
 type StepDef = {
   id: StepId;
@@ -233,30 +234,25 @@ export function OnboardingWizard({
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
-      {/* ── Header: brand + progress stepper ─────────────────────────────── */}
-      <header className="bg-background/85 supports-[backdrop-filter]:bg-background/70 z-20 shrink-0 border-b border-border/50 backdrop-blur pt-[env(safe-area-inset-top)]">
-        <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-3 px-4 py-3 md:px-8 md:py-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <span className="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-full">
-                <Sparkles className="size-4" aria-hidden />
-              </span>
-              <div className="flex min-w-0 flex-col leading-tight">
-                <span className="font-heading text-sm font-semibold tracking-tight">Twinfolio</span>
-                <span className="text-muted-foreground text-[10px] font-medium tracking-wide uppercase">
-                  First-run setup
-                </span>
-              </div>
-            </div>
-            <span className="text-muted-foreground text-xs tabular-nums">
-              Step {currentIndex + 1} of {STEPS.length}
+      {/* ── Header: brand + compact step switcher (the full rail is demoted to
+           a dropdown / sheet). No divider — the chrome reads seamless. ────── */}
+      <header className="bg-background/85 supports-[backdrop-filter]:bg-background/70 z-20 shrink-0 backdrop-blur pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-8 md:py-4">
+          <div className="flex items-center gap-2.5">
+            <span className="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-full">
+              <Sparkles className="size-4" aria-hidden />
             </span>
+            <div className="flex min-w-0 flex-col leading-tight">
+              <span className="font-heading text-sm font-semibold tracking-tight">Twinfolio</span>
+              <span className="text-muted-foreground text-[10px] font-medium tracking-wide uppercase">
+                First-run setup
+              </span>
+            </div>
           </div>
-
-          <Stepper
+          <StepSwitcher
             steps={STEPS}
             currentIndex={currentIndex}
-            onJump={(id) => goTo(id)}
+            onJump={(id) => goTo(id as StepId)}
           />
         </div>
       </header>
@@ -337,7 +333,7 @@ export function OnboardingWizard({
 
       {/* ── Footer: Back / Next / Finish — pinned to the bottom of the fixed
            column, so it never overlaps the (independently scrolling) form. ─ */}
-      <footer className="bg-background/85 supports-[backdrop-filter]:bg-background/70 z-20 shrink-0 border-t border-border/50 backdrop-blur pb-[env(safe-area-inset-bottom)]">
+      <footer className="bg-background/85 supports-[backdrop-filter]:bg-background/70 z-20 shrink-0 backdrop-blur pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-8">
           <Button
             type="button"
@@ -406,73 +402,4 @@ async function safeError(res: Response): Promise<string | null> {
   } catch {
     return null;
   }
-}
-
-function Stepper({
-  steps,
-  currentIndex,
-  onJump,
-}: {
-  steps: StepDef[];
-  currentIndex: number;
-  onJump: (id: StepId) => void;
-}) {
-  return (
-    <ol className="flex items-center gap-1.5 overflow-x-auto pb-0.5 md:gap-2">
-      {steps.map((step, i) => {
-        const isCurrent = i === currentIndex;
-        const isDone = i < currentIndex;
-        const Icon = step.icon;
-        return (
-          <li key={step.id} className="flex min-w-0 flex-1 items-center gap-1.5 md:gap-2">
-            <button
-              type="button"
-              onClick={() => onJump(step.id)}
-              aria-current={isCurrent ? "step" : undefined}
-              className={cn(
-                "group/step focus-visible:ring-ring/40 flex min-w-0 flex-1 items-center gap-2 rounded-full px-2.5 py-1.5 text-left outline-none transition-colors focus-visible:ring-3",
-                isCurrent
-                  ? "bg-primary/10 text-foreground"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
-              )}
-            >
-              <span
-                className={cn(
-                  "flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold transition-colors",
-                  isCurrent
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : isDone
-                      ? "border-primary/40 bg-primary/15 text-primary"
-                      : "border-border bg-background text-muted-foreground",
-                )}
-              >
-                {isDone ? (
-                  <Check className="size-3.5" aria-hidden />
-                ) : (
-                  <Icon className="size-3.5" aria-hidden />
-                )}
-              </span>
-              <span
-                className={cn(
-                  "hidden truncate text-xs font-medium md:inline",
-                  isCurrent && "text-foreground",
-                )}
-              >
-                {step.label}
-              </span>
-            </button>
-            {i < steps.length - 1 ? (
-              <span
-                aria-hidden
-                className={cn(
-                  "h-px w-3 shrink-0 md:w-6",
-                  isDone ? "bg-primary/40" : "bg-border",
-                )}
-              />
-            ) : null}
-          </li>
-        );
-      })}
-    </ol>
-  );
 }
