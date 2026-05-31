@@ -135,7 +135,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
             placeholder={present ? "Paste a new key to replace it" : PLACEHOLDER[provider]}
             autoComplete="off"
             spellCheck={false}
-            className={cn(fieldControlClass, "h-11 pr-10 font-mono text-xs")}
+            className={cn(fieldControlClass, "h-11 pl-3.5 pr-10 font-mono text-xs")}
           />
           <button
             type="button"

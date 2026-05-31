@@ -3,11 +3,12 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { CheckCircle2, Database, Loader2, MessagesSquare, Upload } from "lucide-react";
+import { CheckCircle2, Database, Loader2, MessagesSquare, Sparkles, Upload } from "lucide-react";
 
 import type { StepProps } from "@/components/onboarding/types";
 import { KeyField } from "@/components/onboarding/key-field";
 import { CollapsibleSection, TextAreaField } from "@/components/onboarding/fields";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +22,9 @@ export function CorpusStep({ draft, update, serverFlags }: StepProps) {
   const router = useRouter();
   const { hasOpenRouter, hasGemini, storeName, contentFiles } = serverFlags;
   const storeProvisioned = storeName.trim().length > 0;
-  const canInterview = hasGemini && storeProvisioned;
+  // The interview PRODUCES corpus content, so it doesn't need a pre-provisioned
+  // store — only a Gemini key (it indexes its own output). Decoupled from index.
+  const canInterview = hasGemini;
   const seedText = draft.rag.seedText ?? "";
 
   const [provisioning, setProvisioning] = React.useState(false);
@@ -62,28 +65,55 @@ export function CorpusStep({ draft, update, serverFlags }: StepProps) {
   return (
     <div className="space-y-7">
       <p className="text-sm leading-relaxed text-muted-foreground">
-        Give your twin something to draw on — paste your story or drop in a file. You can also skip
-        this and add it anytime from the admin.
+        Your twin answers from what you give it here. The richest way is to let it interview you —
+        paste or upload works too. Skip it and add memory anytime from the admin.
       </p>
 
-      {/* PRIMARY: your story (paste or upload) */}
-      <div className="space-y-3">
+      {/* HERO: the interview — the richest path. */}
+      <section className="border-primary/30 bg-primary/[0.04] space-y-3 rounded-xl border p-4">
+        <div className="space-y-1">
+          <h3 className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+            <Sparkles className="size-4 text-primary" aria-hidden />
+            Let your twin interview you
+            <Badge variant="secondary">Recommended</Badge>
+          </h3>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            It asks about your work and turns your answers into rich corpus entries — the most
+            context you can give it, in a few minutes. Opens in a new tab; no indexing first.
+          </p>
+        </div>
+        <Button type="button" onClick={startInterview} disabled={!canInterview} className="w-fit">
+          <MessagesSquare className="size-4" aria-hidden />
+          Start interview
+        </Button>
+        {!canInterview ? (
+          <p className="text-xs text-muted-foreground">Add a Gemini key below to enable it.</p>
+        ) : null}
+      </section>
+
+      {/* Quick alternative: paste or upload. */}
+      <section className="space-y-3 border-t border-border/50 pt-6">
+        <div className="space-y-0.5">
+          <h3 className="text-sm font-medium">Or add it yourself</h3>
+          <p className="text-xs text-muted-foreground">
+            A few lines is plenty to start — or drop in your résumé / a LinkedIn export.
+          </p>
+        </div>
         <TextAreaField
           id="corpus-seed"
           label="Your story"
           value={seedText}
           onChange={(v) => update("rag", { seedText: v })}
-          placeholder="Paste your bio, the projects you're proud of, résumé highlights — anything you'd want your twin to know in your own words."
-          rows={7}
-          hint="The more specific, the more grounded your twin's answers."
+          placeholder="A line or two — who you are, what you do, a couple of projects you're proud of."
+          rows={4}
         />
         <StoryFiles contentFiles={contentFiles} onUploaded={refresh} />
-      </div>
+      </section>
 
-      {/* Keys + indexing — progressive disclosure, optional now. */}
+      {/* Keys + indexing — progressive disclosure. */}
       <CollapsibleSection
         title="Connect keys & index"
-        description="Optional now — needed before your twin can chat or remember. Keys save to your environment, never shown again."
+        description="Needed before your twin can chat or remember. Keys save to your environment, never shown again."
       >
         <p className="text-xs leading-relaxed text-muted-foreground">
           Your twin <span className="font-medium text-foreground">talks</span> through OpenRouter and{" "}
@@ -115,35 +145,17 @@ export function CorpusStep({ draft, update, serverFlags }: StepProps) {
               ) : (
                 <>
                   <Database className="size-4" aria-hidden />
-                  Index my story
+                  Index what I&apos;ve added
                 </>
               )}
             </Button>
             <p className="text-xs text-muted-foreground">
               {hasGemini
-                ? "Creates your File Search store and indexes your story + any files."
+                ? "Indexes your pasted story + any uploaded files. The interview indexes its own answers."
                 : "Add a Gemini key above to index."}
             </p>
           </div>
         )}
-      </CollapsibleSection>
-
-      {/* Interview — optional, last. */}
-      <CollapsibleSection
-        title="Or let your twin interview you (optional)"
-        description="Prefer talking it out? The AI asks about your work and turns answers into corpus entries."
-      >
-        <div className="flex flex-col gap-1.5">
-          <Button type="button" variant="outline" disabled={!canInterview} onClick={startInterview} className="w-fit">
-            <MessagesSquare className="size-4" aria-hidden />
-            Start interview
-          </Button>
-          <p className="text-xs text-muted-foreground">
-            {canInterview
-              ? "Opens the interview — your answers grow the corpus live."
-              : "Add a Gemini key and index above to enable the interview."}
-          </p>
-        </div>
       </CollapsibleSection>
     </div>
   );

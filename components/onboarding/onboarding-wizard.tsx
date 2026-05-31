@@ -74,8 +74,8 @@ const STEPS: StepDef[] = [
   {
     id: "corpus",
     label: "Corpus",
-    title: "Ground it in your story",
-    blurb: "Connect a knowledge store so answers stay factual.",
+    title: "Give it your story",
+    blurb: "Let your twin interview you — or paste / upload a few things. You can skip this.",
     icon: FolderOpen,
     preview: false,
     Component: CorpusStep,
