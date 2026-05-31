@@ -1,0 +1,35 @@
+import { cookies } from "next/headers"
+
+import { SiteHeader } from "@/components/layout/site-header"
+import { SiteSidebar } from "@/components/layout/site-sidebar"
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
+import { config } from "@/lib/config"
+
+/**
+ * Public-site chrome: a collapsible left rail (brand + nav + chat history) and
+ * a thin top header with the persona identity + contact CTA. Applied to every
+ * route inside `app/(public)/`.
+ *
+ * Adapted from darrenhead's public layout — the auto-close / swipe-close /
+ * keyboard-shortcut / page-transition islands were dropped for the template.
+ */
+export default async function PublicLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  // Hydrate the sidebar's open/closed state from a cookie so it doesn't
+  // flicker between SSR and client mount.
+  const cookieStore = await cookies()
+  const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false"
+
+  const { name, avatar } = config.persona
+
+  return (
+    <SidebarProvider defaultOpen={defaultOpen}>
+      <SiteSidebar name={name} avatar={avatar} />
+      <SidebarInset className="bg-transparent">
+        <SiteHeader />
+        {children}
+      </SidebarInset>
+    </SidebarProvider>
+  )
+}

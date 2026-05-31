@@ -48,7 +48,19 @@ export const twinfolioConfigSchema = z.object({
     guardrails: z.array(z.string()),
     /** First message shown in the chat. */
     greeting: z.string(),
+    /** Public path to a square avatar (e.g. /avatar.png). Falls back to a monogram. */
+    avatar: z.string().default(""),
+    /** Header role line, e.g. "Applied AI, UX Lead at Google". Defaults to role. */
+    headline: z.string().default(""),
+    /** Header sub-line, e.g. "GenUX/UI · LLM Evals · Autoraters". */
+    subheadline: z.string().default(""),
+    /** Big hero subtitle under "Hey, I'm {name}." */
+    heroSubtitle: z.string().default("Ask me about my work, my taste, or what I'm building."),
+    /** Composer placeholder, e.g. "What is Applied AI?" */
+    composerPlaceholder: z.string().default(""),
   }),
+  /** Primary header CTA ("Book a call"). */
+  cta: z.object({ label: z.string(), href: z.string() }),
   models: z.object({
     default: z.string(),
     fallbacks: z.array(z.string()),
@@ -105,7 +117,13 @@ export const DEFAULT_CONFIG: TwinfolioConfig = {
     ],
     greeting:
       "Hi — I'm an AI version of the site owner. Ask me about my work, projects, or background.",
+    avatar: "",
+    headline: "",
+    subheadline: "",
+    heroSubtitle: "Ask me about my work, my taste, or what I'm building.",
+    composerPlaceholder: "",
   },
+  cta: { label: "Get in touch", href: "/contact" },
   models: {
     default: "google/gemini-2.0-flash-001",
     fallbacks: ["google/gemini-2.0-flash-001", "anthropic/claude-3.5-haiku", "openai/gpt-4o-mini"],

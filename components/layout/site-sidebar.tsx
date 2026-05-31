@@ -1,0 +1,175 @@
+"use client"
+
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { HugeiconsIcon } from "@hugeicons/react"
+import {
+  CodeSquareIcon,
+  FolderLibraryIcon,
+  LayoutAlignLeftIcon,
+  PackageIcon,
+  PanelLeftOpenIcon,
+} from "@hugeicons/core-free-icons"
+
+import { BrandMark } from "@/components/layout/brand-mark"
+import { LegalCorner } from "@/components/layout/legal-corner"
+import { NewChatButton } from "@/components/layout/new-chat-button"
+import { RecentChats } from "@/components/layout/recent-chats"
+import { SearchChatsButton } from "@/components/layout/search-chats-button"
+import { UsageMark } from "@/components/layout/usage-mark"
+import { SidebarToggle } from "@/components/controls/sidebar-trigger"
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarRail,
+} from "@/components/ui/sidebar"
+
+/**
+ * In collapsed icon mode, force the menu button to a comfortable square and
+ * hide every non-icon child (text) — the shadcn defaults assume small 16px
+ * icons. We use 22px for visual weight.
+ *
+ * Expanded: 44px height (a11y minimum touch target). Collapsed-icon mode
+ * forces a 40x40 square with centred icon.
+ */
+const MENU_BUTTON_BASE =
+  "h-11 text-sm group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:justify-center"
+
+const COLLAPSED_HIDE = "group-data-[collapsible=icon]:hidden"
+
+type NavItem = {
+  href: string
+  label: string
+  tooltip: string
+  icon: typeof FolderLibraryIcon
+}
+
+const NAV_ITEMS: NavItem[] = [
+  {
+    href: "/projects",
+    label: "Projects",
+    tooltip: "Projects",
+    icon: FolderLibraryIcon,
+  },
+  { href: "/tools", label: "Tools", tooltip: "Tools", icon: CodeSquareIcon },
+  { href: "/skills", label: "Skills", tooltip: "Skills", icon: PackageIcon },
+]
+
+/**
+ * The public-site left rail. Adapted from darrenhead's SiteSidebar with all
+ * Supabase / auth / owner logic dropped — there is one local visitor.
+ *
+ * `name` + `avatar` are passed in from the server layout (which owns the
+ * `config` import) so this island can stay a client component for the
+ * active-route highlighting.
+ */
+export function SiteSidebar({
+  name,
+  avatar,
+}: {
+  name: string
+  avatar?: string
+}) {
+  const pathname = usePathname()
+
+  return (
+    <Sidebar collapsible="icon" className="border-r-0">
+      <SidebarHeader>
+        {/* EXPANDED: brand mark on the left, collapse toggle on the right. */}
+        <div className="flex items-center justify-between gap-2 px-2 pt-1 group-data-[collapsible=icon]:hidden">
+          <BrandMark name={name} avatar={avatar} />
+          <SidebarToggle
+            showWhen="open"
+            icon={LayoutAlignLeftIcon}
+            hoverIcon={PanelLeftOpenIcon}
+          />
+        </div>
+
+        {/* COLLAPSED: brand mark only (acts as the expand toggle). */}
+        <div className="hidden justify-center pt-1 group-data-[collapsible=icon]:flex">
+          <BrandMark name={name} avatar={avatar} />
+        </div>
+
+        {/* Sticky-top primary actions — pinned outside SidebarContent so they
+            stay visible when the chat list overflows (ChatGPT pattern). */}
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <NewChatButton />
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SearchChatsButton />
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+
+      <SidebarContent>
+        <SidebarGroup className="pt-0.5">
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {NAV_ITEMS.map((item) => {
+                const isActive =
+                  pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`)
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive}
+                      tooltip={item.tooltip}
+                      className={MENU_BUTTON_BASE}
+                    >
+                      <Link href={item.href}>
+                        <HugeiconsIcon
+                          icon={item.icon}
+                          className="size-[22px]"
+                          strokeWidth={1.5}
+                        />
+                        <span className={COLLAPSED_HIDE}>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        {/* Recent conversations — hidden in collapsed-icon mode (no room for
+            truncated titles). */}
+        <SidebarGroup className={COLLAPSED_HIDE}>
+          <SidebarGroupContent>
+            <RecentChats />
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+
+      <SidebarFooter className="gap-2 pb-[max(env(safe-area-inset-bottom),16px)]">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <UsageMark />
+          </SidebarMenuItem>
+        </SidebarMenu>
+
+        {/* Full-width divider — break out of the footer's p-2 with negative
+            horizontal margin so the line runs edge-to-edge (ChatGPT footer). */}
+        <div className="border-border/50 -mx-2 border-t group-data-[collapsible=icon]:hidden" />
+
+        <LegalCorner
+          variant="strip"
+          className="group-data-[collapsible=icon]:hidden"
+        />
+      </SidebarFooter>
+
+      {/* Thin clickable strip at the rail's outer edge — desktop only. Lets
+          users re-expand from collapsed-icon mode without a header trigger. */}
+      <SidebarRail />
+    </Sidebar>
+  )
+}

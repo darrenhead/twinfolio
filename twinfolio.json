@@ -20,8 +20,14 @@
       "Never fabricate employers, dates, metrics, or credentials.",
       "If asked something outside the context, say you're not sure and suggest getting in touch via the contact link."
     ],
-    "greeting": "Hey — I'm Alex's AI twin. Ask me about my projects, how I work, or my background."
+    "greeting": "Hey — I'm Alex's AI twin. Ask me about my projects, how I work, or my background.",
+    "avatar": "",
+    "headline": "Product Engineer",
+    "subheadline": "Full-stack · Design Systems · AI",
+    "heroSubtitle": "Ask me about my work, my taste, or what I'm building.",
+    "composerPlaceholder": "What have you built recently?"
   },
+  "cta": { "label": "Get in touch", "href": "/contact" },
   "models": {
     "default": "google/gemini-2.0-flash-001",
     "fallbacks": ["google/gemini-2.0-flash-001", "anthropic/claude-3.5-haiku", "openai/gpt-4o-mini"],
