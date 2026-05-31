@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
 import { NextResponse } from "next/server";
 import {
@@ -85,6 +85,21 @@ export async function POST(req: Request) {
   }
 
   const contentDir = resolve(process.cwd(), config.rag.contentDir);
+
+  // Stage the pasted "your story" into the corpus before indexing. Sent in the
+  // request body (not yet persisted to config during onboarding). Dev-only —
+  // the serverless fs is read-only, so guard on canWriteEnv().
+  const body = (await req.json().catch(() => ({}))) as { seedText?: string };
+  const seed = (body.seedText ?? "").trim();
+  if (seed && canWriteEnv()) {
+    try {
+      mkdirSync(contentDir, { recursive: true });
+      writeFileSync(join(contentDir, "your-story.md"), seed, "utf8");
+    } catch (err) {
+      console.warn("[api/corpus/provision] couldn't write your-story.md:", err);
+    }
+  }
+
   const files = walk(contentDir);
   if (files.length === 0) {
     return NextResponse.json(

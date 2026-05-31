@@ -42,7 +42,8 @@ function derivedValues(name: string, role: string): Record<DerivedKey, string> {
  * the Theme Studio, or by letting the twin interview them.
  */
 export function IdentityStep({ draft, update, touched, markTouched }: StepProps) {
-  const { persona } = draft;
+  const { persona, site } = draft;
+  const social = site.social;
 
   /** Update name or role and re-derive any untouched dependent fields. */
   const applyDerived = React.useCallback(
@@ -170,6 +171,49 @@ export function IdentityStep({ draft, update, touched, markTouched }: StepProps)
           rows={4}
           hint="One hard rule per line. Enforced strictly in the system prompt."
         />
+      </CollapsibleSection>
+
+      <CollapsibleSection
+        title="Where to find you"
+        description="Links shown on your site — and useful context for your twin. All optional."
+      >
+        <div className="grid gap-5 sm:grid-cols-2">
+          <TextField
+            id="id-linkedin"
+            label="LinkedIn"
+            value={social.linkedin ?? ""}
+            onChange={(v) => update("site", { social: { ...social, linkedin: v } })}
+            placeholder="https://linkedin.com/in/you"
+          />
+          <TextField
+            id="id-x"
+            label="X"
+            value={social.x ?? ""}
+            onChange={(v) => update("site", { social: { ...social, x: v } })}
+            placeholder="https://x.com/you"
+          />
+          <TextField
+            id="id-instagram"
+            label="Instagram"
+            value={social.instagram ?? ""}
+            onChange={(v) => update("site", { social: { ...social, instagram: v } })}
+            placeholder="https://instagram.com/you"
+          />
+          <TextField
+            id="id-github"
+            label="GitHub"
+            value={social.github ?? ""}
+            onChange={(v) => update("site", { social: { ...social, github: v } })}
+            placeholder="https://github.com/you"
+          />
+          <TextField
+            id="id-email"
+            label="Email"
+            value={social.email ?? ""}
+            onChange={(v) => update("site", { social: { ...social, email: v } })}
+            placeholder="you@example.com"
+          />
+        </div>
       </CollapsibleSection>
     </div>
   );

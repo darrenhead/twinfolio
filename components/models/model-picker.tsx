@@ -16,7 +16,17 @@ export type ModelOption = {
   promptPerM: number | null;
   completionPerM: number | null;
   supportsTools: boolean;
+  isFree: boolean;
 };
+
+/** Small green "Free" pill for $0 OpenRouter models. */
+function FreeBadge() {
+  return (
+    <span className="rounded-full bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+      Free
+    </span>
+  );
+}
 
 type ModelPickerProps = {
   value: string;
@@ -169,9 +179,13 @@ function ModelList({
                           aria-label="Supports tools"
                         />
                       ) : null}
-                      <span className="font-mono text-xs text-muted-foreground">
-                        {formatPrice(m.promptPerM)}
-                      </span>
+                      {m.isFree ? (
+                        <FreeBadge />
+                      ) : (
+                        <span className="font-mono text-xs text-muted-foreground">
+                          {formatPrice(m.promptPerM)}
+                        </span>
+                      )}
                       <Check
                         className={cn(
                           "size-4 shrink-0 text-primary transition-opacity",
@@ -224,6 +238,7 @@ const TriggerButton = React.forwardRef<
           <span className="block truncate text-muted-foreground">{placeholder}</span>
         )}
       </span>
+      {selected?.isFree ? <FreeBadge /> : null}
       <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" aria-hidden />
     </button>
   );

@@ -12,6 +12,8 @@ export type ModelRow = {
   /** USD per 1M completion tokens. */
   completionPerM: number | null;
   supportsTools: boolean;
+  /** Both prompt + completion priced at $0 — OpenRouter's free tier. */
+  isFree: boolean;
 };
 
 export type ModelPresets = {
@@ -84,13 +86,17 @@ export async function GET() {
         const completionStr = m.pricing?.completion;
         const prompt = promptStr != null ? Number(promptStr) : NaN;
         const completion = completionStr != null ? Number(completionStr) : NaN;
+        const promptPerM = Number.isFinite(prompt) ? prompt * 1e6 : null;
+        const completionPerM = Number.isFinite(completion) ? completion * 1e6 : null;
         return {
           id: m.id,
           name: m.name ?? m.id,
           contextLength: typeof m.context_length === "number" ? m.context_length : null,
-          promptPerM: Number.isFinite(prompt) ? prompt * 1e6 : null,
-          completionPerM: Number.isFinite(completion) ? completion * 1e6 : null,
+          promptPerM,
+          completionPerM,
           supportsTools: m.supported_parameters?.includes("tools") ?? false,
+          // Free tier: OpenRouter prices both sides at exactly $0 (often a ":free" id).
+          isFree: promptPerM === 0 && completionPerM === 0,
         };
       })
       .sort((a, b) => a.id.localeCompare(b.id));

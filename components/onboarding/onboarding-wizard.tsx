@@ -9,8 +9,11 @@ import {
   Eye,
   EyeOff,
   Loader2,
+  Monitor,
+  Moon,
   Rocket,
   Sparkles,
+  Sun,
   type LucideIcon,
   User,
   Palette,
@@ -21,7 +24,7 @@ import {
 } from "lucide-react";
 
 import { DEFAULT_CONFIG, type TwinfolioConfig } from "@/lib/config/schema";
-import type { ThemePayload } from "@/lib/theme/schema";
+import type { ThemeMode, ThemePayload } from "@/lib/theme/schema";
 import { applyThemeToDocument } from "@/lib/theme/apply-theme";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -139,13 +142,31 @@ export function OnboardingWizard({
     setTouched((prev) => (prev.has(key) ? prev : new Set(prev).add(key)));
   }, []);
 
-  // Live whole-page theme: choosing a preset / Surprise me re-themes the ENTIRE
-  // /welcome surface (not just the preview), and restores the saved theme on
-  // unmount or when the choice is cleared.
+  // Preview mode: light / dark / system (follows the OS). Lets the owner check
+  // their theme in both modes without leaving setup.
+  const [previewMode, setPreviewMode] = React.useState<"light" | "dark" | "system">("system");
+  const systemDark = useSystemDark();
+  const resolvedMode: ThemeMode =
+    previewMode === "system" ? (systemDark ? "dark" : "light") : previewMode;
+
+  // Live whole-page theme: a chosen preset re-themes the ENTIRE /welcome surface
+  // (not just the preview) in the resolved mode. With no chosen theme we respect
+  // the saved/default theme and only toggle its light/dark for the preview.
+  // Either way, cleanup restores the original on unmount / change.
   React.useEffect(() => {
-    if (!themePayload) return;
-    return applyThemeToDocument(themePayload, "light");
-  }, [themePayload]);
+    if (typeof document === "undefined") return;
+    if (themePayload) {
+      return applyThemeToDocument(themePayload, resolvedMode);
+    }
+    const root = document.documentElement;
+    const hadDark = root.classList.contains("dark");
+    if (resolvedMode === "dark") root.classList.add("dark");
+    else root.classList.remove("dark");
+    return () => {
+      if (hadDark) root.classList.add("dark");
+      else root.classList.remove("dark");
+    };
+  }, [themePayload, resolvedMode]);
 
   const currentIndex = STEPS.findIndex((s) => s.id === stepId);
   const current = STEPS[currentIndex] ?? STEPS[0];
@@ -326,11 +347,14 @@ export function OnboardingWizard({
         {showPreview ? (
           <aside className="hidden min-h-0 md:flex md:flex-col md:overflow-hidden">
             <div className="flex min-h-0 flex-1 flex-col p-6">
-              <div className="mb-3 flex shrink-0 items-center gap-2">
-                <Eye className="text-muted-foreground size-4" aria-hidden />
-                <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-                  Live preview
+              <div className="mb-3 flex shrink-0 items-center justify-between gap-2">
+                <span className="flex items-center gap-2">
+                  <Eye className="text-muted-foreground size-4" aria-hidden />
+                  <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+                    Live preview
+                  </span>
                 </span>
+                <PreviewModeSwitch mode={previewMode} onChange={setPreviewMode} />
               </div>
               <div className="min-h-0 flex-1 overflow-hidden">
                 <PreviewPane draft={draft} />
@@ -399,6 +423,58 @@ export function OnboardingWizard({
           </div>
         ) : null}
       </footer>
+    </div>
+  );
+}
+
+/** Subscribe to the OS color-scheme via useSyncExternalStore (no setState-in-
+ *  effect; SSR-safe with a `false` server snapshot). */
+function subscribeSystemDark(cb: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+function getSystemDark(): boolean {
+  return typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function useSystemDark(): boolean {
+  return React.useSyncExternalStore(subscribeSystemDark, getSystemDark, () => false);
+}
+
+/** Light / System / Dark segmented control for the preview. */
+function PreviewModeSwitch({
+  mode,
+  onChange,
+}: {
+  mode: "light" | "dark" | "system";
+  onChange: (m: "light" | "dark" | "system") => void;
+}) {
+  const opts = [
+    { key: "light", icon: Sun, label: "Light" },
+    { key: "system", icon: Monitor, label: "System" },
+    { key: "dark", icon: Moon, label: "Dark" },
+  ] as const;
+  return (
+    <div className="border-border/60 bg-background flex items-center gap-0.5 rounded-full border p-0.5">
+      {opts.map(({ key, icon: Icon, label }) => (
+        <button
+          key={key}
+          type="button"
+          onClick={() => onChange(key)}
+          aria-label={`Preview in ${label.toLowerCase()} mode`}
+          aria-pressed={mode === key}
+          title={label}
+          className={cn(
+            "flex size-7 items-center justify-center rounded-full transition-colors",
+            mode === key
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          <Icon className="size-3.5" aria-hidden />
+        </button>
+      ))}
     </div>
   );
 }

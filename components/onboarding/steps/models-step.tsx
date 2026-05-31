@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { ModelPicker, type ModelOption } from "@/components/models/model-picker";
+import { cn } from "@/lib/utils";
 
 type ModelPresets = {
   cheap: string | null;
@@ -76,8 +77,15 @@ export function ModelsStep({ draft, update }: StepProps) {
     [cfgModels.presetsEnabled, update],
   );
 
+  const setAllPresets = React.useCallback(
+    (on: boolean) => {
+      update("models", { presetsEnabled: { cheap: on, balanced: on, best: on } });
+    },
+    [update],
+  );
+
   const enabled = cfgModels.presetsEnabled;
-  const allOff = !enabled.cheap && !enabled.balanced && !enabled.best;
+  const anyOn = enabled.cheap || enabled.balanced || enabled.best;
 
   return (
     <div className="space-y-8">
@@ -117,20 +125,40 @@ export function ModelsStep({ draft, update }: StepProps) {
             ariaLabelledby="model-default-label"
           />
         )}
+
+        <p className="rounded-lg bg-muted/40 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+          <span className="font-medium text-foreground">Free models work great here.</span>{" "}
+          OpenRouter&rsquo;s $0 models run over the same chat API (rate-limited — roughly 20/min and
+          50/day, ~1,000/day once you&rsquo;ve added $10 in credits). Your twin&rsquo;s memory runs
+          on Gemini File Search either way, so a free model has no effect on retrieval.
+        </p>
       </section>
 
-      {/* Presets — stacked, each toggleable. All off → chat offers only the default. */}
+      {/* Presets — stacked, each toggleable, with a master switch to disable all. */}
       <section className="space-y-4 border-t border-border pt-6">
-        <div className="space-y-1">
-          <h3 className="text-sm font-medium">Quick-switch presets</h3>
-          <p className="text-xs text-muted-foreground">
-            Tiers your visitors can switch between in the chat. Turn any off — or all off to offer
-            just the default model. Prices are USD per 1M prompt tokens.{" "}
-            <Wrench className="inline size-3" aria-hidden /> indicates tool/function-calling support.
-          </p>
+        <div className="flex items-start justify-between gap-3">
+          <div className="space-y-1">
+            <h3 className="text-sm font-medium">Quick-switch presets</h3>
+            <p className="text-xs text-muted-foreground">
+              Tiers your visitors can switch between in the chat. Prices are USD per 1M prompt
+              tokens. <Wrench className="inline size-3" aria-hidden /> indicates tool support.
+            </p>
+          </div>
+          <Switch
+            checked={anyOn}
+            onCheckedChange={setAllPresets}
+            aria-label="Offer quick-switch presets"
+            className="mt-0.5 shrink-0"
+          />
         </div>
 
-        <div className="flex flex-col divide-y divide-border/50">
+        {!anyOn ? (
+          <p className="text-xs text-muted-foreground">
+            Presets are off — your chat offers only the default model.
+          </p>
+        ) : null}
+
+        <div className={cn("flex flex-col divide-y divide-border/50", !anyOn && "hidden")}>
           {PRESET_META.map(({ key, label, hint }) => {
             const on = enabled[key];
             return (
@@ -176,12 +204,6 @@ export function ModelsStep({ draft, update }: StepProps) {
             );
           })}
         </div>
-
-        {allOff ? (
-          <p className="text-xs text-muted-foreground">
-            All presets are off — your chat will offer only the default model.
-          </p>
-        ) : null}
       </section>
     </div>
   );

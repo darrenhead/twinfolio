@@ -34,6 +34,7 @@ export const twinfolioConfigSchema = z.object({
       github: z.string().optional(),
       linkedin: z.string().optional(),
       x: z.string().optional(),
+      instagram: z.string().optional(),
       email: z.string().optional(),
     }),
     poweredBy: z.boolean(),
@@ -92,6 +93,9 @@ export const twinfolioConfigSchema = z.object({
     retrievalModel: z.string(),
     topK: z.number(),
     contentDir: z.string(),
+    /** Pasted "your story" from onboarding — provisioning writes this to
+     *  content/your-story.md before indexing, so it grounds the twin. */
+    seedText: z.string().default(""),
   }),
   projects: z.array(projectSchema),
 });
@@ -153,6 +157,7 @@ export const DEFAULT_CONFIG: TwinfolioConfig = {
     retrievalModel: "gemini-2.5-flash",
     topK: 8,
     contentDir: "content",
+    seedText: "",
   },
   projects: [],
 };

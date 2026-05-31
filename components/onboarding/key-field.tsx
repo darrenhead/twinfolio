@@ -6,9 +6,14 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
 import { fieldControlClass } from "@/components/onboarding/fields";
 import { cn } from "@/lib/utils";
+
+/** Realistic key-prefix hints — read as intentional, not "strange". */
+const PLACEHOLDER: Record<Provider, string> = {
+  openrouter: "sk-or-v1-…",
+  gemini: "AIza…",
+};
 
 type Provider = "openrouter" | "gemini";
 
@@ -112,7 +117,12 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
           {label}
           {hint ? <span className="ml-1 font-normal text-muted-foreground">· {hint}</span> : null}
         </Label>
-        <Badge variant={present ? "secondary" : "outline"}>{present ? "Connected" : "Not set"}</Badge>
+        {present ? (
+          <span className="flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+            <Check className="size-3.5" aria-hidden />
+            Connected
+          </span>
+        ) : null}
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -122,7 +132,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
             type={show ? "text" : "password"}
             value={value}
             onChange={(e) => handleChange(e.target.value)}
-            placeholder={present ? "Enter a new key to replace the current one" : "Paste your API key"}
+            placeholder={present ? "Paste a new key to replace it" : PLACEHOLDER[provider]}
             autoComplete="off"
             spellCheck={false}
             className={cn(fieldControlClass, "h-11 pr-10 font-mono text-xs")}

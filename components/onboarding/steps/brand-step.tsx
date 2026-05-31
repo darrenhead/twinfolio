@@ -15,7 +15,6 @@ import { Switch } from "@/components/ui/switch";
  */
 export function BrandStep({ draft, update, themePayload, setThemePayload }: StepProps) {
   const { site, cta } = draft;
-  const social = site.social;
 
   return (
     <div className="space-y-7">
@@ -34,42 +33,11 @@ export function BrandStep({ draft, update, themePayload, setThemePayload }: Step
         <OnboardingThemePicker themePayload={themePayload} setThemePayload={setThemePayload} />
       </section>
 
-      {/* Optional: links, header CTA, footer credit. */}
+      {/* Optional: header CTA + footer credit. (Social links live on Identity.) */}
       <CollapsibleSection
-        title="Links, call-to-action & footer"
-        description="Social links, your header button, and the “powered by” credit — all optional."
+        title="Call-to-action & footer"
+        description="Your header button and the “powered by” credit — all optional."
       >
-        <div className="grid gap-5 sm:grid-cols-2">
-          <TextField
-            id="social-github"
-            label="GitHub"
-            value={social.github ?? ""}
-            onChange={(v) => update("site", { social: { ...social, github: v } })}
-            placeholder="https://github.com/you"
-          />
-          <TextField
-            id="social-linkedin"
-            label="LinkedIn"
-            value={social.linkedin ?? ""}
-            onChange={(v) => update("site", { social: { ...social, linkedin: v } })}
-            placeholder="https://linkedin.com/in/you"
-          />
-          <TextField
-            id="social-x"
-            label="X"
-            value={social.x ?? ""}
-            onChange={(v) => update("site", { social: { ...social, x: v } })}
-            placeholder="https://x.com/you"
-          />
-          <TextField
-            id="social-email"
-            label="Email"
-            value={social.email ?? ""}
-            onChange={(v) => update("site", { social: { ...social, email: v } })}
-            placeholder="you@example.com"
-          />
-        </div>
-
         <div className="grid gap-5 sm:grid-cols-2">
           <TextField
             id="cta-label"
