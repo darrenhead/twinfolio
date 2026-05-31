@@ -16,6 +16,7 @@ import { LegalCorner } from "@/components/layout/legal-corner"
 import { NewChatButton } from "@/components/layout/new-chat-button"
 import { RecentChats } from "@/components/layout/recent-chats"
 import { SearchChatsButton } from "@/components/layout/search-chats-button"
+import { ThemeToggleRow } from "@/components/layout/theme-toggle-row"
 import { UsageMark } from "@/components/layout/usage-mark"
 import { SidebarToggle } from "@/components/controls/sidebar-trigger"
 import {
@@ -152,6 +153,9 @@ export function SiteSidebar({
 
       <SidebarFooter className="gap-2 pb-[max(env(safe-area-inset-bottom),16px)]">
         <SidebarMenu>
+          <SidebarMenuItem>
+            <ThemeToggleRow />
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <UsageMark />
           </SidebarMenuItem>
