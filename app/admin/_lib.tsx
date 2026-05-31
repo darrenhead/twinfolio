@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { TwinfolioConfig } from "@/lib/config/schema";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +12,7 @@ export type SaveState = "idle" | "loading" | "saving" | "saved" | "error";
  * PUTs the full config on save, tracking a tiny state machine for the UI.
  */
 export function useConfigEditor() {
+  const router = useRouter();
   const [config, setConfig] = useState<TwinfolioConfig | null>(null);
   const [storeLabel, setStoreLabel] = useState<string>("");
   const [state, setState] = useState<SaveState>("loading");
@@ -57,6 +59,9 @@ export function useConfigEditor() {
         }
         setConfig(body);
         setState("saved");
+        // Invalidate the Router Cache so the public site (server-rendered from
+        // `config`) reflects the change immediately on the next navigation.
+        router.refresh();
         setTimeout(() => setState((s) => (s === "saved" ? "idle" : s)), 2500);
         return true;
       } catch (e) {
@@ -65,7 +70,7 @@ export function useConfigEditor() {
         return false;
       }
     },
-    [config],
+    [config, router],
   );
 
   return { config, setConfig, storeLabel, state, error, save };
@@ -107,7 +112,7 @@ export function SaveBar({
         {state === "error" && error ? (
           <span className="text-destructive">{error}</span>
         ) : state === "saved" ? (
-          <span className="text-muted-foreground">Changes written.</span>
+          <span className="text-muted-foreground">Saved — your site reflects it now.</span>
         ) : (
           <span className="text-muted-foreground">Edits persist to your config store.</span>
         )}

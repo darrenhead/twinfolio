@@ -83,12 +83,41 @@ function buildBase(): TwinfolioConfig {
  */
 export const configBase: TwinfolioConfig = buildBase();
 
+/** Build-time snapshot (configBase + env). Used in production, where the
+ *  serverless filesystem doesn't reliably contain twinfolio.json at runtime. */
+const STATIC_CONFIG: TwinfolioConfig = applyEnvOverrides(configBase);
+
+/** Read the config fresh from disk (twinfolio.json) with env overrides applied. */
+function freshConfig(): TwinfolioConfig {
+  try {
+    return applyEnvOverrides(buildBase());
+  } catch {
+    return STATIC_CONFIG;
+  }
+}
+
 /**
- * Rendering config: `configBase` with env overrides applied. Env wins for the
- * running process (e.g. NEXT_PUBLIC_SITE_URL on the deployed host), but those
- * values are display-only and never written to disk.
+ * `config` — SERVER-ONLY (reads the filesystem).
+ *
+ * In DEVELOPMENT it re-reads `twinfolio.json` on access, so edits saved via the
+ * /admin Studio (or by hand) appear on the next render with NO server restart.
+ * In PRODUCTION it's the build-time snapshot (a deploy rebuilds it; the file
+ * isn't reliably on the serverless fs). The Proxy keeps every existing
+ * `config.*` call-site working unchanged.
  */
-export const config: TwinfolioConfig = applyEnvOverrides(configBase);
+export const config: TwinfolioConfig =
+  process.env.NODE_ENV === "development"
+    ? (new Proxy({} as TwinfolioConfig, {
+        get: (_t, prop) => freshConfig()[prop as keyof TwinfolioConfig],
+        has: (_t, prop) => prop in (freshConfig() as object),
+        ownKeys: () => Reflect.ownKeys(freshConfig() as object),
+        getOwnPropertyDescriptor: (_t, prop) => ({
+          enumerable: true,
+          configurable: true,
+          value: freshConfig()[prop as keyof TwinfolioConfig],
+        }),
+      }) as TwinfolioConfig)
+    : STATIC_CONFIG;
 
 /** Re-read the base config fresh from disk (no env), so the admin editor can
  * reflect a just-saved twinfolio.json without a process restart. */
