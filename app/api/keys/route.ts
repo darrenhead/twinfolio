@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { isAdminRequest } from "@/lib/auth/admin";
+import { isSameOrigin } from "@/lib/auth/same-origin";
 import { canWriteEnv, setEnvLocalKeys, PROD_WRITE_REFUSAL } from "@/lib/keys/env-file";
 
 // Writes the filesystem + reads process.env — server-only.
@@ -21,6 +22,9 @@ type SaveKeysBody = {
 export async function POST(req: Request) {
   if (!isAdminRequest(req)) {
     return NextResponse.json({ error: "admin_locked" }, { status: 401 });
+  }
+  if (!isSameOrigin(req)) {
+    return NextResponse.json({ error: "bad_origin" }, { status: 403 });
   }
 
   if (!canWriteEnv()) {

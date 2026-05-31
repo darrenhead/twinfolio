@@ -1,8 +1,9 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { extname, join, resolve } from "node:path";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { basename, extname, join, resolve } from "node:path";
 import { NextResponse } from "next/server";
 
 import { isAdminRequest } from "@/lib/auth/admin";
+import { isSameOrigin } from "@/lib/auth/same-origin";
 import { config } from "@/lib/config";
 import { canWriteEnv } from "@/lib/keys/env-file";
 
@@ -11,7 +12,9 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const ALLOWED = new Set([".md", ".mdx", ".txt", ".pdf"]);
-const MAX_BYTES = 20 * 1024 * 1024; // 20MB
+const MAX_BYTES = 20 * 1024 * 1024; // 20MB per file
+const MAX_FILES = 25;
+const MAX_TOTAL_BYTES = 100 * 1024 * 1024; // 100MB aggregate
 
 /** Make a filename safe to join under content/ (no slashes, no traversal). */
 function sanitize(name: string): string {
@@ -20,6 +23,18 @@ function sanitize(name: string): string {
     .replace(/-+/g, "-")
     .replace(/^[-.]+/, "");
   return base || "upload.txt";
+}
+
+/** Avoid clobbering an existing corpus file — suffix on collision. */
+function uniqueName(dir: string, safe: string): string {
+  if (!existsSync(join(dir, safe))) return safe;
+  const ext = extname(safe);
+  const stem = basename(safe, ext);
+  for (let i = 2; i < 1000; i++) {
+    const candidate = `${stem}-${i}${ext}`;
+    if (!existsSync(join(dir, candidate))) return candidate;
+  }
+  return `${stem}-${ext}`;
 }
 
 /**
@@ -31,6 +46,9 @@ function sanitize(name: string): string {
 export async function POST(req: Request) {
   if (!isAdminRequest(req)) {
     return NextResponse.json({ error: "admin_locked" }, { status: 401 });
+  }
+  if (!isSameOrigin(req)) {
+    return NextResponse.json({ error: "bad_origin" }, { status: 403 });
   }
   if (!canWriteEnv()) {
     return NextResponse.json(
@@ -54,6 +72,18 @@ export async function POST(req: Request) {
   if (files.length === 0) {
     return NextResponse.json({ error: "no_files" }, { status: 400 });
   }
+  if (files.length > MAX_FILES) {
+    return NextResponse.json(
+      { error: "too_many_files", message: `Upload at most ${MAX_FILES} files at once.` },
+      { status: 413 },
+    );
+  }
+  if (files.reduce((n, f) => n + f.size, 0) > MAX_TOTAL_BYTES) {
+    return NextResponse.json(
+      { error: "too_large", message: "That batch exceeds the 100MB total upload limit." },
+      { status: 413 },
+    );
+  }
 
   const contentDir = resolve(process.cwd(), config.rag.contentDir);
   try {
@@ -66,8 +96,12 @@ export async function POST(req: Request) {
         skipped.push(file.name);
         continue;
       }
-      const safe = sanitize(file.name);
       const buf = Buffer.from(await file.arrayBuffer());
+      if (buf.length === 0 || buf.length > MAX_BYTES) {
+        skipped.push(file.name);
+        continue;
+      }
+      const safe = uniqueName(contentDir, sanitize(file.name));
       writeFileSync(join(contentDir, safe), buf);
       written.push(safe);
     }

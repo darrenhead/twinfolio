@@ -219,6 +219,9 @@ export function OnboardingWizard({
     const finalDraft: TwinfolioConfig = {
       ...draft,
       site: { ...draft.site, name: siteName },
+      // seedText is a transient onboarding→provision channel (it seeds
+      // content/your-story.md); don't bake the bio into git-tracked config.
+      rag: { ...draft.rag, seedText: "" },
       persona: {
         ...draft.persona,
         heroSubtitle:

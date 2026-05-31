@@ -55,7 +55,8 @@ export function CorpusStep({ draft, update, serverFlags }: StepProps) {
   }, [seedText, refresh]);
 
   const startInterview = React.useCallback(() => {
-    if (typeof window !== "undefined") window.location.assign("/admin/corpus");
+    // Open in a new tab so the half-filled wizard (in-memory draft) survives.
+    if (typeof window !== "undefined") window.open("/admin/corpus", "_blank", "noopener");
   }, []);
 
   return (
@@ -187,41 +188,40 @@ function StoryFiles({
   );
 
   return (
-    <button
-      type="button"
-      onClick={() => inputRef.current?.click()}
-      onDragOver={(e) => {
-        e.preventDefault();
-        setDragging(true);
-      }}
-      onDragLeave={() => setDragging(false)}
-      onDrop={(e) => {
-        e.preventDefault();
-        setDragging(false);
-        void upload(e.dataTransfer.files);
-      }}
-      className={cn(
-        "flex w-full items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-xs transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30",
-        dragging
-          ? "border-primary bg-primary/5 text-primary"
-          : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
-      )}
-    >
-      {busy ? (
-        <Loader2 className="size-4 animate-spin" aria-hidden />
-      ) : (
-        <Upload className="size-4" aria-hidden />
-      )}
-      <span>
-        {busy ? "Uploading…" : "Drop a résumé or doc — or click to browse"}
-        <span className="text-muted-foreground/70"> · .md, .txt, .pdf</span>
-        {contentFiles > 0 ? (
-          <span className="text-muted-foreground/70">
-            {" "}
-            · {contentFiles} indexed
-          </span>
-        ) : null}
-      </span>
+    <>
+      <button
+        type="button"
+        onClick={() => inputRef.current?.click()}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragging(false);
+          void upload(e.dataTransfer.files);
+        }}
+        className={cn(
+          "flex w-full items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-xs transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30",
+          dragging
+            ? "border-primary bg-primary/5 text-primary"
+            : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
+        )}
+      >
+        {busy ? (
+          <Loader2 className="size-4 animate-spin" aria-hidden />
+        ) : (
+          <Upload className="size-4" aria-hidden />
+        )}
+        <span>
+          {busy ? "Uploading…" : "Drop a résumé or doc — or click to browse"}
+          <span className="text-muted-foreground/70"> · .md, .txt, .pdf</span>
+          {contentFiles > 0 ? (
+            <span className="text-muted-foreground/70"> · {contentFiles} in corpus</span>
+          ) : null}
+        </span>
+      </button>
       <input
         ref={inputRef}
         type="file"
@@ -233,7 +233,7 @@ function StoryFiles({
           e.target.value = "";
         }}
       />
-    </button>
+    </>
   );
 }
 

@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { extname, join, relative, resolve } from "node:path";
 import { NextResponse } from "next/server";
 import {
@@ -8,6 +9,7 @@ import {
 } from "@google/genai";
 
 import { isAdminRequest } from "@/lib/auth/admin";
+import { isSameOrigin } from "@/lib/auth/same-origin";
 import { config } from "@/lib/config";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
 import { canWriteEnv, setEnvLocalKeys } from "@/lib/keys/env-file";
@@ -72,6 +74,9 @@ export async function POST(req: Request) {
   if (!isAdminRequest(req)) {
     return NextResponse.json({ error: "admin_locked" }, { status: 401 });
   }
+  if (!isSameOrigin(req)) {
+    return NextResponse.json({ error: "bad_origin" }, { status: 403 });
+  }
 
   const apiKey = resolveGeminiApiKey();
   if (!apiKey) {
@@ -87,20 +92,29 @@ export async function POST(req: Request) {
   const contentDir = resolve(process.cwd(), config.rag.contentDir);
 
   // Stage the pasted "your story" into the corpus before indexing. Sent in the
-  // request body (not yet persisted to config during onboarding). Dev-only —
-  // the serverless fs is read-only, so guard on canWriteEnv().
+  // request body (not yet persisted to config during onboarding). In dev we
+  // persist it to content/your-story.md (committable); in prod the content dir
+  // is read-only, so we stage it to a writable tmp file and index THAT — so the
+  // story is genuinely indexed either way (no silent drop behind a success).
   const body = (await req.json().catch(() => ({}))) as { seedText?: string };
   const seed = (body.seedText ?? "").trim();
-  if (seed && canWriteEnv()) {
+  const extraFiles: string[] = [];
+  if (seed) {
     try {
-      mkdirSync(contentDir, { recursive: true });
-      writeFileSync(join(contentDir, "your-story.md"), seed, "utf8");
+      if (canWriteEnv()) {
+        mkdirSync(contentDir, { recursive: true });
+        writeFileSync(join(contentDir, "your-story.md"), seed, "utf8");
+      } else {
+        const tmp = join(tmpdir(), "twinfolio-your-story.md");
+        writeFileSync(tmp, seed, "utf8");
+        extraFiles.push(tmp);
+      }
     } catch (err) {
-      console.warn("[api/corpus/provision] couldn't write your-story.md:", err);
+      console.warn("[api/corpus/provision] couldn't stage your-story.md:", err);
     }
   }
 
-  const files = walk(contentDir);
+  const files = [...walk(contentDir), ...extraFiles];
   if (files.length === 0) {
     return NextResponse.json(
       {
@@ -113,14 +127,22 @@ export async function POST(req: Request) {
   try {
     const ai = new GoogleGenAI({ apiKey });
 
-    const displayName = `${config.site.name}-corpus`;
-    const store = await ai.fileSearchStores.create({ config: { displayName } });
-    const storeName = store.name ?? "";
+    // Reuse an already-provisioned store (mirrors scripts/provision-store.ts) so
+    // re-running — a double-click, a retry, a re-opened wizard — re-indexes into
+    // the existing store instead of leaking a fresh, orphaned, billable one.
+    const existing = config.rag.storeName.trim();
+    let storeName = existing;
+    const reused = existing.length > 0;
     if (!storeName) {
-      return NextResponse.json(
-        { error: "The File Search store was created but returned no name." },
-        { status: 502 },
-      );
+      const displayName = `${config.site.name}-corpus`;
+      const store = await ai.fileSearchStores.create({ config: { displayName } });
+      storeName = store.name ?? "";
+      if (!storeName) {
+        return NextResponse.json(
+          { error: "The File Search store was created but returned no name." },
+          { status: 502 },
+        );
+      }
     }
 
     let indexed = 0;
@@ -137,12 +159,15 @@ export async function POST(req: Request) {
     // Dev: persist so the store is wired up with no restart. Prod: read-only fs,
     // so return the name with a note to set the env var on the host.
     if (canWriteEnv()) {
-      setEnvLocalKeys({ GEMINI_FILE_SEARCH_STORE_NAME: storeName });
+      if (!reused) setEnvLocalKeys({ GEMINI_FILE_SEARCH_STORE_NAME: storeName });
       return NextResponse.json({
         ok: true,
         storeName,
         indexed,
-        note: "Saved GEMINI_FILE_SEARCH_STORE_NAME to .env.local. A brief dev-server env reload may be needed.",
+        reused,
+        note: reused
+          ? "Re-indexed into your existing store."
+          : "Saved GEMINI_FILE_SEARCH_STORE_NAME to .env.local. A brief dev-server env reload may be needed.",
       });
     }
 
@@ -150,7 +175,10 @@ export async function POST(req: Request) {
       ok: true,
       storeName,
       indexed,
-      note: `Store created and indexed. Set GEMINI_FILE_SEARCH_STORE_NAME=${storeName} in your host's environment variables.`,
+      reused,
+      note: reused
+        ? "Re-indexed into your existing store."
+        : `Store created and indexed. Set GEMINI_FILE_SEARCH_STORE_NAME=${storeName} in your host's environment variables.`,
     });
   } catch (err) {
     console.error("[api/corpus/provision] provisioning failed:", err);
