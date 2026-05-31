@@ -20,7 +20,7 @@ import {
   ClipboardCheck,
 } from "lucide-react";
 
-import type { TwinfolioConfig } from "@/lib/config/schema";
+import { DEFAULT_CONFIG, type TwinfolioConfig } from "@/lib/config/schema";
 import type { ThemePayload } from "@/lib/theme/schema";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -149,6 +149,7 @@ export function OnboardingWizard({
 
   const goTo = React.useCallback((id: StepId) => {
     setStepId(id);
+    setShowPreviewMobile(false); // each step starts with the mobile peek collapsed
     formScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
@@ -173,11 +174,28 @@ export function OnboardingWizard({
   const save = React.useCallback(async () => {
     setSaveState("saving");
     setSaveError(null);
-    // Default the site name to the persona name if the owner never set one —
-    // they no longer see a site-name field until the Brand step.
+    // Default the site name to the persona name when the owner never set one.
+    // The shipped default ("Twinfolio") is treated as unset — otherwise the
+    // first-run fallback never fires and the literal default leaks as the title.
+    const trimmedSite = draft.site.name?.trim() ?? "";
+    const personaName = draft.persona.name.trim();
+    const siteName =
+      (!trimmedSite || trimmedSite === DEFAULT_CONFIG.site.name) && personaName
+        ? personaName
+        : trimmedSite || DEFAULT_CONFIG.site.name;
+    // heroSubtitle / composerPlaceholder are generic visitor-facing copy that
+    // isn't derived per-keystroke; seed sensible defaults only when still blank.
     const finalDraft: TwinfolioConfig = {
       ...draft,
-      site: { ...draft.site, name: draft.site.name?.trim() || draft.persona.name.trim() },
+      site: { ...draft.site, name: siteName },
+      persona: {
+        ...draft.persona,
+        heroSubtitle:
+          draft.persona.heroSubtitle?.trim() ||
+          "Ask me about my work, my taste, or what I'm building.",
+        composerPlaceholder:
+          draft.persona.composerPlaceholder?.trim() || "What would you like to know?",
+      },
     };
     try {
       const configRes = await fetch("/api/config", {

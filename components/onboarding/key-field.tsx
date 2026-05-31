@@ -5,9 +5,9 @@ import { Check, Eye, EyeOff, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
+import { fieldControlClass } from "@/components/onboarding/fields";
 import { cn } from "@/lib/utils";
 
 type Provider = "openrouter" | "gemini";
@@ -117,7 +117,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <Input
+          <input
             id={inputId}
             type={show ? "text" : "password"}
             value={value}
@@ -125,7 +125,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
             placeholder={present ? "Enter a new key to replace the current one" : "Paste your API key"}
             autoComplete="off"
             spellCheck={false}
-            className="pr-10 font-mono text-xs"
+            className={cn(fieldControlClass, "h-11 pr-10 font-mono text-xs")}
           />
           <button
             type="button"

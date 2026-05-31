@@ -17,8 +17,11 @@ function firstNameOf(name: string): string {
 
 /** Persona fields we fill in automatically from name + role, so the step can
  *  stay down to two inputs. Each is overwritten on every name/role change
- *  UNLESS the owner has touched it in the advanced section below. */
-const DERIVED_KEYS = ["headline", "greeting", "heroSubtitle", "composerPlaceholder"] as const;
+ *  UNLESS the owner has touched it in the advanced section below. Only the
+ *  fields that actually DEPEND on name/role live here — heroSubtitle and
+ *  composerPlaceholder are generic copy (seeded once at save), so deriving them
+ *  per-keystroke would only clobber a pre-existing custom value for no gain. */
+const DERIVED_KEYS = ["headline", "greeting"] as const;
 type DerivedKey = (typeof DERIVED_KEYS)[number];
 
 function derivedValues(name: string, role: string): Record<DerivedKey, string> {
@@ -27,8 +30,6 @@ function derivedValues(name: string, role: string): Record<DerivedKey, string> {
   return {
     headline: role.trim(),
     greeting: `Hi — I'm ${who}. Ask me about my work, how I think, or what I'm building.`,
-    heroSubtitle: "Ask me about my work, my taste, or what I'm building.",
-    composerPlaceholder: "What would you like to know?",
   };
 }
 

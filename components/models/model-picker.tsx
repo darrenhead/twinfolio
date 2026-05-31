@@ -23,6 +23,9 @@ type ModelPickerProps = {
   onChange: (id: string) => void;
   models: ModelOption[];
   placeholder?: string;
+  /** id of the visible <Label> describing this picker — becomes the trigger
+   *  button's accessible name (the button is custom, not a native input). */
+  ariaLabelledby?: string;
 };
 
 /** "openai/gpt-4o" → "openai". */
@@ -235,6 +238,7 @@ export function ModelPicker({
   onChange,
   models,
   placeholder = "Select a model…",
+  ariaLabelledby,
 }: ModelPickerProps) {
   const isMobile = useIsMobile();
   const [open, setOpen] = React.useState(false);
@@ -263,7 +267,12 @@ export function ModelPicker({
     return (
       <Drawer.Root open={open} onOpenChange={handleOpenChange}>
         <Drawer.Trigger asChild>
-          <TriggerButton selected={selected} value={value} placeholder={placeholder} />
+          <TriggerButton
+            selected={selected}
+            value={value}
+            placeholder={placeholder}
+            aria-labelledby={ariaLabelledby}
+          />
         </Drawer.Trigger>
         <Drawer.Portal>
           <Drawer.Overlay className="fixed inset-0 z-50 bg-black/40" />
@@ -291,7 +300,12 @@ export function ModelPicker({
   return (
     <Popover.Root open={open} onOpenChange={handleOpenChange}>
       <Popover.Trigger asChild>
-        <TriggerButton selected={selected} value={value} placeholder={placeholder} />
+        <TriggerButton
+          selected={selected}
+          value={value}
+          placeholder={placeholder}
+          aria-labelledby={ariaLabelledby}
+        />
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content

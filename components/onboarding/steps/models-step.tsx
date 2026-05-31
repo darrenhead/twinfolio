@@ -73,7 +73,9 @@ export function ModelsStep({ draft, update }: StepProps) {
       {/* Default model */}
       <section className="space-y-2.5">
         <div className="flex items-center justify-between gap-3">
-          <Label className="text-sm font-medium">Default model</Label>
+          <Label id="model-default-label" className="text-sm font-medium">
+            Default model
+          </Label>
           {loading ? (
             <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <Loader2 className="size-3.5 animate-spin" aria-hidden />
@@ -85,6 +87,7 @@ export function ModelsStep({ draft, update }: StepProps) {
         {failed ? (
           <div className="space-y-1.5">
             <Input
+              aria-labelledby="model-default-label"
               value={cfgModels.default}
               onChange={(e) => update("models", { default: e.target.value })}
               placeholder="provider/model-id"
@@ -100,6 +103,7 @@ export function ModelsStep({ draft, update }: StepProps) {
             onChange={(id) => update("models", { default: id })}
             models={models}
             placeholder="Select the default model…"
+            ariaLabelledby="model-default-label"
           />
         )}
       </section>
@@ -118,12 +122,13 @@ export function ModelsStep({ draft, update }: StepProps) {
         <div className="grid gap-5 sm:grid-cols-3">
           {PRESET_META.map(({ key, label, hint }) => (
             <div key={key} className="space-y-1.5">
-              <Label className="block">
+              <Label id={`preset-${key}-label`} className="block">
                 {label}
                 <span className="ml-1 font-normal text-muted-foreground">· {hint}</span>
               </Label>
               {failed ? (
                 <Input
+                  aria-labelledby={`preset-${key}-label`}
                   value={cfgModels.presets[key]}
                   onChange={(e) => setPreset(key, e.target.value)}
                   placeholder="provider/model-id"
@@ -135,6 +140,7 @@ export function ModelsStep({ draft, update }: StepProps) {
                   onChange={(id) => setPreset(key, id)}
                   models={models}
                   placeholder={`Pick ${label.toLowerCase()}…`}
+                  ariaLabelledby={`preset-${key}-label`}
                 />
               )}
             </div>
