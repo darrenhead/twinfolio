@@ -16,6 +16,7 @@ import { GeneratePanel } from "@/components/theme-studio/panels/generate-panel";
 import { OtherPanel } from "@/components/theme-studio/panels/other-panel";
 import { TypographyPanel } from "@/components/theme-studio/panels/typography-panel";
 import { PreviewFrame } from "@/components/theme-studio/preview/preview-frame";
+import { SiteBlock } from "@/components/theme-studio/preview/blocks/site-block";
 import { CardsBlock } from "@/components/theme-studio/preview/blocks/cards-block";
 import { DashboardBlock } from "@/components/theme-studio/preview/blocks/dashboard-block";
 import { PaletteBlock } from "@/components/theme-studio/preview/blocks/palette-block";
@@ -115,6 +116,7 @@ function StudioShellInner() {
         >
           <div className="flex overflow-x-auto border-b border-border px-3 py-2">
             <TabsList className="bg-muted/60">
+              <TabsTrigger value="site">Site</TabsTrigger>
               <TabsTrigger value="palette">Palette</TabsTrigger>
               <TabsTrigger value="cards">Cards</TabsTrigger>
               <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
@@ -122,6 +124,9 @@ function StudioShellInner() {
             </TabsList>
           </div>
           <PreviewFrame className="min-h-0 flex-1 overflow-auto">
+            <TabsContent value="site" className="m-0">
+              <SiteBlock />
+            </TabsContent>
             <TabsContent value="palette" className="m-0">
               <PaletteBlock />
             </TabsContent>

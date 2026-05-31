@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { applyThemeToDocument } from "@/lib/theme/apply-theme";
 import { DEFAULT_PRESET } from "@/lib/theme/presets";
 import {
   type ColorToken,
@@ -33,7 +34,7 @@ import {
  */
 
 /** The right-pane preview block IDs. */
-export type PreviewBlock = "palette" | "cards" | "dashboard" | "typography";
+export type PreviewBlock = "site" | "palette" | "cards" | "dashboard" | "typography";
 
 /** Meta keys editable through the `set-meta` action. */
 export type MetaKey =
@@ -63,7 +64,7 @@ const INITIAL: State = {
   payload: DEFAULT_PRESET.payload,
   mode: "light",
   presetName: DEFAULT_PRESET.name,
-  previewBlock: "cards",
+  previewBlock: "site",
 };
 
 function reducer(state: State, action: Action): State {
@@ -155,6 +156,13 @@ export function ThemeStudioProvider({ children }: { children: ReactNode }) {
       cancelled = true;
     };
   }, []);
+
+  // LIVE WHOLE-APP PREVIEW: while the studio is mounted, apply the draft theme
+  // to <html> so the entire app (sidebar, admin chrome, every surface) reflects
+  // it in real time. Cleanup restores the saved theme when you leave the studio.
+  useEffect(() => {
+    return applyThemeToDocument(state.payload, state.mode);
+  }, [state.payload, state.mode]);
 
   const setColor = useCallback(
     (mode: ThemeMode, token: ColorToken, value: string) =>
