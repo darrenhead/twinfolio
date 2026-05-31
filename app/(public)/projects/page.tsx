@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { BubbleChatIcon } from "@hugeicons/core-free-icons";
 
 import { config } from "@/lib/config";
 import { cn } from "@/lib/utils";
@@ -30,7 +30,8 @@ export default function ProjectsPage() {
           Projects
         </h1>
         <p className="text-muted-foreground max-w-2xl text-base sm:text-lg">
-          Things I&apos;ve built and shipped. A running list — newest first.
+          Things I&apos;ve built and shipped. Open any one to chat about it —
+          ask about the problem, the approach, or the tech.
         </p>
       </header>
 
@@ -95,7 +96,7 @@ function ProjectCard({ project }: { project: Project }) {
           footer Visit pill sits above this via z-index. */}
       <Link
         href={detailHref}
-        aria-label={`Open ${name}`}
+        aria-label={`Chat about ${name}`}
         className="focus-visible:outline-ring/40 absolute inset-0 z-0 rounded-xl focus-visible:outline-2"
       />
 
@@ -156,14 +157,10 @@ function ProjectCard({ project }: { project: Project }) {
       <footer className="relative z-10 mt-auto flex items-center justify-end pt-2">
         <span
           aria-hidden
-          className="bg-primary text-primary-foreground inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium"
+          className="bg-primary text-primary-foreground inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium"
         >
-          Visit
-          <HugeiconsIcon
-            icon={ArrowRight01Icon}
-            strokeWidth={1.75}
-            className="size-4"
-          />
+          <HugeiconsIcon icon={BubbleChatIcon} strokeWidth={1.75} className="size-4" />
+          Chat
         </span>
       </footer>
     </article>

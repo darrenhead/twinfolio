@@ -14,6 +14,7 @@ import {
 } from "@/lib/ai/openrouter";
 import { buildSystemPrompt, formatContextBlock } from "@/lib/ai/system-prompt";
 import { isAdminRequest } from "@/lib/auth/admin";
+import { config } from "@/lib/config";
 import { getRagBackend } from "@/lib/rag";
 import type { RagChunk } from "@/lib/types";
 import {
@@ -42,13 +43,17 @@ function lastUserText(messages: UIMessage[]): string {
 }
 
 export async function POST(req: Request): Promise<Response> {
-  let body: { messages?: UIMessage[] };
+  let body: { messages?: UIMessage[]; projectSlug?: string };
   try {
-    body = (await req.json()) as { messages?: UIMessage[] };
+    body = (await req.json()) as { messages?: UIMessage[]; projectSlug?: string };
   } catch {
     return Response.json({ error: "Invalid JSON body." }, { status: 400 });
   }
   const messages = body.messages ?? [];
+  // Project-scoped chat: when a slug is supplied, ground the twin in that project.
+  const project = body.projectSlug
+    ? config.projects.find((p) => p.slug === body.projectSlug)
+    : undefined;
 
   // ── Visitor key (cookie) + IP ──────────────────────────────────────────────
   const cookieStore = await cookies();
@@ -76,10 +81,11 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   // ── Retrieve grounding (degrade-safe) ────────────────────────────────────────
+  const ragQuery = project ? `${project.name}: ${userText}` : userText;
   const chunks: RagChunk[] = await getRagBackend()
-    .retrieve(userText)
+    .retrieve(ragQuery)
     .catch(() => []);
-  const system = buildSystemPrompt(formatContextBlock(chunks));
+  const system = buildSystemPrompt(formatContextBlock(chunks), project);
 
   const live = hasOpenRouter();
 

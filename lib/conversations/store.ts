@@ -21,7 +21,14 @@ export type StoredConversation = {
   createdAt: number;
   updatedAt: number;
   messages: UIMessage[];
+  /** When set, this is a project-scoped chat — routes to /projects/<slug>/c/<id>. */
+  projectSlug?: string;
 };
+
+/** Canonical URL for a conversation: project-scoped chats nest under the project. */
+export function conversationHref(conv: { id: string; projectSlug?: string }): string {
+  return conv.projectSlug ? `/projects/${conv.projectSlug}/c/${conv.id}` : `/c/${conv.id}`;
+}
 
 const listeners = new Set<() => void>();
 
@@ -83,7 +90,12 @@ export function deriveTitle(messages: UIMessage[]): string {
 }
 
 /** Insert or update a conversation from its messages (called after each turn). */
-export function upsertConversation(id: string, messages: UIMessage[], now: number): void {
+export function upsertConversation(
+  id: string,
+  messages: UIMessage[],
+  now: number,
+  projectSlug?: string,
+): void {
   if (messages.length === 0) return;
   const all = ensureLoaded();
   const existing = all.find((c) => c.id === id);
@@ -95,6 +107,7 @@ export function upsertConversation(id: string, messages: UIMessage[], now: numbe
     createdAt: existing?.createdAt ?? now,
     updatedAt: now,
     messages,
+    projectSlug: projectSlug ?? existing?.projectSlug,
   };
   write([next, ...all.filter((c) => c.id !== id)]);
 }

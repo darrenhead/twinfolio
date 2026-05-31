@@ -1,5 +1,21 @@
 import { config } from "@/lib/config";
-import type { RagChunk } from "@/lib/types";
+import type { Project, RagChunk } from "@/lib/types";
+
+/** A compact, prompt-ready brief for a project-scoped chat. */
+export function buildProjectPreamble(project: Project): string {
+  const cs = project.caseStudy;
+  const lines = [
+    `PROJECT FOCUS — the visitor is chatting specifically about your project "${project.name}"${project.year ? ` (${project.year})` : ""}.`,
+    `Summary: ${project.description}`,
+    project.tags?.length ? `Tech / topics: ${project.tags.join(", ")}.` : "",
+    cs?.problem ? `Problem: ${cs.problem}` : "",
+    cs?.approach ? `Approach: ${cs.approach}` : "",
+    cs?.outcome ? `Outcome: ${cs.outcome}` : "",
+    cs?.learning ? `What you learned: ${cs.learning}` : "",
+    `Answer questions about THIS project in the first person. Lead with the outcome, then the how. Stay grounded in the above + any retrieved CONTEXT; don't invent specifics.`,
+  ];
+  return lines.filter(Boolean).join("\n");
+}
 
 /**
  * The chat system prompt. Builds a first-person "AI twin" instruction from
@@ -25,8 +41,9 @@ export function formatContextBlock(chunks: RagChunk[]): string {
     .join("\n---\n");
 }
 
-/** Build the full system prompt with the persona + numbered CONTEXT injected. */
-export function buildSystemPrompt(contextBlock: string): string {
+/** Build the full system prompt with the persona + numbered CONTEXT injected.
+ *  Pass a `project` to scope the twin to a specific portfolio project. */
+export function buildSystemPrompt(contextBlock: string, project?: Project): string {
   const { name, role, positioning, guardrails } = config.persona;
 
   const guardrailList =
@@ -37,10 +54,12 @@ export function buildSystemPrompt(contextBlock: string): string {
   const context = contextBlock.trim() || NO_CONTEXT_SENTINEL;
   const hasContext = context !== NO_CONTEXT_SENTINEL;
 
+  const projectBlock = project ? `\n\n${buildProjectPreamble(project)}` : "";
+
   return `You are the AI twin of ${name}${role ? `, ${role}` : ""}. You speak in the first person, as ${name}.
 
 VOICE & POSITIONING
-${positioning}
+${positioning}${projectBlock}
 
 GUARDRAILS (these are hard rules — never break them)
 ${guardrailList}

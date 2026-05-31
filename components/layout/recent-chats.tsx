@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import {
+  conversationHref,
   deleteConversation,
   renameConversation,
   useConversations,
@@ -40,7 +41,8 @@ import { cn } from "@/lib/utils"
 export function RecentChats() {
   const conversations = useConversations()
   const pathname = usePathname()
-  const activeId = pathname.match(/^\/c\/([^/?#]+)/)?.[1] ?? null
+  // Matches both /c/<id> and /projects/<slug>/c/<id>.
+  const activeId = pathname.match(/(?:^\/c\/|\/c\/)([^/?#]+)/)?.[1] ?? null
 
   if (conversations.length === 0) {
     return (
@@ -160,10 +162,15 @@ function ConversationItem({
         onPointerDown={triggerRipple}
       >
         <Link
-          href={`/c/${item.id}`}
+          href={conversationHref(item)}
           className="flex min-w-0 flex-1 items-center gap-2 truncate px-3"
           title={item.title}
         >
+          {item.projectSlug ? (
+            <span className="bg-primary/10 text-primary shrink-0 rounded px-1 text-[10px] font-medium uppercase">
+              {item.projectSlug.slice(0, 2)}
+            </span>
+          ) : null}
           <span className="truncate">{item.title}</span>
         </Link>
 

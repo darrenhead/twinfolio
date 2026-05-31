@@ -9,6 +9,12 @@ type HeroProps = {
   avatar: string;
   /** Hero subtitle under the title. */
   subtitle: string;
+  /** Project mode: a small label above the title (e.g. "Project"). */
+  eyebrow?: string;
+  /** Project mode: overrides the "Hey, I'm {first}." greeting with this title. */
+  title?: string;
+  /** Project mode: monogram text for the avatar circle (e.g. project initials). */
+  monogram?: string;
 };
 
 /** Initials from a name: "Darren Head" → "DH", "Madonna" → "M". */
@@ -24,12 +30,16 @@ function initialsOf(name: string): string {
  * Gemini's sparkle placement). Falls back to a monogram circle of the
  * persona's initials when no avatar image is configured.
  */
-export function Hero({ name, avatar, subtitle }: HeroProps) {
+export function Hero({ name, avatar, subtitle, eyebrow, title, monogram }: HeroProps) {
   const firstName = name.trim().split(/\s+/)[0] || name;
+  const heading = title ?? `Hey, I'm ${firstName}.`;
+  const circleText = monogram ?? initialsOf(name);
+  // Persona mode uses the avatar image when set; project mode always uses a monogram.
+  const showAvatar = !title && Boolean(avatar);
 
   return (
     <div className="flex flex-col items-center gap-4 text-center md:gap-5">
-      {avatar ? (
+      {showAvatar ? (
         <Image
           src={avatar}
           alt={name}
@@ -42,17 +52,23 @@ export function Hero({ name, avatar, subtitle }: HeroProps) {
         <div
           aria-hidden
           className={cn(
-            "ring-border/60 bg-primary/10 text-primary flex size-12 items-center justify-center rounded-full ring-1 md:size-16",
+            "ring-border/60 bg-primary/10 text-primary flex size-12 items-center justify-center ring-1 md:size-16",
+            title ? "rounded-2xl" : "rounded-full",
             "font-heading text-lg font-medium md:text-2xl",
           )}
         >
-          {initialsOf(name)}
+          {circleText}
         </div>
       )}
 
       <div className="space-y-2 md:space-y-3">
+        {eyebrow ? (
+          <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+            {eyebrow}
+          </p>
+        ) : null}
         <h1 className="font-heading text-foreground text-4xl font-medium tracking-tight text-balance sm:text-5xl">
-          Hey, I&apos;m {firstName}.
+          {heading}
         </h1>
         <p className="text-muted-foreground dark:text-foreground/80 text-base text-balance sm:text-lg md:text-xl">
           {subtitle}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { Chat, useChat } from "@ai-sdk/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
@@ -11,10 +11,14 @@ import { Hero } from "./hero";
 import { Composer } from "./composer";
 import { ChatThread } from "./chat-thread";
 import { GradientBackground } from "@/components/layout/gradient-background";
-import { getConversation, upsertConversation } from "@/lib/conversations/store";
+import {
+  conversationHref,
+  getConversation,
+  upsertConversation,
+} from "@/lib/conversations/store";
 
 type ChatSurfaceProps = {
-  /** The /c/[id] route param, or null on the `/` new-chat home. */
+  /** The conversation route param, or null on a fresh new-chat surface. */
   conversationId: string | null;
   /** Persona's full name (drives the hero greeting). */
   name: string;
@@ -27,6 +31,14 @@ type ChatSurfaceProps = {
   /** First assistant message — currently unused by the surface (the API owns
    *  the streamed greeting); accepted so callers can pass it without churn. */
   greeting: string;
+  /** Project-scoped chat: the project slug (sent to /api/chat + persisted). */
+  projectSlug?: string;
+  /** Project mode hero title (the project name). */
+  projectName?: string;
+  /** Project mode hero subtitle (the project tagline/description). */
+  projectTagline?: string;
+  /** Tappable starter prompts shown on the empty state. */
+  suggestedPrompts?: string[];
 };
 
 /**
@@ -47,6 +59,10 @@ export function ChatSurface({
   heroSubtitle,
   composerPlaceholder,
   greeting,
+  projectSlug,
+  projectName,
+  projectTagline,
+  suggestedPrompts,
 }: ChatSurfaceProps) {
   void greeting; // reserved for a future client-rendered greeting bubble
   const prefersReducedMotion = useReducedMotion();
@@ -64,7 +80,13 @@ export function ChatSurface({
       : [];
     return new Chat<UIMessage>({
       messages: seeded,
-      transport: new DefaultChatTransport({ api: "/api/chat" }),
+      transport: new DefaultChatTransport({
+        api: "/api/chat",
+        // Scope the turn to a project when this surface is a portfolio chat.
+        prepareSendMessagesRequest: ({ messages: m, body }) => ({
+          body: { ...body, messages: m, projectSlug: projectSlug ?? null },
+        }),
+      }),
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -78,8 +100,8 @@ export function ChatSurface({
   useEffect(() => {
     const id = liveIdRef.current;
     if (!id || messages.length === 0) return;
-    upsertConversation(id, messages, Date.now());
-  }, [messages]);
+    upsertConversation(id, messages, Date.now(), projectSlug);
+  }, [messages, projectSlug]);
 
   // Surface a 429 (daily limit) as a toast. The AI SDK puts the response
   // body into error.message; the API returns `{ error, resetAt }` on 429.
@@ -92,7 +114,7 @@ export function ChatSurface({
     if (parsed) toast(parsed.message);
   }, [status, error]);
 
-  function handleSend(text: string) {
+  const handleSend = useCallback((text: string) => {
     const trimmed = text.trim();
     if (!trimmed) return;
 
@@ -105,7 +127,7 @@ export function ChatSurface({
       liveIdRef.current = id;
       if (typeof window !== "undefined") {
         const rawReplaceState = History.prototype.replaceState;
-        rawReplaceState.call(window.history, null, "", `/c/${id}`);
+        rawReplaceState.call(window.history, null, "", conversationHref({ id, projectSlug }));
       }
       // Seed the store immediately with the user's first turn so the sidebar
       // shows the conversation even before the stream settles.
@@ -119,11 +141,42 @@ export function ChatSurface({
           },
         ],
         Date.now(),
+        projectSlug,
       );
     }
 
     void sendMessage({ text: trimmed });
-  }
+  }, [projectSlug, sendMessage]);
+
+  const isProject = Boolean(projectName);
+  const heroEl = isProject ? (
+    <Hero
+      name={name}
+      avatar=""
+      subtitle={projectTagline ?? ""}
+      eyebrow="Project"
+      title={projectName}
+      monogram={monogramOf(projectName ?? "")}
+    />
+  ) : (
+    <Hero name={name} avatar={avatar} subtitle={heroSubtitle} />
+  );
+
+  const chipsEl =
+    suggestedPrompts && suggestedPrompts.length > 0 ? (
+      <div className="flex flex-wrap justify-center gap-2">
+        {suggestedPrompts.map((p) => (
+          <button
+            key={p}
+            type="button"
+            onClick={() => handleSend(p)}
+            className="border-border bg-card/60 text-foreground/80 hover:bg-accent hover:text-accent-foreground rounded-full border px-3.5 py-1.5 text-sm transition-colors"
+          >
+            {p}
+          </button>
+        ))}
+      </div>
+    ) : null;
 
   return (
     <main className="relative flex min-h-0 flex-1 flex-col overflow-x-hidden">
@@ -177,8 +230,8 @@ export function ChatSurface({
           >
             {/* DESKTOP: hero + composer centered. */}
             <div className="relative z-10 mx-auto hidden w-full max-w-2xl flex-1 flex-col items-center justify-center gap-8 px-4 py-12 sm:px-6 md:flex">
-              <Hero name={name} avatar={avatar} subtitle={heroSubtitle} />
-              <div className="w-full">
+              {heroEl}
+              <div className="flex w-full flex-col gap-4">
                 <Composer
                   placeholder={composerPlaceholder}
                   onSend={handleSend}
@@ -186,13 +239,15 @@ export function ChatSurface({
                   onStop={stop}
                   autoFocus
                 />
+                {chipsEl}
               </div>
             </div>
 
             {/* MOBILE: hero centered, composer sticky-bottom. */}
             <div className="relative z-10 flex flex-1 flex-col md:hidden">
-              <div className="flex flex-1 flex-col items-center justify-center px-4">
-                <Hero name={name} avatar={avatar} subtitle={heroSubtitle} />
+              <div className="flex flex-1 flex-col items-center justify-center gap-6 px-4">
+                {heroEl}
+                {chipsEl}
               </div>
               <div className="flex flex-col gap-3 px-3 pb-[max(env(safe-area-inset-bottom),12px)]">
                 <Composer
@@ -208,6 +263,14 @@ export function ChatSurface({
       </AnimatePresence>
     </main>
   );
+}
+
+/** Up-to-two-letter monogram from a project name ("Atlas Analytics" → "AA"). */
+function monogramOf(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "?";
+  if (parts.length === 1) return parts[0]!.slice(0, 2).toUpperCase();
+  return (parts[0]![0]! + parts[parts.length - 1]![0]!).toUpperCase();
 }
 
 /**
