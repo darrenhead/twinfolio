@@ -22,12 +22,10 @@ export function ReviewStep({ draft, themePayload, serverFlags }: StepProps) {
 
   return (
     <div className="space-y-8">
-      {/* Identity */}
+      {/* Identity — site name + tagline are inferred from these. */}
       <Section title="Identity">
         <Row label="Name" value={persona.name || "—"} />
         <Row label="Role" value={persona.role || "—"} />
-        <Row label="Site name" value={site.name || "—"} />
-        <Row label="Tagline" value={site.tagline || "—"} />
       </Section>
 
       {/* Look */}

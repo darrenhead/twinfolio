@@ -5,20 +5,28 @@ import Link from "next/link";
 import { Check, Dices } from "lucide-react";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
 import { PRESETS, presetSwatches } from "@/lib/theme/presets";
 import { randomizeTheme } from "@/lib/theme/randomize";
 import type { ThemePayload } from "@/lib/theme/schema";
 import { cn } from "@/lib/utils";
 
+/** Vivid swatch row for the "Surprise me" card — hints at randomness. */
+const SURPRISE_SWATCHES = [
+  "oklch(0.7 0.18 25)",
+  "oklch(0.72 0.16 140)",
+  "oklch(0.68 0.17 255)",
+  "oklch(0.78 0.15 90)",
+];
+
+const cardBase =
+  "group relative flex flex-col gap-2.5 rounded-xl border p-3 text-left transition-colors";
+
 /**
- * The onboarding theme experience — a compact slice of the Theme Studio:
- *   - Surprise me → randomizeTheme() (a preset, or a hue-remixed + AA-fixed one)
- *   - Presets     → the PRESETS grid with swatches
- *
- * Each choice hands a complete ThemePayload up via setThemePayload; the wizard
- * applies it to the whole /welcome surface live. Full per-token control (and AI
- * vibe-generation) lives in the real Theme Studio after setup.
+ * The onboarding theme experience — a compact slice of the Theme Studio. A grid
+ * of starter palettes plus a "Surprise me" card (same shape) that rolls a random
+ * remix (palette + corners + shadow + font). Each choice hands a full
+ * ThemePayload up; the wizard applies it to the whole /welcome surface live.
+ * Per-token control lives in the real Theme Studio after setup.
  */
 export function OnboardingThemePicker({
   themePayload,
@@ -36,13 +44,31 @@ export function OnboardingThemePicker({
 
   return (
     <div className="space-y-4">
-      <Button type="button" variant="outline" onClick={surprise} className="w-fit">
-        <Dices className="size-4" aria-hidden />
-        Surprise me
-      </Button>
-
-      {/* Preset grid */}
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+        {/* Surprise me — same card shape as a preset. */}
+        <button
+          type="button"
+          onClick={surprise}
+          className={cn(
+            cardBase,
+            "border-border/60 hover:border-primary/50 hover:bg-card border-dashed",
+          )}
+        >
+          <span className="flex items-center justify-between">
+            <span className="text-xs font-medium">Surprise me</span>
+            <Dices className="text-muted-foreground size-3.5" aria-hidden />
+          </span>
+          <span className="flex gap-1" aria-hidden>
+            {SURPRISE_SWATCHES.map((color, i) => (
+              <span
+                key={i}
+                className="h-6 flex-1 rounded-md border border-border/50"
+                style={{ backgroundColor: color }}
+              />
+            ))}
+          </span>
+        </button>
+
         {PRESETS.map((preset) => {
           const swatches = presetSwatches(preset);
           const selected = themePayload === preset.payload;
@@ -53,7 +79,7 @@ export function OnboardingThemePicker({
               onClick={() => setThemePayload(preset.payload)}
               aria-pressed={selected}
               className={cn(
-                "group relative flex flex-col gap-2.5 rounded-xl border p-3 text-left transition-colors",
+                cardBase,
                 selected
                   ? "border-primary ring-2 ring-primary/30"
                   : "border-border/60 hover:border-primary/50 hover:bg-card",

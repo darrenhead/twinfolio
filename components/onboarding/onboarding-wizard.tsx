@@ -63,7 +63,7 @@ const STEPS: StepDef[] = [
     id: "brand",
     label: "Brand",
     title: "Make it yours",
-    blurb: "Your site name, theme, and how visitors reach you.",
+    blurb: "Pick a look — it previews across the whole page. Links are optional.",
     icon: Palette,
     preview: true,
     Component: BrandStep,

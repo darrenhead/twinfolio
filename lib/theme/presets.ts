@@ -103,8 +103,10 @@ const NEUTRAL: ThemePayload = {
 // ─── Warm Editorial — amber/clay on cream, serif display ─────────────────────
 const WARM_EDITORIAL: ThemePayload = {
   theme: {
-    "font-sans": `"Inter", ${SANS_STACK}`,
-    "font-serif": `"Playfair Display", "Lora", ${SERIF_STACK}`,
+    // Serif body for a genuine editorial feel — Georgia is installed everywhere
+    // so the change is visible without loading a web font.
+    "font-sans": SERIF_STACK,
+    "font-serif": SERIF_STACK,
     "font-mono": MONO_STACK,
     radius: "0.5rem",
     "letter-spacing": "-0.01em",
@@ -301,10 +303,17 @@ export const PRESETS: PresetEntry[] = [
   { name: "Neutral", payload: NEUTRAL },
   { name: "Warm Editorial", payload: WARM_EDITORIAL },
   { name: "Vivid Tech", payload: VIVID_TECH },
-  // Hue-rotated from Vivid Tech (primary ≈ 264°), AA-fixed at build:
-  remixPreset("Ocean", VIVID_TECH, -54, { radius: "0.625rem", shadow: "soft" }), // → ~210° teal/blue
-  remixPreset("Forest", VIVID_TECH, -114, { radius: "0.5rem", shadow: "soft" }), // → ~150° green
-  remixPreset("Crimson", VIVID_TECH, 112, { radius: "0.375rem" }), // → ~16° red
+  // Hue-rotated from Vivid Tech (primary ≈ 264°), AA-fixed at build. Each also
+  // carries a distinct radius / shadow / font-sans so the whole feel — not just
+  // the colors — changes when you switch presets.
+  remixPreset("Ocean", VIVID_TECH, -54, { radius: "1rem", shadow: "soft", "font-sans": SANS_STACK }), // ~210° teal
+  remixPreset("Forest", VIVID_TECH, -114, { radius: "0.375rem", shadow: "none", "font-sans": SERIF_STACK }), // ~150° green
+  remixPreset("Crimson", VIVID_TECH, 112, { radius: "0.25rem", shadow: "brutal", "font-sans": SANS_STACK }), // ~16° red
+  remixPreset("Grape", VIVID_TECH, 60, { radius: "0.75rem", shadow: "default", "font-sans": SANS_STACK }), // ~324° violet
+  remixPreset("Amber", VIVID_TECH, 156, { radius: "0.5rem", shadow: "soft", "font-sans": SERIF_STACK }), // ~60° gold
+  remixPreset("Rose", VIVID_TECH, 96, { radius: "1rem", shadow: "soft", "font-sans": SANS_STACK }), // ~360° pink
+  // Monospace + razor-sharp corners over the neutral palette.
+  remixPreset("Mono", NEUTRAL, 0, { radius: "0rem", shadow: "none", "font-sans": MONO_STACK }),
 ];
 
 export const DEFAULT_PRESET = PRESETS[0];

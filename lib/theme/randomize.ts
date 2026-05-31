@@ -6,6 +6,14 @@ import { COLOR_TOKENS, SHADOW_PRESETS, type ShadowPreset, type ThemePayload, typ
 /** Sensible radius pool for remixes. */
 const RADII = ["0rem", "0.375rem", "0.5rem", "0.625rem", "0.75rem", "1rem"];
 
+/** System-safe font-sans stacks — picked so the change is VISIBLE without
+ *  loading a web font (Georgia / a mono family are installed everywhere). */
+const FONT_STACKS = [
+  `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`,
+  `ui-serif, Georgia, Cambria, "Times New Roman", serif`,
+  `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`,
+];
+
 function pick<T>(arr: ReadonlyArray<T>): T {
   return arr[Math.floor(Math.random() * arr.length)];
 }
@@ -57,6 +65,9 @@ export function randomizeTheme(current: ThemePayload): RandomTheme {
       ...preset.payload.theme,
       radius: pick(RADII),
       shadow,
+      // Re-roll the body font too, so a remix changes the whole feel — not just
+      // the palette and corners.
+      "font-sans": pick(FONT_STACKS),
     },
     light: rotateTokens(preset.payload.light, delta),
     dark: rotateTokens(preset.payload.dark, delta),

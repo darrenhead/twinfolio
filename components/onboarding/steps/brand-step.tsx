@@ -8,46 +8,27 @@ import { CollapsibleSection, TextField } from "@/components/onboarding/fields";
 import { Switch } from "@/components/ui/switch";
 
 /**
- * Brand step — site identity (name + tagline), the theme experience (the star
- * of this step, previewed live beside it), and an optional disclosure for
- * social links, the header CTA, and the "powered by" credit.
+ * Brand step — theme-first. The site name + tagline are inferred from the
+ * identity (and can be refined later in the admin / interview), so this step is
+ * just the theme experience (previewed live across the whole page) plus an
+ * optional disclosure for social links, the header CTA, and the footer credit.
  */
 export function BrandStep({ draft, update, themePayload, setThemePayload }: StepProps) {
-  const { site, cta, persona } = draft;
+  const { site, cta } = draft;
   const social = site.social;
 
   return (
     <div className="space-y-7">
-      {/* Site identity */}
-      <div className="grid gap-5 sm:grid-cols-2">
-        <TextField
-          id="site-name"
-          label="Site name"
-          value={site.name}
-          onChange={(v) => update("site", { name: v })}
-          placeholder={persona.name || "Your name"}
-          hint="Shown in the title bar and metadata."
-        />
-        <TextField
-          id="site-tagline"
-          label="Tagline"
-          value={site.tagline}
-          onChange={(v) => update("site", { tagline: v })}
-          placeholder="An AI version of me, trained on my story."
-          hint="A one-liner under the site name."
-        />
-      </div>
-
-      {/* Theme — the star; the live preview pane reflects every choice. */}
-      <section className="space-y-4 border-t border-border/50 pt-6">
+      {/* Theme — the focus of this step; the whole page previews it live. */}
+      <section className="space-y-4">
         <div className="space-y-1">
           <h3 className="flex items-center gap-2 text-sm font-medium">
             <Palette className="size-4 text-muted-foreground" aria-hidden />
             Theme
           </h3>
           <p className="text-xs text-muted-foreground">
-            Roll the dice or pick a starter palette — the whole page updates instantly. Leave it
-            untouched to keep the current theme.
+            Roll the dice or pick a starter palette — the whole page (colors, corners, shadows,
+            fonts) updates instantly. Leave it untouched to keep the current theme.
           </p>
         </div>
         <OnboardingThemePicker themePayload={themePayload} setThemePayload={setThemePayload} />
