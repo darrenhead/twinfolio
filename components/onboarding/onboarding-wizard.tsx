@@ -125,9 +125,13 @@ export function OnboardingWizard({
   const isFirst = currentIndex === 0;
   const isLast = currentIndex === STEPS.length - 1;
 
+  // The form pane scrolls independently; jump it back to the top on a step
+  // change rather than scrolling the (now non-scrolling) window.
+  const formScrollRef = React.useRef<HTMLDivElement>(null);
+
   const goTo = React.useCallback((id: StepId) => {
     setStepId(id);
-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+    formScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   const back = React.useCallback(() => {
@@ -184,9 +188,9 @@ export function OnboardingWizard({
   const StepComponent = current.Component;
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex h-dvh flex-col overflow-hidden">
       {/* ── Header: brand + progress stepper ─────────────────────────────── */}
-      <header className="bg-background/85 supports-[backdrop-filter]:bg-background/70 sticky top-0 z-20 border-b border-border/50 backdrop-blur pt-[env(safe-area-inset-top)]">
+      <header className="bg-background/85 supports-[backdrop-filter]:bg-background/70 z-20 shrink-0 border-b border-border/50 backdrop-blur pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-3 px-4 py-3 md:px-8 md:py-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
@@ -213,23 +217,25 @@ export function OnboardingWizard({
         </div>
       </header>
 
-      {/* ── Two-pane body ────────────────────────────────────────────────── */}
-      <div className="mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-1 gap-0 px-0 md:grid-cols-[minmax(0,560px)_1fr] md:gap-8 md:px-8">
-        {/* LEFT: active step form (scrollable) */}
-        <main className="flex min-w-0 flex-col px-4 py-6 md:py-10">
-          <div className="mb-6">
+      {/* ── Two-pane body: fills the space between header & footer. Each pane
+           owns its own scroll; the page itself never scrolls. ───────────── */}
+      <div className="mx-auto grid min-h-0 w-full max-w-[1400px] flex-1 grid-cols-1 md:grid-cols-[minmax(0,560px)_1fr] md:gap-8 md:px-8">
+        {/* LEFT: active step form — its own scrollbar (overflow-y-auto). */}
+        <main
+          ref={formScrollRef}
+          className="flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain px-4 py-6 md:py-10"
+        >
+          <div className="mb-7">
             <h1 className="font-heading text-2xl font-semibold tracking-tight md:text-3xl">
               {current.title}
             </h1>
             <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">{current.blurb}</p>
           </div>
 
-          <div className="flex-1">
-            <StepComponent {...stepProps} />
-          </div>
+          <StepComponent {...stepProps} />
 
-          {/* Mobile preview toggle + peek */}
-          <div className="mt-8 md:hidden">
+          {/* Mobile preview toggle + peek — desktop has the persistent pane. */}
+          <div className="mt-10 md:hidden">
             <Button
               type="button"
               variant="outline"
@@ -245,31 +251,33 @@ export function OnboardingWizard({
               {showPreviewMobile ? "Hide preview" : "Preview your site"}
             </Button>
             {showPreviewMobile ? (
-              <div className="border-border bg-card mt-4 overflow-hidden rounded-xl border">
+              <div className="border-border/60 bg-card mt-4 overflow-hidden rounded-xl border">
                 <PreviewPane draft={draft} themePayload={themePayload} />
               </div>
             ) : null}
           </div>
         </main>
 
-        {/* RIGHT: live preview (sticky, fills) — desktop only */}
-        <aside className="bg-muted/30 hidden border-l border-border/50 md:flex md:flex-col">
-          <div className="sticky top-[var(--wizard-header-h,7.5rem)] flex h-[calc(100dvh-7.5rem)] flex-col p-6">
-            <div className="mb-3 flex items-center gap-2">
+        {/* RIGHT: live preview — a fixed region that fills its column and never
+             scrolls; the preview itself fills it. Desktop only. */}
+        <aside className="bg-muted/20 hidden min-h-0 border-l border-border/50 md:flex md:flex-col md:overflow-hidden">
+          <div className="flex min-h-0 flex-1 flex-col p-6">
+            <div className="mb-3 flex shrink-0 items-center gap-2">
               <Eye className="text-muted-foreground size-4" aria-hidden />
               <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
                 Live preview
               </span>
             </div>
-            <div className="border-border bg-card flex-1 overflow-hidden rounded-2xl border shadow-sm">
+            <div className="border-border/60 bg-card min-h-0 flex-1 overflow-hidden rounded-2xl border shadow-sm">
               <PreviewPane draft={draft} themePayload={themePayload} />
             </div>
           </div>
         </aside>
       </div>
 
-      {/* ── Sticky footer: Back / Next / Finish ──────────────────────────── */}
-      <footer className="bg-background/85 supports-[backdrop-filter]:bg-background/70 sticky bottom-0 z-20 border-t border-border/50 backdrop-blur pb-[env(safe-area-inset-bottom)]">
+      {/* ── Footer: Back / Next / Finish — pinned to the bottom of the fixed
+           column, so it never overlaps the (independently scrolling) form. ─ */}
+      <footer className="bg-background/85 supports-[backdrop-filter]:bg-background/70 z-20 shrink-0 border-t border-border/50 backdrop-blur pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-8">
           <Button
             type="button"

@@ -29,10 +29,10 @@ export function UsageStep({ draft, update }: StepProps) {
         </p>
       </header>
 
-      {/* Enable toggle */}
+      {/* Enable toggle — borderless row with a subtle hover. */}
       <label
         htmlFor="usage-enabled"
-        className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-4"
+        className="-mx-2 flex items-center justify-between gap-4 rounded-lg px-2 py-2 transition-colors hover:bg-muted/50"
       >
         <span className="space-y-0.5">
           <span className="flex items-center gap-2 text-sm font-medium">
@@ -51,7 +51,7 @@ export function UsageStep({ draft, update }: StepProps) {
       </label>
 
       {/* Caps */}
-      <section className="grid gap-5 sm:grid-cols-3">
+      <section className="grid gap-5 border-t border-border/50 pt-8 sm:grid-cols-3">
         <CapField
           id="cap-perVisitor"
           label="Per-visitor / day"

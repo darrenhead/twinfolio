@@ -69,7 +69,7 @@ export function BrandStep({ draft, update, themePayload, setThemePayload }: Step
       </section>
 
       {/* Header CTA */}
-      <section className="space-y-4 border-t border-border pt-6">
+      <section className="space-y-4 border-t border-border/50 pt-8">
         <div className="space-y-1">
           <h3 className="text-sm font-medium">Header call-to-action</h3>
           <p className="text-xs text-muted-foreground">
@@ -98,11 +98,11 @@ export function BrandStep({ draft, update, themePayload, setThemePayload }: Step
         </div>
       </section>
 
-      {/* Powered-by toggle */}
-      <section className="border-t border-border pt-6">
+      {/* Powered-by toggle — borderless row with a subtle hover. */}
+      <section className="border-t border-border/50 pt-8">
         <label
           htmlFor="powered-by"
-          className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-4"
+          className="-mx-2 flex items-center justify-between gap-4 rounded-lg px-2 py-2 transition-colors hover:bg-muted/50"
         >
           <span className="space-y-0.5">
             <span className="block text-sm font-medium">Show &ldquo;Powered by Twinfolio&rdquo;</span>
@@ -119,7 +119,7 @@ export function BrandStep({ draft, update, themePayload, setThemePayload }: Step
       </section>
 
       {/* Theme presets */}
-      <section className="space-y-4 border-t border-border pt-6">
+      <section className="space-y-4 border-t border-border/50 pt-8">
         <div className="space-y-1">
           <h3 className="flex items-center gap-2 text-sm font-medium">
             <Palette className="size-4 text-muted-foreground" aria-hidden />
@@ -142,10 +142,10 @@ export function BrandStep({ draft, update, themePayload, setThemePayload }: Step
                 onClick={() => setThemePayload(preset.payload)}
                 aria-pressed={selected}
                 className={cn(
-                  "group relative flex flex-col gap-3 rounded-xl border bg-card p-4 text-left transition-colors",
+                  "group relative flex flex-col gap-3 rounded-xl border bg-card/60 p-4 text-left transition-colors",
                   selected
                     ? "border-primary ring-2 ring-primary/30"
-                    : "border-border hover:border-primary/50",
+                    : "border-border/60 hover:border-primary/50 hover:bg-card",
                 )}
               >
                 <span className="flex items-center justify-between">

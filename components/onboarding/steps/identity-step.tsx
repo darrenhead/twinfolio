@@ -133,7 +133,7 @@ export function IdentityStep({ draft, update }: StepProps) {
       </div>
 
       {/* Site name + tagline */}
-      <div className="grid gap-5 border-t border-border pt-6 sm:grid-cols-2">
+      <div className="grid gap-5 border-t border-border/50 pt-8 sm:grid-cols-2">
         <Field
           id="site-name"
           label="Site name"

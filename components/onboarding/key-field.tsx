@@ -1,0 +1,189 @@
+"use client";
+
+import * as React from "react";
+import { Check, Eye, EyeOff, Loader2, X } from "lucide-react";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+
+type Provider = "openrouter" | "gemini";
+
+type TestState =
+  | { kind: "idle" }
+  | { kind: "testing" }
+  | { kind: "valid" }
+  | { kind: "error"; message: string };
+
+type KeyFieldProps = {
+  provider: Provider;
+  label: string;
+  hint?: string;
+  /** Whether a key is already configured server-side. */
+  present: boolean;
+  /** Called after a successful save so the parent can refresh server flags. */
+  onSaved?: () => void;
+};
+
+type TestResponse = { ok?: boolean; error?: string };
+type SaveResponse = { ok?: boolean; error?: string; note?: string };
+
+/**
+ * Reusable "enter → test → save" control for a provider API key.
+ *
+ * Test validates the key live (POST /api/keys/test) without saving it. Save
+ * writes it to `.env.local` in dev (POST /api/keys); in production the route
+ * refuses and we surface that instruction inline. Keys are never echoed back
+ * from the server — the field starts empty even when `present` is true.
+ */
+export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldProps) {
+  const [value, setValue] = React.useState("");
+  const [show, setShow] = React.useState(false);
+  const [test, setTest] = React.useState<TestState>({ kind: "idle" });
+  const [saving, setSaving] = React.useState(false);
+  const [saveError, setSaveError] = React.useState<string | null>(null);
+
+  const trimmed = value.trim();
+  const hasValue = trimmed.length > 0;
+
+  // Any edit invalidates a prior test/save result.
+  function handleChange(next: string) {
+    setValue(next);
+    if (test.kind !== "idle") setTest({ kind: "idle" });
+    if (saveError) setSaveError(null);
+  }
+
+  async function handleTest() {
+    if (!hasValue || test.kind === "testing") return;
+    setTest({ kind: "testing" });
+    try {
+      const res = await fetch("/api/keys/test", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ provider, key: trimmed }),
+      });
+      const json = (await res.json()) as TestResponse;
+      if (json.ok) {
+        setTest({ kind: "valid" });
+      } else {
+        setTest({ kind: "error", message: json.error || "Validation failed." });
+      }
+    } catch {
+      setTest({ kind: "error", message: "Couldn't reach the validator. Try again." });
+    }
+  }
+
+  async function handleSave() {
+    if (!hasValue || saving) return;
+    setSaving(true);
+    setSaveError(null);
+    try {
+      const res = await fetch("/api/keys", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ [provider]: trimmed }),
+      });
+      const json = (await res.json()) as SaveResponse;
+      if (res.ok && json.ok) {
+        toast(json.note || `${label} saved.`);
+        setValue("");
+        setTest({ kind: "idle" });
+        onSaved?.();
+      } else {
+        // Includes the production-refusal message — surfaced inline.
+        setSaveError(json.error || "Save failed.");
+      }
+    } catch {
+      setSaveError("Couldn't reach the server. Try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const inputId = `key-${provider}`;
+
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between gap-3">
+        <Label htmlFor={inputId}>
+          {label}
+          {hint ? <span className="ml-1 font-normal text-muted-foreground">· {hint}</span> : null}
+        </Label>
+        <Badge variant={present ? "secondary" : "outline"}>{present ? "Connected" : "Not set"}</Badge>
+      </div>
+
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <div className="relative flex-1">
+          <Input
+            id={inputId}
+            type={show ? "text" : "password"}
+            value={value}
+            onChange={(e) => handleChange(e.target.value)}
+            placeholder={present ? "Enter a new key to replace the current one" : "Paste your API key"}
+            autoComplete="off"
+            spellCheck={false}
+            className="pr-10 font-mono text-xs"
+          />
+          <button
+            type="button"
+            onClick={() => setShow((s) => !s)}
+            className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            aria-label={show ? "Hide key" : "Show key"}
+          >
+            {show ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
+          </button>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleTest}
+            disabled={!hasValue || test.kind === "testing"}
+          >
+            {test.kind === "testing" ? (
+              <>
+                <Loader2 className="animate-spin" aria-hidden />
+                Testing
+              </>
+            ) : (
+              "Test"
+            )}
+          </Button>
+          <Button type="button" onClick={handleSave} disabled={!hasValue || saving}>
+            {saving ? (
+              <>
+                <Loader2 className="animate-spin" aria-hidden />
+                Saving
+              </>
+            ) : (
+              "Save"
+            )}
+          </Button>
+        </div>
+      </div>
+
+      {/* Test result */}
+      {test.kind === "valid" ? (
+        <p className="flex items-center gap-1.5 text-xs font-medium text-primary">
+          <Check className="size-3.5" aria-hidden />
+          Valid
+        </p>
+      ) : null}
+      {test.kind === "error" ? (
+        <p className={cn("flex items-center gap-1.5 text-xs font-medium text-destructive")}>
+          <X className="size-3.5" aria-hidden />
+          {test.message}
+        </p>
+      ) : null}
+
+      {/* Save error (e.g. production refusal) */}
+      {saveError ? <p className="text-xs text-destructive">{saveError}</p> : null}
+    </div>
+  );
+}
+
+export default KeyField;

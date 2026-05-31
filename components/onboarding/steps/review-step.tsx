@@ -69,7 +69,7 @@ export function ReviewStep({ draft, themePayload, serverFlags }: StepProps) {
       </Section>
 
       {/* Reassurance */}
-      <div className="rounded-xl border border-border bg-muted/30 p-4 text-sm text-muted-foreground">
+      <div className="rounded-xl bg-muted/40 p-4 text-sm text-muted-foreground">
         <p>
           Saving writes your config and{" "}
           {themePayload != null ? "applies the chosen theme, then " : ""}
@@ -83,11 +83,9 @@ export function ReviewStep({ draft, themePayload, serverFlags }: StepProps) {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-2">
-      <h3 className="text-sm font-medium">{title}</h3>
-      <dl className="divide-y divide-border overflow-hidden rounded-xl border border-border">
-        {children}
-      </dl>
+    <section className="space-y-1">
+      <h3 className="text-muted-foreground text-xs font-medium tracking-wide uppercase">{title}</h3>
+      <dl className="divide-y divide-border/40">{children}</dl>
     </section>
   );
 }
@@ -102,7 +100,7 @@ function Row({
   mono?: boolean;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 bg-card px-4 py-2.5">
+    <div className="flex items-center justify-between gap-4 py-2.5">
       <dt className="text-sm text-muted-foreground">{label}</dt>
       <dd
         className={cn(
@@ -128,7 +126,7 @@ function StatusRow({
   mono?: boolean;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 bg-card px-4 py-2.5">
+    <div className="flex items-center justify-between gap-4 py-2.5">
       <dt className="text-sm text-muted-foreground">{label}</dt>
       <dd className="flex min-w-0 items-center gap-2 text-right">
         {detail ? (
