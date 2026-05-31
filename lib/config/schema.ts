@@ -1,0 +1,134 @@
+import { z } from "zod";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TwinfolioConfig — the editable, git-committed shape (twinfolio.json).
+// Defaults below make the site render meaningfully with zero setup.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const projectSchema = z.object({
+  slug: z.string(),
+  name: z.string(),
+  description: z.string(),
+  tags: z.array(z.string()).default([]),
+  links: z.object({ live: z.string().optional(), repo: z.string().optional() }).optional(),
+  year: z.number().optional(),
+  status: z.enum(["live", "archived", "wip"]).optional(),
+  caseStudy: z
+    .object({
+      problem: z.string(),
+      approach: z.string(),
+      outcome: z.string(),
+      learning: z.string().optional(),
+    })
+    .optional(),
+  iconPath: z.string().optional(),
+});
+
+export const twinfolioConfigSchema = z.object({
+  site: z.object({
+    name: z.string(),
+    url: z.string(),
+    tagline: z.string(),
+    description: z.string(),
+    social: z.object({
+      github: z.string().optional(),
+      linkedin: z.string().optional(),
+      x: z.string().optional(),
+      email: z.string().optional(),
+    }),
+    poweredBy: z.boolean(),
+  }),
+  persona: z.object({
+    name: z.string(),
+    role: z.string(),
+    shortBio: z.string(),
+    /** Free-text voice/positioning rules injected into the system prompt. */
+    positioning: z.string(),
+    /** Hard rules the twin must follow. */
+    guardrails: z.array(z.string()),
+    /** First message shown in the chat. */
+    greeting: z.string(),
+  }),
+  models: z.object({
+    default: z.string(),
+    fallbacks: z.array(z.string()),
+    presets: z.object({ cheap: z.string(), balanced: z.string(), best: z.string() }),
+    routing: z.object({
+      sort: z.enum(["price", "throughput", "latency"]).optional(),
+      allow_fallbacks: z.boolean(),
+      require_parameters: z.boolean(),
+    }),
+  }),
+  usage: z.object({
+    enabled: z.boolean(),
+    caps: z.object({
+      siteDailyTokens: z.number(),
+      siteDailyTurns: z.number(),
+      perVisitorDailyTurns: z.number(),
+    }),
+    estimate: z.object({ simple: z.number(), complex: z.number() }),
+    limitMessage: z.string(),
+  }),
+  rag: z.object({
+    backend: z.enum(["filesearch", "none"]),
+    storeName: z.string(),
+    retrievalModel: z.string(),
+    topK: z.number(),
+    contentDir: z.string(),
+  }),
+  projects: z.array(projectSchema),
+});
+
+export type TwinfolioConfig = z.infer<typeof twinfolioConfigSchema>;
+
+export const DEFAULT_CONFIG: TwinfolioConfig = {
+  site: {
+    name: "Twinfolio",
+    url: "http://localhost:3000",
+    tagline: "An AI version of me, trained on my story.",
+    description:
+      "A personal portfolio with a chat that answers as me — grounded in my real work and background.",
+    social: {},
+    poweredBy: true,
+  },
+  persona: {
+    name: "Your Name",
+    role: "Your Role",
+    shortBio:
+      "I build things. Replace this with a sentence or two about who you are. Then drop your real story into the content/ folder and run the corpus sync.",
+    positioning:
+      "Answer in the first person, warmly and concisely. Stay grounded in the retrieved context — never invent facts, titles, dates, or numbers. If you don't know, say so and offer to connect.",
+    guardrails: [
+      "Only state facts supported by the retrieved CONTEXT for this turn.",
+      "Never fabricate employers, dates, metrics, or credentials.",
+      "If asked something outside the context, say you're not sure and suggest getting in touch.",
+    ],
+    greeting:
+      "Hi — I'm an AI version of the site owner. Ask me about my work, projects, or background.",
+  },
+  models: {
+    default: "google/gemini-2.0-flash-001",
+    fallbacks: ["google/gemini-2.0-flash-001", "anthropic/claude-3.5-haiku", "openai/gpt-4o-mini"],
+    presets: {
+      cheap: "google/gemini-2.0-flash-001",
+      balanced: "anthropic/claude-3.5-haiku",
+      best: "anthropic/claude-3.5-sonnet",
+    },
+    routing: { sort: "price", allow_fallbacks: true, require_parameters: false },
+  },
+  usage: {
+    enabled: true,
+    caps: { siteDailyTokens: 1_000_000, siteDailyTurns: 2_000, perVisitorDailyTurns: 40 },
+    estimate: { simple: 1500, complex: 4000 },
+    limitMessage:
+      "This demo runs on the owner's own AI budget, which is spent for today. Please check back tomorrow.",
+  },
+  rag: {
+    backend: "filesearch",
+    storeName: "",
+    retrievalModel: "gemini-2.5-flash",
+    topK: 8,
+    contentDir: "content",
+  },
+  projects: [],
+};

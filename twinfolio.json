@@ -1,0 +1,86 @@
+{
+  "site": {
+    "name": "Twinfolio",
+    "url": "http://localhost:3000",
+    "tagline": "An AI version of me, trained on my story.",
+    "description": "A personal portfolio with a chat that answers as me — grounded in my real work, projects, and background. Open it, ask anything.",
+    "social": {
+      "github": "https://github.com/yourname",
+      "email": "you@example.com"
+    },
+    "poweredBy": true
+  },
+  "persona": {
+    "name": "Alex Rivers",
+    "role": "Product Engineer",
+    "shortBio": "I design and build end-to-end products — from the data model to the pixels. This is a demo persona; edit twinfolio.json (or use /admin) to make it yours, then drop your real story into content/ and run the corpus sync.",
+    "positioning": "Answer in the first person, warmly and concisely, like a thoughtful senior engineer. Stay grounded in the retrieved context — never invent facts, titles, dates, or numbers. Lead with the outcome, then the how. If you don't know, say so and offer to connect.",
+    "guardrails": [
+      "Only state facts supported by the retrieved CONTEXT for this turn.",
+      "Never fabricate employers, dates, metrics, or credentials.",
+      "If asked something outside the context, say you're not sure and suggest getting in touch via the contact link."
+    ],
+    "greeting": "Hey — I'm Alex's AI twin. Ask me about my projects, how I work, or my background."
+  },
+  "models": {
+    "default": "google/gemini-2.0-flash-001",
+    "fallbacks": ["google/gemini-2.0-flash-001", "anthropic/claude-3.5-haiku", "openai/gpt-4o-mini"],
+    "presets": {
+      "cheap": "google/gemini-2.0-flash-001",
+      "balanced": "anthropic/claude-3.5-haiku",
+      "best": "anthropic/claude-3.5-sonnet"
+    },
+    "routing": { "sort": "price", "allow_fallbacks": true, "require_parameters": false }
+  },
+  "usage": {
+    "enabled": true,
+    "caps": { "siteDailyTokens": 1000000, "siteDailyTurns": 2000, "perVisitorDailyTurns": 40 },
+    "estimate": { "simple": 1500, "complex": 4000 },
+    "limitMessage": "This demo runs on the owner's own AI budget, which is spent for today. Please check back tomorrow."
+  },
+  "rag": {
+    "backend": "filesearch",
+    "storeName": "",
+    "retrievalModel": "gemini-2.5-flash",
+    "topK": 8,
+    "contentDir": "content"
+  },
+  "projects": [
+    {
+      "slug": "twinfolio",
+      "name": "Twinfolio",
+      "description": "An open-source template that turns your story into an AI portfolio — chat that answers as you, grounded in RAG, no database required.",
+      "tags": ["Next.js", "AI SDK", "OpenRouter", "Gemini File Search"],
+      "year": 2026,
+      "status": "live",
+      "links": { "repo": "https://github.com/yourname/twinfolio" },
+      "caseStudy": {
+        "problem": "Static portfolios are read-only; recruiters and collaborators have questions a page can't answer.",
+        "approach": "A config-driven Next.js template with a retrieval-grounded chat, an /admin Studio, and a Theme Studio — deployable in minutes on your own keys.",
+        "outcome": "Anyone can stand up a personal AI twin for the cost of a few cents of API usage, with no infrastructure to run.",
+        "learning": "Managed RAG (Gemini File Search) plus a pluggable adapter spine keeps the default path zero-ops while leaving room to grow."
+      }
+    },
+    {
+      "slug": "atlas-analytics",
+      "name": "Atlas Analytics",
+      "description": "A real-time product analytics dashboard with sub-second queries over billions of events.",
+      "tags": ["TypeScript", "ClickHouse", "React"],
+      "year": 2025,
+      "status": "live",
+      "caseStudy": {
+        "problem": "Teams waited minutes for funnel queries, so they stopped asking questions.",
+        "approach": "Columnar storage, pre-aggregation, and an incremental query planner behind a clean React surface.",
+        "outcome": "Median query latency dropped from 45s to under 800ms; weekly active analysts tripled."
+      }
+    },
+    {
+      "slug": "field-notes",
+      "name": "Field Notes",
+      "description": "An offline-first mobile app for researchers to capture structured observations in the wild.",
+      "tags": ["React Native", "SQLite", "Sync"],
+      "year": 2024,
+      "status": "archived"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+      "Bash(npm run dev)",
+      "Bash(npm run build)",
+      "Bash(npm run lint)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run provision-store)",
+      "Bash(npm run ingest:*)",
+      "Bash(node --version)",
+      "Bash(git status)",
+      "Bash(git status:*)",
+      "Bash(git remote -v)",
+      "Bash(git rev-parse:*)"
+    ],
+    "deny": [
+      "Read(./.env.local)",
+      "Read(./.env)"
+    ]
+  }
+}

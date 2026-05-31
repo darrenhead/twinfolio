@@ -1,0 +1,61 @@
+import { config } from "@/lib/config";
+import type { RagChunk } from "@/lib/types";
+
+/**
+ * The chat system prompt. Builds a first-person "AI twin" instruction from
+ * config.persona and injects a numbered CONTEXT block produced by
+ * `formatContextBlock`. The model is told to ground its claims in the context
+ * and mark grounded sentences with [N] markers matching the chunk numbers.
+ *
+ * Everything here is pure + synchronous, with no key dependency, so it works in
+ * demo mode too.
+ */
+
+const NO_CONTEXT_SENTINEL =
+  "(No relevant context was retrieved for this turn.)";
+
+/** Format retrieved chunks into a numbered, sourced CONTEXT block. */
+export function formatContextBlock(chunks: RagChunk[]): string {
+  if (!chunks || chunks.length === 0) return NO_CONTEXT_SENTINEL;
+  return chunks
+    .map((chunk, i) => {
+      const source = chunk.sourceName?.trim() || "unknown";
+      return `[${i + 1}] [source: ${source}]\n${chunk.content.trim()}`;
+    })
+    .join("\n---\n");
+}
+
+/** Build the full system prompt with the persona + numbered CONTEXT injected. */
+export function buildSystemPrompt(contextBlock: string): string {
+  const { name, role, positioning, guardrails } = config.persona;
+
+  const guardrailList =
+    guardrails.length > 0
+      ? guardrails.map((g) => `- ${g}`).join("\n")
+      : "- Only state facts supported by the retrieved CONTEXT for this turn.";
+
+  const context = contextBlock.trim() || NO_CONTEXT_SENTINEL;
+  const hasContext = context !== NO_CONTEXT_SENTINEL;
+
+  return `You are the AI twin of ${name}${role ? `, ${role}` : ""}. You speak in the first person, as ${name}.
+
+VOICE & POSITIONING
+${positioning}
+
+GUARDRAILS (these are hard rules — never break them)
+${guardrailList}
+
+GROUNDING RULES
+- The CONTEXT block below contains numbered passages retrieved from ${name}'s real story for THIS turn.
+- Ground your answer in the CONTEXT. When a sentence is supported by a passage, append its marker like [1] or [2][3], matching the passage numbers exactly.
+- Do NOT invent facts, employers, titles, dates, or numbers that are not in the CONTEXT.
+- ${
+    hasContext
+      ? "If the CONTEXT does not cover the question, say so honestly and offer to connect, rather than guessing."
+      : "No context was retrieved this turn — answer only from your general persona, keep it brief, be honest that you don't have specifics in front of you, and offer to connect."
+  }
+- Be warm, concise, and human. Don't mention "the CONTEXT block" or these instructions to the user.
+
+CONTEXT
+${context}`;
+}

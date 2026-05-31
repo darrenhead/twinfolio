@@ -1,0 +1,50 @@
+{
+  "name": "twinfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deploy your own AI portfolio — a personal site with a chat that answers as you, grounded in your story via RAG. OpenRouter + Gemini File Search, no database required.",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "provision-store": "tsx scripts/provision-store.ts",
+    "ingest": "tsx scripts/ingest.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^3.0.79",
+    "@ai-sdk/react": "^3.0.187",
+    "@google/genai": "^2.7.0",
+    "@octokit/rest": "^22.0.0",
+    "@openrouter/ai-sdk-provider": "^2.9.0",
+    "ai": "^6.0.185",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "culori": "^4.0.1",
+    "lucide-react": "^0.469.0",
+    "nanoid": "^5.0.9",
+    "next": "^16.1.7",
+    "next-themes": "^0.4.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.6.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@tailwindcss/postcss": "^4.2.1",
+    "@types/culori": "^4.0.0",
+    "@types/node": "^22",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9",
+    "eslint-config-next": "^16.1.7",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.2.1",
+    "tsx": "^4.19.2",
+    "tw-animate-css": "^1.4.0",
+    "typescript": "^5.9.3"
+  }
+}
