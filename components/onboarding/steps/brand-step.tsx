@@ -46,8 +46,8 @@ export function BrandStep({ draft, update, themePayload, setThemePayload }: Step
             Theme
           </h3>
           <p className="text-xs text-muted-foreground">
-            Roll the dice, generate from a vibe, or pick a starter palette — the preview updates
-            instantly. Leave it untouched to keep the current theme.
+            Roll the dice or pick a starter palette — the whole page updates instantly. Leave it
+            untouched to keep the current theme.
           </p>
         </div>
         <OnboardingThemePicker themePayload={themePayload} setThemePayload={setThemePayload} />

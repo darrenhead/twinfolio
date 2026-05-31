@@ -6,6 +6,7 @@ import { Loader2, Wrench } from "lucide-react";
 import type { StepProps } from "@/components/onboarding/types";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { ModelPicker, type ModelOption } from "@/components/models/model-picker";
 
 type ModelPresets = {
@@ -68,6 +69,16 @@ export function ModelsStep({ draft, update }: StepProps) {
     [cfgModels.presets, update],
   );
 
+  const setPresetEnabled = React.useCallback(
+    (key: PresetKey, on: boolean) => {
+      update("models", { presetsEnabled: { ...cfgModels.presetsEnabled, [key]: on } });
+    },
+    [cfgModels.presetsEnabled, update],
+  );
+
+  const enabled = cfgModels.presetsEnabled;
+  const allOff = !enabled.cheap && !enabled.balanced && !enabled.best;
+
   return (
     <div className="space-y-8">
       {/* Default model */}
@@ -108,44 +119,69 @@ export function ModelsStep({ draft, update }: StepProps) {
         )}
       </section>
 
-      {/* Presets */}
+      {/* Presets — stacked, each toggleable. All off → chat offers only the default. */}
       <section className="space-y-4 border-t border-border pt-6">
         <div className="space-y-1">
-          <h3 className="text-sm font-medium">Presets</h3>
+          <h3 className="text-sm font-medium">Quick-switch presets</h3>
           <p className="text-xs text-muted-foreground">
-            Quick-switch tiers exposed in the composer. Prices are USD per 1M prompt tokens.{" "}
-            <Wrench className="inline size-3" aria-hidden /> indicates tool/function-calling
-            support.
+            Tiers your visitors can switch between in the chat. Turn any off — or all off to offer
+            just the default model. Prices are USD per 1M prompt tokens.{" "}
+            <Wrench className="inline size-3" aria-hidden /> indicates tool/function-calling support.
           </p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-3">
-          {PRESET_META.map(({ key, label, hint }) => (
-            <div key={key} className="space-y-1.5">
-              <Label id={`preset-${key}-label`} className="block">
-                {label}
-                <span className="ml-1 font-normal text-muted-foreground">· {hint}</span>
-              </Label>
-              {failed ? (
-                <Input
-                  aria-labelledby={`preset-${key}-label`}
-                  value={cfgModels.presets[key]}
-                  onChange={(e) => setPreset(key, e.target.value)}
-                  placeholder="provider/model-id"
-                  className="font-mono text-xs"
-                />
-              ) : (
-                <ModelPicker
-                  value={cfgModels.presets[key]}
-                  onChange={(id) => setPreset(key, id)}
-                  models={models}
-                  placeholder={`Pick ${label.toLowerCase()}…`}
-                  ariaLabelledby={`preset-${key}-label`}
-                />
-              )}
-            </div>
-          ))}
+        <div className="flex flex-col divide-y divide-border/50">
+          {PRESET_META.map(({ key, label, hint }) => {
+            const on = enabled[key];
+            return (
+              <div key={key} className="py-4 first:pt-0 last:pb-0">
+                <label
+                  htmlFor={`preset-${key}-toggle`}
+                  className="flex cursor-pointer items-center justify-between gap-3"
+                >
+                  <span className="space-y-0.5">
+                    <span id={`preset-${key}-label`} className="block text-sm font-medium">
+                      {label}
+                    </span>
+                    <span className="block text-xs text-muted-foreground">{hint}</span>
+                  </span>
+                  <Switch
+                    id={`preset-${key}-toggle`}
+                    checked={on}
+                    onCheckedChange={(checked) => setPresetEnabled(key, checked)}
+                  />
+                </label>
+                {on ? (
+                  <div className="mt-3">
+                    {failed ? (
+                      <Input
+                        aria-labelledby={`preset-${key}-label`}
+                        value={cfgModels.presets[key]}
+                        onChange={(e) => setPreset(key, e.target.value)}
+                        placeholder="provider/model-id"
+                        className="font-mono text-xs"
+                      />
+                    ) : (
+                      <ModelPicker
+                        value={cfgModels.presets[key]}
+                        onChange={(id) => setPreset(key, id)}
+                        models={models}
+                        placeholder={`Pick ${label.toLowerCase()}…`}
+                        ariaLabelledby={`preset-${key}-label`}
+                      />
+                    )}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
         </div>
+
+        {allOff ? (
+          <p className="text-xs text-muted-foreground">
+            All presets are off — your chat will offer only the default model.
+          </p>
+        ) : null}
       </section>
     </div>
   );

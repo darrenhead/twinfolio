@@ -8,6 +8,7 @@ import {
   TextAreaField,
   TextField,
 } from "@/components/onboarding/fields";
+import { AvatarUpload } from "@/components/onboarding/avatar-upload";
 
 /** First word of a name → "Sarah". */
 function firstNameOf(name: string): string {
@@ -67,6 +68,12 @@ export function IdentityStep({ draft, update, touched, markTouched }: StepProps)
 
   return (
     <div className="space-y-7">
+      <AvatarUpload
+        name={persona.name}
+        value={persona.avatar}
+        onChange={(v) => update("persona", { avatar: v })}
+      />
+
       {/* The only required inputs. */}
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField

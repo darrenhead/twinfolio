@@ -22,6 +22,7 @@ import {
 
 import { DEFAULT_CONFIG, type TwinfolioConfig } from "@/lib/config/schema";
 import type { ThemePayload } from "@/lib/theme/schema";
+import { applyThemeToDocument } from "@/lib/theme/apply-theme";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -137,6 +138,14 @@ export function OnboardingWizard({
   const markTouched = React.useCallback((key: string) => {
     setTouched((prev) => (prev.has(key) ? prev : new Set(prev).add(key)));
   }, []);
+
+  // Live whole-page theme: choosing a preset / Surprise me re-themes the ENTIRE
+  // /welcome surface (not just the preview), and restores the saved theme on
+  // unmount or when the choice is cleared.
+  React.useEffect(() => {
+    if (!themePayload) return;
+    return applyThemeToDocument(themePayload, "light");
+  }, [themePayload]);
 
   const currentIndex = STEPS.findIndex((s) => s.id === stepId);
   const current = STEPS[currentIndex] ?? STEPS[0];
@@ -263,18 +272,18 @@ export function OnboardingWizard({
            page itself never scrolls. ──────────────────────────────────────── */}
       <div
         className={cn(
-          "mx-auto grid min-h-0 w-full flex-1 grid-cols-1",
-          showPreview
-            ? "max-w-[1400px] md:grid-cols-[minmax(0,560px)_1fr] md:gap-8 md:px-8"
-            : "max-w-3xl",
+          "mx-auto grid min-h-0 w-full max-w-[1400px] flex-1 grid-cols-1",
+          showPreview && "md:grid-cols-[minmax(0,560px)_1fr] md:gap-8 md:px-8",
         )}
       >
-        {/* LEFT: active step form — its own scrollbar (overflow-y-auto). */}
+        {/* LEFT: active step form — its own scrollbar. Single-column steps are
+             left-aligned with the header (md:px-8) and width-capped, leaving
+             room on the right for art later. */}
         <main
           ref={formScrollRef}
           className={cn(
             "flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain px-4 py-6 md:py-10",
-            !showPreview && "mx-auto w-full max-w-2xl",
+            !showPreview && "max-w-2xl md:px-8",
           )}
         >
           <div className="mb-7">
@@ -304,8 +313,8 @@ export function OnboardingWizard({
                 {showPreviewMobile ? "Hide preview" : "Preview your site"}
               </Button>
               {showPreviewMobile ? (
-                <div className="border-border/60 bg-card mt-4 overflow-hidden rounded-xl border">
-                  <PreviewPane draft={draft} themePayload={themePayload} />
+                <div className="mt-4 h-[28rem] overflow-hidden rounded-xl">
+                  <PreviewPane draft={draft} />
                 </div>
               ) : null}
             </div>
@@ -315,7 +324,7 @@ export function OnboardingWizard({
         {/* RIGHT: live preview — a fixed region that fills its column and never
              scrolls; the preview itself fills it. Desktop only, preview steps. */}
         {showPreview ? (
-          <aside className="bg-muted/20 hidden min-h-0 border-l border-border/50 md:flex md:flex-col md:overflow-hidden">
+          <aside className="hidden min-h-0 md:flex md:flex-col md:overflow-hidden">
             <div className="flex min-h-0 flex-1 flex-col p-6">
               <div className="mb-3 flex shrink-0 items-center gap-2">
                 <Eye className="text-muted-foreground size-4" aria-hidden />
@@ -323,8 +332,8 @@ export function OnboardingWizard({
                   Live preview
                 </span>
               </div>
-              <div className="border-border/60 bg-card min-h-0 flex-1 overflow-hidden rounded-2xl border shadow-sm">
-                <PreviewPane draft={draft} themePayload={themePayload} />
+              <div className="min-h-0 flex-1 overflow-hidden">
+                <PreviewPane draft={draft} />
               </div>
             </div>
           </aside>

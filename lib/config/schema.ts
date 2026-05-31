@@ -65,6 +65,11 @@ export const twinfolioConfigSchema = z.object({
     default: z.string(),
     fallbacks: z.array(z.string()),
     presets: z.object({ cheap: z.string(), balanced: z.string(), best: z.string() }),
+    /** Which preset tiers the chat exposes as a quick-switch. All off → the
+     *  composer offers only the default model. */
+    presetsEnabled: z
+      .object({ cheap: z.boolean(), balanced: z.boolean(), best: z.boolean() })
+      .default({ cheap: true, balanced: true, best: true }),
     routing: z.object({
       sort: z.enum(["price", "throughput", "latency"]).optional(),
       allow_fallbacks: z.boolean(),
@@ -132,6 +137,7 @@ export const DEFAULT_CONFIG: TwinfolioConfig = {
       balanced: "anthropic/claude-3.5-haiku",
       best: "anthropic/claude-3.5-sonnet",
     },
+    presetsEnabled: { cheap: true, balanced: true, best: true },
     routing: { sort: "price", allow_fallbacks: true, require_parameters: false },
   },
   usage: {
