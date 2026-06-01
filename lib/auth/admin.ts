@@ -63,6 +63,22 @@ export function isAdminCookie(cookieValue: string | undefined | null): boolean {
   return devOpen();
 }
 
+/** True if `password` matches ADMIN_TOKEN (constant-time). Used by the login
+ *  route to set the session cookie. */
+export function verifyAdminPassword(password: string | null | undefined): boolean {
+  return secretMatches(password);
+}
+
+/** Whether an admin password (ADMIN_TOKEN) is configured at all. */
+export function adminTokenConfigured(): boolean {
+  return Boolean(process.env.ADMIN_TOKEN);
+}
+
+/** The canonical token value to store in the session cookie after a login. */
+export function adminTokenValue(): string | undefined {
+  return process.env.ADMIN_TOKEN;
+}
+
 /** Message shown in the UI when the admin is locked. */
 export const adminGateMessage =
   "Admin is locked. The Studio is open automatically in local development (npm run dev). " +

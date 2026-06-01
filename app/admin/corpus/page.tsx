@@ -3,8 +3,10 @@ import { join } from "node:path";
 import { CheckCircle2, AlertCircle, FileText, KeyRound } from "lucide-react";
 import { config } from "@/lib/config";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
+import { canWriteEnv } from "@/lib/keys/env-file";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { CorpusFiles } from "@/components/admin/corpus-files";
 
 export const runtime = "nodejs";
 
@@ -36,6 +38,7 @@ export default function CorpusPage() {
   const storeName = config.rag.storeName.trim();
   const storeSet = storeName.length > 0;
   const ragEnabled = config.rag.backend === "filesearch";
+  const canWrite = canWriteEnv();
 
   return (
     <div className="space-y-6">
@@ -94,56 +97,25 @@ export default function CorpusPage() {
             Files in <code className="font-mono text-base">{config.rag.contentDir}/</code>
           </CardTitle>
           <CardDescription>
-            {files.length} file{files.length === 1 ? "" : "s"} eligible for indexing (.md, .mdx, .txt,
-            .pdf).
+            {files.length} file{files.length === 1 ? "" : "s"} (.md, .mdx, .txt, .pdf). Upload, remove,
+            and index them here — they&rsquo;re what your twin draws on.
+            {canWrite ? null : " (Editing is local-dev only; in production, change content/ in the repo and redeploy.)"}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          {files.length === 0 ? (
-            <div className="flex items-start gap-3 rounded-md border border-dashed border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>
-                No corpus files found. Drop markdown, text, or PDF into{" "}
-                <code className="font-mono">{config.rag.contentDir}/</code> to give your twin
-                something to ground on.
-              </span>
-            </div>
-          ) : (
-            <ul className="divide-y divide-border rounded-lg border border-border">
-              {files.map((f) => (
-                <li key={f.name} className="flex items-center justify-between px-4 py-2.5 text-sm">
-                  <span className="flex items-center gap-2">
-                    <FileText className="h-4 w-4 text-muted-foreground" />
-                    <span className="font-mono">{f.name}</span>
-                  </span>
-                  <span className="tabular-nums text-muted-foreground">{f.sizeKb} KB</span>
-                </li>
-              ))}
-            </ul>
-          )}
+          <CorpusFiles
+            files={files}
+            canWrite={canWrite}
+            hasGemini={hasGemini}
+            provisioned={storeSet}
+          />
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Sync your corpus</CardTitle>
-          <CardDescription>Run these from your project root. Uploads are a future UI.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <Command
-            title="1 · Provision the store (once)"
-            note="Creates a File Search store and indexes everything in content/. Prints the store name to put in your env."
-          >
-            npm run provision-store
-          </Command>
-          <Command
-            title="2 · Add or re-sync files (idempotent)"
-            note="Re-runs after you edit content/. Skips unchanged files by hash."
-          >
-            npm run ingest
-          </Command>
-        </CardContent>
-      </Card>
+      <p className="px-1 text-xs text-muted-foreground">
+        Prefer the terminal? <code className="font-mono">npm run provision-store</code> then{" "}
+        <code className="font-mono">npm run ingest</code> do the same from your project root.
+      </p>
     </div>
   );
 }
@@ -187,22 +159,3 @@ function StatusRow({
   );
 }
 
-function Command({
-  title,
-  note,
-  children,
-}: {
-  title: string;
-  note: string;
-  children: string;
-}) {
-  return (
-    <div className="space-y-1.5">
-      <div className="text-sm font-medium">{title}</div>
-      <pre className="overflow-x-auto rounded-md border border-border bg-muted px-4 py-2.5 font-mono text-sm">
-        <code>{children}</code>
-      </pre>
-      <p className="text-xs text-muted-foreground">{note}</p>
-    </div>
-  );
-}

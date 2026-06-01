@@ -56,10 +56,12 @@ const COLLAPSED_HIDE = "group-data-[collapsible=icon]:hidden"
 export function AdminShell({
   storeLabel,
   defaultOpen,
+  hasToken = false,
   children,
 }: {
   storeLabel: string
   defaultOpen: boolean
+  hasToken?: boolean
   children: React.ReactNode
 }) {
   const pathname = usePathname()
@@ -69,7 +71,7 @@ export function AdminShell({
     <SidebarProvider defaultOpen={defaultOpen}>
       <AdminSidebar storeLabel={storeLabel} />
       <SidebarInset className="bg-transparent">
-        <AdminHeader storeLabel={storeLabel} />
+        <AdminHeader storeLabel={storeLabel} hasToken={hasToken} />
         {fullBleed ? (
           // Tall, self-scrolling child (Theme Studio): fill the remaining
           // viewport height below the header and let the page manage its own
@@ -155,7 +157,7 @@ function AdminSidebar({ storeLabel }: { storeLabel: string }) {
   )
 }
 
-function AdminHeader({ storeLabel }: { storeLabel: string }) {
+function AdminHeader({ storeLabel, hasToken }: { storeLabel: string; hasToken: boolean }) {
   return (
     <header className="bg-background/80 sticky top-0 z-10 flex h-14 items-center justify-between gap-3 border-b border-border/40 px-3 backdrop-blur md:px-6 pt-[env(safe-area-inset-top)]">
       <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -164,7 +166,7 @@ function AdminHeader({ storeLabel }: { storeLabel: string }) {
         <SidebarToggle icon={Menu09Icon} className="md:hidden" />
         <AdminBreadcrumbs />
       </div>
-      <AdminUserMenu storeLabel={storeLabel} />
+      <AdminUserMenu storeLabel={storeLabel} hasToken={hasToken} />
     </header>
   )
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useTheme } from "next-themes"
-import { ArrowLeft, Moon, Sun, UserCog } from "lucide-react"
+import { ArrowLeft, Lock, Moon, Sun, UserCog } from "lucide-react"
 
 import {
   DropdownMenu,
@@ -23,9 +23,25 @@ import {
  * Desktop and mobile share the same Radix DropdownMenu (the template has no
  * Drawer primitive and we add no deps).
  */
-export function AdminUserMenu({ storeLabel }: { storeLabel: string }) {
+export function AdminUserMenu({
+  storeLabel,
+  hasToken = false,
+}: {
+  storeLabel: string
+  /** Whether ADMIN_TOKEN is configured — only then is "Lock Studio" meaningful. */
+  hasToken?: boolean
+}) {
   const { resolvedTheme, setTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
+
+  async function lock() {
+    try {
+      await fetch("/api/admin/logout", { method: "POST" })
+    } catch {
+      /* ignore — reload re-evaluates the gate either way */
+    }
+    window.location.assign("/")
+  }
 
   return (
     <DropdownMenu>
@@ -67,6 +83,20 @@ export function AdminUserMenu({ storeLabel }: { storeLabel: string }) {
           )}
           {isDark ? "Light mode" : "Dark mode"}
         </DropdownMenuItem>
+        {hasToken ? (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onSelect={(e) => {
+                e.preventDefault()
+                void lock()
+              }}
+            >
+              <Lock className="size-4" aria-hidden />
+              Lock Studio
+            </DropdownMenuItem>
+          </>
+        ) : null}
       </DropdownMenuContent>
     </DropdownMenu>
   )
