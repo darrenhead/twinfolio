@@ -1,0 +1,284 @@
+"use client";
+
+import * as React from "react";
+import { ArrowLeft, Mic, MicOff } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { VoiceOrb } from "@/components/interview/voice-orb";
+import { TranscriptView } from "@/components/interview/transcript-view";
+import { LanguageSelect } from "@/components/interview/language-select";
+import { LiveInterviewSession, type LiveSessionState } from "@/lib/interview/live-session";
+import { formatUsd, liveSessionCost } from "@/lib/interview/pricing";
+import type { InterviewPanelHandle, LiveUsage, TranscriptEntry } from "@/lib/interview/types";
+
+type VoicePanelProps = {
+  twinName: string;
+  liveModel: string;
+  /** Configured default spoken language (BCP-47); the splash picker can override. */
+  voiceLanguage?: string;
+  onEnd: (payload: {
+    transcript: TranscriptEntry[];
+    usage: LiveUsage | null;
+    /** BCP-47 language the session ran in (for language-matched distillation). */
+    language: string;
+  }) => void;
+  onExit: () => void;
+  /** Reports whether the call can be ended (drives the header's End button). */
+  onCanEndChange?: (canEnd: boolean) => void;
+};
+
+/**
+ * The voice interview: a Gemini Live realtime call. Tap to connect (a user
+ * gesture is required for mic + audio playback), then just talk — the twin asks,
+ * you answer, and the transcript builds live. Ending is driven from the parent
+ * header (the `end` imperative handle); the bottom bar carries only mute.
+ */
+export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps>(
+  function VoicePanel({ twinName, liveModel, voiceLanguage, onEnd, onExit, onCanEndChange }, ref) {
+    const sessionRef = React.useRef<LiveInterviewSession | null>(null);
+    // Generation counter: each start() bumps it, and the unmount cleanup bumps it
+    // too — so a stale session's late callbacks (after restart/reconnect/unmount)
+    // bail instead of bleeding state into the current session. React 18 ignores
+    // setState-after-unmount, so no separate `mounted` flag is needed (that one
+    // was StrictMode-fragile and could wedge the panel on the splash).
+    const genRef = React.useRef(0);
+    // Authoritative transcript/usage snapshots written inside callbacks, so end()
+    // reads the freshly-flushed lines after stop() (React state lags by a tick).
+    const entriesRef = React.useRef<TranscriptEntry[]>([]);
+    const usageRef = React.useRef<LiveUsage | null>(null);
+
+    const [state, setState] = React.useState<LiveSessionState>("closed");
+    const [language, setLanguage] = React.useState(voiceLanguage ?? "");
+    const [muted, setMuted] = React.useState(false);
+    const [entries, setEntries] = React.useState<TranscriptEntry[]>([]);
+    const [partialTwin, setPartialTwin] = React.useState("");
+    const [partialYou, setPartialYou] = React.useState("");
+    const [usage, setUsage] = React.useState<LiveUsage | null>(null);
+    const [error, setError] = React.useState<string | null>(null);
+
+    const scrollerRef = React.useRef<HTMLDivElement>(null);
+    React.useEffect(() => {
+      scrollerRef.current?.scrollTo({ top: scrollerRef.current.scrollHeight, behavior: "smooth" });
+    }, [entries, partialTwin, partialYou]);
+
+    const start = React.useCallback(async () => {
+      setError(null);
+      await sessionRef.current?.stop();
+      const gen = ++genRef.current;
+      const live = () => gen === genRef.current;
+
+      const session = new LiveInterviewSession({
+        onTranscript: (entry) => {
+          if (!live()) return;
+          entriesRef.current = [...entriesRef.current, entry];
+          setEntries(entriesRef.current);
+          if (entry.role === "twin") setPartialTwin("");
+          else setPartialYou("");
+        },
+        onPartial: (role, text) => {
+          if (!live()) return;
+          if (role === "twin") setPartialTwin(text);
+          else setPartialYou(text);
+        },
+        onUsage: (u) => {
+          if (!live()) return;
+          usageRef.current = u;
+          setUsage(u);
+        },
+        onStateChange: (s) => {
+          if (!live()) return;
+          setState(s);
+        },
+        onError: (m) => {
+          if (!live()) return;
+          setError(m);
+        },
+        language,
+      });
+      sessionRef.current = session;
+      await session.start();
+    }, [language]);
+
+    const toggleMute = React.useCallback(() => {
+      setMuted((m) => {
+        const next = !m;
+        sessionRef.current?.setMuted(next);
+        return next;
+      });
+    }, []);
+
+    const end = React.useCallback(async () => {
+      // stop() flushes any in-progress line via onTranscript → entriesRef, so the
+      // ref holds the final transcript once the await resolves.
+      await sessionRef.current?.stop();
+      onEnd({ transcript: entriesRef.current, usage: usageRef.current, language });
+    }, [onEnd, language]);
+
+    React.useEffect(() => {
+      return () => {
+        genRef.current += 1;
+        void sessionRef.current?.stop();
+      };
+    }, []);
+
+    const idle = state === "closed" && entries.length === 0 && !partialTwin && !partialYou;
+    const canEnd = state === "live" || state === "connecting" || entries.length > 0;
+
+    React.useEffect(() => {
+      onCanEndChange?.(canEnd);
+    }, [canEnd, onCanEndChange]);
+
+    React.useImperativeHandle(ref, () => ({ end: () => void end() }), [end]);
+
+    const liveCost = liveSessionCost(usage, liveModel);
+
+    // ── Pre-connect splash ─────────────────────────────────────────────────────
+    if (idle) {
+      return (
+        <div className="flex flex-1 flex-col items-center justify-center gap-8 px-6 text-center">
+          <VoiceOrb state="closed" />
+          <div className="max-w-md space-y-2">
+            <h2 className="text-xl font-semibold tracking-tight">Talk it through with {twinName}</h2>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              {`A real voice conversation — ${twinName} asks about your work and listens. Answer out loud, and it becomes your twin’s memory. Your mic is needed; nothing is recorded beyond the transcript you’ll see.`}
+            </p>
+          </div>
+          <div className="flex flex-col items-center gap-3">
+            <div className="flex items-center gap-2">
+              <span className="text-muted-foreground text-xs">Language</span>
+              <LanguageSelect
+                value={language}
+                onValueChange={setLanguage}
+                size="sm"
+                triggerClassName="w-auto min-w-[8.5rem]"
+              />
+            </div>
+            <Button type="button" size="lg" onClick={start}>
+              <Mic className="size-4" aria-hidden />
+              Start voice interview
+            </Button>
+            <button
+              type="button"
+              onClick={onExit}
+              className="text-muted-foreground hover:text-foreground text-xs"
+            >
+              Prefer to type instead?
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    // ── Error state ────────────────────────────────────────────────────────────
+    if (state === "error") {
+      return (
+        <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 text-center">
+          <VoiceOrb state="error" />
+          <div className="max-w-md space-y-2">
+            <h2 className="text-lg font-semibold">The voice session stopped</h2>
+            <p className="text-muted-foreground text-sm">
+              {error ?? "Something interrupted the call."}
+            </p>
+          </div>
+          <div className="flex gap-3">
+            <Button type="button" onClick={start}>
+              <Mic className="size-4" aria-hidden />
+              Try again
+            </Button>
+            {entries.length > 0 ? (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() =>
+                  onEnd({ transcript: entriesRef.current, usage: usageRef.current, language })
+                }
+              >
+                Review what we captured
+              </Button>
+            ) : (
+              <Button type="button" variant="ghost" onClick={onExit}>
+                <ArrowLeft className="size-4" aria-hidden />
+                Back
+              </Button>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // ── Live call ──────────────────────────────────────────────────────────────
+    return (
+      <div className="flex flex-1 flex-col">
+        {/* Orb + status header */}
+        <div className="flex flex-col items-center gap-3 pt-6 pb-4">
+          <VoiceOrb state={state} muted={muted} />
+          <div className="flex items-center gap-2 text-sm" role="status" aria-live="polite">
+            <span
+              className={cn(
+                "size-2 rounded-full",
+                state === "connecting" && "bg-amber-500 animate-pulse",
+                state === "live" && !muted && "bg-emerald-500",
+                state === "live" && muted && "bg-muted-foreground",
+                state === "closed" && "bg-muted-foreground",
+              )}
+              aria-hidden
+            />
+            <span className="text-muted-foreground">
+              {state === "connecting"
+                ? "Connecting…"
+                : state === "live"
+                  ? muted
+                    ? "Muted — tap the mic to resume"
+                    : `Listening — just talk to ${twinName}`
+                  : "Call ended"}
+            </span>
+          </div>
+          {liveCost.totalUsd > 0 ? (
+            <span className="text-muted-foreground/70 text-xs tabular-nums">
+              ~{formatUsd(liveCost.totalUsd)} so far
+            </span>
+          ) : null}
+        </div>
+
+        {/* Live transcript — polite live region so screen readers hear new lines. */}
+        <div
+          ref={scrollerRef}
+          className="min-h-0 flex-1 overflow-y-auto px-4 pb-4"
+          role="log"
+          aria-live="polite"
+          aria-atomic="false"
+          aria-label="Interview transcript"
+        >
+          <div className="mx-auto w-full max-w-2xl">
+            <TranscriptView
+              entries={entries}
+              partialTwin={partialTwin}
+              partialYou={partialYou}
+              twinName={twinName}
+            />
+          </div>
+        </div>
+
+        {/* Controls — mute only; End & review lives in the header. */}
+        <div className="flex items-center justify-center px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <Button
+            type="button"
+            variant={muted ? "default" : "outline"}
+            size="icon"
+            onClick={toggleMute}
+            disabled={state !== "live"}
+            aria-label={muted ? "Unmute microphone" : "Mute microphone"}
+            className="size-12 rounded-full"
+          >
+            {muted ? (
+              <MicOff className="size-5" aria-hidden />
+            ) : (
+              <Mic className="size-5" aria-hidden />
+            )}
+          </Button>
+        </div>
+      </div>
+    );
+  },
+);

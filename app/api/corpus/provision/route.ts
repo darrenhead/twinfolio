@@ -11,7 +11,10 @@ import {
 import { isAdminRequest } from "@/lib/auth/admin";
 import { isSameOrigin } from "@/lib/auth/same-origin";
 import { config } from "@/lib/config";
-import { resolveGeminiApiKey } from "@/lib/rag/types";
+import { mimeTypeForPath, resolveGeminiApiKey } from "@/lib/rag/types";
+import { buildLocalIndex } from "@/lib/rag/local-index";
+import { canWriteVectors } from "@/lib/rag/vectors-file";
+import { writeCorpusFile } from "@/lib/rag/corpus-store";
 import { canWriteEnv, setEnvLocalKeys } from "@/lib/keys/env-file";
 
 // Creates a File Search store + uploads files — server-only, can run long.
@@ -91,13 +94,47 @@ export async function POST(req: Request) {
 
   const contentDir = resolve(process.cwd(), config.rag.contentDir);
 
-  // Stage the pasted "your story" into the corpus before indexing. Sent in the
-  // request body (not yet persisted to config during onboarding). In dev we
-  // persist it to content/your-story.md (committable); in prod the content dir
-  // is read-only, so we stage it to a writable tmp file and index THAT — so the
-  // story is genuinely indexed either way (no silent drop behind a success).
+  // The pasted "your story" from onboarding (not yet persisted to config).
   const body = (await req.json().catch(() => ({}))) as { seedText?: string };
   const seed = (body.seedText ?? "").trim();
+
+  // ── Local backend: write the seed to the corpus store, rebuild the embeddings
+  //    index, and return. Persists to Vercel Blob in prod (updatable with NO
+  //    redeploy) or the content dir in dev — never the File Search store.
+  if (config.rag.backend === "local") {
+    if (!canWriteVectors()) {
+      return NextResponse.json(
+        {
+          error: "read_only",
+          message:
+            "Indexing is read-only on this host. Add Vercel Blob (set BLOB_READ_WRITE_TOKEN) to update without a redeploy, or run `npm run embed` locally and commit content/.vectors.json.",
+        },
+        { status: 400 },
+      );
+    }
+    try {
+      if (seed) await writeCorpusFile("your-story.md", seed);
+      const r = await buildLocalIndex();
+      const where = r.where === "blob" ? "Vercel Blob" : `${config.rag.contentDir}/.vectors.json`;
+      return NextResponse.json({
+        ok: true,
+        backend: "local",
+        indexed: r.chunkCount,
+        note: `Embedded ${r.chunkCount} chunk${r.chunkCount === 1 ? "" : "s"} from ${r.fileCount} file${
+          r.fileCount === 1 ? "" : "s"
+        } → ${where} (${(r.bytes / 1024).toFixed(0)} KB).`,
+      });
+    } catch (err) {
+      console.error("[api/corpus/provision] local index failed:", err);
+      return NextResponse.json(
+        { error: "index_failed", message: "Couldn't build the local index — check the server logs." },
+        { status: 502 },
+      );
+    }
+  }
+
+  // ── File Search backend: stage the seed (content/ in dev, tmp in prod), then
+  //    upload everything to the managed store.
   const extraFiles: string[] = [];
   if (seed) {
     try {
@@ -150,7 +187,7 @@ export async function POST(req: Request) {
       const op = await ai.fileSearchStores.uploadToFileSearchStore({
         fileSearchStoreName: storeName,
         file,
-        config: { displayName: relative(process.cwd(), file) },
+        config: { displayName: relative(process.cwd(), file), mimeType: mimeTypeForPath(file) },
       });
       await waitForOperation(ai, op);
       indexed += 1;

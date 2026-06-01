@@ -26,7 +26,7 @@ import {
   type UploadToFileSearchStoreResponse,
 } from "@google/genai";
 import { config } from "@/lib/config";
-import { resolveGeminiApiKey } from "@/lib/rag/types";
+import { mimeTypeForPath, resolveGeminiApiKey } from "@/lib/rag/types";
 
 type UploadOperation = Operation<UploadToFileSearchStoreResponse>;
 
@@ -122,7 +122,7 @@ export async function ingestFiles(
     const op = await ai.fileSearchStores.uploadToFileSearchStore({
       fileSearchStoreName: storeName,
       file,
-      config: { displayName: rel },
+      config: { displayName: rel, mimeType: mimeTypeForPath(file) },
     });
     await waitForOperation(ai, op);
     manifest.files[rel] = hash;

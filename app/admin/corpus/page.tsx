@@ -1,83 +1,92 @@
-import { readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
 import { CheckCircle2, AlertCircle, FileText, KeyRound } from "lucide-react";
 import { config } from "@/lib/config";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
-import { canWriteEnv } from "@/lib/keys/env-file";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CorpusFiles } from "@/components/admin/corpus-files";
 import { AdminKeys } from "@/components/admin/admin-keys";
+import { RetrievalModelField } from "@/components/admin/retrieval-model-field";
+import { BackendField } from "@/components/admin/backend-field";
+import { vectorsStatus } from "@/lib/rag/vectors-file";
+import { canWriteCorpus, listCorpus } from "@/lib/rag/corpus-store";
 
 export const runtime = "nodejs";
 
-type CorpusFile = { name: string; sizeKb: number };
-
-function listCorpus(dir: string): CorpusFile[] {
-  try {
-    const base = join(process.cwd(), dir);
-    return readdirSync(base, { withFileTypes: true })
-      .filter((e) => e.isFile() && /\.(md|mdx|txt|pdf)$/i.test(e.name))
-      .map((e) => {
-        let sizeKb = 0;
-        try {
-          sizeKb = Math.max(1, Math.round(statSync(join(base, e.name)).size / 1024));
-        } catch {
-          /* ignore */
-        }
-        return { name: e.name, sizeKb };
-      })
-      .sort((a, b) => a.name.localeCompare(b.name));
-  } catch {
-    return [];
-  }
-}
-
-export default function CorpusPage() {
-  const files = listCorpus(config.rag.contentDir);
+export default async function CorpusPage() {
+  const files = await listCorpus();
   const hasGemini = Boolean(resolveGeminiApiKey());
   const hasOpenRouter = Boolean(process.env.OPENROUTER_API_KEY);
   const storeName = config.rag.storeName.trim();
   const storeSet = storeName.length > 0;
-  const ragEnabled = config.rag.backend === "filesearch";
-  const canWrite = canWriteEnv();
+  const backend = config.rag.backend;
+  const local =
+    backend === "local"
+      ? await vectorsStatus()
+      : { chunks: 0, bytes: 0, builtAt: null, where: "none" as const };
+  const provisioned = backend === "local" ? local.chunks > 0 : storeSet;
+  const canWrite = canWriteCorpus();
 
   return (
     <div className="space-y-6">
       <header>
         <h1 className="text-2xl font-semibold tracking-tight">Corpus</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Your twin answers from these files via Gemini File Search — managed retrieval, no vector
-          database.
+          Your twin answers from these files. Choose how it retrieves them, then index below.
         </p>
       </header>
 
       <Card>
         <CardHeader>
-          <CardTitle>File Search store</CardTitle>
-          <CardDescription>Status of your managed retrieval backend.</CardDescription>
+          <CardTitle>Retrieval</CardTitle>
+          <CardDescription>How your twin recalls your corpus at chat time.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-3">
-          <StatusRow
-            ok={ragEnabled}
-            okLabel="Enabled"
-            badLabel="Disabled"
-            icon={<FileText className="h-4 w-4" />}
-            title="RAG backend"
-            detail={`backend = "${config.rag.backend}" · retrieval model ${config.rag.retrievalModel} · topK ${config.rag.topK}`}
-          />
-          <StatusRow
-            ok={storeSet}
-            okLabel="Set"
-            badLabel="Not provisioned"
-            icon={<FileText className="h-4 w-4" />}
-            title="Store name"
-            detail={
-              storeSet
-                ? storeName
-                : "Run provision-store, then set GEMINI_FILE_SEARCH_STORE_NAME to the printed value."
-            }
-          />
+        <CardContent className="space-y-4">
+          <BackendField />
+
+          {backend === "local" ? (
+            <div className="border-border space-y-2 border-t pt-4">
+              <StatusRow
+                ok={local.chunks > 0}
+                okLabel="Indexed"
+                badLabel="Not indexed"
+                icon={<FileText className="h-4 w-4" />}
+                title="Local vector index"
+                detail={
+                  local.chunks > 0
+                    ? `${local.chunks} chunks · ${(local.bytes / 1024).toFixed(0)} KB · ${
+                        local.where === "blob" ? "Vercel Blob" : `${config.rag.contentDir}/.vectors.json`
+                      }${local.builtAt ? ` · built ${local.builtAt.slice(0, 10)}` : ""}`
+                    : "Add files below and press Re-index to build the vectors file."
+                }
+              />
+              <p className="text-muted-foreground text-xs">
+                Sub-1s retrieval, no database.{" "}
+                {local.where === "blob"
+                  ? "Re-index updates Vercel Blob live — no redeploy needed."
+                  : "Re-index rebuilds the vectors; commit content/.vectors.json so it ships with your deploy (or add Vercel Blob to update without redeploying)."}
+              </p>
+            </div>
+          ) : backend === "filesearch" ? (
+            <div className="border-border space-y-3 border-t pt-4">
+              <StatusRow
+                ok={storeSet}
+                okLabel="Set"
+                badLabel="Not provisioned"
+                icon={<FileText className="h-4 w-4" />}
+                title="File Search store"
+                detail={
+                  storeSet
+                    ? storeName
+                    : "Press Re-index below (or run provision-store) to create + populate the store."
+                }
+              />
+              <RetrievalModelField />
+            </div>
+          ) : (
+            <p className="border-border text-muted-foreground border-t pt-4 text-xs">
+              Retrieval is off — the twin answers from its persona only.
+            </p>
+          )}
         </CardContent>
       </Card>
 
@@ -113,14 +122,15 @@ export default function CorpusPage() {
             files={files}
             canWrite={canWrite}
             hasGemini={hasGemini}
-            provisioned={storeSet}
+            provisioned={provisioned}
           />
         </CardContent>
       </Card>
 
       <p className="px-1 text-xs text-muted-foreground">
-        Prefer the terminal? <code className="font-mono">npm run provision-store</code> then{" "}
-        <code className="font-mono">npm run ingest</code> do the same from your project root.
+        Prefer the terminal? <code className="font-mono">npm run embed</code> (local vectors), or{" "}
+        <code className="font-mono">npm run provision-store</code> then{" "}
+        <code className="font-mono">npm run ingest</code> (File Search), from your project root.
       </p>
     </div>
   );

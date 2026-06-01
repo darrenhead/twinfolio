@@ -6,8 +6,10 @@ import { useConfigEditor, SectionHeader, SaveBar, EditorStatus } from "../_lib";
 import type { ModelRow, ModelPresets } from "@/app/api/models/route";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { LanguageSelect } from "@/components/interview/language-select";
 import { cn } from "@/lib/utils";
 
 type PresetKey = "cheap" | "balanced" | "best";
@@ -182,6 +184,34 @@ export default function ModelsPage() {
                 ) : null}
               </ul>
             )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Voice interview</CardTitle>
+            <CardDescription>
+              The default language your twin speaks when it interviews you by voice. You can still
+              switch it per session on the start screen.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <Label htmlFor="interview-language">Default language</Label>
+            <LanguageSelect
+              id="interview-language"
+              value={config.interview.voiceLanguage ?? ""}
+              onValueChange={(code) =>
+                setConfig({
+                  ...config,
+                  interview: { ...config.interview, voiceLanguage: code },
+                })
+              }
+              triggerClassName="w-full sm:max-w-xs"
+            />
+            <p className="text-muted-foreground text-xs">
+              Some languages (e.g. Japanese) are also written into the interviewer prompt — not just
+              the speech engine — so the whole conversation stays in that language. Save below to apply.
+            </p>
           </CardContent>
         </Card>
       </div>

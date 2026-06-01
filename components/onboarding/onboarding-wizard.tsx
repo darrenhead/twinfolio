@@ -25,9 +25,11 @@ import {
 
 import { DEFAULT_CONFIG, type TwinfolioConfig } from "@/lib/config/schema";
 import type { ThemeMode, ThemePayload } from "@/lib/theme/schema";
+import type { InterviewMode } from "@/lib/interview/types";
 import { applyThemeToDocument } from "@/lib/theme/apply-theme";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { InterviewExperience } from "@/components/interview/interview-experience";
 
 import type { ServerFlags, StepId, StepProps } from "./types";
 import { IdentityStep } from "./steps/identity-step";
@@ -126,6 +128,9 @@ export function OnboardingWizard({
   const [draft, setDraft] = React.useState<TwinfolioConfig>(initialConfig);
   const [themePayload, setThemePayload] = React.useState<ThemePayload | null>(null);
   const [stepId, setStepId] = React.useState<StepId>("identity");
+  // When set, the interview takes over the main area in place (the header stays);
+  // null returns to the normal step body.
+  const [interviewMode, setInterviewMode] = React.useState<InterviewMode | null>(null);
   const [saveState, setSaveState] = React.useState<SaveState>("idle");
   const [saveError, setSaveError] = React.useState<string | null>(null);
   // Mobile: peek the live preview without leaving the form.
@@ -143,6 +148,10 @@ export function OnboardingWizard({
 
   const markTouched = React.useCallback((key: string) => {
     setTouched((prev) => (prev.has(key) ? prev : new Set(prev).add(key)));
+  }, []);
+
+  const startInterview = React.useCallback((mode: InterviewMode) => {
+    setInterviewMode(mode);
   }, []);
 
   // Preview mode: light / dark / system (follows the OS). Lets the owner check
@@ -203,6 +212,7 @@ export function OnboardingWizard({
     serverFlags,
     touched,
     markTouched,
+    startInterview,
   };
 
   const save = React.useCallback(async () => {
@@ -270,28 +280,43 @@ export function OnboardingWizard({
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
-      {/* ── Header: brand + compact step switcher (the full rail is demoted to
-           a dropdown / sheet). No divider — the chrome reads seamless. ────── */}
-      <header className="bg-background/85 supports-[backdrop-filter]:bg-background/70 z-20 shrink-0 backdrop-blur pt-[env(safe-area-inset-top)]">
-        <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-8 md:py-4">
-          <div className="flex items-center gap-2.5">
-            <span className="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-full">
-              <Sparkles className="size-4" aria-hidden />
-            </span>
-            <div className="flex min-w-0 flex-col leading-tight">
-              <span className="font-heading text-sm font-semibold tracking-tight">Twinfolio</span>
-              <span className="text-muted-foreground text-[10px] font-medium tracking-wide uppercase">
-                First-run setup
-              </span>
+      {interviewMode ? (
+        /* In-place interview: it owns the header (Back to setup + End & review)
+           and takes over the full surface, returning to the step on close. */
+        <InterviewExperience
+          variant="embedded"
+          name={draft.persona.name?.trim() || "your twin"}
+          hasOpenRouter={serverFlags.hasOpenRouter}
+          hasGemini={serverFlags.hasGemini}
+          voiceEnabled={draft.interview.voiceEnabled}
+          liveModel={draft.interview.liveModel}
+          voiceLanguage={draft.interview.voiceLanguage}
+          defaultMode={interviewMode}
+          onClose={() => setInterviewMode(null)}
+        />
+      ) : (
+        <>
+          {/* ── Header: brand + compact step switcher. ───────────────────── */}
+          <header className="bg-background/85 supports-[backdrop-filter]:bg-background/70 z-20 shrink-0 backdrop-blur pt-[env(safe-area-inset-top)]">
+            <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-8 md:py-4">
+              <div className="flex items-center gap-2.5">
+                <span className="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-full">
+                  <Sparkles className="size-4" aria-hidden />
+                </span>
+                <div className="flex min-w-0 flex-col leading-tight">
+                  <span className="font-heading text-sm font-semibold tracking-tight">Twinfolio</span>
+                  <span className="text-muted-foreground text-[10px] font-medium tracking-wide uppercase">
+                    First-run setup
+                  </span>
+                </div>
+              </div>
+              <StepSwitcher
+                steps={STEPS}
+                currentIndex={currentIndex}
+                onJump={(id) => goTo(id as StepId)}
+              />
             </div>
-          </div>
-          <StepSwitcher
-            steps={STEPS}
-            currentIndex={currentIndex}
-            onJump={(id) => goTo(id as StepId)}
-          />
-        </div>
-      </header>
+          </header>
 
       {/* ── Body: fills the space between header & footer. The preview pane is
            per-step — only the steps that change something visual show it; the
@@ -429,6 +454,8 @@ export function OnboardingWizard({
           </div>
         ) : null}
       </footer>
+        </>
+      )}
     </div>
   );
 }

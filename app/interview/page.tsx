@@ -1,0 +1,72 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { cookies } from "next/headers";
+
+import { config } from "@/lib/config";
+import { resolveGeminiApiKey } from "@/lib/rag/types";
+import { hasOpenRouter } from "@/lib/ai/openrouter";
+import {
+  ADMIN_COOKIE_NAME,
+  adminTokenConfigured,
+  isAdminCookie,
+} from "@/lib/auth/admin";
+import { AdminLogin } from "@/components/admin/admin-login";
+import { InterviewExperience } from "@/components/interview/interview-experience";
+import type { InterviewMode } from "@/lib/interview/types";
+
+// Reads server config + the admin cookie + provider keys.
+export const runtime = "nodejs";
+
+export const metadata: Metadata = {
+  title: "Interview",
+  robots: { index: false, follow: false },
+};
+
+/**
+ * The owner self-interview surface. Admin-gated (same posture as /admin): when
+ * locked it shows the password wall instead of the interview. The twin then
+ * interviews the owner by voice (Gemini Live) or text, and the result distils
+ * into the corpus.
+ */
+export default async function InterviewPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ mode?: string }>;
+}) {
+  const cookieStore = await cookies();
+  const unlocked = isAdminCookie(cookieStore.get(ADMIN_COOKIE_NAME)?.value);
+  if (!unlocked) {
+    return <AdminLogin hasToken={adminTokenConfigured()} />;
+  }
+
+  if (!config.interview.enabled) {
+    return (
+      <div className="bg-background flex h-dvh flex-col items-center justify-center gap-3 px-6 text-center">
+        <h1 className="text-lg font-semibold">The interview is turned off</h1>
+        <p className="text-muted-foreground max-w-sm text-sm">
+          Enable it in your config (<code className="font-mono">interview.enabled</code>) to let your
+          twin interview you.
+        </p>
+        <Link href="/" className="text-primary text-sm hover:underline">
+          Back to site
+        </Link>
+      </div>
+    );
+  }
+
+  const sp = await searchParams;
+  const mode: InterviewMode | undefined =
+    sp.mode === "voice" ? "voice" : sp.mode === "text" ? "text" : undefined;
+
+  return (
+    <InterviewExperience
+      name={config.persona.name}
+      hasOpenRouter={hasOpenRouter()}
+      hasGemini={Boolean(resolveGeminiApiKey())}
+      voiceEnabled={config.interview.voiceEnabled}
+      liveModel={config.interview.liveModel}
+      voiceLanguage={config.interview.voiceLanguage}
+      defaultMode={mode}
+    />
+  );
+}

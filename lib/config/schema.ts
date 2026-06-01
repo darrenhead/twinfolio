@@ -88,14 +88,36 @@ export const twinfolioConfigSchema = z.object({
     limitMessage: z.string(),
   }),
   rag: z.object({
-    backend: z.enum(["filesearch", "none"]),
+    /** "local" = fast embeddings index in content/.vectors.json (no DB, sub-1s);
+     *  "filesearch" = managed Gemini File Search; "none" = persona-only. */
+    backend: z.enum(["filesearch", "local", "none"]),
     storeName: z.string(),
     retrievalModel: z.string(),
+    /** Embedding model for the local backend (query + document vectors). */
+    embeddingModel: z.string().default("gemini-embedding-001"),
     topK: z.number(),
     contentDir: z.string(),
     /** Pasted "your story" from onboarding — provisioning writes this to
      *  content/your-story.md before indexing, so it grounds the twin. */
     seedText: z.string().default(""),
+  }),
+  /** Owner self-interview: the twin interviews you (text or Gemini Live voice)
+   *  and distils the transcript into the corpus. Rates live in
+   *  lib/interview/pricing.ts (they churn); only model/voice choices are here. */
+  interview: z.object({
+    /** Master switch for the interview feature + the onboarding button. */
+    enabled: z.boolean().default(true),
+    /** Offer the realtime Gemini Live voice mode (needs a Gemini key). */
+    voiceEnabled: z.boolean().default(true),
+    /** Gemini Live model for realtime voice. Editable — preview ids churn. */
+    liveModel: z.string().default("gemini-3.1-flash-live-preview"),
+    /** Prebuilt Live voice (e.g. Puck, Charon, Kore, Fenrir, Aoede). */
+    voiceName: z.string().default("Puck"),
+    /** Spoken language for the voice interview, BCP-47 (e.g. "es-ES", "fr-FR",
+     *  "de-DE", "ja-JP"). Empty = English. The Live API speaks this language. */
+    voiceLanguage: z.string().default(""),
+    /** Optional model id for the TEXT interview brain. Empty → models.default. */
+    textModel: z.string().default(""),
   }),
   projects: z.array(projectSchema),
 });
@@ -152,12 +174,21 @@ export const DEFAULT_CONFIG: TwinfolioConfig = {
       "This demo runs on the owner's own AI budget, which is spent for today. Please check back tomorrow.",
   },
   rag: {
-    backend: "filesearch",
+    backend: "local",
     storeName: "",
-    retrievalModel: "gemini-2.5-flash",
+    retrievalModel: "gemini-flash-lite-latest",
+    embeddingModel: "gemini-embedding-001",
     topK: 8,
     contentDir: "content",
     seedText: "",
+  },
+  interview: {
+    enabled: true,
+    voiceEnabled: true,
+    liveModel: "gemini-3.1-flash-live-preview",
+    voiceName: "Puck",
+    voiceLanguage: "",
+    textModel: "",
   },
   projects: [],
 };

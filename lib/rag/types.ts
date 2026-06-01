@@ -27,3 +27,28 @@ export function resolveGeminiApiKey(): string | undefined {
     undefined
   );
 }
+
+/**
+ * MIME type for a corpus file, by extension. REQUIRED on every
+ * `uploadToFileSearchStore` call: the SDK cannot infer the type for `.md`/`.mdx`
+ * and THROWS ("Can not determine mimeType") otherwise — which silently leaves
+ * the File Search store empty. Always pass this in the upload config.
+ */
+export function mimeTypeForPath(path: string): string {
+  const dot = path.lastIndexOf(".");
+  const ext = dot >= 0 ? path.slice(dot).toLowerCase() : "";
+  switch (ext) {
+    case ".md":
+    case ".mdx":
+    case ".markdown":
+      return "text/markdown";
+    case ".pdf":
+      return "application/pdf";
+    case ".html":
+    case ".htm":
+      return "text/html";
+    case ".txt":
+    default:
+      return "text/plain";
+  }
+}

@@ -1,5 +1,6 @@
 import type { TwinfolioConfig } from "@/lib/config/schema";
 import type { ThemePayload } from "@/lib/theme/schema";
+import type { InterviewMode } from "@/lib/interview/types";
 
 export type ServerFlags = {
   hasGemini: boolean; // a Gemini key is set (resolveGeminiApiKey())
@@ -19,6 +20,8 @@ export type StepProps = {
    *  name + role) never overwrites a touched field. */
   touched: ReadonlySet<string>;
   markTouched: (key: string) => void;
+  /** Launch the in-place interview overlay (kept inside the onboarding chrome). */
+  startInterview: (mode: InterviewMode) => void;
 };
 
 export type StepId = "identity" | "brand" | "corpus" | "models" | "usage" | "review";

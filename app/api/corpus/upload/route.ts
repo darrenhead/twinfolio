@@ -6,6 +6,8 @@ import { isAdminRequest } from "@/lib/auth/admin";
 import { isSameOrigin } from "@/lib/auth/same-origin";
 import { config } from "@/lib/config";
 import { canWriteEnv } from "@/lib/keys/env-file";
+import { blobEnabled } from "@/lib/rag/vectors-file";
+import { writeCorpusFile } from "@/lib/rag/corpus-store";
 
 // Writes uploaded corpus files to content/ — server-only, dev-only.
 export const runtime = "nodejs";
@@ -50,12 +52,12 @@ export async function POST(req: Request) {
   if (!isSameOrigin(req)) {
     return NextResponse.json({ error: "bad_origin" }, { status: 403 });
   }
-  if (!canWriteEnv()) {
+  if (!canWriteEnv() && !blobEnabled()) {
     return NextResponse.json(
       {
         error: "read_only",
         message:
-          "Uploads are a local-dev convenience. In production, add files to your content/ folder in the repo and redeploy.",
+          "Uploads need a writable corpus. Add Vercel Blob (set BLOB_READ_WRITE_TOKEN) to upload in production, or add files to content/ in the repo and redeploy.",
       },
       { status: 400 },
     );
@@ -86,8 +88,10 @@ export async function POST(req: Request) {
   }
 
   const contentDir = resolve(process.cwd(), config.rag.contentDir);
+  // Prod with Blob → write to Blob (text only); dev → the content dir.
+  const useBlob = !canWriteEnv() && blobEnabled();
   try {
-    mkdirSync(contentDir, { recursive: true });
+    if (!useBlob) mkdirSync(contentDir, { recursive: true });
     const written: string[] = [];
     const skipped: string[] = [];
     for (const file of files) {
@@ -101,9 +105,21 @@ export async function POST(req: Request) {
         skipped.push(file.name);
         continue;
       }
-      const safe = uniqueName(contentDir, sanitize(file.name));
-      writeFileSync(join(contentDir, safe), buf);
-      written.push(safe);
+      if (useBlob) {
+        // The Blob corpus is text-only (the local index reads text); a PDF
+        // would need File Search or committing to the repo.
+        if (ext === ".pdf") {
+          skipped.push(file.name);
+          continue;
+        }
+        const safe = sanitize(file.name);
+        await writeCorpusFile(safe, buf.toString("utf8"));
+        written.push(safe);
+      } else {
+        const safe = uniqueName(contentDir, sanitize(file.name));
+        writeFileSync(join(contentDir, safe), buf);
+        written.push(safe);
+      }
     }
     if (written.length === 0) {
       return NextResponse.json(

@@ -1,6 +1,7 @@
 import { config } from "@/lib/config";
 import type { RagBackend } from "@/lib/rag/types";
 import { FileSearchBackend } from "@/lib/rag/file-search";
+import { LocalVectorBackend } from "@/lib/rag/local-vector";
 import { NoneBackend } from "@/lib/rag/none";
 
 /**
@@ -9,6 +10,8 @@ import { NoneBackend } from "@/lib/rag/none";
  */
 export function getRagBackend(): RagBackend {
   switch (config.rag.backend) {
+    case "local":
+      return new LocalVectorBackend();
     case "filesearch":
       return new FileSearchBackend();
     case "none":

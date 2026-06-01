@@ -10,6 +10,11 @@ import { resolveGeminiApiKey, type RagBackend, type RagChunk } from "@/lib/rag/t
  * Degrade-safe: not `ready` without a key + store name, and any runtime error
  * is logged and swallowed (returns []), so chat never crashes on a RAG failure.
  */
+/** File Search retrieval runs a full generateContent under the hood, so a slow
+ *  or overloaded model would otherwise stall the whole chat turn. Cap it and
+ *  degrade to no-context (chat still answers, just from persona) on timeout. */
+const RETRIEVE_TIMEOUT_MS = 12_000;
+
 export class FileSearchBackend implements RagBackend {
   readonly ready: boolean = Boolean(resolveGeminiApiKey() && config.rag.storeName);
 
@@ -23,6 +28,9 @@ export class FileSearchBackend implements RagBackend {
         contents: query,
         config: {
           tools: [{ fileSearch: { fileSearchStoreNames: [config.rag.storeName] } }],
+          // Don't let a slow/overloaded retrieval model hang the chat.
+          abortSignal: AbortSignal.timeout(RETRIEVE_TIMEOUT_MS),
+          httpOptions: { timeout: RETRIEVE_TIMEOUT_MS },
         },
       });
 

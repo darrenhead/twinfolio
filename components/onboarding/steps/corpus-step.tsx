@@ -18,13 +18,15 @@ import { cn } from "@/lib/utils";
  * interview live behind disclosures so the step isn't a wall. Everything here is
  * optional — Next always works; you can ground your twin later from the admin.
  */
-export function CorpusStep({ draft, update, serverFlags }: StepProps) {
+export function CorpusStep({ draft, update, serverFlags, startInterview }: StepProps) {
   const router = useRouter();
   const { hasOpenRouter, hasGemini, storeName, contentFiles } = serverFlags;
   const storeProvisioned = storeName.trim().length > 0;
   // The interview PRODUCES corpus content, so it doesn't need a pre-provisioned
-  // store — only a Gemini key (it indexes its own output). Decoupled from index.
-  const canInterview = hasGemini;
+  // store. Text mode needs OpenRouter; voice mode needs Gemini — either one lets
+  // you start (the interview page offers whichever modes are available).
+  const canInterview = hasOpenRouter || hasGemini;
+  const canVoice = hasGemini;
   const seedText = draft.rag.seedText ?? "";
 
   const [provisioning, setProvisioning] = React.useState(false);
@@ -57,10 +59,12 @@ export function CorpusStep({ draft, update, serverFlags }: StepProps) {
     }
   }, [seedText, refresh]);
 
-  const startInterview = React.useCallback(() => {
-    // Open in a new tab so the half-filled wizard (in-memory draft) survives.
-    if (typeof window !== "undefined") window.open("/admin/corpus", "_blank", "noopener");
-  }, []);
+  const handleStartInterview = React.useCallback(() => {
+    // Launch in place — the interview takes over the main area and returns here
+    // when done, so the half-filled wizard draft survives. Prefer voice when a
+    // Gemini key is present, else go straight to text.
+    startInterview(canVoice ? "voice" : "text");
+  }, [startInterview, canVoice]);
 
   return (
     <div className="space-y-7">
@@ -91,16 +95,23 @@ export function CorpusStep({ draft, update, serverFlags }: StepProps) {
             <Badge variant="secondary">Recommended</Badge>
           </h3>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            It asks about your work and turns your answers into rich corpus entries — the most
-            context you can give it, in a few minutes. Opens in a new tab.
+            {canVoice
+              ? "A realtime voice chat (or type instead) — it asks about your work and turns your answers into rich corpus entries, right here in a few minutes."
+              : "It asks about your work and turns your answers into rich corpus entries — the most context you can give it, in a few minutes."}
           </p>
         </div>
-        <Button type="button" onClick={startInterview} disabled={!canInterview} className="w-fit">
+        <Button type="button" onClick={handleStartInterview} disabled={!canInterview} className="w-fit">
           <MessagesSquare className="size-4" aria-hidden />
           Start interview
         </Button>
         {!canInterview ? (
-          <p className="text-xs text-muted-foreground">Add a Gemini key above to enable it.</p>
+          <p className="text-xs text-muted-foreground">
+            Add an OpenRouter key (text) or a Gemini key (voice) above to enable it.
+          </p>
+        ) : !canVoice ? (
+          <p className="text-xs text-muted-foreground">
+            Text interview ready. Add a Gemini key above for realtime voice.
+          </p>
         ) : null}
       </section>
 

@@ -3,9 +3,10 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Database, FileText, Loader2, Trash2, Upload } from "lucide-react";
+import { Database, FilePlus2, FileText, Loader2, Pencil, Trash2, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { CorpusEditor, NEW_FILE } from "@/components/admin/corpus-editor";
 import { cn } from "@/lib/utils";
 
 type CorpusFile = { name: string; sizeKb: number };
@@ -30,6 +31,8 @@ export function CorpusFiles({
   const refresh = React.useCallback(() => router.refresh(), [router]);
   const [deleting, setDeleting] = React.useState<string | null>(null);
   const [provisioning, setProvisioning] = React.useState(false);
+  // null = editor closed · NEW_FILE = create · else the filename being viewed/edited.
+  const [target, setTarget] = React.useState<string | null>(null);
 
   const remove = React.useCallback(
     async (name: string) => {
@@ -84,37 +87,65 @@ export function CorpusFiles({
 
   return (
     <div className="space-y-4">
-      {canWrite ? <UploadZone onUploaded={refresh} /> : null}
+      {canWrite ? (
+        <div className="space-y-3">
+          <UploadZone onUploaded={refresh} />
+          <div className="flex items-center gap-2">
+            <Button type="button" variant="outline" size="sm" onClick={() => setTarget(NEW_FILE)}>
+              <FilePlus2 className="size-4" aria-hidden />
+              New file
+            </Button>
+            <span className="text-muted-foreground/80 text-xs">
+              Write a markdown note directly — no upload needed.
+            </span>
+          </div>
+        </div>
+      ) : null}
 
       {files.length === 0 ? (
         <p className="rounded-lg border border-dashed border-border bg-muted/30 px-4 py-6 text-center text-sm text-muted-foreground">
-          No corpus files yet. {canWrite ? "Drop one above" : "Add .md / .txt / .pdf to content/"} to give
-          your twin something to ground on.
+          No corpus files yet. {canWrite ? "Drop one above, or create a new file" : "Add .md / .txt / .pdf to content/"} to
+          give your twin something to ground on.
         </p>
       ) : (
         <ul className="divide-y divide-border rounded-lg border border-border">
           {files.map((f) => (
-            <li key={f.name} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
-              <span className="flex min-w-0 items-center gap-2">
+            <li key={f.name} className="flex items-center justify-between gap-3 pr-4 text-sm">
+              <button
+                type="button"
+                onClick={() => setTarget(f.name)}
+                className="group flex min-w-0 flex-1 items-center gap-2 py-2.5 pl-4 text-left transition-colors hover:text-foreground"
+                aria-label={`${canWrite ? "Edit" : "View"} ${f.name}`}
+              >
                 <FileText className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-                <span className="truncate font-mono">{f.name}</span>
-              </span>
+                <span className="truncate font-mono group-hover:underline">{f.name}</span>
+              </button>
               <span className="flex shrink-0 items-center gap-3">
                 <span className="tabular-nums text-muted-foreground">{f.sizeKb} KB</span>
                 {canWrite ? (
-                  <button
-                    type="button"
-                    onClick={() => remove(f.name)}
-                    disabled={deleting === f.name}
-                    aria-label={`Delete ${f.name}`}
-                    className="text-muted-foreground hover:text-destructive transition-colors disabled:opacity-50"
-                  >
-                    {deleting === f.name ? (
-                      <Loader2 className="size-4 animate-spin" aria-hidden />
-                    ) : (
-                      <Trash2 className="size-4" aria-hidden />
-                    )}
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setTarget(f.name)}
+                      aria-label={`Edit ${f.name}`}
+                      className="text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      <Pencil className="size-4" aria-hidden />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => remove(f.name)}
+                      disabled={deleting === f.name}
+                      aria-label={`Delete ${f.name}`}
+                      className="text-muted-foreground hover:text-destructive transition-colors disabled:opacity-50"
+                    >
+                      {deleting === f.name ? (
+                        <Loader2 className="size-4 animate-spin" aria-hidden />
+                      ) : (
+                        <Trash2 className="size-4" aria-hidden />
+                      )}
+                    </button>
+                  </>
                 ) : null}
               </span>
             </li>
@@ -148,6 +179,14 @@ export function CorpusFiles({
           Add a Gemini key (env) to index these into a File Search store.
         </p>
       ) : null}
+
+      <CorpusEditor
+        target={target}
+        onClose={() => setTarget(null)}
+        onSaved={refresh}
+        hasGemini={hasGemini}
+        canWrite={canWrite}
+      />
     </div>
   );
 }

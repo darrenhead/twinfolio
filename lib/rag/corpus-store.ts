@@ -1,0 +1,169 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// corpus-store.ts — where the corpus SOURCE files live (SERVER-ONLY).
+//
+// Mirrors the vectors store: Vercel Blob when configured (so new files added
+// from the deployed admin / interview persist + can be re-indexed with NO
+// redeploy), otherwise the filesystem content dir (dev + committed baseline).
+//
+// Blob files override bundled files of the same name, and the two are merged on
+// read — so a fresh deploy's committed corpus stays visible alongside anything
+// added live. Local backend = plain-text docs (File Search handles PDFs).
+// ─────────────────────────────────────────────────────────────────────────────
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+
+import { config } from "@/lib/config";
+import { blobEnabled } from "@/lib/rag/vectors-file";
+
+const CORPUS_BLOB_PREFIX = "twinfolio/content/";
+const SUPPORTED = /\.(md|mdx|txt)$/i;
+
+export type CorpusFile = { name: string; sizeKb: number };
+
+function contentDir(): string {
+  return resolve(process.cwd(), config.rag.contentDir);
+}
+
+function fsFiles(): { name: string; bytes: number }[] {
+  try {
+    return readdirSync(contentDir(), { withFileTypes: true })
+      .filter((e) => e.isFile() && SUPPORTED.test(e.name) && !e.name.startsWith("."))
+      .map((e) => {
+        let bytes = 0;
+        try {
+          bytes = statSync(join(contentDir(), e.name)).size;
+        } catch {
+          /* ignore */
+        }
+        return { name: e.name, bytes };
+      });
+  } catch {
+    return [];
+  }
+}
+
+/** List corpus files — bundled content/ merged with Blob (Blob wins by name). */
+export async function listCorpus(): Promise<CorpusFile[]> {
+  const sizes = new Map<string, number>();
+  for (const f of fsFiles()) sizes.set(f.name, f.bytes);
+
+  if (blobEnabled()) {
+    try {
+      const { list } = await import("@vercel/blob");
+      const { blobs } = await list({ prefix: CORPUS_BLOB_PREFIX });
+      for (const b of blobs) {
+        const name = b.pathname.slice(CORPUS_BLOB_PREFIX.length);
+        if (name && SUPPORTED.test(name)) sizes.set(name, b.size ?? 0);
+      }
+    } catch (err) {
+      console.error("[rag/corpus] Blob list failed:", err);
+    }
+  }
+
+  return [...sizes.entries()]
+    .map(([name, bytes]) => ({ name, sizeKb: Math.max(1, Math.round(bytes / 1024)) }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Read every corpus doc as { name, text }. Used by the local index builder. */
+export async function readCorpusDocs(): Promise<{ name: string; text: string }[]> {
+  const docs = new Map<string, string>();
+  for (const f of fsFiles()) {
+    try {
+      docs.set(f.name, readFileSync(join(contentDir(), f.name), "utf8"));
+    } catch {
+      /* ignore */
+    }
+  }
+  if (blobEnabled()) {
+    try {
+      const { list } = await import("@vercel/blob");
+      const { blobs } = await list({ prefix: CORPUS_BLOB_PREFIX });
+      for (const b of blobs) {
+        const name = b.pathname.slice(CORPUS_BLOB_PREFIX.length);
+        if (name && SUPPORTED.test(name)) {
+          const res = await fetch(b.url, { cache: "no-store" });
+          docs.set(name, await res.text());
+        }
+      }
+    } catch (err) {
+      console.error("[rag/corpus] Blob read failed:", err);
+    }
+  }
+  return [...docs.entries()].map(([name, text]) => ({ name, text }));
+}
+
+/**
+ * Read ONE corpus doc's text by name (Blob wins over the bundled file, same as
+ * the list/merge rule). Returns null if it doesn't exist. Text files only —
+ * PDFs aren't UTF-8 and shouldn't be routed here.
+ */
+export async function readCorpusFile(name: string): Promise<string | null> {
+  if (blobEnabled()) {
+    try {
+      const { list } = await import("@vercel/blob");
+      const { blobs } = await list({ prefix: CORPUS_BLOB_PREFIX + name, limit: 1 });
+      const b = blobs.find((x) => x.pathname === CORPUS_BLOB_PREFIX + name);
+      if (b) {
+        const res = await fetch(b.url, { cache: "no-store" });
+        if (res.ok) return await res.text();
+      }
+    } catch (err) {
+      console.error("[rag/corpus] Blob read-one failed:", err);
+    }
+  }
+  try {
+    const p = join(contentDir(), name);
+    if (existsSync(p)) return readFileSync(p, "utf8");
+  } catch {
+    /* ignore */
+  }
+  return null;
+}
+
+/** Whether a corpus file with this exact name already exists (FS or Blob). */
+export async function corpusFileExists(name: string): Promise<boolean> {
+  return (await listCorpus()).some((f) => f.name === name);
+}
+
+/** Write a corpus file — Blob when configured, else the content dir (dev). */
+export async function writeCorpusFile(name: string, text: string): Promise<void> {
+  if (blobEnabled()) {
+    const { put } = await import("@vercel/blob");
+    await put(CORPUS_BLOB_PREFIX + name, text, {
+      access: "public",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: "text/markdown",
+    });
+    return;
+  }
+  const dir = contentDir();
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, name), text, "utf8");
+}
+
+/** Remove a corpus file from Blob (if present) and the dev content dir. */
+export async function deleteCorpusFile(name: string): Promise<void> {
+  if (blobEnabled()) {
+    try {
+      const { list, del } = await import("@vercel/blob");
+      const { blobs } = await list({ prefix: CORPUS_BLOB_PREFIX + name, limit: 1 });
+      const b = blobs.find((x) => x.pathname === CORPUS_BLOB_PREFIX + name);
+      if (b) await del(b.url);
+    } catch (err) {
+      console.error("[rag/corpus] Blob delete failed:", err);
+    }
+  }
+  try {
+    const p = join(contentDir(), name);
+    if (existsSync(p)) unlinkSync(p);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Whether corpus files can be written here (Blob anywhere, or dev FS). */
+export function canWriteCorpus(): boolean {
+  return blobEnabled() || process.env.NODE_ENV === "development";
+}
