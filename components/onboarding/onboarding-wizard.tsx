@@ -72,15 +72,6 @@ const STEPS: StepDef[] = [
     Component: BrandStep,
   },
   {
-    id: "corpus",
-    label: "Corpus",
-    title: "Give it your story",
-    blurb: "Let your twin interview you — or paste / upload a few things. You can skip this.",
-    icon: FolderOpen,
-    preview: false,
-    Component: CorpusStep,
-  },
-  {
     id: "models",
     label: "Models",
     title: "Choose the brain",
@@ -97,6 +88,18 @@ const STEPS: StepDef[] = [
     icon: Gauge,
     preview: false,
     Component: UsageStep,
+  },
+  // Memory comes near the end: the interview is the longest, richest step and
+  // needs the brain (Models) already chosen — and Review follows it so the owner
+  // can test the result before publishing.
+  {
+    id: "corpus",
+    label: "Memory",
+    title: "Give it your story",
+    blurb: "Let your twin interview you — or paste / upload a few things. You can skip this.",
+    icon: FolderOpen,
+    preview: false,
+    Component: CorpusStep,
   },
   {
     id: "review",
