@@ -108,6 +108,36 @@ export function setEnvLocalKeys(updates: Record<string, string>): void {
   writeFileSync(ENV_LOCAL_PATH, body, "utf-8");
 }
 
+/**
+ * Remove the given keys from `.env.local`, preserving unrelated lines/comments.
+ * No-op if the file is missing. Only call when `canWriteEnv()` is true. Note:
+ * the running process.env keeps the value until `next dev` reloads .env.
+ */
+export function removeEnvLocalKeys(names: string[]): void {
+  const remove = new Set(names.filter((n) => n.trim().length > 0));
+  if (remove.size === 0 || !existsSync(ENV_LOCAL_PATH)) return;
+
+  let existing = "";
+  try {
+    existing = readFileSync(ENV_LOCAL_PATH, "utf-8");
+  } catch {
+    return;
+  }
+
+  const kept = existing.split(/\r?\n/).filter((line) => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) return true;
+    const withoutExport = trimmed.startsWith("export ") ? trimmed.slice(7).trim() : trimmed;
+    const eq = withoutExport.indexOf("=");
+    if (eq === -1) return true;
+    return !remove.has(withoutExport.slice(0, eq).trim());
+  });
+
+  let body = kept.join("\n").replace(/\n+$/, "");
+  if (body.length) body += "\n";
+  writeFileSync(ENV_LOCAL_PATH, body, "utf-8");
+}
+
 /** The error message shown when a write is attempted in production. */
 export const PROD_WRITE_REFUSAL =
   "In production, set OPENROUTER_API_KEY / GEMINI_API_KEY in your host's environment variables (e.g. Vercel project settings).";

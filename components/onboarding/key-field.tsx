@@ -49,6 +49,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
   const [show, setShow] = React.useState(false);
   const [test, setTest] = React.useState<TestState>({ kind: "idle" });
   const [saving, setSaving] = React.useState(false);
+  const [removing, setRemoving] = React.useState(false);
   const [saveError, setSaveError] = React.useState<string | null>(null);
 
   const trimmed = value.trim();
@@ -108,6 +109,30 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
     }
   }
 
+  async function handleDisconnect() {
+    if (removing) return;
+    setRemoving(true);
+    setSaveError(null);
+    try {
+      const res = await fetch("/api/keys", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ provider }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { note?: string; error?: string };
+      if (res.ok) {
+        toast(json.note || `${label} removed.`);
+        onSaved?.();
+      } else {
+        setSaveError(json.error || "Couldn't remove the key.");
+      }
+    } catch {
+      setSaveError("Couldn't reach the server. Try again.");
+    } finally {
+      setRemoving(false);
+    }
+  }
+
   const inputId = `key-${provider}`;
 
   return (
@@ -118,9 +143,19 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
           {hint ? <span className="ml-1 font-normal text-muted-foreground">· {hint}</span> : null}
         </Label>
         {present ? (
-          <span className="flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-            <Check className="size-3.5" aria-hidden />
-            Connected
+          <span className="flex items-center gap-2.5">
+            <span className="flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+              <Check className="size-3.5" aria-hidden />
+              Connected
+            </span>
+            <button
+              type="button"
+              onClick={handleDisconnect}
+              disabled={removing}
+              className="text-muted-foreground hover:text-destructive text-xs font-medium underline-offset-4 transition-colors hover:underline disabled:opacity-50"
+            >
+              {removing ? "Removing…" : "Disconnect"}
+            </button>
           </span>
         ) : null}
       </div>

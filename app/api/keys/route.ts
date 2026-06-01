@@ -2,7 +2,17 @@ import { NextResponse } from "next/server";
 
 import { isAdminRequest } from "@/lib/auth/admin";
 import { isSameOrigin } from "@/lib/auth/same-origin";
-import { canWriteEnv, setEnvLocalKeys, PROD_WRITE_REFUSAL } from "@/lib/keys/env-file";
+import {
+  canWriteEnv,
+  removeEnvLocalKeys,
+  setEnvLocalKeys,
+  PROD_WRITE_REFUSAL,
+} from "@/lib/keys/env-file";
+
+const ENV_BY_PROVIDER: Record<string, string> = {
+  openrouter: "OPENROUTER_API_KEY",
+  gemini: "GEMINI_API_KEY",
+};
 
 // Writes the filesystem + reads process.env — server-only.
 export const runtime = "nodejs";
@@ -62,5 +72,51 @@ export async function POST(req: Request) {
   return NextResponse.json({
     ok: true,
     note: "Saved to .env.local. A brief dev-server env reload may be needed before the key is live.",
+  });
+}
+
+/**
+ * DELETE /api/keys — revoke a saved provider key by removing it from
+ * `.env.local` (admin-gated, same-origin, dev-only). Body: { provider }.
+ * In production keys live in host env vars, so this refuses there.
+ */
+export async function DELETE(req: Request) {
+  if (!isAdminRequest(req)) {
+    return NextResponse.json({ error: "admin_locked" }, { status: 401 });
+  }
+  if (!isSameOrigin(req)) {
+    return NextResponse.json({ error: "bad_origin" }, { status: 403 });
+  }
+  if (!canWriteEnv()) {
+    return NextResponse.json(
+      { error: PROD_WRITE_REFUSAL, message: "Remove the key from your host's environment variables instead." },
+      { status: 400 },
+    );
+  }
+
+  let body: { provider?: string };
+  try {
+    body = (await req.json()) as { provider?: string };
+  } catch {
+    return NextResponse.json({ error: "invalid_json" }, { status: 400 });
+  }
+
+  const envName = ENV_BY_PROVIDER[body.provider ?? ""];
+  if (!envName) {
+    return NextResponse.json({ error: "unknown_provider" }, { status: 400 });
+  }
+
+  try {
+    removeEnvLocalKeys([envName]);
+  } catch (err) {
+    return NextResponse.json(
+      { error: "write_failed", message: err instanceof Error ? err.message : String(err) },
+      { status: 500 },
+    );
+  }
+
+  return NextResponse.json({
+    ok: true,
+    note: "Removed from .env.local. A brief dev-server env reload clears it from the running app.",
   });
 }

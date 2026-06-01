@@ -7,6 +7,7 @@ import { canWriteEnv } from "@/lib/keys/env-file";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CorpusFiles } from "@/components/admin/corpus-files";
+import { AdminKeys } from "@/components/admin/admin-keys";
 
 export const runtime = "nodejs";
 
@@ -35,6 +36,7 @@ function listCorpus(dir: string): CorpusFile[] {
 export default function CorpusPage() {
   const files = listCorpus(config.rag.contentDir);
   const hasGemini = Boolean(resolveGeminiApiKey());
+  const hasOpenRouter = Boolean(process.env.OPENROUTER_API_KEY);
   const storeName = config.rag.storeName.trim();
   const storeSet = storeName.length > 0;
   const ragEnabled = config.rag.backend === "filesearch";
@@ -65,18 +67,6 @@ export default function CorpusPage() {
             detail={`backend = "${config.rag.backend}" · retrieval model ${config.rag.retrievalModel} · topK ${config.rag.topK}`}
           />
           <StatusRow
-            ok={hasGemini}
-            okLabel="Set"
-            badLabel="Missing"
-            icon={<KeyRound className="h-4 w-4" />}
-            title="Gemini API key"
-            detail={
-              hasGemini
-                ? "A Gemini key is present in the environment."
-                : "Set GEMINI_API_KEY (or GOOGLE_API_KEY) to enable retrieval."
-            }
-          />
-          <StatusRow
             ok={storeSet}
             okLabel="Set"
             badLabel="Not provisioned"
@@ -88,6 +78,22 @@ export default function CorpusPage() {
                 : "Run provision-store, then set GEMINI_FILE_SEARCH_STORE_NAME to the printed value."
             }
           />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <KeyRound className="h-5 w-5 text-muted-foreground" />
+            API keys
+          </CardTitle>
+          <CardDescription>
+            Your twin talks via OpenRouter and remembers via Gemini File Search. Saved to .env.local
+            in dev (host env vars in production). Use Disconnect to revoke a key.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <AdminKeys hasOpenRouter={hasOpenRouter} hasGemini={hasGemini} />
         </CardContent>
       </Card>
 
