@@ -22,15 +22,36 @@ function firstNameOf(name: string): string {
  *  fields that actually DEPEND on name/role live here — heroSubtitle and
  *  composerPlaceholder are generic copy (seeded once at save), so deriving them
  *  per-keystroke would only clobber a pre-existing custom value for no gain. */
-const DERIVED_KEYS = ["headline", "greeting"] as const;
+const DERIVED_KEYS = [
+  "headline",
+  "greeting",
+  "shortBio",
+  "subheadline",
+  "positioning",
+] as const;
 type DerivedKey = (typeof DERIVED_KEYS)[number];
 
+/**
+ * Honest, no-AI defaults from name + role. We template the TONE (positioning),
+ * state the role (headline, a thin bio), and CLEAR things we can't honestly
+ * invent (the skills sub-line) — never fabricating specifics. Truly tailored
+ * copy comes later from AI (once a key exists) or the interview. Anything the
+ * owner edits in the advanced section is 'touched' and never overwritten.
+ */
 function derivedValues(name: string, role: string): Record<DerivedKey, string> {
   const first = firstNameOf(name);
   const who = first ? `${first}'s AI twin` : "an AI twin";
+  const r = role.trim();
   return {
-    headline: role.trim(),
+    headline: r,
     greeting: `Hi — I'm ${who}. Ask me about my work, how I think, or what I'm building.`,
+    shortBio: r ? `${r}. Ask me about my work, how I think, and what I'm building.` : "",
+    // A skills tagline can't be honestly inferred from a role — leave it for the
+    // owner (the demo's "Full-stack · Design Systems · AI" would be wrong here).
+    subheadline: "",
+    positioning: r
+      ? `Answer in the first person, warmly and concisely, like a thoughtful, experienced ${r}. Stay grounded in the retrieved context — never invent facts, titles, dates, or numbers. Lead with the outcome, then the how. If you don't know, say so and offer to connect.`
+      : `Answer in the first person, warmly and concisely. Stay grounded in the retrieved context — never invent facts, titles, dates, or numbers. Lead with the outcome, then the how. If you don't know, say so and offer to connect.`,
   };
 }
 
@@ -128,7 +149,7 @@ export function IdentityStep({ draft, update, touched, markTouched }: StepProps)
             label="Header sub-line"
             value={persona.subheadline}
             onChange={(v) => edit("subheadline", v)}
-            placeholder="GenUX · LLM Evals · Autoraters"
+            placeholder="A short tagline (optional)"
           />
         </div>
 

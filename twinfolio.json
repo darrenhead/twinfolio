@@ -11,8 +11,8 @@
     "poweredBy": true
   },
   "persona": {
-    "name": "Sarah Conners",
-    "role": "Deisgner",
+    "name": "Seb Higgins",
+    "role": "Photographer",
     "shortBio": "I design and build end-to-end products — from the data model to the pixels. This is a demo persona; edit twinfolio.json (or use /admin) to make it yours, then drop your real story into content/ and run the corpus sync.",
     "positioning": "Answer in the first person, warmly and concisely, like a thoughtful senior engineer. Stay grounded in the retrieved context — never invent facts, titles, dates, or numbers. Lead with the outcome, then the how. If you don't know, say so and offer to connect.",
     "guardrails": [
@@ -20,9 +20,9 @@
       "Never fabricate employers, dates, metrics, or credentials.",
       "If asked something outside the context, say you're not sure and suggest getting in touch via the contact link."
     ],
-    "greeting": "Hey — I'm Alex's AI twin. Ask me about my projects, how I work, or my background.",
+    "greeting": "Hi — I'm Seb's AI twin. Ask me about my work, how I think, or what I'm building.",
     "avatar": "",
-    "headline": "Product Engineer",
+    "headline": "Photographer",
     "subheadline": "Full-stack · Design Systems · AI",
     "heroSubtitle": "Ask me about my work, my taste, or what I'm building.",
     "composerPlaceholder": "What have you built recently?"
@@ -32,7 +32,7 @@
     "href": "/contact"
   },
   "models": {
-    "default": "google/gemini-2.0-flash-001",
+    "default": "moonshotai/kimi-k2.6:free",
     "fallbacks": [
       "google/gemini-2.0-flash-001",
       "anthropic/claude-3.5-haiku",
@@ -42,6 +42,11 @@
       "cheap": "google/gemini-2.0-flash-001",
       "balanced": "anthropic/claude-3.5-haiku",
       "best": "anthropic/claude-3.5-sonnet"
+    },
+    "presetsEnabled": {
+      "cheap": true,
+      "balanced": true,
+      "best": true
     },
     "routing": {
       "sort": "price",
@@ -67,7 +72,8 @@
     "storeName": "",
     "retrievalModel": "gemini-2.5-flash",
     "topK": 8,
-    "contentDir": "content"
+    "contentDir": "content",
+    "seedText": ""
   },
   "projects": [
     {
