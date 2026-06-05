@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, Eye, EyeOff, Loader2, X } from "lucide-react";
+import { Check, Eye, EyeOff, KeyRound, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -51,15 +51,25 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
   const [saving, setSaving] = React.useState(false);
   const [removing, setRemoving] = React.useState(false);
   const [saveError, setSaveError] = React.useState<string | null>(null);
+  // A connected key collapses to a "set" row; "Replace" opens the editor.
+  const [replacing, setReplacing] = React.useState(false);
 
   const trimmed = value.trim();
   const hasValue = trimmed.length > 0;
+  const editing = !present || replacing;
 
   // Any edit invalidates a prior test/save result.
   function handleChange(next: string) {
     setValue(next);
     if (test.kind !== "idle") setTest({ kind: "idle" });
     if (saveError) setSaveError(null);
+  }
+
+  function cancelReplace() {
+    setReplacing(false);
+    setValue("");
+    setTest({ kind: "idle" });
+    setSaveError(null);
   }
 
   async function handleTest() {
@@ -97,6 +107,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
         toast(json.note || `${label} saved.`);
         setValue("");
         setTest({ kind: "idle" });
+        setReplacing(false);
         onSaved?.();
       } else {
         // Includes the production-refusal message — surfaced inline.
@@ -160,73 +171,106 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
         ) : null}
       </div>
 
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="relative flex-1">
-          <input
-            id={inputId}
-            type={show ? "text" : "password"}
-            value={value}
-            onChange={(e) => handleChange(e.target.value)}
-            placeholder={present ? "Paste a new key to replace it" : PLACEHOLDER[provider]}
-            autoComplete="off"
-            spellCheck={false}
-            className={cn(fieldControlClass, "h-11 pl-3.5 pr-10 font-mono text-xs")}
-          />
-          <button
-            type="button"
-            onClick={() => setShow((s) => !s)}
-            className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            aria-label={show ? "Hide key" : "Show key"}
-          >
-            {show ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
-          </button>
-        </div>
+      {editing ? (
+        <>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div className="relative flex-1">
+              <input
+                id={inputId}
+                type={show ? "text" : "password"}
+                value={value}
+                onChange={(e) => handleChange(e.target.value)}
+                placeholder={present ? "Paste the replacement key" : PLACEHOLDER[provider]}
+                autoComplete="off"
+                spellCheck={false}
+                autoFocus={replacing}
+                className={cn(fieldControlClass, "h-11 pl-3.5 pr-10 font-mono text-xs")}
+              />
+              <button
+                type="button"
+                onClick={() => setShow((s) => !s)}
+                className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                aria-label={show ? "Hide key" : "Show key"}
+              >
+                {show ? (
+                  <EyeOff className="size-4" aria-hidden />
+                ) : (
+                  <Eye className="size-4" aria-hidden />
+                )}
+              </button>
+            </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={handleTest}
-            disabled={!hasValue || test.kind === "testing"}
-          >
-            {test.kind === "testing" ? (
-              <>
-                <Loader2 className="animate-spin" aria-hidden />
-                Testing
-              </>
-            ) : (
-              "Test"
-            )}
+            <div className="flex shrink-0 items-center gap-2">
+              {replacing ? (
+                <Button type="button" variant="ghost" onClick={cancelReplace}>
+                  Cancel
+                </Button>
+              ) : null}
+              <Button
+                type="button"
+                variant="outline"
+                onClick={handleTest}
+                disabled={!hasValue || test.kind === "testing"}
+              >
+                {test.kind === "testing" ? (
+                  <>
+                    <Loader2 className="animate-spin" aria-hidden />
+                    Testing
+                  </>
+                ) : (
+                  "Test"
+                )}
+              </Button>
+              <Button type="button" onClick={handleSave} disabled={!hasValue || saving}>
+                {saving ? (
+                  <>
+                    <Loader2 className="animate-spin" aria-hidden />
+                    Saving
+                  </>
+                ) : (
+                  "Save"
+                )}
+              </Button>
+            </div>
+          </div>
+
+          {/* Test result */}
+          {test.kind === "valid" ? (
+            <p className="text-primary flex items-center gap-1.5 text-xs font-medium">
+              <Check className="size-3.5" aria-hidden />
+              Valid
+            </p>
+          ) : null}
+          {test.kind === "error" ? (
+            <p className="text-destructive flex items-center gap-1.5 text-xs font-medium">
+              <X className="size-3.5" aria-hidden />
+              {test.message}
+            </p>
+          ) : null}
+        </>
+      ) : (
+        // Connected + not replacing — a clear "key is set" row, no empty input.
+        <div
+          className={cn(
+            fieldControlClass,
+            "flex h-11 items-center justify-between gap-3 pl-3.5 pr-2",
+          )}
+        >
+          <span className="text-muted-foreground flex items-center gap-2">
+            <KeyRound className="size-4 shrink-0" aria-hidden />
+            <span className="font-mono text-base leading-none tracking-[0.25em] select-none">
+              ••••••••
+            </span>
+            <span className="sr-only">A key is saved.</span>
+          </span>
+          <Button type="button" variant="outline" size="sm" onClick={() => setReplacing(true)}>
+            Replace
           </Button>
-          <Button type="button" onClick={handleSave} disabled={!hasValue || saving}>
-            {saving ? (
-              <>
-                <Loader2 className="animate-spin" aria-hidden />
-                Saving
-              </>
-            ) : (
-              "Save"
-            )}
-          </Button>
         </div>
-      </div>
+      )}
 
-      {/* Test result */}
-      {test.kind === "valid" ? (
-        <p className="flex items-center gap-1.5 text-xs font-medium text-primary">
-          <Check className="size-3.5" aria-hidden />
-          Valid
-        </p>
-      ) : null}
-      {test.kind === "error" ? (
-        <p className={cn("flex items-center gap-1.5 text-xs font-medium text-destructive")}>
-          <X className="size-3.5" aria-hidden />
-          {test.message}
-        </p>
-      ) : null}
-
-      {/* Save error (e.g. production refusal) */}
-      {saveError ? <p className="text-xs text-destructive">{saveError}</p> : null}
+      {/* Save / disconnect error (e.g. production refusal) — shown in either mode */}
+      {saveError ? <p className="text-destructive text-xs">{saveError}</p> : null}
     </div>
   );
 }

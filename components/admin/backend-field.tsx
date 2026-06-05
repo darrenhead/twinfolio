@@ -6,8 +6,13 @@ import { Check, Loader2 } from "lucide-react";
 import { useConfigEditor } from "@/app/admin/_lib";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { fieldControlClass } from "@/components/onboarding/fields";
-import { cn } from "@/lib/utils";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type Backend = "local" | "filesearch" | "none";
 
@@ -49,21 +54,24 @@ export function BackendField() {
     <div className="space-y-2">
       <Label htmlFor="rag-backend">Retrieval backend</Label>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <select
-          id="rag-backend"
+        <Select
           value={current}
-          onChange={(e) => {
-            setConfig({ ...config, rag: { ...config.rag, backend: e.target.value as Backend } });
+          onValueChange={(v) => {
+            setConfig({ ...config, rag: { ...config.rag, backend: v as Backend } });
             setDirty(true);
           }}
-          className={cn(fieldControlClass, "h-11 sm:max-w-xs")}
         >
-          {BACKENDS.map((b) => (
-            <option key={b.id} value={b.id}>
-              {b.label}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger id="rag-backend" className="h-11 w-full sm:max-w-xs">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {BACKENDS.map((b) => (
+              <SelectItem key={b.id} value={b.id}>
+                {b.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Button
           type="button"
           onClick={async () => {
