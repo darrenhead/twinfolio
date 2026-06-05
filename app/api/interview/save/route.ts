@@ -271,10 +271,31 @@ export async function POST(req: Request): Promise<NextResponse> {
       return NextResponse.json({ error: "transcript_too_large" }, { status: 413 });
     }
 
+    // Optional project scope (from `/interview?project=<slug>`): validate the
+    // client-supplied slug against config.projects. When valid, the save target
+    // is PRE-SET to that project and classification is skipped (the target is
+    // already known). An unknown/absent scope falls through to the classify path.
+    const scopedProject =
+      typeof body.projectScope?.slug === "string"
+        ? config.projects.find((p) => p.slug === body.projectScope?.slug)
+        : undefined;
+
     // Dry run: classify only (no distill, no write) so the review screen can
     // preselect where to save, list the projects, and surface optional identity
-    // updates (role/bio) for the owner to confirm.
+    // updates (role/bio) for the owner to confirm. A project-scoped interview
+    // skips classification — its target is known — but the client also skips the
+    // dry-run, so this is just defense-in-depth.
     if (body.dryRun) {
+      if (scopedProject) {
+        const projects = await readRouteProjects();
+        const plan: RoutePlan = {
+          ok: true,
+          suggestion: { kind: "project", slug: scopedProject.slug },
+          projects,
+          profileSuggestions: [],
+        };
+        return NextResponse.json(plan);
+      }
       const projects = await readRouteProjects();
       const [suggestion, profileSuggestions] = await Promise.all([
         classifyTarget(transcript, projects),
@@ -296,8 +317,12 @@ export async function POST(req: Request): Promise<NextResponse> {
     // Per-session topic — used for the archive name and the standalone fallback.
     const title = (body.title ?? "").trim() || titleFromMarkdown(newNotes);
 
-    // ── Resolve where this lands (review-screen choice; default profile) ─────
-    const target: RouteTarget = body.target ?? { kind: "profile" };
+    // ── Resolve where this lands ─────────────────────────────────────────────
+    // A valid project scope pins the target to that project (skipping classify);
+    // otherwise honor the review-screen choice (default profile).
+    const target: RouteTarget = scopedProject
+      ? { kind: "project", slug: scopedProject.slug }
+      : (body.target ?? { kind: "profile" });
     const projects = await readRouteProjects();
     let targetFile = PROFILE_FILENAME;
     let docLabel: string | undefined;

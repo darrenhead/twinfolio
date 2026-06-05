@@ -34,6 +34,7 @@ import {
   READ_URL_TOOL_NAME,
   type EphemeralTokenResponse,
   type LiveUsage,
+  type ProjectScope,
   type TranscriptEntry,
   type TranscriptRole,
 } from "@/lib/interview/types";
@@ -60,6 +61,9 @@ export type LiveSessionOptions = {
   onActivity?: (label: string | null) => void;
   /** BCP-47 spoken language for this session (e.g. "ja-JP"). Empty = English. */
   language?: string;
+  /** When set, the interview is scoped to one project — sent in the token
+   *  request body so the server tailors the Live system instruction to it. */
+  projectScope?: ProjectScope;
 };
 
 /** Endpoint that mints the ephemeral Live token (same-origin POST). */
@@ -370,7 +374,12 @@ export class LiveInterviewSession {
       method: "POST",
       credentials: "include",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ language: this.opts.language ?? "" }),
+      body: JSON.stringify({
+        language: this.opts.language ?? "",
+        // The server validates the slug against config.projects; we send it on
+        // every (re)connect so a resumed session keeps the same scope.
+        ...(this.opts.projectScope ? { projectScope: this.opts.projectScope } : {}),
+      }),
     });
 
     if (!res.ok) {

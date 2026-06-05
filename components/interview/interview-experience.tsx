@@ -13,6 +13,7 @@ import type {
   InterviewMode,
   InterviewPanelHandle,
   LiveUsage,
+  ProjectScope,
   TranscriptEntry,
 } from "@/lib/interview/types";
 
@@ -45,6 +46,7 @@ export function InterviewExperience({
   voiceLanguage,
   avatarUrl,
   defaultMode,
+  projectScope,
   variant = "standalone",
   onClose,
 }: {
@@ -57,6 +59,9 @@ export function InterviewExperience({
   /** Persona avatar (path or data URL) — animated on the orb while you speak. */
   avatarUrl?: string;
   defaultMode?: InterviewMode;
+  /** When set, the interview is scoped to one project: the interviewer prompt
+   *  focuses on it and the save target is pre-selected to it. */
+  projectScope?: ProjectScope;
   variant?: "standalone" | "embedded";
   onClose?: () => void;
 }) {
@@ -108,6 +113,7 @@ export function InterviewExperience({
           voiceEnabled={voiceEnabled}
           hasGemini={hasGemini}
           hasOpenRouter={hasOpenRouter}
+          projectScope={projectScope}
           onPick={pickMode}
         />
       ) : null}
@@ -119,6 +125,7 @@ export function InterviewExperience({
           liveModel={liveModel}
           voiceLanguage={voiceLanguage}
           avatarUrl={avatarUrl}
+          projectScope={projectScope}
           onExit={() => setPhase({ kind: "choose" })}
           onCanEndChange={setCanEnd}
           onEnd={({ transcript, usage, language }) =>
@@ -131,6 +138,7 @@ export function InterviewExperience({
         <TextPanel
           ref={panelRef}
           twinName={name}
+          projectScope={projectScope}
           onCanEndChange={setCanEnd}
           onEnd={({ transcript }) =>
             setPhase({ kind: "review", mode: "text", transcript, usage: null, language: "" })
@@ -148,6 +156,7 @@ export function InterviewExperience({
             twinName={name}
             hasGemini={hasGemini}
             language={phase.language}
+            projectScope={projectScope}
             onRestart={() => setPhase({ kind: "choose" })}
             onClose={leave}
           />
@@ -209,6 +218,7 @@ function ModeChooser({
   voiceEnabled,
   hasGemini,
   hasOpenRouter,
+  projectScope,
   onPick,
 }: {
   name: string;
@@ -216,6 +226,7 @@ function ModeChooser({
   voiceEnabled: boolean;
   hasGemini: boolean;
   hasOpenRouter: boolean;
+  projectScope?: ProjectScope;
   onPick: (mode: InterviewMode) => void;
 }) {
   const voiceReason = !voiceEnabled
@@ -227,10 +238,20 @@ function ModeChooser({
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-8 px-6 py-10">
       <div className="max-w-lg space-y-2 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">Let {name} interview you</h1>
+        {projectScope ? (
+          <p className="text-primary text-xs font-medium tracking-wide uppercase">
+            Project · {projectScope.name}
+          </p>
+        ) : null}
+        <h1 className="text-2xl font-semibold tracking-tight">
+          {projectScope
+            ? `Let ${name} interview you about ${projectScope.name}`
+            : `Let ${name} interview you`}
+        </h1>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          The fastest way to fill your twin&rsquo;s memory: answer a few questions about your work,
-          and your answers are distilled into corpus notes. Choose how you&rsquo;d like to talk.
+          {projectScope
+            ? `Answer a few questions about ${projectScope.name} — the problem, how you built it, the outcome — and your answers are distilled into the project’s notes. Choose how you’d like to talk.`
+            : "The fastest way to fill your twin’s memory: answer a few questions about your work, and your answers are distilled into corpus notes. Choose how you’d like to talk."}
         </p>
       </div>
 

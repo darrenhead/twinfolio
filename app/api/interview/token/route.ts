@@ -49,17 +49,31 @@ export async function POST(req: Request): Promise<NextResponse> {
   // Spoken language: a per-session override from the client (validated), else
   // config. Both BCP-47; empty → the model default (English).
   let requestedLanguage = "";
+  // Optional project scope (from `/interview?project=<slug>`); validated below.
+  let requestedScopeSlug = "";
   try {
-    const reqBody = (await req.json()) as { language?: string };
+    const reqBody = (await req.json()) as {
+      language?: string;
+      projectScope?: { slug?: string; name?: string };
+    };
     if (typeof reqBody?.language === "string") requestedLanguage = reqBody.language.trim();
+    if (typeof reqBody?.projectScope?.slug === "string") {
+      requestedScopeSlug = reqBody.projectScope.slug.trim();
+    }
   } catch {
     /* no/invalid body — fall back to config */
   }
   const candidate = requestedLanguage || config.interview.voiceLanguage?.trim() || "";
   const language = isValidLanguageCode(candidate) ? candidate : "";
+  // Validate the slug against config.projects and use the CONFIG name (never the
+  // client's) so the prompt label is always a trusted value. Unknown → unscoped.
+  const scopedProject = requestedScopeSlug
+    ? config.projects.find((p) => p.slug === requestedScopeSlug)
+    : undefined;
   const systemInstruction = buildInterviewerPrompt({
     spoken: true,
     languageName: languageNameForCode(language),
+    projectName: scopedProject?.name,
   });
   const expiresAt = new Date(Date.now() + TOKEN_TTL_MS).toISOString();
 

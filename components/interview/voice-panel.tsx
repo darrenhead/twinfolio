@@ -10,7 +10,12 @@ import { TranscriptView } from "@/components/interview/transcript-view";
 import { LanguageSelect } from "@/components/interview/language-select";
 import { LiveInterviewSession, type LiveSessionState } from "@/lib/interview/live-session";
 import { formatUsd, liveSessionCost } from "@/lib/interview/pricing";
-import type { InterviewPanelHandle, LiveUsage, TranscriptEntry } from "@/lib/interview/types";
+import type {
+  InterviewPanelHandle,
+  LiveUsage,
+  ProjectScope,
+  TranscriptEntry,
+} from "@/lib/interview/types";
 
 type VoicePanelProps = {
   twinName: string;
@@ -19,6 +24,9 @@ type VoicePanelProps = {
   voiceLanguage?: string;
   /** Persona avatar (path or data URL); shown on the orb while you speak. */
   avatarUrl?: string;
+  /** When set, the interview is scoped to one project — sent in the ephemeral
+   *  token request so the server tailors the Live system instruction to it. */
+  projectScope?: ProjectScope;
   onEnd: (payload: {
     transcript: TranscriptEntry[];
     usage: LiveUsage | null;
@@ -38,7 +46,7 @@ type VoicePanelProps = {
  */
 export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps>(
   function VoicePanel(
-    { twinName, liveModel, voiceLanguage, avatarUrl, onEnd, onExit, onCanEndChange },
+    { twinName, liveModel, voiceLanguage, avatarUrl, projectScope, onEnd, onExit, onCanEndChange },
     ref,
   ) {
     const sessionRef = React.useRef<LiveInterviewSession | null>(null);
@@ -123,10 +131,11 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
           setActivity(label);
         },
         language,
+        projectScope,
       });
       sessionRef.current = session;
       await session.start();
-    }, [language]);
+    }, [language, projectScope]);
 
     const toggleMute = React.useCallback(() => {
       setMuted((m) => {

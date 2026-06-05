@@ -25,6 +25,7 @@ import type {
   InterviewMode,
   LiveUsage,
   ProfileField,
+  ProjectScope,
   RoutePlan,
   RouteTarget,
   SaveResult,
@@ -45,6 +46,7 @@ export function CostSummary({
   twinName,
   hasGemini,
   language = "",
+  projectScope,
   onRestart,
   onClose,
 }: {
@@ -56,6 +58,9 @@ export function CostSummary({
   hasGemini: boolean;
   /** BCP-47 language the interview was conducted in (drives note language). */
   language?: string;
+  /** When set, the interview was scoped to one project — the save target is
+   *  pre-set to it and the classify dry-run is skipped (the target is known). */
+  projectScope?: ProjectScope;
   onRestart: () => void;
   onClose: () => void;
 }) {
@@ -64,9 +69,13 @@ export function CostSummary({
 
   // Routing: where these notes will be saved. The server classifies on mount
   // (suggest), and the owner can override here (confirm) before saving.
-  // `sel` is "profile" | `project:<slug>` | "new".
+  // `sel` is "profile" | `project:<slug>` | "new". A project-scoped interview
+  // pre-selects that project (and skips the classify dry-run below — the target
+  // is already known, so there's nothing to suggest).
   const [plan, setPlan] = React.useState<RoutePlan | null>(null);
-  const [sel, setSel] = React.useState<string>("profile");
+  const [sel, setSel] = React.useState<string>(
+    projectScope ? `project:${projectScope.slug}` : "profile",
+  );
   const [newName, setNewName] = React.useState("");
   const plannedRef = React.useRef(false);
   // Which suggested identity updates the owner has left enabled (default: all on
@@ -92,8 +101,10 @@ export function CostSummary({
 
   // Classify once on mount (suggest): ask the server where this belongs, then
   // preselect it. Cheap (no distill); failures just leave the default "profile".
+  // Skipped entirely when the interview was project-scoped — the target is
+  // already known, so there's nothing to classify or suggest.
   React.useEffect(() => {
-    if (!canSave || plannedRef.current) return;
+    if (projectScope || !canSave || plannedRef.current) return;
     plannedRef.current = true;
     let cancelled = false;
     (async () => {
@@ -120,17 +131,19 @@ export function CostSummary({
     return () => {
       cancelled = true;
     };
-  }, [canSave, transcript, mode, language]);
+  }, [projectScope, canSave, transcript, mode, language]);
 
-  /** The destination the owner has chosen in the selector. */
+  /** The destination the owner has chosen in the selector. A project-scoped
+   *  interview always saves to that project — the selector is locked to it. */
   const selectedTarget = React.useCallback((): RouteTarget => {
+    if (projectScope) return { kind: "project", slug: projectScope.slug };
     if (sel === "new") {
       const name = newName.trim();
       return name ? { kind: "new-project", name } : { kind: "profile" };
     }
     if (sel.startsWith("project:")) return { kind: "project", slug: sel.slice("project:".length) };
     return { kind: "profile" };
-  }, [sel, newName]);
+  }, [projectScope, sel, newName]);
 
   const save = React.useCallback(async () => {
     // Fold the still-enabled identity suggestions into an applyProfile patch.
@@ -143,7 +156,16 @@ export function CostSummary({
       const res = await fetch("/api/interview/save", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ transcript, mode, language, target: selectedTarget(), applyProfile }),
+        body: JSON.stringify({
+          transcript,
+          mode,
+          language,
+          target: selectedTarget(),
+          applyProfile,
+          // When scoped, the server pre-sets the target to this project and
+          // skips classification (defense-in-depth — target is already scoped).
+          ...(projectScope ? { projectScope } : {}),
+        }),
       });
       const data = (await res.json().catch(() => null)) as SaveResult | null;
       if (!res.ok || !data?.ok) {
@@ -161,7 +183,7 @@ export function CostSummary({
     } finally {
       setSaving(false);
     }
-  }, [transcript, mode, language, selectedTarget, plan, approved]);
+  }, [transcript, mode, language, selectedTarget, plan, approved, projectScope]);
 
   const downloadTranscript = React.useCallback(() => {
     const md = transcriptToMarkdown(transcript, twinName);
@@ -280,8 +302,23 @@ export function CostSummary({
         </div>
       ) : null}
 
+      {/* Where to save. A project-scoped interview is locked to its project (the
+          scope was chosen up front); otherwise the twin suggests a target the
+          owner can override before saving. */}
+      {!result && canSave && projectScope ? (
+        <div className="border-border space-y-1 rounded-xl border p-4">
+          <p className="text-sm font-medium">Add this to</p>
+          <p className="text-muted-foreground text-sm">
+            Project · <span className="text-foreground font-medium">{projectScope.name}</span>
+          </p>
+          <p className="text-muted-foreground text-xs">
+            This interview was about {projectScope.name}, so it saves to that project.
+          </p>
+        </div>
+      ) : null}
+
       {/* Where to save — suggested by the twin, overridable before you save. */}
-      {!result && canSave ? (
+      {!result && canSave && !projectScope ? (
         <div className="border-border space-y-2 rounded-xl border p-4">
           <label htmlFor="save-target" className="text-sm font-medium">
             Add this to

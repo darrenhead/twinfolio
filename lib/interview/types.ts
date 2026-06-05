@@ -95,6 +95,15 @@ export type RouteTarget =
 /** A project the interview could be routed to (for the review-screen selector). */
 export type RouteProject = { slug: string; name: string };
 
+/**
+ * A project the interview is scoped to (from `/interview?project=<slug>`). When
+ * set, the interviewer prompt focuses on this one project and the save target is
+ * pre-selected to it (classification is skipped). Flows from the interview page
+ * → InterviewExperience → the panels → the token/turn/save routes. The slug is
+ * validated against config.projects before it reaches the prompt or the save.
+ */
+export type ProjectScope = { slug: string; name: string };
+
 /** Editable identity fields an interview can inform (the bridge to config). */
 export type ProfileField = "role" | "shortBio";
 
@@ -136,6 +145,11 @@ export type SaveRequest = {
   target?: RouteTarget;
   /** Approved identity updates to apply to config alongside the corpus save. */
   applyProfile?: { role?: string; shortBio?: string };
+  /** Pre-set project scope (from a project-scoped interview, e.g.
+   *  `/interview?project=<slug>`). When present and valid, the server pre-sets
+   *  the save target to that project and skips classification. Validated against
+   *  config.projects server-side; an unknown slug is ignored (classify path). */
+  projectScope?: { slug?: string; name?: string };
 };
 
 /** Response of `POST /api/interview/save` (distil → corpus → index). */

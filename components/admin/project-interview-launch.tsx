@@ -1,0 +1,41 @@
+import Link from "next/link";
+import { Mic } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+
+/**
+ * "Interview about this" launcher — a compact action button mounted per project
+ * row in the Projects editor. It links to the self-interview scoped to ONE
+ * project (`/interview?project=<slug>`), so the twin asks specifically about
+ * that project and the captured notes save straight into it.
+ *
+ * Standalone by design (B3 mounts it inline in the project row actions); it
+ * carries no project state of its own — just the slug to scope to and the name
+ * to label with. Navigation is a plain link (server-safe, no client state),
+ * matching the interview's `?mode=` link entry points.
+ */
+export function ProjectInterviewLaunch({
+  slug,
+  name,
+}: {
+  /** Project slug — becomes `?project=<slug>`. Validated server-side on the
+   *  interview page (an unknown slug just runs the interview unscoped). */
+  slug: string;
+  /** Project name — for the accessible label/tooltip. */
+  name: string;
+}) {
+  return (
+    <Button
+      asChild
+      type="button"
+      variant="outline"
+      size="sm"
+      title={`Interview about ${name}`}
+    >
+      <Link href={`/interview?project=${encodeURIComponent(slug)}`}>
+        <Mic className="size-3.5" aria-hidden />
+        Interview about this
+      </Link>
+    </Button>
+  );
+}

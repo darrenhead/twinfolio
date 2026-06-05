@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 export default async function InterviewPage({
   searchParams,
 }: {
-  searchParams: Promise<{ mode?: string }>;
+  searchParams: Promise<{ mode?: string; project?: string }>;
 }) {
   const cookieStore = await cookies();
   const unlocked = isAdminCookie(cookieStore.get(ADMIN_COOKIE_NAME)?.value);
@@ -58,6 +58,13 @@ export default async function InterviewPage({
   const mode: InterviewMode | undefined =
     sp.mode === "voice" ? "voice" : sp.mode === "text" ? "text" : undefined;
 
+  // Optional project scope: `?project=<slug>` narrows the interview to one
+  // project (tailored prompt + pre-set save target). Validate the slug against
+  // config.projects; an unknown slug is silently omitted so the interview just
+  // runs unscoped (graceful degrade — never a hard error).
+  const scoped = sp.project ? config.projects.find((p) => p.slug === sp.project) : undefined;
+  const projectScope = scoped ? { slug: scoped.slug, name: scoped.name } : undefined;
+
   return (
     <InterviewExperience
       name={config.persona.name}
@@ -68,6 +75,7 @@ export default async function InterviewPage({
       voiceLanguage={config.interview.voiceLanguage}
       avatarUrl={config.persona.avatar}
       defaultMode={mode}
+      projectScope={projectScope}
     />
   );
 }

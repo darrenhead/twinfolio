@@ -44,6 +44,9 @@ export const maxDuration = 60;
 interface TurnRequestBody {
   /** Full conversation so far, in AI SDK UIMessage form. */
   messages?: UIMessage[];
+  /** Optional project scope (from `/interview?project=<slug>`). The slug is
+   *  validated against config.projects below; an unknown slug is ignored. */
+  projectScope?: { slug?: string; name?: string };
 }
 
 /**
@@ -75,9 +78,18 @@ export async function POST(req: Request): Promise<Response> {
     return Response.json({ error: "too_many_messages" }, { status: 413 });
   }
 
+  // Optional project scope: validate the client-supplied slug against
+  // config.projects and use the CONFIG name (never the client's) in the prompt,
+  // so the prompt label is always a trusted value. Unknown slug → unscoped.
+  const scopedProject =
+    typeof body.projectScope?.slug === "string"
+      ? config.projects.find((p) => p.slug === body.projectScope?.slug)
+      : undefined;
+
   // The interviewer persona (text variant — `spoken:false` allows a short ack
-  // plus a single question per turn). Reads config.persona server-side.
-  const system = buildInterviewerPrompt({ spoken: false });
+  // plus a single question per turn). Reads config.persona server-side. When a
+  // valid project scope is present, the prompt focuses on that one project.
+  const system = buildInterviewerPrompt({ spoken: false, projectName: scopedProject?.name });
 
   // ── Real path: stream the next question from the model via OpenRouter ────────
   if (hasOpenRouter()) {

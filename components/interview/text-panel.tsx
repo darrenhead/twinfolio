@@ -6,7 +6,7 @@ import { DefaultChatTransport, type UIMessage } from "ai";
 
 import { ChatThread } from "@/components/chat/chat-thread";
 import { Composer } from "@/components/chat/composer";
-import type { InterviewPanelHandle, TranscriptEntry } from "@/lib/interview/types";
+import type { InterviewPanelHandle, ProjectScope, TranscriptEntry } from "@/lib/interview/types";
 
 /** Hidden seed message that prompts the twin to open the interview. Filtered
  *  out of the rendered thread and the saved transcript. */
@@ -14,6 +14,9 @@ const KICKOFF = "I'm ready — please introduce this briefly and ask your first 
 
 type TextPanelProps = {
   twinName: string;
+  /** When set, the interview is scoped to one project — passed in the turn
+   *  request body so the server tailors the interviewer prompt to it. */
+  projectScope?: ProjectScope;
   onEnd: (payload: { transcript: TranscriptEntry[] }) => void;
   /** Reports whether there's enough captured to end + review. */
   onCanEndChange?: (canEnd: boolean) => void;
@@ -29,16 +32,29 @@ type TextPanelProps = {
  * composer area is left exactly like the real chat with nothing extra.
  */
 export const TextPanel = React.forwardRef<InterviewPanelHandle, TextPanelProps>(
-  function TextPanel({ twinName, onEnd, onCanEndChange }, ref) {
+  function TextPanel({ twinName, projectScope, onEnd, onCanEndChange }, ref) {
     void twinName;
 
+    // The scope is fixed for the panel's lifetime (it comes from the page's
+    // searchParams), so threading it into every turn's body is correct — each
+    // POST carries the same scope alongside the messages. Mirrors the public
+    // chat surface's `prepareSendMessagesRequest` projectSlug pattern.
     const chat = React.useMemo(
       () =>
         new Chat<UIMessage>({
           messages: [],
-          transport: new DefaultChatTransport({ api: "/api/interview/turn" }),
+          transport: new DefaultChatTransport({
+            api: "/api/interview/turn",
+            prepareSendMessagesRequest: ({ messages: m, body }) => ({
+              body: {
+                ...body,
+                messages: m,
+                ...(projectScope ? { projectScope } : {}),
+              },
+            }),
+          }),
         }),
-      [],
+      [projectScope],
     );
 
     const { messages, sendMessage, status, stop } = useChat({ chat });
