@@ -64,7 +64,7 @@ export default function AdminDashboardPage() {
       label: "At least one project",
       done: hasProjects,
       hint: "Showcase work in your portfolio grid.",
-      href: "/admin/knowledge?tab=projects",
+      href: "/admin/knowledge/projects",
     },
     {
       label: "Theme customized",

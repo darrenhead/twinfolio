@@ -220,7 +220,7 @@ export function buildCorpusGraph(input: {
       kind: "project",
       href: linkedDoc
         ? `/admin/knowledge/${encodeURIComponent(projDoc)}`
-        : "/admin/knowledge?tab=projects",
+        : "/admin/knowledge/projects",
       meta: p.status,
       summary: p.description?.trim() || undefined,
     });

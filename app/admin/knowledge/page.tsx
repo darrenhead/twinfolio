@@ -7,23 +7,15 @@ import { listCorpus, readCorpusDocs, canWriteCorpus } from "@/lib/rag/corpus-sto
 import { buildCorpusGraph } from "@/lib/corpus/graph";
 import { CorpusGraph } from "@/components/admin/corpus-graph";
 import { CorpusTable } from "@/components/admin/corpus-table";
-import { KnowledgeTabs } from "@/components/admin/knowledge-tabs";
 
 export const runtime = "nodejs";
 
 /**
- * /admin/knowledge — everything the twin draws on, in two tabs: Documents (the
- * corpus: files, notes, interviews, + the twin map) and Projects (the portfolio
- * grid). Renamed from /admin/corpus; Projects moved here out of Identity.
+ * Knowledge → Documents tab: the corpus (files, notes, interviews) + the twin
+ * map. The "Knowledge" title and the Documents/Projects tab bar live in the
+ * shared layout (app/admin/knowledge/layout.tsx).
  */
-export default async function KnowledgePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ tab?: string }>;
-}) {
-  const { tab } = await searchParams;
-  const initialTab = tab === "projects" ? "projects" : "documents";
-
+export default async function KnowledgeDocumentsPage() {
   const [files, textDocs] = await Promise.all([listCorpus(), readCorpusDocs()]);
   const textByName = new Map(textDocs.map((d) => [d.name, d.text]));
   const canWrite = canWriteCorpus();
@@ -48,7 +40,7 @@ export default async function KnowledgePage({
   // Worth drawing once there's more than just the owner + a single thread.
   const showGraph = graph.nodes.length > 2;
 
-  const documents = (
+  return (
     <div className="space-y-8">
       {/* The twin map */}
       <section className="space-y-3">
@@ -92,7 +84,7 @@ export default async function KnowledgePage({
         <p className="text-muted-foreground/80 px-1 text-xs">
           Changed your data?{" "}
           <Link
-            href="/admin/settings"
+            href="/admin/settings/keys"
             className="text-foreground inline-flex items-center gap-1 underline-offset-2 hover:underline"
           >
             Re-index in Settings
@@ -101,20 +93,6 @@ export default async function KnowledgePage({
           to refresh your twin&rsquo;s memory. (The editor can also re-index for you on save.)
         </p>
       </section>
-    </div>
-  );
-
-  return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight">Knowledge</h1>
-        <p className="text-muted-foreground mt-1 text-sm">
-          Everything your twin draws on — the documents and notes it&rsquo;s grounded in, and the
-          projects shown in your portfolio.
-        </p>
-      </header>
-
-      <KnowledgeTabs documents={documents} initialTab={initialTab} />
     </div>
   );
 }
