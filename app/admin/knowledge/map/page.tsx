@@ -31,40 +31,33 @@ export default async function KnowledgeMapPage() {
   const showGraph = graph.nodes.length > 2;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <header className="border-border flex items-center justify-between gap-3 border-b px-4 py-3 md:px-6">
-        <div className="flex items-center gap-2">
-          <Sparkles className="text-primary size-4" aria-hidden />
-          <h1 className="text-sm font-semibold">Your twin, mapped</h1>
-          <span className="text-muted-foreground hidden text-xs sm:inline">
-            Drag to explore; click a node to open it.
-          </span>
-        </div>
-        <Link
-          href="/admin/knowledge"
-          className="text-muted-foreground hover:bg-accent hover:text-foreground inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-sm transition-colors"
-        >
-          <X className="size-4" aria-hidden />
-          Close
-        </Link>
-      </header>
+    // No header — the graph fills the entire content area for pure interaction.
+    // A single floating Close (top-left) is the only chrome; the graph's own
+    // zoom/reset controls sit top-right. The sidebar rail stays (admin-shell).
+    <div className="relative min-h-0 flex-1">
+      <Link
+        href="/admin/knowledge"
+        aria-label="Close map"
+        className="bg-background/80 text-muted-foreground hover:bg-accent hover:text-foreground absolute left-4 top-4 z-30 inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-2.5 text-sm shadow-sm backdrop-blur transition-colors"
+      >
+        <X className="size-4" aria-hidden />
+        Close
+      </Link>
 
-      <div className="min-h-0 flex-1 p-4 md:p-6">
-        {showGraph ? (
-          <CorpusGraph graph={graph} className="h-full rounded-xl md:h-full" />
-        ) : (
-          <div className="bg-muted/20 flex h-full flex-col items-center justify-center rounded-xl border border-dashed border-border px-6 text-center">
-            <Sparkles className="text-muted-foreground/50 size-8" aria-hidden />
-            <p className="text-foreground mt-3 text-sm font-medium">
-              Your map grows as you add memories
-            </p>
-            <p className="text-muted-foreground mt-1 max-w-sm text-sm">
-              Add a document or interview your twin, and the connections we learn about you will be
-              drawn here.
-            </p>
-          </div>
-        )}
-      </div>
+      {showGraph ? (
+        <CorpusGraph graph={graph} className="h-full md:h-full rounded-none border-0" />
+      ) : (
+        <div className="flex h-full flex-col items-center justify-center px-6 text-center">
+          <Sparkles className="text-muted-foreground/50 size-8" aria-hidden />
+          <p className="text-foreground mt-3 text-sm font-medium">
+            Your map grows as you add memories
+          </p>
+          <p className="text-muted-foreground mt-1 max-w-sm text-sm">
+            Add a document or interview your twin, and the connections we learn about you will be
+            drawn here.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

@@ -77,17 +77,23 @@ export function AdminShell({
   const pathname = usePathname()
   const fullBleed =
     pathname === "/admin/appearance/theme" || pathname === "/admin/knowledge/map"
+  // Chromeless: the twin map is a pure full-canvas interaction — drop the top
+  // header entirely (the sidebar rail still shows) so the graph owns the whole
+  // content area. It carries its own floating Close.
+  const chromeless = pathname === "/admin/knowledge/map"
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
       <AdminSidebar storeLabel={storeLabel} brand={brand} />
       <SidebarInset className="bg-transparent">
-        <AdminHeader
-          storeLabel={storeLabel}
-          hasToken={hasToken}
-          avatar={avatar}
-          ownerName={ownerName}
-        />
+        {chromeless ? null : (
+          <AdminHeader
+            storeLabel={storeLabel}
+            hasToken={hasToken}
+            avatar={avatar}
+            ownerName={ownerName}
+          />
+        )}
         {fullBleed ? (
           // Tall, self-scrolling child (Theme Studio): fill the remaining
           // viewport height below the header and let the page manage its own
