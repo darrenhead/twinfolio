@@ -43,6 +43,7 @@ export function InterviewExperience({
   voiceEnabled,
   liveModel,
   voiceLanguage,
+  avatarUrl,
   defaultMode,
   variant = "standalone",
   onClose,
@@ -53,6 +54,8 @@ export function InterviewExperience({
   voiceEnabled: boolean;
   liveModel: string;
   voiceLanguage?: string;
+  /** Persona avatar (path or data URL) — animated on the orb while you speak. */
+  avatarUrl?: string;
   defaultMode?: InterviewMode;
   variant?: "standalone" | "embedded";
   onClose?: () => void;
@@ -79,7 +82,9 @@ export function InterviewExperience({
     else if (typeof window !== "undefined") window.location.assign("/");
   }, [variant, onClose]);
 
-  const showEnd = phase.kind === "voice" || phase.kind === "text";
+  // Voice carries its own "End & review" beside the mic; only text leans on the
+  // header button (its surface is the chat composer, with no controls bar).
+  const showEnd = phase.kind === "text";
   const endButton = showEnd ? (
     <Button
       type="button"
@@ -113,6 +118,7 @@ export function InterviewExperience({
           twinName={name}
           liveModel={liveModel}
           voiceLanguage={voiceLanguage}
+          avatarUrl={avatarUrl}
           onExit={() => setPhase({ kind: "choose" })}
           onCanEndChange={setCanEnd}
           onEnd={({ transcript, usage, language }) =>

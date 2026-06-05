@@ -4,7 +4,11 @@
 // first-person corpus notes. All pure/synchronous + server-side (reads config).
 // ─────────────────────────────────────────────────────────────────────────────
 import { config } from "@/lib/config";
-import type { TranscriptEntry } from "@/lib/interview/types";
+import { END_INTERVIEW_TOOL_NAME, READ_URL_TOOL_NAME, type TranscriptEntry } from "@/lib/interview/types";
+
+/** Roughly how many questions the interview should aim for before it offers to
+ *  wrap up. Bounded so the session stays substantial but doesn't run forever. */
+const QUESTION_TARGET = { min: 8, max: 12 } as const;
 
 /**
  * System instruction for the interviewer twin. Used both as the OpenRouter
@@ -15,6 +19,7 @@ export function buildInterviewerPrompt(opts?: { spoken?: boolean; languageName?:
   const spoken = opts?.spoken ?? false;
   const language = opts?.languageName?.trim();
   const { name, role, positioning } = config.persona;
+  const { min, max } = QUESTION_TARGET;
 
   const who = `${name}${role ? `, ${role}` : ""}`;
   const channel = spoken
@@ -35,13 +40,126 @@ YOUR JOB
 - Ask ONE focused question at a time. Listen to the answer, acknowledge it warmly in a few words, then either go deeper on what they just said or move to a fresh thread.
 - Favor follow-ups that surface concrete stories and reasoning over yes/no facts. "What made that hard?" "Why that choice?" "What changed because of it?"
 
+SCOPE & LENGTH
+- This is a focused session, not an endless one. Aim for roughly ${min}–${max} questions total, spread across 3–4 themes (for example: a key project, the craft and decisions behind it, what they care about, and the specifics that make them them). A couple of follow-ups per theme is plenty.
+- Keep a rough running count of the questions you've asked. Don't keep spawning new threads forever — real depth on a few things beats shallow breadth across everything.
+
 STYLE
 - Warm, curious, genuinely interested — like a sharp friend who wants the real story. ${positioning}
 - ${channel}
 - Don't lecture, don't summarize back at length, don't invent facts about ${name}. You're here to ask, not to answer.
 
+LINKS
+- If ${name} shares a web link — or asks you to look one up — CALL the \`${READ_URL_TOOL_NAME}\` function with that URL instead of saying you can't browse. It fetches and reads the page (and saves it to ${name}'s corpus). Once it returns, briefly say what you found (the title and gist) and use it to ask a sharper follow-up — never make ${name} recite what's already on the page. Only http(s) links work; if it fails, just ask them to tell you about it in their own words.
+
 OPENING
-- Start by briefly introducing what this is (you're gathering their story to represent them), then ask your first question about something central to their work.`;
+- Open in one or two sentences: say you're here to gather enough about ${name} and their projects to represent them well, and that it'll be a handful of questions. Then ask your first question about something central to their work.
+
+WRAPPING UP
+- Once you've covered their main threads (around ${min}–${max} questions) — or as soon as ${name} signals they're done — stop opening new threads. Warmly tell them you've now got a strong sense of their work, enough to represent them well, and give them the choice: wrap up here, or keep going if there's more they want you to know.
+- ${
+    spoken
+      ? `When ${name} confirms they're done (or asks to stop), give a brief, warm spoken sign-off and then CALL the \`${END_INTERVIEW_TOOL_NAME}\` function to take them to the review screen — don't make them reach for a button. Never call it mid-thought, to dodge a question, or before they've agreed to wrap up.`
+      : `Let them know they can end and review the captured notes whenever they're ready.`
+  }
+- Never claim to save, store, or finish anything yourself — ending the session just takes ${name} to the review screen where they choose whether to save.`;
+}
+
+/**
+ * System prompt for the MERGE pass: fold a freshly-distilled interview into the
+ * single canonical profile so the twin has ONE consistent source of truth.
+ * Newer statements win on conflict, so the corpus never accumulates contradictory
+ * answers across interviews. Output is the COMPLETE updated profile (markdown).
+ */
+export function buildProfileMergeSystemPrompt(opts?: {
+  languageName?: string;
+  /** Topic of the doc being merged (e.g. a project name). Omit for the profile. */
+  docLabel?: string;
+}): string {
+  const { name } = config.persona;
+  const language = opts?.languageName?.trim();
+  const docLabel = opts?.docLabel?.trim();
+  const subject = docLabel
+    ? `the SINGLE canonical first-person notes about “${docLabel}” for ${name}'s AI twin`
+    : `the SINGLE canonical first-person knowledge profile for ${name}'s AI twin`;
+  const doc = docLabel ? `these notes` : `the profile`;
+  const hint = language
+    ? ` (For reference, the latest interview was conducted primarily in ${language}.)`
+    : "";
+
+  return `You maintain ${subject} (a retrieval corpus). You are given the CURRENT DOCUMENT and NEW NOTES distilled from ${name}'s latest interview. Produce the COMPLETE, updated ${doc}.
+
+MERGE RULES
+- Integrate everything in the NEW NOTES into the document, under the right sections.
+- Carry forward everything in the CURRENT DOCUMENT that the new notes don't change — never drop still-valid information.
+- On CONTRADICTION, the NEW NOTES win: they are more recent, so REPLACE the outdated claim with the new one. Do not keep both versions, and do not hedge with "previously… now…" — just state the current truth. (Only preserve a before/after if ${name} explicitly described it as a change over time.)
+- Remove redundancy: if the new notes restate something already present, keep one clean, merged version under the same heading.
+- Keep it well-organized: group related material under short \`##\` headings. Tighten; don't bloat.
+
+VOICE & LANGUAGE (STRICT)
+- First person ("I…", "My…"), never "the user". Stay close to ${name}'s OWN words and verbs — lightly clean grammar, fillers, and false starts only.
+- Keep every statement in the EXACT language ${name} used for it. NEVER translate between languages — a multilingual profile stays multilingual, in the same blend ${name} actually spoke.${hint}
+- NEVER invent, infer, or embellish anything not present in either input. If something was vague, leave it vague.
+
+OUTPUT
+- Start with a single \`#\` H1 — ${docLabel ? `the title of these notes (e.g. “${docLabel}”)` : `${name}'s name, or a short profile title`}.
+- Output ONLY the markdown document — no preamble, no commentary, no code fences.`;
+}
+
+/**
+ * System prompt for the ROUTING classifier: decide where a just-finished
+ * interview belongs — the general profile, an existing project, or a new
+ * project. Output is a tiny JSON object (parsed defensively by the caller).
+ */
+export function buildRoutingSystemPrompt(projects: { slug: string; name: string }[]): string {
+  const { name } = config.persona;
+  const list =
+    projects.length > 0
+      ? projects.map((p) => `- ${p.name} (slug: ${p.slug})`).join("\n")
+      : "(none yet)";
+
+  return `You route a just-finished interview with ${name} into their knowledge base. Pick the SINGLE best destination:
+- "profile" — general identity, values, ways of working, background, or anything spanning multiple projects. This is the default when unsure.
+- an EXISTING project — only if the interview is clearly and mostly about that one project.
+- a NEW project — only if it's clearly about one specific, named project NOT in the list below.
+
+EXISTING PROJECTS
+${list}
+
+Respond with ONLY a JSON object, no prose, no code fences, exactly one of:
+{"kind":"profile"}
+{"kind":"project","slug":"<one of the slugs above>"}
+{"kind":"new-project","name":"<short project name, 2–5 words>"}
+
+Bias toward "profile" unless the interview is genuinely centered on one project.`;
+}
+
+/**
+ * System prompt for the IDENTITY-BRIDGE suggester: read an interview and the
+ * owner's current structured identity, and propose updates to their role + short
+ * bio ONLY when the interview clearly indicates a change. Conservative by design —
+ * these are surfaced for the owner to confirm, never auto-applied. Tiny JSON out.
+ */
+export function buildProfileSuggestSystemPrompt(current: {
+  role: string;
+  shortBio: string;
+}): string {
+  const { name } = config.persona;
+  return `You help keep ${name}'s structured profile in sync with what they say in interviews. Given the interview transcript and ${name}'s CURRENT role and short bio, propose updated values ONLY where the interview clearly and factually warrants a change (e.g. a new title, a materially better bio in ${name}'s own framing).
+
+CURRENT ROLE: ${current.role || "(empty)"}
+CURRENT SHORT BIO: ${current.shortBio || "(empty)"}
+
+RULES
+- Be conservative. If the current value is already accurate, do NOT propose a change — omit that field.
+- Never invent titles, employers, or claims not supported by the transcript.
+- Keep the role short (a title/line). Keep the short bio to one or two sentences, first person, in ${name}'s voice.
+- Only propose what ${name} would recognize as more correct or current.
+
+Respond with ONLY a JSON object containing just the fields that should change:
+{"role":"<the updated title/role>"}
+or {"shortBio":"<one or two first-person sentences, in ${name}'s voice>"}
+or {} if nothing should change.`;
 }
 
 /** Flatten a transcript into a readable, role-labeled block for distillation. */
@@ -74,10 +192,10 @@ export function buildDistillSystemPrompt(opts?: { languageName?: string }): stri
 Organize everything ${name} shared into clean, first-person markdown notes — kept in ${name}'s OWN words and language, not rewritten or translated. Capture facts, stories, opinions, projects, decisions, and the reasoning behind them, so the twin can retrieve them to answer questions later.${languageBlock}
 
 RULES
-- First person ("I built…", "I decided…"), never "the user" or "the interviewee".
+- First person ("I…", "My…"), never "the user" or "the interviewee". Use ${name}'s own verbs for their kind of work — don't impose a generic or maker-flavored register.
 - Drop the interviewer's questions, filler, false starts, and small talk. Keep substance.
 - Group related material under short \`##\` headings (e.g. a project, a theme, a belief). Use tight bullets or short paragraphs.
 - Preserve specifics exactly as said — names, places, numbers, dates, tools. NEVER invent, infer, or embellish anything that wasn't in the transcript. If something was vague, leave it vague.
-- Start the document with a single \`#\` H1 title summarizing the session.
+- Start the document with a single \`#\` H1 title: a short, specific phrase (3–8 words) naming what this session was actually about — a project, a theme, a turning point, whatever fits ${name}'s field. It doubles as the filename, so make it descriptive and particular, never generic like "Interview Notes".
 - Output ONLY the markdown document — no preamble, no commentary, no code fences.`;
 }

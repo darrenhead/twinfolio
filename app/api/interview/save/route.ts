@@ -1,14 +1,20 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // POST /api/interview/save — distil an interview transcript into first-person
-// corpus notes, write that single file into the corpus, and index ONLY that new
-// file into the Gemini File Search store.
+// notes, then MERGE them into the single canonical profile (profile.md) so the
+// twin keeps one consistent source of truth, and re-index.
 //
-// Mirrors app/api/corpus/provision/route.ts: same poll helper (2s/5-min), the
-// same store reuse-vs-create logic, and the same dev-write-to-contentDir vs
-// prod-stage-to-tmpdir() pattern (prod fs is read-only, so we stage to tmp and
-// index THAT, returning the markdown so the client can commit it).
+// Why canonical (not one file per interview): separate per-interview files
+// accumulate CONTRADICTIONS — answer X today, Y next week, and retrieval can
+// surface either. Instead we reconcile each new interview into profile.md, with
+// newer statements winning on conflict (see lib/interview/distill mergeIntoProfile).
+// The raw per-session notes are archived to a NON-indexed dir so nothing is lost.
+//
+// Mirrors app/api/corpus/provision/route.ts: same poll helper (2s/5-min), store
+// reuse-vs-create logic, and dev-write-to-contentDir vs prod-stage-to-tmpdir()
+// pattern (prod fs is read-only, so we stage to tmp and index THAT, returning the
+// markdown so the client can commit it).
 // ─────────────────────────────────────────────────────────────────────────────
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, resolve, sep } from "node:path";
 import { NextResponse } from "next/server";
@@ -21,15 +27,35 @@ import {
 import { isAdminRequest } from "@/lib/auth/admin";
 import { isSameOrigin } from "@/lib/auth/same-origin";
 import { config } from "@/lib/config";
-import { distillTranscript } from "@/lib/interview/distill";
+import { getConfigStore } from "@/lib/config/get-store";
+import {
+  classifyTarget,
+  distillTranscript,
+  mergeIntoProfile,
+  suggestProfileUpdates,
+} from "@/lib/interview/distill";
+import { buildGlossary, normalizeProperNouns } from "@/lib/interview/glossary";
 import { isValidLanguageCode, languageNameForCode } from "@/lib/interview/languages";
 import { enrichmentCost } from "@/lib/interview/pricing";
-import type { SaveRequest, SaveResult } from "@/lib/interview/types";
+import type {
+  RoutePlan,
+  RouteProject,
+  RouteTarget,
+  SaveRequest,
+  SaveResult,
+} from "@/lib/interview/types";
 import { canWriteEnv, setEnvLocalKeys } from "@/lib/keys/env-file";
 import { mimeTypeForPath, resolveGeminiApiKey } from "@/lib/rag/types";
 import { buildLocalIndex } from "@/lib/rag/local-index";
 import { canWriteVectors } from "@/lib/rag/vectors-file";
-import { writeCorpusFile } from "@/lib/rag/corpus-store";
+import { corpusFileExists, readCorpusFile, writeCorpusFile } from "@/lib/rag/corpus-store";
+
+/** The single canonical first-person profile every interview merges into. */
+const PROFILE_FILENAME = "profile.md";
+
+/** Non-indexed dir (dotfile → skipped by the indexer + admin file list) where
+ *  raw per-session notes are kept, so merging never loses an individual session. */
+const ARCHIVE_DIR = ".interview-history";
 
 // Distil → write → index can run long (the upload op is polled). Keep parity
 // with the provision route's runtime budget.
@@ -62,20 +88,151 @@ async function waitForOperation(ai: GoogleGenAI, operation: UploadOperation): Pr
 }
 
 /**
- * Build a filesystem-safe, unique markdown filename from an optional title.
- * Slugs the title (or "interview") to `a-z0-9-`, appends a compact UTC timestamp
- * so concurrent/repeat saves never collide, and adds `.md`.
+ * Pull a plain-text title from the distilled markdown's first H1 ("# …"). The
+ * distil prompt always opens with one summarizing the session, so this yields a
+ * readable, descriptive name (e.g. "Building Twinfolio") instead of a timestamp.
+ * Returns "" when there's no usable heading.
  */
-function buildFilename(title?: string): string {
-  const base =
-    (title ?? "")
+function titleFromMarkdown(md: string): string {
+  for (const line of md.split("\n")) {
+    const m = /^#\s+(.+?)\s*$/.exec(line);
+    if (m) return m[1].replace(/[#*_`]/g, "").trim();
+  }
+  return "";
+}
+
+/** Slug a title to a filesystem-safe base (no extension); "interview" if empty. */
+function slugify(title: string): string {
+  return (
+    title
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "")
-      .slice(0, 64) || "interview";
-  // 2026-06-01T12:34:56.789Z → 20260601T123456789Z
-  const stamp = new Date().toISOString().replace(/[-:.]/g, "").replace(/Z$/, "Z");
-  return `${base}-${stamp}.md`;
+      .slice(0, 60)
+      .replace(/-+$/g, "") || "interview"
+  );
+}
+
+/**
+ * Choose a readable, UNIQUE `.md` filename from a title. Slugs the title, then
+ * disambiguates against existing corpus files with a numeric suffix — so a new
+ * interview never silently overwrites earlier notes (corpusFileExists merges the
+ * bundled content dir with Blob, so this is safe in dev and prod alike).
+ */
+async function chooseFilename(title: string): Promise<string> {
+  const slug = slugify(title);
+  let candidate = `${slug}.md`;
+  for (let n = 2; n < 1000 && (await corpusFileExists(candidate)); n += 1) {
+    candidate = `${slug}-${n}.md`;
+  }
+  return candidate;
+}
+
+/**
+ * Best-effort: keep the raw per-session distilled notes in a NON-indexed archive
+ * dir (a dotfile dir, so the indexer and admin file list both skip it) — so
+ * merging a session into the canonical profile never loses the original. Dev fs
+ * only; silently skipped on read-only / Blob hosts.
+ */
+function archiveSession(contentDir: string, title: string, notes: string): void {
+  try {
+    const dir = join(contentDir, ARCHIVE_DIR);
+    mkdirSync(dir, { recursive: true });
+    const slug = slugify(title);
+    let name = `${slug}.md`;
+    for (let n = 2; n < 1000 && existsSync(join(dir, name)); n += 1) name = `${slug}-${n}.md`;
+    writeFileSync(join(dir, name), notes, "utf8");
+  } catch (err) {
+    console.warn("[api/interview/save] session archive skipped:", err);
+  }
+}
+
+/**
+ * Delete every document in the store whose displayName matches — so re-uploading
+ * the canonical profile REPLACES it instead of leaving stale duplicates (File
+ * Search uploads are otherwise purely additive). Best-effort; logs and continues.
+ */
+async function deleteDocsByDisplayName(
+  ai: GoogleGenAI,
+  storeName: string,
+  displayName: string,
+): Promise<void> {
+  try {
+    const pager = await ai.fileSearchStores.documents.list({ parent: storeName });
+    for await (const doc of pager) {
+      if (doc.displayName === displayName && doc.name) {
+        try {
+          await ai.fileSearchStores.documents.delete({ name: doc.name });
+        } catch (err) {
+          console.warn("[api/interview/save] stale doc delete failed:", err);
+        }
+      }
+    }
+  } catch (err) {
+    console.warn("[api/interview/save] doc list for de-dup failed:", err);
+  }
+}
+
+/** Existing projects (slug + name) the interview can route to. Best-effort. */
+async function readRouteProjects(): Promise<RouteProject[]> {
+  try {
+    const cfg = await getConfigStore().readConfig();
+    return cfg.projects.map((p) => ({ slug: p.slug, name: p.name }));
+  } catch (err) {
+    console.warn("[api/interview/save] couldn't read projects:", err);
+    return [];
+  }
+}
+
+/** First prose sentence of the notes (skipping headings), for a project blurb. */
+function blurbFromNotes(notes: string): string {
+  for (const line of notes.split("\n")) {
+    const t = line.trim();
+    if (!t || t.startsWith("#")) continue;
+    return t.replace(/[*_`]/g, "").slice(0, 200);
+  }
+  return "";
+}
+
+/**
+ * Scaffold a config `projects[]` record for a brand-new project routed in from
+ * an interview, so it shows in the portfolio grid + Identity editor (its rich
+ * prose lives in `project-<slug>.md`). Best-effort and idempotent by slug; a
+ * failure (read-only host, GitHub mode without env) never blocks the corpus save.
+ */
+async function scaffoldProjectRecord(slug: string, name: string, notes: string): Promise<void> {
+  try {
+    const store = getConfigStore();
+    const cfg = await store.readConfig();
+    if (cfg.projects.some((p) => p.slug === slug)) return;
+    const description = blurbFromNotes(notes) || `${name} — captured from an interview.`;
+    await store.writeConfig({
+      ...cfg,
+      projects: [...cfg.projects, { slug, name, description, tags: [], status: "wip" as const }],
+    });
+  } catch (err) {
+    console.warn("[api/interview/save] project record scaffold skipped:", err);
+  }
+}
+
+/**
+ * Apply owner-approved identity updates (role / short bio) to config — the
+ * confirmed half of the suggest-and-confirm bridge. Best-effort; a failure never
+ * blocks the corpus save. Only non-empty patch fields are written.
+ */
+async function applyProfileUpdates(patch: { role?: string; shortBio?: string }): Promise<void> {
+  try {
+    const store = getConfigStore();
+    const cfg = await store.readConfig();
+    const persona = { ...cfg.persona };
+    if (typeof patch.role === "string" && patch.role.trim()) persona.role = patch.role.trim();
+    if (typeof patch.shortBio === "string" && patch.shortBio.trim()) {
+      persona.shortBio = patch.shortBio.trim();
+    }
+    await store.writeConfig({ ...cfg, persona });
+  } catch (err) {
+    console.warn("[api/interview/save] identity update skipped:", err);
+  }
 }
 
 /**
@@ -85,10 +242,13 @@ function buildFilename(title?: string): string {
  * Response: SaveResult { ok, file?, indexed?, storeName?, reused?, distilledChars?,
  *           enrichmentTokens?, enrichmentUsd?, markdown?, note?, error? }.
  *
- * Distils the transcript to first-person markdown, writes it (content dir in dev,
- * os.tmpdir() in prod), and indexes ONLY that one file into File Search. The
- * distilled markdown is always returned so the client can persist/commit it even
- * when indexing is skipped or the filesystem is read-only.
+ * Distils the transcript to first-person markdown, then merges it into the
+ * canonical profile.md (newer wins on conflict) — or seeds it on the first run —
+ * and re-indexes (local rebuild, or a de-duplicated File Search re-upload). The
+ * raw session is archived to a non-indexed dir, and the resulting profile markdown
+ * is always returned so the client can persist/commit it even when indexing is
+ * skipped or the filesystem is read-only. If the merge can't run, it falls back
+ * to a standalone descriptive file rather than risk clobbering the profile.
  */
 export async function POST(req: Request): Promise<NextResponse> {
   if (!isAdminRequest(req)) {
@@ -111,27 +271,121 @@ export async function POST(req: Request): Promise<NextResponse> {
       return NextResponse.json({ error: "transcript_too_large" }, { status: 413 });
     }
 
-    // Distil in the language the interview was conducted in (voice carries a
+    // Dry run: classify only (no distill, no write) so the review screen can
+    // preselect where to save, list the projects, and surface optional identity
+    // updates (role/bio) for the owner to confirm.
+    if (body.dryRun) {
+      const projects = await readRouteProjects();
+      const [suggestion, profileSuggestions] = await Promise.all([
+        classifyTarget(transcript, projects),
+        suggestProfileUpdates(transcript, {
+          role: config.persona.role,
+          shortBio: config.persona.shortBio,
+        }),
+      ]);
+      const plan: RoutePlan = { ok: true, suggestion, projects, profileSuggestions };
+      return NextResponse.json(plan);
+    }
+
+    // Distil this session in the language it was conducted in (voice carries a
     // BCP-47 code; text passes "" → the model keeps the transcript's language).
     const rawLang = typeof body.language === "string" ? body.language.trim() : "";
     const languageName = isValidLanguageCode(rawLang) ? languageNameForCode(rawLang) : "";
-    const { markdown } = await distillTranscript(transcript, { languageName });
-    const distilledChars = markdown.length;
+    const { markdown: newNotes } = await distillTranscript(transcript, { languageName });
+
+    // Per-session topic — used for the archive name and the standalone fallback.
+    const title = (body.title ?? "").trim() || titleFromMarkdown(newNotes);
+
+    // ── Resolve where this lands (review-screen choice; default profile) ─────
+    const target: RouteTarget = body.target ?? { kind: "profile" };
+    const projects = await readRouteProjects();
+    let targetFile = PROFILE_FILENAME;
+    let docLabel: string | undefined;
+    let newProject: { slug: string; name: string } | null = null;
+    if (target.kind === "project") {
+      const proj = projects.find((p) => p.slug === target.slug);
+      if (proj) {
+        targetFile = `project-${proj.slug}.md`;
+        docLabel = proj.name;
+      }
+      // Unknown slug → fall through to the profile (safe default).
+    } else if (target.kind === "new-project" && target.name.trim()) {
+      const name = target.name.trim();
+      const slug = slugify(name);
+      if (slug && slug !== "interview") {
+        targetFile = `project-${slug}.md`;
+        docLabel = name;
+        newProject = { slug, name };
+      }
+    }
+
+    // ── Reconcile into the target doc ────────────────────────────────────────
+    // If the doc exists, merge the new notes in (newer wins on conflict) so it
+    // never holds contradictory answers. If not, these notes seed it. If the
+    // merge can't run (no brain / error), fall back to a standalone descriptive
+    // file rather than clobber the existing doc.
+    const existingDoc = await readCorpusFile(targetFile);
+    let outFile = targetFile;
+    let outMarkdown = newNotes;
+    let merged = false;
+    if (existingDoc && existingDoc.trim().length > 0) {
+      const res = await mergeIntoProfile(existingDoc, newNotes, { languageName, docLabel });
+      if (res) {
+        outMarkdown = res.markdown;
+        merged = true;
+      } else {
+        outFile = await chooseFilename(title);
+      }
+    }
+
+    // Proper-noun fidelity: snap the owner's coined names back to the spelling in
+    // their config (e.g. a product "Autousers" the model split into "Auto Users")
+    // BEFORE these notes become the corpus. Deterministic, no model.
+    const glossary = buildGlossary({
+      ownerName: config.persona.name,
+      projects: config.projects.map((p) => ({ name: p.name, slug: p.slug, tags: p.tags ?? [] })),
+      corpus: existingDoc ?? "",
+    });
+    outMarkdown = normalizeProperNouns(outMarkdown, glossary);
+
+    const canonical = outFile === targetFile;
+
+    // New project routed in → scaffold its config record (best-effort) so it
+    // shows in the portfolio grid; its prose lives in project-<slug>.md.
+    if (newProject && canonical) {
+      await scaffoldProjectRecord(newProject.slug, newProject.name, newNotes);
+    }
+
+    // Owner-approved identity updates (role/bio) from the review screen.
+    if (body.applyProfile && (body.applyProfile.role || body.applyProfile.shortBio)) {
+      await applyProfileUpdates(body.applyProfile);
+    }
+
+    // Cost/usage reflect the doc we actually embed.
+    const distilledChars = outMarkdown.length;
     const cost = enrichmentCost(distilledChars);
 
-    const filename = buildFilename(body.title);
+    /** Human note describing what happened to the corpus, reused per backend. */
+    const where = docLabel ? `your “${docLabel}” notes` : "your profile";
+    const action = merged
+      ? `Updated ${where}`
+      : canonical
+        ? newProject
+          ? `Created ${where}`
+          : `Started ${where}`
+        : `Saved as ${outFile}`;
 
-    // ── Local backend: persist the distilled file to the corpus store (Vercel
-    //    Blob in prod → updatable with NO redeploy; content/ in dev) and rebuild
-    //    the index. No File Search store involved.
+    // ── Local backend: persist to the corpus store (Vercel Blob in prod →
+    //    updatable with NO redeploy; content/ in dev) and rebuild the index. No
+    //    File Search store involved.
     if (config.rag.backend === "local") {
       const base: SaveResult = {
         ok: true,
-        file: filename,
+        file: outFile,
         distilledChars,
         enrichmentTokens: cost.tokens,
         enrichmentUsd: cost.usd,
-        markdown,
+        markdown: outMarkdown,
       };
       if (!canWriteVectors()) {
         return NextResponse.json({
@@ -141,12 +395,16 @@ export async function POST(req: Request): Promise<NextResponse> {
         });
       }
       try {
-        await writeCorpusFile(filename, markdown);
+        await writeCorpusFile(outFile, outMarkdown);
+        // Keep the raw session (dev fs only) so the merge never loses it.
+        if (canWriteEnv()) {
+          archiveSession(resolve(process.cwd(), config.rag.contentDir), title, newNotes);
+        }
         const r = await buildLocalIndex();
         return NextResponse.json({
           ...base,
           indexed: true,
-          note: `Embedded into your local index — ${r.chunkCount} chunk${
+          note: `${action} — re-embedded ${r.chunkCount} chunk${
             r.chunkCount === 1 ? "" : "s"
           } total${r.where === "blob" ? " (Vercel Blob)" : ""}.`,
         });
@@ -170,18 +428,19 @@ export async function POST(req: Request): Promise<NextResponse> {
     if (writable) {
       const contentDir = resolve(process.cwd(), config.rag.contentDir);
       mkdirSync(contentDir, { recursive: true });
-      absPath = join(contentDir, filename);
-      // Defense-in-depth: buildFilename() already yields a safe single component,
-      // but never let the resolved path escape the content dir even if that changes.
+      absPath = join(contentDir, outFile);
+      // Defense-in-depth: outFile is already a safe single component, but never
+      // let the resolved path escape the content dir even if that changes.
       if (resolve(absPath) !== absPath || !resolve(absPath).startsWith(contentDir + sep)) {
         return NextResponse.json({ error: "bad_filename" }, { status: 400 });
       }
-      writeFileSync(absPath, markdown, "utf8");
+      writeFileSync(absPath, outMarkdown, "utf8");
+      archiveSession(contentDir, title, newNotes);
       relPathForResponse = relative(process.cwd(), absPath);
     } else {
-      absPath = join(tmpdir(), filename);
-      writeFileSync(absPath, markdown, "utf8");
-      relPathForResponse = filename;
+      absPath = join(tmpdir(), outFile);
+      writeFileSync(absPath, outMarkdown, "utf8");
+      relPathForResponse = outFile;
     }
 
     // No Gemini key → keep the distilled notes; just skip indexing.
@@ -194,14 +453,14 @@ export async function POST(req: Request): Promise<NextResponse> {
         distilledChars,
         enrichmentTokens: cost.tokens,
         enrichmentUsd: cost.usd,
-        markdown,
+        markdown: outMarkdown,
         note: "connect Gemini to index",
       };
       return NextResponse.json(result);
     }
 
-    // Index ONLY the new file into File Search. Wrapped so an indexing failure
-    // never loses the distilled markdown — we still return ok with indexed:false.
+    // Index into File Search. Wrapped so an indexing failure never loses the
+    // distilled markdown — we still return ok with indexed:false.
     try {
       const ai = new GoogleGenAI({ apiKey });
 
@@ -223,18 +482,23 @@ export async function POST(req: Request): Promise<NextResponse> {
         }
       }
 
+      // Canonical re-upload: drop the previous profile doc first so the store
+      // keeps ONE copy. File Search uploads are additive, so without this the
+      // profile would pile up duplicate, increasingly-stale versions.
+      if (canonical && reused) {
+        await deleteDocsByDisplayName(ai, storeName, outFile);
+      }
+
       const op = await ai.fileSearchStores.uploadToFileSearchStore({
         fileSearchStoreName: storeName,
         file: absPath,
-        config: { displayName: filename, mimeType: mimeTypeForPath(absPath) },
+        config: { displayName: outFile, mimeType: mimeTypeForPath(absPath) },
       });
       await waitForOperation(ai, op);
 
       const note = writable
-        ? reused
-          ? "Indexed into your existing store."
-          : "Created a store and indexed your interview notes."
-        : "Indexed, but the file won't persist in prod — commit the returned markdown.";
+        ? `${action} and indexed into your ${reused ? "existing " : "new "}store.`
+        : `${action}, but the file won't persist in prod — commit the returned markdown.`;
 
       const result: SaveResult = {
         ok: true,
@@ -245,7 +509,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         distilledChars,
         enrichmentTokens: cost.tokens,
         enrichmentUsd: cost.usd,
-        markdown,
+        markdown: outMarkdown,
         note,
       };
       return NextResponse.json(result);
@@ -258,7 +522,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         distilledChars,
         enrichmentTokens: cost.tokens,
         enrichmentUsd: cost.usd,
-        markdown,
+        markdown: outMarkdown,
         note: "Distilled and saved, but indexing failed — check the server logs and try saving again.",
       };
       return NextResponse.json(result);

@@ -28,12 +28,16 @@ import { GoogleGenAI, Modality } from "@google/genai";
 import type { LiveServerMessage, Session } from "@google/genai";
 
 import { MicCapture, AudioPlayer } from "@/lib/interview/audio";
-import type {
-  EphemeralTokenResponse,
-  LiveUsage,
-  TranscriptEntry,
-  TranscriptRole,
+import {
+  END_INTERVIEW_TOOL,
+  END_INTERVIEW_TOOL_NAME,
+  READ_URL_TOOL_NAME,
+  type EphemeralTokenResponse,
+  type LiveUsage,
+  type TranscriptEntry,
+  type TranscriptRole,
 } from "@/lib/interview/types";
+import { READ_URL_TOOL } from "@/lib/interview/live-tools";
 
 /** Connection lifecycle states surfaced to the UI. */
 export type LiveSessionState = "connecting" | "live" | "closed" | "error";
@@ -50,6 +54,10 @@ export type LiveSessionOptions = {
   onStateChange: (state: LiveSessionState) => void;
   /** A user-presentable error message. */
   onError: (message: string) => void;
+  /** The twin called the end_interview tool — the host should end + review. */
+  onEndRequested?: () => void;
+  /** Transient tool activity for the UI (e.g. "Reading example.com…"); null clears it. */
+  onActivity?: (label: string | null) => void;
   /** BCP-47 spoken language for this session (e.g. "ja-JP"). Empty = English. */
   language?: string;
 };
@@ -64,7 +72,7 @@ const MAX_RECONNECTS = 3;
  *  waits for the user (and you wait for it → silent standoff), and the idle Live
  *  session gets closed by the server. */
 const KICKOFF =
-  "Let's begin — please introduce this briefly, in one or two sentences, then ask your first question.";
+  "Let's begin. In one or two sentences, introduce this — that you're here to gather enough about me and my projects to represent me well, and that it'll be a handful of questions — then ask your first question.";
 
 /**
  * Orchestrates a single Gemini Live voice interview from the browser.
@@ -111,6 +119,16 @@ export class LiveInterviewSession {
   /** Current connection state. */
   getState(): LiveSessionState {
     return this.state;
+  }
+
+  /** User microphone amplitude (≈0..1 RMS) for the orb. 0 when muted/idle. */
+  inputLevel(): number {
+    return this.mic?.getLevel() ?? 0;
+  }
+
+  /** Twin playback amplitude (≈0..1 RMS) for the orb. 0 when silent. */
+  outputLevel(): number {
+    return this.player?.getLevel() ?? 0;
   }
 
   /**
@@ -273,6 +291,9 @@ export class LiveInterviewSession {
           voiceConfig: { prebuiltVoiceConfig: { voiceName: tokenRes.voiceName } },
           ...(tokenRes.language ? { languageCode: tokenRes.language } : {}),
         },
+        // Same tools the token declares — end_interview (wrap up) + read_url
+        // (fetch a shared link). Must match the token's constraints (locked shape).
+        tools: [END_INTERVIEW_TOOL, READ_URL_TOOL],
         // Mirror the token's locked constraints (the token caps the session).
         contextWindowCompression: { slidingWindow: {} },
         sessionResumption: resumeHandle ? { handle: resumeHandle } : {},
@@ -455,6 +476,72 @@ export class LiveInterviewSession {
     const usage = message.usageMetadata;
     if (usage) {
       this.opts.onUsage(usage as LiveUsage);
+    }
+
+    // 9. Tool calls: end_interview (the twin wraps up — its sign-off arrived in
+    //    earlier messages, so the transcript already has it) and read_url (fetch
+    //    a link the owner shared, then feed the result back so the twin can
+    //    confirm what it found and ask informed follow-ups).
+    const calls = message.toolCall?.functionCalls;
+    if (calls) {
+      for (const call of calls) {
+        if (call?.name === END_INTERVIEW_TOOL_NAME) {
+          this.opts.onEndRequested?.();
+        } else if (call?.name === READ_URL_TOOL_NAME) {
+          void this.handleReadUrl(call);
+        }
+      }
+    }
+  }
+
+  /**
+   * Fulfill a `read_url` tool call: fetch + save the page (server-side, SSRF-
+   * guarded), then send the title + excerpt back as the function response so the
+   * Live model can confirm what it read and continue. Surfaces a transient
+   * "Reading …" activity to the UI while the fetch is in flight.
+   */
+  private async handleReadUrl(call: { id?: string; name?: string; args?: Record<string, unknown> }): Promise<void> {
+    const url = typeof call.args?.url === "string" ? call.args.url.trim() : "";
+    let host = "the link";
+    try {
+      host = new URL(url).hostname;
+    } catch {
+      /* leave the generic label */
+    }
+    this.opts.onActivity?.(`Reading ${host}…`);
+
+    let response: Record<string, unknown>;
+    try {
+      const res = await fetch("/api/corpus/url", {
+        method: "POST",
+        credentials: "include",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ url }),
+      });
+      const data = (await res.json().catch(() => null)) as
+        | { name?: string; title?: string; excerpt?: string; message?: string; error?: string }
+        | null;
+      response = res.ok
+        ? {
+            ok: true,
+            title: data?.title ?? host,
+            summary: data?.excerpt ?? "",
+            savedToCorpus: true,
+            note: "The page was fetched and saved to the corpus. Briefly confirm what it is, then continue the interview.",
+          }
+        : { ok: false, error: data?.message ?? data?.error ?? "Couldn't read that URL." };
+    } catch {
+      response = { ok: false, error: "Couldn't reach that URL from the browser." };
+    } finally {
+      this.opts.onActivity?.(null);
+    }
+
+    try {
+      this.session?.sendToolResponse({
+        functionResponses: [{ id: call.id, name: call.name, response }],
+      });
+    } catch {
+      /* session closed mid-fetch — nothing to send to */
     }
   }
 

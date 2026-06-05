@@ -3,6 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   buildDistillSystemPrompt,
   buildInterviewerPrompt,
+  buildProfileMergeSystemPrompt,
+  buildProfileSuggestSystemPrompt,
+  buildRoutingSystemPrompt,
   transcriptToText,
 } from "@/lib/interview/prompts";
 import type { TranscriptEntry } from "@/lib/interview/types";
@@ -45,6 +48,62 @@ describe("buildInterviewerPrompt", () => {
     const typed = buildInterviewerPrompt({ spoken: false });
     expect(spoken).toMatch(/SPEAKING out loud/);
     expect(typed).not.toMatch(/SPEAKING out loud/);
+  });
+});
+
+describe("buildProfileMergeSystemPrompt", () => {
+  it("reconciles into one canonical profile with newer-wins on conflict", () => {
+    const p = buildProfileMergeSystemPrompt();
+    expect(p).toMatch(/canonical/i);
+    expect(p).toMatch(/NEW NOTES win/);
+    expect(p).toMatch(/REPLACE the outdated claim/i);
+    // single source of truth → one H1, never translate across languages
+    expect(p).toMatch(/single `#` H1/);
+    expect(p).toMatch(/never translate/i);
+  });
+
+  it("adds the language reference hint when given", () => {
+    const p = buildProfileMergeSystemPrompt({ languageName: "Japanese (日本語)" });
+    expect(p).toContain("Japanese (日本語)");
+  });
+});
+
+describe("buildRoutingSystemPrompt", () => {
+  it("lists projects and asks for a JSON destination, biased to profile", () => {
+    const p = buildRoutingSystemPrompt([{ slug: "twinfolio", name: "Twinfolio" }]);
+    expect(p).toContain("Twinfolio");
+    expect(p).toContain("slug: twinfolio");
+    expect(p).toMatch(/"kind":"profile"/);
+    expect(p).toMatch(/"kind":"project"/);
+    expect(p).toMatch(/"kind":"new-project"/);
+    expect(p).toMatch(/Bias toward "profile"/);
+  });
+
+  it("handles an empty project list", () => {
+    expect(buildRoutingSystemPrompt([])).toContain("(none yet)");
+  });
+});
+
+describe("buildProfileMergeSystemPrompt with a docLabel", () => {
+  it("frames the merge around the named doc instead of the profile", () => {
+    const p = buildProfileMergeSystemPrompt({ docLabel: "Twinfolio" });
+    expect(p).toContain("Twinfolio");
+    // newer-wins reconciliation still holds for a topic doc
+    expect(p).toMatch(/NEW NOTES win/);
+  });
+});
+
+describe("buildProfileSuggestSystemPrompt", () => {
+  it("shows current values, stays conservative, and asks for changed-fields JSON", () => {
+    const p = buildProfileSuggestSystemPrompt({
+      role: "UX Engineer",
+      shortBio: "I build things.",
+    });
+    expect(p).toContain("UX Engineer");
+    expect(p).toContain("I build things.");
+    expect(p).toMatch(/conservative/i);
+    expect(p).toMatch(/Never invent/i);
+    expect(p).toMatch(/\{"role"/);
   });
 });
 

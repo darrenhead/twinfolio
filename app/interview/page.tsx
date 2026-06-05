@@ -66,6 +66,7 @@ export default async function InterviewPage({
       voiceEnabled={config.interview.voiceEnabled}
       liveModel={config.interview.liveModel}
       voiceLanguage={config.interview.voiceLanguage}
+      avatarUrl={config.persona.avatar}
       defaultMode={mode}
     />
   );

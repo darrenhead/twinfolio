@@ -20,9 +20,13 @@ import {
   liveSessionCost,
   RATES_LAST_VERIFIED,
 } from "@/lib/interview/pricing";
+import { Switch } from "@/components/ui/switch";
 import type {
   InterviewMode,
   LiveUsage,
+  ProfileField,
+  RoutePlan,
+  RouteTarget,
   SaveResult,
   TranscriptEntry,
 } from "@/lib/interview/types";
@@ -58,6 +62,17 @@ export function CostSummary({
   const [saving, setSaving] = React.useState(false);
   const [result, setResult] = React.useState<SaveResult | null>(null);
 
+  // Routing: where these notes will be saved. The server classifies on mount
+  // (suggest), and the owner can override here (confirm) before saving.
+  // `sel` is "profile" | `project:<slug>` | "new".
+  const [plan, setPlan] = React.useState<RoutePlan | null>(null);
+  const [sel, setSel] = React.useState<string>("profile");
+  const [newName, setNewName] = React.useState("");
+  const plannedRef = React.useRef(false);
+  // Which suggested identity updates the owner has left enabled (default: all on
+  // — conservative suggestions the owner confirms by saving, or unchecks to veto).
+  const [approved, setApproved] = React.useState<ReadonlySet<ProfileField>>(() => new Set());
+
   const live = mode === "voice" ? liveSessionCost(usage, liveModel) : null;
 
   // Pre-save enrichment estimate from the raw transcript length. The distilled
@@ -75,35 +90,78 @@ export function CostSummary({
 
   const sessionTotal = (live?.totalUsd ?? 0) + enrichUsd;
 
+  // Classify once on mount (suggest): ask the server where this belongs, then
+  // preselect it. Cheap (no distill); failures just leave the default "profile".
+  React.useEffect(() => {
+    if (!canSave || plannedRef.current) return;
+    plannedRef.current = true;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/interview/save", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ transcript, mode, language, dryRun: true }),
+        });
+        const data = (await res.json().catch(() => null)) as RoutePlan | null;
+        if (cancelled || !data?.ok) return;
+        setPlan(data);
+        setApproved(new Set(data.profileSuggestions.map((x) => x.field)));
+        const s = data.suggestion;
+        if (s.kind === "project") setSel(`project:${s.slug}`);
+        else if (s.kind === "new-project") {
+          setSel("new");
+          setNewName(s.name);
+        } else setSel("profile");
+      } catch {
+        /* leave the default profile selection */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [canSave, transcript, mode, language]);
+
+  /** The destination the owner has chosen in the selector. */
+  const selectedTarget = React.useCallback((): RouteTarget => {
+    if (sel === "new") {
+      const name = newName.trim();
+      return name ? { kind: "new-project", name } : { kind: "profile" };
+    }
+    if (sel.startsWith("project:")) return { kind: "project", slug: sel.slice("project:".length) };
+    return { kind: "profile" };
+  }, [sel, newName]);
+
   const save = React.useCallback(async () => {
+    // Fold the still-enabled identity suggestions into an applyProfile patch.
+    const applyProfile: { role?: string; shortBio?: string } = {};
+    for (const s of plan?.profileSuggestions ?? []) {
+      if (approved.has(s.field)) applyProfile[s.field] = s.suggested;
+    }
     setSaving(true);
     try {
       const res = await fetch("/api/interview/save", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ transcript, mode, language } satisfies {
-          transcript: TranscriptEntry[];
-          mode: InterviewMode;
-          language: string;
-        }),
+        body: JSON.stringify({ transcript, mode, language, target: selectedTarget(), applyProfile }),
       });
       const data = (await res.json().catch(() => null)) as SaveResult | null;
       if (!res.ok || !data?.ok) {
-        toast.error(data?.error ?? "Couldn't save to your corpus.");
+        toast.error(data?.error ?? "Couldn't save to your twin's memory.");
         return;
       }
       setResult(data);
       toast.success(
         data.indexed
-          ? "Saved & indexed into your corpus."
-          : "Distilled and saved — connect Gemini to index it.",
+          ? "Saved to your twin's memory."
+          : "Saved — add a Gemini key so your twin can use it.",
       );
     } catch {
       toast.error("Network error — couldn't save.");
     } finally {
       setSaving(false);
     }
-  }, [transcript, mode, language]);
+  }, [transcript, mode, language, selectedTarget, plan, approved]);
 
   const downloadTranscript = React.useCallback(() => {
     const md = transcriptToMarkdown(transcript, twinName);
@@ -159,22 +217,22 @@ export function CostSummary({
 
         {/* Enrichment (both modes) */}
         <CostBlock
-          title="Saving to memory (embedding index)"
+          title="Saving to memory"
           total={enrichUsd}
           note={
             result
               ? indexed
-                ? "Actual, from the distilled notes."
-                : "Distilled but not indexed yet — no embedding charge."
-              : "Estimated from the transcript — the distilled notes are usually shorter."
+                ? "Actual cost, from your saved notes."
+                : "Saved, not added to memory yet — no charge."
+              : "Estimated from the conversation — usually a bit less once saved."
           }
           lines={[
             {
-              label: "Embed + index the distilled notes",
+              label: "Add your notes to memory",
               detail: `${enrichTokens.toLocaleString()} tokens · one-time`,
               usd: enrichUsd,
             },
-            { label: "Storage + every future query", detail: "free", usd: 0 },
+            { label: "Storage + every future question", detail: "free", usd: 0 },
           ]}
         />
 
@@ -201,15 +259,12 @@ export function CostSummary({
           )}
           <div className="min-w-0 space-y-1">
             <p className="font-medium">
-              {result.indexed ? "Added to your twin's memory" : "Distilled and saved"}
+              {result.indexed ? "Added to your twin's memory" : "Saved"}
             </p>
             <p className="text-muted-foreground break-words text-xs">
-              {result.file ? (
-                <>
-                  Wrote <code className="font-mono">{result.file}</code>.{" "}
-                </>
-              ) : null}
-              {result.note}
+              {result.indexed
+                ? "Your twin will draw on this in future conversations."
+                : result.note}
             </p>
             {result.markdown ? (
               <button
@@ -225,44 +280,156 @@ export function CostSummary({
         </div>
       ) : null}
 
-      {/* Actions */}
+      {/* Where to save — suggested by the twin, overridable before you save. */}
+      {!result && canSave ? (
+        <div className="border-border space-y-2 rounded-xl border p-4">
+          <label htmlFor="save-target" className="text-sm font-medium">
+            Add this to
+          </label>
+          <select
+            id="save-target"
+            value={sel}
+            onChange={(e) => setSel(e.target.value)}
+            disabled={saving}
+            className="border-input bg-background focus-visible:ring-ring/40 w-full rounded-lg border px-3 py-2 text-sm outline-none focus-visible:ring-2 disabled:opacity-60"
+          >
+            <option value="profile">My profile — general about-me</option>
+            {plan?.projects.map((p) => (
+              <option key={p.slug} value={`project:${p.slug}`}>
+                Project · {p.name}
+              </option>
+            ))}
+            <option value="new">+ New project…</option>
+          </select>
+          {sel === "new" ? (
+            <input
+              type="text"
+              value={newName}
+              onChange={(e) => setNewName(e.target.value)}
+              disabled={saving}
+              placeholder="Project name (e.g. Twinfolio)"
+              className="border-input bg-background focus-visible:ring-ring/40 w-full rounded-lg border px-3 py-2 text-sm outline-none focus-visible:ring-2 disabled:opacity-60"
+            />
+          ) : null}
+          <p className="text-muted-foreground text-xs">
+            {plan
+              ? "Suggested for you — change it if this was about something else."
+              : "Finding the best place for this…"}
+          </p>
+        </div>
+      ) : null}
+
+      {/* Optional identity updates the interview suggested — confirm or veto. */}
+      {!result && canSave && plan && plan.profileSuggestions.length > 0 ? (
+        <div className="border-border space-y-3 rounded-xl border p-4">
+          <div className="space-y-0.5">
+            <p className="text-sm font-medium">Update your profile?</p>
+            <p className="text-muted-foreground text-xs">
+              This interview suggests these identity changes. Leave on to apply when you save.
+            </p>
+          </div>
+          {plan.profileSuggestions.map((s) => (
+            <div key={s.field} className="flex items-start justify-between gap-3">
+              <div className="min-w-0 space-y-0.5 text-sm">
+                <p className="font-medium">{s.label}</p>
+                {s.current ? (
+                  <p className="text-muted-foreground text-xs">
+                    <span className="line-through">{s.current}</span> → {s.suggested}
+                  </p>
+                ) : (
+                  <p className="text-muted-foreground text-xs">{s.suggested}</p>
+                )}
+              </div>
+              <Switch
+                checked={approved.has(s.field)}
+                onCheckedChange={(on) =>
+                  setApproved((prev) => {
+                    const next = new Set(prev);
+                    if (on) next.add(s.field);
+                    else next.delete(s.field);
+                    return next;
+                  })
+                }
+                disabled={saving}
+                aria-label={`Apply ${s.label} update`}
+              />
+            </div>
+          ))}
+        </div>
+      ) : null}
+
+      {/* Actions. Before saving, the only ways out are Save or an explicit
+          Discard — so "start another" / "done" can never silently drop the
+          conversation. After saving, navigation is safe. */}
       <div className="flex flex-wrap items-center gap-3">
-        {canSave ? (
-          <Button type="button" onClick={save} disabled={saving}>
-            {saving ? (
-              <>
-                <Loader2 className="size-4 animate-spin" aria-hidden />
-                Distilling &amp; indexing…
-              </>
-            ) : (
-              <>
-                <Database className="size-4" aria-hidden />
-                Save to corpus
-              </>
-            )}
-          </Button>
-        ) : null}
-
-        <Button type="button" variant="outline" onClick={downloadTranscript}>
-          <Download className="size-4" aria-hidden />
-          Download transcript
-        </Button>
-
-        <Button type="button" variant="ghost" onClick={onRestart}>
-          <RotateCcw className="size-4" aria-hidden />
-          New interview
-        </Button>
-
-        <Button type="button" variant="ghost" onClick={onClose} className="ml-auto">
-          Done
-          <ArrowRight className="size-4" aria-hidden />
-        </Button>
+        {result ? (
+          <>
+            <Button type="button" variant="outline" onClick={onRestart}>
+              <RotateCcw className="size-4" aria-hidden />
+              Start another
+            </Button>
+            <Button type="button" variant="ghost" onClick={downloadTranscript}>
+              <Download className="size-4" aria-hidden />
+              Download transcript
+            </Button>
+            <Button type="button" onClick={onClose} className="ml-auto">
+              Done
+              <ArrowRight className="size-4" aria-hidden />
+            </Button>
+          </>
+        ) : canSave ? (
+          <>
+            <Button
+              type="button"
+              onClick={save}
+              disabled={saving || (sel === "new" && !newName.trim())}
+            >
+              {saving ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" aria-hidden />
+                  Saving…
+                </>
+              ) : (
+                <>
+                  <Database className="size-4" aria-hidden />
+                  Save to memory
+                </>
+              )}
+            </Button>
+            <Button type="button" variant="outline" onClick={downloadTranscript} disabled={saving}>
+              <Download className="size-4" aria-hidden />
+              Download transcript
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={onClose}
+              disabled={saving}
+              className="text-muted-foreground ml-auto"
+            >
+              Discard
+            </Button>
+          </>
+        ) : (
+          <>
+            {transcript.length > 0 ? (
+              <Button type="button" variant="outline" onClick={downloadTranscript}>
+                <Download className="size-4" aria-hidden />
+                Download transcript
+              </Button>
+            ) : null}
+            <Button type="button" variant="ghost" onClick={onClose} className="ml-auto">
+              Close
+              <ArrowRight className="size-4" aria-hidden />
+            </Button>
+          </>
+        )}
       </div>
 
       {!hasGemini && canSave ? (
         <p className="text-muted-foreground text-center text-xs">
-          Saving distils your transcript into notes. Connect a Gemini key to also index them into
-          File Search so your twin can recall them.
+          Saving turns this conversation into notes for your twin. Add a Gemini key so it can recall
+          them in chat too.
         </p>
       ) : null}
     </div>

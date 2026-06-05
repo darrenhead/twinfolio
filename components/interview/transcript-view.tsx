@@ -32,8 +32,12 @@ export function TranscriptView({
       {entries.map((e, i) => (
         <Line key={`${e.role}-${i}-${e.at}`} role={e.role} text={e.text} />
       ))}
-      {partialTwin ? <Line role="twin" text={partialTwin} ghost /> : null}
+      {/* Turn order during a live exchange: you speak, then the twin replies.
+          Your in-progress line can still be streaming (input transcription lags)
+          when the twin starts answering, so render "you" ABOVE "twin" — otherwise
+          the twin's reply appears above your most recent words. */}
       {partialYou ? <Line role="you" text={partialYou} ghost /> : null}
+      {partialTwin ? <Line role="twin" text={partialTwin} ghost /> : null}
     </div>
   );
 }

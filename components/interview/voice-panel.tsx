@@ -1,11 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeft, Mic, MicOff } from "lucide-react";
+import { ArrowLeft, Mic, MicOff, PhoneOff } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { VoiceOrb } from "@/components/interview/voice-orb";
+import { VoiceOrb, type OrbLevels } from "@/components/interview/voice-orb";
 import { TranscriptView } from "@/components/interview/transcript-view";
 import { LanguageSelect } from "@/components/interview/language-select";
 import { LiveInterviewSession, type LiveSessionState } from "@/lib/interview/live-session";
@@ -17,6 +17,8 @@ type VoicePanelProps = {
   liveModel: string;
   /** Configured default spoken language (BCP-47); the splash picker can override. */
   voiceLanguage?: string;
+  /** Persona avatar (path or data URL); shown on the orb while you speak. */
+  avatarUrl?: string;
   onEnd: (payload: {
     transcript: TranscriptEntry[];
     usage: LiveUsage | null;
@@ -35,8 +37,20 @@ type VoicePanelProps = {
  * header (the `end` imperative handle); the bottom bar carries only mute.
  */
 export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps>(
-  function VoicePanel({ twinName, liveModel, voiceLanguage, onEnd, onExit, onCanEndChange }, ref) {
+  function VoicePanel(
+    { twinName, liveModel, voiceLanguage, avatarUrl, onEnd, onExit, onCanEndChange },
+    ref,
+  ) {
     const sessionRef = React.useRef<LiveInterviewSession | null>(null);
+    // Stable sampler the orb polls each frame for the live speaking amplitudes.
+    // It reads sessionRef lazily, so it keeps working across session restarts.
+    const levelsRef = React.useRef<() => OrbLevels>(() => ({
+      input: sessionRef.current?.inputLevel() ?? 0,
+      output: sessionRef.current?.outputLevel() ?? 0,
+    }));
+    // Stable handle to the latest end() — wired in an effect below — so the live
+    // session's onEndRequested (twin ending the call) hits the current closure.
+    const endRef = React.useRef<() => void>(() => {});
     // Generation counter: each start() bumps it, and the unmount cleanup bumps it
     // too — so a stale session's late callbacks (after restart/reconnect/unmount)
     // bail instead of bleeding state into the current session. React 18 ignores
@@ -56,6 +70,8 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
     const [partialYou, setPartialYou] = React.useState("");
     const [usage, setUsage] = React.useState<LiveUsage | null>(null);
     const [error, setError] = React.useState<string | null>(null);
+    // Transient tool activity (e.g. the twin reading a link the owner shared).
+    const [activity, setActivity] = React.useState<string | null>(null);
 
     const scrollerRef = React.useRef<HTMLDivElement>(null);
     React.useEffect(() => {
@@ -64,6 +80,7 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
 
     const start = React.useCallback(async () => {
       setError(null);
+      setActivity(null);
       await sessionRef.current?.stop();
       const gen = ++genRef.current;
       const live = () => gen === genRef.current;
@@ -94,6 +111,17 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
           if (!live()) return;
           setError(m);
         },
+        onEndRequested: () => {
+          // The twin wrapped up and called end_interview — end + review, exactly
+          // as if the owner had tapped the button. endRef stays current across
+          // renders so this never fires a stale `end`.
+          if (!live()) return;
+          endRef.current();
+        },
+        onActivity: (label) => {
+          if (!live()) return;
+          setActivity(label);
+        },
         language,
       });
       sessionRef.current = session;
@@ -114,6 +142,12 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
       await sessionRef.current?.stop();
       onEnd({ transcript: entriesRef.current, usage: usageRef.current, language });
     }, [onEnd, language]);
+
+    // Keep endRef pointed at the latest end() so the session's onEndRequested
+    // (the twin ending the call itself) always invokes the current closure.
+    React.useEffect(() => {
+      endRef.current = () => void end();
+    }, [end]);
 
     React.useEffect(() => {
       return () => {
@@ -208,30 +242,37 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
     }
 
     // ── Live call ──────────────────────────────────────────────────────────────
+    // `min-h-0` is load-bearing: without it this flex item keeps its default
+    // `min-height: auto` and won't shrink below its content, so the inner
+    // scroller never overflows (no scroll, autoscroll is a no-op) and the
+    // wizard's `overflow-hidden` clips the transcript instead.
     return (
-      <div className="flex flex-1 flex-col">
+      <div className="flex min-h-0 flex-1 flex-col">
         {/* Orb + status header */}
-        <div className="flex flex-col items-center gap-3 pt-6 pb-4">
-          <VoiceOrb state={state} muted={muted} />
+        <div className="flex shrink-0 flex-col items-center gap-3 pt-6 pb-4">
+          <VoiceOrb state={state} muted={muted} levelsRef={levelsRef} avatarUrl={avatarUrl} />
           <div className="flex items-center gap-2 text-sm" role="status" aria-live="polite">
             <span
               className={cn(
                 "size-2 rounded-full",
-                state === "connecting" && "bg-amber-500 animate-pulse",
-                state === "live" && !muted && "bg-emerald-500",
-                state === "live" && muted && "bg-muted-foreground",
-                state === "closed" && "bg-muted-foreground",
+                activity && "bg-amber-500 animate-pulse",
+                !activity && state === "connecting" && "bg-amber-500 animate-pulse",
+                !activity && state === "live" && !muted && "bg-emerald-500",
+                !activity && state === "live" && muted && "bg-muted-foreground",
+                !activity && state === "closed" && "bg-muted-foreground",
               )}
               aria-hidden
             />
             <span className="text-muted-foreground">
-              {state === "connecting"
-                ? "Connecting…"
-                : state === "live"
-                  ? muted
-                    ? "Muted — tap the mic to resume"
-                    : `Listening — just talk to ${twinName}`
-                  : "Call ended"}
+              {activity
+                ? activity
+                : state === "connecting"
+                  ? "Connecting…"
+                  : state === "live"
+                    ? muted
+                      ? "Muted — tap the mic to resume"
+                      : `Listening — just talk to ${twinName}`
+                    : "Call ended"}
             </span>
           </div>
           {liveCost.totalUsd > 0 ? (
@@ -260,8 +301,8 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
           </div>
         </div>
 
-        {/* Controls — mute only; End & review lives in the header. */}
-        <div className="flex items-center justify-center px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        {/* Controls — mute mic + End & review, side by side. */}
+        <div className="flex shrink-0 items-center justify-center gap-3 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <Button
             type="button"
             variant={muted ? "default" : "outline"}
@@ -276,6 +317,16 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
             ) : (
               <Mic className="size-5" aria-hidden />
             )}
+          </Button>
+          <Button
+            type="button"
+            variant="destructive"
+            onClick={() => void end()}
+            disabled={!canEnd}
+            className="h-12 rounded-full"
+          >
+            <PhoneOff className="size-4" aria-hidden />
+            End &amp; review
           </Button>
         </div>
       </div>

@@ -6,7 +6,8 @@ import { isSameOrigin } from "@/lib/auth/same-origin";
 import { config } from "@/lib/config";
 import { buildInterviewerPrompt } from "@/lib/interview/prompts";
 import { isValidLanguageCode, languageNameForCode } from "@/lib/interview/languages";
-import type { EphemeralTokenResponse } from "@/lib/interview/types";
+import { END_INTERVIEW_TOOL, type EphemeralTokenResponse } from "@/lib/interview/types";
+import { READ_URL_TOOL } from "@/lib/interview/live-tools";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
 
 // Mints a short-lived Gemini Live ephemeral token — server-only so the real
@@ -81,6 +82,11 @@ export async function POST(req: Request): Promise<NextResponse> {
               ...(language ? { languageCode: language } : {}),
             },
             systemInstruction: { parts: [{ text: systemInstruction }] },
+            // Tools the twin can call: end_interview (wrap up after a sign-off)
+            // and read_url (fetch a link the owner shares). The browser's Live
+            // connect config declares the SAME tools (the token locks the
+            // session shape, so both sides must match).
+            tools: [END_INTERVIEW_TOOL, READ_URL_TOOL],
             // Sliding-window compression lifts the ~15-min audio-session cap so a
             // longer interview doesn't get truncated mid-conversation.
             contextWindowCompression: { slidingWindow: {} },
@@ -89,8 +95,15 @@ export async function POST(req: Request): Promise<NextResponse> {
             sessionResumption: {},
           },
         },
-        // Lock the constraints above — the browser can't widen them.
-        lockAdditionalFields: [],
+        // NOTE: do NOT pass `lockAdditionalFields: []` here. The empty-array
+        // ("lock only the set fields") path makes @google/genai generate an
+        // explicit field mask from the constraint config, and its generator
+        // walks arrays/objects naïvely — emitting invalid proto paths like
+        // `responseModalities.0` and `tools.0`, which the API rejects with
+        // "field_mask is invalid for BidiGenerateContentSetup" (regressed in a
+        // recent SDK bump). Omitting the field entirely keeps the same lock
+        // semantics ("lock all set fields") WITHOUT sending a field mask, so the
+        // browser still can't widen the constrained session.
       },
     });
 

@@ -36,6 +36,21 @@ function hasAudioContext(): boolean {
   );
 }
 
+/**
+ * Normalized RMS amplitude (≈0..1) from an analyser's time-domain data. Drives
+ * the voice orb's audio-reactive pulse. `buf` is reused across calls (one
+ * allocation per node) so this is cheap to poll every animation frame.
+ */
+export function rmsLevel(analyser: AnalyserNode, buf: Uint8Array<ArrayBuffer>): number {
+  analyser.getByteTimeDomainData(buf);
+  let sum = 0;
+  for (let i = 0; i < buf.length; i++) {
+    const v = (buf[i] - 128) / 128; // center the 0..255 byte range to [-1, 1]
+    sum += v * v;
+  }
+  return Math.sqrt(sum / buf.length);
+}
+
 /** Resolve the AudioContext constructor, including the Safari-prefixed variant. */
 function getAudioContextCtor(): typeof AudioContext {
   const w = window as unknown as {
@@ -99,6 +114,9 @@ export class MicCapture {
   private stream: MediaStream | null = null;
   private source: MediaStreamAudioSourceNode | null = null;
   private worklet: AudioWorkletNode | null = null;
+  // Side tap for amplitude visualization only (never reaches the model).
+  private analyser: AnalyserNode | null = null;
+  private levelBuf: Uint8Array<ArrayBuffer> | null = null;
   private muted = false;
   private started = false;
 
@@ -167,6 +185,15 @@ export class MicCapture {
       // worklet has no outputs, so connecting source -> worklet is enough; we do
       // NOT route to ctx.destination (that would echo the mic to the speakers).
       this.source.connect(this.worklet);
+
+      // A parallel analyser tap so the UI can read the speaking amplitude. It has
+      // no onward connection (analysers don't need to reach the destination), so
+      // it never feeds back to the mic stream or the speakers.
+      this.analyser = this.ctx.createAnalyser();
+      this.analyser.fftSize = 1024;
+      this.analyser.smoothingTimeConstant = 0.6;
+      this.levelBuf = new Uint8Array(this.analyser.fftSize);
+      this.source.connect(this.analyser);
     } catch (err) {
       // Roll back any partial setup so a retry starts clean.
       this.started = false;
@@ -196,6 +223,15 @@ export class MicCapture {
   }
 
   /**
+   * Current microphone amplitude as a normalized RMS level (≈0..1). 0 while
+   * muted or before capture starts. Cheap enough to poll every animation frame.
+   */
+  getLevel(): number {
+    if (this.muted || !this.analyser || !this.levelBuf) return 0;
+    return rmsLevel(this.analyser, this.levelBuf);
+  }
+
+  /**
    * Stop capturing and release all resources: disconnect nodes, stop tracks,
    * and close the AudioContext. Safe to call multiple times.
    */
@@ -205,6 +241,11 @@ export class MicCapture {
         this.worklet.port.onmessage = null;
         this.worklet.disconnect();
       }
+    } catch {
+      /* ignore */
+    }
+    try {
+      this.analyser?.disconnect();
     } catch {
       /* ignore */
     }
@@ -230,6 +271,8 @@ export class MicCapture {
 
     this.worklet = null;
     this.source = null;
+    this.analyser = null;
+    this.levelBuf = null;
     this.stream = null;
     this.ctx = null;
     this.muted = false;
@@ -254,6 +297,10 @@ export class AudioPlayer {
   private nextStartTime = 0;
   /** Currently-scheduled sources, tracked so clear() can stop them. */
   private readonly sources = new Set<AudioBufferSourceNode>();
+  // Amplitude tap on the output bus, for the orb's audio-reactive pulse. Every
+  // scheduled chunk routes through it on its way to the speakers.
+  private analyser: AnalyserNode | null = null;
+  private levelBuf: Uint8Array<ArrayBuffer> | null = null;
 
   /** Lazily create the playback AudioContext (browser only). */
   private ensureContext(): AudioContext {
@@ -264,8 +311,24 @@ export class AudioPlayer {
       const Ctor = getAudioContextCtor();
       this.ctx = new Ctor({ sampleRate: PLAYBACK_SAMPLE_RATE });
       this.nextStartTime = 0;
+      // Output bus: chunks → analyser → destination. The analyser sees the full
+      // mix so getLevel() reflects the twin's actual speaking amplitude.
+      this.analyser = this.ctx.createAnalyser();
+      this.analyser.fftSize = 1024;
+      this.analyser.smoothingTimeConstant = 0.6;
+      this.levelBuf = new Uint8Array(this.analyser.fftSize);
+      this.analyser.connect(this.ctx.destination);
     }
     return this.ctx;
+  }
+
+  /**
+   * Current playback amplitude as a normalized RMS level (≈0..1) — i.e. how
+   * loudly the twin is speaking right now. 0 when nothing is playing.
+   */
+  getLevel(): number {
+    if (!this.analyser || !this.levelBuf) return 0;
+    return rmsLevel(this.analyser, this.levelBuf);
   }
 
   /**
@@ -301,7 +364,8 @@ export class AudioPlayer {
 
     const source = ctx.createBufferSource();
     source.buffer = audioBuffer;
-    source.connect(ctx.destination);
+    // Route through the analyser bus (falls back to destination defensively).
+    source.connect(this.analyser ?? ctx.destination);
 
     const startAt = Math.max(ctx.currentTime, this.nextStartTime);
     source.start(startAt);
@@ -340,6 +404,11 @@ export class AudioPlayer {
   /** Flush and fully release the playback AudioContext. */
   async close(): Promise<void> {
     this.clear();
+    try {
+      this.analyser?.disconnect();
+    } catch {
+      /* ignore */
+    }
     if (this.ctx && this.ctx.state !== "closed") {
       try {
         await this.ctx.close();
@@ -348,6 +417,8 @@ export class AudioPlayer {
       }
     }
     this.ctx = null;
+    this.analyser = null;
+    this.levelBuf = null;
     this.nextStartTime = 0;
   }
 }

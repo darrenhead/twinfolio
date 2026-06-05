@@ -15,11 +15,14 @@
 //   Response:   a UIMessage stream (createUIMessageStreamResponse / toUIMessageStreamResponse)
 // ─────────────────────────────────────────────────────────────────────────────
 import { nanoid } from "nanoid";
+import { z } from "zod";
 import {
   convertToModelMessages,
   createUIMessageStream,
   createUIMessageStreamResponse,
+  stepCountIs,
   streamText,
+  tool,
   type UIMessage,
 } from "ai";
 import {
@@ -30,7 +33,9 @@ import {
 import { isAdminRequest } from "@/lib/auth/admin";
 import { isSameOrigin } from "@/lib/auth/same-origin";
 import { config } from "@/lib/config";
+import { importUrlToCorpus } from "@/lib/corpus/fetch-url";
 import { buildInterviewerPrompt } from "@/lib/interview/prompts";
+import { READ_URL_TOOL_NAME } from "@/lib/interview/types";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -76,11 +81,34 @@ export async function POST(req: Request): Promise<Response> {
 
   // ── Real path: stream the next question from the model via OpenRouter ────────
   if (hasOpenRouter()) {
+    // Our own `read_url` tool — provider-agnostic (works on any tool-capable
+    // OpenRouter model). The model REQUESTS it; we fetch + clean + save the page
+    // (SSRF-guarded) and hand back a title + excerpt so the twin can confirm what
+    // it read and ask informed follow-ups. stopWhen lets it continue after the
+    // tool result (read → confirm) within a single turn.
+    const tools = {
+      [READ_URL_TOOL_NAME]: tool({
+        description:
+          "Fetch and read the content at a web URL the owner shares (a project page, article, repo, portfolio, etc.). Call this whenever the owner gives you a link or asks you to look at one. The page is saved into their corpus. After it returns, briefly confirm what you found, then continue. Only http(s) URLs work.",
+        inputSchema: z.object({
+          url: z.string().describe("The absolute http(s) URL to fetch and read."),
+        }),
+        execute: async ({ url }) => {
+          const r = await importUrlToCorpus(url);
+          return r.ok
+            ? { ok: true, title: r.title, summary: r.excerpt, savedToCorpus: true }
+            : { ok: false, error: r.message };
+        },
+      }),
+    };
+
     const result = streamText({
       // Empty textModel ("" from config default) → undefined → models.default.
       model: getChatModel(config.interview.textModel || undefined),
       system,
       messages: await convertToModelMessages(messages),
+      tools,
+      stopWhen: stepCountIs(5),
       providerOptions: openrouterProviderOptions(),
     });
     return result.toUIMessageStreamResponse();
