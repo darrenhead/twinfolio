@@ -83,6 +83,48 @@ function bypassIps(): string[] {
     .filter(Boolean);
 }
 
+export type BypassArgs = {
+  ip?: string | null;
+  isOwner?: boolean;
+  userEmail?: string | null;
+};
+
+/**
+ * Whether a request is exempt from metering: the authenticated owner, a
+ * configured bypass IP, or a matching OWNER_EMAIL. Shared by checkAndCharge (so
+ * the owner is never charged or blocked) and /api/usage (so the readout can
+ * honestly say "you're not being metered"). Env-reading but otherwise pure —
+ * unit-tested.
+ */
+export function isBypassed(args: BypassArgs): boolean {
+  if (args.isOwner) return true;
+  if (args.ip && bypassIps().includes(args.ip)) return true;
+  const owner = process.env.OWNER_EMAIL;
+  if (owner && args.userEmail && args.userEmail === owner) return true;
+  return false;
+}
+
+/** Whether THIS request's turns actually count against the caps. */
+export function isMeteredRequest(args: BypassArgs): boolean {
+  return config.usage.enabled && !isBypassed(args);
+}
+
+/** Which cap (if any) a turn would exceed, given the current window counts. Pure. */
+export type CapHit = "site-turns" | "site-tokens" | "visitor-turns" | null;
+export function checkCaps(args: {
+  siteTurns: number;
+  siteTokens: number;
+  visitorTurns: number;
+  caps: { siteDailyTurns: number; siteDailyTokens: number; perVisitorDailyTurns: number };
+  estimatedTokens: number;
+}): CapHit {
+  const { siteTurns, siteTokens, visitorTurns, caps, estimatedTokens } = args;
+  if (siteTurns + 1 > caps.siteDailyTurns) return "site-turns";
+  if (siteTokens + estimatedTokens > caps.siteDailyTokens) return "site-tokens";
+  if (visitorTurns + 1 > caps.perVisitorDailyTurns) return "visitor-turns";
+  return null;
+}
+
 /**
  * Check the caps and, if allowed, charge the estimated cost against both the
  * site and per-visitor windows. Bypasses entirely when usage limiting is off,
@@ -95,13 +137,10 @@ export async function checkAndCharge(
 
   // ── Bypass paths ──────────────────────────────────────────────────────────
   if (!config.usage.enabled) return { blocked: false };
-  if (isOwner) return { blocked: false };
   // NOTE: `ip` comes from x-forwarded-for, which is client-controllable on some
-  // hosts. Treat this bypass as convenience for trusted networks only, and do
+  // hosts. Treat the IP bypass as convenience for trusted networks only, and do
   // NOT ship loopback IPs as a default bypass in .env.example.
-  if (ip && bypassIps().includes(ip)) return { blocked: false };
-  const owner = process.env.OWNER_EMAIL;
-  if (owner && userEmail && userEmail === owner) return { blocked: false };
+  if (isBypassed({ ip, isOwner, userEmail })) return { blocked: false };
 
   const now = Date.now();
   const { caps, limitMessage } = config.usage;
@@ -115,14 +154,16 @@ export async function checkAndCharge(
   );
 
   // ── Enforce caps (check before charging) ─────────────────────────────────
-  if (siteWindow.turns + 1 > caps.siteDailyTurns) {
-    return { blocked: true, reason: limitMessage, resetAt: resetAt(siteWindow) };
-  }
-  if (siteWindow.tokens + estimatedTokens > caps.siteDailyTokens) {
-    return { blocked: true, reason: limitMessage, resetAt: resetAt(siteWindow) };
-  }
-  if (visitor.turns + 1 > caps.perVisitorDailyTurns) {
-    return { blocked: true, reason: limitMessage, resetAt: resetAt(visitor) };
+  const hit = checkCaps({
+    siteTurns: siteWindow.turns,
+    siteTokens: siteWindow.tokens,
+    visitorTurns: visitor.turns,
+    caps,
+    estimatedTokens,
+  });
+  if (hit) {
+    const hitWindow = hit === "visitor-turns" ? visitor : siteWindow;
+    return { blocked: true, reason: limitMessage, resetAt: resetAt(hitWindow) };
   }
 
   // ── Charge ────────────────────────────────────────────────────────────────
@@ -133,6 +174,22 @@ export async function checkAndCharge(
   visitorWindows.set(hashed, visitor);
 
   return { blocked: false };
+}
+
+export type UsageSnapshot = { turns: number; tokens: number; resetAt: number };
+
+/** Current site-wide consumption (rolled to the live window). For display. */
+export function getSiteUsage(): UsageSnapshot {
+  const now = Date.now();
+  siteWindow = rolled(siteWindow, now);
+  return { turns: siteWindow.turns, tokens: siteWindow.tokens, resetAt: resetAt(siteWindow) };
+}
+
+/** Current consumption for one visitor key (does NOT create a stored window). */
+export function getVisitorUsage(visitorKey: string): UsageSnapshot {
+  const now = Date.now();
+  const w = rolled(visitorWindows.get(hashVisitorKey(visitorKey)) ?? freshWindow(now), now);
+  return { turns: w.turns, tokens: w.tokens, resetAt: resetAt(w) };
 }
 
 export type AdjustArgs = {
