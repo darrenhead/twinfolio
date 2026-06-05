@@ -26,6 +26,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { uploadCorpusFiles, importCorpusUrl } from "@/lib/corpus/client";
 
 export type CorpusRow = { name: string; sizeKb: number; ext: string };
 
@@ -42,12 +43,16 @@ export function CorpusTable({
   canWrite,
   backend,
   allowPdf,
+  showAdd = true,
 }: {
   files: CorpusRow[];
   canWrite: boolean;
   backend: "local" | "filesearch" | "none";
   /** Whether PDF uploads are advertised — only true where they actually index. */
   allowPdf: boolean;
+  /** Show the inline Add menu. False when an external Add (e.g. the Knowledge
+   *  header) owns it; drag-to-upload still works either way. */
+  showAdd?: boolean;
 }) {
   const router = useRouter();
   const refresh = React.useCallback(() => router.refresh(), [router]);
@@ -62,57 +67,22 @@ export function CorpusTable({
 
   const uploadFiles = React.useCallback(
     async (list: FileList | null) => {
-      if (!list || list.length === 0) return;
-      const form = new FormData();
-      Array.from(list).forEach((f) => form.append("files", f));
       setBusy(true);
-      try {
-        const res = await fetch("/api/corpus/upload", { method: "POST", body: form });
-        const data = (await res.json().catch(() => null)) as
-          | { count?: number; skipped?: string[]; message?: string; error?: string }
-          | null;
-        if (!res.ok) {
-          toast.error(data?.message ?? data?.error ?? "Couldn't add those files.");
-          return;
-        }
-        toast.success(`Added ${data?.count ?? 0} file${data?.count === 1 ? "" : "s"}.`, {
-          description: data?.skipped?.length ? `Skipped ${data.skipped.length} unsupported.` : undefined,
-        });
-        refresh();
-      } catch {
-        toast.error("Network error — couldn't upload.");
-      } finally {
-        setBusy(false);
-      }
+      const ok = await uploadCorpusFiles(list);
+      setBusy(false);
+      if (ok) refresh();
     },
     [refresh],
   );
 
   const importUrl = React.useCallback(async () => {
-    const value = url.trim();
-    if (!value) return;
     setBusy(true);
-    try {
-      const res = await fetch("/api/corpus/url", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: value }),
-      });
-      const data = (await res.json().catch(() => null)) as
-        | { name?: string; title?: string; message?: string; error?: string }
-        | null;
-      if (!res.ok) {
-        toast.error(data?.message ?? data?.error ?? "Couldn't import that URL.");
-        return;
-      }
-      toast.success(`Imported “${data?.title ?? data?.name}”`, { description: "Saved as a note in your corpus." });
+    const ok = await importCorpusUrl(url);
+    setBusy(false);
+    if (ok) {
       setUrl("");
       setShowUrl(false);
       refresh();
-    } catch {
-      toast.error("Network error — couldn't import.");
-    } finally {
-      setBusy(false);
     }
   }, [url, refresh]);
 
@@ -182,12 +152,12 @@ export function CorpusTable({
               className="h-9 w-36 sm:w-48"
             />
           ) : null}
-          {canWrite ? (
+          {canWrite && showAdd ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button type="button" size="sm" disabled={busy}>
                   {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Plus className="size-4" aria-hidden />}
-                  Add to corpus
+                  Add
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">

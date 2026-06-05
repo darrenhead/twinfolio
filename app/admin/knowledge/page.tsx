@@ -27,15 +27,10 @@ export default async function KnowledgeDocumentsPage() {
 
   return (
     <div className="space-y-6">
-      {/* Your data — the primary working surface, first. */}
+      {/* The data table is the working surface — it leads, no redundant header
+          (the "Knowledge" title + Documents tab already name it). */}
       <section className="space-y-3">
-        <div>
-          <h2 className="text-base font-semibold">Your data</h2>
-          <p className="text-muted-foreground mt-0.5 text-sm">
-            Upload documents, import a page from the web, or write a note. Open any item to edit it.
-          </p>
-        </div>
-        <CorpusTable files={files} canWrite={canWrite} backend={backend} allowPdf={allowPdf} />
+        <CorpusTable files={files} canWrite={canWrite} backend={backend} allowPdf={allowPdf} showAdd={false} />
         <p className="text-muted-foreground/80 px-1 text-xs">
           Changed your data?{" "}
           <Link
