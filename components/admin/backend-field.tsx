@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, Loader2 } from "lucide-react";
+import { Check, CircleSlash, HardDrive, Loader2 } from "lucide-react";
 
 import { useConfigEditor } from "@/app/admin/_lib";
 import { Button } from "@/components/ui/button";
@@ -13,8 +13,28 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 
 type Backend = "local" | "filesearch" | "none";
+
+/** Leading glyph per backend: the Gemini brand for File Search, a local-disk
+ *  icon for the on-device vectors, an "off" glyph for none. */
+function BackendIcon({ id, className }: { id: Backend; className?: string }) {
+  if (id === "filesearch") {
+    return (
+      // Gemini/Google brand mark (bundled SVG; never executes script).
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src="/brands/google.svg"
+        alt=""
+        aria-hidden
+        className={cn("size-4 shrink-0 object-contain", className)}
+      />
+    );
+  }
+  const Icon = id === "local" ? HardDrive : CircleSlash;
+  return <Icon className={cn("text-muted-foreground size-4 shrink-0", className)} aria-hidden />;
+}
 
 const BACKENDS: { id: Backend; label: string; hint: string }[] = [
   {
@@ -62,12 +82,17 @@ export function BackendField() {
           }}
         >
           <SelectTrigger id="rag-backend" className="h-11 w-full sm:max-w-xs">
+            {/* SelectValue mirrors the selected item's content (icon + label),
+                so the trigger shows the icon without a duplicate. */}
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
             {BACKENDS.map((b) => (
               <SelectItem key={b.id} value={b.id}>
-                {b.label}
+                <span className="flex items-center gap-2">
+                  <BackendIcon id={b.id} />
+                  {b.label}
+                </span>
               </SelectItem>
             ))}
           </SelectContent>
