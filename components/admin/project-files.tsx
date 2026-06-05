@@ -7,30 +7,55 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { uploadCorpusFiles } from "@/lib/corpus/client";
 
+/** Fetch a project's uploaded files; null on error so the caller keeps its list. */
+async function fetchProjectFiles(slug: string): Promise<string[] | null> {
+  try {
+    const res = await fetch(`/api/corpus/files?slug=${encodeURIComponent(slug)}`, {
+      headers: { accept: "application/json" },
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { files?: string[] };
+    return Array.isArray(data.files) ? data.files : [];
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Project Files — the per-project upload manager mounted inside the projects
  * editor (B3). Drop or pick `.md`/`.txt` files and they're saved to the corpus
  * as `project-<slug>-<name>` (see /api/corpus/upload), so the public project
  * page lists them as "file" sources and the twin grounds project chat on them.
  *
- * The file list is server-derived and passed in via `files` (the corpus store
- * is server-only); after an upload we call `onRefresh()` so the parent can
- * re-fetch + re-render the list. Degrades to a bare uploader when none exist.
+ * The list is fetched from GET /api/corpus/files?slug=<slug> on mount and after
+ * each upload (the corpus store is server-only). `onRefresh` is an optional
+ * extra hook for the parent. Degrades to a bare uploader when none exist.
  */
 export function ProjectFiles({
   slug,
-  files = [],
   onRefresh,
 }: {
   slug: string;
-  /** Server-derived `project-<slug>-*` basenames to display. */
-  files?: string[];
-  /** Called after a successful upload so the parent can refresh the list. */
+  /** Optional extra callback after a successful upload (e.g. router.refresh). */
   onRefresh?: () => void;
 }) {
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [busy, setBusy] = React.useState(false);
   const [dragging, setDragging] = React.useState(false);
+  const [files, setFiles] = React.useState<string[]>([]);
+
+  // Load the list on mount + whenever the slug changes. setState lives in the
+  // async .then (never synchronous in the effect body); the flag drops a late
+  // response after unmount / a slug change.
+  React.useEffect(() => {
+    let active = true;
+    void fetchProjectFiles(slug).then((list) => {
+      if (active && list) setFiles(list);
+    });
+    return () => {
+      active = false;
+    };
+  }, [slug]);
 
   const upload = React.useCallback(
     async (list: FileList | null) => {
@@ -38,7 +63,11 @@ export function ProjectFiles({
       setBusy(true);
       const ok = await uploadCorpusFiles(list, slug);
       setBusy(false);
-      if (ok) onRefresh?.();
+      if (ok) {
+        const next = await fetchProjectFiles(slug);
+        if (next) setFiles(next);
+        onRefresh?.();
+      }
     },
     [slug, onRefresh],
   );

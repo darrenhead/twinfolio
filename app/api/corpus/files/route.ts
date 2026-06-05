@@ -5,6 +5,7 @@ import { isAdminRequest } from "@/lib/auth/admin";
 import { isSameOrigin } from "@/lib/auth/same-origin";
 import { canWriteEnv } from "@/lib/keys/env-file";
 import { blobEnabled } from "@/lib/rag/vectors-file";
+import { listProjectFiles } from "@/lib/rag/corpus-helpers";
 import {
   DELETABLE_EXT,
   TEXT_EXT,
@@ -52,7 +53,21 @@ export async function GET(req: Request) {
   const blocked = gate(req);
   if (blocked) return blocked;
 
-  const name = new URL(req.url).searchParams.get("name");
+  const url = new URL(req.url);
+
+  // ?slug=<project> — list a project's uploaded files (project-<slug>-*). The
+  // editor's ProjectFiles manager fetches this to show + refresh its list.
+  const slug = url.searchParams.get("slug");
+  if (slug) {
+    try {
+      return NextResponse.json({ files: await listProjectFiles(slug) });
+    } catch (err) {
+      console.error("[api/corpus/files] list failed:", err);
+      return NextResponse.json({ files: [] });
+    }
+  }
+
+  const name = url.searchParams.get("name");
   // A .pdf is valid in the corpus but not text-editable here.
   if (typeof name === "string" && extname(name).toLowerCase() === ".pdf") {
     const safe = basename(name);
