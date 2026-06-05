@@ -75,7 +75,8 @@ export function AdminShell({
   children: React.ReactNode
 }) {
   const pathname = usePathname()
-  const fullBleed = pathname === "/admin/appearance/theme"
+  const fullBleed =
+    pathname === "/admin/appearance/theme" || pathname === "/admin/knowledge/map"
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>

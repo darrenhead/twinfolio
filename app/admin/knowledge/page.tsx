@@ -1,23 +1,21 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Maximize2, Sparkles } from "lucide-react";
 
 import { config } from "@/lib/config";
 import { canWriteEnv } from "@/lib/keys/env-file";
-import { listCorpus, readCorpusDocs, canWriteCorpus } from "@/lib/rag/corpus-store";
-import { buildCorpusGraph } from "@/lib/corpus/graph";
-import { CorpusGraph } from "@/components/admin/corpus-graph";
+import { listCorpus, canWriteCorpus } from "@/lib/rag/corpus-store";
 import { CorpusTable } from "@/components/admin/corpus-table";
 
 export const runtime = "nodejs";
 
 /**
- * Knowledge → Documents tab: the corpus (files, notes, interviews) + the twin
- * map. The "Knowledge" title and the Documents/Projects tab bar live in the
- * shared layout (app/admin/knowledge/layout.tsx).
+ * Knowledge → Documents tab. The data table leads (it's the working surface —
+ * upload / edit / index); the twin-map visualization moves behind a launcher
+ * that opens it full-screen (/admin/knowledge/map) so it gets real estate
+ * instead of crowding the table. Title + tab bar live in the layout.
  */
 export default async function KnowledgeDocumentsPage() {
-  const [files, textDocs] = await Promise.all([listCorpus(), readCorpusDocs()]);
-  const textByName = new Map(textDocs.map((d) => [d.name, d.text]));
+  const files = await listCorpus();
   const canWrite = canWriteCorpus();
   const backend = config.rag.backend;
   // PDFs only ground answers under File Search, and only upload to the dev
@@ -25,54 +23,11 @@ export default async function KnowledgeDocumentsPage() {
   // they actually work, so we never promise indexing that won't happen.
   const allowPdf = backend === "filesearch" && canWriteEnv();
 
-  const graph = buildCorpusGraph({
-    ownerName: config.persona.name,
-    docs: files.map((f) => ({ name: f.name, ext: f.ext, text: textByName.get(f.name) ?? null })),
-    projects: config.projects.map((p) => ({
-      slug: p.slug,
-      name: p.name,
-      tags: p.tags ?? [],
-      status: p.status,
-      description: p.description,
-    })),
-  });
-
-  // Worth drawing once there's more than just the owner + a single thread.
-  const showGraph = graph.nodes.length > 2;
+  const hasMappableData = files.length > 0 || config.projects.length > 0;
 
   return (
-    <div className="space-y-8">
-      {/* The twin map */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <h2 className="flex items-center gap-2 text-base font-semibold">
-              <Sparkles className="text-primary size-4" aria-hidden />
-              Your twin, mapped
-            </h2>
-            <p className="text-muted-foreground mt-0.5 text-sm">
-              How your memories connect — documents, the topics inside them, projects, and shared
-              tags. Drag to explore; click a node to open it.
-            </p>
-          </div>
-        </div>
-        {showGraph ? (
-          <CorpusGraph graph={graph} />
-        ) : (
-          <div className="bg-muted/20 flex h-[260px] flex-col items-center justify-center rounded-xl border border-dashed border-border px-6 text-center">
-            <Sparkles className="text-muted-foreground/50 size-7" aria-hidden />
-            <p className="text-foreground mt-3 text-sm font-medium">
-              Your map grows as you add memories
-            </p>
-            <p className="text-muted-foreground mt-1 max-w-sm text-sm">
-              Add a document or interview your twin, and the connections we learn about you will be
-              drawn here.
-            </p>
-          </div>
-        )}
-      </section>
-
-      {/* The data */}
+    <div className="space-y-6">
+      {/* Your data — the primary working surface, first. */}
       <section className="space-y-3">
         <div>
           <h2 className="text-base font-semibold">Your data</h2>
@@ -93,6 +48,30 @@ export default async function KnowledgeDocumentsPage() {
           to refresh your twin&rsquo;s memory. (The editor can also re-index for you on save.)
         </p>
       </section>
+
+      {/* Twin map — secondary; opens full-screen for room to explore. */}
+      {hasMappableData ? (
+        <Link
+          href="/admin/knowledge/map"
+          className="group border-border bg-card hover:border-primary/50 hover:bg-accent/40 flex items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-colors"
+        >
+          <span className="flex items-center gap-3">
+            <span className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg">
+              <Sparkles className="size-4" aria-hidden />
+            </span>
+            <span>
+              <span className="text-foreground block text-sm font-medium">Your twin, mapped</span>
+              <span className="text-muted-foreground block text-xs">
+                See how your documents, topics, projects, and tags connect — full screen.
+              </span>
+            </span>
+          </span>
+          <span className="text-muted-foreground group-hover:text-foreground inline-flex shrink-0 items-center gap-1.5 text-sm transition-colors">
+            <Maximize2 className="size-4" aria-hidden />
+            Explore
+          </span>
+        </Link>
+      ) : null}
     </div>
   );
 }
