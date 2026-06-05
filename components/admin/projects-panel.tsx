@@ -1,16 +1,17 @@
 "use client";
 
 import type { Project } from "@/lib/types";
-import { useConfigEditor, SaveBar, EditorStatus } from "@/app/admin/_lib";
+import { SaveBar, EditorStatus } from "@/app/admin/_lib";
+import { useKnowledgeEditor } from "@/components/admin/knowledge-chrome";
 import { ProjectsEditor } from "@/components/admin/projects-editor";
 
 /**
- * The Projects tab of /admin/knowledge — wraps the ProjectsEditor in its own
- * config editor + SaveBar. Self-contained so the Knowledge page (server) can
- * render it inside a client tab without lifting config state.
+ * The Projects tab of /admin/knowledge — the portfolio list + SaveBar. Shares
+ * the Knowledge tab shell's config editor (via context) with the header "Add"
+ * button, so adding a project and editing the list never race.
  */
 export function ProjectsPanel() {
-  const { config, setConfig, state, error, save } = useConfigEditor();
+  const { config, setConfig, state, error, save } = useKnowledgeEditor();
 
   if (!config) return <EditorStatus state={state} error={error} />;
 

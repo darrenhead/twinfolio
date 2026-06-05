@@ -1,4 +1,4 @@
-import { Plus, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 
 import type { Project } from "@/lib/types";
 import { CollapsibleSection } from "@/components/admin/collapsible-section";
@@ -22,12 +22,6 @@ export function ProjectsEditor({
   const patch = (i: number, p: Partial<Project>) =>
     onChange(projects.map((proj, j) => (j === i ? { ...proj, ...p } : proj)));
 
-  const add = () =>
-    onChange([
-      ...projects,
-      { slug: `project-${projects.length + 1}`, name: "", description: "", tags: [] },
-    ]);
-
   return (
     <CollapsibleSection
       title="Projects"
@@ -37,8 +31,8 @@ export function ProjectsEditor({
       <div className="space-y-4">
         {projects.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            No projects yet. Add one here, or talk about a specific project in an interview and your
-            twin will scaffold it.
+            No projects yet. Use <span className="text-foreground font-medium">Add</span> above, or
+            talk about a specific project in an interview and your twin will scaffold it.
           </p>
         ) : null}
         {projects.map((proj, i) => (
@@ -108,9 +102,6 @@ export function ProjectsEditor({
             </div>
           </div>
         ))}
-        <Button type="button" variant="outline" size="sm" onClick={add}>
-          <Plus className="h-4 w-4" /> Add project
-        </Button>
       </div>
     </CollapsibleSection>
   );

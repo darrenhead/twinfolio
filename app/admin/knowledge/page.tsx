@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Maximize2, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { config } from "@/lib/config";
 import { canWriteEnv } from "@/lib/keys/env-file";
@@ -9,10 +9,9 @@ import { CorpusTable } from "@/components/admin/corpus-table";
 export const runtime = "nodejs";
 
 /**
- * Knowledge → Documents tab. The data table leads (it's the working surface —
- * upload / edit / index); the twin-map visualization moves behind a launcher
- * that opens it full-screen (/admin/knowledge/map) so it gets real estate
- * instead of crowding the table. Title + tab bar live in the layout.
+ * Knowledge → Documents tab — just the data table (the working surface). The
+ * title, tab bar, "Add", and "Explore the map" launcher all live in the header
+ * (KnowledgeChrome), so they stay put as the list grows.
  */
 export default async function KnowledgeDocumentsPage() {
   const files = await listCorpus();
@@ -23,50 +22,20 @@ export default async function KnowledgeDocumentsPage() {
   // they actually work, so we never promise indexing that won't happen.
   const allowPdf = backend === "filesearch" && canWriteEnv();
 
-  const hasMappableData = files.length > 0 || config.projects.length > 0;
-
   return (
-    <div className="space-y-6">
-      {/* The data table is the working surface — it leads, no redundant header
-          (the "Knowledge" title + Documents tab already name it). */}
-      <section className="space-y-3">
-        <CorpusTable files={files} canWrite={canWrite} backend={backend} allowPdf={allowPdf} showAdd={false} />
-        <p className="text-muted-foreground/80 px-1 text-xs">
-          Changed your data?{" "}
-          <Link
-            href="/admin/settings/keys"
-            className="text-foreground inline-flex items-center gap-1 underline-offset-2 hover:underline"
-          >
-            Re-index in Settings
-            <ArrowRight className="size-3" aria-hidden />
-          </Link>{" "}
-          to refresh your twin&rsquo;s memory. (The editor can also re-index for you on save.)
-        </p>
-      </section>
-
-      {/* Twin map — secondary; opens full-screen for room to explore. */}
-      {hasMappableData ? (
+    <section className="space-y-3">
+      <CorpusTable files={files} canWrite={canWrite} backend={backend} allowPdf={allowPdf} showAdd={false} />
+      <p className="text-muted-foreground/80 px-1 text-xs">
+        Changed your data?{" "}
         <Link
-          href="/admin/knowledge/map"
-          className="group border-border bg-card hover:border-primary/50 hover:bg-accent/40 flex items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-colors"
+          href="/admin/settings/keys"
+          className="text-foreground inline-flex items-center gap-1 underline-offset-2 hover:underline"
         >
-          <span className="flex items-center gap-3">
-            <span className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg">
-              <Sparkles className="size-4" aria-hidden />
-            </span>
-            <span>
-              <span className="text-foreground block text-sm font-medium">Your twin, mapped</span>
-              <span className="text-muted-foreground block text-xs">
-                See how your documents, topics, projects, and tags connect — full screen.
-              </span>
-            </span>
-          </span>
-          <span className="text-muted-foreground group-hover:text-foreground inline-flex shrink-0 items-center gap-1.5 text-sm transition-colors">
-            <Maximize2 className="size-4" aria-hidden />
-            Explore
-          </span>
-        </Link>
-      ) : null}
-    </div>
+          Re-index in Settings
+          <ArrowRight className="size-3" aria-hidden />
+        </Link>{" "}
+        to refresh your twin&rsquo;s memory. (The editor can also re-index for you on save.)
+      </p>
+    </section>
   );
 }

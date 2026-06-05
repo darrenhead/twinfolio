@@ -1,9 +1,13 @@
 "use client";
 
+import { createContext, useCallback, useContext, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Maximize2, Plus } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { useConfigEditor } from "@/app/admin/_lib";
 import { CorpusAddMenu } from "@/components/admin/corpus-add-menu";
 
 const TABS = [
@@ -11,62 +15,127 @@ const TABS = [
   { href: "/admin/knowledge/projects", label: "Projects" },
 ] as const;
 
+// One config editor for the Projects tab, shared via context: the header "Add"
+// (which appends a project) and the ProjectsPanel list + SaveBar all read it, so
+// they never race. Documents uses a self-contained corpus Add (no config), so
+// the editor simply goes unused there.
+type Editor = ReturnType<typeof useConfigEditor>;
+const KnowledgeEditorContext = createContext<Editor | null>(null);
+
+export function useKnowledgeEditor(): Editor {
+  const ctx = useContext(KnowledgeEditorContext);
+  if (!ctx) throw new Error("useKnowledgeEditor must be used within the Knowledge tab shell");
+  return ctx;
+}
+
 /**
- * Knowledge chrome: the "Knowledge" title, the Documents/Projects tab bar, and —
- * elevated to the title row, above the tabs — the corpus Add menu (Documents tab
- * only). The full-page doc editor / map get no chrome (they own their headers).
- * Client (for active-tab highlighting); write-permission data comes from the
- * server layout.
+ * Knowledge chrome: title, the Documents/Projects tab bar, and the header
+ * actions — "Explore" (the full-screen map) + a context-aware "Add" (corpus on
+ * Documents, project on Projects). The map / doc editor render chrome-free.
  */
 export function KnowledgeChrome({
   canWrite,
   allowPdf,
+  hasData,
   children,
 }: {
   canWrite: boolean;
   allowPdf: boolean;
-  children: React.ReactNode;
+  hasData: boolean;
+  children: ReactNode;
 }) {
   const pathname = usePathname();
   const onTab = pathname === "/admin/knowledge" || pathname === "/admin/knowledge/projects";
-
   if (!onTab) return <>{children}</>;
+  return (
+    <KnowledgeTabShell pathname={pathname} canWrite={canWrite} allowPdf={allowPdf} hasData={hasData}>
+      {children}
+    </KnowledgeTabShell>
+  );
+}
+
+function KnowledgeTabShell({
+  pathname,
+  canWrite,
+  allowPdf,
+  hasData,
+  children,
+}: {
+  pathname: string;
+  canWrite: boolean;
+  allowPdf: boolean;
+  hasData: boolean;
+  children: ReactNode;
+}) {
+  const editor = useConfigEditor();
+  const onDocuments = pathname === "/admin/knowledge";
+  const onProjects = pathname === "/admin/knowledge/projects";
+
+  const addProject = useCallback(() => {
+    const cfg = editor.config;
+    if (!cfg) return;
+    editor.setConfig({
+      ...cfg,
+      projects: [
+        ...cfg.projects,
+        { slug: `project-${cfg.projects.length + 1}`, name: "", description: "", tags: [] },
+      ],
+    });
+  }, [editor]);
 
   return (
-    <div className="space-y-6">
-      <header className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Knowledge</h1>
-          <p className="text-muted-foreground mt-1 max-w-2xl text-sm">
-            Everything your twin draws on — the documents and notes it&rsquo;s grounded in, and the
-            projects shown in your portfolio.
-          </p>
-        </div>
-        {pathname === "/admin/knowledge" && canWrite ? <CorpusAddMenu allowPdf={allowPdf} /> : null}
-      </header>
+    <KnowledgeEditorContext.Provider value={editor}>
+      <div className="space-y-6">
+        <header className="flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight">Knowledge</h1>
+            <p className="text-muted-foreground mt-1 max-w-2xl text-sm">
+              Everything your twin draws on — the documents and notes it&rsquo;s grounded in, and the
+              projects shown in your portfolio.
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            {hasData ? (
+              <Button asChild variant="outline" size="sm">
+                <Link href="/admin/knowledge/map">
+                  <Maximize2 className="size-4" aria-hidden />
+                  Explore
+                </Link>
+              </Button>
+            ) : null}
+            {onDocuments && canWrite ? <CorpusAddMenu allowPdf={allowPdf} /> : null}
+            {onProjects ? (
+              <Button type="button" size="sm" onClick={addProject} disabled={!editor.config}>
+                <Plus className="size-4" aria-hidden />
+                Add
+              </Button>
+            ) : null}
+          </div>
+        </header>
 
-      <nav className="border-border flex gap-1 border-b" aria-label="Knowledge sections">
-        {TABS.map((t) => {
-          const active = pathname === t.href;
-          return (
-            <Link
-              key={t.href}
-              href={t.href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors",
-                active
-                  ? "border-primary text-foreground"
-                  : "border-transparent text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {t.label}
-            </Link>
-          );
-        })}
-      </nav>
+        <nav className="border-border flex gap-1 border-b" aria-label="Knowledge sections">
+          {TABS.map((t) => {
+            const active = pathname === t.href;
+            return (
+              <Link
+                key={t.href}
+                href={t.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors",
+                  active
+                    ? "border-primary text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {t.label}
+              </Link>
+            );
+          })}
+        </nav>
 
-      {children}
-    </div>
+        {children}
+      </div>
+    </KnowledgeEditorContext.Provider>
   );
 }
