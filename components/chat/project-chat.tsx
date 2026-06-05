@@ -1,13 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  ArrowLeft01Icon,
-  ArrowUpRight01Icon,
-  GithubIcon,
-} from "@hugeicons/core-free-icons";
+import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 
 import { ChatSurface } from "@/components/chat/chat-surface";
+import { ProjectHero } from "@/components/projects/project-hero";
 import { config } from "@/lib/config";
 import type { Project } from "@/lib/types";
 
@@ -40,7 +37,7 @@ export function ProjectChat({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-center justify-between gap-3 px-3 py-2.5 sm:px-4">
+      <div className="flex items-center gap-3 px-3 py-2.5 sm:px-4">
         <Link
           href="/projects"
           className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
@@ -48,30 +45,6 @@ export function ProjectChat({
           <HugeiconsIcon icon={ArrowLeft01Icon} strokeWidth={1.75} className="size-4" />
           All projects
         </Link>
-        <div className="flex items-center gap-1.5">
-          {project.links?.live ? (
-            <a
-              href={project.links.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-border hover:bg-muted inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
-            >
-              Live
-              <HugeiconsIcon icon={ArrowUpRight01Icon} strokeWidth={1.75} className="size-3.5" />
-            </a>
-          ) : null}
-          {project.links?.repo ? (
-            <a
-              href={project.links.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-border hover:bg-muted inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
-            >
-              <HugeiconsIcon icon={GithubIcon} strokeWidth={1.75} className="size-3.5" />
-              Code
-            </a>
-          ) : null}
-        </div>
       </div>
 
       <ChatSurface
@@ -80,12 +53,14 @@ export function ProjectChat({
         name={config.persona.name}
         avatar=""
         heroSubtitle={project.description}
-        composerPlaceholder={`Ask about ${project.name}…`}
+        composerPlaceholder={`New chat in ${project.name}…`}
         greeting=""
         projectSlug={project.slug}
         projectName={project.name}
         projectTagline={project.description}
         suggestedPrompts={suggestedPrompts(project)}
+        hero={<ProjectHero project={project} />}
+        emptyLayout="page"
       />
     </div>
   );

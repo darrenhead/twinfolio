@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { Chat, useChat } from "@ai-sdk/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
@@ -40,6 +40,16 @@ type ChatSurfaceProps = {
   projectTagline?: string;
   /** Tappable starter prompts shown on the empty state. */
   suggestedPrompts?: string[];
+  /** Overrides the internal hero on the empty state (e.g. a rich project header). */
+  hero?: ReactNode;
+  /**
+   * Empty-state layout. "center" (default) vertically centers hero + composer
+   * (the home chat). "page" anchors content to the top in a scrollable column
+   * (the project landing — a tall rich header above the composer + sources).
+   */
+  emptyLayout?: "center" | "page";
+  /** Extra content under the composer on the empty "page" state (tabs / sources). */
+  belowComposer?: ReactNode;
 };
 
 /**
@@ -64,6 +74,9 @@ export function ChatSurface({
   projectName,
   projectTagline,
   suggestedPrompts,
+  hero,
+  emptyLayout = "center",
+  belowComposer,
 }: ChatSurfaceProps) {
   void greeting; // reserved for a future client-rendered greeting bubble
   const prefersReducedMotion = useReducedMotion();
@@ -150,23 +163,24 @@ export function ChatSurface({
   }, [projectSlug, sendMessage]);
 
   const isProject = Boolean(projectName);
-  const heroEl = isProject ? (
-    <Hero
-      name={name}
-      avatar=""
-      subtitle={projectTagline ?? ""}
-      eyebrow="Project"
-      title={projectName}
-      monogram={monogramOf(projectName ?? "")}
-    />
-  ) : (
-    <Hero name={name} avatar={avatar} subtitle={heroSubtitle} />
-  );
+  const heroNode =
+    hero ??
+    (isProject ? (
+      <Hero
+        name={name}
+        avatar=""
+        subtitle={projectTagline ?? ""}
+        eyebrow="Project"
+        title={projectName}
+        monogram={monogramOf(projectName ?? "")}
+      />
+    ) : (
+      <Hero name={name} avatar={avatar} subtitle={heroSubtitle} />
+    ));
 
-  const chipsEl =
-    suggestedPrompts && suggestedPrompts.length > 0 ? (
-      <div className="flex flex-wrap justify-center gap-2">
-        {suggestedPrompts.map((p) => (
+  const chipButtons =
+    suggestedPrompts && suggestedPrompts.length > 0
+      ? suggestedPrompts.map((p) => (
           <button
             key={p}
             type="button"
@@ -175,9 +189,11 @@ export function ChatSurface({
           >
             {p}
           </button>
-        ))}
-      </div>
-    ) : null;
+        ))
+      : null;
+  const chipsEl = chipButtons ? (
+    <div className="flex flex-wrap justify-center gap-2">{chipButtons}</div>
+  ) : null;
 
   return (
     <main className="relative flex min-h-0 flex-1 flex-col overflow-x-hidden">
@@ -230,38 +246,64 @@ export function ChatSurface({
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="absolute inset-0 flex min-h-0 flex-col"
           >
-            {/* DESKTOP: hero + composer centered. */}
-            <div className="relative z-10 mx-auto hidden w-full max-w-2xl flex-1 flex-col items-center justify-center gap-8 px-4 py-12 sm:px-6 md:flex">
-              {heroEl}
-              <div className="flex w-full flex-col gap-4">
-                <Composer
-                  placeholder={composerPlaceholder}
-                  onSend={handleSend}
-                  status={status}
-                  onStop={stop}
-                  autoFocus
-                />
-                {chipsEl}
-                <ChatDisclaimer />
+            {emptyLayout === "page" ? (
+              /* PAGE: top-anchored, left-aligned, scrollable — a rich header
+                 above the composer + (optionally) sources below it. */
+              <div className="relative z-10 mx-auto w-full max-w-3xl flex-1 overflow-y-auto px-4 py-8 sm:px-6 md:py-10">
+                <div className="flex flex-col gap-8">
+                  {heroNode}
+                  <div className="flex w-full flex-col gap-4">
+                    <Composer
+                      placeholder={composerPlaceholder}
+                      onSend={handleSend}
+                      status={status}
+                      onStop={stop}
+                      autoFocus
+                    />
+                    {chipButtons ? (
+                      <div className="flex flex-wrap gap-2">{chipButtons}</div>
+                    ) : null}
+                    <ChatDisclaimer />
+                  </div>
+                  {belowComposer}
+                </div>
               </div>
-            </div>
+            ) : (
+              <>
+                {/* DESKTOP: hero + composer centered. */}
+                <div className="relative z-10 mx-auto hidden w-full max-w-2xl flex-1 flex-col items-center justify-center gap-8 px-4 py-12 sm:px-6 md:flex">
+                  {heroNode}
+                  <div className="flex w-full flex-col gap-4">
+                    <Composer
+                      placeholder={composerPlaceholder}
+                      onSend={handleSend}
+                      status={status}
+                      onStop={stop}
+                      autoFocus
+                    />
+                    {chipsEl}
+                    <ChatDisclaimer />
+                  </div>
+                </div>
 
-            {/* MOBILE: hero centered, composer sticky-bottom. */}
-            <div className="relative z-10 flex flex-1 flex-col md:hidden">
-              <div className="flex flex-1 flex-col items-center justify-center gap-6 px-4">
-                {heroEl}
-                {chipsEl}
-              </div>
-              <div className="flex flex-col gap-3 px-3 pb-[max(env(safe-area-inset-bottom),12px)]">
-                <Composer
-                  placeholder={composerPlaceholder}
-                  onSend={handleSend}
-                  status={status}
-                  onStop={stop}
-                />
-                <ChatDisclaimer />
-              </div>
-            </div>
+                {/* MOBILE: hero centered, composer sticky-bottom. */}
+                <div className="relative z-10 flex flex-1 flex-col md:hidden">
+                  <div className="flex flex-1 flex-col items-center justify-center gap-6 px-4">
+                    {heroNode}
+                    {chipsEl}
+                  </div>
+                  <div className="flex flex-col gap-3 px-3 pb-[max(env(safe-area-inset-bottom),12px)]">
+                    <Composer
+                      placeholder={composerPlaceholder}
+                      onSend={handleSend}
+                      status={status}
+                      onStop={stop}
+                    />
+                    <ChatDisclaimer />
+                  </div>
+                </div>
+              </>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
