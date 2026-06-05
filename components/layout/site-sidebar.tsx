@@ -74,18 +74,24 @@ export function SiteSidebar({
   avatar,
   brand,
   poweredBy = false,
+  hasProjects = false,
 }: {
   name: string
   avatar?: string
   brand?: BrandMarkResolved
   /** Show the "Powered by Twinfolio" credit badge (config.site.poweredBy). */
   poweredBy?: boolean
+  /** Whether the owner has any projects — hides the Projects nav item when none. */
+  hasProjects?: boolean
 }) {
   const pathname = usePathname()
 
+  // Hide the Projects nav item when the owner has no projects to show.
+  const navItems = NAV_ITEMS.filter((i) => i.href !== "/projects" || hasProjects)
+
   return (
     <Sidebar collapsible="icon" className="border-r-0">
-      <SidebarHeader>
+      <SidebarHeader className="pb-0">
         {/* EXPANDED: brand mark on the left, collapse toggle on the right. */}
         <div className="flex items-center justify-between gap-2 px-2 pt-1 group-data-[collapsible=icon]:hidden">
           <BrandMark name={name} avatar={avatar} brand={brand} />
@@ -114,36 +120,38 @@ export function SiteSidebar({
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup className="pt-0.5">
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {NAV_ITEMS.map((item) => {
-                const isActive =
-                  pathname === item.href ||
-                  pathname.startsWith(`${item.href}/`)
-                return (
-                  <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={isActive}
-                      tooltip={item.tooltip}
-                      className={MENU_BUTTON_BASE}
-                    >
-                      <Link href={item.href}>
-                        <HugeiconsIcon
-                          icon={item.icon}
-                          className="size-[22px]"
-                          strokeWidth={1.5}
-                        />
-                        <span className={COLLAPSED_HIDE}>{item.label}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                )
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {navItems.length > 0 ? (
+          <SidebarGroup className="pt-0.5">
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {navItems.map((item) => {
+                  const isActive =
+                    pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`)
+                  return (
+                    <SidebarMenuItem key={item.href}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={isActive}
+                        tooltip={item.tooltip}
+                        className={MENU_BUTTON_BASE}
+                      >
+                        <Link href={item.href}>
+                          <HugeiconsIcon
+                            icon={item.icon}
+                            className="size-[22px]"
+                            strokeWidth={1.5}
+                          />
+                          <span className={COLLAPSED_HIDE}>{item.label}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  )
+                })}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ) : null}
 
         {/* Recent conversations — hidden in collapsed-icon mode (no room for
             truncated titles). */}

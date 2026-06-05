@@ -32,6 +32,7 @@ export default async function PublicLayout({
         avatar={avatar}
         brand={brand}
         poweredBy={config.site.poweredBy}
+        hasProjects={config.projects.length > 0}
       />
       <SidebarInset className="bg-transparent">
         <SiteHeader />
