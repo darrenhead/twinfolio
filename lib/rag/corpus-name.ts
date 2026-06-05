@@ -26,6 +26,18 @@ export function safeExistingName(name: unknown, allowed: Set<string>): string | 
 }
 
 /**
+ * Whether a name is an auto-managed convention file the editor shouldn't let
+ * users rename: the persona `profile.md`, or a project doc (`project-<slug>.md`
+ * README + `project-<slug>-*` uploads, written by the upload route). Matched
+ * case-insensitively on the bare basename so traversal can't slip past it.
+ */
+export function isConventionFile(name: unknown): boolean {
+  const safe = basename(typeof name === "string" ? name : "").toLowerCase();
+  if (!safe) return false;
+  return safe === "profile.md" || safe.startsWith("project-");
+}
+
+/**
  * Sanitize a user-typed NEW filename: strip to a basename, replace unsafe
  * characters, cap length, and coerce a missing extension to `.md`. Returns null
  * if nothing usable remains or the (explicit) extension isn't a text type.

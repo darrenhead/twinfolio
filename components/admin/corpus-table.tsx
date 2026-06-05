@@ -10,6 +10,7 @@ import {
   Loader2,
   MoreHorizontal,
   Pencil,
+  PenLine,
   Plus,
   Trash2,
   Upload,
@@ -26,11 +27,27 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { uploadCorpusFiles, importCorpusUrl } from "@/lib/corpus/client";
+import { uploadCorpusFiles, importCorpusUrl, renameCorpusFile } from "@/lib/corpus/client";
 
 export type CorpusRow = { name: string; sizeKb: number; ext: string };
 
 const TEXT_EXTS = new Set([".md", ".mdx", ".txt"]);
+
+/**
+ * Auto-managed docs the UI won't let you rename here — the persona `profile.md`
+ * and any project doc (`project-<slug>.md` README + `project-<slug>-*` uploads).
+ * Mirrors `isConventionFile()` in lib/rag/corpus-name.ts (the server enforces it).
+ */
+function isConventionFile(name: string): boolean {
+  const lower = name.toLowerCase();
+  return lower === "profile.md" || lower.startsWith("project-");
+}
+
+/** The filename without its extension — the default value when renaming. */
+function basenameNoExt(name: string): string {
+  const i = name.lastIndexOf(".");
+  return i > 0 ? name.slice(0, i) : name;
+}
 
 /**
  * The corpus data view — a table of the documents your twin draws on, with one
@@ -64,6 +81,10 @@ export function CorpusTable({
   const [showUrl, setShowUrl] = React.useState(false);
   const [url, setUrl] = React.useState("");
   const [filter, setFilter] = React.useState("");
+  // Inline rename: which row is being renamed, its draft basename, and busy.
+  const [renaming, setRenaming] = React.useState<string | null>(null);
+  const [renameDraft, setRenameDraft] = React.useState("");
+  const [savingRename, setSavingRename] = React.useState(false);
 
   const uploadFiles = React.useCallback(
     async (list: FileList | null) => {
@@ -109,6 +130,40 @@ export function CorpusTable({
       }
     },
     [refresh],
+  );
+
+  const startRename = React.useCallback((name: string) => {
+    setRenaming(name);
+    setRenameDraft(basenameNoExt(name));
+  }, []);
+
+  const cancelRename = React.useCallback(() => {
+    setRenaming(null);
+    setRenameDraft("");
+  }, []);
+
+  const commitRename = React.useCallback(
+    async (oldName: string) => {
+      const next = renameDraft.trim();
+      // No-op (empty or unchanged basename) just closes the editor.
+      if (!next || next === basenameNoExt(oldName)) {
+        cancelRename();
+        return;
+      }
+      // Re-attach the original extension — the editor only edits the stem, so a
+      // ".txt" stays ".txt" (never silently coerced to ".md") and a dotted stem
+      // like "my.notes.md" isn't misread as having a ".notes" extension.
+      const dot = oldName.lastIndexOf(".");
+      const target = next + (dot > 0 ? oldName.slice(dot) : "");
+      setSavingRename(true);
+      const ok = await renameCorpusFile(oldName, target);
+      setSavingRename(false);
+      if (ok) {
+        cancelRename();
+        refresh();
+      }
+    },
+    [renameDraft, cancelRename, refresh],
   );
 
   const shown = filter.trim()
@@ -256,24 +311,57 @@ export function CorpusTable({
                 // A non-text file (PDF) only grounds answers under File Search.
                 // Under the local/none backends it's indexed by nothing — say so.
                 const pdfNote = !isText && backend !== "filesearch" ? "Not indexed" : null;
+                // Renamable: writable, a text doc, and not an auto-managed file.
+                const canRename = canWrite && isText && !isConventionFile(f.name);
+                const isRenaming = renaming === f.name;
                 return (
                   <tr key={f.name} className="border-b border-border last:border-0 hover:bg-accent/40">
                     <td className="px-4 py-2.5">
-                      <Link href={href} className="group flex min-w-0 items-center gap-2.5">
-                        <FileText
-                          className={cn("size-4 shrink-0", isText ? "text-muted-foreground" : "text-primary/70")}
-                          aria-hidden
-                        />
-                        <span className="truncate font-mono text-[13px] group-hover:underline">{f.name}</span>
-                        {pdfNote ? (
-                          <Badge
-                            variant="outline"
-                            className="text-amber-600 dark:text-amber-500 border-amber-500/40 shrink-0 text-[10px]"
+                      {isRenaming ? (
+                        <div className="flex min-w-0 items-center gap-2">
+                          <FileText className="text-muted-foreground size-4 shrink-0" aria-hidden />
+                          <Input
+                            value={renameDraft}
+                            onChange={(e) => setRenameDraft(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") void commitRename(f.name);
+                              if (e.key === "Escape") cancelRename();
+                            }}
+                            disabled={savingRename}
+                            autoFocus
+                            aria-label={`Rename ${f.name}`}
+                            className="h-8 flex-1 font-mono text-[13px]"
+                          />
+                          <Button
+                            type="button"
+                            size="sm"
+                            onClick={() => void commitRename(f.name)}
+                            disabled={savingRename || !renameDraft.trim()}
                           >
-                            {pdfNote}
-                          </Badge>
-                        ) : null}
-                      </Link>
+                            {savingRename ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
+                            Save
+                          </Button>
+                          <Button type="button" size="sm" variant="ghost" onClick={cancelRename} disabled={savingRename}>
+                            Cancel
+                          </Button>
+                        </div>
+                      ) : (
+                        <Link href={href} className="group flex min-w-0 items-center gap-2.5">
+                          <FileText
+                            className={cn("size-4 shrink-0", isText ? "text-muted-foreground" : "text-primary/70")}
+                            aria-hidden
+                          />
+                          <span className="truncate font-mono text-[13px] group-hover:underline">{f.name}</span>
+                          {pdfNote ? (
+                            <Badge
+                              variant="outline"
+                              className="text-amber-600 dark:text-amber-500 border-amber-500/40 shrink-0 text-[10px]"
+                            >
+                              {pdfNote}
+                            </Badge>
+                          ) : null}
+                        </Link>
+                      )}
                     </td>
                     <td className="hidden px-3 py-2.5 sm:table-cell">
                       <Badge variant="secondary" className="text-[10px] uppercase">
@@ -285,7 +373,9 @@ export function CorpusTable({
                       <RowActions
                         href={href}
                         canWrite={canWrite}
+                        canRename={canRename}
                         deleting={deleting === f.name}
+                        onRename={() => startRename(f.name)}
                         onDelete={() => void remove(f.name)}
                       />
                     </td>
@@ -322,12 +412,17 @@ export function CorpusTable({
 function RowActions({
   href,
   canWrite,
+  canRename,
   deleting,
+  onRename,
   onDelete,
 }: {
   href: string;
   canWrite: boolean;
+  /** Whether Rename is offered — false for auto-managed (convention) docs. */
+  canRename: boolean;
   deleting: boolean;
+  onRename: () => void;
   onDelete: () => void;
 }) {
   if (!canWrite) {
@@ -353,12 +448,22 @@ function RowActions({
           {deleting ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <MoreHorizontal className="size-4" aria-hidden />}
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-40">
+      <DropdownMenuContent align="end" className="w-48">
         <DropdownMenuItem asChild>
           <Link href={href}>
             <Pencil className="size-4" aria-hidden />
             Open
           </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          disabled={!canRename}
+          onSelect={canRename ? onRename : undefined}
+        >
+          <PenLine className="size-4" aria-hidden />
+          Rename
+          {canRename ? null : (
+            <span className="text-muted-foreground/70 ml-auto text-[11px]">Auto-managed</span>
+          )}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onSelect={onDelete}>

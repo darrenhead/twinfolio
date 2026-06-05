@@ -9,7 +9,7 @@
 // read — so a fresh deploy's committed corpus stays visible alongside anything
 // added live. Local backend = plain-text docs (File Search handles PDFs).
 // ─────────────────────────────────────────────────────────────────────────────
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 import { config } from "@/lib/config";
@@ -157,6 +157,38 @@ export async function writeCorpusFile(name: string, text: string): Promise<void>
   const dir = contentDir();
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, name), text, "utf8");
+}
+
+/**
+ * Rename a corpus file. Blob: read the old text, write it under the new name,
+ * delete the old object (there's no native move). FS: a plain rename. Both
+ * backends are touched the same way the other primitives split — so a rename
+ * works in dev and in a Blob-backed deploy alike. Text docs only (the editor +
+ * the rename UI gate to text extensions; PDFs aren't renamable here).
+ */
+export async function renameCorpusFile(oldName: string, newName: string): Promise<void> {
+  if (blobEnabled()) {
+    const text = await readCorpusFile(oldName);
+    if (text != null) {
+      await writeCorpusFile(newName, text);
+      await deleteCorpusFile(oldName);
+      return;
+    }
+    // Fall through to the FS path: the file may be a bundled doc with no Blob
+    // copy yet (Blob wins on read, but bundled files live on the filesystem).
+  }
+  try {
+    const dir = contentDir();
+    const from = join(dir, oldName);
+    const to = join(dir, newName);
+    if (existsSync(from)) {
+      mkdirSync(dir, { recursive: true });
+      renameSync(from, to);
+    }
+  } catch (err) {
+    console.error("[rag/corpus] rename failed:", err);
+    throw err;
+  }
 }
 
 /** Remove a corpus file from Blob (if present) and the dev content dir. */

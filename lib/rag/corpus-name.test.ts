@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   DELETABLE_EXT,
   TEXT_EXT,
+  isConventionFile,
   safeExistingName,
   safeNewName,
 } from "@/lib/rag/corpus-name";
@@ -71,5 +72,35 @@ describe("safeNewName", () => {
     expect(safeNewName("   ")).toBeNull();
     expect(safeNewName("...")).toBeNull();
     expect(safeNewName(undefined)).toBeNull();
+  });
+});
+
+describe("isConventionFile", () => {
+  it("flags profile.md case-insensitively", () => {
+    expect(isConventionFile("profile.md")).toBe(true);
+    expect(isConventionFile("PROFILE.MD")).toBe(true);
+  });
+
+  it("flags project README + upload docs", () => {
+    expect(isConventionFile("project-pico.md")).toBe(true);
+    expect(isConventionFile("project-pico-notes.md")).toBe(true);
+    expect(isConventionFile("Project-Pico.md")).toBe(true);
+  });
+
+  it("ignores ordinary corpus docs", () => {
+    expect(isConventionFile("about.md")).toBe(false);
+    expect(isConventionFile("my-projects.md")).toBe(false);
+    expect(isConventionFile("your-story.md")).toBe(false);
+  });
+
+  it("can't be tricked by a traversal prefix", () => {
+    expect(isConventionFile("../profile.md")).toBe(true);
+    expect(isConventionFile("nested/dir/project-x.md")).toBe(true);
+  });
+
+  it("handles empty / non-string input", () => {
+    expect(isConventionFile("")).toBe(false);
+    expect(isConventionFile(undefined)).toBe(false);
+    expect(isConventionFile(null)).toBe(false);
   });
 });

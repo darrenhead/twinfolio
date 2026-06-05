@@ -9,6 +9,7 @@ import { listProjectFiles } from "@/lib/rag/corpus-helpers";
 import {
   DELETABLE_EXT,
   TEXT_EXT,
+  isConventionFile,
   safeExistingName,
   safeNewName,
 } from "@/lib/rag/corpus-name";
@@ -16,6 +17,7 @@ import {
   corpusFileExists,
   deleteCorpusFile,
   readCorpusFile,
+  renameCorpusFile,
   writeCorpusFile,
 } from "@/lib/rag/corpus-store";
 
@@ -140,6 +142,75 @@ export async function PUT(req: Request) {
     console.error("[api/corpus/files] write failed:", err);
     return NextResponse.json(
       { error: "write_failed", message: err instanceof Error ? err.message : String(err) },
+      { status: 500 },
+    );
+  }
+}
+
+/**
+ * PATCH /api/corpus/files — rename a text corpus file (Rename). Body: { from, to }.
+ * Admin-gated, same-origin, writable. `from` must be an existing text file; `to`
+ * is sanitized like a new name. Convention files (profile.md, project-*) are
+ * auto-managed and can't be renamed here. The new name must be free (409 on
+ * collision). The file just moves — re-indexing happens on the next provision /
+ * live local read, exactly like the upload + PUT write paths (no extra step).
+ */
+export async function PATCH(req: Request) {
+  const blocked = gate(req);
+  if (blocked) return blocked;
+  if (!canWriteEnv() && !blobEnabled()) return readOnlyResponse("Renaming");
+
+  let body: { from?: string; to?: string };
+  try {
+    body = (await req.json()) as { from?: string; to?: string };
+  } catch {
+    return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  }
+
+  const from = safeExistingName(body.from, TEXT_EXT);
+  const to = safeNewName(body.to);
+  if (!from || !to) {
+    return NextResponse.json(
+      { error: "invalid_name", message: "Rename a .md, .mdx, or .txt file to another text name." },
+      { status: 400 },
+    );
+  }
+
+  // Don't let users rename the auto-managed docs — neither the source nor the
+  // target may be a convention file (profile.md / project README + uploads).
+  if (isConventionFile(from) || isConventionFile(to)) {
+    return NextResponse.json(
+      {
+        error: "convention_locked",
+        message: "profile.md and project README/upload files are managed automatically and can't be renamed here.",
+      },
+      { status: 400 },
+    );
+  }
+
+  if (from === to) {
+    return NextResponse.json({ ok: true, name: to });
+  }
+
+  try {
+    if (!(await corpusFileExists(from))) {
+      return NextResponse.json(
+        { error: "not_found", message: `“${from}” doesn't exist.` },
+        { status: 404 },
+      );
+    }
+    if (await corpusFileExists(to)) {
+      return NextResponse.json(
+        { error: "exists", message: `“${to}” already exists — pick another name.` },
+        { status: 409 },
+      );
+    }
+    await renameCorpusFile(from, to);
+    return NextResponse.json({ ok: true, name: to });
+  } catch (err) {
+    console.error("[api/corpus/files] rename failed:", err);
+    return NextResponse.json(
+      { error: "rename_failed", message: err instanceof Error ? err.message : String(err) },
       { status: 500 },
     );
   }

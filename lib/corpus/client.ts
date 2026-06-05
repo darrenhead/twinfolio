@@ -38,6 +38,29 @@ export async function uploadCorpusFiles(
   }
 }
 
+/** Rename a corpus document. Returns true on success. */
+export async function renameCorpusFile(oldName: string, newName: string): Promise<boolean> {
+  try {
+    const res = await fetch("/api/corpus/files", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ from: oldName, to: newName }),
+    });
+    const data = (await res.json().catch(() => null)) as
+      | { name?: string; message?: string; error?: string }
+      | null;
+    if (!res.ok) {
+      toast.error(data?.message ?? data?.error ?? "Couldn't rename that file.");
+      return false;
+    }
+    toast.success(`Renamed to “${data?.name ?? newName}”`);
+    return true;
+  } catch {
+    toast.error("Network error — couldn't rename.");
+    return false;
+  }
+}
+
 /** Import a web page into the corpus as a note. Returns true on success. */
 export async function importCorpusUrl(url: string): Promise<boolean> {
   const value = url.trim();
