@@ -21,7 +21,7 @@ export default function SettingsModelsPage() {
   const [suggested, setSuggested] = useState<ModelPresets | null>(null);
   const [catalogError, setCatalogError] = useState<string | null>(null);
   const [q, setQ] = useState("");
-  const [assignTarget, setAssignTarget] = useState<"default" | PresetKey>("default");
+  const [assignTarget, setAssignTarget] = useState<"default" | PresetKey | "interview">("default");
 
   useEffect(() => {
     let alive = true;
@@ -61,6 +61,10 @@ export default function SettingsModelsPage() {
   const assign = (id: string) => {
     if (assignTarget === "default") {
       setConfig({ ...config, models: { ...config.models, default: id } });
+    } else if (assignTarget === "interview") {
+      // The text-interview brain. Empty = inherit Default; a tool-capable model
+      // is needed for the interviewer to read links you share (read_url).
+      setConfig({ ...config, interview: { ...config.interview, textModel: id } });
     } else {
       setConfig({
         ...config,
@@ -99,9 +103,33 @@ export default function SettingsModelsPage() {
             <CurrentRow label="Cheap preset" value={config.models.presets.cheap} active={assignTarget === "cheap"} onPick={() => setAssignTarget("cheap")} />
             <CurrentRow label="Balanced preset" value={config.models.presets.balanced} active={assignTarget === "balanced"} onPick={() => setAssignTarget("balanced")} />
             <CurrentRow label="Best preset" value={config.models.presets.best} active={assignTarget === "best"} onPick={() => setAssignTarget("best")} />
-            <p className="text-xs text-muted-foreground">
-              Pick a slot above, then click a model below to assign it.
-            </p>
+            <CurrentRow label="Interview" value={config.interview.textModel || "— inherits Default"} active={assignTarget === "interview"} onPick={() => setAssignTarget("interview")} />
+            {assignTarget === "interview" ? (
+              <p className="text-muted-foreground flex flex-wrap items-center gap-x-1.5 text-xs">
+                <span>
+                  The text-interview brain. Pick a model with the{" "}
+                  <Badge variant="outline" className="mx-0.5 gap-1 align-middle text-[10px]">
+                    <Wrench className="h-3 w-3" /> tools
+                  </Badge>{" "}
+                  badge so the interview can read links you share.
+                </span>
+                {config.interview.textModel ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setConfig({ ...config, interview: { ...config.interview, textModel: "" } })
+                    }
+                    className="text-foreground underline-offset-2 hover:underline"
+                  >
+                    Reset to Default
+                  </button>
+                ) : null}
+              </p>
+            ) : (
+              <p className="text-xs text-muted-foreground">
+                Pick a slot above, then click a model below to assign it.
+              </p>
+            )}
             {suggested && (suggested.cheap || suggested.balanced || suggested.best) ? (
               <Button type="button" variant="outline" size="sm" onClick={applySuggested}>
                 <Sparkles className="h-4 w-4" /> Use suggested presets
@@ -137,6 +165,7 @@ export default function SettingsModelsPage() {
                 {filtered.map((m) => {
                   const isAssigned =
                     config.models.default === m.id ||
+                    config.interview.textModel === m.id ||
                     Object.values(config.models.presets).includes(m.id);
                   return (
                     <li key={m.id}>
