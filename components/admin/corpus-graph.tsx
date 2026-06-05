@@ -85,6 +85,14 @@ const LEGEND: { kind: GraphNodeKind; label: string }[] = [
 // Order connection groups read top-to-bottom in the detail panel.
 const GROUP_ORDER: GraphNodeKind[] = ["self", "project", "document", "topic", "tag"];
 
+/** Two-letter monogram from a name ("Darren Head" → "DH") for the avatar fallback. */
+function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "?";
+  if (parts.length === 1) return parts[0]!.slice(0, 2).toUpperCase();
+  return (parts[0]![0]! + parts[parts.length - 1]![0]!).toUpperCase();
+}
+
 type Sim = { px: Float64Array; py: Float64Array; vx: Float64Array; vy: Float64Array };
 type Snapshot = { px: number[]; py: number[] };
 type Transform = { x: number; y: number; k: number };
@@ -434,15 +442,64 @@ export function CorpusGraph({ graph, className }: { graph: CorpusGraph; classNam
                     aria-label={`${KIND_LABEL[node.kind]}: ${node.label}`}
                     style={{ cursor: "pointer" }}
                   >
-                    <circle
-                      r={r}
-                      strokeWidth={isSelected ? 3 : node.kind === "self" ? 2 : 1.5}
-                      className={cn(
-                        NODE_CLASS[node.kind],
-                        "outline-none [stroke-linejoin:round]",
-                        isSelected && "stroke-ring",
-                      )}
-                    />
+                    {node.image ? (
+                      // Avatar node (the owner): photo clipped to the circle, with
+                      // a colored ring. Falls back to the monogram branch when no
+                      // image is set.
+                      <>
+                        <clipPath id={`twinmap-clip-${i}`}>
+                          <circle r={r} />
+                        </clipPath>
+                        <image
+                          href={node.image}
+                          x={-r}
+                          y={-r}
+                          width={2 * r}
+                          height={2 * r}
+                          clipPath={`url(#twinmap-clip-${i})`}
+                          preserveAspectRatio="xMidYMid slice"
+                        />
+                        <circle
+                          r={r}
+                          fill="none"
+                          strokeWidth={isSelected ? 3 : 2}
+                          className={cn(
+                            "stroke-primary outline-none [stroke-linejoin:round]",
+                            isSelected && "stroke-ring",
+                          )}
+                        />
+                      </>
+                    ) : node.kind === "self" ? (
+                      // No avatar → graceful monogram fallback on the brand color.
+                      <>
+                        <circle
+                          r={r}
+                          strokeWidth={isSelected ? 3 : 2}
+                          className={cn(
+                            NODE_CLASS.self,
+                            "outline-none [stroke-linejoin:round]",
+                            isSelected && "stroke-ring",
+                          )}
+                        />
+                        <text
+                          textAnchor="middle"
+                          dominantBaseline="central"
+                          className="fill-primary-foreground pointer-events-none select-none text-[11px] font-semibold"
+                        >
+                          {initials(node.label)}
+                        </text>
+                      </>
+                    ) : (
+                      <circle
+                        r={r}
+                        strokeWidth={isSelected ? 3 : 1.5}
+                        className={cn(
+                          NODE_CLASS[node.kind],
+                          "outline-none [stroke-linejoin:round]",
+                          isSelected && "stroke-ring",
+                        )}
+                      />
+                    )}
                     {showLabel ? (
                       <text
                         x={0}
@@ -522,10 +579,22 @@ function DetailPanel({
   onClose: () => void;
   onOpen: (href: string) => void;
 }) {
-  const groups = GROUP_ORDER.map((kind) => ({
-    kind,
-    items: neighbors.filter((n) => n.kind === kind),
-  })).filter((g) => g.items.length > 0);
+  // Show real links only — exclude "self" (everything connects to you, so the
+  // chip is noise). The summary sentence states the node's reach at a glance.
+  const linked = neighbors.filter((n) => n.kind !== "self");
+  const groups = GROUP_ORDER.filter((k) => k !== "self")
+    .map((kind) => ({ kind, items: linked.filter((n) => n.kind === kind) }))
+    .filter((g) => g.items.length > 0);
+  const connectionSummary =
+    groups.length > 0
+      ? `Linked to ${groups
+          .map(
+            (g) => `${g.items.length} ${KIND_LABEL[g.kind].toLowerCase()}${g.items.length > 1 ? "s" : ""}`,
+          )
+          .join(" · ")}.`
+      : node.kind === "self"
+        ? null
+        : "Not yet linked to other topics or projects — a standalone source.";
 
   return (
     <aside
@@ -541,6 +610,11 @@ function DetailPanel({
           <h3 className="text-foreground truncate text-sm font-semibold" title={node.label}>
             {node.label}
           </h3>
+          {node.meta ? (
+            <p className="text-muted-foreground mt-0.5 text-[11px] uppercase tracking-wide">
+              {node.meta}
+            </p>
+          ) : null}
         </div>
         <button
           type="button"
@@ -554,6 +628,10 @@ function DetailPanel({
 
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
         <p className="text-muted-foreground text-xs leading-relaxed">{KIND_BLURB[node.kind]}</p>
+
+        {connectionSummary ? (
+          <p className="text-foreground/80 text-xs font-medium leading-relaxed">{connectionSummary}</p>
+        ) : null}
 
         {node.summary ? (
           <p className="text-foreground/90 text-[13px] leading-relaxed">{node.summary}</p>

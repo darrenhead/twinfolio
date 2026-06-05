@@ -27,6 +27,8 @@ export type GraphNode = {
   meta?: string;
   /** Short "what's in here" blurb for the detail panel (doc excerpt / project description). */
   summary?: string;
+  /** Optional node image — the owner's avatar on the self node. Falls back to a monogram. */
+  image?: string;
 };
 
 export type GraphEdge = { source: string; target: string };
@@ -148,10 +150,12 @@ export function prettyDocLabel(name: string): string {
  */
 export function buildCorpusGraph(input: {
   ownerName: string;
+  /** The owner's avatar (data URL / public path) — drawn inside the self node. */
+  ownerAvatar?: string;
   docs: GraphDoc[];
   projects: GraphProject[];
 }): CorpusGraph {
-  const { ownerName, docs, projects } = input;
+  const { ownerName, ownerAvatar, docs, projects } = input;
 
   const nodes: GraphNode[] = [];
   const edges: GraphEdge[] = [];
@@ -174,7 +178,7 @@ export function buildCorpusGraph(input: {
 
   // Centre: the owner.
   const SELF = "self";
-  addNode({ id: SELF, label: ownerName || "You", kind: "self" });
+  addNode({ id: SELF, label: ownerName || "You", kind: "self", image: ownerAvatar || undefined });
 
   // Documents → the owner. Index by exact filename so projects can link theirs.
   const docNodeByName = new Map<string, string>();

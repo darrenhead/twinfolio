@@ -19,6 +19,7 @@ export default async function KnowledgeMapPage() {
 
   const graph = buildCorpusGraph({
     ownerName: config.persona.name,
+    ownerAvatar: config.persona.avatar,
     docs: files.map((f) => ({ name: f.name, ext: f.ext, text: textByName.get(f.name) ?? null })),
     projects: config.projects.map((p) => ({
       slug: p.slug,
