@@ -7,6 +7,19 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import type { TwinfolioConfig } from "@/lib/config/schema";
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Twinfolio project identity — used by the "Powered by" credit badge and the
+// legal pages. When you publish a project home (a twinfolio.dev landing or your
+// GitHub repo), point TWINFOLIO_URL at it: this is the single source of truth,
+// so the badge link updates everywhere in one edit.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** The open-source template this site is built on. */
+export const TWINFOLIO_NAME = "Twinfolio";
+
+/** Where the "Powered by Twinfolio" badge + legal links point. One-line swap. */
+export const TWINFOLIO_URL = "https://github.com/darrenhead/twinfolio";
+
 /** What the brand mark should render as. */
 export type BrandMarkResolved =
   | { kind: "wordmark" }

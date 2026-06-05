@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { Hero } from "./hero";
 import { Composer } from "./composer";
 import { ChatThread } from "./chat-thread";
+import { ChatDisclaimer } from "./chat-disclaimer";
 import { GradientBackground } from "@/components/layout/gradient-background";
 import {
   conversationHref,
@@ -217,6 +218,7 @@ export function ChatSurface({
                 status={status}
                 onStop={stop}
               />
+              <ChatDisclaimer className="mt-2" />
             </div>
           </motion.div>
         ) : (
@@ -240,6 +242,7 @@ export function ChatSurface({
                   autoFocus
                 />
                 {chipsEl}
+                <ChatDisclaimer />
               </div>
             </div>
 
@@ -256,6 +259,7 @@ export function ChatSurface({
                   status={status}
                   onStop={stop}
                 />
+                <ChatDisclaimer />
               </div>
             </div>
           </motion.div>

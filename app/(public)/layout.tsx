@@ -27,7 +27,12 @@ export default async function PublicLayout({
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
-      <SiteSidebar name={name} avatar={avatar} brand={brand} />
+      <SiteSidebar
+        name={name}
+        avatar={avatar}
+        brand={brand}
+        poweredBy={config.site.poweredBy}
+      />
       <SidebarInset className="bg-transparent">
         <SiteHeader />
         {children}

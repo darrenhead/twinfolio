@@ -14,6 +14,7 @@ import {
 import { BrandMark } from "@/components/layout/brand-mark"
 import type { BrandMarkResolved } from "@/lib/brand"
 import { LegalCorner } from "@/components/layout/legal-corner"
+import { PoweredBy } from "@/components/layout/powered-by"
 import { NewChatButton } from "@/components/layout/new-chat-button"
 import { RecentChats } from "@/components/layout/recent-chats"
 import { SearchChatsButton } from "@/components/layout/search-chats-button"
@@ -76,10 +77,13 @@ export function SiteSidebar({
   name,
   avatar,
   brand,
+  poweredBy = false,
 }: {
   name: string
   avatar?: string
   brand?: BrandMarkResolved
+  /** Show the "Powered by Twinfolio" credit badge (config.site.poweredBy). */
+  poweredBy?: boolean
 }) {
   const pathname = usePathname()
 
@@ -172,6 +176,10 @@ export function SiteSidebar({
           variant="strip"
           className="group-data-[collapsible=icon]:hidden"
         />
+
+        {poweredBy ? (
+          <PoweredBy className="group-data-[collapsible=icon]:hidden" />
+        ) : null}
       </SidebarFooter>
 
       {/* Thin clickable strip at the rail's outer edge — desktop only. Lets
