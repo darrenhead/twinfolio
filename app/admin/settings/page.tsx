@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { Search, Wrench, Check, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Loader2, Sparkles, Wrench } from "lucide-react";
 import { useConfigEditor, SaveBar, EditorStatus } from "../_lib";
 import type { ModelRow, ModelPresets } from "@/app/api/models/route";
 import { CollapsibleSection } from "@/components/admin/collapsible-section";
@@ -10,18 +10,31 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { ModelPicker } from "@/components/models/model-picker";
 import { LanguageSelect } from "@/components/interview/language-select";
 import { cn } from "@/lib/utils";
 
 type PresetKey = "cheap" | "balanced" | "best";
 
+const PRESET_META: { key: PresetKey; label: string; hint: string }[] = [
+  { key: "cheap", label: "Cheap", hint: "Lowest cost, high volume" },
+  { key: "balanced", label: "Balanced", hint: "Everyday default" },
+  { key: "best", label: "Best", hint: "Flagship quality" },
+];
+
+/**
+ * Settings → Models. Mirrors the onboarding model step: one branded
+ * {@link ModelPicker} per slot (logos, provider grouping, search, tool + price)
+ * — Default, the quick-switch presets, and the text-interview brain — plus
+ * fallback routing and the voice-interview language. Degrades to plain id
+ * inputs if the OpenRouter catalog can't load.
+ */
 export default function SettingsModelsPage() {
   const { config, setConfig, state, error, save } = useConfigEditor();
   const [models, setModels] = useState<ModelRow[]>([]);
   const [suggested, setSuggested] = useState<ModelPresets | null>(null);
   const [catalogError, setCatalogError] = useState<string | null>(null);
-  const [q, setQ] = useState("");
-  const [assignTarget, setAssignTarget] = useState<"default" | PresetKey | "interview">("default");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let alive = true;
@@ -39,6 +52,8 @@ export default function SettingsModelsPage() {
         if (json.error) setCatalogError(json.error);
       } catch (e) {
         if (alive) setCatalogError(e instanceof Error ? e.message : "Catalog unavailable");
+      } finally {
+        if (alive) setLoading(false);
       }
     })();
     return () => {
@@ -46,165 +61,203 @@ export default function SettingsModelsPage() {
     };
   }, []);
 
-  const filtered = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    const list = needle
-      ? models.filter((m) => m.id.toLowerCase().includes(needle) || m.name.toLowerCase().includes(needle))
-      : models;
-    return list.slice(0, 200);
-  }, [models, q]);
-
   if (!config) {
     return <EditorStatus state={state} error={error} />;
   }
 
-  const assign = (id: string) => {
-    if (assignTarget === "default") {
-      setConfig({ ...config, models: { ...config.models, default: id } });
-    } else if (assignTarget === "interview") {
-      // The text-interview brain. Empty = inherit Default; a tool-capable model
-      // is needed for the interviewer to read links you share (read_url).
-      setConfig({ ...config, interview: { ...config.interview, textModel: id } });
-    } else {
-      setConfig({
-        ...config,
-        models: { ...config.models, presets: { ...config.models.presets, [assignTarget]: id } },
-      });
-    }
-  };
+  const m = config.models;
+  const failed = Boolean(catalogError) || models.length === 0;
+  const enabled = m.presetsEnabled;
+  const anyPreset = enabled.cheap || enabled.balanced || enabled.best;
+
+  const patchModels = (patch: Partial<typeof m>) =>
+    setConfig({ ...config, models: { ...config.models, ...patch } });
+  const setPreset = (key: PresetKey, id: string) =>
+    patchModels({ presets: { ...m.presets, [key]: id } });
+  const setPresetEnabled = (key: PresetKey, on: boolean) =>
+    patchModels({ presetsEnabled: { ...m.presetsEnabled, [key]: on } });
+  const setAllPresets = (on: boolean) =>
+    patchModels({ presetsEnabled: { cheap: on, balanced: on, best: on } });
+  const setInterviewModel = (id: string) =>
+    setConfig({ ...config, interview: { ...config.interview, textModel: id } });
 
   const applySuggested = () => {
     if (!suggested) return;
-    setConfig({
-      ...config,
-      models: {
-        ...config.models,
-        default: suggested.cheap ?? config.models.default,
-        presets: {
-          cheap: suggested.cheap ?? config.models.presets.cheap,
-          balanced: suggested.balanced ?? config.models.presets.balanced,
-          best: suggested.best ?? config.models.presets.best,
-        },
+    patchModels({
+      default: suggested.cheap ?? m.default,
+      presets: {
+        cheap: suggested.cheap ?? m.presets.cheap,
+        balanced: suggested.balanced ?? m.presets.balanced,
+        best: suggested.best ?? m.presets.best,
       },
     });
   };
 
   return (
     <>
-
       <div className="space-y-6">
         <CollapsibleSection
-          title="Current selection"
-          description="What your twin uses today."
+          title="Models"
+          description="The brain your twin runs on. Pick from the live OpenRouter catalog."
           defaultOpen
         >
-          <div className="space-y-3">
-            <CurrentRow label="Default" value={config.models.default} active={assignTarget === "default"} onPick={() => setAssignTarget("default")} />
-            <CurrentRow label="Cheap preset" value={config.models.presets.cheap} active={assignTarget === "cheap"} onPick={() => setAssignTarget("cheap")} />
-            <CurrentRow label="Balanced preset" value={config.models.presets.balanced} active={assignTarget === "balanced"} onPick={() => setAssignTarget("balanced")} />
-            <CurrentRow label="Best preset" value={config.models.presets.best} active={assignTarget === "best"} onPick={() => setAssignTarget("best")} />
-            <CurrentRow label="Interview" value={config.interview.textModel || "— inherits Default"} active={assignTarget === "interview"} onPick={() => setAssignTarget("interview")} />
-            {assignTarget === "interview" ? (
+          <div className="space-y-6">
+            {loading ? (
+              <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
+                <Loader2 className="size-3.5 animate-spin" aria-hidden />
+                Loading catalog…
+              </span>
+            ) : null}
+
+            {/* Default ------------------------------------------------------ */}
+            <section className="space-y-2.5">
+              <Label id="model-default-label" className="text-sm font-medium">
+                Default model
+              </Label>
+              {failed ? (
+                <Input
+                  aria-labelledby="model-default-label"
+                  value={m.default}
+                  onChange={(e) => patchModels({ default: e.target.value })}
+                  placeholder="provider/model-id"
+                  className="font-mono text-xs"
+                />
+              ) : (
+                <ModelPicker
+                  value={m.default}
+                  onChange={(id) => patchModels({ default: id })}
+                  models={models}
+                  placeholder="Select the default model…"
+                  ariaLabelledby="model-default-label"
+                />
+              )}
+              <p className="text-muted-foreground bg-muted/40 rounded-lg px-3 py-2 text-xs leading-relaxed">
+                <span className="text-foreground font-medium">Free models work great here.</span>{" "}
+                OpenRouter&rsquo;s $0 models run over the same chat API (rate-limited). Retrieval runs
+                on Gemini File Search either way, so a free model doesn&rsquo;t affect your twin&rsquo;s
+                memory.
+              </p>
+            </section>
+
+            {/* Interview ---------------------------------------------------- */}
+            <section className="border-border space-y-2.5 border-t pt-6">
+              <Label id="model-interview-label" className="text-sm font-medium">
+                Interview model
+              </Label>
+              {failed ? (
+                <Input
+                  aria-labelledby="model-interview-label"
+                  value={config.interview.textModel}
+                  onChange={(e) => setInterviewModel(e.target.value)}
+                  placeholder="provider/model-id (blank = inherit default)"
+                  className="font-mono text-xs"
+                />
+              ) : (
+                <ModelPicker
+                  value={config.interview.textModel}
+                  onChange={setInterviewModel}
+                  models={models}
+                  placeholder="Inherits the default model"
+                  ariaLabelledby="model-interview-label"
+                />
+              )}
               <p className="text-muted-foreground flex flex-wrap items-center gap-x-1.5 text-xs">
                 <span>
                   The text-interview brain. Pick a model with the{" "}
                   <Badge variant="outline" className="mx-0.5 gap-1 align-middle text-[10px]">
                     <Wrench className="h-3 w-3" /> tools
                   </Badge>{" "}
-                  badge so the interview can read links you share.
+                  badge so it can read links you share. Empty inherits Default.
                 </span>
                 {config.interview.textModel ? (
                   <button
                     type="button"
-                    onClick={() =>
-                      setConfig({ ...config, interview: { ...config.interview, textModel: "" } })
-                    }
+                    onClick={() => setInterviewModel("")}
                     className="text-foreground underline-offset-2 hover:underline"
                   >
                     Reset to Default
                   </button>
                 ) : null}
               </p>
-            ) : (
-              <p className="text-xs text-muted-foreground">
-                Pick a slot above, then click a model below to assign it.
-              </p>
-            )}
-            {suggested && (suggested.cheap || suggested.balanced || suggested.best) ? (
-              <Button type="button" variant="outline" size="sm" onClick={applySuggested}>
-                <Sparkles className="h-4 w-4" /> Use suggested presets
-              </Button>
-            ) : null}
-          </div>
-        </CollapsibleSection>
+            </section>
 
-        <CollapsibleSection
-          title="Catalog"
-          description={
-            catalogError
-              ? "OpenRouter catalog unavailable — your saved config still applies. You can type a model id directly in Identity/env."
-              : `${models.length} models. Click one to assign it to the “${assignTarget}” slot.`
-          }
-          defaultOpen
-        >
-          <div className="space-y-3">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="Search models (e.g. claude, gpt, gemini)…"
-                className="pl-9"
-              />
-            </div>
+            {/* Presets ------------------------------------------------------ */}
+            <section className="border-border space-y-4 border-t pt-6">
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <h3 className="text-sm font-medium">Quick-switch presets</h3>
+                  <p className="text-muted-foreground text-xs">
+                    Tiers visitors can switch between in the chat.{" "}
+                    <Wrench className="inline size-3" aria-hidden /> indicates tool support.
+                  </p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  {suggested && (suggested.cheap || suggested.balanced || suggested.best) ? (
+                    <Button type="button" variant="outline" size="sm" onClick={applySuggested}>
+                      <Sparkles className="h-4 w-4" /> Suggested
+                    </Button>
+                  ) : null}
+                  <Switch
+                    checked={anyPreset}
+                    onCheckedChange={setAllPresets}
+                    aria-label="Offer quick-switch presets"
+                  />
+                </div>
+              </div>
 
-            {models.length === 0 && !catalogError ? (
-              <p className="text-sm text-muted-foreground">Loading catalog…</p>
-            ) : (
-              <ul className="max-h-[28rem] divide-y divide-border overflow-y-auto rounded-lg border border-border">
-                {filtered.map((m) => {
-                  const isAssigned =
-                    config.models.default === m.id ||
-                    config.interview.textModel === m.id ||
-                    Object.values(config.models.presets).includes(m.id);
+              {!anyPreset ? (
+                <p className="text-muted-foreground text-xs">
+                  Presets are off — your chat offers only the default model.
+                </p>
+              ) : null}
+
+              <div className={cn("divide-border/50 flex flex-col divide-y", !anyPreset && "hidden")}>
+                {PRESET_META.map(({ key, label, hint }) => {
+                  const on = enabled[key];
                   return (
-                    <li key={m.id}>
-                      <button
-                        type="button"
-                        onClick={() => assign(m.id)}
-                        className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-accent/50"
+                    <div key={key} className="py-4 first:pt-0 last:pb-0">
+                      <label
+                        htmlFor={`preset-${key}-toggle`}
+                        className="flex cursor-pointer items-center justify-between gap-3"
                       >
-                        <span className="min-w-0 flex-1">
-                          <span className="flex items-center gap-2">
-                            <span className="truncate text-sm font-medium">{m.name}</span>
-                            {m.supportsTools ? (
-                              <Badge variant="outline" className="gap-1 text-[10px]">
-                                <Wrench className="h-3 w-3" /> tools
-                              </Badge>
-                            ) : null}
-                            {isAssigned ? (
-                              <Badge variant="secondary" className="gap-1 text-[10px]">
-                                <Check className="h-3 w-3" /> in use
-                              </Badge>
-                            ) : null}
+                        <span className="space-y-0.5">
+                          <span id={`preset-${key}-label`} className="block text-sm font-medium">
+                            {label}
                           </span>
-                          <span className="block truncate font-mono text-xs text-muted-foreground">
-                            {m.id}
-                          </span>
+                          <span className="text-muted-foreground block text-xs">{hint}</span>
                         </span>
-                        <span className="shrink-0 text-right text-xs tabular-nums text-muted-foreground">
-                          <span className="block">{fmtPrice(m.promptPerM)} in</span>
-                          <span className="block">{fmtPrice(m.completionPerM)} out</span>
-                        </span>
-                      </button>
-                    </li>
+                        <Switch
+                          id={`preset-${key}-toggle`}
+                          checked={on}
+                          onCheckedChange={(checked) => setPresetEnabled(key, checked)}
+                        />
+                      </label>
+                      {on ? (
+                        <div className="mt-3">
+                          {failed ? (
+                            <Input
+                              aria-labelledby={`preset-${key}-label`}
+                              value={m.presets[key]}
+                              onChange={(e) => setPreset(key, e.target.value)}
+                              placeholder="provider/model-id"
+                              className="font-mono text-xs"
+                            />
+                          ) : (
+                            <ModelPicker
+                              value={m.presets[key]}
+                              onChange={(id) => setPreset(key, id)}
+                              models={models}
+                              placeholder={`Pick ${label.toLowerCase()}…`}
+                              ariaLabelledby={`preset-${key}-label`}
+                            />
+                          )}
+                        </div>
+                      ) : null}
+                    </div>
                   );
                 })}
-                {filtered.length === 0 ? (
-                  <li className="px-4 py-3 text-sm text-muted-foreground">No matches.</li>
-                ) : null}
-              </ul>
-            )}
+              </div>
+            </section>
           </div>
         </CollapsibleSection>
 
@@ -307,37 +360,4 @@ export default function SettingsModelsPage() {
       <SaveBar state={state} error={error} onSave={() => void save()} />
     </>
   );
-}
-
-function CurrentRow({
-  label,
-  value,
-  active,
-  onPick,
-}: {
-  label: string;
-  value: string;
-  active: boolean;
-  onPick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onPick}
-      className={cn(
-        "flex w-full items-center justify-between gap-3 rounded-md border px-4 py-2.5 text-left transition-colors",
-        active ? "border-primary bg-primary/5" : "border-border hover:bg-accent/50",
-      )}
-    >
-      <span className="text-sm font-medium">{label}</span>
-      <span className="truncate font-mono text-xs text-muted-foreground">{value || "—"}</span>
-    </button>
-  );
-}
-
-function fmtPrice(perM: number | null): string {
-  if (perM == null) return "n/a";
-  if (perM === 0) return "$0";
-  if (perM < 1) return `$${perM.toFixed(2)}`;
-  return `$${perM.toFixed(2)}`;
 }
