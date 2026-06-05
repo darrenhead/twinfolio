@@ -4,10 +4,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Add01Icon,
   ArrowUp02Icon,
-  CodeSquareIcon,
   Edit02Icon,
   FolderLibraryIcon,
-  PackageIcon,
   Search01Icon,
 } from "@hugeicons/core-free-icons";
 
@@ -37,8 +35,6 @@ export function SiteBlock() {
           <SideRow icon={Search01Icon} label="Search chats" />
           <div className="h-2" />
           <SideRow icon={FolderLibraryIcon} label="Projects" />
-          <SideRow icon={CodeSquareIcon} label="Tools" />
-          <SideRow icon={PackageIcon} label="Skills" />
 
           <div className="text-muted-foreground/70 mt-3 px-2 text-[10px] font-semibold tracking-wide uppercase">
             Recent

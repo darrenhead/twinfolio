@@ -4,10 +4,8 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
-  CodeSquareIcon,
   FolderLibraryIcon,
   LayoutAlignLeftIcon,
-  PackageIcon,
   PanelLeftOpenIcon,
 } from "@hugeicons/core-free-icons"
 
@@ -61,8 +59,6 @@ const NAV_ITEMS: NavItem[] = [
     tooltip: "Projects",
     icon: FolderLibraryIcon,
   },
-  { href: "/tools", label: "Tools", tooltip: "Tools", icon: CodeSquareIcon },
-  { href: "/skills", label: "Skills", tooltip: "Skills", icon: PackageIcon },
 ]
 
 /**
