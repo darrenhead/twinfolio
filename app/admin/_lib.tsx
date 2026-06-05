@@ -105,9 +105,9 @@ export function SaveBar({
   disabled?: boolean;
 }) {
   const label =
-    state === "saving" ? "Saving…" : state === "saved" ? "Saved ✓" : state === "error" ? "Retry save" : "Save changes";
+    state === "saving" ? "Saving…" : state === "saved" ? "Saved ✓" : state === "error" ? "Retry" : "Save";
   return (
-    <div className="sticky bottom-0 mt-6 flex items-center justify-between gap-3 border-t border-border bg-background/95 py-4 backdrop-blur">
+    <div className="bg-background sticky bottom-0 mt-auto flex items-center justify-between gap-3 border-t border-border py-4">
       <div className="text-sm">
         {state === "error" && error ? (
           <span className="text-destructive">{error}</span>

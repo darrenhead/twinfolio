@@ -19,7 +19,7 @@ function initialsOf(name: string): string {
  * avatar tiny enough to live in twinfolio.json (no upload endpoint, no DB), and
  * works identically in dev and on serverless — the template's zero-infra ethos.
  */
-function fileToAvatarDataUrl(file: File): Promise<string> {
+export function fileToAvatarDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(reader.error ?? new Error("read failed"));

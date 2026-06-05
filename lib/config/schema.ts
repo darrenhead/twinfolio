@@ -37,6 +37,15 @@ export const twinfolioConfigSchema = z.object({
       instagram: z.string().optional(),
       email: z.string().optional(),
     }),
+    /** Optional brand logo (small inline data URL or public path), used when
+     *  `logoStyle` is "upload". */
+    logo: z.string().default(""),
+    /** How the brand mark renders in the header/sidebar:
+     *  - "wordmark"  → the site name as text (default)
+     *  - "upload"    → the uploaded `logo` image
+     *  - "photo"     → reuse the persona avatar
+     *  - "monogram"  → initials on the brand color */
+    logoStyle: z.enum(["wordmark", "upload", "photo", "monogram"]).default("wordmark"),
     poweredBy: z.boolean(),
   }),
   persona: z.object({
@@ -132,6 +141,8 @@ export const DEFAULT_CONFIG: TwinfolioConfig = {
     description:
       "A personal portfolio with a chat that answers as me — grounded in my real work and background.",
     social: {},
+    logo: "",
+    logoStyle: "wordmark",
     poweredBy: true,
   },
   persona: {
@@ -140,11 +151,12 @@ export const DEFAULT_CONFIG: TwinfolioConfig = {
     shortBio:
       "I build things. Replace this with a sentence or two about who you are. Then drop your real story into the content/ folder and run the corpus sync.",
     positioning:
-      "Answer in the first person, warmly and concisely. Stay grounded in the retrieved context — never invent facts, titles, dates, or numbers. If you don't know, say so and offer to connect.",
+      "Answer in the first person, in the owner's voice — calibrated and concise, never sycophantic (no 'great question!' filler). Lead with the substance. Stay strictly grounded in the retrieved context: never invent facts, titles, dates, or numbers, and when the context doesn't cover something, say so plainly (\"I haven't written about that\") instead of guessing — then offer to connect.",
     guardrails: [
       "Only state facts supported by the retrieved CONTEXT for this turn.",
       "Never fabricate employers, dates, metrics, or credentials.",
-      "If asked something outside the context, say you're not sure and suggest getting in touch.",
+      "When retrieval is empty or low-confidence, decline plainly (\"I haven't written about that\") rather than guessing.",
+      "Be direct and calibrated — no flattery, no 'great question', no filler.",
     ],
     greeting:
       "Hi — I'm an AI version of the site owner. Ask me about my work, projects, or background.",

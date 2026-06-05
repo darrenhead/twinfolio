@@ -4,13 +4,13 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
   LayoutDashboard,
-  Sparkles,
   User,
   Palette,
   Paintbrush,
   FolderOpen,
   Cpu,
   Gauge,
+  Settings,
   Rocket,
   type LucideIcon,
 } from "lucide-react"
@@ -31,15 +31,18 @@ type NavItem = {
 
 // The template's canonical admin routes. These map 1:1 to the existing
 // pages under app/admin/* — do not drop any without removing its page.
+// Onboarding (/welcome) is intentionally NOT here: it's the first-run wizard,
+// reached from the Dashboard's "First-run wizard" card or on first use. Every
+// field it sets is editable here as-and-when (Identity, Branding, Corpus…).
 export const ADMIN_NAV: NavItem[] = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/welcome", label: "Onboarding", icon: Sparkles },
   { href: "/admin/identity", label: "Identity", icon: User },
   { href: "/admin/branding", label: "Branding", icon: Palette },
   { href: "/admin/theme", label: "Theme", icon: Paintbrush },
   { href: "/admin/corpus", label: "Corpus", icon: FolderOpen },
   { href: "/admin/models", label: "Models", icon: Cpu },
   { href: "/admin/usage", label: "Usage", icon: Gauge },
+  { href: "/admin/settings", label: "Settings", icon: Settings },
   { href: "/admin/deploy", label: "Deploy", icon: Rocket },
 ]
 

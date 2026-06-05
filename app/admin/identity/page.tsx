@@ -4,7 +4,8 @@ import { Plus, Trash2 } from "lucide-react";
 import { useConfigEditor, SectionHeader, SaveBar, EditorStatus } from "../_lib";
 import type { TwinfolioConfig } from "@/lib/config/schema";
 import type { Project } from "@/lib/types";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { AvatarUpload } from "@/components/onboarding/avatar-upload";
+import { CollapsibleSection } from "@/components/admin/collapsible-section";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -42,12 +43,13 @@ export default function IdentityPage() {
       />
 
       <div className="space-y-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Persona</CardTitle>
-            <CardDescription>Name, role, and voice.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        <CollapsibleSection title="Persona" description="Name, role, photo, and voice." defaultOpen>
+          <div className="space-y-4">
+            <AvatarUpload
+              name={config.persona.name}
+              value={config.persona.avatar}
+              onChange={(dataUrl) => patchPersona({ avatar: dataUrl })}
+            />
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Name">
                 <Input
@@ -85,15 +87,14 @@ export default function IdentityPage() {
                 rows={2}
               />
             </Field>
-          </CardContent>
-        </Card>
+          </div>
+        </CollapsibleSection>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Guardrails</CardTitle>
-            <CardDescription>Hard rules the twin must follow. One per line.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
+        <CollapsibleSection
+          title="Guardrails"
+          description="Hard rules the twin must follow. One per line."
+        >
+          <div className="space-y-3">
             {config.persona.guardrails.map((rule, i) => (
               <div key={i} className="flex gap-2">
                 <Input
@@ -123,15 +124,11 @@ export default function IdentityPage() {
             >
               <Plus className="h-4 w-4" /> Add guardrail
             </Button>
-          </CardContent>
-        </Card>
+          </div>
+        </CollapsibleSection>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Site</CardTitle>
-            <CardDescription>Name, tagline, and social links.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        <CollapsibleSection title="Site" description="Name, tagline, and social links.">
+          <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Site name">
                 <Input value={config.site.name} onChange={(e) => patchSite({ name: e.target.value })} />
@@ -170,8 +167,8 @@ export default function IdentityPage() {
                 />
               </Field>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </CollapsibleSection>
 
         <ProjectsEditor projects={config.projects} onChange={setProjects} />
       </div>
@@ -198,12 +195,8 @@ function ProjectsEditor({
     ]);
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Projects</CardTitle>
-        <CardDescription>The work shown in your portfolio grid.</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
+    <CollapsibleSection title="Projects" description="The work shown in your portfolio grid.">
+      <div className="space-y-4">
         {projects.length === 0 ? (
           <p className="text-sm text-muted-foreground">No projects yet.</p>
         ) : null}
@@ -277,8 +270,8 @@ function ProjectsEditor({
         <Button type="button" variant="outline" size="sm" onClick={add}>
           <Plus className="h-4 w-4" /> Add project
         </Button>
-      </CardContent>
-    </Card>
+      </div>
+    </CollapsibleSection>
   );
 }
 

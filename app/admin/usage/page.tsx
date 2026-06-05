@@ -3,7 +3,7 @@
 import { ShieldCheck } from "lucide-react";
 import { useConfigEditor, SectionHeader, SaveBar, EditorStatus } from "../_lib";
 import type { TwinfolioConfig } from "@/lib/config/schema";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CollapsibleSection } from "@/components/admin/collapsible-section";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -34,11 +34,8 @@ export default function UsagePage() {
       />
 
       <div className="space-y-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Protection</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        <CollapsibleSection title="Protection" defaultOpen>
+          <div className="space-y-4">
             <div className="flex items-start gap-3 rounded-md border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               <span>
@@ -57,15 +54,14 @@ export default function UsagePage() {
                 onCheckedChange={(v) => patchUsage({ enabled: v })}
               />
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </CollapsibleSection>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Daily caps</CardTitle>
-            <CardDescription>Reset every day. Set generously, then tighten if needed.</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-3">
+        <CollapsibleSection
+          title="Daily caps"
+          description="Reset every day. Set generously, then tighten if needed."
+        >
+          <div className="grid gap-4 sm:grid-cols-3">
             <NumberField
               label="Site tokens / day"
               value={config.usage.caps.siteDailyTokens}
@@ -84,15 +80,14 @@ export default function UsagePage() {
               onChange={(n) => patchCaps({ perVisitorDailyTurns: n })}
               hint="Per-IP message budget."
             />
-          </CardContent>
-        </Card>
+          </div>
+        </CollapsibleSection>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Per-turn estimate</CardTitle>
-            <CardDescription>Used to pre-charge the token budget before a model replies.</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-2">
+        <CollapsibleSection
+          title="Per-turn estimate"
+          description="Used to pre-charge the token budget before a model replies."
+        >
+          <div className="grid gap-4 sm:grid-cols-2">
             <NumberField
               label="Simple turn (tokens)"
               value={config.usage.estimate.simple}
@@ -113,22 +108,19 @@ export default function UsagePage() {
                 })
               }
             />
-          </CardContent>
-        </Card>
+          </div>
+        </CollapsibleSection>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Limit message</CardTitle>
-            <CardDescription>Shown to visitors once a cap is reached.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Textarea
-              value={config.usage.limitMessage}
-              onChange={(e) => patchUsage({ limitMessage: e.target.value })}
-              rows={3}
-            />
-          </CardContent>
-        </Card>
+        <CollapsibleSection
+          title="Limit message"
+          description="Shown to visitors once a cap is reached."
+        >
+          <Textarea
+            value={config.usage.limitMessage}
+            onChange={(e) => patchUsage({ limitMessage: e.target.value })}
+            rows={3}
+          />
+        </CollapsibleSection>
       </div>
 
       <SaveBar state={state} error={error} onSave={() => void save()} />

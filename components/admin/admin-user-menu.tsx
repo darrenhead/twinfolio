@@ -13,6 +13,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
+/** Up-to-two-letter initials from a display name (e.g. "Darren Head" -> "DH"). */
+function initialsOf(name: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean)
+  if (words.length === 0) return ""
+  if (words.length === 1) return words[0]!.slice(0, 2).toUpperCase()
+  return (words[0]![0]! + words[words.length - 1]![0]!).toUpperCase()
+}
+
 /**
  * Owner mark + menu in the top-right of the admin chrome.
  *
@@ -26,13 +34,20 @@ import {
 export function AdminUserMenu({
   storeLabel,
   hasToken = false,
+  avatar,
+  ownerName,
 }: {
   storeLabel: string
   /** Whether ADMIN_TOKEN is configured — only then is "Lock Studio" meaningful. */
   hasToken?: boolean
+  /** Persona photo — shown in the trigger; initials/icon fallback. */
+  avatar?: string
+  /** Persona name — drives the initials fallback. */
+  ownerName?: string
 }) {
   const { resolvedTheme, setTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
+  const initials = ownerName ? initialsOf(ownerName) : ""
 
   async function lock() {
     try {
@@ -51,7 +66,14 @@ export function AdminUserMenu({
           aria-label="Owner menu"
           className="ring-offset-background focus-visible:ring-ring inline-flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border/60 bg-muted text-muted-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
         >
-          <UserCog className="size-4" aria-hidden />
+          {avatar ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={avatar} alt="" className="size-full object-cover" />
+          ) : initials ? (
+            <span className="text-foreground text-xs font-semibold">{initials}</span>
+          ) : (
+            <UserCog className="size-4" aria-hidden />
+          )}
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">

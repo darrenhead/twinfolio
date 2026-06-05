@@ -28,8 +28,9 @@ function initialsOf(name: string): string {
  */
 export function SiteHeader() {
   const { persona, cta } = config
-  const headline = persona.headline || persona.role
-  const subheadline = persona.subheadline
+  // Header identity strip = the PERSON (photo + name + title) — the brand/logo
+  // lives in the sidebar. Line 1 is the full name, line 2 the role/headline.
+  const title = persona.headline || persona.role
   const avatar = persona.avatar
 
   return (
@@ -45,26 +46,22 @@ export function SiteHeader() {
               <Image
                 src={avatar}
                 alt=""
-                width={24}
-                height={24}
+                width={28}
+                height={28}
                 unoptimized
-                className="size-6 shrink-0 rounded-full object-cover"
+                className="size-7 shrink-0 rounded-full object-cover"
               />
             ) : (
               <span
                 aria-hidden
-                className="bg-primary text-primary-foreground flex size-6 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold"
+                className="bg-primary text-primary-foreground flex size-7 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold"
               >
                 {initialsOf(persona.name)}
               </span>
             )}
             <div className="flex flex-col gap-0 leading-tight">
-              <p className="text-foreground text-xs font-medium">{headline}</p>
-              {subheadline ? (
-                <p className="text-muted-foreground text-[11px]">
-                  {subheadline}
-                </p>
-              ) : null}
+              <p className="text-foreground text-xs font-semibold">{persona.name}</p>
+              {title ? <p className="text-muted-foreground text-[11px]">{title}</p> : null}
             </div>
           </div>
         </div>

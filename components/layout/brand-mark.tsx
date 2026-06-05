@@ -11,6 +11,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import type { BrandMarkResolved } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 
 type BrandMarkProps = {
@@ -18,6 +19,9 @@ type BrandMarkProps = {
   name: string
   /** Public path to a square avatar. Empty -> monogram of initials. */
   avatar?: string
+  /** Resolved brand mark (from the owner's logo style). Expanded mode renders
+   *  this; omit/wordmark -> the glyph + name lockup. */
+  brand?: BrandMarkResolved
   className?: string
   /** Size of the avatar/monogram in px (expanded mode). */
   size?: number
@@ -81,7 +85,8 @@ function Glyph({
  * alone in collapsed-icon mode (where it hover-swaps to an "open sidebar" glyph
  * and acts as the expand toggle). Adapted from darrenhead's BrandMark.
  */
-export function BrandMark({ name, avatar, className, size = 32 }: BrandMarkProps) {
+export function BrandMark({ name, avatar, brand, className, size = 32 }: BrandMarkProps) {
+  const kind = brand?.kind ?? "wordmark"
   const { toggleSidebar, state, isMobile } = useSidebar()
   const isCollapsedIcon = !isMobile && state === "collapsed"
 
@@ -95,12 +100,21 @@ export function BrandMark({ name, avatar, className, size = 32 }: BrandMarkProps
             aria-label="Open sidebar"
             className="group/brand-toggle hover:bg-accent/60 relative flex size-10 shrink-0 items-center justify-center rounded-full transition-colors"
           >
-            <Glyph
-              name={name}
-              avatar={avatar}
-              size={28}
-              className="transition-opacity duration-150 group-hover/brand-toggle:opacity-0"
-            />
+            {brand?.kind === "image" ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={brand.src}
+                alt=""
+                className="size-7 object-contain transition-opacity duration-150 group-hover/brand-toggle:opacity-0"
+              />
+            ) : (
+              <Glyph
+                name={name}
+                avatar={brand?.kind === "monogram" ? undefined : avatar}
+                size={28}
+                className="transition-opacity duration-150 group-hover/brand-toggle:opacity-0"
+              />
+            )}
             <HugeiconsIcon
               icon={PanelLeftCloseIcon}
               className="absolute inset-0 m-auto size-[22px] opacity-0 transition-opacity duration-150 group-hover/brand-toggle:opacity-100"
@@ -122,15 +136,26 @@ export function BrandMark({ name, avatar, className, size = 32 }: BrandMarkProps
         className,
       )}
     >
-      <Glyph name={name} avatar={avatar} size={size} />
-      <span className="flex min-w-0 flex-col leading-tight">
-        <span className="text-foreground truncate text-sm font-semibold">
-          {name}
-        </span>
-        <span className="text-muted-foreground truncate text-[11px] tracking-wide">
-          Portfolio
-        </span>
-      </span>
+      {kind === "image" && brand?.kind === "image" ? (
+        // Logo/photo replaces the glyph + name wordmark. Plain <img>: the source
+        // is an arbitrary-aspect (often transparent) data URL/path; next/image
+        // needs fixed dimensions and chokes on data URLs without unoptimized.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={brand.src} alt={name} className="h-7 w-auto max-w-[170px] object-contain" />
+      ) : kind === "monogram" ? (
+        // Monogram mark: initials on the brand color (no name text).
+        <Glyph name={name} size={size} />
+      ) : (
+        <>
+          <Glyph name={name} avatar={avatar} size={size} />
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="text-foreground truncate text-sm font-semibold">{name}</span>
+            <span className="text-muted-foreground truncate text-[11px] tracking-wide">
+              Portfolio
+            </span>
+          </span>
+        </>
+      )}
     </Link>
   )
 }

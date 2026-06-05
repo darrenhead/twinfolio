@@ -291,6 +291,7 @@ export function OnboardingWizard({
           voiceEnabled={draft.interview.voiceEnabled}
           liveModel={draft.interview.liveModel}
           voiceLanguage={draft.interview.voiceLanguage}
+          avatarUrl={draft.persona.avatar}
           defaultMode={interviewMode}
           onClose={() => setInterviewMode(null)}
         />

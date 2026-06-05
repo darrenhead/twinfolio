@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Search, Wrench, Check, Sparkles } from "lucide-react";
 import { useConfigEditor, SectionHeader, SaveBar, EditorStatus } from "../_lib";
 import type { ModelRow, ModelPresets } from "@/app/api/models/route";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CollapsibleSection } from "@/components/admin/collapsible-section";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
@@ -97,12 +97,12 @@ export default function ModelsPage() {
       />
 
       <div className="space-y-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Current selection</CardTitle>
-            <CardDescription>What your twin uses today.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
+        <CollapsibleSection
+          title="Current selection"
+          description="What your twin uses today."
+          defaultOpen
+        >
+          <div className="space-y-3">
             <CurrentRow label="Default" value={config.models.default} active={assignTarget === "default"} onPick={() => setAssignTarget("default")} />
             <CurrentRow label="Cheap preset" value={config.models.presets.cheap} active={assignTarget === "cheap"} onPick={() => setAssignTarget("cheap")} />
             <CurrentRow label="Balanced preset" value={config.models.presets.balanced} active={assignTarget === "balanced"} onPick={() => setAssignTarget("balanced")} />
@@ -115,19 +115,19 @@ export default function ModelsPage() {
                 <Sparkles className="h-4 w-4" /> Use suggested presets
               </Button>
             ) : null}
-          </CardContent>
-        </Card>
+          </div>
+        </CollapsibleSection>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Catalog</CardTitle>
-            <CardDescription>
-              {catalogError
-                ? "OpenRouter catalog unavailable — your saved config still applies. You can type a model id directly in Identity/env."
-                : `${models.length} models. Click one to assign it to the “${assignTarget}” slot.`}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
+        <CollapsibleSection
+          title="Catalog"
+          description={
+            catalogError
+              ? "OpenRouter catalog unavailable — your saved config still applies. You can type a model id directly in Identity/env."
+              : `${models.length} models. Click one to assign it to the “${assignTarget}” slot.`
+          }
+          defaultOpen
+        >
+          <div className="space-y-3">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -184,18 +184,14 @@ export default function ModelsPage() {
                 ) : null}
               </ul>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </CollapsibleSection>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Voice interview</CardTitle>
-            <CardDescription>
-              The default language your twin speaks when it interviews you by voice. You can still
-              switch it per session on the start screen.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2">
+        <CollapsibleSection
+          title="Voice interview"
+          description="The default language your twin speaks when it interviews you by voice. You can still switch it per session on the start screen."
+        >
+          <div className="space-y-2">
             <Label htmlFor="interview-language">Default language</Label>
             <LanguageSelect
               id="interview-language"
@@ -212,8 +208,8 @@ export default function ModelsPage() {
               Some languages (e.g. Japanese) are also written into the interviewer prompt — not just
               the speech engine — so the whole conversation stays in that language. Save below to apply.
             </p>
-          </CardContent>
-        </Card>
+          </div>
+        </CollapsibleSection>
       </div>
 
       <SaveBar state={state} error={error} onSave={() => void save()} />

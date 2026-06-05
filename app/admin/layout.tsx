@@ -6,6 +6,7 @@ import {
   ADMIN_COOKIE_NAME,
 } from "@/lib/auth/admin";
 import { getConfigStore } from "@/lib/config/get-store";
+import { resolveBrandMark } from "@/lib/brand";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { AdminLogin } from "@/components/admin/admin-login";
 
@@ -25,13 +26,18 @@ export default async function AdminLayout({
 
   // Persist sidebar collapse across reloads (same cookie the public shell uses).
   const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false";
-  const storeLabel = getConfigStore().label;
+  const store = getConfigStore();
+  const storeLabel = store.label;
+  const cfg = await store.readConfig();
 
   return (
     <AdminShell
       storeLabel={storeLabel}
       defaultOpen={defaultOpen}
       hasToken={adminTokenConfigured()}
+      brand={resolveBrandMark(cfg.site, cfg.persona)}
+      avatar={cfg.persona.avatar}
+      ownerName={cfg.persona.name}
     >
       {children}
     </AdminShell>

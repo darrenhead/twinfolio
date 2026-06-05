@@ -12,6 +12,7 @@ import {
 } from "@hugeicons/core-free-icons"
 
 import { BrandMark } from "@/components/layout/brand-mark"
+import type { BrandMarkResolved } from "@/lib/brand"
 import { LegalCorner } from "@/components/layout/legal-corner"
 import { NewChatButton } from "@/components/layout/new-chat-button"
 import { RecentChats } from "@/components/layout/recent-chats"
@@ -74,9 +75,11 @@ const NAV_ITEMS: NavItem[] = [
 export function SiteSidebar({
   name,
   avatar,
+  brand,
 }: {
   name: string
   avatar?: string
+  brand?: BrandMarkResolved
 }) {
   const pathname = usePathname()
 
@@ -85,7 +88,7 @@ export function SiteSidebar({
       <SidebarHeader>
         {/* EXPANDED: brand mark on the left, collapse toggle on the right. */}
         <div className="flex items-center justify-between gap-2 px-2 pt-1 group-data-[collapsible=icon]:hidden">
-          <BrandMark name={name} avatar={avatar} />
+          <BrandMark name={name} avatar={avatar} brand={brand} />
           <SidebarToggle
             showWhen="open"
             icon={LayoutAlignLeftIcon}
@@ -95,7 +98,7 @@ export function SiteSidebar({
 
         {/* COLLAPSED: brand mark only (acts as the expand toggle). */}
         <div className="hidden justify-center pt-1 group-data-[collapsible=icon]:flex">
-          <BrandMark name={name} avatar={avatar} />
+          <BrandMark name={name} avatar={avatar} brand={brand} />
         </div>
 
         {/* Sticky-top primary actions — pinned outside SidebarContent so they

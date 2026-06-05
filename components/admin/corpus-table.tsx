@@ -1,0 +1,401 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import {
+  FileText,
+  Link2,
+  Loader2,
+  MoreHorizontal,
+  Pencil,
+  Plus,
+  Trash2,
+  Upload,
+} from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
+
+export type CorpusRow = { name: string; sizeKb: number; ext: string };
+
+const TEXT_EXTS = new Set([".md", ".mdx", ".txt"]);
+
+/**
+ * The corpus data view — a table of the documents your twin draws on, with one
+ * Add menu (upload files · import a URL · write a note) and per-row open/delete.
+ * Editing happens full-page at /admin/corpus/[name], not in a side panel.
+ * Degrades to a read-only listing when the corpus can't be written here.
+ */
+export function CorpusTable({
+  files,
+  canWrite,
+  backend,
+  allowPdf,
+}: {
+  files: CorpusRow[];
+  canWrite: boolean;
+  backend: "local" | "filesearch" | "none";
+  /** Whether PDF uploads are advertised — only true where they actually index. */
+  allowPdf: boolean;
+}) {
+  const router = useRouter();
+  const refresh = React.useCallback(() => router.refresh(), [router]);
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
+
+  const [busy, setBusy] = React.useState(false);
+  const [dragging, setDragging] = React.useState(false);
+  const [deleting, setDeleting] = React.useState<string | null>(null);
+  const [showUrl, setShowUrl] = React.useState(false);
+  const [url, setUrl] = React.useState("");
+  const [filter, setFilter] = React.useState("");
+
+  const uploadFiles = React.useCallback(
+    async (list: FileList | null) => {
+      if (!list || list.length === 0) return;
+      const form = new FormData();
+      Array.from(list).forEach((f) => form.append("files", f));
+      setBusy(true);
+      try {
+        const res = await fetch("/api/corpus/upload", { method: "POST", body: form });
+        const data = (await res.json().catch(() => null)) as
+          | { count?: number; skipped?: string[]; message?: string; error?: string }
+          | null;
+        if (!res.ok) {
+          toast.error(data?.message ?? data?.error ?? "Couldn't add those files.");
+          return;
+        }
+        toast.success(`Added ${data?.count ?? 0} file${data?.count === 1 ? "" : "s"}.`, {
+          description: data?.skipped?.length ? `Skipped ${data.skipped.length} unsupported.` : undefined,
+        });
+        refresh();
+      } catch {
+        toast.error("Network error — couldn't upload.");
+      } finally {
+        setBusy(false);
+      }
+    },
+    [refresh],
+  );
+
+  const importUrl = React.useCallback(async () => {
+    const value = url.trim();
+    if (!value) return;
+    setBusy(true);
+    try {
+      const res = await fetch("/api/corpus/url", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: value }),
+      });
+      const data = (await res.json().catch(() => null)) as
+        | { name?: string; title?: string; message?: string; error?: string }
+        | null;
+      if (!res.ok) {
+        toast.error(data?.message ?? data?.error ?? "Couldn't import that URL.");
+        return;
+      }
+      toast.success(`Imported “${data?.title ?? data?.name}”`, { description: "Saved as a note in your corpus." });
+      setUrl("");
+      setShowUrl(false);
+      refresh();
+    } catch {
+      toast.error("Network error — couldn't import.");
+    } finally {
+      setBusy(false);
+    }
+  }, [url, refresh]);
+
+  const remove = React.useCallback(
+    async (name: string) => {
+      setDeleting(name);
+      try {
+        const res = await fetch("/api/corpus/files", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name }),
+        });
+        const data = (await res.json().catch(() => null)) as { message?: string; error?: string } | null;
+        if (!res.ok) {
+          toast.error(data?.message ?? data?.error ?? "Couldn't delete the file.");
+          return;
+        }
+        toast.success(`Removed ${name}`);
+        refresh();
+      } catch {
+        toast.error("Network error — couldn't delete.");
+      } finally {
+        setDeleting(null);
+      }
+    },
+    [refresh],
+  );
+
+  const shown = filter.trim()
+    ? files.filter((f) => f.name.toLowerCase().includes(filter.trim().toLowerCase()))
+    : files;
+
+  return (
+    <div
+      className={cn("relative space-y-4", dragging && "rounded-xl outline-2 outline-dashed outline-primary/60")}
+      onDragOver={
+        canWrite
+          ? (e) => {
+              e.preventDefault();
+              setDragging(true);
+            }
+          : undefined
+      }
+      onDragLeave={canWrite ? () => setDragging(false) : undefined}
+      onDrop={
+        canWrite
+          ? (e) => {
+              e.preventDefault();
+              setDragging(false);
+              void uploadFiles(e.dataTransfer.files);
+            }
+          : undefined
+      }
+    >
+      {/* Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="text-muted-foreground text-sm">
+          {files.length} item{files.length === 1 ? "" : "s"}
+          {canWrite ? null : " · read-only here"}
+        </div>
+        <div className="flex items-center gap-2">
+          {files.length > 8 ? (
+            <Input
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+              placeholder="Filter…"
+              className="h-9 w-36 sm:w-48"
+            />
+          ) : null}
+          {canWrite ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button type="button" size="sm" disabled={busy}>
+                  {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Plus className="size-4" aria-hidden />}
+                  Add to corpus
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuItem
+                  onSelect={() => {
+                    setTimeout(() => fileInputRef.current?.click(), 0);
+                  }}
+                >
+                  <Upload className="size-4" aria-hidden />
+                  Upload files
+                  <span className="text-muted-foreground/70 ml-auto text-[11px]">
+                    {allowPdf ? ".md .txt .pdf" : ".md .txt"}
+                  </span>
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onSelect={() => {
+                    setShowUrl(true);
+                  }}
+                >
+                  <Link2 className="size-4" aria-hidden />
+                  Import from URL
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={() => router.push("/admin/corpus/new")}>
+                  <Pencil className="size-4" aria-hidden />
+                  Write a note
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : null}
+        </div>
+      </div>
+
+      {/* Inline URL importer */}
+      {canWrite && showUrl ? (
+        <div className="bg-muted/30 flex flex-col gap-2 rounded-lg border border-border p-3 sm:flex-row sm:items-center">
+          <Link2 className="text-muted-foreground hidden size-4 shrink-0 sm:block" aria-hidden />
+          <Input
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") void importUrl();
+            }}
+            placeholder="https://example.com/article"
+            inputMode="url"
+            autoFocus
+            className="h-9 flex-1"
+          />
+          <div className="flex items-center gap-2">
+            <Button type="button" size="sm" onClick={() => void importUrl()} disabled={busy || !url.trim()}>
+              {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
+              Fetch &amp; save
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setShowUrl(false);
+                setUrl("");
+              }}
+            >
+              Cancel
+            </Button>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Table / empty state */}
+      {files.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-border bg-muted/20 px-6 py-12 text-center">
+          <FileText className="text-muted-foreground/60 mx-auto size-7" aria-hidden />
+          <p className="text-foreground mt-3 text-sm font-medium">No memories yet</p>
+          <p className="text-muted-foreground mx-auto mt-1 max-w-sm text-sm">
+            {canWrite
+              ? "Add a document, import a URL, or interview your twin by voice — everything here grounds its answers."
+              : "Add .md / .txt / .pdf files to content/ in the repo to give your twin something to ground on."}
+          </p>
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-xl border border-border">
+          <table className="w-full border-collapse text-sm">
+            <caption className="sr-only">Corpus documents</caption>
+            <thead>
+              <tr className="border-b border-border bg-muted/30 text-left">
+                <th scope="col" className="text-muted-foreground px-4 py-2.5 font-medium">Name</th>
+                <th scope="col" className="text-muted-foreground hidden px-3 py-2.5 font-medium sm:table-cell">Type</th>
+                <th scope="col" className="text-muted-foreground px-3 py-2.5 text-right font-medium">Size</th>
+                <th scope="col" className="w-10 px-2 py-2.5"><span className="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((f) => {
+                const isText = TEXT_EXTS.has(f.ext);
+                const href = `/admin/corpus/${encodeURIComponent(f.name)}`;
+                // A non-text file (PDF) only grounds answers under File Search.
+                // Under the local/none backends it's indexed by nothing — say so.
+                const pdfNote = !isText && backend !== "filesearch" ? "Not indexed" : null;
+                return (
+                  <tr key={f.name} className="border-b border-border last:border-0 hover:bg-accent/40">
+                    <td className="px-4 py-2.5">
+                      <Link href={href} className="group flex min-w-0 items-center gap-2.5">
+                        <FileText
+                          className={cn("size-4 shrink-0", isText ? "text-muted-foreground" : "text-primary/70")}
+                          aria-hidden
+                        />
+                        <span className="truncate font-mono text-[13px] group-hover:underline">{f.name}</span>
+                        {pdfNote ? (
+                          <Badge
+                            variant="outline"
+                            className="text-amber-600 dark:text-amber-500 border-amber-500/40 shrink-0 text-[10px]"
+                          >
+                            {pdfNote}
+                          </Badge>
+                        ) : null}
+                      </Link>
+                    </td>
+                    <td className="hidden px-3 py-2.5 sm:table-cell">
+                      <Badge variant="secondary" className="text-[10px] uppercase">
+                        {f.ext.replace(/^\./, "") || "—"}
+                      </Badge>
+                    </td>
+                    <td className="text-muted-foreground px-3 py-2.5 text-right tabular-nums">{f.sizeKb} KB</td>
+                    <td className="px-2 py-2.5 text-right">
+                      <RowActions
+                        href={href}
+                        canWrite={canWrite}
+                        deleting={deleting === f.name}
+                        onDelete={() => void remove(f.name)}
+                      />
+                    </td>
+                  </tr>
+                );
+              })}
+              {shown.length === 0 ? (
+                <tr>
+                  <td colSpan={4} className="text-muted-foreground px-4 py-6 text-center text-sm">
+                    No matches for “{filter}”.
+                  </td>
+                </tr>
+              ) : null}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept={allowPdf ? ".md,.mdx,.txt,.pdf" : ".md,.mdx,.txt"}
+        multiple
+        className="hidden"
+        onChange={(e) => {
+          void uploadFiles(e.target.files);
+          e.target.value = "";
+        }}
+      />
+    </div>
+  );
+}
+
+function RowActions({
+  href,
+  canWrite,
+  deleting,
+  onDelete,
+}: {
+  href: string;
+  canWrite: boolean;
+  deleting: boolean;
+  onDelete: () => void;
+}) {
+  if (!canWrite) {
+    return (
+      <Link
+        href={href}
+        aria-label="View"
+        className="text-muted-foreground hover:text-foreground inline-flex size-8 items-center justify-center rounded-md transition-colors"
+      >
+        <Pencil className="size-4" aria-hidden />
+      </Link>
+    );
+  }
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label="Actions"
+          disabled={deleting}
+          className="text-muted-foreground hover:text-foreground hover:bg-accent inline-flex size-8 items-center justify-center rounded-md transition-colors disabled:opacity-50"
+        >
+          {deleting ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <MoreHorizontal className="size-4" aria-hidden />}
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-40">
+        <DropdownMenuItem asChild>
+          <Link href={href}>
+            <Pencil className="size-4" aria-hidden />
+            Open
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" onSelect={onDelete}>
+          <Trash2 className="size-4" aria-hidden />
+          Delete
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

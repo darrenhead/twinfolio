@@ -16,18 +16,27 @@ import { config } from "@/lib/config";
 import { blobEnabled } from "@/lib/rag/vectors-file";
 
 const CORPUS_BLOB_PREFIX = "twinfolio/content/";
-const SUPPORTED = /\.(md|mdx|txt)$/i;
+/** Text docs the local index can embed + the editor can open (UTF-8). */
+const TEXT = /\.(md|mdx|txt)$/i;
+/** Everything the admin lists as corpus data — text + PDFs (File Search reads PDFs). */
+const LISTABLE = /\.(md|mdx|txt|pdf)$/i;
 
-export type CorpusFile = { name: string; sizeKb: number };
+export type CorpusFile = { name: string; sizeKb: number; ext: string };
+
+/** Lowercased extension incl. the dot, e.g. ".md" / ".pdf". */
+function extOf(name: string): string {
+  const i = name.lastIndexOf(".");
+  return i >= 0 ? name.slice(i).toLowerCase() : "";
+}
 
 function contentDir(): string {
   return resolve(process.cwd(), config.rag.contentDir);
 }
 
-function fsFiles(): { name: string; bytes: number }[] {
+function fsFiles(match: RegExp): { name: string; bytes: number }[] {
   try {
     return readdirSync(contentDir(), { withFileTypes: true })
-      .filter((e) => e.isFile() && SUPPORTED.test(e.name) && !e.name.startsWith("."))
+      .filter((e) => e.isFile() && match.test(e.name) && !e.name.startsWith("."))
       .map((e) => {
         let bytes = 0;
         try {
@@ -42,10 +51,14 @@ function fsFiles(): { name: string; bytes: number }[] {
   }
 }
 
-/** List corpus files — bundled content/ merged with Blob (Blob wins by name). */
+/**
+ * List corpus files for the admin — bundled content/ merged with Blob (Blob
+ * wins by name). Includes PDFs (shown as "File Search only" data); the `ext`
+ * lets the UI pick an icon and route binaries away from the text editor.
+ */
 export async function listCorpus(): Promise<CorpusFile[]> {
   const sizes = new Map<string, number>();
-  for (const f of fsFiles()) sizes.set(f.name, f.bytes);
+  for (const f of fsFiles(LISTABLE)) sizes.set(f.name, f.bytes);
 
   if (blobEnabled()) {
     try {
@@ -53,7 +66,7 @@ export async function listCorpus(): Promise<CorpusFile[]> {
       const { blobs } = await list({ prefix: CORPUS_BLOB_PREFIX });
       for (const b of blobs) {
         const name = b.pathname.slice(CORPUS_BLOB_PREFIX.length);
-        if (name && SUPPORTED.test(name)) sizes.set(name, b.size ?? 0);
+        if (name && LISTABLE.test(name)) sizes.set(name, b.size ?? 0);
       }
     } catch (err) {
       console.error("[rag/corpus] Blob list failed:", err);
@@ -61,14 +74,17 @@ export async function listCorpus(): Promise<CorpusFile[]> {
   }
 
   return [...sizes.entries()]
-    .map(([name, bytes]) => ({ name, sizeKb: Math.max(1, Math.round(bytes / 1024)) }))
+    .map(([name, bytes]) => ({ name, sizeKb: Math.max(1, Math.round(bytes / 1024)), ext: extOf(name) }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** Read every corpus doc as { name, text }. Used by the local index builder. */
+/**
+ * Read every TEXT corpus doc as { name, text }. Used by the local index builder
+ * and the twin map — PDFs are skipped here (not UTF-8; File Search handles them).
+ */
 export async function readCorpusDocs(): Promise<{ name: string; text: string }[]> {
   const docs = new Map<string, string>();
-  for (const f of fsFiles()) {
+  for (const f of fsFiles(TEXT)) {
     try {
       docs.set(f.name, readFileSync(join(contentDir(), f.name), "utf8"));
     } catch {
@@ -81,7 +97,7 @@ export async function readCorpusDocs(): Promise<{ name: string; text: string }[]
       const { blobs } = await list({ prefix: CORPUS_BLOB_PREFIX });
       for (const b of blobs) {
         const name = b.pathname.slice(CORPUS_BLOB_PREFIX.length);
-        if (name && SUPPORTED.test(name)) {
+        if (name && TEXT.test(name)) {
           const res = await fetch(b.url, { cache: "no-store" });
           docs.set(name, await res.text());
         }

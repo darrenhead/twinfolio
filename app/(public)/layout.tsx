@@ -3,6 +3,7 @@ import { cookies } from "next/headers"
 import { SiteHeader } from "@/components/layout/site-header"
 import { SiteSidebar } from "@/components/layout/site-sidebar"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
+import { resolveBrandMark } from "@/lib/brand"
 import { config } from "@/lib/config"
 
 /**
@@ -22,10 +23,11 @@ export default async function PublicLayout({
   const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false"
 
   const { name, avatar } = config.persona
+  const brand = resolveBrandMark(config.site, config.persona)
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
-      <SiteSidebar name={name} avatar={avatar} />
+      <SiteSidebar name={name} avatar={avatar} brand={brand} />
       <SidebarInset className="bg-transparent">
         <SiteHeader />
         {children}

@@ -1,12 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ImageIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useConfigEditor, SectionHeader, SaveBar, EditorStatus } from "../_lib";
 import type { TwinfolioConfig } from "@/lib/config/schema";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { LogoUpload } from "@/components/admin/logo-upload";
+import { CollapsibleSection } from "@/components/admin/collapsible-section";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 
 export default function BrandingPage() {
@@ -32,12 +40,12 @@ export default function BrandingPage() {
       />
 
       <div className="space-y-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Name &amp; tagline</CardTitle>
-            <CardDescription>Shown in the header, page titles, and metadata.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        <CollapsibleSection
+          title="Name & tagline"
+          description="Shown in the header, page titles, and metadata."
+          defaultOpen
+        >
+          <div className="space-y-4">
             <div className="space-y-1.5">
               <Label>Site name</Label>
               <Input value={config.site.name} onChange={(e) => patchSite({ name: e.target.value })} />
@@ -54,60 +62,83 @@ export default function BrandingPage() {
               />
               <p className="text-xs text-muted-foreground">Used for SEO and link previews.</p>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </CollapsibleSection>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Logo</CardTitle>
-            <CardDescription>Image upload is coming soon.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-start gap-3 rounded-md border border-dashed border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
-              <ImageIcon className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>
-                For now, drop a logo file into <code className="font-mono">public/</code> and
-                reference it from your header. A built-in uploader is on the roadmap.
-              </span>
+        <CollapsibleSection
+          title="Logo"
+          description="What shows in the header and sidebar — and the favicon."
+        >
+          <div className="space-y-4">
+            <div className="space-y-1.5">
+              <Label>Logo style</Label>
+              <Select
+                value={config.site.logoStyle}
+                onValueChange={(v) =>
+                  patchSite({ logoStyle: v as TwinfolioConfig["site"]["logoStyle"] })
+                }
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="wordmark">Site name (text)</SelectItem>
+                  <SelectItem value="upload">Upload a logo</SelectItem>
+                  <SelectItem value="photo">Reuse my personal photo</SelectItem>
+                  <SelectItem value="monogram">Monogram (my initials)</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
-          </CardContent>
-        </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Credit badge</CardTitle>
-            <CardDescription>The small &quot;Powered by Twinfolio&quot; mark in the footer.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <Label htmlFor="poweredBy">Show &quot;Powered by&quot; badge</Label>
-                <p className="text-xs text-muted-foreground">A nice nod to the open-source template.</p>
-              </div>
-              <Switch
-                id="poweredBy"
-                checked={config.site.poweredBy}
-                onCheckedChange={(v) => patchSite({ poweredBy: v })}
+            {config.site.logoStyle === "upload" ? (
+              <LogoUpload
+                value={config.site.logo}
+                onChange={(dataUrl) => patchSite({ logo: dataUrl })}
               />
-            </div>
-          </CardContent>
-        </Card>
+            ) : config.site.logoStyle === "photo" ? (
+              <p className="text-muted-foreground text-sm">
+                Uses your personal photo from Identity
+                {config.persona.avatar ? "." : " — add one in Identity first."}
+              </p>
+            ) : config.site.logoStyle === "monogram" ? (
+              <p className="text-muted-foreground text-sm">
+                Shows your initials on your brand color.
+              </p>
+            ) : (
+              <p className="text-muted-foreground text-sm">Shows your site name as text.</p>
+            )}
+          </div>
+        </CollapsibleSection>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Colors &amp; type</CardTitle>
-            <CardDescription>Fine-tune the whole look in the Theme Studio.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Link
-              href="/admin/theme"
-              className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
-            >
-              Open Theme Studio
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </CardContent>
-        </Card>
+        <CollapsibleSection
+          title="Credit badge"
+          description={'The small "Powered by Twinfolio" mark in the footer.'}
+        >
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <Label htmlFor="poweredBy">Show &quot;Powered by&quot; badge</Label>
+              <p className="text-xs text-muted-foreground">A nice nod to the open-source template.</p>
+            </div>
+            <Switch
+              id="poweredBy"
+              checked={config.site.poweredBy}
+              onCheckedChange={(v) => patchSite({ poweredBy: v })}
+            />
+          </div>
+        </CollapsibleSection>
+
+        <CollapsibleSection
+          title="Colors & type"
+          description="Fine-tune the whole look in the Theme Studio."
+        >
+          <Link
+            href="/admin/theme"
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            Open Theme Studio
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </CollapsibleSection>
       </div>
 
       <SaveBar state={state} error={error} onSave={() => void save()} />

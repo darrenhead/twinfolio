@@ -28,6 +28,7 @@ import {
   Menu09Icon,
   PanelLeftOpenIcon,
 } from "@hugeicons/core-free-icons"
+import type { BrandMarkResolved } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 
 import { AdminNav } from "./admin-nav"
@@ -57,11 +58,20 @@ export function AdminShell({
   storeLabel,
   defaultOpen,
   hasToken = false,
+  brand,
+  avatar,
+  ownerName,
   children,
 }: {
   storeLabel: string
   defaultOpen: boolean
   hasToken?: boolean
+  /** Resolved brand mark — a set logo/photo replaces the "Studio" mark. */
+  brand?: BrandMarkResolved
+  /** Persona photo — shown in the top-right owner-menu trigger. */
+  avatar?: string
+  /** Persona name — drives the owner-menu initials fallback. */
+  ownerName?: string
   children: React.ReactNode
 }) {
   const pathname = usePathname()
@@ -69,17 +79,24 @@ export function AdminShell({
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
-      <AdminSidebar storeLabel={storeLabel} />
+      <AdminSidebar storeLabel={storeLabel} brand={brand} />
       <SidebarInset className="bg-transparent">
-        <AdminHeader storeLabel={storeLabel} hasToken={hasToken} />
+        <AdminHeader
+          storeLabel={storeLabel}
+          hasToken={hasToken}
+          avatar={avatar}
+          ownerName={ownerName}
+        />
         {fullBleed ? (
           // Tall, self-scrolling child (Theme Studio): fill the remaining
           // viewport height below the header and let the page manage its own
           // overflow. min-h-0 lets the flex child actually shrink/scroll.
           <main className="flex min-h-0 flex-1 flex-col">{children}</main>
         ) : (
-          <main className="flex-1 p-4 md:p-6">
-            <div className="mx-auto w-full max-w-6xl">{children}</div>
+          // Flex column so each page's SaveBar (mt-auto) pins to the viewport
+          // bottom even when the content is short.
+          <main className="flex flex-1 flex-col p-4 md:p-6">
+            <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col">{children}</div>
           </main>
         )}
       </SidebarInset>
@@ -87,28 +104,34 @@ export function AdminShell({
   )
 }
 
-function AdminSidebar({ storeLabel }: { storeLabel: string }) {
+function AdminSidebar({ storeLabel, brand }: { storeLabel: string; brand?: BrandMarkResolved }) {
   return (
     <Sidebar collapsible="icon" className="border-r-0">
       <SidebarHeader>
-        {/* EXPANDED: Studio brand on the left, collapse toggle on the right. */}
+        {/* EXPANDED: Studio brand on the left, collapse toggle on the right.
+            A set logo/photo image replaces the Studio wordmark lockup. */}
         <div className="flex items-center justify-between gap-2 px-2 pt-1 group-data-[collapsible=icon]:hidden">
           <Link
             href="/admin"
             aria-label="Admin dashboard"
             className="ring-offset-background focus-visible:ring-ring inline-flex min-w-0 items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
           >
-            <span className="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-full">
-              <Sparkles className="size-4" aria-hidden />
-            </span>
-            <span className="flex min-w-0 flex-col leading-tight">
-              <span className="text-foreground text-sm font-medium">
-                Studio
-              </span>
-              <span className="text-muted-foreground text-[10px] font-medium tracking-wide uppercase">
-                Admin
-              </span>
-            </span>
+            {brand?.kind === "image" ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={brand.src} alt="" className="h-7 w-auto max-w-[160px] object-contain" />
+            ) : (
+              <>
+                <span className="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-full">
+                  <Sparkles className="size-4" aria-hidden />
+                </span>
+                <span className="flex min-w-0 flex-col leading-tight">
+                  <span className="text-foreground text-sm font-medium">Studio</span>
+                  <span className="text-muted-foreground text-[10px] font-medium tracking-wide uppercase">
+                    Admin
+                  </span>
+                </span>
+              </>
+            )}
           </Link>
           <SidebarToggle
             showWhen="open"
@@ -120,7 +143,7 @@ function AdminSidebar({ storeLabel }: { storeLabel: string }) {
         {/* COLLAPSED: brand glyph doubles as the expand trigger (hover swaps to
             a panel-open icon, matching the public BrandMark behaviour). */}
         <div className="hidden justify-center pt-1 group-data-[collapsible=icon]:flex">
-          <AdminBrandToggle />
+          <AdminBrandToggle brand={brand} />
         </div>
       </SidebarHeader>
 
@@ -157,16 +180,31 @@ function AdminSidebar({ storeLabel }: { storeLabel: string }) {
   )
 }
 
-function AdminHeader({ storeLabel, hasToken }: { storeLabel: string; hasToken: boolean }) {
+function AdminHeader({
+  storeLabel,
+  hasToken,
+  avatar,
+  ownerName,
+}: {
+  storeLabel: string
+  hasToken: boolean
+  avatar?: string
+  ownerName?: string
+}) {
   return (
-    <header className="bg-background/80 sticky top-0 z-10 flex h-14 items-center justify-between gap-3 border-b border-border/40 px-3 backdrop-blur md:px-6 pt-[env(safe-area-inset-top)]">
+    <header className="bg-background sticky top-0 z-10 flex h-14 items-center justify-between gap-3 px-3 md:px-6 pt-[env(safe-area-inset-top)]">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         {/* Mobile-only hamburger → opens the offcanvas sidebar Sheet. Desktop
             relies on the rail/header toggle instead. */}
         <SidebarToggle icon={Menu09Icon} className="md:hidden" />
         <AdminBreadcrumbs />
       </div>
-      <AdminUserMenu storeLabel={storeLabel} hasToken={hasToken} />
+      <AdminUserMenu
+        storeLabel={storeLabel}
+        hasToken={hasToken}
+        avatar={avatar}
+        ownerName={ownerName}
+      />
     </header>
   )
 }
@@ -176,7 +214,7 @@ function AdminHeader({ storeLabel, hasToken }: { storeLabel: string; hasToken: b
  * collapsed affordance: the glyph hover-swaps to a panel icon and acts as the
  * "open sidebar" button.
  */
-function AdminBrandToggle() {
+function AdminBrandToggle({ brand }: { brand?: BrandMarkResolved }) {
   const { toggleSidebar } = useSidebar()
   return (
     <Tooltip>
@@ -189,9 +227,18 @@ function AdminBrandToggle() {
             "group/admin-brand-toggle hover:bg-accent/60 relative flex size-10 shrink-0 items-center justify-center rounded-full transition-colors",
           )}
         >
-          <span className="bg-primary/10 text-primary flex size-8 items-center justify-center rounded-full transition-opacity duration-150 group-hover/admin-brand-toggle:opacity-0">
-            <Sparkles className="size-4" aria-hidden />
-          </span>
+          {brand?.kind === "image" ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={brand.src}
+              alt=""
+              className="size-7 object-contain transition-opacity duration-150 group-hover/admin-brand-toggle:opacity-0"
+            />
+          ) : (
+            <span className="bg-primary/10 text-primary flex size-8 items-center justify-center rounded-full transition-opacity duration-150 group-hover/admin-brand-toggle:opacity-0">
+              <Sparkles className="size-4" aria-hidden />
+            </span>
+          )}
           <PanelLeftOpen
             className="absolute inset-0 m-auto size-[22px] opacity-0 transition-opacity duration-150 group-hover/admin-brand-toggle:opacity-100"
             strokeWidth={1.5}

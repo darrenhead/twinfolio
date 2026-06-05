@@ -19,6 +19,7 @@ const LABELS: Record<string, string> = {
   corpus: "Corpus",
   models: "Models",
   usage: "Usage",
+  settings: "Settings",
   deploy: "Deploy",
 }
 
@@ -34,10 +35,25 @@ function getCrumbs(pathname: string): Crumb[] {
   if (parts.length === 1) return [{ href: "/admin", label: "Dashboard" }]
 
   const tail = parts.slice(1)
-  return tail.map((segment, i) => ({
-    href: "/admin/" + tail.slice(0, i + 1).join("/"),
-    label: labelFor(segment),
-  }))
+  return tail.map((segment, i) => {
+    // A corpus child segment is a filename (or "new") — show it literally,
+    // decoded, rather than title-casing it like a section name.
+    const label =
+      tail[i - 1] === "corpus"
+        ? segment === "new"
+          ? "New note"
+          : safeDecode(segment)
+        : labelFor(segment)
+    return { href: "/admin/" + tail.slice(0, i + 1).join("/"), label }
+  })
+}
+
+function safeDecode(segment: string): string {
+  try {
+    return decodeURIComponent(segment)
+  } catch {
+    return segment
+  }
 }
 
 export function AdminBreadcrumbs() {

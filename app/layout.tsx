@@ -3,9 +3,14 @@ import { Geist_Mono, Inter, DM_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import { resolveIconSource } from "@/lib/brand";
 import { config } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import "./globals.css";
+
+// Favicon + apple-touch icon from the brand mark (uploaded logo, else photo).
+// Data-URL icons render in modern browsers; null leaves the framework default.
+const brandIcon = resolveIconSource(config.site, config.persona);
 
 const dmSansHeading = DM_Sans({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -18,6 +23,7 @@ export const metadata: Metadata = {
   },
   description: config.site.description,
   metadataBase: new URL(config.site.url),
+  ...(brandIcon ? { icons: { icon: brandIcon, apple: brandIcon } } : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

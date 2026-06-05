@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
-import { CheckCircle2, Circle, ArrowRight } from "lucide-react";
+import { CheckCircle2, Circle, ArrowRight, Mic, Plus } from "lucide-react";
 import { config } from "@/lib/config";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -132,6 +133,30 @@ export default function AdminDashboardPage() {
               </li>
             ))}
           </ul>
+        </CardContent>
+      </Card>
+
+      <Card className="border-primary/30 bg-primary/[0.03]">
+        <CardHeader>
+          <CardTitle className="text-base">Grow your twin&apos;s memory</CardTitle>
+          <CardDescription>
+            The more your twin knows about you and your work, the better it speaks on your behalf.
+            Add context any time — talk it through in an interview, or drop in notes and files.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-wrap gap-3">
+          <Button asChild>
+            <Link href="/interview">
+              <Mic className="h-4 w-4" />
+              Start an interview
+            </Link>
+          </Button>
+          <Button variant="outline" asChild>
+            <Link href="/admin/corpus">
+              <Plus className="h-4 w-4" />
+              Add context
+            </Link>
+          </Button>
         </CardContent>
       </Card>
 
