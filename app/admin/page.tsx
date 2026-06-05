@@ -70,7 +70,7 @@ export default function AdminDashboardPage() {
       label: "Theme customized",
       done: themeCustomized,
       hint: "Make it yours in the Theme Studio.",
-      href: "/admin/theme",
+      href: "/admin/appearance/theme",
     },
     {
       label: "Knowledge has content",
@@ -172,7 +172,7 @@ export default function AdminDashboardPage() {
           body="Name, role, bio, positioning, and guardrails."
         />
         <QuickLink
-          href="/admin/theme"
+          href="/admin/appearance/theme"
           title="Theme Studio"
           body="Colors, radius, fonts, and shadows — live preview."
         />

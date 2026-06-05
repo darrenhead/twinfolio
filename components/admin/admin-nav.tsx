@@ -5,9 +5,8 @@ import { usePathname } from "next/navigation"
 import {
   LayoutDashboard,
   User,
-  Palette,
-  Paintbrush,
   FolderOpen,
+  Palette,
   Cpu,
   Gauge,
   Settings,
@@ -37,9 +36,8 @@ type NavItem = {
 export const ADMIN_NAV: NavItem[] = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/identity", label: "Identity", icon: User },
-  { href: "/admin/branding", label: "Branding", icon: Palette },
-  { href: "/admin/theme", label: "Theme", icon: Paintbrush },
   { href: "/admin/knowledge", label: "Knowledge", icon: FolderOpen },
+  { href: "/admin/appearance", label: "Appearance", icon: Palette },
   { href: "/admin/models", label: "Models", icon: Cpu },
   { href: "/admin/usage", label: "Usage", icon: Gauge },
   { href: "/admin/settings", label: "Settings", icon: Settings },

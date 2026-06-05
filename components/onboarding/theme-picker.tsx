@@ -110,7 +110,7 @@ export function OnboardingThemePicker({
       <p className="text-xs text-muted-foreground">
         Want full control of colors, fonts, radius, and shadows?{" "}
         <Link
-          href="/admin/theme"
+          href="/admin/appearance/theme"
           className="font-medium text-primary underline-offset-4 hover:underline"
         >
           Open the Theme Studio

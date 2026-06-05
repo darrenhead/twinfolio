@@ -48,7 +48,7 @@ const COLLAPSED_HIDE = "group-data-[collapsible=icon]:hidden"
  * Single-tenant adaptations: no Supabase session, no page-transition island
  * (not in the template), and the user menu is a simple Owner mark.
  *
- * The Theme Studio (/admin/theme) needs vertical room for Module A's
+ * The Theme Studio (/admin/appearance/theme) needs vertical room for Module A's
  * StudioShell, so that route gets a full-bleed, self-scrolling content area
  * instead of the centered, vertically-padded max-w container the other pages
  * share. We detect it here off the pathname (the shell is already a client
@@ -75,7 +75,7 @@ export function AdminShell({
   children: React.ReactNode
 }) {
   const pathname = usePathname()
-  const fullBleed = pathname === "/admin/theme" || pathname?.startsWith("/admin/theme/")
+  const fullBleed = pathname === "/admin/appearance/theme"
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>

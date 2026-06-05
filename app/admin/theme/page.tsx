@@ -1,12 +1,6 @@
-import { StudioShell } from "@/components/theme-studio/studio-shell";
+import { redirect } from "next/navigation";
 
-export default function AdminThemePage() {
-  // Full-bleed: AdminShell already gives /admin/theme a flex-fill <main> below
-  // its h-14 header, so the studio just fills that with min-h-0 and owns its
-  // own topbar + independent scroll panes.
-  return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <StudioShell />
-    </div>
-  );
+// The Theme Studio moved under Appearance. Keep the old URL working for bookmarks.
+export default function ThemeRedirect() {
+  redirect("/admin/appearance/theme");
 }
