@@ -5,14 +5,22 @@ import { toast } from "sonner";
 // caller handles its own busy state + router.refresh(); these just POST + toast
 // and report success.
 
-/** Upload files to the corpus. Returns true on success. */
-export async function uploadCorpusFiles(list: FileList | File[] | null): Promise<boolean> {
+/**
+ * Upload files to the corpus. Returns true on success. Pass `slug` to scope the
+ * upload to a project — files are then saved as `project-<slug>-<name>` so the
+ * project page can list them; omit it for a normal global corpus upload.
+ */
+export async function uploadCorpusFiles(
+  list: FileList | File[] | null,
+  slug?: string,
+): Promise<boolean> {
   const files = list ? Array.from(list as FileList) : [];
   if (files.length === 0) return false;
   const form = new FormData();
   files.forEach((f) => form.append("files", f));
+  const url = slug ? `/api/corpus/upload?slug=${encodeURIComponent(slug)}` : "/api/corpus/upload";
   try {
-    const res = await fetch("/api/corpus/upload", { method: "POST", body: form });
+    const res = await fetch(url, { method: "POST", body: form });
     const data = (await res.json().catch(() => null)) as
       | { count?: number; skipped?: string[]; message?: string; error?: string }
       | null;

@@ -15,18 +15,21 @@ describe("deriveSources", () => {
     expect(ids).toEqual(["techstack"]);
   });
 
-  it("orders sources deterministically: site, casestudy, techstack, readme, repo", () => {
+  it("orders sources deterministically: site, casestudy, techstack, readme, files, repo", () => {
     const project: Project = {
       ...base,
       tags: ["Next.js", "Stripe"],
       links: { live: "https://denpyo.com/en", repo: "https://github.com/me/denpyo" },
       caseStudy: { problem: "p", approach: "a", outcome: "o" },
     };
-    expect(deriveSources(project, true).map((s) => s.id)).toEqual([
+    expect(
+      deriveSources(project, true, [{ name: "project-p-notes.md", text: null }]).map((s) => s.id),
+    ).toEqual([
       "site",
       "casestudy",
       "techstack",
       "readme",
+      "file-project-p-notes.md",
       "repo",
     ]);
   });
@@ -39,6 +42,39 @@ describe("deriveSources", () => {
   it("counts technologies in the tech-stack subtitle", () => {
     expect(deriveSources({ ...base, tags: ["a"] }, false)[0]!.subtitle).toBe("1 technology");
     expect(deriveSources({ ...base, tags: ["a", "b"] }, false)[0]!.subtitle).toBe("2 technologies");
+  });
+
+  it("works with no file list (backward compat) — defaults to none", () => {
+    // Old two-arg call sites must keep working.
+    expect(deriveSources(base, false)).toEqual([]);
+    expect(deriveSources({ ...base, tags: ["x"] }, false).some((s) => s.kind === "file")).toBe(false);
+  });
+
+  it("derives a file-kind source per uploaded project file, after the readme", () => {
+    const out = deriveSources(base, true, [
+      { name: "project-p-notes.md", text: "# Notes\n\nhello" },
+      { name: "project-p-research-log.md", text: null },
+    ]);
+    const files = out.filter((s) => s.kind === "file");
+    expect(files).toHaveLength(2);
+    // Ordered immediately after the readme.
+    expect(out.map((s) => s.kind)).toEqual(["readme", "file", "file"]);
+    // id is `file-<basename>`; title is a readable form; subtitle is the filename;
+    // the file's text flows through for the preview sheet.
+    expect(files[0]).toMatchObject({
+      id: "file-project-p-notes.md",
+      title: "notes",
+      subtitle: "project-p-notes.md",
+      kind: "file",
+      text: "# Notes\n\nhello",
+    });
+    expect(files[1]!.title).toBe("research log");
+    expect(files[1]!.text).toBeUndefined(); // null text → omitted
+  });
+
+  it("falls back to the raw name for a file title without the project prefix", () => {
+    const out = deriveSources(base, false, [{ name: "stray.md", text: null }]);
+    expect(out[0]).toMatchObject({ id: "file-stray.md", title: "stray", kind: "file" });
   });
 });
 

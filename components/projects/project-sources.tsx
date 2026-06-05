@@ -21,7 +21,12 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { GithubIcon } from "@hugeicons/core-free-icons";
 
 import type { Project } from "@/lib/types";
-import { deriveSources, type DerivedSource, type DerivedSourceKind } from "@/lib/projects/sources";
+import {
+  deriveSources,
+  type DerivedSource,
+  type DerivedSourceKind,
+  type ProjectFile,
+} from "@/lib/projects/sources";
 import { conversationHref, useConversations } from "@/lib/conversations/store";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +38,20 @@ const LUCIDE_ICON: Record<Exclude<DerivedSourceKind, "repo">, LucideIcon> = {
   casestudy: FileText,
   techstack: Layers,
   readme: BookOpen,
+  file: FileText,
 };
+
+// Shared prose styling for rendered markdown previews (README + uploaded files).
+const MARKDOWN_PROSE = cn(
+  "prose prose-sm text-foreground max-w-none text-[15px] leading-7",
+  "prose-headings:text-foreground prose-headings:font-semibold",
+  "prose-headings:mt-6 prose-headings:mb-2 prose-headings:first:mt-0",
+  "prose-h1:text-lg prose-h2:text-base prose-h3:text-base",
+  "prose-p:my-3 prose-ul:my-3 prose-ol:my-3 prose-li:my-1",
+  "prose-strong:text-foreground prose-strong:font-semibold",
+  "prose-a:text-primary prose-a:underline-offset-2 hover:prose-a:opacity-80",
+  "dark:prose-invert",
+);
 
 /**
  * The "Chats | Sources" section under the project composer (empty-state only).
@@ -41,8 +59,19 @@ const LUCIDE_ICON: Record<Exclude<DerivedSourceKind, "repo">, LucideIcon> = {
  * externally) slides in the preview sheet. Chats lists this project's saved
  * conversations. The whole section hides when there's nothing in either tab.
  */
-export function ProjectSources({ project, readme }: { project: Project; readme: string | null }) {
-  const sources = useMemo(() => deriveSources(project, Boolean(readme)), [project, readme]);
+export function ProjectSources({
+  project,
+  readme,
+  files = [],
+}: {
+  project: Project;
+  readme: string | null;
+  files?: ProjectFile[];
+}) {
+  const sources = useMemo(
+    () => deriveSources(project, Boolean(readme), files),
+    [project, readme, files],
+  );
   const chats = useConversations().filter((c) => c.projectSlug === project.slug);
 
   const [tab, setTab] = useState<"sources" | "chats">(sources.length ? "sources" : "chats");
@@ -356,20 +385,26 @@ function SourceBody({
   if (source.kind === "readme" && readme) {
     return (
       <div className="flex-1 overflow-y-auto px-4 py-5">
-        <div
-          className={cn(
-            "prose prose-sm text-foreground max-w-none text-[15px] leading-7",
-            "prose-headings:text-foreground prose-headings:font-semibold",
-            "prose-headings:mt-6 prose-headings:mb-2 prose-headings:first:mt-0",
-            "prose-h1:text-lg prose-h2:text-base prose-h3:text-base",
-            "prose-p:my-3 prose-ul:my-3 prose-ol:my-3 prose-li:my-1",
-            "prose-strong:text-foreground prose-strong:font-semibold",
-            "prose-a:text-primary prose-a:underline-offset-2 hover:prose-a:opacity-80",
-            "dark:prose-invert",
-          )}
-        >
+        <div className={MARKDOWN_PROSE}>
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{readme}</ReactMarkdown>
         </div>
+      </div>
+    );
+  }
+
+  if (source.kind === "file") {
+    return (
+      <div className="flex-1 overflow-y-auto px-4 py-5">
+        {source.text ? (
+          <div className={MARKDOWN_PROSE}>
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{source.text}</ReactMarkdown>
+          </div>
+        ) : (
+          <p className="text-muted-foreground text-sm leading-relaxed">
+            <span className="text-foreground/80 font-mono text-[13px]">{source.subtitle}</span>{" "}
+            grounds this project&rsquo;s chat but can&rsquo;t be previewed here.
+          </p>
+        )}
       </div>
     );
   }

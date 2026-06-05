@@ -27,6 +27,21 @@ function sanitize(name: string): string {
   return base || "upload.txt";
 }
 
+/**
+ * Sanitize a project slug for use in a `project-<slug>-…` filename. Same safe
+ * charset as `sanitize()`, but drops dots/extensions (a slug is a path segment,
+ * not a filename) so the prefix stays a clean token. Empty → null (treated as a
+ * global upload). Path-traversal safe: no slashes survive.
+ */
+function sanitizeSlug(raw: string): string | null {
+  const safe = raw
+    .replace(/[^a-zA-Z0-9_-]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^[-.]+/, "")
+    .replace(/[-.]+$/, "");
+  return safe || null;
+}
+
 /** Avoid clobbering an existing corpus file — suffix on collision. */
 function uniqueName(dir: string, safe: string): string {
   if (!existsSync(join(dir, safe))) return safe;
@@ -62,6 +77,11 @@ export async function POST(req: Request) {
       { status: 400 },
     );
   }
+
+  // Optional ?slug=<project> scopes the upload to a project: files are saved as
+  // `project-<slug>-<name>.md` so the public project page can list them. Absent
+  // → a normal global corpus upload (unchanged path).
+  const slug = sanitizeSlug(new URL(req.url).searchParams.get("slug") ?? "");
 
   let form: FormData;
   try {
@@ -105,6 +125,9 @@ export async function POST(req: Request) {
         skipped.push(file.name);
         continue;
       }
+      // Project uploads get a `project-<slug>-` prefix so the project page can
+      // list them; global uploads keep the bare sanitized name.
+      const named = slug ? `project-${slug}-${sanitize(file.name)}` : sanitize(file.name);
       if (useBlob) {
         // The Blob corpus is text-only (the local index reads text); a PDF
         // would need File Search or committing to the repo.
@@ -112,11 +135,10 @@ export async function POST(req: Request) {
           skipped.push(file.name);
           continue;
         }
-        const safe = sanitize(file.name);
-        await writeCorpusFile(safe, buf.toString("utf8"));
-        written.push(safe);
+        await writeCorpusFile(named, buf.toString("utf8"));
+        written.push(named);
       } else {
-        const safe = uniqueName(contentDir, sanitize(file.name));
+        const safe = uniqueName(contentDir, named);
         writeFileSync(join(contentDir, safe), buf);
         written.push(safe);
       }

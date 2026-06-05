@@ -6,6 +6,7 @@ import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import { ChatSurface } from "@/components/chat/chat-surface";
 import { ProjectHero } from "@/components/projects/project-hero";
 import { ProjectSources } from "@/components/projects/project-sources";
+import type { ProjectFile } from "@/lib/projects/sources";
 import { config } from "@/lib/config";
 import type { Project } from "@/lib/types";
 
@@ -30,11 +31,14 @@ export function ProjectChat({
   slug,
   conversationId,
   readme = null,
+  files = [],
 }: {
   slug: string;
   conversationId: string | null;
   /** The project's `project-<slug>.md` corpus prose, surfaced as a "README" source. */
   readme?: string | null;
+  /** Uploaded `project-<slug>-*` files (name + text), surfaced as "file" sources. */
+  files?: ProjectFile[];
 }) {
   const project = config.projects.find((p) => p.slug === slug);
   if (!project) notFound();
@@ -65,7 +69,7 @@ export function ProjectChat({
         suggestedPrompts={suggestedPrompts(project)}
         hero={<ProjectHero project={project} />}
         emptyLayout="page"
-        belowComposer={<ProjectSources project={project} readme={readme} />}
+        belowComposer={<ProjectSources project={project} readme={readme} files={files} />}
       />
     </div>
   );
