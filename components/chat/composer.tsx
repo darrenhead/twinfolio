@@ -196,7 +196,10 @@ export function Composer({
           aria-label="Message"
           placeholder={placeholder ?? DEFAULT_PLACEHOLDER}
           className={cn(
-            "placeholder:text-muted-foreground/80 relative z-0 max-h-[200px] min-h-[44px] w-full resize-none border-0 bg-transparent px-2 py-2 text-[17px] leading-7 outline-none md:text-base",
+            // `block` kills the inline-element descender gap below the textarea
+            // (it defaults to inline-block), which otherwise left ~6px of phantom
+            // space under it and pushed the single-line text ~3px above center.
+            "placeholder:text-muted-foreground/80 relative z-0 block max-h-[200px] min-h-[44px] w-full resize-none border-0 bg-transparent px-2 py-2 text-[17px] leading-7 outline-none md:text-base",
             "focus-visible:ring-0",
           )}
         />
