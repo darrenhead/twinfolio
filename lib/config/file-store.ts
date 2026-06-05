@@ -1,6 +1,6 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { CONFIG_PATH, readConfigFromDisk } from "@/lib/config";
+import { CONFIG_PATH, LOCAL_CONFIG_PATH, readConfigFromDisk } from "@/lib/config";
 import { twinfolioConfigSchema, type TwinfolioConfig } from "@/lib/config/schema";
 import type { ConfigStore } from "@/lib/config/store-types";
 
@@ -24,7 +24,11 @@ export class FileConfigStore implements ConfigStore {
 
   async writeConfig(next: TwinfolioConfig): Promise<void> {
     const parsed = twinfolioConfigSchema.parse(next);
-    writeFileSync(CONFIG_PATH, JSON.stringify(parsed, null, 2) + "\n", "utf-8");
+    // When a gitignored local override exists, save THERE — so the owner's edits
+    // don't overwrite the committed example `twinfolio.json`. A fresh clone has
+    // no override, so saves land in twinfolio.json as usual.
+    const target = existsSync(LOCAL_CONFIG_PATH) ? LOCAL_CONFIG_PATH : CONFIG_PATH;
+    writeFileSync(target, JSON.stringify(parsed, null, 2) + "\n", "utf-8");
   }
 
   async writeThemeCss(css: string): Promise<void> {

@@ -4,7 +4,12 @@ import { DEFAULT_CONFIG, twinfolioConfigSchema, type TwinfolioConfig } from "./s
 
 /**
  * The live config. Source of truth precedence (highest wins):
- *   env overrides  >  twinfolio.json  >  DEFAULT_CONFIG
+ *   env overrides  >  twinfolio.local.json  >  twinfolio.json  >  DEFAULT_CONFIG
+ *
+ * `twinfolio.local.json` is a gitignored, dev-only override: it lets the owner
+ * keep their real twin on disk while the committed `twinfolio.json` stays a
+ * generic example for the open-source repo. It's absent on a fresh clone / CI /
+ * production (gitignored, never deployed), so it's a no-op there.
  *
  * This module reads the filesystem at load time, so it is SERVER-ONLY. Client
  * components must receive config values via props (server -> client), never by
@@ -12,6 +17,8 @@ import { DEFAULT_CONFIG, twinfolioConfigSchema, type TwinfolioConfig } from "./s
  */
 
 export const CONFIG_PATH = join(process.cwd(), "twinfolio.json");
+/** Gitignored local override (the owner's real twin during dev). */
+export const LOCAL_CONFIG_PATH = join(process.cwd(), "twinfolio.local.json");
 
 type Json = Record<string, unknown>;
 
@@ -30,11 +37,11 @@ function deepMerge<T>(target: T, source: unknown): T {
   return out as T;
 }
 
-function loadFile(): unknown {
+function loadFile(path: string): unknown {
   try {
-    return JSON.parse(readFileSync(CONFIG_PATH, "utf-8"));
+    return JSON.parse(readFileSync(path, "utf-8"));
   } catch {
-    return {}; // no file (or unreadable) -> defaults only
+    return {}; // no file (or unreadable) -> skip this layer
   }
 }
 
@@ -71,7 +78,9 @@ function applyEnvOverrides(c: TwinfolioConfig): TwinfolioConfig {
 }
 
 function buildBase(): TwinfolioConfig {
-  const merged = deepMerge(DEFAULT_CONFIG, loadFile());
+  // defaults  <  twinfolio.json  <  twinfolio.local.json (gitignored, dev-only)
+  const withJson = deepMerge(DEFAULT_CONFIG, loadFile(CONFIG_PATH));
+  const merged = deepMerge(withJson, loadFile(LOCAL_CONFIG_PATH));
   const parsed = twinfolioConfigSchema.safeParse(merged);
   return parsed.success ? parsed.data : DEFAULT_CONFIG;
 }

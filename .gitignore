@@ -39,5 +39,15 @@ yarn-error.log*
 # twinfolio runtime ingest manifest (machine-local: ingested-file hashes + store name)
 /.twinfolio-ingest.json
 
+# personal twin — local-only. The repo ships the generic example owner
+# (twinfolio.json + content/); your real twin lives here and is never committed.
+/twinfolio.local.json
+/content.local/
+/content/.vectors.json
+/content/.interview-history/
+
+# claude-in-chrome / playwright MCP browser artifacts
+/.playwright-mcp/
+
 # claude code harness (machine-local scheduling state)
 /.claude/scheduled_tasks.lock
