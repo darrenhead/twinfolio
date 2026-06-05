@@ -1,5 +1,7 @@
 "use client";
 
+import * as React from "react";
+
 import { cn } from "@/lib/utils";
 
 /**
@@ -7,10 +9,14 @@ import { cn } from "@/lib/utils";
  *
  * The provider is derived from the slug before the first "/" in an OpenRouter
  * model id (e.g. "openai/gpt-4o" → openai), with any leading routing marker
- * (a "~" alias prefix) stripped. Known providers render their real brand mark
- * from `public/brands/<provider>.svg` (sourced from lobehub/icons — trademarks
- * belong to their respective owners); unknown providers fall back to a tasteful
- * monogram chip. Logos load as <img>, so the SVGs never execute script.
+ * (a "~" alias prefix) stripped. Resolution order:
+ *   1. a bundled brand mark from `public/brands/<provider>.svg` (sourced from
+ *      lobehub/icons — crisp, offline, private; covers the common providers);
+ *   2. logo.dev by domain, when `NEXT_PUBLIC_LOGODEV_TOKEN` is set, to cover the
+ *      long tail (and general brands like Supabase) without bundling every icon;
+ *   3. a tasteful monogram chip.
+ * Logos load as plain <img>, so SVGs never execute script and a failed/blocked
+ * load falls through to the monogram.
  */
 
 type ProviderKey =
@@ -99,39 +105,80 @@ function hueFromSlug(slug: string): number {
   return h;
 }
 
-export function ProviderLogo({
-  modelId,
-  className,
-}: {
-  modelId: string;
-  className?: string;
-}) {
+// ── logo.dev (optional, token-gated) ─────────────────────────────────────────
+// Publishable token (client-safe by design) — when set, the long tail of
+// providers gets a real logo from logo.dev instead of a monogram. Unset → the
+// component behaves exactly as before (bundled SVGs + monogram).
+const LOGODEV_TOKEN = process.env.NEXT_PUBLIC_LOGODEV_TOKEN;
+
+/** Known domains for unbundled providers; everything else guesses "<slug>.com". */
+const PROVIDER_DOMAIN: Record<string, string> = {
+  nvidia: "nvidia.com",
+  microsoft: "microsoft.com",
+  amazon: "amazon.com",
+  nousresearch: "nousresearch.com",
+  inflection: "inflection.ai",
+  ai21: "ai21.com",
+  databricks: "databricks.com",
+  together: "together.ai",
+  fireworks: "fireworks.ai",
+  groq: "groq.com",
+  liquid: "liquid.ai",
+  supabase: "supabase.com",
+};
+
+function guessDomain(slug: string): string {
+  return PROVIDER_DOMAIN[slug] ?? `${slug.replace(/[^a-z0-9-]/g, "")}.com`;
+}
+
+/** logo.dev image URL; `fallback=404` so a miss errors → our monogram (not
+ *  logo.dev's own generated letter mark, to keep one consistent fallback). */
+function logoDevSrc(domain: string): string {
+  return `https://img.logo.dev/${domain}?token=${LOGODEV_TOKEN}&size=64&format=png&fallback=404`;
+}
+
+export function ProviderLogo({ modelId, className }: { modelId: string; className?: string }) {
   const slug = providerSlug(modelId);
   const provider = resolveProvider(slug);
 
+  // Track which src failed (rather than a bare boolean) so changing model id /
+  // src recomputes cleanly without a setState-in-effect.
+  const [erroredSrc, setErroredSrc] = React.useState<string | null>(null);
+
+  let src: string | null = null;
+  let alt = slug;
   if (provider) {
+    src = `/brands/${provider}.svg`;
+    alt = PROVIDER_NAME[provider];
+  } else if (LOGODEV_TOKEN) {
+    src = logoDevSrc(guessDomain(slug));
+  }
+
+  if (src && erroredSrc !== src) {
     return (
       <span
-        data-provider={provider}
+        data-provider={provider ?? "logodev"}
         className={cn("inline-flex size-5 shrink-0 items-center justify-center", className)}
         aria-hidden
       >
-        {/* Plain <img>: local static SVG, no script execution, no next/image
-            SVG allowlisting needed. */}
+        {/* Plain <img>: static SVG or a remote logo.dev raster — never executes
+            script; a failed load falls through to the monogram below. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`/brands/${provider}.svg`}
-          alt={PROVIDER_NAME[provider]}
+          src={src}
+          alt={alt}
           width={20}
           height={20}
           loading="lazy"
+          onError={() => setErroredSrc(src)}
           className="size-full object-contain"
         />
       </span>
     );
   }
 
-  // Unknown provider → monogram chip with a stable, muted tint.
+  // Unknown provider (or a failed/blocked logo) → monogram chip with a stable,
+  // muted tint.
   const initial = (slug.replace(/[^a-z0-9]/g, "")[0] ?? "?").toUpperCase();
   const hue = hueFromSlug(slug || "?");
 
