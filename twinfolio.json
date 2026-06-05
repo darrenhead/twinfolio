@@ -56,7 +56,7 @@
     },
     "routing": {
       "sort": "price",
-      "allow_fallbacks": true,
+      "allow_fallbacks": false,
       "require_parameters": false
     }
   },
@@ -95,7 +95,11 @@
       "slug": "predictive-mind",
       "name": "The Predictive Mind",
       "description": "My ongoing research on predictive processing — the idea that the brain is a prediction engine that constantly works to minimize surprise.",
-      "tags": ["predictive processing", "perception", "research"],
+      "tags": [
+        "predictive processing",
+        "perception",
+        "research"
+      ],
       "year": 2025,
       "status": "wip"
     },
@@ -103,7 +107,11 @@
       "slug": "mind-and-machine",
       "name": "Mind & Machine",
       "description": "My graduate seminar on what cognitive science and AI can teach each other — perception, memory, and what 'understanding' really means for a model.",
-      "tags": ["AI", "teaching", "cognitive science"],
+      "tags": [
+        "AI",
+        "teaching",
+        "cognitive science"
+      ],
       "year": 2025,
       "status": "live"
     }

@@ -176,7 +176,10 @@ export const DEFAULT_CONFIG: TwinfolioConfig = {
       best: "anthropic/claude-3.5-sonnet",
     },
     presetsEnabled: { cheap: true, balanced: true, best: true },
-    routing: { sort: "price", allow_fallbacks: true, require_parameters: false },
+    // allow_fallbacks defaults OFF so a free/cheap default can never SILENTLY
+    // bill the owner via a paid fallback when it's rate-limited. The admin can
+    // opt in (with a cost warning) for resilience.
+    routing: { sort: "price", allow_fallbacks: false, require_parameters: false },
   },
   usage: {
     enabled: true,

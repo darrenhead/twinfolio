@@ -1,6 +1,7 @@
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import type { JSONValue } from "ai";
 import { config } from "@/lib/config";
+import { resolveModelChain } from "@/lib/ai/model-chain";
 
 /**
  * The OpenRouter brain. Everything here degrades: with no OPENROUTER_API_KEY
@@ -39,16 +40,25 @@ export function openrouterProviderOptions(): Record<
   string,
   Record<string, JSONValue>
 > {
-  const routing: Record<string, JSONValue> = {
-    allow_fallbacks: config.models.routing.allow_fallbacks,
-    require_parameters: config.models.routing.require_parameters,
+  const r = config.models.routing;
+  const provider: Record<string, JSONValue> = {
+    allow_fallbacks: r.allow_fallbacks,
+    require_parameters: r.require_parameters,
   };
-  if (config.models.routing.sort) routing.sort = config.models.routing.sort;
+  if (r.sort) provider.sort = r.sort;
 
-  return {
-    openrouter: {
-      models: config.models.fallbacks,
-      provider: routing,
-    },
-  };
+  const openrouter: Record<string, JSONValue> = { provider };
+
+  // `models` is OpenRouter's routing chain — set EXPLICITLY so the billing intent
+  // is on the wire, never left to implicit defaults. Off → only the chosen model
+  // (no paid fallback reachable); on → default first, then fallbacks. See
+  // resolveModelChain (unit-tested) for the rule.
+  const models = resolveModelChain(
+    config.models.default,
+    config.models.fallbacks,
+    r.allow_fallbacks,
+  );
+  if (models) openrouter.models = models;
+
+  return { openrouter };
 }
