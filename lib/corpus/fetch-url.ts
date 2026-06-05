@@ -92,10 +92,26 @@ async function assertHostSafe(hostname: string): Promise<boolean> {
   }
 }
 
-function validUrl(raw: string): URL | null {
+/**
+ * Parse + screen a user-supplied URL. Scheme-less input (e.g. "taberu.ai" or
+ * "www.taberu.ai/x") is coerced to https:// so people can type a bare domain;
+ * inputs that already carry a scheme are left untouched, so "http://x" stays
+ * http and "ftp://x" is still rejected by the http(s)-only check below. The
+ * SSRF host guard runs AFTER coercion and is not weakened.
+ */
+export function validUrl(raw: string): URL | null {
+  const trimmed = raw.trim();
+  // No scheme present → assume https. "Scheme present" means it carries a "://"
+  // authority (any "ftp://x", "http://x") or is already explicitly http(s):. So
+  // "taberu.ai" / "www.taberu.ai/x" coerce to https://…, while "http://x" stays
+  // http and "ftp://x" is left for the protocol check below to reject.
+  const hasScheme =
+    trimmed.includes("://") || /^https?:/i.test(trimmed);
+  const candidate = hasScheme ? trimmed : `https://${trimmed}`;
+
   let u: URL;
   try {
-    u = new URL(raw.trim());
+    u = new URL(candidate);
   } catch {
     return null;
   }
