@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Maximize2, Plus } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -67,6 +67,7 @@ function KnowledgeTabShell({
   hasData: boolean;
   children: ReactNode;
 }) {
+  const router = useRouter();
   const editor = useConfigEditor();
   const onDocuments = pathname === "/admin/knowledge";
   const onProjects = pathname === "/admin/knowledge/projects";
@@ -74,14 +75,23 @@ function KnowledgeTabShell({
   const addProject = useCallback(() => {
     const cfg = editor.config;
     if (!cfg) return;
-    editor.setConfig({
+    // `project-N` by count, bumped past any existing slug so a prior delete
+    // can't make the new project collide with (and shadow) an existing one.
+    const taken = new Set(cfg.projects.map((p) => p.slug));
+    let n = cfg.projects.length + 1;
+    while (taken.has(`project-${n}`)) n += 1;
+    const slug = `project-${n}`;
+    const next = {
       ...cfg,
-      projects: [
-        ...cfg.projects,
-        { slug: `project-${cfg.projects.length + 1}`, name: "", description: "", tags: [] },
-      ],
+      projects: [...cfg.projects, { slug, name: "", description: "", tags: [] }],
+    };
+    // Persist before navigating: the detail editor (and its server route) read
+    // the on-disk config via a fresh useConfigEditor, so the new project must be
+    // saved first or the detail page 404s. Drop into its detail on success.
+    void editor.save(next).then((ok) => {
+      if (ok) router.push(`/admin/knowledge/projects/${slug}`);
     });
-  }, [editor]);
+  }, [editor, router]);
 
   return (
     <KnowledgeEditorContext.Provider value={editor}>
