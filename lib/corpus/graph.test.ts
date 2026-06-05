@@ -73,7 +73,7 @@ describe("buildCorpusGraph", () => {
     const g = buildCorpusGraph(base);
     const proj = g.nodes.find((n) => n.kind === "project");
     expect(proj?.id).toBe("project:evals");
-    expect(proj?.href).toBe("/admin/corpus/project-evals.md");
+    expect(proj?.href).toBe("/admin/knowledge/project-evals.md");
     expect(g.edges.some((e) => key(e) === edgeKey("self", "project:evals"))).toBe(true);
     expect(g.edges.some((e) => key(e) === edgeKey("project:evals", "doc:project-evals.md"))).toBe(true);
     const tagIds = g.nodes.filter((n) => n.kind === "tag").map((n) => n.id);

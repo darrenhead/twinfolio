@@ -34,7 +34,7 @@ const TEXT_EXTS = new Set([".md", ".mdx", ".txt"]);
 /**
  * The corpus data view — a table of the documents your twin draws on, with one
  * Add menu (upload files · import a URL · write a note) and per-row open/delete.
- * Editing happens full-page at /admin/corpus/[name], not in a side panel.
+ * Editing happens full-page at /admin/knowledge/[name], not in a side panel.
  * Degrades to a read-only listing when the corpus can't be written here.
  */
 export function CorpusTable({
@@ -211,7 +211,7 @@ export function CorpusTable({
                   Import from URL
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={() => router.push("/admin/corpus/new")}>
+                <DropdownMenuItem onSelect={() => router.push("/admin/knowledge/new")}>
                   <Pencil className="size-4" aria-hidden />
                   Write a note
                 </DropdownMenuItem>
@@ -270,7 +270,7 @@ export function CorpusTable({
       ) : (
         <div className="overflow-hidden rounded-xl border border-border">
           <table className="w-full border-collapse text-sm">
-            <caption className="sr-only">Corpus documents</caption>
+            <caption className="sr-only">Knowledge documents</caption>
             <thead>
               <tr className="border-b border-border bg-muted/30 text-left">
                 <th scope="col" className="text-muted-foreground px-4 py-2.5 font-medium">Name</th>
@@ -282,7 +282,7 @@ export function CorpusTable({
             <tbody>
               {shown.map((f) => {
                 const isText = TEXT_EXTS.has(f.ext);
-                const href = `/admin/corpus/${encodeURIComponent(f.name)}`;
+                const href = `/admin/knowledge/${encodeURIComponent(f.name)}`;
                 // A non-text file (PDF) only grounds answers under File Search.
                 // Under the local/none backends it's indexed by nothing — say so.
                 const pdfNote = !isText && backend !== "filesearch" ? "Not indexed" : null;

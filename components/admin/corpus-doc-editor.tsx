@@ -90,7 +90,7 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
       });
 
       if (creating) {
-        router.push("/admin/corpus");
+        router.push("/admin/knowledge");
         router.refresh(); // invalidate the cached list/map so the new note appears
       } else {
         router.refresh();
@@ -116,7 +116,7 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
         return;
       }
       toast.success(`Removed ${name}`);
-      router.push("/admin/corpus");
+      router.push("/admin/knowledge");
       router.refresh(); // drop the deleted row from the cached list/map
     } catch {
       toast.error("Network error — couldn't delete.");
@@ -133,8 +133,8 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <Link
-            href="/admin/corpus"
-            aria-label="Back to corpus"
+            href="/admin/knowledge"
+            aria-label="Back to Knowledge"
             className="text-muted-foreground hover:text-foreground hover:bg-accent inline-flex size-8 shrink-0 items-center justify-center rounded-md transition-colors"
           >
             <ArrowLeft className="size-4" aria-hidden />

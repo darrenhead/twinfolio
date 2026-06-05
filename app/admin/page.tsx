@@ -58,13 +58,13 @@ export default function AdminDashboardPage() {
       hint: hasGemini
         ? "Run npm run provision-store, then set GEMINI_FILE_SEARCH_STORE_NAME."
         : "Add a Gemini key, then provision a File Search store.",
-      href: "/admin/corpus",
+      href: "/admin/knowledge",
     },
     {
       label: "At least one project",
       done: hasProjects,
       hint: "Showcase work in your portfolio grid.",
-      href: "/admin/identity",
+      href: "/admin/knowledge?tab=projects",
     },
     {
       label: "Theme customized",
@@ -73,10 +73,10 @@ export default function AdminDashboardPage() {
       href: "/admin/theme",
     },
     {
-      label: "Corpus has content",
+      label: "Knowledge has content",
       done: hasContent,
       hint: `Drop markdown/pdf/txt into ${config.rag.contentDir}/.`,
-      href: "/admin/corpus",
+      href: "/admin/knowledge",
     },
   ];
 
@@ -152,7 +152,7 @@ export default function AdminDashboardPage() {
             </Link>
           </Button>
           <Button variant="outline" asChild>
-            <Link href="/admin/corpus">
+            <Link href="/admin/knowledge">
               <Plus className="h-4 w-4" />
               Add context
             </Link>
@@ -169,7 +169,7 @@ export default function AdminDashboardPage() {
         <QuickLink
           href="/admin/identity"
           title="Edit your identity"
-          body="Name, role, bio, positioning, guardrails, and projects."
+          body="Name, role, bio, positioning, and guardrails."
         />
         <QuickLink
           href="/admin/theme"

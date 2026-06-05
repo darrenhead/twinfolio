@@ -39,7 +39,7 @@ export const ADMIN_NAV: NavItem[] = [
   { href: "/admin/identity", label: "Identity", icon: User },
   { href: "/admin/branding", label: "Branding", icon: Palette },
   { href: "/admin/theme", label: "Theme", icon: Paintbrush },
-  { href: "/admin/corpus", label: "Corpus", icon: FolderOpen },
+  { href: "/admin/knowledge", label: "Knowledge", icon: FolderOpen },
   { href: "/admin/models", label: "Models", icon: Cpu },
   { href: "/admin/usage", label: "Usage", icon: Gauge },
   { href: "/admin/settings", label: "Settings", icon: Settings },

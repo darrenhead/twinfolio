@@ -185,7 +185,7 @@ export function buildCorpusGraph(input: {
       id,
       label: prettyDocLabel(doc.name),
       kind: "document",
-      href: `/admin/corpus/${encodeURIComponent(doc.name)}`,
+      href: `/admin/knowledge/${encodeURIComponent(doc.name)}`,
       meta: doc.ext.replace(/^\./, "").toUpperCase(),
       summary: doc.text ? excerpt(doc.text) : undefined,
     });
@@ -218,7 +218,9 @@ export function buildCorpusGraph(input: {
       id: projId,
       label: p.name || p.slug,
       kind: "project",
-      href: linkedDoc ? `/admin/corpus/${encodeURIComponent(projDoc)}` : "/admin/identity",
+      href: linkedDoc
+        ? `/admin/knowledge/${encodeURIComponent(projDoc)}`
+        : "/admin/knowledge?tab=projects",
       meta: p.status,
       summary: p.description?.trim() || undefined,
     });

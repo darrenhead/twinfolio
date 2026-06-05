@@ -14,9 +14,10 @@ import { usePathname } from "next/navigation"
 const LABELS: Record<string, string> = {
   onboarding: "Onboarding",
   identity: "Identity",
+  knowledge: "Knowledge",
   branding: "Branding",
+  appearance: "Appearance",
   theme: "Theme",
-  corpus: "Corpus",
   models: "Models",
   usage: "Usage",
   settings: "Settings",
@@ -36,10 +37,10 @@ function getCrumbs(pathname: string): Crumb[] {
 
   const tail = parts.slice(1)
   return tail.map((segment, i) => {
-    // A corpus child segment is a filename (or "new") — show it literally,
+    // A knowledge child segment is a filename (or "new") — show it literally,
     // decoded, rather than title-casing it like a section name.
     const label =
-      tail[i - 1] === "corpus"
+      tail[i - 1] === "knowledge"
         ? segment === "new"
           ? "New note"
           : safeDecode(segment)

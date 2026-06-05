@@ -364,7 +364,7 @@ export function CorpusGraph({ graph, className }: { graph: CorpusGraph; classNam
         preserveAspectRatio="xMidYMid meet"
         role="group"
         tabIndex={0}
-        aria-label={`Knowledge graph of your corpus: ${nodes.length} connected nodes across ${docCount} document${docCount === 1 ? "" : "s"}, projects, topics and tags. Use arrow keys to pan, plus and minus to zoom.`}
+        aria-label={`Knowledge graph: ${nodes.length} connected nodes across ${docCount} document${docCount === 1 ? "" : "s"}, projects, topics and tags. Use arrow keys to pan, plus and minus to zoom.`}
         className="focus-visible:ring-ring/40 block cursor-grab select-none outline-none focus-visible:ring-2 focus-visible:ring-inset active:cursor-grabbing"
         onPointerDown={onBackgroundPointerDown}
         onPointerMove={onPointerMove}
