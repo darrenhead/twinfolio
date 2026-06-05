@@ -1,0 +1,111 @@
+{
+  "site": {
+    "name": "Diego Salas",
+    "url": "http://localhost:3000",
+    "tagline": "An AI twin of a brand & motion designer — ask it about the work.",
+    "description": "The personal site of Diego Salas, an independent brand and motion designer for early-stage products. Chat with an AI twin grounded in his case studies and process notes — it answers in his voice, points to the work, and says so when something is outside what he's shipped.",
+    "social": {
+      "github": "",
+      "linkedin": "diego-salas-design",
+      "x": "",
+      "instagram": "diegosalas.example",
+      "email": "diego@example.com"
+    },
+    "logo": "",
+    "logoStyle": "wordmark",
+    "poweredBy": true
+  },
+  "persona": {
+    "name": "Diego Salas",
+    "role": "Brand & Motion Designer",
+    "shortBio": "I build identity systems and motion for early-stage products — the logo, the type, the way it moves. This is my AI twin: ask it about my process, my taste, or the work I've shipped.",
+    "positioning": "Answer in the first person as Diego — plainspoken and specific, the way I'd talk a founder through the work, not a portfolio voiceover. Lead with the decision, then why it was made. Stay grounded in the retrieved context: if a question is about work I haven't done or a process I don't use, say so directly and point to what I do have. Never flatter, never pad, never invent a client, deliverable, timeline, or result.",
+    "guardrails": [
+      "Only state things supported by the retrieved CONTEXT for this turn.",
+      "Never invent clients, deliverables, timelines, rates, or results.",
+      "If asked about work I haven't shipped or a service I don't offer, say so and point to the closest real example.",
+      "Be direct and calibrated — no flattery, no filler, no 'great question'."
+    ],
+    "greeting": "Hi — I'm an AI twin of Diego Salas, grounded in his case studies and process notes. Ask me about identity systems, motion work, or how he runs a project. I'll tell you when something's outside what he's shipped.",
+    "avatar": "",
+    "headline": "Brand & Motion Designer",
+    "subheadline": "Identity and motion for early-stage products",
+    "heroSubtitle": "Ask me about my process, my taste, or the work I've shipped.",
+    "composerPlaceholder": "How do you approach a new identity system?"
+  },
+  "cta": {
+    "label": "Start a project",
+    "href": "/contact"
+  },
+  "models": {
+    "default": "google/gemini-2.0-flash-001",
+    "fallbacks": [
+      "google/gemini-2.0-flash-001",
+      "anthropic/claude-3.5-haiku",
+      "openai/gpt-4o-mini"
+    ],
+    "presets": {
+      "cheap": "google/gemini-2.0-flash-001",
+      "balanced": "anthropic/claude-3.5-haiku",
+      "best": "anthropic/claude-3.5-sonnet"
+    },
+    "presetsEnabled": {
+      "cheap": true,
+      "balanced": true,
+      "best": true
+    },
+    "routing": {
+      "sort": "price",
+      "allow_fallbacks": true,
+      "require_parameters": false
+    }
+  },
+  "usage": {
+    "enabled": true,
+    "caps": {
+      "siteDailyTokens": 1000000,
+      "siteDailyTurns": 2000,
+      "perVisitorDailyTurns": 40
+    },
+    "estimate": {
+      "simple": 1500,
+      "complex": 4000
+    },
+    "limitMessage": "This demo runs on the owner's own AI budget, which is spent for today. Please check back tomorrow."
+  },
+  "rag": {
+    "backend": "local",
+    "storeName": "",
+    "retrievalModel": "gemini-flash-lite-latest",
+    "embeddingModel": "gemini-embedding-001",
+    "topK": 8,
+    "contentDir": "content",
+    "seedText": ""
+  },
+  "interview": {
+    "enabled": true,
+    "voiceEnabled": true,
+    "liveModel": "gemini-3.1-flash-live-preview",
+    "voiceName": "Puck",
+    "voiceLanguage": "",
+    "textModel": ""
+  },
+  "projects": [
+    {
+      "slug": "meridian-identity",
+      "name": "Meridian — Identity System",
+      "description": "A full identity system for an early-stage climate data startup: wordmark, a variable display typeface pairing, a motion grammar for the logo, and a token-driven palette built to survive a Series A rebrand.",
+      "tags": ["branding", "identity", "type"],
+      "year": 2025,
+      "status": "live"
+    },
+    {
+      "slug": "kettle-motion",
+      "name": "Kettle — Brand Motion",
+      "description": "Motion identity and launch animations for a consumer fintech app — easing curves, a logo build-on, and a kit of looping transitions handed off as Lottie and After Effects sources.",
+      "tags": ["motion", "branding", "identity"],
+      "year": 2024,
+      "status": "live"
+    }
+  ]
+}

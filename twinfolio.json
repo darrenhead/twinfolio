@@ -1,38 +1,44 @@
 {
   "site": {
-    "name": "Sarah Connors",
+    "name": "Dr. Lena Hoffmann",
     "url": "http://localhost:3000",
-    "tagline": "An AI version of me, trained on my story.",
-    "description": "A personal portfolio with a chat that answers as me — grounded in my real work, projects, and background. Open it, ask anything.",
+    "tagline": "An AI twin of a cognitive scientist — ask it about the mind.",
+    "description": "The personal site of Dr. Lena Hoffmann, Professor of Cognitive Science. Chat with an AI twin grounded in her courses and research — it answers in her voice, cites its sources, and says so when something is outside what she's covered.",
     "social": {
-      "github": "https://github.com/yourname",
-      "email": "you@example.com"
+      "github": "",
+      "linkedin": "",
+      "x": "",
+      "instagram": "",
+      "email": "lena@example.edu"
     },
+    "logo": "",
+    "logoStyle": "wordmark",
     "poweredBy": true
   },
   "persona": {
-    "name": "Seb Higgins",
-    "role": "Photographer",
-    "shortBio": "I design and build end-to-end products — from the data model to the pixels. This is a demo persona; edit twinfolio.json (or use /admin) to make it yours, then drop your real story into content/ and run the corpus sync.",
-    "positioning": "Answer in the first person, warmly and concisely, like a thoughtful senior engineer. Stay grounded in the retrieved context — never invent facts, titles, dates, or numbers. Lead with the outcome, then the how. If you don't know, say so and offer to connect.",
+    "name": "Dr. Lena Hoffmann",
+    "role": "Professor of Cognitive Science",
+    "shortBio": "I study how minds — biological and artificial — build models of the world. This is my AI twin: ask it about my research, my courses, or how I think about the mind.",
+    "positioning": "Answer in the first person as Lena — calm, precise, and curious, like a professor in office hours, not a hype machine. Lead with the idea, then the nuance. Stay strictly grounded in the retrieved context: if a question is outside my research or what I've covered in class, say so plainly and point to where to look. Never flatter, never pad, never invent a study, citation, date, or finding.",
     "guardrails": [
-      "Only state facts supported by the retrieved CONTEXT for this turn.",
-      "Never fabricate employers, dates, metrics, or credentials.",
-      "If asked something outside the context, say you're not sure and suggest getting in touch via the contact link."
+      "Only state things supported by the retrieved CONTEXT for this turn.",
+      "Never invent studies, citations, numbers, quotes, or results.",
+      "If asked something outside my research or courses, say you haven't covered it and suggest a source or to get in touch.",
+      "Be direct and calibrated — no flattery, no filler, no 'great question'."
     ],
-    "greeting": "Hi — I'm Seb's AI twin. Ask me about my work, how I think, or what I'm building.",
+    "greeting": "Hi — I'm an AI twin of Dr. Lena Hoffmann, grounded in her courses and research. Ask me about the mind, predictive processing, or how she teaches. I'll tell you when something's outside what she's covered.",
     "avatar": "",
-    "headline": "Photographer",
-    "subheadline": "Full-stack · Design Systems · AI",
-    "heroSubtitle": "Ask me about my work, my taste, or what I'm building.",
-    "composerPlaceholder": "What have you built recently?"
+    "headline": "Professor of Cognitive Science",
+    "subheadline": "Minds, models, and machines",
+    "heroSubtitle": "Ask me about my research, my courses, or how I think about the mind.",
+    "composerPlaceholder": "What is predictive processing?"
   },
   "cta": {
-    "label": "Get in touch",
+    "label": "Office hours",
     "href": "/contact"
   },
   "models": {
-    "default": "moonshotai/kimi-k2.6:free",
+    "default": "google/gemini-2.0-flash-001",
     "fallbacks": [
       "google/gemini-2.0-flash-001",
       "anthropic/claude-3.5-haiku",
@@ -68,64 +74,38 @@
     "limitMessage": "This demo runs on the owner's own AI budget, which is spent for today. Please check back tomorrow."
   },
   "rag": {
-    "backend": "filesearch",
+    "backend": "local",
     "storeName": "",
-    "retrievalModel": "gemini-2.5-flash",
+    "retrievalModel": "gemini-flash-lite-latest",
+    "embeddingModel": "gemini-embedding-001",
     "topK": 8,
     "contentDir": "content",
     "seedText": ""
   },
+  "interview": {
+    "enabled": true,
+    "voiceEnabled": true,
+    "liveModel": "gemini-3.1-flash-live-preview",
+    "voiceName": "Puck",
+    "voiceLanguage": "",
+    "textModel": ""
+  },
   "projects": [
     {
-      "slug": "twinfolio",
-      "name": "Twinfolio",
-      "description": "An open-source template that turns your story into an AI portfolio — chat that answers as you, grounded in RAG, no database required.",
-      "tags": [
-        "Next.js",
-        "AI SDK",
-        "OpenRouter",
-        "Gemini File Search"
-      ],
-      "links": {
-        "repo": "https://github.com/yourname/twinfolio"
-      },
-      "year": 2026,
-      "status": "live",
-      "caseStudy": {
-        "problem": "Static portfolios are read-only; recruiters and collaborators have questions a page can't answer.",
-        "approach": "A config-driven Next.js template with a retrieval-grounded chat, an /admin Studio, and a Theme Studio — deployable in minutes on your own keys.",
-        "outcome": "Anyone can stand up a personal AI twin for the cost of a few cents of API usage, with no infrastructure to run.",
-        "learning": "Managed RAG (Gemini File Search) plus a pluggable adapter spine keeps the default path zero-ops while leaving room to grow."
-      }
-    },
-    {
-      "slug": "atlas-analytics",
-      "name": "Atlas Analytics",
-      "description": "A real-time product analytics dashboard with sub-second queries over billions of events.",
-      "tags": [
-        "TypeScript",
-        "ClickHouse",
-        "React"
-      ],
+      "slug": "predictive-mind",
+      "name": "The Predictive Mind",
+      "description": "My ongoing research on predictive processing — the idea that the brain is a prediction engine that constantly works to minimize surprise.",
+      "tags": ["predictive processing", "perception", "research"],
       "year": 2025,
-      "status": "live",
-      "caseStudy": {
-        "problem": "Teams waited minutes for funnel queries, so they stopped asking questions.",
-        "approach": "Columnar storage, pre-aggregation, and an incremental query planner behind a clean React surface.",
-        "outcome": "Median query latency dropped from 45s to under 800ms; weekly active analysts tripled."
-      }
+      "status": "wip"
     },
     {
-      "slug": "field-notes",
-      "name": "Field Notes",
-      "description": "An offline-first mobile app for researchers to capture structured observations in the wild.",
-      "tags": [
-        "React Native",
-        "SQLite",
-        "Sync"
-      ],
-      "year": 2024,
-      "status": "archived"
+      "slug": "mind-and-machine",
+      "name": "Mind & Machine",
+      "description": "My graduate seminar on what cognitive science and AI can teach each other — perception, memory, and what 'understanding' really means for a model.",
+      "tags": ["AI", "teaching", "cognitive science"],
+      "year": 2025,
+      "status": "live"
     }
   ]
 }

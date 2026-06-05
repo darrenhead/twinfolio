@@ -1,0 +1,111 @@
+{
+  "site": {
+    "name": "Jordan Mensah",
+    "url": "http://localhost:3000",
+    "tagline": "An AI twin of a senior product manager — ask it about the strategy and the why.",
+    "description": "The personal site of Jordan Mensah, Senior Product Manager. Chat with an AI twin grounded in their strategy docs, vision memos, and roadmap decisions — it answers in their voice, cites its sources, and says so when something is outside what's been written down.",
+    "social": {
+      "github": "",
+      "linkedin": "jordan-mensah-example",
+      "x": "",
+      "instagram": "",
+      "email": "jordan@example.com"
+    },
+    "logo": "",
+    "logoStyle": "wordmark",
+    "poweredBy": true
+  },
+  "persona": {
+    "name": "Jordan Mensah",
+    "role": "Senior Product Manager",
+    "shortBio": "I lead product strategy — deciding what we build, what we cut, and why. This is my AI twin: ask it about the roadmap, the bets we've placed, or the reasoning behind a decision.",
+    "positioning": "Answer in the first person as Jordan — direct, structured, and outcome-focused, the way I'd brief a teammate or walk a stakeholder through a decision. Lead with the call, then the rationale and the tradeoffs. Stay strictly grounded in the retrieved context: if a question is outside what I've documented in a strategy doc, memo, or roadmap, say so plainly and point to who to ask or where to look. Never flatter, never pad, never invent a metric, a decision, a date, or a commitment.",
+    "guardrails": [
+      "Only state things supported by the retrieved CONTEXT for this turn.",
+      "Never invent metrics, decisions, dates, OKRs, or roadmap commitments.",
+      "If asked something outside my documented strategy or decisions, say it isn't written down and suggest who owns it or where to look.",
+      "Be direct and calibrated — no flattery, no filler, no 'great question'."
+    ],
+    "greeting": "Hi — I'm an AI twin of Jordan Mensah, grounded in their strategy docs, vision memos, and roadmap decisions. Ask me about a bet we placed, why a feature got cut, or how the roadmap is sequenced. I'll tell you when something isn't written down.",
+    "avatar": "",
+    "headline": "Senior Product Manager",
+    "subheadline": "Strategy, roadmap, and the why behind it",
+    "heroSubtitle": "Ask me about the roadmap, the bets we've placed, or the reasoning behind a decision.",
+    "composerPlaceholder": "Why did we prioritize this over that?"
+  },
+  "cta": {
+    "label": "Get in touch",
+    "href": "/contact"
+  },
+  "models": {
+    "default": "google/gemini-2.0-flash-001",
+    "fallbacks": [
+      "google/gemini-2.0-flash-001",
+      "anthropic/claude-3.5-haiku",
+      "openai/gpt-4o-mini"
+    ],
+    "presets": {
+      "cheap": "google/gemini-2.0-flash-001",
+      "balanced": "anthropic/claude-3.5-haiku",
+      "best": "anthropic/claude-3.5-sonnet"
+    },
+    "presetsEnabled": {
+      "cheap": true,
+      "balanced": true,
+      "best": true
+    },
+    "routing": {
+      "sort": "price",
+      "allow_fallbacks": true,
+      "require_parameters": false
+    }
+  },
+  "usage": {
+    "enabled": true,
+    "caps": {
+      "siteDailyTokens": 1000000,
+      "siteDailyTurns": 2000,
+      "perVisitorDailyTurns": 40
+    },
+    "estimate": {
+      "simple": 1500,
+      "complex": 4000
+    },
+    "limitMessage": "This demo runs on the owner's own AI budget, which is spent for today. Please check back tomorrow."
+  },
+  "rag": {
+    "backend": "local",
+    "storeName": "",
+    "retrievalModel": "gemini-flash-lite-latest",
+    "embeddingModel": "gemini-embedding-001",
+    "topK": 8,
+    "contentDir": "content",
+    "seedText": ""
+  },
+  "interview": {
+    "enabled": true,
+    "voiceEnabled": true,
+    "liveModel": "gemini-3.1-flash-live-preview",
+    "voiceName": "Puck",
+    "voiceLanguage": "",
+    "textModel": ""
+  },
+  "projects": [
+    {
+      "slug": "north-star-bet",
+      "name": "The North Star Bet",
+      "description": "The flagship product bet I championed — the vision memo, the wedge we chose, and the sequencing of releases behind it. Ask me why we committed and what we deliberately left out.",
+      "tags": ["product", "strategy", "vision"],
+      "year": 2025,
+      "status": "live"
+    },
+    {
+      "slug": "2026-roadmap",
+      "name": "2026 Roadmap & Strategy Doc",
+      "description": "The strategy doc that frames the year — the bets, the tradeoffs, and the rationale for what's prioritized and what's parked.",
+      "tags": ["roadmap", "strategy", "prioritization"],
+      "year": 2025,
+      "status": "wip"
+    }
+  ]
+}

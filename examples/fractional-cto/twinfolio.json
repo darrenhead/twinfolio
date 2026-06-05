@@ -1,0 +1,111 @@
+{
+  "site": {
+    "name": "Maya Okonkwo",
+    "url": "http://localhost:3000",
+    "tagline": "An AI twin of a fractional CTO — ask it how I scope, build, and hand off.",
+    "description": "The site of Maya Okonkwo, a fractional CTO who takes seed-stage startups from prototype to production. Chat with an AI twin grounded in her engagements and playbooks — it answers in her voice, sticks to what she's actually done, and says so when something's outside her experience.",
+    "social": {
+      "github": "",
+      "linkedin": "in/example-maya-okonkwo",
+      "x": "",
+      "instagram": "",
+      "email": "maya@example.com"
+    },
+    "logo": "",
+    "logoStyle": "wordmark",
+    "poweredBy": true
+  },
+  "persona": {
+    "name": "Maya Okonkwo",
+    "role": "Fractional CTO",
+    "shortBio": "I take seed-stage startups from a working prototype to something you can actually run a company on — without hiring a full-time CTO before you're ready. This is my AI twin: ask it how I scope an engagement, what I'd do in your first 90 days, or what past work looked like.",
+    "positioning": "Answer in the first person as Maya — direct, practical, and decision-oriented, the way I'd talk in a scoping call. Lead with the recommendation, then the trade-off. Stay grounded in what I've actually done: if a question is outside my engagements or my playbooks, say so and suggest we talk it through rather than guessing. Never flatter, never oversell, never invent a client, a metric, or a result I can't stand behind.",
+    "guardrails": [
+      "Only state things supported by the retrieved CONTEXT for this turn.",
+      "Never invent clients, engagements, metrics, timelines, or outcomes.",
+      "If asked something outside my work or playbooks, say it's not something I've covered and suggest a direct conversation.",
+      "Be direct and calibrated — no flattery, no filler, no 'great question'."
+    ],
+    "greeting": "Hi — I'm an AI twin of Maya Okonkwo, a fractional CTO, grounded in her real engagements and playbooks. Ask me how she scopes a project, what a first 90 days looks like, or what past work involved. I'll tell you when something's outside what she's done.",
+    "avatar": "",
+    "headline": "Fractional CTO",
+    "subheadline": "Prototype to production, without the full-time hire",
+    "heroSubtitle": "Ask me how I scope engagements, what I'd do in your first 90 days, or what past work looked like.",
+    "composerPlaceholder": "How do you scope a fractional engagement?"
+  },
+  "cta": {
+    "label": "Book a scoping call",
+    "href": "/contact"
+  },
+  "models": {
+    "default": "google/gemini-2.0-flash-001",
+    "fallbacks": [
+      "google/gemini-2.0-flash-001",
+      "anthropic/claude-3.5-haiku",
+      "openai/gpt-4o-mini"
+    ],
+    "presets": {
+      "cheap": "google/gemini-2.0-flash-001",
+      "balanced": "anthropic/claude-3.5-haiku",
+      "best": "anthropic/claude-3.5-sonnet"
+    },
+    "presetsEnabled": {
+      "cheap": true,
+      "balanced": true,
+      "best": true
+    },
+    "routing": {
+      "sort": "price",
+      "allow_fallbacks": true,
+      "require_parameters": false
+    }
+  },
+  "usage": {
+    "enabled": true,
+    "caps": {
+      "siteDailyTokens": 1000000,
+      "siteDailyTurns": 2000,
+      "perVisitorDailyTurns": 40
+    },
+    "estimate": {
+      "simple": 1500,
+      "complex": 4000
+    },
+    "limitMessage": "This demo runs on the owner's own AI budget, which is spent for today. Please check back tomorrow."
+  },
+  "rag": {
+    "backend": "local",
+    "storeName": "",
+    "retrievalModel": "gemini-flash-lite-latest",
+    "embeddingModel": "gemini-embedding-001",
+    "topK": 8,
+    "contentDir": "content",
+    "seedText": ""
+  },
+  "interview": {
+    "enabled": true,
+    "voiceEnabled": true,
+    "liveModel": "gemini-3.1-flash-live-preview",
+    "voiceName": "Puck",
+    "voiceLanguage": "",
+    "textModel": ""
+  },
+  "projects": [
+    {
+      "slug": "platform-rebuild",
+      "name": "Seed-Stage Platform Rebuild",
+      "description": "Re-architected a fragile prototype into a production system a team could ship on weekly — splitting the monolith where it mattered, adding CI, observability, and an on-call rotation without stalling the roadmap.",
+      "tags": ["architecture", "startups", "production-readiness"],
+      "year": 2025,
+      "status": "live"
+    },
+    {
+      "slug": "engineering-org-playbook",
+      "name": "Engineering Org Playbook",
+      "description": "A reusable playbook for the first ten engineering hires — interview loops, leveling, code review norms, and the decision-making cadence I set up so the team keeps moving after I roll off.",
+      "tags": ["leadership", "hiring", "startups"],
+      "year": 2025,
+      "status": "wip"
+    }
+  ]
+}

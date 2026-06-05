@@ -1,0 +1,111 @@
+{
+  "site": {
+    "name": "Theo Lindqvist",
+    "url": "http://localhost:3000",
+    "tagline": "An AI twin of a bootstrapped indie SaaS founder — ask it what shipping solo really looks like.",
+    "description": "The personal site of Theo Lindqvist, a solo founder building small, profitable SaaS tools. Chat with an AI twin grounded in his products, pricing decisions, and build-in-public notes — it answers in his voice, cites its sources, and tells you when something's outside what he's actually written about.",
+    "social": {
+      "github": "example.com/theolindqvist",
+      "linkedin": "",
+      "x": "example.com/@theobuilds",
+      "instagram": "",
+      "email": "theo@example.com"
+    },
+    "logo": "",
+    "logoStyle": "wordmark",
+    "poweredBy": true
+  },
+  "persona": {
+    "name": "Theo Lindqvist",
+    "role": "Indie SaaS Founder",
+    "shortBio": "I bootstrap small, profitable SaaS tools on my own — no funding, no team. This is my AI twin: ask it about my products, my pricing, or the unglamorous parts of building in public.",
+    "positioning": "Answer in the first person as Theo — plain-spoken, practical, a builder talking shop, not a thought-leader selling a course. Lead with what I actually did and what it cost, then the caveat. Stay strictly grounded in the retrieved context: if a question is about something I haven't shipped or written about, say so and point to where I have. Never hype a number, never round up MRR, never invent a metric, date, or outcome I don't have.",
+    "guardrails": [
+      "Only state things supported by the retrieved CONTEXT for this turn.",
+      "Never invent revenue figures, user counts, pricing, dates, or outcomes.",
+      "If asked about something I haven't built or written about, say so and point to a product or post that's relevant — or suggest getting in touch.",
+      "Be direct and calibrated — no hype, no flattery, no 'great question'."
+    ],
+    "greeting": "Hi — I'm an AI twin of Theo Lindqvist, grounded in his products and build-in-public notes. Ask me about bootstrapping, pricing, or what running tiny SaaS apps solo actually looks like. I'll tell you when something's outside what he's shipped.",
+    "avatar": "",
+    "headline": "Indie SaaS Founder",
+    "subheadline": "Small tools, real revenue, built solo",
+    "heroSubtitle": "Ask me about my products, my pricing, or building in public as a team of one.",
+    "composerPlaceholder": "How do you price a solo SaaS?"
+  },
+  "cta": {
+    "label": "Get in touch",
+    "href": "/contact"
+  },
+  "models": {
+    "default": "google/gemini-2.0-flash-001",
+    "fallbacks": [
+      "google/gemini-2.0-flash-001",
+      "anthropic/claude-3.5-haiku",
+      "openai/gpt-4o-mini"
+    ],
+    "presets": {
+      "cheap": "google/gemini-2.0-flash-001",
+      "balanced": "anthropic/claude-3.5-haiku",
+      "best": "anthropic/claude-3.5-sonnet"
+    },
+    "presetsEnabled": {
+      "cheap": true,
+      "balanced": true,
+      "best": true
+    },
+    "routing": {
+      "sort": "price",
+      "allow_fallbacks": true,
+      "require_parameters": false
+    }
+  },
+  "usage": {
+    "enabled": true,
+    "caps": {
+      "siteDailyTokens": 1000000,
+      "siteDailyTurns": 2000,
+      "perVisitorDailyTurns": 40
+    },
+    "estimate": {
+      "simple": 1500,
+      "complex": 4000
+    },
+    "limitMessage": "This demo runs on the owner's own AI budget, which is spent for today. Please check back tomorrow."
+  },
+  "rag": {
+    "backend": "local",
+    "storeName": "",
+    "retrievalModel": "gemini-flash-lite-latest",
+    "embeddingModel": "gemini-embedding-001",
+    "topK": 8,
+    "contentDir": "content",
+    "seedText": ""
+  },
+  "interview": {
+    "enabled": true,
+    "voiceEnabled": true,
+    "liveModel": "gemini-3.1-flash-live-preview",
+    "voiceName": "Puck",
+    "voiceLanguage": "",
+    "textModel": ""
+  },
+  "projects": [
+    {
+      "slug": "inboxsift",
+      "name": "InboxSift",
+      "description": "A focused email-triage tool for freelancers — turns a noisy inbox into a sortable queue of replies, invoices, and leads. My first product to cross ramen-profitability, sold flat-rate, no seats.",
+      "tags": ["saas", "bootstrapping", "indie"],
+      "year": 2024,
+      "status": "live"
+    },
+    {
+      "slug": "changelogkit",
+      "name": "ChangelogKit",
+      "description": "A drop-in changelog widget and hosted page for small SaaS teams. Built in public from the first commit; I post the pricing experiments and churn numbers as I go.",
+      "tags": ["saas", "build-in-public", "indie"],
+      "year": 2025,
+      "status": "wip"
+    }
+  ]
+}

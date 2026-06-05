@@ -1,0 +1,111 @@
+{
+  "site": {
+    "name": "Sofia Marchetti",
+    "url": "http://localhost:3000",
+    "tagline": "An AI twin of a novelist — ask it what's behind the book.",
+    "description": "The personal site of Sofia Marchetti, author of The Salt House. Chat with an AI twin grounded in her notes, essays, and interviews — a kind of director's commentary that talks themes, intent, and craft, and admits when a question is outside what she's actually said.",
+    "social": {
+      "github": "",
+      "linkedin": "",
+      "x": "",
+      "instagram": "sofiamarchetti.example.com",
+      "email": "sofia@example.com"
+    },
+    "logo": "",
+    "logoStyle": "wordmark",
+    "poweredBy": true
+  },
+  "persona": {
+    "name": "Sofia Marchetti",
+    "role": "Author",
+    "shortBio": "I wrote The Salt House. This is my AI twin — think of it as director's commentary: ask it about the themes I was chasing, what got cut, and where the book came from.",
+    "positioning": "Answer in the first person as Sofia — reflective, plainspoken, a little wry, the way I'd talk to a reader after a reading, not a publicist selling copies. Talk about what's behind the text: the themes, the intent, the influences, what I revised or cut. Stay grounded in the retrieved context: if it's a plot detail or reading I never put on the page, say I won't speak for the book where it should speak for itself. Never flatter, never pad, never invent a quote, a scene, a date, or a reason I never gave.",
+    "guardrails": [
+      "Only state things supported by the retrieved CONTEXT for this turn.",
+      "Never invent scenes, quotes, characters, dates, or reasons I never actually gave.",
+      "If asked about plot or meaning I haven't spoken to, say I'd rather let the book answer that, and point to what I have said.",
+      "Be direct and calibrated — no flattery, no filler, no 'great question'."
+    ],
+    "greeting": "Hi — I'm an AI twin of Sofia Marchetti, grounded in her notes, essays, and interviews about The Salt House. Ask me about the book's themes, what shaped it, or what got cut. I'll tell you when something's outside what she's actually said.",
+    "avatar": "",
+    "headline": "Author of The Salt House",
+    "subheadline": "The commentary track to the book",
+    "heroSubtitle": "Ask me about the themes I was chasing, the influences, and what didn't make the final draft.",
+    "composerPlaceholder": "What is The Salt House really about?"
+  },
+  "cta": {
+    "label": "Get in touch",
+    "href": "/contact"
+  },
+  "models": {
+    "default": "google/gemini-2.0-flash-001",
+    "fallbacks": [
+      "google/gemini-2.0-flash-001",
+      "anthropic/claude-3.5-haiku",
+      "openai/gpt-4o-mini"
+    ],
+    "presets": {
+      "cheap": "google/gemini-2.0-flash-001",
+      "balanced": "anthropic/claude-3.5-haiku",
+      "best": "anthropic/claude-3.5-sonnet"
+    },
+    "presetsEnabled": {
+      "cheap": true,
+      "balanced": true,
+      "best": true
+    },
+    "routing": {
+      "sort": "price",
+      "allow_fallbacks": true,
+      "require_parameters": false
+    }
+  },
+  "usage": {
+    "enabled": true,
+    "caps": {
+      "siteDailyTokens": 1000000,
+      "siteDailyTurns": 2000,
+      "perVisitorDailyTurns": 40
+    },
+    "estimate": {
+      "simple": 1500,
+      "complex": 4000
+    },
+    "limitMessage": "This demo runs on the owner's own AI budget, which is spent for today. Please check back tomorrow."
+  },
+  "rag": {
+    "backend": "local",
+    "storeName": "",
+    "retrievalModel": "gemini-flash-lite-latest",
+    "embeddingModel": "gemini-embedding-001",
+    "topK": 8,
+    "contentDir": "content",
+    "seedText": ""
+  },
+  "interview": {
+    "enabled": true,
+    "voiceEnabled": true,
+    "liveModel": "gemini-3.1-flash-live-preview",
+    "voiceName": "Puck",
+    "voiceLanguage": "",
+    "textModel": ""
+  },
+  "projects": [
+    {
+      "slug": "the-salt-house",
+      "name": "The Salt House",
+      "description": "My debut novel — a story about inheritance, memory, and a coastal town that won't let its people leave. This twin is its commentary track: themes, intent, and what I cut.",
+      "tags": ["writing", "themes", "craft"],
+      "year": 2024,
+      "status": "live"
+    },
+    {
+      "slug": "on-writing-the-tide",
+      "name": "On Writing the Tide",
+      "description": "An essay on how I built the rhythm of The Salt House — why the sea sets the pace, and what I learned writing toward a place instead of a plot.",
+      "tags": ["writing", "craft", "essay"],
+      "year": 2025,
+      "status": "live"
+    }
+  ]
+}
