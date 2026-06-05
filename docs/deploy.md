@@ -1,122 +1,148 @@
 # Deploying Twinfolio
 
-Twinfolio is a standard Next.js 16 app with **no database**. Deploying is just
-pushing to git and setting environment variables. It deploys fine with **zero
-keys** (demo mode), so you can ship first and configure after.
+Twinfolio is a standard Next.js 16 app with **no database**. Putting it online is
+just pushing to git and setting a few environment variables — and it deploys fine
+with **zero keys** (demo mode), so you can ship first and configure after.
 
-This guide covers Vercel (recommended), the full env var reference, the File
-Search vs. none decision, git-mode admin, and custom domains.
+This guide is the complete path for a non-DevOps owner: push to GitHub, import on
+Vercel, the full env var table, custom domains, and the **two no-database ways to
+keep a live site updatable** without ever redeploying by hand.
 
 ---
 
-## Option A — Vercel one-click / import (recommended)
+## TL;DR
 
-1. **Push to GitHub.** Vercel deploys from a git repo. Make sure `.env.local` is
-   **not** committed (it's gitignored by default — secrets go in Vercel, not git).
+```
+1. Push your repo to GitHub.
+2. Import it at vercel.com/new → Deploy. (Works with no env vars → demo mode.)
+3. Add keys when ready: OPENROUTER_API_KEY (chat) + GEMINI_API_KEY (RAG).
+4. To edit the live site with no database, pick one (or both):
+     • Git-mode admin  → CONFIG_STORE=github + a GitHub PAT  (edits config, commits, redeploys)
+     • Vercel Blob     → BLOB_READ_WRITE_TOKEN                (live corpus + re-index, NO redeploy)
+5. Lock /admin in prod → set ADMIN_TOKEN, then log in at /admin.
+```
 
-2. **Import the project.** Go to [vercel.com/new](https://vercel.com/new), pick
-   your repo. Vercel auto-detects Next.js — no build settings to change
-   (`next build`, output handled automatically).
+---
 
-3. **Add environment variables** (Settings → Environment Variables) — see the
-   [table below](#environment-variables). You can skip them all for a demo-mode
-   deploy and add them later.
+## 1 · Push to GitHub
 
-4. **Deploy.** Vercel builds and ships. Every subsequent push to your production
-   branch (`main`) redeploys automatically.
+Vercel deploys from a git repo, so first get yours on GitHub.
 
-> **"Deploy to Vercel" button.** To offer one-click installs from your README,
-> use a deploy link of the form
-> `https://vercel.com/new/clone?repository-url=<your-repo-url>` and append
-> `&env=OPENROUTER_API_KEY,GEMINI_API_KEY,...` to prompt for keys during import.
+```bash
+git remote -v           # confirm your fork's origin (or `gh repo create`)
+git push -u origin main
+```
 
-## Option B — Manual / CLI
+Your secrets stay out of git: `.env.local` is gitignored by default. **Keys go in
+Vercel, never in the repo.** (See the env table in §3.)
+
+---
+
+## 2 · Import on Vercel
+
+1. Go to **[vercel.com/new](https://vercel.com/new)** and pick your repo.
+2. Vercel **auto-detects Next.js** — there are no build settings to change. The
+   project's build command (`npm run vercel-build`) runs `npm run embed` to build
+   the local vectors index, then `next build`.
+3. (Optional) Add environment variables now — see the [table below](#3--environment-variables).
+   **You can skip them all** and add them later.
+4. Click **Deploy**.
+
+Every future push to your production branch (`main`) redeploys automatically.
+
+### CLI alternative
 
 ```bash
 npm i -g vercel        # once
 vercel                 # link + preview deploy
 vercel --prod          # production deploy
+vercel env add <NAME>  # add an env var (or use the dashboard)
+vercel env pull .env.local   # pull prod vars down for local parity
 ```
 
-Set env vars with `vercel env add <NAME>` (or in the dashboard). Pull them back
-locally with `vercel env pull .env.local` if you want parity.
-
 Any Node host works too: `npm run build` then `npm run start` behind your own
-process manager. Provide the same env vars.
+process manager, with the same env vars.
+
+### "Deploy to Vercel" button
+
+To offer one-click installs from your README, use a clone link of the form
+`https://vercel.com/new/clone?repository-url=<your-repo-url>`, optionally appending
+`&env=OPENROUTER_API_KEY,GEMINI_API_KEY,ADMIN_TOKEN` to prompt for keys during
+import.
 
 ---
 
-## Environment variables
+## 3 · Environment variables
 
-Nothing here is required to **run** — every absent key degrades gracefully.
-Names must match `.env.example` exactly.
+**Nothing here is required to _run_.** Every absent key degrades gracefully — a
+keyless deploy boots in demo mode (§4). Variable names must match `.env.example`
+exactly. Set them in **Vercel → Settings → Environment Variables** (or `vercel env add`).
 
-| Variable | Required? | Effect when set | Effect when absent |
+| Variable | What it does | Required? | Where to get it |
 | --- | --- | --- | --- |
-| `OPENROUTER_API_KEY` | For real chat | Chat answers in your persona's voice via OpenRouter | **Demo mode** — a friendly canned reply, still streamed |
-| `OPENROUTER_MODEL` | No | Overrides the default model id | Uses `models.default` from `twinfolio.json` |
-| `GEMINI_API_KEY` | For RAG | Enables Gemini File Search retrieval | RAG returns nothing — twin answers from persona only |
-| `GEMINI_FILE_SEARCH_STORE_NAME` | For RAG | The store to query (printed by `provision-store`) | No retrieval, no citations |
-| `RAG_BACKEND` | No | `filesearch` (default) or `none` to disable RAG entirely | `filesearch` |
-| `RAG_RETRIEVAL_MODEL` | No | Override the retrieval model | `gemini-2.5-flash` |
-| `NEXT_PUBLIC_SITE_NAME` | No | Public site name (safe to expose) | `twinfolio.json` `site.name` |
-| `NEXT_PUBLIC_SITE_URL` | No | Public URL — set to your real/custom domain | `http://localhost:3000` |
-| `ADMIN_TOKEN` | **For prod admin** | Gates `/admin` in production — unlock by visiting the site with a `tw_admin` cookie equal to this value | `/admin` is **locked** in production; open automatically in local dev |
-| `OWNER_EMAIL` | No | Reserved owner identifier (usage-cap bypass) — does **not** gate `/admin` | No effect on admin auth |
-| `USAGE_SALT` | Recommended | Salts visitor quota keys; rotate to reset all quotas | Falls back to the dev default |
-| `USAGE_BYPASS_IPS` | No | Comma-separated IPs that bypass visitor caps (dev) | None |
-| `CONFIG_STORE` | For git-admin | `github` to commit edits live; `file` (default) for local | `file` |
-| `GITHUB_TOKEN` | For git-admin | Fine-grained PAT, **Contents: Read & Write** on the repo | git-admin disabled |
-| `GITHUB_OWNER` | For git-admin | Repo owner (user/org) | git-admin disabled |
-| `GITHUB_REPO` | For git-admin | Repo name | git-admin disabled |
-| `GITHUB_BRANCH` | No | Branch to commit to | `main` |
+| `OPENROUTER_API_KEY` | The chat brain. Set it and the twin answers in your voice via OpenRouter. Absent → **demo mode** (a friendly canned reply, still streamed). | For real chat | [openrouter.ai/keys](https://openrouter.ai/keys) |
+| `OPENROUTER_MODEL` | Overrides the default model id (any OpenRouter model). Absent → `models.default` from `twinfolio.json`. | Optional | An [OpenRouter model id](https://openrouter.ai/models) |
+| `GEMINI_API_KEY` | Powers retrieval (RAG) — embeddings for the local backend, or Gemini File Search. Also unlocks the voice interview. Absent → no retrieval; the twin answers from persona only, no citations. | For RAG / voice | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+| `GEMINI_FILE_SEARCH_STORE_NAME` | The Gemini File Search store to query. **Only needed for the File Search backend.** Printed by `npm run provision-store`. Absent → no File Search retrieval. | For File Search RAG | Output of `npm run provision-store` |
+| `RAG_BACKEND` | Overrides `rag.backend` from `twinfolio.json` — `local` (default), `filesearch`, or `none`. Usually you set this in `twinfolio.json`, not here. | Optional | You choose: `local` \| `filesearch` \| `none` |
+| `RAG_RETRIEVAL_MODEL` | Overrides the File Search retrieval model. Absent → `rag.retrievalModel` from `twinfolio.json`. | Optional | A Gemini model id |
+| `NEXT_PUBLIC_SITE_NAME` | Public site name (safe to expose to the browser). Absent → `site.name` from `twinfolio.json`. | Optional | You choose |
+| `NEXT_PUBLIC_SITE_URL` | Public canonical URL — **set this to your live/custom domain** so metadata, OG tags, and social links are right. Absent → `http://localhost:3000`. | Recommended | Your deployment / custom domain |
+| `ADMIN_TOKEN` | Gates `/admin` on a deployed site. Set a long random value, then log in at `/admin` (the server sets the `tw_admin` cookie). Absent → `/admin` is **open in `npm run dev` only**, and **locked everywhere else**. | **For prod admin** | Generate one (see §6) |
+| `OWNER_EMAIL` | Reserved owner identifier; bypasses usage caps for a future signed-in owner check. Does **not** gate `/admin`. | Optional | Your email |
+| `USAGE_SALT` | Salts per-visitor quota keys. Rotate it to reset all in-flight visitor quotas (abuse valve). Absent → falls back to the dev default. | Recommended | Any long random string |
+| `USAGE_BYPASS_IPS` | Comma-separated IPs that skip visitor caps. **Leave empty in production** — `x-forwarded-for` is spoofable on some hosts. | Optional (dev) | Trusted local/NAT IPs |
+| `CONFIG_STORE` | `github` makes the deployed `/admin` commit edits back to your repo (git-mode admin, §5a). Absent / `file` → local file writes (dev only). | For git-mode admin | You set: `github` |
+| `GITHUB_TOKEN` | Fine-grained GitHub PAT with **Contents: Read & Write** on the repo. Required when `CONFIG_STORE=github`. | For git-mode admin | [GitHub → Settings → Developer settings](https://github.com/settings/tokens?type=beta) |
+| `GITHUB_OWNER` | Repo owner (your username or org). | For git-mode admin | Your GitHub handle |
+| `GITHUB_REPO` | Repo name. | For git-mode admin | Your repo name |
+| `GITHUB_BRANCH` | Branch to commit to. Absent → `main`. | Optional | e.g. `main` |
+| `BLOB_READ_WRITE_TOKEN` | Enables Vercel Blob storage. With it, the deployed admin can add corpus files **and re-index live with no redeploy** (§5b). Absent → corpus + vectors are read-only on the deployed site (the committed baseline). | For live corpus | Vercel → Storage → Blob (see §5b) |
 
-> **Never** prefix a secret with `NEXT_PUBLIC_` — that exposes it to the browser.
-> Only `NEXT_PUBLIC_SITE_NAME` / `NEXT_PUBLIC_SITE_URL` are intentionally public.
-
----
-
-## File Search (RAG) vs. none
-
-Twinfolio retrieves grounding passages through a `RagBackend`. You choose:
-
-### FileSearch (default — grounded answers with citations)
-
-1. Set `GEMINI_API_KEY` locally.
-2. Build the store from your `content/` folder:
-
-   ```bash
-   npm run provision-store
-   ```
-
-   It creates a Gemini File Search store, uploads everything in `content/`, and
-   **prints `GEMINI_FILE_SEARCH_STORE_NAME=...`**.
-3. Put that printed value into both your local `.env.local` **and** your Vercel
-   env. The store lives on Google's side, so production only needs the *name* +
-   the `GEMINI_API_KEY` — there's nothing to host.
-4. Add or update documents later with `npm run ingest <path>` (idempotent by
-   content hash), or the `/add-to-corpus` skill.
-
-### None (no retrieval)
-
-Set `RAG_BACKEND=none` (or simply omit the Gemini key/store). The twin answers
-from the persona and guardrails alone — no citations. Useful for a pure
-personality demo or before you've written a corpus.
+> **Never** prefix a secret with `NEXT_PUBLIC_` — that ships it to the browser.
+> Only `NEXT_PUBLIC_SITE_NAME` and `NEXT_PUBLIC_SITE_URL` are intentionally public.
+> All other keys are read **server-side only** (route handlers, server actions,
+> scripts) and are never sent to the client.
 
 ---
 
-## Git-mode admin (edit the live site, no database)
+## 4 · Deploying without keys = demo mode
 
-By default the `/admin` Studio writes to **local files** (`FileConfigStore`) —
-great in dev, but a deployed serverless app can't persist file edits. Git-mode
-makes the deployed Studio commit changes back to your repo, which triggers a
-redeploy. This is the "git is the database" path.
+A zero-key deploy is fully functional and is the intended first step:
 
-To enable it in production:
+- **No `OPENROUTER_API_KEY`** → `/api/chat` streams a friendly canned "demo mode"
+  reply (still via the real stream, so the UI works end to end).
+- **No `GEMINI_API_KEY`** (or no index / store) → retrieval returns nothing; the
+  twin answers from the persona only, with no citations. Never throws.
+- **No `ADMIN_TOKEN`** → `/admin` is locked in production (open only in `npm run dev`).
 
-1. Create a **fine-grained GitHub Personal Access Token** scoped to your repo
-   with **Contents: Read & Write**.
-2. Set these env vars in Vercel:
+So you can import, deploy, share the URL, and _then_ add keys when you're ready.
+Adding an env var and redeploying lights up each capability with no code changes.
+
+---
+
+## 5 · Keep a live site updatable — with no database
+
+The deployed serverless filesystem isn't writable across requests, so out of the
+box your live `/admin` can read but not persist. There are **two independent,
+no-database mechanisms** to fix that — config and corpus are handled separately,
+and you can use either or both.
+
+| What you want to edit live | Mechanism | Env vars | Redeploy? |
+| --- | --- | --- | --- |
+| Identity, branding, theme, models, usage (`twinfolio.json` / `app/theme.css`) | **Git-mode admin** (§5a) | `CONFIG_STORE=github` + `GITHUB_*` | Yes — the commit triggers one |
+| Corpus files + the search index (add docs, re-index) | **Vercel Blob** (§5b) | `BLOB_READ_WRITE_TOKEN` | No — updates instantly |
+
+### 5a · Git-mode admin (config edits → commit → redeploy)
+
+This is the "git is the database" path. With it, saving in the `/admin` Studio
+commits `twinfolio.json` and/or `app/theme.css` straight to your repo via the
+GitHub API, and Vercel redeploys from that commit.
+
+1. **Create a fine-grained GitHub PAT.** GitHub → Settings → Developer settings →
+   **Fine-grained tokens**. Scope it to **only your Twinfolio repo**, and grant
+   **Repository permissions → Contents: Read & Write**. Copy the token.
+2. **Set these env vars in Vercel:**
 
    ```
    CONFIG_STORE=github
@@ -126,30 +152,110 @@ To enable it in production:
    GITHUB_BRANCH=main
    ```
 
-3. Set `ADMIN_TOKEN` (a long random value) so only you can reach `/admin` in
-   production — then unlock the Studio by visiting the site with a `tw_admin`
-   cookie equal to that token.
+3. **Set `ADMIN_TOKEN`** (§6) so only you can reach the Studio in production.
+4. Redeploy. Now every save in the Studio commits the file and Vercel rebuilds —
+   no database, no server state. If the GitHub env is incomplete, the store
+   degrades safely to local file writes (a no-op on serverless) rather than
+   crashing the admin.
 
-Now saving in the Studio commits `twinfolio.json` and/or `app/theme.css` via the
-GitHub API, and Vercel redeploys. No database, no server state.
+### 5b · Vercel Blob (live corpus + re-index, no redeploy)
+
+Git-mode handles config; **Blob handles your knowledge.** With a Blob token set,
+corpus files you add from the deployed admin (or the self-interview) and the
+search index persist in Vercel Blob and load at runtime — so you can **add
+documents and re-index a production site instantly, with no redeploy**.
+
+1. In your Vercel project → **Storage → Create → Blob** and create a store.
+   Vercel wires it to your project and exposes a `BLOB_READ_WRITE_TOKEN`.
+2. Make sure `BLOB_READ_WRITE_TOKEN` is present in the project's env (Vercel adds
+   it for you when you create the store; confirm it's there for Production).
+3. Redeploy once so the running build picks up the token.
+
+After that, the deployed admin's **Re-index** button rebuilds the index in place,
+and newly added corpus files merge with your committed baseline (Blob wins by
+name). Without a Blob token, the deployed corpus and index stay read-only — your
+committed `content/` and `content/.vectors.json` baseline — and you'd re-index by
+committing locally and pushing.
+
+> **Most owners want both:** git-mode admin so identity/theme/model edits stick,
+> and Blob so the interview and corpus uploads work live. Local vectors (the
+> default backend) re-index fine on Blob; Gemini File Search stores live on
+> Google's side and need no Blob at all.
 
 ---
 
-## Custom domain
+## 6 · Unlocking `/admin` in production (`ADMIN_TOKEN` + `tw_admin`)
+
+In local dev (`npm run dev`) the Studio is open. On a deployed site it's **locked
+by default** — and stays locked unless you set a token. The auth model is one
+shared secret in env plus a session cookie. No database.
+
+1. **Generate a long random token** and set it in Vercel as `ADMIN_TOKEN`:
+
+   ```bash
+   openssl rand -hex 32
+   ```
+
+2. Redeploy so the server picks up the variable.
+3. Visit **`/admin`** on your live site. You'll get a password prompt — enter the
+   `ADMIN_TOKEN` value. On success the server sets an **httpOnly, Secure,
+   SameSite=Lax `tw_admin` cookie** (valid 30 days) and the Studio unlocks.
+
+Notes:
+
+- When `ADMIN_TOKEN` is set, the gate is **authoritative in every environment** —
+  including local dev — so the token behaves identically everywhere.
+- When `ADMIN_TOKEN` is **unset**, the Studio is open only under `npm run dev` and
+  **denied** in production (a misconfigured deploy fails closed, not open).
+- The cookie is set for you by the login flow; you don't craft it by hand.
+
+---
+
+## 7 · Custom domain
 
 1. In your Vercel project → **Settings → Domains**, add your domain.
 2. Follow Vercel's DNS instructions (an `A` record for an apex domain, or a
-   `CNAME` for `www`/subdomains).
-3. Once it resolves, set `NEXT_PUBLIC_SITE_URL` to the custom domain and redeploy
-   so canonical URLs, metadata, and the powered-by/social links are correct.
+   `CNAME` for `www`/subdomains) at your registrar.
+3. Once it resolves, set **`NEXT_PUBLIC_SITE_URL`** to the custom domain and
+   redeploy, so canonical URLs, metadata, and social/powered-by links are correct.
+
+---
+
+## 8 · Choosing a retrieval backend
+
+The backend is set by `rag.backend` in `twinfolio.json` (or overridden by the
+`RAG_BACKEND` env var). Three options:
+
+- **`local` (default)** — a small embeddings index in `content/.vectors.json`.
+  No database, sub-second, ships with your deploy. Build it with `npm run embed`
+  (the Vercel build does this automatically). Needs a `GEMINI_API_KEY` to embed.
+  Re-index live via Blob (§5b), or commit a fresh `.vectors.json` and push.
+- **`filesearch`** — managed Gemini File Search; great for PDFs and large corpora.
+  Run `npm run provision-store` (prints `GEMINI_FILE_SEARCH_STORE_NAME` — paste it
+  into your env). The store lives on Google's side, so production only needs the
+  key + the store name; nothing to host, no Blob required.
+- **`none`** — no retrieval. The twin answers from persona + guardrails only, no
+  citations. Useful for a pure-personality demo or before you've written anything.
+
+> Want to own your vectors in a real database (Supabase/pgvector, Pinecone,
+> Qdrant, Weaviate, Mongo Atlas, Convex…)? That is **not a shipped backend** — it's
+> an optional, fork-it-yourself path. The bundled **`/add-vector-db`** Claude Code
+> skill scaffolds a `RagBackend` adapter against the existing seam in _your_ fork,
+> with _your_ provider. For almost everyone, **local vectors or File Search is the
+> right answer** — no database to run.
 
 ---
 
 ## Post-deploy checklist
 
 - [ ] Site loads on the deployment URL.
-- [ ] Chat responds (demo mode if no OpenRouter key — that's expected).
+- [ ] Chat responds (demo mode if no `OPENROUTER_API_KEY` — that's expected).
 - [ ] If RAG is configured, answers include citations.
-- [ ] `ADMIN_TOKEN` is set, so `/admin` is gated in production (unlock via the `tw_admin` cookie).
 - [ ] `NEXT_PUBLIC_SITE_URL` matches the live domain.
+- [ ] `ADMIN_TOKEN` is set, and you can log in at `/admin` in production.
+- [ ] For live config edits: `CONFIG_STORE=github` + `GITHUB_*` set (§5a).
+- [ ] For live corpus + re-index: `BLOB_READ_WRITE_TOKEN` set (§5b).
 - [ ] `USAGE_SALT` is a unique value (not the dev default).
+- [ ] `USAGE_BYPASS_IPS` is empty in production.
+</content>
+</invoke>

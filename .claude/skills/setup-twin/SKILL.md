@@ -3,121 +3,136 @@ name: setup-twin
 description: >-
   Flagship agentic onboarding for a fresh Twinfolio clone. Use when the user
   says "/setup-twin", "set up my twin", "onboard me", "get this running", or has
-  just cloned the repo and wants to turn the demo persona (Alex Rivers) into
-  their own AI portfolio. Walks them through identity, keys, and first boot — and
-  works end-to-end even with NO keys (demo mode).
+  just cloned the repo and wants to turn the example owner (Dr. Lena Hoffmann)
+  into their own AI portfolio. Walks them through a starting point, identity,
+  keys, and first boot — and works end-to-end even with NO keys (demo mode).
 allowed-tools: Read Edit Write Bash(npm run *) Bash(node *) Bash(git status) Bash(git rev-parse *)
 ---
 
 # Set up your Twinfolio
 
 You are onboarding the user to **Twinfolio** — a config-driven AI portfolio that
-chats *as them*, grounded in their story via RAG. Your job is to make the repo
-*theirs* and get a dev server running. Be friendly, fast, and concrete. The app
-**must** boot with zero keys (demo mode), so never block on a key being present.
+chats *as them*, grounded in their story via RAG. Its wedge: **you don't need to
+have written anything** — you build your corpus by *talking* to a short
+self-interview. Your job is to make the repo *theirs* and get a dev server
+running. Be friendly, fast, and concrete. The app **must** boot with zero keys
+(demo mode), so never block on a key being present.
 
 ## 0. Orient (dynamic context)
 
-Run these to ground yourself before talking to the user:
-
 ```bash
-node --version          # confirm Node 20+ (Twinfolio needs Node 20+)
-git status --short       # show what's dirty so edits are intentional
+node --version           # confirm Node 20+
+git status --short        # show what's dirty so edits are intentional
 ```
 
-Then read the current state of the repo so you edit, never clobber:
+Then read the current state so you edit, never clobber:
 
-- `Read twinfolio.json` — the editable source of truth (persona, site, models, projects).
-- `Read .env.example` — the full list of supported env vars (copy values from here, never invent new names).
+- `Read twinfolio.json` — the editable source of truth (persona, site, models, projects). Ships as the example owner **Dr. Lena Hoffmann** (a cognitive-science professor).
+- `Read .env.example` — the full list of supported env vars (copy names from here, never invent new ones).
 
 If `.env.local` already exists, `Read` it and treat it as the base — merge, don't overwrite.
 
-## 1. Ask the user (one short round)
+## 1. (Optional) Pick a starting point
 
-Collect, in a single friendly message (all optional — they can skip any):
+The repo ships a small gallery of example owners in `examples/`, so the user can
+start from the persona closest to them instead of the professor:
 
-1. **Persona name** (e.g. "Sam Lee") and **role** (e.g. "Staff Engineer"). Default: keep "Alex Rivers / Product Engineer".
-2. **OpenRouter API key** — powers the chat brain. Get one at https://openrouter.ai/keys. Without it, chat runs in demo mode (still streams, still works).
-3. **Gemini API key** (optional) — powers RAG retrieval over `content/`. Get one at https://aistudio.google.com/apikey. Without it, the twin answers from the persona alone, no citations.
-4. **Site name** and **public URL** (optional) — defaults to "Twinfolio" / `http://localhost:3000`.
+- `examples/product-manager` — Jordan Mensah, Senior PM
+- `examples/fractional-cto` — Maya Okonkwo, Fractional CTO
+- `examples/indie-founder` — Theo Lindqvist, Indie SaaS founder
+- `examples/author` — Sofia Marchetti, Author (a "companion to my book")
+- `examples/designer` — Diego Salas, Brand & motion designer
+
+Offer it: *"Want to start from an example closest to you, or from the default
+professor?"* If they pick one, copy it into place (use `Read` then `Write`, since
+these become their files):
+
+- `examples/<slug>/twinfolio.json` → `twinfolio.json`
+- `examples/<slug>/content/profile.md` → `content/profile.md`
+- remove the professor-specific `content/project-predictive-mind.md` if present.
+
+If they keep the default, leave the Hoffmann files in place. Either way, what's
+in `content/` is just a placeholder — the real corpus comes next, from *them*.
+
+## 2. Ask the user (one short round)
+
+Collect in a single friendly message (all optional — they can skip any):
+
+1. **Persona name** (e.g. "Sam Lee") and **role** (e.g. "Staff Engineer"). Default: keep the example owner.
+2. **OpenRouter API key** — the chat brain. https://openrouter.ai/keys. Without it, chat runs in demo mode (still streams).
+3. **Gemini API key** (optional) — powers RAG retrieval over `content/` **and** the voice self-interview. https://aistudio.google.com/apikey.
+4. **Site name** and **public URL** (optional).
 
 Make clear: **nothing is required.** They can hit enter through all of it and still get a working site.
 
-## 2. Write `.env.local`
+## 3. Write `.env.local`
 
-Create `.env.local` (it is gitignored — secrets never go in git). Start from
-`.env.example`'s key names exactly. Fill only what the user gave you; leave the
-rest blank. Example shape:
+Create `.env.local` (gitignored — secrets never go in git). Start from
+`.env.example`'s key names exactly; fill only what they gave you:
 
 ```
 OPENROUTER_API_KEY=<their key or blank>
 GEMINI_API_KEY=<their key or blank>
 GEMINI_FILE_SEARCH_STORE_NAME=
-NEXT_PUBLIC_SITE_NAME=<site name or Twinfolio>
+NEXT_PUBLIC_SITE_NAME=<site name or their name>
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 USAGE_SALT=twinfolio-dev-salt-change-me
 # ADMIN_TOKEN only matters for a DEPLOYED site (gates /admin). Local dev is open.
 # ADMIN_TOKEN=<long random value, set later when deploying>
 ```
 
-Use `Write` for a new file or `Edit` to merge into an existing one. Do **not**
-add env var names that aren't in `.env.example`.
+Do **not** add env var names that aren't in `.env.example`.
 
-## 3. Update `twinfolio.json`
+## 4. Update `twinfolio.json`
 
-`Edit` `twinfolio.json` to replace the demo identity with theirs (only the
-fields they supplied):
+`Edit` `twinfolio.json` to replace the example identity with theirs (only fields
+they supplied): `persona.name`, `persona.role`, `persona.shortBio`,
+`persona.greeting`, and `site.name` / `site.url` / `site.social.*`. Keep the JSON
+valid. Don't touch `models`, `usage`, or `rag` unless asked. Clear `projects` to
+`[]` (the example's projects aren't theirs) unless they want to keep examples.
 
-- `persona.name`, `persona.role` — their name and role.
-- `persona.shortBio` — a one/two-sentence first-person bio if they gave one; otherwise leave a clear placeholder.
-- `persona.greeting` — e.g. `"Hey — I'm <name>'s AI twin. Ask me about my work, projects, or background."`
-- `site.name`, `site.url`, `site.social.email`, `site.social.github` — if provided.
+## 5. The real onboarding: build the corpus by talking
 
-Keep the JSON valid. Don't touch `models`, `usage`, or `rag` unless asked — the
-defaults are sensible. Leave `projects` as-is for now (they can edit later in
-`/admin` or by hand).
+This is the point of Twinfolio. Tell them the example `content/` is a placeholder
+and the best way to fill it with *their* story is the **self-interview**:
 
-## 4. (If Gemini key given) offer to index the corpus
+- Open `/admin` and start the interview (voice needs a Gemini key; text needs OpenRouter), **or** run `/setup-twin` later.
+- They talk; the twin asks about their work and distills the answers into `content/profile.md`.
 
-The repo ships an example corpus in `content/` (`about.md`, `experience.md`,
-`projects.md`). If — and only if — the user provided a Gemini key, offer to
-build the File Search store:
+Then build the retrieval index (only if a Gemini key is set — embeddings are a
+Gemini feature):
 
-```bash
-npm run provision-store
-```
+- **Local vectors (default backend)** — fast, no database:
+  ```bash
+  npm run embed          # builds content/.vectors.json
+  ```
+- **Gemini File Search (optional)** — set `rag.backend` to `filesearch` first, then:
+  ```bash
+  npm run provision-store   # creates a store, prints GEMINI_FILE_SEARCH_STORE_NAME
+  ```
+  Take the printed value and `Edit` `.env.local` to set `GEMINI_FILE_SEARCH_STORE_NAME=<value>`.
 
-This creates a Gemini File Search store, uploads everything in `content/`, and
-**prints a store name**. Take that printed value and `Edit` `.env.local` to set
-`GEMINI_FILE_SEARCH_STORE_NAME=<printed value>`. Tell the user this is the one
-manual copy step (the script can't write their secrets file for them mid-run).
+If no Gemini key: skip indexing and explain RAG is off for now (the twin answers
+from persona only) — they can index later once they add a key.
 
-If no Gemini key: skip this entirely and explain RAG is off for now — they can
-run `/setup-twin` again or `npm run provision-store` later once they add a key.
-
-## 5. Boot it
-
-Start the dev server:
+## 6. Boot it
 
 ```bash
 npm run dev
 ```
 
-Tell them to open **http://localhost:3000**. Confirm what they'll see based on
-what they configured:
+Open **http://localhost:3000**. What they'll see:
 
 - No keys → working site, chat replies in **demo mode** (canned but streamed).
 - OpenRouter key → real chat in their persona's voice.
-- + Gemini key + provisioned store → grounded answers with citations.
+- + Gemini key + an index → grounded answers with citations.
 
-## 6. Hand off
+## 7. Hand off
 
-Point them at next steps:
-
-- **Edit content**: drop real markdown/PDF/txt into `content/`, then `/add-to-corpus` (or `npm run ingest <path>`).
-- **Make it yours visually**: `/retheme` to redesign the look, or edit `app/theme.css`.
-- **Tune everything in a GUI**: visit `/admin` (the Studio — open locally with no auth).
+- **Build your corpus**: the self-interview in `/admin` (talk to it) — the primary path. Or drop markdown/PDF into `content/` and `/add-to-corpus`.
+- **Make it yours visually**: `/retheme`, or edit `app/theme.css`.
+- **Tune everything in a GUI**: `/admin` (the Studio — open locally with no auth).
 - **Go live**: `/deploy` for the Vercel walkthrough.
 
-Keep the final summary tight: what you changed (`.env.local`, `twinfolio.json`),
-whether the store was provisioned, and the one URL to open.
+Keep the final summary tight: what you changed (`.env.local`, `twinfolio.json`,
+which starting example if any), whether an index was built, and the one URL to open.
