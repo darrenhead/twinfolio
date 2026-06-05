@@ -1,148 +1,314 @@
-import { AlertCircle, CheckCircle2, FileText, KeyRound } from "lucide-react";
+"use client";
 
-import { config } from "@/lib/config";
-import { resolveGeminiApiKey } from "@/lib/rag/types";
-import { vectorsStatus } from "@/lib/rag/vectors-file";
+import { useEffect, useMemo, useState } from "react";
+import { Search, Wrench, Check, Sparkles } from "lucide-react";
+import { useConfigEditor, SaveBar, EditorStatus } from "../_lib";
+import type { ModelRow, ModelPresets } from "@/app/api/models/route";
 import { CollapsibleSection } from "@/components/admin/collapsible-section";
-import { AdminKeys } from "@/components/admin/admin-keys";
-import { BackendField } from "@/components/admin/backend-field";
-import { RetrievalModelField } from "@/components/admin/retrieval-model-field";
-import { ReindexButton } from "@/components/admin/reindex-button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { LanguageSelect } from "@/components/interview/language-select";
+import { cn } from "@/lib/utils";
 
-export const runtime = "nodejs";
+type PresetKey = "cheap" | "balanced" | "best";
 
-export default async function SettingsPage() {
-  const hasGemini = Boolean(resolveGeminiApiKey());
-  const hasOpenRouter = Boolean(process.env.OPENROUTER_API_KEY);
-  const backend = config.rag.backend;
-  const storeName = config.rag.storeName.trim();
-  const storeSet = storeName.length > 0;
-  const local =
-    backend === "local"
-      ? await vectorsStatus()
-      : { chunks: 0, bytes: 0, builtAt: null, where: "none" as const };
-  const provisioned = backend === "local" ? local.chunks > 0 : storeSet;
+export default function SettingsModelsPage() {
+  const { config, setConfig, state, error, save } = useConfigEditor();
+  const [models, setModels] = useState<ModelRow[]>([]);
+  const [suggested, setSuggested] = useState<ModelPresets | null>(null);
+  const [catalogError, setCatalogError] = useState<string | null>(null);
+  const [q, setQ] = useState("");
+  const [assignTarget, setAssignTarget] = useState<"default" | PresetKey>("default");
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const res = await fetch("/api/models", { cache: "no-store" });
+        const json = (await res.json()) as {
+          models: ModelRow[];
+          presets: ModelPresets;
+          error?: string;
+        };
+        if (!alive) return;
+        setModels(json.models ?? []);
+        setSuggested(json.presets ?? null);
+        if (json.error) setCatalogError(json.error);
+      } catch (e) {
+        if (alive) setCatalogError(e instanceof Error ? e.message : "Catalog unavailable");
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const filtered = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    const list = needle
+      ? models.filter((m) => m.id.toLowerCase().includes(needle) || m.name.toLowerCase().includes(needle))
+      : models;
+    return list.slice(0, 200);
+  }, [models, q]);
+
+  if (!config) {
+    return <EditorStatus state={state} error={error} />;
+  }
+
+  const assign = (id: string) => {
+    if (assignTarget === "default") {
+      setConfig({ ...config, models: { ...config.models, default: id } });
+    } else {
+      setConfig({
+        ...config,
+        models: { ...config.models, presets: { ...config.models.presets, [assignTarget]: id } },
+      });
+    }
+  };
+
+  const applySuggested = () => {
+    if (!suggested) return;
+    setConfig({
+      ...config,
+      models: {
+        ...config.models,
+        default: suggested.cheap ?? config.models.default,
+        presets: {
+          cheap: suggested.cheap ?? config.models.presets.cheap,
+          balanced: suggested.balanced ?? config.models.presets.balanced,
+          best: suggested.best ?? config.models.presets.best,
+        },
+      },
+    });
+  };
 
   return (
     <>
-      <header className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
-        <p className="text-muted-foreground mt-1 text-sm">
-          The keys and retrieval engine your twin runs on — the prerequisites that power chat and
-          memory.
-        </p>
-      </header>
 
       <div className="space-y-6">
         <CollapsibleSection
-          title="Connections"
-          description="API keys your twin needs: OpenRouter for chat, Gemini for memory (File Search + embeddings)."
+          title="Current selection"
+          description="What your twin uses today."
           defaultOpen
         >
-          <div className="space-y-4">
-            <div className="text-muted-foreground flex items-start gap-3 rounded-md border border-border bg-muted/30 px-4 py-3 text-sm">
-              <KeyRound className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
-              <span>
-                Saved to <code className="font-mono">.env.local</code> in dev (host env vars in
-                production). Use Disconnect to revoke a key. Your twin still runs with no keys — it
-                falls back to a demo reply and persona-only answers.
-              </span>
-            </div>
-            <AdminKeys hasOpenRouter={hasOpenRouter} hasGemini={hasGemini} />
+          <div className="space-y-3">
+            <CurrentRow label="Default" value={config.models.default} active={assignTarget === "default"} onPick={() => setAssignTarget("default")} />
+            <CurrentRow label="Cheap preset" value={config.models.presets.cheap} active={assignTarget === "cheap"} onPick={() => setAssignTarget("cheap")} />
+            <CurrentRow label="Balanced preset" value={config.models.presets.balanced} active={assignTarget === "balanced"} onPick={() => setAssignTarget("balanced")} />
+            <CurrentRow label="Best preset" value={config.models.presets.best} active={assignTarget === "best"} onPick={() => setAssignTarget("best")} />
+            <p className="text-xs text-muted-foreground">
+              Pick a slot above, then click a model below to assign it.
+            </p>
+            {suggested && (suggested.cheap || suggested.balanced || suggested.best) ? (
+              <Button type="button" variant="outline" size="sm" onClick={applySuggested}>
+                <Sparkles className="h-4 w-4" /> Use suggested presets
+              </Button>
+            ) : null}
           </div>
         </CollapsibleSection>
 
         <CollapsibleSection
-          title="Retrieval"
-          description="How your twin recalls your corpus at chat time."
+          title="Catalog"
+          description={
+            catalogError
+              ? "OpenRouter catalog unavailable — your saved config still applies. You can type a model id directly in Identity/env."
+              : `${models.length} models. Click one to assign it to the “${assignTarget}” slot.`
+          }
           defaultOpen
         >
-          <div className="space-y-4">
-            <BackendField />
+          <div className="space-y-3">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Search models (e.g. claude, gpt, gemini)…"
+                className="pl-9"
+              />
+            </div>
 
-            {backend === "local" ? (
-              <div className="space-y-3 border-t border-border pt-4">
-                <StatusRow
-                  ok={local.chunks > 0}
-                  okLabel="Indexed"
-                  badLabel="Not indexed"
-                  title="Local vector index"
-                  detail={
-                    local.chunks > 0
-                      ? `${local.chunks} chunks · ${(local.bytes / 1024).toFixed(0)} KB · ${
-                          local.where === "blob" ? "Vercel Blob" : `${config.rag.contentDir}/.vectors.json`
-                        }${local.builtAt ? ` · built ${local.builtAt.slice(0, 10)}` : ""}`
-                      : "Add files in Corpus, then index to build the vectors file."
-                  }
-                />
-                <ReindexButton provisioned={provisioned} hasGemini={hasGemini} />
-                <p className="text-muted-foreground/80 text-xs">
-                  Sub-1s retrieval, no database.{" "}
-                  {local.where === "blob"
-                    ? "Re-index updates Vercel Blob live — no redeploy needed."
-                    : "Commit content/.vectors.json so it ships with your deploy (or add Vercel Blob to update without redeploying)."}
-                </p>
-              </div>
-            ) : backend === "filesearch" ? (
-              <div className="space-y-3 border-t border-border pt-4">
-                <StatusRow
-                  ok={storeSet}
-                  okLabel="Set"
-                  badLabel="Not provisioned"
-                  title="File Search store"
-                  detail={storeSet ? storeName : "Index below (or run provision-store) to create + populate the store."}
-                />
-                <ReindexButton provisioned={provisioned} hasGemini={hasGemini} />
-                <RetrievalModelField />
-              </div>
+            {models.length === 0 && !catalogError ? (
+              <p className="text-sm text-muted-foreground">Loading catalog…</p>
             ) : (
-              <p className="text-muted-foreground border-t border-border pt-4 text-xs">
-                Retrieval is off — the twin answers from its persona only.
-              </p>
+              <ul className="max-h-[28rem] divide-y divide-border overflow-y-auto rounded-lg border border-border">
+                {filtered.map((m) => {
+                  const isAssigned =
+                    config.models.default === m.id ||
+                    Object.values(config.models.presets).includes(m.id);
+                  return (
+                    <li key={m.id}>
+                      <button
+                        type="button"
+                        onClick={() => assign(m.id)}
+                        className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-accent/50"
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center gap-2">
+                            <span className="truncate text-sm font-medium">{m.name}</span>
+                            {m.supportsTools ? (
+                              <Badge variant="outline" className="gap-1 text-[10px]">
+                                <Wrench className="h-3 w-3" /> tools
+                              </Badge>
+                            ) : null}
+                            {isAssigned ? (
+                              <Badge variant="secondary" className="gap-1 text-[10px]">
+                                <Check className="h-3 w-3" /> in use
+                              </Badge>
+                            ) : null}
+                          </span>
+                          <span className="block truncate font-mono text-xs text-muted-foreground">
+                            {m.id}
+                          </span>
+                        </span>
+                        <span className="shrink-0 text-right text-xs tabular-nums text-muted-foreground">
+                          <span className="block">{fmtPrice(m.promptPerM)} in</span>
+                          <span className="block">{fmtPrice(m.completionPerM)} out</span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+                {filtered.length === 0 ? (
+                  <li className="px-4 py-3 text-sm text-muted-foreground">No matches.</li>
+                ) : null}
+              </ul>
             )}
           </div>
         </CollapsibleSection>
+
+        <CollapsibleSection
+          title="Fallbacks & routing"
+          description="What happens when your default model is rate-limited or unavailable."
+        >
+          <div className="space-y-4">
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-1">
+                <Label htmlFor="allow-fallbacks" className="cursor-pointer">
+                  Allow fallbacks
+                </Label>
+                <p className="text-xs text-muted-foreground">
+                  Let requests fall through to the chain below when the default model can&apos;t answer.
+                </p>
+              </div>
+              <Switch
+                id="allow-fallbacks"
+                checked={config.models.routing.allow_fallbacks}
+                onCheckedChange={(v) =>
+                  setConfig({
+                    ...config,
+                    models: {
+                      ...config.models,
+                      routing: { ...config.models.routing, allow_fallbacks: v },
+                    },
+                  })
+                }
+              />
+            </div>
+
+            {config.models.routing.allow_fallbacks ? (
+              <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
+                Fallbacks can cost money — if your default model is rate-limited or down, requests fall
+                through to the models below (which may be paid). With a free default this can silently
+                bill you.
+              </p>
+            ) : (
+              <p className="rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+                Off (recommended): only your default model is used; if it&apos;s unavailable the turn
+                fails gracefully instead of billing a paid fallback.
+              </p>
+            )}
+
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-muted-foreground">
+                Fallback chain — tried in order, only when fallbacks are on.
+              </p>
+              {config.models.fallbacks.length === 0 ? (
+                <p className="text-xs text-muted-foreground">No fallback models configured.</p>
+              ) : (
+                <ol
+                  className={cn(
+                    "space-y-1.5 transition-opacity",
+                    config.models.routing.allow_fallbacks ? "opacity-100" : "opacity-40",
+                  )}
+                >
+                  {config.models.fallbacks.map((id, i) => (
+                    <li key={id} className="flex items-center gap-2.5">
+                      <span className="w-4 shrink-0 text-right text-xs tabular-nums text-muted-foreground">
+                        {i + 1}
+                      </span>
+                      <Badge variant="outline" className="truncate font-mono text-[11px] font-normal">
+                        {id}
+                      </Badge>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          </div>
+        </CollapsibleSection>
+
+        <CollapsibleSection
+          title="Voice interview"
+          description="The default language your twin speaks when it interviews you by voice. You can still switch it per session on the start screen."
+        >
+          <div className="space-y-2">
+            <Label htmlFor="interview-language">Default language</Label>
+            <LanguageSelect
+              id="interview-language"
+              value={config.interview.voiceLanguage ?? ""}
+              onValueChange={(code) =>
+                setConfig({
+                  ...config,
+                  interview: { ...config.interview, voiceLanguage: code },
+                })
+              }
+              triggerClassName="w-full sm:max-w-xs"
+            />
+            <p className="text-muted-foreground text-xs">
+              Some languages (e.g. Japanese) are also written into the interviewer prompt — not just
+              the speech engine — so the whole conversation stays in that language. Save below to apply.
+            </p>
+          </div>
+        </CollapsibleSection>
       </div>
+
+      <SaveBar state={state} error={error} onSave={() => void save()} />
     </>
   );
 }
 
-function StatusRow({
-  ok,
-  okLabel,
-  badLabel,
-  title,
-  detail,
+function CurrentRow({
+  label,
+  value,
+  active,
+  onPick,
 }: {
-  ok: boolean;
-  okLabel: string;
-  badLabel: string;
-  title: string;
-  detail: string;
+  label: string;
+  value: string;
+  active: boolean;
+  onPick: () => void;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-md border border-border px-4 py-3">
-      <span className="text-muted-foreground mt-0.5">
-        <FileText className="size-4" aria-hidden />
-      </span>
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-medium">{title}</span>
-          {ok ? (
-            <Badge variant="secondary" className="gap-1">
-              <CheckCircle2 className="size-3 text-green-600" />
-              {okLabel}
-            </Badge>
-          ) : (
-            <Badge variant="outline" className="gap-1">
-              <AlertCircle className="size-3" />
-              {badLabel}
-            </Badge>
-          )}
-        </div>
-        <p className="text-muted-foreground mt-0.5 break-words text-xs">{detail}</p>
-      </div>
-    </div>
+    <button
+      type="button"
+      onClick={onPick}
+      className={cn(
+        "flex w-full items-center justify-between gap-3 rounded-md border px-4 py-2.5 text-left transition-colors",
+        active ? "border-primary bg-primary/5" : "border-border hover:bg-accent/50",
+      )}
+    >
+      <span className="text-sm font-medium">{label}</span>
+      <span className="truncate font-mono text-xs text-muted-foreground">{value || "—"}</span>
+    </button>
   );
+}
+
+function fmtPrice(perM: number | null): string {
+  if (perM == null) return "n/a";
+  if (perM === 0) return "$0";
+  if (perM < 1) return `$${perM.toFixed(2)}`;
+  return `$${perM.toFixed(2)}`;
 }

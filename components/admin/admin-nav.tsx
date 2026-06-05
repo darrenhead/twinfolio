@@ -7,8 +7,6 @@ import {
   User,
   FolderOpen,
   Palette,
-  Cpu,
-  Gauge,
   Settings,
   Rocket,
   type LucideIcon,
@@ -38,8 +36,6 @@ export const ADMIN_NAV: NavItem[] = [
   { href: "/admin/identity", label: "Identity", icon: User },
   { href: "/admin/knowledge", label: "Knowledge", icon: FolderOpen },
   { href: "/admin/appearance", label: "Appearance", icon: Palette },
-  { href: "/admin/models", label: "Models", icon: Cpu },
-  { href: "/admin/usage", label: "Usage", icon: Gauge },
   { href: "/admin/settings", label: "Settings", icon: Settings },
   { href: "/admin/deploy", label: "Deploy", icon: Rocket },
 ]
