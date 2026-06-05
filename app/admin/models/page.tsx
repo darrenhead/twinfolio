@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { LanguageSelect } from "@/components/interview/language-select";
 import { cn } from "@/lib/utils";
 
@@ -184,6 +185,77 @@ export default function ModelsPage() {
                 ) : null}
               </ul>
             )}
+          </div>
+        </CollapsibleSection>
+
+        <CollapsibleSection
+          title="Fallbacks & routing"
+          description="What happens when your default model is rate-limited or unavailable."
+        >
+          <div className="space-y-4">
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-1">
+                <Label htmlFor="allow-fallbacks" className="cursor-pointer">
+                  Allow fallbacks
+                </Label>
+                <p className="text-xs text-muted-foreground">
+                  Let requests fall through to the chain below when the default model can&apos;t answer.
+                </p>
+              </div>
+              <Switch
+                id="allow-fallbacks"
+                checked={config.models.routing.allow_fallbacks}
+                onCheckedChange={(v) =>
+                  setConfig({
+                    ...config,
+                    models: {
+                      ...config.models,
+                      routing: { ...config.models.routing, allow_fallbacks: v },
+                    },
+                  })
+                }
+              />
+            </div>
+
+            {config.models.routing.allow_fallbacks ? (
+              <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
+                Fallbacks can cost money — if your default model is rate-limited or down, requests fall
+                through to the models below (which may be paid). With a free default this can silently
+                bill you.
+              </p>
+            ) : (
+              <p className="rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+                Off (recommended): only your default model is used; if it&apos;s unavailable the turn
+                fails gracefully instead of billing a paid fallback.
+              </p>
+            )}
+
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-muted-foreground">
+                Fallback chain — tried in order, only when fallbacks are on.
+              </p>
+              {config.models.fallbacks.length === 0 ? (
+                <p className="text-xs text-muted-foreground">No fallback models configured.</p>
+              ) : (
+                <ol
+                  className={cn(
+                    "space-y-1.5 transition-opacity",
+                    config.models.routing.allow_fallbacks ? "opacity-100" : "opacity-40",
+                  )}
+                >
+                  {config.models.fallbacks.map((id, i) => (
+                    <li key={id} className="flex items-center gap-2.5">
+                      <span className="w-4 shrink-0 text-right text-xs tabular-nums text-muted-foreground">
+                        {i + 1}
+                      </span>
+                      <Badge variant="outline" className="truncate font-mono text-[11px] font-normal">
+                        {id}
+                      </Badge>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
           </div>
         </CollapsibleSection>
 
