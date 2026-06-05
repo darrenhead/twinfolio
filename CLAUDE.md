@@ -5,7 +5,8 @@ answers *as the owner*, grounded in their real story via RAG. Open-source,
 single-tenant, config-driven, **zero-database by default**. The brain is any
 model via OpenRouter; retrieval is Gemini File Search (managed — no vector DB);
 editing happens in an `/admin` Studio; onboarding is a GUI wizard **and** the
-bundled Claude Code skills in this repo.
+bundled agent skills in this repo (first-class in Claude Code, runnable by any
+coding agent — see `AGENTS.md`).
 
 > **First thing to do in a fresh clone: run `/setup-twin`.** It makes the repo
 > theirs (writes `.env.local`, updates `twinfolio.json`), optionally indexes the
@@ -15,7 +16,7 @@ bundled Claude Code skills in this repo.
 
 Opening or cloning this repo **runs nothing**. Code does not execute until you
 start it (`npm run dev`) and the bundled skills are just prompts — Markdown
-instructions that *you* (the agent) follow, gated behind Claude Code's workspace
+instructions that *you* (the agent) follow, gated behind your agent's workspace
 trust. Nothing auto-installs, auto-deploys, or touches secrets on open. Secrets
 live only in `.env.local` (gitignored) and are read solely in route handlers,
 server actions, and scripts — never shipped to the client.
@@ -97,11 +98,13 @@ every prop, no implicit `any`. Everything must degrade.
 
 ## Bundled skills
 
-In `.claude/skills/` (invoke as slash commands):
+In `.claude/skills/` (invoke as slash commands in Claude Code, or open the
+`SKILL.md` and follow it in any other agent):
 
 - **`/setup-twin`** — flagship onboarding; makes the repo yours and boots it.
 - **`/add-to-corpus`** — drop a file/url/text into `content/` and re-index it.
 - **`/retheme`** — redesign the oklch tokens in `app/theme.css` (keeps WCAG AA).
 - **`/deploy`** — Vercel deployment walkthrough (env vars, domain, git-admin).
 
-See `docs/skills.md` to install them as a plugin across projects.
+See `docs/skills.md` for running them in other agents + installing as a Claude
+Code plugin across projects, and `AGENTS.md` for the vendor-neutral entry point.

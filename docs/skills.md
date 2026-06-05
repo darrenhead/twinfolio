@@ -1,14 +1,15 @@
-# Bundled Claude Code skills
+# Bundled agent skills
 
-Twinfolio ships four [Claude Code](https://claude.com/claude-code) skills in
-`.claude/skills/`. They turn the heavier workflows — onboarding, adding
-knowledge, retheming, deploying — into single slash commands an agent runs for
-you.
+Twinfolio ships its heavier workflows — onboarding, adding knowledge, retheming,
+deploying — as **agent skills** in `.claude/skills/`. They're first-class slash
+commands in [Claude Code](https://claude.com/claude-code), and the instructions
+are agent-agnostic: **any coding agent can run them** (open the relevant
+`SKILL.md` and follow it — see [`AGENTS.md`](../AGENTS.md)).
 
-> **Skills are prompts.** Each `SKILL.md` is Markdown instructions that Claude
+> **Skills are prompts.** Each `SKILL.md` is Markdown instructions an agent
 > follows — opening this repo executes nothing. They only run when you invoke
 > them and after you accept the workspace trust prompt. The allowlist in
-> `.claude/settings.json` keeps their bash to a conservative set
+> `.claude/settings.json` keeps Claude Code's bash to a conservative set
 > (`npm run dev/build/lint/typecheck/provision-store/ingest`, `node --version`,
 > `git status`).
 
@@ -52,22 +53,33 @@ with YAML frontmatter and a Markdown body:
 ```markdown
 ---
 name: setup-twin
-description: When to use this skill (Claude reads this to decide to invoke it).
+description: When to use this skill (the agent reads this to decide to invoke it).
 allowed-tools: Read Edit Write Bash(npm run *) Bash(git status)
 ---
 
-# Step-by-step instructions Claude follows…
+# Step-by-step instructions the agent follows…
 ```
 
 - **`name`** — the slash command (`/setup-twin`).
-- **`description`** — *when* to use it; this is what Claude matches against.
-- **`allowed-tools`** — optional tool scoping for the skill.
+- **`description`** — *when* to use it; this is what the agent matches against.
+- **`allowed-tools`** — optional tool scoping (read by Claude Code).
 - **Body** — concrete steps referencing real files and the npm scripts.
 
-Claude auto-suggests a skill when your request matches its `description`, or you
-can invoke it explicitly by name.
+In Claude Code, a skill is auto-suggested when your request matches its
+`description`, or you invoke it explicitly by name (`/setup-twin`).
 
-## Install them as a plugin (across projects)
+## Use with any coding agent
+
+The `.claude/skills/` format is Claude Code's, but the **instructions inside each
+`SKILL.md` are agent-agnostic**. In Cursor, Codex, Copilot, Cline, or any other
+coding agent: open the relevant `.claude/skills/<name>/SKILL.md`, read its steps,
+and have the agent follow them — they reference real files and npm scripts that
+exist regardless of agent. [`AGENTS.md`](../AGENTS.md) at the repo root points any
+agent at these playbooks. (There's no `/slash` shortcut outside Claude Code, and
+you enforce your own agent's tool permissions — the `allowed-tools` line is just a
+hint elsewhere.)
+
+## Install as a Claude Code plugin (across projects)
 
 The skills are useful beyond this repo (e.g. maintaining several Twinfolio sites).
 You can package `.claude/skills/` as a Claude Code **plugin** and install it
@@ -100,6 +112,6 @@ Alternatively, copy the `.claude/skills/<name>/` folders into your global
 
 Edit any `SKILL.md` to fit your workflow — tighten `allowed-tools`, add steps,
 or change the tone. Keep the frontmatter `description` accurate, since that's how
-Claude decides when to reach for the skill. If you add new bash commands, add the
-matching entry to `.claude/settings.json` so they run without re-prompting after
-trust is accepted.
+Claude Code decides when to reach for the skill. If you add new bash commands, add
+the matching entry to `.claude/settings.json` so they run without re-prompting
+after trust is accepted.

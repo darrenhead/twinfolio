@@ -103,8 +103,9 @@ keys, the content, and the deploy.
   sub-second); **Gemini File Search** and a DB backend are swappable options.
 - **Free demo mode, no keys.** Boots and runs end-to-end with zero API keys so a visitor
   gets the "aha" before anyone touches a dashboard.
-- **Two onboarding ramps.** Developers: config files, CLI, bundled Claude Code skills,
-  self-host. Non-technical owners: a no-code `/admin` Studio + guided wizard.
+- **Two onboarding ramps.** Developers: config files, CLI, bundled agent skills
+  (first-class in Claude Code, runnable by any coding agent), self-host.
+  Non-technical owners: a no-code `/admin` Studio + guided wizard.
 - **"Git is the database."** `twinfolio.json` and `app/theme.css` are plain files; the
   deployed admin can commit edits back to GitHub, which redeploys. No DB to run.
 - **Self-distribution.** An optional, tasteful "powered by Twinfolio" badge. fork →
@@ -203,9 +204,10 @@ With git-mode admin (`CONFIG_STORE=github` + a GitHub PAT), saving in the Studio
 `twinfolio.json` / `app/theme.css` straight to your repo — which redeploys. That's the
 whole "no database" trick.
 
-## Bundled Claude Code skills
+## Bundled agent skills
 
-Invoke as slash commands in [Claude Code](https://claude.com/claude-code):
+First-class slash commands in [Claude Code](https://claude.com/claude-code) — and
+runnable by any coding agent (see [`AGENTS.md`](AGENTS.md)):
 
 | Skill                | What it does                                                                  |
 | -------------------- | ----------------------------------------------------------------------------- |
@@ -214,7 +216,8 @@ Invoke as slash commands in [Claude Code](https://claude.com/claude-code):
 | **`/retheme`**       | Redesign the look by editing `app/theme.css` oklch tokens (keeps WCAG AA).    |
 | **`/deploy`**        | Walk the Vercel deploy — env vars, domain, git-mode admin.                    |
 
-See [`docs/skills.md`](docs/skills.md) to install them as a plugin across projects.
+See [`docs/skills.md`](docs/skills.md) for details — running them in other agents,
+and installing them as a Claude Code plugin across projects.
 _(Skills are prompts — opening the repo runs nothing until you act on them and accept
 workspace trust.)_
 
