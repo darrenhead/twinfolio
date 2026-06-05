@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 
 import { ProjectChat } from "@/components/chat/project-chat";
 import { config } from "@/lib/config";
+import { readCorpusFile } from "@/lib/rag/corpus-store";
+
+export const runtime = "nodejs";
 
 type Params = { slug: string };
 
@@ -24,8 +27,10 @@ export async function generateMetadata({
   };
 }
 
-/** `/projects/[slug]` — a fresh project-scoped chat (chat-first portfolio). */
+/** `/projects/[slug]` — the project landing: rich header + chat + sources. */
 export default async function ProjectChatPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  return <ProjectChat slug={slug} conversationId={null} />;
+  // The project's prose doc grounds the chat and doubles as the "README" source.
+  const readme = await readCorpusFile(`project-${slug}.md`).catch(() => null);
+  return <ProjectChat slug={slug} conversationId={null} readme={readme} />;
 }
