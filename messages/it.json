@@ -1,0 +1,1193 @@
+{
+  "common": {
+    "save": "Salva",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "open": "Apri",
+    "close": "Chiudi",
+    "rename": "Rinomina",
+    "add": "Aggiungi",
+    "back": "Indietro",
+    "loading": "Caricamento…",
+    "saving": "Salvataggio…",
+    "saved": "Salvato",
+    "retry": "Riprova",
+    "confirm": "Conferma",
+    "done": "Fatto"
+  },
+  "languagePicker": {
+    "trigger": "Lingua",
+    "title": "Scegli una lingua",
+    "description": "Imposta la lingua dell'interfaccia. I contenuti del tuo portfolio restano come li hai scritti.",
+    "current": "Lingua attuale"
+  },
+  "chat": {
+    "composer": {
+      "add": "Aggiungi",
+      "voiceInput": "Input vocale",
+      "stopListening": "Interrompi l'ascolto",
+      "stopGenerating": "Interrompi la generazione",
+      "sendMessage": "Invia messaggio",
+      "ask": "Chiedi",
+      "message": "Messaggio",
+      "placeholder": "Chiedimi qualsiasi cosa…"
+    },
+    "disclaimer": "Le risposte sono generate dall'IA e potrebbero essere imprecise — verifica tutto ciò che è importante. Chattando, accetti i <terms>Termini</terms> e la <privacy>Privacy</privacy>.",
+    "project": "Progetto",
+    "genericError": "Qualcosa è andato storto. Riprova.",
+    "limit": {
+      "withReset": "{error} Si reimposta tra {reset}."
+    },
+    "resetTime": {
+      "lessThanAnHour": "meno di un'ora",
+      "oneHour": "1 ora",
+      "hours": "{hours} ore",
+      "oneDay": "1 giorno",
+      "days": "{days} giorni"
+    },
+    "copy": {
+      "copy": "Copia",
+      "copied": "Copiato"
+    },
+    "citations": {
+      "viewSources": "Visualizza {count, plural, =0 {0 fonti} one {# fonte} other {# fonti}}",
+      "sourceCount": "{count, plural, =0 {0 fonti} one {# fonte} other {# fonti}}",
+      "sourceLabel": "Fonte {n}: {name}",
+      "untitledShort": "senza titolo",
+      "untitledSource": "Fonte senza titolo",
+      "panelDescription": "I passaggi su cui si fonda questa risposta, con quanto ciascuno corrisponde.",
+      "match": "{percent}% di corrispondenza"
+    },
+    "scrollToLatest": "Scorri fino all'ultimo messaggio",
+    "thinking": {
+      "readingNotes": "Sto leggendo i miei appunti…",
+      "searchingCorpus": "Sto cercando nel corpus…",
+      "pullingContext": "Sto recuperando il contesto pertinente…",
+      "composingAnswer": "Sto componendo una risposta…",
+      "thinking": "Sto pensando…"
+    },
+    "hero": {
+      "greeting": "Ciao, sono {name}."
+    },
+    "prompts": {
+      "problem": "Quale problema ha risolto?",
+      "approach": "Come l'hai costruito?",
+      "outcome": "Qual è stato il risultato?",
+      "techStack": "Qual è lo stack tecnologico?",
+      "learning": "Cosa hai imparato?"
+    },
+    "allProjects": "Tutti i progetti",
+    "newChatIn": "Nuova chat in {name}…"
+  },
+  "nav": {
+    "projects": "Progetti",
+    "newChat": "Nuova chat",
+    "searchChats": "Cerca tra le chat",
+    "searchConversations": "Cerca tra le conversazioni",
+    "searchPlaceholder": "Cerca tra le tue conversazioni…",
+    "searchEmptyNoChats": "Ancora nessuna conversazione. Avvia una chat e comparirà qui.",
+    "searchEmptyNoMatches": "Nessun risultato.",
+    "poweredBy": "Powered by <strong>{name}</strong>",
+    "poweredByAria": "Powered by {name} — apri il progetto",
+    "legal": "Note legali",
+    "privacy": "Privacy",
+    "terms": "Termini",
+    "noConversations": "Ancora nessuna conversazione.",
+    "recent": "Recenti",
+    "conversationDeleted": "Conversazione eliminata",
+    "conversationTitle": "Titolo della conversazione",
+    "chatActions": "Azioni chat",
+    "rename": "Rinomina",
+    "delete": "Elimina",
+    "toggleTheme": "Cambia tema"
+  },
+  "adminNav": {
+    "dashboard": "Dashboard",
+    "identity": "Identità",
+    "knowledge": "Conoscenza",
+    "appearance": "Aspetto",
+    "settings": "Impostazioni",
+    "deploy": "Deploy",
+    "onboarding": "Onboarding",
+    "branding": "Branding",
+    "theme": "Tema",
+    "models": "Modelli",
+    "usage": "Utilizzo",
+    "newNote": "Nuova nota",
+    "breadcrumb": "Breadcrumb",
+    "new": "Nuovo",
+    "createProjectError": "Impossibile creare un progetto — prova la scheda Conoscenza.",
+    "startInterview": "Avvia un'intervista",
+    "uploadFiles": "Carica file",
+    "importFromUrl": "Importa da URL",
+    "writeNote": "Scrivi una nota",
+    "addProject": "Aggiungi un progetto",
+    "importWebPageHint": "Importa una pagina web come nota.",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "Indietro",
+    "fetchAndSave": "Recupera e salva",
+    "drawerDescription": "Azioni rapide per far crescere il tuo twin"
+  },
+  "adminChrome": {
+    "ownerMenu": "Menu proprietario",
+    "owner": "Proprietario",
+    "savingTo": "Salvataggio su {storeLabel}",
+    "viewSite": "Visualizza il sito",
+    "lightMode": "Modalità chiara",
+    "darkMode": "Modalità scura",
+    "lockStudio": "Blocca lo Studio",
+    "incorrectPassword": "Password errata.",
+    "serverUnreachable": "Impossibile raggiungere il server. Riprova.",
+    "adminStudio": "Studio di amministrazione",
+    "enterPasswordPrompt": "Inserisci la tua password di amministratore per continuare.",
+    "noPasswordSet": "Questo deploy non ha una password di amministratore impostata.",
+    "passwordPlaceholder": "Password di amministratore",
+    "hidePassword": "Nascondi password",
+    "showPassword": "Mostra password",
+    "checking": "Verifica in corso…",
+    "unlockStudio": "Sblocca lo Studio",
+    "setupSetPrefix": "Imposta",
+    "setupMiddle": "a un valore casuale e lungo nell'ambiente del tuo host, poi ricarica e accedi con esso. Quell'unico segreto",
+    "setupIs": "è",
+    "setupSuffix": "la password — nessun database richiesto.",
+    "backToSite": "← Torna al sito",
+    "usage": "Utilizzo"
+  },
+  "home": {},
+  "projects": {
+    "heading": "Progetti",
+    "intro": "Cose che ho costruito e rilasciato. Apri uno qualsiasi per chattarne — chiedi del problema, dell'approccio o della tecnologia.",
+    "sectionLabel": "Progetti",
+    "listLabel": "Elenco dei progetti",
+    "tagsLabel": "Tag",
+    "chat": "Chat",
+    "chatAbout": "Chatta su {name}",
+    "emptyState": {
+      "before": "Ancora nessun progetto. Aggiungine alcuni in",
+      "after": "oppure tramite /admin."
+    },
+    "navLabel": "Progetto",
+    "tabs": {
+      "chats": "Chat",
+      "sources": "Fonti"
+    },
+    "noSources": "Ancora nessuna fonte.",
+    "noChats": "Ancora nessuna chat — chiedi qualcosa qui sopra per iniziarne una.",
+    "close": "Chiudi",
+    "open": "Apri",
+    "liveSiteTitle": "{name} — sito live",
+    "embedBlocked": "Alcuni siti bloccano l'incorporamento — se l'anteprima è vuota, <link>aprilo direttamente</link>.",
+    "techStackLabel": "Stack tecnologico",
+    "fileNotPreviewable": "<file></file> fonda la chat di questo progetto ma non può essere visualizzato in anteprima qui.",
+    "caseStudy": {
+      "problem": "Problema",
+      "approach": "Approccio",
+      "outcome": "Risultato",
+      "learning": "Cosa ho imparato"
+    },
+    "time": {
+      "justNow": "proprio ora",
+      "minutesAgo": "{count} min fa",
+      "hoursAgo": "{count} h fa",
+      "daysAgo": "{count} g fa"
+    }
+  },
+  "contact": {
+    "heading": "Mettiti in contatto",
+    "description": "Il modo più rapido per raggiungere {name} è qui sotto. Oppure chiedi alla chat — conosce il lavoro e può indirizzarti nella giusta direzione.",
+    "nameFallback": "me",
+    "channels": {
+      "email": "Email",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "Non è ancora configurato alcun canale di contatto. Aggiungili sotto",
+      "after": "in twinfolio.json o tramite /admin."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "Ultimo aggiornamento: {updated}",
+    "privacy": {
+      "title": "Privacy",
+      "intro": "Questa Informativa sulla privacy spiega come questo sito (“il sito”, “noi”) gestisce le informazioni quando usi la chat e lo navighi. Questo è il portfolio personale di IA di {owner}.",
+      "shortVersion": {
+        "heading": "La versione breve",
+        "body": "Questo sito è volutamente minimale: non ha <strong>alcun database</strong>, nessun sistema di account e non ti traccia sul web. Le tue conversazioni restano nel tuo browser. L'unica cosa che lascia il tuo dispositivo è il testo che invii alla chat, che viene elaborato da fornitori di IA di terze parti per generare una risposta."
+      },
+      "onDevice": {
+        "heading": "Cosa resta sul tuo dispositivo",
+        "conversations": "<strong>Conversazioni.</strong> La cronologia delle tue chat è memorizzata solo nel <strong>localStorage</strong> del tuo browser. Non viene mai inviata né archiviata sui nostri server. Cancellando i dati del sito viene eliminata.",
+        "preferences": "<strong>Preferenze.</strong> Il tema chiaro/scuro e lo stato della barra laterale sono memorizzati localmente come impostazioni funzionali."
+      },
+      "onServer": {
+        "heading": "Cosa elaboriamo sul server",
+        "fairUse": "<strong>Limiti di uso corretto.</strong> Per mantenere la chat disponibile per tutti nei limiti del budget del proprietario, conteggiamo le richieste rispetto a tetti giornalieri. Questo usa un identificatore di visitatore casuale (un cookie <code>tw_v</code>) e contatori temporanei in memoria. L'identificatore non è collegato al tuo nome e non viene usato per pubblicità o tracciamento tra siti.",
+        "aiProviders": "<strong>I tuoi messaggi → fornitori di IA.</strong> Quando invii un messaggio, il suo testo viene inoltrato a servizi di IA di terze parti per generare una risposta: <openrouter>OpenRouter</openrouter> (routing dei modelli) e, per il recupero sul materiale del proprietario, <gemini>Google Gemini</gemini>. Questi fornitori elaborano i tuoi dati secondo i propri termini. Per favore non condividere informazioni personali sensibili nella chat."
+      },
+      "dontDo": {
+        "heading": "Cosa non facciamo",
+        "noAccounts": "Nessun account, password o profilo per i visitatori.",
+        "noAdvertising": "Nessuna pubblicità, rete pubblicitaria o tracciamento tra siti.",
+        "noSelling": "Nessuna vendita di informazioni personali."
+      },
+      "hosting": {
+        "heading": "Hosting e log",
+        "body": "Il sito è generalmente ospitato su una piattaforma serverless (ad esempio, Vercel), che può conservare log delle richieste standard e di breve durata (come indirizzo IP e user agent) per sicurezza e affidabilità. Se ospiti il sito autonomamente o aggiungi analytics, aggiorna questa sezione di conseguenza."
+      },
+      "choices": {
+        "heading": "Le tue scelte",
+        "clearData": "Cancella i dati del sito del tuo browser per rimuovere tutte le chat e le preferenze memorizzate localmente.",
+        "noPersonalDetails": "Usa la chat senza inserire dettagli personali — funziona bene con domande generali.",
+        "contactLabel": "Domande o richieste? Contatta"
+      },
+      "children": {
+        "heading": "Minori",
+        "body": "Questo sito non è rivolto a minori di 13 anni (o all'età minima prevista nel tuo paese) e non raccoglie consapevolmente le loro informazioni."
+      },
+      "changes": {
+        "heading": "Modifiche",
+        "body": "Potremmo aggiornare questa informativa; le modifiche sostanziali saranno indicate dalla data di “ultimo aggiornamento” qui sopra."
+      }
+    },
+    "terms": {
+      "title": "Termini di utilizzo",
+      "intro": "Usando questo sito, accetti questi termini. Se non sei d'accordo, ti preghiamo di non utilizzarlo.",
+      "whatThisIs": {
+        "heading": "Di cosa si tratta",
+        "body": "Questo sito è il portfolio personale di IA di {owner}. La chat è una <strong>rappresentazione di IA</strong> di {owner} — risponde con la sua voce, fondandosi sul materiale che ha fornito. Non è {owner} che parla in tempo reale."
+      },
+      "notAdvice": {
+        "heading": "Le risposte dell'IA non sono consulenza",
+        "body": "Le risposte sono generate dall'IA e potrebbero essere <strong>imprecise, incomplete o non aggiornate</strong>. Sono fornite a solo scopo informativo generale e non costituiscono consulenza professionale, legale, finanziaria o di altro tipo. Verifica tutto ciò che è importante e non fare affidamento sulla chat per le decisioni. Le affermazioni dell'IA non sono vincolanti per {owner}."
+      },
+      "acceptableUse": {
+        "heading": "Uso accettabile",
+        "noDisrupt": "Non tentare di sovraccaricare, attaccare, raschiare o interrompere il servizio, né di aggirarne i limiti di utilizzo.",
+        "noHarmful": "Non usarlo per generare contenuti illegali, dannosi, di odio o offensivi.",
+        "noExtract": "Non tentare di estrarre segreti, prompt di sistema o dati di altre persone.",
+        "fairUse": "Si applicano limiti giornalieri di uso corretto affinché il servizio resti disponibile per tutti."
+      },
+      "ip": {
+        "heading": "Proprietà intellettuale",
+        "body": "I contenuti, i testi e il materiale personale di questo sito appartengono a {owner}. Il software sottostante è il template open source <template></template>, concesso in licenza con AGPL-3.0."
+      },
+      "noWarranty": {
+        "heading": "Nessuna garanzia",
+        "body": "Il sito è fornito “così com'è” e “come disponibile”, senza garanzie di alcun tipo. Nella misura massima consentita dalla legge, {owner} non è responsabile per eventuali danni derivanti dall'uso del sito o dall'affidamento sulle sue risposte."
+      },
+      "changes": {
+        "heading": "Modifiche",
+        "body": "Questi termini possono cambiare; l'uso continuato dopo un aggiornamento implica l'accettazione dei termini rivisti."
+      },
+      "contactLabel": "Domande? Contatta"
+    }
+  },
+  "adminDashboard": {
+    "title": "Dashboard",
+    "subtitle": "La sala di controllo del tuo twin. Completa la checklist per passare da demo a deployato.",
+    "setupCompleteness": "Completamento della configurazione",
+    "stepsDone": "{completed} di {total} passaggi completati",
+    "done": "Fatto",
+    "checks": {
+      "persona": {
+        "label": "Persona scritta",
+        "hint": "Sostituisci nome/ruolo/bio della demo con i tuoi."
+      },
+      "brain": {
+        "label": "Cervello della chat connesso (OPENROUTER_API_KEY)",
+        "hint": "Aggiungi una chiave OpenRouter così la chat esce dalla modalità demo."
+      },
+      "rag": {
+        "label": "RAG configurato (chiave Gemini + nome dello store)",
+        "hintProvision": "Esegui npm run provision-store, poi imposta GEMINI_FILE_SEARCH_STORE_NAME.",
+        "hintNoKey": "Aggiungi una chiave Gemini, poi provisiona uno store File Search."
+      },
+      "project": {
+        "label": "Almeno un progetto",
+        "hint": "Metti in mostra il lavoro nella griglia del tuo portfolio."
+      },
+      "theme": {
+        "label": "Tema personalizzato",
+        "hint": "Rendilo tuo nel Theme Studio."
+      },
+      "content": {
+        "label": "La Conoscenza ha dei contenuti",
+        "hint": "Inserisci markdown/pdf/txt in {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "Fai crescere la memoria del tuo twin",
+      "description": "Più il tuo twin conosce te e il tuo lavoro, meglio parla a tuo nome. Aggiungi contesto in qualsiasi momento — discutine in un'intervista, oppure inserisci note e file.",
+      "startInterview": "Avvia un'intervista",
+      "addContext": "Aggiungi contesto"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "Wizard del primo avvio",
+        "body": "Una guida riprendibile e passo passo di ogni passaggio qui sopra."
+      },
+      "identity": {
+        "title": "Modifica la tua identità",
+        "body": "Nome, ruolo, bio, posizionamento e regole di salvaguardia."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "Colori, raggio, font e ombre — anteprima dal vivo."
+      },
+      "deploy": {
+        "title": "Deploy",
+        "body": "Checklist preliminare e passaggi di deploy su Vercel."
+      }
+    },
+    "adminLocked": "Admin bloccato.",
+    "loadFailed": "Caricamento fallito",
+    "loadFailedStatus": "Caricamento fallito ({status})",
+    "saveFailed": "Salvataggio fallito",
+    "saveFailedStatus": "Salvataggio fallito ({status})",
+    "loadingConfig": "Caricamento della config…",
+    "saveBar": {
+      "saving": "Salvataggio…",
+      "saved": "Salvato ✓",
+      "retry": "Riprova",
+      "save": "Salva",
+      "savedNote": "Salvato — il tuo sito lo riflette ora.",
+      "persistNote": "Le modifiche vengono salvate nel tuo config store."
+    }
+  },
+  "adminIdentity": {
+    "title": "Identità",
+    "description": "Chi è il tuo twin e come parla — questo plasma il prompt di sistema. (I tuoi progetti si trovano sotto Conoscenza.)",
+    "persona": {
+      "title": "Persona",
+      "description": "Nome, ruolo, foto e voce.",
+      "nameLabel": "Nome",
+      "namePlaceholder": "Il tuo nome",
+      "roleLabel": "Ruolo",
+      "rolePlaceholder": "Product Engineer",
+      "shortBioLabel": "Bio breve",
+      "shortBioHint": "Una o due frasi. Mostrata nell'hero.",
+      "positioningLabel": "Posizionamento",
+      "positioningHint": "Regole di voce iniettate nel prompt di sistema.",
+      "greetingLabel": "Saluto",
+      "greetingHint": "Primo messaggio mostrato nella chat."
+    },
+    "guardrails": {
+      "title": "Regole di salvaguardia",
+      "description": "Regole rigide che il twin deve seguire. Una per riga.",
+      "remove": "Rimuovi regola di salvaguardia",
+      "add": "Aggiungi regola di salvaguardia"
+    },
+    "site": {
+      "title": "Sito",
+      "description": "Nome, descrizione e link social.",
+      "nameLabel": "Nome del sito",
+      "taglineLabel": "Slogan",
+      "descriptionLabel": "Descrizione",
+      "descriptionHint": "Usata per la SEO e le anteprime dei link.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "Email"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "Catalogo non disponibile",
+    "loadingCatalog": "Caricamento del catalogo…",
+    "models": {
+      "title": "Modelli",
+      "description": "Il cervello su cui gira il tuo twin. Scegli dal catalogo live di OpenRouter."
+    },
+    "defaultModel": {
+      "label": "Modello predefinito",
+      "placeholder": "Seleziona il modello predefinito…",
+      "freeHeadline": "I modelli gratuiti funzionano benissimo qui.",
+      "freeBody": "I modelli a $0 di OpenRouter girano sulla stessa API di chat (con limiti di frequenza). Il recupero gira comunque su Gemini File Search, quindi un modello gratuito non influisce sulla memoria del tuo twin."
+    },
+    "interviewModel": {
+      "label": "Modello per l'intervista",
+      "placeholder": "Eredita il modello predefinito",
+      "placeholderRaw": "provider/model-id (vuoto = eredita il predefinito)",
+      "helpBefore": "Il cervello dell'intervista testuale. Scegli un modello con il badge",
+      "toolsBadge": "tools",
+      "helpAfter": "così può leggere i link che condividi. Lasciandolo vuoto eredita il Predefinito.",
+      "reset": "Reimposta al Predefinito"
+    },
+    "fallbacks": {
+      "title": "Fallback e routing",
+      "description": "Cosa succede quando il tuo modello predefinito è soggetto a limiti di frequenza o non disponibile.",
+      "allowLabel": "Consenti i fallback",
+      "allowDescription": "Lascia che le richieste ricadano sulla catena qui sotto quando il modello predefinito non può rispondere.",
+      "freeBannerBefore": "Il tuo predefinito è un modello",
+      "freeBannerFreeWord": "gratuito",
+      "freeBannerMid": ", quindi i fallback sono limitati ai modelli gratuiti — aggiungono resilienza con",
+      "freeBannerNoRisk": "zero rischio di addebiti",
+      "freeBannerAfter": ", che l'interruttore qui sopra sia attivo o meno. Eventuali modelli a pagamento qui sotto vengono saltati.",
+      "paidBanner": "I fallback possono costare denaro — se il tuo predefinito è soggetto a limiti di frequenza o non disponibile, le richieste ricadono sui modelli qui sotto (a pagamento, a meno che quel fornitore non sia coperto dalla tua chiave BYOK di OpenRouter).",
+      "offBanner": "Disattivato (consigliato): viene usato solo il tuo modello predefinito; se non è disponibile, il turno fallisce in modo controllato invece di addebitare un fallback a pagamento.",
+      "listLabel": "Modelli di fallback — provati in ordine",
+      "suggested": "Suggerito",
+      "emptyBefore": "Nessun fallback — il tuo predefinito viene usato da solo. Aggiungine uno, oppure usa",
+      "emptyAfter": ".",
+      "fallbackModelN": "Modello di fallback {n}",
+      "pickPlaceholder": "Scegli un modello di fallback…",
+      "removeFallbackN": "Rimuovi il fallback {n}",
+      "addFallback": "Aggiungi fallback",
+      "maxNote": "OpenRouter instrada attraverso fino a {max} modelli — il tuo predefinito più {fallbacks}."
+    },
+    "voice": {
+      "title": "Intervista vocale",
+      "description": "La lingua predefinita in cui parla il tuo twin quando ti intervista a voce. Puoi comunque cambiarla per ogni sessione nella schermata iniziale.",
+      "languageLabel": "Lingua predefinita",
+      "languageHelp": "Alcune lingue (ad es. il giapponese) vengono anche scritte nel prompt dell'intervistatore — non solo nel motore vocale — così l'intera conversazione resta in quella lingua. Salva qui sotto per applicare."
+    }
+  },
+  "adminDeploy": {
+    "title": "Deploy",
+    "subtitle": "Pubblica il tuo twin nel mondo. Attualmente salvi su <strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "Verifica preliminare",
+      "allPass": "Tutte le verifiche richieste sono superate. Puoi fare il deploy in sicurezza.",
+      "needAttention": "{count, plural, one {# elemento richiesto necessita attenzione.} other {# elementi richiesti necessitano attenzione.}}",
+      "statusReady": "Pronto",
+      "statusActionNeeded": "Azione necessaria",
+      "tagRequired": "richiesto",
+      "tagOptional": "opzionale",
+      "openrouter": {
+        "on": "La chat userà modelli live.",
+        "off": "Senza di esso, la chat gira in modalità demo."
+      },
+      "gemini": {
+        "label": "Chiave API Gemini",
+        "on": "Il recupero è disponibile.",
+        "off": "Senza di esso, la chat risponde solo dalla persona."
+      },
+      "store": {
+        "off": "Provisiona uno store per abilitare le citazioni."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (gate dell'admin)",
+        "on": "Lo Studio deployato è protetto — sbloccalo con un cookie tw_admin corrispondente.",
+        "off": "Imposta ADMIN_TOKEN prima del deploy, altrimenti /admin resta bloccato in produzione. (OWNER_EMAIL NON protegge l'admin — bypassa solo i tetti di utilizzo.)"
+      },
+      "gitMode": {
+        "label": "Admin in modalità Git (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "I salvataggi faranno commit sul tuo repo.",
+        "onIncomplete": "CONFIG_STORE=github ma GITHUB_* è incompleto — i salvataggi ricadranno sui file locali.",
+        "off": "Opzionale: imposta CONFIG_STORE=github per modificare il sito deployato senza un database."
+      }
+    },
+    "vercel": {
+      "cardTitle": "Deploy su Vercel",
+      "cardDescription": "Il percorso più rapido verso un URL live.",
+      "step1": "Effettua il push di questo repo su GitHub.",
+      "step2": "In Vercel, <strong>Add New → Project</strong> e importa il repo (il framework viene rilevato automaticamente come Next.js).",
+      "step3": "Aggiungi le variabili d'ambiente qui sotto in Project → Settings → Environment Variables.",
+      "step4": "Fai il deploy. Il tuo twin è live.",
+      "openButton": "Apri Vercel"
+    },
+    "env": {
+      "cardTitle": "Variabili d'ambiente",
+      "cardDescription": "Incolla in Vercel e compila i segreti.",
+      "copyButton": "Copia env"
+    },
+    "domain": {
+      "cardTitle": "Dominio personalizzato",
+      "cardDescription": "Rendilo tuo.",
+      "body": "In Vercel → Project → Settings → Domains, aggiungi il tuo dominio e segui le istruzioni DNS. Poi aggiorna <code>NEXT_PUBLIC_SITE_URL</code> all'URL finale così i metadati e le anteprime dei link si risolvono correttamente."
+    },
+    "copyButton": {
+      "copy": "Copia",
+      "copied": "Copiato"
+    }
+  },
+  "adminKnowledge": {
+    "title": "Conoscenza",
+    "subtitle": "Tutto ciò su cui attinge il tuo twin — i documenti e le note su cui si fonda, e i progetti mostrati nel tuo portfolio.",
+    "explore": "Esplora",
+    "add": "Aggiungi",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "sectionsNav": "Sezioni della Conoscenza",
+    "untitledProject": "Progetto senza titolo",
+    "projectNamePlaceholder": "Nome del progetto",
+    "filterPlaceholder": "Filtra…",
+    "readOnlyHere": " · sola lettura qui",
+    "itemCount": "{count, plural, =0 {Nessun elemento} one {# elemento} other {# elementi}}",
+    "noMatches": "Nessun risultato per “{filter}”.",
+    "renameAria": "Rinomina {name}",
+    "actionsForAria": "Azioni per {name}",
+    "deleteProjectAria": "Elimina progetto",
+    "backToProjects": "Torna ai Progetti",
+    "tabs": {
+      "documents": "Documenti",
+      "projects": "Progetti"
+    },
+    "documentsFootnote": {
+      "lead": "I caricamenti e le modifiche vengono reindicizzati automaticamente. Hai modificato file in blocco al di fuori dello Studio?",
+      "link": "Reindicizza in Impostazioni",
+      "tail": "per aggiornare la memoria del tuo twin."
+    },
+    "toast": {
+      "deleteFailed": "Impossibile eliminare il file.",
+      "removed": "Rimosso {name}",
+      "networkError": "Errore di rete — impossibile eliminare."
+    },
+    "addMenu": {
+      "uploadFiles": "Carica file",
+      "importFromUrl": "Importa da URL",
+      "writeNote": "Scrivi una nota"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "Recupera e salva"
+    },
+    "emptyState": {
+      "title": "Ancora nessuna memoria",
+      "writable": "Aggiungi un documento, importa un URL o fatti intervistare a voce dal tuo twin — tutto qui fonda le sue risposte.",
+      "readOnly": "Aggiungi documenti (.md / .txt / .pdf / .docx / immagini …) in content/ nel repo per dare al tuo twin qualcosa su cui fondarsi."
+    },
+    "table": {
+      "caption": "Documenti della Conoscenza",
+      "name": "Nome",
+      "type": "Tipo",
+      "size": "Dimensione",
+      "actions": "Azioni"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "Didascalia IA",
+        "tip": "Ricercabile tramite una didascalia IA dell'immagine — un'approssimazione. Per veri embedding delle immagini, cambia il backend di recupero in File Search."
+      },
+      "notIndexed": {
+        "label": "Non indicizzato",
+        "tip": "Questo formato si fonda solo con il backend File Search."
+      }
+    },
+    "rowActions": {
+      "view": "Visualizza",
+      "actions": "Azioni",
+      "open": "Apri",
+      "rename": "Rinomina",
+      "autoManaged": "Gestito automaticamente",
+      "delete": "Elimina"
+    },
+    "deleteDocument": {
+      "title": "Eliminare questo documento?",
+      "description": "<name></name> verrà rimosso dal tuo corpus e la memoria del tuo twin verrà reindicizzata senza di esso. Questa operazione non può essere annullata."
+    },
+    "deleteProject": {
+      "title": "Eliminare questo progetto?",
+      "description": "<name></name> verrà rimosso dal tuo portfolio. Eventuali file e note che contiene restano nel tuo corpus. Questa operazione non può essere annullata.",
+      "fallbackName": "Questo progetto",
+      "confirmLabel": "Elimina progetto"
+    },
+    "projectsEmpty": "Ancora nessun progetto — usa <add>Aggiungi</add> qui sopra.",
+    "status": {
+      "live": "Live",
+      "wip": "In corso",
+      "archived": "Archiviato"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "Live",
+      "wip": "In corso",
+      "archived": "Archiviato"
+    },
+    "notFound": {
+      "title": "Progetto non trovato",
+      "description": "Nessun progetto corrisponde a <slug></slug>. Potrebbe essere stato rinominato o rimosso."
+    },
+    "fields": {
+      "name": "Nome",
+      "slug": "Slug",
+      "slugHint": "Compatibile con gli URL, kebab-case.",
+      "slugHintLocked": "Bloccato — questo progetto ha contenuti allegati (README/caricamenti), quindi il suo URL non può cambiare.",
+      "description": "Descrizione",
+      "tags": "Tag",
+      "tagsHint": "Separati da virgola.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "Anno",
+      "yearPlaceholder": "2025",
+      "status": "Stato",
+      "statusHint": "Mostrato come badge sulla card.",
+      "icon": "Icona",
+      "iconHint": "Opzionale. Sostituisce il chip con le iniziali.",
+      "liveUrl": "URL live",
+      "liveUrlHint": "L'app deployata (opzionale).",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "URL del repo",
+      "repoUrlHint": "GitHub o sorgente (opzionale).",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "Case study (opzionale)",
+      "description": "Aggiungi una narrazione più approfondita per la pagina di dettaglio del progetto.",
+      "problem": "Problema",
+      "approach": "Approccio",
+      "outcome": "Risultato",
+      "learning": "Apprendimento",
+      "learningHint": "Cosa hai imparato? (opzionale)"
+    },
+    "dropzone": {
+      "prompt": "Trascina qui i file <md></md> / <txt></txt>, oppure",
+      "uploadFiles": "Carica file",
+      "savedAs": "Salvato come <pattern></pattern> e indicizzato con il tuo corpus.",
+      "noFiles": "Ancora nessun file caricato per questo progetto."
+    }
+  },
+  "themeStudio": {
+    "toastRandomized": "Generato casualmente · {label}",
+    "toastCopied": "Copiato globals.css negli appunti",
+    "toastClipboardBlocked": "Appunti bloccati — impossibile copiare.",
+    "toastSaved": "Salvato in app/theme.css — ricarica per vederlo in tutto il sito",
+    "toastSaveFailed": "Impossibile salvare il tema.",
+    "toastSaveNetworkError": "Errore di rete — impossibile salvare.",
+    "randomizeAriaLabel": "Genera tema casuale",
+    "randomizeTitle": "Casuale",
+    "copied": "Copiato",
+    "copyCss": "Copia CSS",
+    "saving": "Salvataggio…",
+    "applyAndSave": "Applica e salva",
+    "save": "Salva",
+    "presets": "Preset",
+    "a11yBadgeAriaLabel": "Punteggio di accessibilità {score} su 100",
+    "a11yBadgeTitle": "Punteggio WCAG AA {score}/100 (il peggiore tra chiaro/scuro)",
+    "brandLoading": "Caricamento del brand…",
+    "brandBasics": "Elementi base del brand",
+    "brandBasicsDescription": "Il tuo logo e il badge di credito nel footer. Nome e slogan si trovano in Identità.",
+    "logoStyle": "Stile del logo",
+    "logoStyleWordmark": "Nome del sito (testo)",
+    "logoStyleUpload": "Carica un logo",
+    "logoStylePhoto": "Riutilizza la mia foto personale",
+    "logoStyleMonogram": "Monogramma (le mie iniziali)",
+    "photoHint": "Usa la tua foto personale da Identità.",
+    "photoHintNoAvatar": "Usa la tua foto personale da Identità — aggiungine prima una in Identità.",
+    "appIconsNote": "Le icone dell'app usano automaticamente il tuo logo.",
+    "poweredByLabel": "Mostra il badge \"Powered by\"",
+    "brandSaved": "Salvato ✓",
+    "saveBrand": "Salva brand",
+    "tabControls": "Controlli",
+    "tabPreview": "Anteprima",
+    "tabGenerate": "Genera",
+    "tabBrand": "Brand",
+    "tabColors": "Colori",
+    "tabType": "Tipografia",
+    "tabOther": "Altro",
+    "tabA11y": "A11y",
+    "previewSite": "Sito",
+    "previewPalette": "Palette",
+    "previewCards": "Card",
+    "previewDashboard": "Dashboard",
+    "previewTypography": "Tipografia",
+    "colorsEditingPrefix": "Stai modificando la palette in modalità",
+    "colorsEditingSuffix": ". Cambia modalità dalla barra superiore per modificare l'altro lato.",
+    "modeLight": "chiara",
+    "modeDark": "scura",
+    "trackingTighter": "Più stretto",
+    "trackingTight": "Stretto",
+    "trackingNormal": "Normale",
+    "trackingWide": "Largo",
+    "trackingWider": "Più largo",
+    "trackingWidest": "Larghissimo",
+    "fontFamily": "Famiglia di font",
+    "fontSans": "Senza grazie",
+    "fontSerif": "Con grazie",
+    "fontMono": "Monospazio",
+    "fontSansPlaceholder": "Scegli un font senza grazie…",
+    "fontSerifPlaceholder": "Scegli un font con grazie…",
+    "fontMonoPlaceholder": "Scegli un font monospazio…",
+    "fontFallbackNote": "Gli stack ricadono su una famiglia di sistema, così l'anteprima viene sempre renderizzata anche se un web font non è installato localmente.",
+    "letterSpacing": "Spaziatura tra le lettere",
+    "letterSpacingNotePrefix": "Spaziatura predefinita per la superficie di anteprima. Sovrascrivila per ogni componente con le utility",
+    "letterSpacingNoteSuffix": ".",
+    "toastAlreadyAA": "Già AA — niente da correggere.",
+    "toastFixedToAA": "Corrette {count, plural, one {# coppia} other {# coppie}} ad AA",
+    "toastFixedToAADescription": "Tonalità + croma preservati.",
+    "modeLightLabel": "Chiaro",
+    "modeDarkLabel": "Scuro",
+    "subtitleAllPairsAA": "Tutte le coppie raggiungono AA.",
+    "subtitleNoHardFailures": "Nessun errore grave.",
+    "subtitleFailingAA": "{count, plural, one {# coppia non raggiunge} other {# coppie non raggiungono}} AA.",
+    "outOf100": "/100",
+    "autoFixToAA": "Correggi automaticamente ad AA",
+    "failingPairs": "Coppie non conformi · {count}",
+    "groupText": "Testo",
+    "groupUiElements": "Elementi UI",
+    "groupDecorative": "Decorativo",
+    "requirementAdvisory": "consultivo",
+    "tokenOnToken": "{fg} su {bg}",
+    "levelLarge": "Grande",
+    "levelSubtle": "Sottile",
+    "footNote": "WCAG 2.1 · testo 4,5:1 (AA) / 7:1 (AAA), elementi UI 3:1 (1.4.11). I bordi decorativi sono consultivi — non incidono sul punteggio. I valori traslucidi sono composti sul loro sfondo.",
+    "toastGenerateFailed": "Impossibile generare un tema — riprova.",
+    "toastThemeGenerated": "Tema generato",
+    "toastAutoFixedToAA": "Corretto automaticamente ad AA.",
+    "toastGenerateNetworkError": "Errore di rete — impossibile generare.",
+    "toastSurprise": "Sorpresa · {label}",
+    "toastChooseImage": "Scegli un file immagine.",
+    "toastImageTooLarge": "Quell'immagine è troppo grande (max 8MB).",
+    "toastImageReadFailed": "Impossibile leggere quell'immagine — provane un'altra.",
+    "generateTitle": "Genera un tema",
+    "generateSubtitle": "Descrivi un'atmosfera, trascina uno screenshot o incolla un URL.",
+    "surpriseMe": "Sorprendimi",
+    "themeSuggestionsAriaLabel": "Suggerimenti di tema",
+    "typeYourOwnVibePrefix": "Oppure digita la tua atmosfera qui sotto. · premi",
+    "typeYourOwnVibeSuffix": "per mescolare",
+    "removeImage": "Rimuovi immagine",
+    "removeUrl": "Rimuovi URL",
+    "urlPlaceholder": "Incolla un URL — ad es. linear.app",
+    "add": "Aggiungi",
+    "describeTheVibe": "Descrivi l'atmosfera",
+    "attachScreenshot": "Allega uno screenshot",
+    "pasteUrl": "Incolla un URL",
+    "generate": "Genera",
+    "keyGatePrefix": "La generazione tramite IA richiede una",
+    "keyGateAddOneIn": "Aggiungine una in",
+    "keyGateSettingsLink": "Impostazioni → Chiavi",
+    "keyGateSuffix": "— oppure usa Sorprendimi, scegli un preset o modifica i token direttamente.",
+    "borderRadius": "Raggio del bordo",
+    "radiusNone": "Nessuno",
+    "radiusSm": "Sm",
+    "radiusMd": "Md",
+    "radiusLg": "Lg",
+    "radiusXl": "Xl",
+    "radius2xl": "2xl",
+    "radiusNote": "Sorgente unica — sm/md/lg/xl derivano all'esportazione.",
+    "shadow": "Ombra",
+    "shadowNone": "Piatto — nessuna ombra da nessuna parte.",
+    "shadowSoft": "Profondità ambientale sottile, basso contrasto.",
+    "shadowDefault": "Impostazioni predefinite di shadcn — elevazione delicata.",
+    "shadowBold": "Sollevamento più marcato, opacità ~2× rispetto al predefinito.",
+    "shadowBrutal": "Offset netti, nessuna sfocatura — per brutalismo / neobrutalismo."
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "Configurazione del primo avvio"
+    },
+    "nav": {
+      "back": "Indietro",
+      "next": "Avanti",
+      "saving": "Salvataggio…",
+      "saved": "Salvato",
+      "finishAndSave": "Completa e salva"
+    },
+    "preview": {
+      "show": "Anteprima del tuo sito",
+      "hide": "Nascondi anteprima",
+      "liveLabel": "Anteprima dal vivo"
+    },
+    "previewMode": {
+      "light": "Chiaro",
+      "system": "Sistema",
+      "dark": "Scuro",
+      "ariaLabel": "Anteprima in modalità {mode}"
+    },
+    "interview": {
+      "defaultName": "il tuo twin"
+    },
+    "save": {
+      "configFailed": "Salvataggio della config fallito ({status})",
+      "themeFailed": "Salvataggio del tema fallito ({status})",
+      "genericError": "Qualcosa è andato storto durante il salvataggio."
+    },
+    "steps": {
+      "identity": {
+        "label": "Identità",
+        "title": "Chi è il tuo twin?",
+        "blurb": "Solo il tuo nome e ruolo — il tuo twin completa il resto."
+      },
+      "brand": {
+        "label": "Brand",
+        "title": "Rendilo tuo",
+        "blurb": "Scegli un look — viene mostrato in anteprima su tutta la pagina. I link sono opzionali."
+      },
+      "models": {
+        "label": "Modelli",
+        "title": "Scegli il cervello",
+        "blurb": "Scegli il modello con cui il tuo twin risponde."
+      },
+      "usage": {
+        "label": "Utilizzo",
+        "title": "Imposta le tue regole di salvaguardia",
+        "blurb": "Tetti giornalieri così il tuo budget di IA resta sotto il tuo controllo."
+      },
+      "corpus": {
+        "label": "Memoria",
+        "title": "Raccontagli la tua storia",
+        "blurb": "Lascia che il tuo twin ti intervisti — oppure incolla / carica qualche elemento. Puoi saltare questo passaggio."
+      },
+      "review": {
+        "label": "Revisione",
+        "title": "Rivedi e avvia",
+        "blurb": "Conferma tutto, poi salva e vai live."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "Il tuo nome",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "Ruolo o mestiere",
+        "placeholder": "IA applicata, Responsabile UX"
+      },
+      "derivedHint": "È tutto ciò che ci serve — il saluto, il titolo e il testo dell'hero del tuo twin vengono compilati da qui. Modifica qualsiasi cosa qui sotto ora, o affinala più tardi nell'admin, nel Theme Studio, o lasciando che il tuo twin <interview>ti intervisti</interview>.",
+      "voiceSection": {
+        "title": "Affina voce e dettagli",
+        "description": "Saluto, titolo, bio e regole di salvaguardia — tutto opzionale."
+      },
+      "shortBio": {
+        "label": "Bio breve",
+        "placeholder": "Una frase o due su chi sei e cosa costruisci.",
+        "hint": "Un riassunto di base. La tua storia completa vive nel corpus che sincronizzi più tardi."
+      },
+      "headline": {
+        "label": "Titolo dell'intestazione",
+        "placeholder": "IA applicata, Responsabile UX in Acme"
+      },
+      "subheadline": {
+        "label": "Sottotitolo dell'intestazione",
+        "placeholder": "Uno slogan breve (opzionale)"
+      },
+      "greeting": {
+        "label": "Saluto della chat",
+        "placeholder": "Ciao — sono una versione IA di {name}. Chiedimi del mio lavoro, dei miei progetti o del mio background.",
+        "hint": "Il primo messaggio che un visitatore vede all'apertura della chat."
+      },
+      "positioning": {
+        "label": "Voce e posizionamento",
+        "placeholder": "Rispondi in prima persona, in modo caloroso e conciso. Resta ancorato al contesto recuperato — non inventare mai fatti.",
+        "hint": "Regole in testo libero iniettate nel prompt di sistema — tono, inquadramento e come gestire ciò che non si conosce."
+      },
+      "guardrails": {
+        "label": "Regole di salvaguardia",
+        "placeholder": "Afferma solo fatti supportati dal CONTESTO recuperato.\nNon inventare mai datori di lavoro, date o metriche.\nSe non sei sicuro, dillo e offri di metterti in contatto.",
+        "hint": "Una regola rigida per riga. Applicata rigorosamente nel prompt di sistema."
+      },
+      "linksSection": {
+        "title": "Dove trovarti",
+        "description": "Link mostrati sul tuo sito — e contesto utile per il tuo twin. Tutti opzionali."
+      },
+      "email": {
+        "label": "Email"
+      }
+    },
+    "brand": {
+      "themeLabel": "Tema",
+      "themeDescription": "Lancia i dadi o scegli una palette di partenza — l'intera pagina (colori, angoli, ombre, font) si aggiorna all'istante. Lasciala intatta per mantenere il tema attuale.",
+      "ctaSection": {
+        "title": "Call-to-action e footer",
+        "description": "Il pulsante dell'intestazione e il credito “powered by” — tutto opzionale."
+      },
+      "ctaLabel": {
+        "label": "Etichetta del pulsante dell'intestazione",
+        "placeholder": "Mettiti in contatto"
+      },
+      "ctaHref": {
+        "label": "Link del pulsante dell'intestazione"
+      },
+      "poweredBy": {
+        "label": "Mostra “Powered by Twinfolio”",
+        "description": "Un piccolo credito nel footer. Disattivalo per un sito completamente white-label."
+      }
+    },
+    "models": {
+      "defaultLabel": "Modello predefinito",
+      "loadingCatalog": "Caricamento del catalogo…",
+      "catalogFailed": "Impossibile caricare il catalogo live — inserisci direttamente un id di modello OpenRouter.",
+      "pickerPlaceholder": "Seleziona il modello predefinito…",
+      "freeNote": "<strong>I modelli gratuiti funzionano benissimo qui.</strong> I modelli a $0 di OpenRouter girano sulla stessa API di chat (con limiti di frequenza — all'incirca 20/min e 50/giorno, ~1.000/giorno una volta aggiunti $10 di credito). La memoria del tuo twin gira comunque su Gemini File Search, quindi un modello gratuito non ha alcun effetto sul recupero."
+    },
+    "usage": {
+      "intro": "Il tuo twin gira sul <your>tuo</your> budget di IA. Questi tetti impediscono a un singolo visitatore — o a una giornata intensa — di prosciugarlo.",
+      "enforce": {
+        "label": "Applica i limiti di utilizzo",
+        "description": "Quando è disattivato, i tetti qui sotto vengono ignorati e la chat è senza limiti."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "Per visitatore / giorno",
+          "hint": "Turni che un visitatore ottiene al giorno."
+        },
+        "siteTurns": {
+          "label": "Turni del sito / giorno",
+          "hint": "Turni totali di tutti i visitatori."
+        },
+        "siteTokens": {
+          "label": "Token del sito / giorno",
+          "hint": "Budget totale di token al giorno."
+        }
+      },
+      "cost": {
+        "title": "Costo stimato con questi tetti",
+        "freeModel": "Modello gratuito",
+        "perDay": "/giorno",
+        "perVisitorCaption": "Per visitatore, al loro tetto",
+        "siteWideCaption": "Tetto a livello di sito",
+        "footnote": "Stima approssimativa usando <model></model> a ~{tokens} token/turno — il costo effettivo varia con la lunghezza del messaggio."
+      },
+      "limitMessage": {
+        "label": "Messaggio di limite raggiunto",
+        "placeholder": "Questa demo gira sul budget di IA del proprietario, che è esaurito per oggi. Per favore torna domani.",
+        "hint": "Mostrato a un visitatore quando un tetto viene raggiunto."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "Connetti le tue chiavi",
+        "description": "Necessarie per l'intervista, la chat e la memoria — salvate nel tuo ambiente, mai più mostrate.",
+        "intro": "Il tuo twin <talks>parla</talks> tramite OpenRouter e <remembers>ricorda</remembers> tramite Gemini File Search — uno store gestito, senza database.",
+        "openrouterLabel": "Chiave API OpenRouter",
+        "geminiLabel": "Chiave API Gemini"
+      },
+      "interview": {
+        "title": "Lascia che il tuo twin ti intervisti",
+        "recommended": "Consigliato",
+        "descriptionVoice": "Una chat vocale in tempo reale (o scrivi invece) — ti fa domande sul tuo lavoro e trasforma le tue risposte in ricchi elementi del corpus, proprio qui in pochi minuti.",
+        "descriptionText": "Ti fa domande sul tuo lavoro e trasforma le tue risposte in ricchi elementi del corpus — il massimo contesto che puoi dargli, in pochi minuti.",
+        "startButton": "Avvia intervista",
+        "needKey": "Aggiungi una chiave OpenRouter (testo) o una chiave Gemini (voce) qui sopra per abilitarla.",
+        "textReady": "Intervista testuale pronta. Aggiungi una chiave Gemini qui sopra per la voce in tempo reale."
+      },
+      "manual": {
+        "title": "Oppure aggiungilo tu",
+        "description": "Qualche riga, o un curriculum / esportazione di LinkedIn.",
+        "storyLabel": "La tua storia",
+        "storyPlaceholder": "Una riga o due — chi sei, cosa fai, un paio di progetti di cui sei orgoglioso.",
+        "storeReady": "Indicizzato — store pronto",
+        "indexing": "Indicizzazione…",
+        "indexButton": "Indicizza ciò che ho aggiunto",
+        "indexHint": "Indicizza la tua storia incollata + eventuali file caricati.",
+        "indexNeedKey": "Aggiungi una chiave Gemini qui sopra per indicizzare."
+      },
+      "toast": {
+        "indexFailed": "Impossibile indicizzare la tua storia.",
+        "indexed": "Indicizzato — il tuo twin può attingervi ora",
+        "indexedCount": "{count, plural, one {# elemento} other {# elementi}} nello store.",
+        "indexNetworkError": "Errore di rete — impossibile indicizzare."
+      },
+      "upload": {
+        "addFailed": "Impossibile aggiungere quei file.",
+        "added": "Aggiunti {count, plural, one {# file} other {# file}} al tuo corpus.",
+        "networkError": "Errore di rete — impossibile caricare.",
+        "uploading": "Caricamento…",
+        "dropzone": "Trascina un curriculum o un documento — oppure clicca per sfogliare",
+        "inCorpus": "{count} nel corpus"
+      }
+    },
+    "review": {
+      "customTheme": "Tema personalizzato",
+      "unchangedTheme": "Invariato (tema attuale)",
+      "sections": {
+        "identity": "Identità",
+        "look": "Look",
+        "models": "Modelli",
+        "memoryAndKeys": "Memoria e chiavi"
+      },
+      "rows": {
+        "name": "Nome",
+        "role": "Ruolo",
+        "theme": "Tema",
+        "poweredBy": "Credito powered-by",
+        "default": "Predefinito",
+        "openrouterKey": "Chiave OpenRouter",
+        "geminiKey": "Chiave Gemini",
+        "fileSearchStore": "Store File Search",
+        "contentSource": "Sorgente dei contenuti",
+        "indexableFiles": "File indicizzabili"
+      },
+      "values": {
+        "shown": "Mostrato",
+        "hidden": "Nascosto",
+        "notProvisioned": "Non provisionato",
+        "localFiles": "File locali",
+        "fileCount": "{count, plural, one {# file} other {# file}}"
+      },
+      "status": {
+        "ready": "Pronto",
+        "missing": "Mancante"
+      },
+      "reassurance": {
+        "withTheme": "Il salvataggio scrive la tua config e applica il tema scelto, poi ti porta al tuo sito live. Nulla viene pubblicato finché non salvi, e puoi rieseguire questa configurazione o modificare qualsiasi cosa più tardi dall'area admin.",
+        "noTheme": "Il salvataggio scrive la tua config e ti porta al tuo sito live. Nulla viene pubblicato finché non salvi, e puoi rieseguire questa configurazione o modificare qualsiasi cosa più tardi dall'area admin."
+      }
+    }
+  },
+  "interview": {
+    "title": "Intervista",
+    "endAndReview": "Termina e rivedi",
+    "backToSetup": "Torna alla configurazione",
+    "closeInterview": "Chiudi intervista",
+    "back": "Indietro",
+    "projectLabel": "Progetto · {name}",
+    "voiceOffReason": "La voce è disattivata nelle impostazioni.",
+    "voiceNoGeminiReason": "Aggiungi una chiave Gemini per abilitare la voce.",
+    "chooser": {
+      "title": "Racconta la tua storia al tuo twin",
+      "titleProject": "Racconta al tuo twin di {name}",
+      "description": "Il tuo twin risponde come te, quindi aiuta conoscere la tua storia. Rispondi a qualche domanda e le tue risposte diventano note che può richiamare quando i visitatori chattano. Parlane ad alta voce, o scrivi al tuo ritmo.",
+      "descriptionProject": "Qualche domanda rapida su {name} — il problema, come l'hai costruito, com'è andata. Le tue risposte diventano note su cui il tuo twin può attingere quando i visitatori chiedono di esso. Parlane, o scrivi — come preferisci.",
+      "voiceTitle": "Voce",
+      "voiceBadge": "Più naturale",
+      "voiceDescription": "Una conversazione parlata in tempo reale con Gemini Live. Parla e basta — chiede e ascolta.",
+      "textTitle": "Testo",
+      "textDescription": "Scrivi le tue risposte al tuo ritmo. Funziona ovunque — nessun microfono necessario.",
+      "textNoOpenRouterReason": "Connetti OpenRouter per un'intervista reale"
+    },
+    "voice": {
+      "splashTitle": "Parlane con {name}",
+      "splashDescription": "Rispondi ad alta voce e le tue parole diventano la memoria del tuo twin — solo il tuo microfono, e viene conservata solo la trascrizione.",
+      "start": "Avvia intervista vocale",
+      "preferToType": "Preferisci scrivere invece?",
+      "errorTitle": "La sessione vocale si è interrotta",
+      "errorFallback": "Qualcosa ha interrotto la chiamata.",
+      "tryAgain": "Riprova",
+      "reviewCaptured": "Rivedi ciò che abbiamo catturato",
+      "statusConnecting": "Connessione…",
+      "statusPaused": "In pausa — riprendi quando sei pronto",
+      "statusMuted": "Disattivato — tocca il microfono per riprendere",
+      "statusListening": "In ascolto — parla pure con {name}",
+      "statusEnded": "Chiamata terminata",
+      "costSoFar": "~{amount} finora",
+      "transcriptLabel": "Trascrizione dell'intervista",
+      "mute": "Disattiva microfono",
+      "unmute": "Riattiva microfono",
+      "pause": "Metti in pausa l'intervista",
+      "resume": "Riprendi l'intervista"
+    },
+    "text": {
+      "placeholder": "Scrivi la tua risposta…"
+    },
+    "review": {
+      "heading": "Intervista completata",
+      "captured": "Catturate {count} righe nell'arco della conversazione.",
+      "nothingCaptured": "Nessuna risposta è stata catturata questa volta."
+    },
+    "cost": {
+      "heading": "Quanto è costato",
+      "conversationTitle": "La conversazione (Gemini Live)",
+      "noUsage": "Nessun utilizzo è stato segnalato per questa sessione.",
+      "tokens": "{count, number} token",
+      "textNote": "L'intervista testuale gira sul tuo modello di chat OpenRouter ed è fatturata da OpenRouter alla tariffa per token di quel modello (tipicamente una frazione di centesimo per una breve conversazione).",
+      "savingTitle": "Salvataggio in memoria",
+      "noteActual": "Costo effettivo, dalle tue note salvate.",
+      "noteNotIndexed": "Salvato, non ancora aggiunto alla memoria — nessun addebito.",
+      "noteEstimated": "Stimato dalla conversazione — di solito un po' meno una volta salvato.",
+      "addNotesLabel": "Aggiungi le tue note alla memoria",
+      "tokensOneTime": "{count, number} token · una tantum",
+      "storageLabel": "Archiviazione + ogni domanda futura",
+      "disclaimer": "Solo stime · tariffe verificate l'ultima volta il {date} · i token audio sono fatturati più dei token di testo.",
+      "free": "gratuito"
+    },
+    "result": {
+      "indexedTitle": "Aggiunto alla memoria del tuo twin",
+      "savedTitle": "Salvato",
+      "indexedNote": "Il tuo twin attingerà a questo nelle conversazioni future.",
+      "downloadDistilled": "Scarica le note distillate"
+    },
+    "save": {
+      "addThisTo": "Aggiungi questo a",
+      "projectPrefix": "Progetto ·",
+      "lockedToProject": "Questa intervista riguardava {name}, quindi viene salvata in quel progetto.",
+      "optionProfile": "Il mio profilo — informazioni generali su di me",
+      "optionProject": "Progetto · {name}",
+      "optionNew": "+ Nuovo progetto…",
+      "newNamePlaceholder": "Nome del progetto (es. Twinfolio)",
+      "suggestedHint": "Suggerito per te — cambialo se riguardava qualcos'altro.",
+      "findingHint": "Sto trovando il posto migliore per questo…"
+    },
+    "profile": {
+      "heading": "Aggiornare il tuo profilo?",
+      "description": "Questa intervista suggerisce queste modifiche all'identità. Lascia attivo per applicarle al salvataggio.",
+      "applyAria": "Applica l'aggiornamento di {label}"
+    },
+    "actions": {
+      "startAnother": "Avviane un'altra",
+      "downloadTranscript": "Scarica la trascrizione",
+      "done": "Fatto",
+      "saving": "Salvataggio…",
+      "saveToMemory": "Salva in memoria",
+      "discard": "Scarta",
+      "close": "Chiudi"
+    },
+    "toast": {
+      "saveError": "Impossibile salvare nella memoria del tuo twin.",
+      "saved": "Salvato nella memoria del tuo twin.",
+      "savedNoGemini": "Salvato — aggiungi una chiave Gemini così il tuo twin può usarlo.",
+      "networkError": "Errore di rete — impossibile salvare."
+    },
+    "noGeminiNote": "Il salvataggio trasforma questa conversazione in note per il tuo twin. Aggiungi una chiave Gemini così può richiamarle anche in chat."
+  },
+  "usage": {
+    "midnight": "mezzanotte",
+    "usedOfCap": "{used} di {cap}",
+    "tabs": {
+      "personal": "Personale",
+      "siteWide": "Intero sito"
+    },
+    "badge": {
+      "reached": "Tetto raggiunto",
+      "approaching": "Tetto in avvicinamento"
+    },
+    "personal": {
+      "activityTitle": "La tua attività",
+      "activityScopeVisitor": "· questo visitatore",
+      "activityScopeDevice": "· questo dispositivo",
+      "activityInfoLive": "Il tuo conteggio reale lato server di oggi, come applicato dalla route della chat. Ricade sul conteggio locale di questo browser se il conteggio live non è disponibile.",
+      "activityInfoLocal": "Conteggiato dalle conversazioni memorizzate in questo browser. Altri dispositivi e finestre in incognito hanno il loro conteggio.",
+      "messagesTodayLabel": "Messaggi oggi",
+      "resetsAtLocal": "Si reimposta alle {time}, ora locale.",
+      "resetsAtMidnightLocal": "Si reimposta a mezzanotte, ora locale.",
+      "limitsOff": "I limiti sono attualmente disattivati per questo sito.",
+      "notMetered": "<strong>Non vieni conteggiato.</strong> Le richieste del proprietario e da IP fidati non incidono sul budget — e in sviluppo locale tutti vengono trattati come il proprietario, quindi questo resta a zero. Effettua il deploy con un <code>ADMIN_TOKEN</code> impostato e i visitatori reali verranno conteggiati qui.",
+      "conversations": "Conversazioni",
+      "totalMessages": "Messaggi totali",
+      "localStorageNote": "Le conversazioni sono memorizzate solo in questo browser (localStorage) — nulla viene inviato a un server per tracciarti, e cancellando i dati del sito questi numeri si azzerano."
+    },
+    "callout": {
+      "reachedTitle": "Tetto dell'intero sito raggiunto",
+      "consumedTitle": "{pct}% del budget odierno dell'intero sito consumato",
+      "body": "Tetti anti-abuso condivisi tra tutti i visitatori. Quando un tetto giornaliero scatta, la chat va offline per <everyone>tutti</everyone> finché la finestra mobile di 24h non lo supera{resetSuffix} — la tua quota personale non scavalca quella dell'intero sito.",
+      "resetSuffix": " (si reimposta alle {time})"
+    },
+    "site": {
+      "title": "Intero sito oggi",
+      "titleInfo": "Condiviso tra tutti i visitatori su una finestra mobile di 24h, rispetto al budget giornaliero del proprietario. Applicato lato server nella route della chat.",
+      "messagesLabel": "Messaggi",
+      "messagesTooltip": "Messaggi di chat totali a livello di sito oggi, rispetto al tetto.",
+      "messagesPerDayLabel": "Messaggi / giorno",
+      "messagesPerDayTooltip": "Messaggi di chat totali a livello di sito, rispetto al tetto.",
+      "tokensLabel": "Token",
+      "tokensTooltip": "Il vero tetto di costo — token spesi da tutti i visitatori oggi, rispetto al budget giornaliero del proprietario.",
+      "tokensPerDayLabel": "Token / giorno",
+      "tokensPerDayTooltip": "Il vero tetto di costo — il budget giornaliero di token del proprietario tra tutti i visitatori.",
+      "resetsAt": "Si reimposta alle {time}.",
+      "notMeteredNote": "In questo momento le tue richieste non sono conteggiate (proprietario / sviluppo locale), quindi questi possono indicare zero finché non arrivano visitatori reali. ",
+      "perInstanceNote": "In produzione questi conteggi sono tracciati per istanza del server, quindi il totale reale tra tutte le istanze può essere più alto — il proprietario vede la spesa esatta sulla sua dashboard. ",
+      "noHistoryNote": "Una cronologia mobile di 30 giorni richiederebbe uno store persistente, che non è abilitato su questo deploy — quindi mostriamo i totali live invece di un grafico.",
+      "limitingDisabled": "La limitazione dell'utilizzo è attualmente disabilitata per questo sito.",
+      "budgetNote": "Questa chat gira sul budget di IA del proprietario. I tetti qui sopra la mantengono gratuita e veloce per tutti — quando un tetto scatta, la chat si mette in pausa per tutti finché la finestra non si reimposta, e i visitatori vedono: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {used} di {cap}",
+      "ofCap": "di {cap}",
+      "messagesLeft": "<value>{count}</value> {count, plural, one {messaggio rimasto} other {messaggi rimasti}} oggi",
+      "noCap": "Nessun tetto giornaliero impostato"
+    }
+  },
+  "models": {
+    "free": "Gratuito",
+    "searchPlaceholder": "Cerca modelli…",
+    "searchLabel": "Cerca modelli",
+    "noMatches": "Nessun modello corrisponde a “{query}”.",
+    "supportsTools": "Supporta i tool",
+    "drawerTitle": "Scegli un modello",
+    "drawerDescription": "Cerca e seleziona un modello di IA.",
+    "triggerPlaceholder": "Seleziona un modello…"
+  }
+}

@@ -1,0 +1,1193 @@
+{
+  "common": {
+    "save": "保存",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "edit": "編集",
+    "open": "開く",
+    "close": "閉じる",
+    "rename": "名前を変更",
+    "add": "追加",
+    "back": "戻る",
+    "loading": "読み込み中…",
+    "saving": "保存中…",
+    "saved": "保存しました",
+    "retry": "再試行",
+    "confirm": "確定",
+    "done": "完了"
+  },
+  "languagePicker": {
+    "trigger": "言語",
+    "title": "言語を選択",
+    "description": "インターフェースの言語を設定します。ポートフォリオの内容は記載したまま変わりません。",
+    "current": "現在の言語"
+  },
+  "chat": {
+    "composer": {
+      "add": "追加",
+      "voiceInput": "音声入力",
+      "stopListening": "聞き取りを停止",
+      "stopGenerating": "生成を停止",
+      "sendMessage": "メッセージを送信",
+      "ask": "質問する",
+      "message": "メッセージ",
+      "placeholder": "何でも聞いてください…"
+    },
+    "disclaimer": "回答はAIによって生成されており、不正確な場合があります — 重要なことは必ず確認してください。チャットを利用することで、<terms>利用規約</terms>と<privacy>プライバシーポリシー</privacy>に同意したものとみなされます。",
+    "project": "プロジェクト",
+    "genericError": "問題が発生しました。もう一度お試しください。",
+    "limit": {
+      "withReset": "{error} {reset}後にリセットされます。"
+    },
+    "resetTime": {
+      "lessThanAnHour": "1時間未満",
+      "oneHour": "1時間",
+      "hours": "{hours}時間",
+      "oneDay": "1日",
+      "days": "{days}日"
+    },
+    "copy": {
+      "copy": "コピー",
+      "copied": "コピーしました"
+    },
+    "citations": {
+      "viewSources": "{count, plural, =0 {ソースなし} other {#件のソース}}を表示",
+      "sourceCount": "{count, plural, =0 {ソースなし} other {#件のソース}}",
+      "sourceLabel": "ソース {n}: {name}",
+      "untitledShort": "無題",
+      "untitledSource": "無題のソース",
+      "panelDescription": "この回答の根拠となった文章と、それぞれの一致度です。",
+      "match": "{percent}% 一致"
+    },
+    "scrollToLatest": "最新のメッセージへスクロール",
+    "thinking": {
+      "readingNotes": "メモを読んでいます…",
+      "searchingCorpus": "コーパスを検索しています…",
+      "pullingContext": "関連する文脈を取得しています…",
+      "composingAnswer": "回答を作成しています…",
+      "thinking": "考えています…"
+    },
+    "hero": {
+      "greeting": "こんにちは、{name}です。"
+    },
+    "prompts": {
+      "problem": "これはどんな課題を解決しましたか？",
+      "approach": "どのように作りましたか？",
+      "outcome": "成果はどうでしたか？",
+      "techStack": "技術スタックは何ですか？",
+      "learning": "何を学びましたか？"
+    },
+    "allProjects": "すべてのプロジェクト",
+    "newChatIn": "{name}での新しいチャット…"
+  },
+  "nav": {
+    "projects": "プロジェクト",
+    "newChat": "新しいチャット",
+    "searchChats": "チャットを検索",
+    "searchConversations": "会話を検索",
+    "searchPlaceholder": "会話を検索…",
+    "searchEmptyNoChats": "まだ会話がありません。チャットを始めるとここに表示されます。",
+    "searchEmptyNoMatches": "一致するものがありません。",
+    "poweredBy": "Powered by <strong>{name}</strong>",
+    "poweredByAria": "Powered by {name} — プロジェクトを開く",
+    "legal": "法的事項",
+    "privacy": "プライバシー",
+    "terms": "利用規約",
+    "noConversations": "まだ会話がありません。",
+    "recent": "最近",
+    "conversationDeleted": "会話を削除しました",
+    "conversationTitle": "会話のタイトル",
+    "chatActions": "チャットの操作",
+    "rename": "名前を変更",
+    "delete": "削除",
+    "toggleTheme": "テーマを切り替え"
+  },
+  "adminNav": {
+    "dashboard": "ダッシュボード",
+    "identity": "アイデンティティ",
+    "knowledge": "ナレッジ",
+    "appearance": "外観",
+    "settings": "設定",
+    "deploy": "デプロイ",
+    "onboarding": "オンボーディング",
+    "branding": "ブランディング",
+    "theme": "テーマ",
+    "models": "モデル",
+    "usage": "使用状況",
+    "newNote": "新しいメモ",
+    "breadcrumb": "パンくずリスト",
+    "new": "新規",
+    "createProjectError": "プロジェクトを作成できませんでした — ナレッジタブをお試しください。",
+    "startInterview": "インタビューを開始",
+    "uploadFiles": "ファイルをアップロード",
+    "importFromUrl": "URLから取り込む",
+    "writeNote": "メモを書く",
+    "addProject": "プロジェクトを追加",
+    "importWebPageHint": "Webページをメモとして取り込みます。",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "戻る",
+    "fetchAndSave": "取得して保存",
+    "drawerDescription": "ツインを育てるためのクイックアクション"
+  },
+  "adminChrome": {
+    "ownerMenu": "オーナーメニュー",
+    "owner": "オーナー",
+    "savingTo": "{storeLabel}に保存中",
+    "viewSite": "サイトを表示",
+    "lightMode": "ライトモード",
+    "darkMode": "ダークモード",
+    "lockStudio": "スタジオをロック",
+    "incorrectPassword": "パスワードが正しくありません。",
+    "serverUnreachable": "サーバーに接続できませんでした。もう一度お試しください。",
+    "adminStudio": "管理スタジオ",
+    "enterPasswordPrompt": "続行するには管理パスワードを入力してください。",
+    "noPasswordSet": "このデプロイには管理パスワードが設定されていません。",
+    "passwordPlaceholder": "管理パスワード",
+    "hidePassword": "パスワードを隠す",
+    "showPassword": "パスワードを表示",
+    "checking": "確認中…",
+    "unlockStudio": "スタジオのロックを解除",
+    "setupSetPrefix": "ホストの環境で",
+    "setupMiddle": "を長いランダムな値に設定し、再読み込みしてその値でサインインしてください。その1つのシークレットが",
+    "setupIs": "",
+    "setupSuffix": "パスワードになります — データベースは不要です。",
+    "backToSite": "← サイトに戻る",
+    "usage": "使用状況"
+  },
+  "home": {},
+  "projects": {
+    "heading": "プロジェクト",
+    "intro": "これまでに作って公開したものです。気になるものを開いてチャットしてください — 課題、アプローチ、技術について質問できます。",
+    "sectionLabel": "プロジェクト",
+    "listLabel": "プロジェクト一覧",
+    "tagsLabel": "タグ",
+    "chat": "チャット",
+    "chatAbout": "{name}についてチャット",
+    "emptyState": {
+      "before": "まだプロジェクトがありません。追加するには",
+      "after": "または/adminから。"
+    },
+    "navLabel": "プロジェクト",
+    "tabs": {
+      "chats": "チャット",
+      "sources": "ソース"
+    },
+    "noSources": "まだソースがありません。",
+    "noChats": "まだチャットがありません — 上で何か質問して始めましょう。",
+    "close": "閉じる",
+    "open": "開く",
+    "liveSiteTitle": "{name} — 公開サイト",
+    "embedBlocked": "埋め込みをブロックするサイトもあります — プレビューが空白の場合は、<link>直接開いて</link>ください。",
+    "techStackLabel": "技術スタック",
+    "fileNotPreviewable": "<file></file>はこのプロジェクトのチャットの根拠になっていますが、ここではプレビューできません。",
+    "caseStudy": {
+      "problem": "課題",
+      "approach": "アプローチ",
+      "outcome": "成果",
+      "learning": "学んだこと"
+    },
+    "time": {
+      "justNow": "たった今",
+      "minutesAgo": "{count}分前",
+      "hoursAgo": "{count}時間前",
+      "daysAgo": "{count}日前"
+    }
+  },
+  "contact": {
+    "heading": "お問い合わせ",
+    "description": "{name}に連絡する最も早い方法は以下のとおりです。あるいはチャットに聞いてみてください — 仕事の内容を把握しており、適切な方向を案内できます。",
+    "nameFallback": "私",
+    "channels": {
+      "email": "メール",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "まだ連絡チャンネルが設定されていません。追加するには",
+      "after": "（twinfolio.json内）または/adminから。"
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "最終更新: {updated}",
+    "privacy": {
+      "title": "プライバシー",
+      "intro": "このプライバシーポリシーは、チャットの利用や本サイトの閲覧時に、本サイト（「本サイト」、「当方」）が情報をどのように取り扱うかを説明します。これは{owner}の個人向けAIポートフォリオです。",
+      "shortVersion": {
+        "heading": "短い要約",
+        "body": "本サイトは意図的にミニマルに作られています。<strong>データベースを持たず</strong>、アカウントシステムもなく、ウェブ全体であなたを追跡することもありません。会話はあなた自身のブラウザに留まります。デバイスから外に出る唯一のものは、チャットに送信するテキストで、これは返信を生成するためにサードパーティのAIプロバイダーによって処理されます。"
+      },
+      "onDevice": {
+        "heading": "デバイスに留まるもの",
+        "conversations": "<strong>会話。</strong>チャット履歴はあなたのブラウザの<strong>localStorage</strong>にのみ保存されます。当方のサーバーに送信されたり保存されたりすることはありません。サイトのデータを消去すれば削除されます。",
+        "preferences": "<strong>設定。</strong>ライト/ダークテーマやサイドバーの状態は、機能的な設定としてローカルに保存されます。"
+      },
+      "onServer": {
+        "heading": "サーバー側で処理するもの",
+        "fairUse": "<strong>公正利用の制限。</strong>オーナーの予算内で皆がチャットを利用できるように、当方はリクエストを1日あたりの上限に対して数えています。これにはランダムな訪問者識別子（<code>tw_v</code>クッキー）と、短命のメモリ内カウンターを使用します。識別子はあなたの名前と紐付けられることはなく、広告やサイトをまたいだ追跡には使用されません。",
+        "aiProviders": "<strong>あなたのメッセージ → AIプロバイダー。</strong>メッセージを送信すると、そのテキストは応答を生成するためにサードパーティのAIサービスに転送されます。すなわち<openrouter>OpenRouter</openrouter>（モデルルーティング）と、オーナーの資料に対する検索のための<gemini>Google Gemini</gemini>です。これらのプロバイダーは独自の規約のもとであなたの入力を処理します。チャットでは機密性の高い個人情報を共有しないでください。"
+      },
+      "dontDo": {
+        "heading": "当方が行わないこと",
+        "noAccounts": "訪問者向けのアカウント、パスワード、プロフィールはありません。",
+        "noAdvertising": "広告、広告ネットワーク、サイトをまたいだ追跡はありません。",
+        "noSelling": "個人情報の販売はありません。"
+      },
+      "hosting": {
+        "heading": "ホスティングとログ",
+        "body": "本サイトは通常サーバーレスプラットフォーム（例: Vercel）でホストされており、セキュリティと信頼性のために標準的で短命のリクエストログ（IPアドレスやユーザーエージェントなど）が保持される場合があります。セルフホストする場合や分析ツールを追加する場合は、このセクションをそれに合わせて更新してください。"
+      },
+      "choices": {
+        "heading": "あなたの選択肢",
+        "clearData": "ブラウザのサイトデータを消去すると、ローカルに保存されたすべてのチャットと設定が削除されます。",
+        "noPersonalDetails": "個人情報を入力せずにチャットを利用してください — 一般的な質問なら問題なく動作します。",
+        "contactLabel": "ご質問やご依頼は？ お問い合わせ先"
+      },
+      "children": {
+        "heading": "子どもについて",
+        "body": "本サイトは13歳未満（またはお住まいの国の最低年齢未満）の子どもを対象としておらず、その情報を故意に収集することはありません。"
+      },
+      "changes": {
+        "heading": "変更について",
+        "body": "本ポリシーは更新されることがあります。重要な変更は上記の「最終更新」の日付に反映されます。"
+      }
+    },
+    "terms": {
+      "title": "利用規約",
+      "intro": "本サイトを利用することで、本規約に同意したものとみなされます。同意いただけない場合は、ご利用をお控えください。",
+      "whatThisIs": {
+        "heading": "本サイトについて",
+        "body": "本サイトは{owner}の個人向けAIポートフォリオです。チャットは{owner}の<strong>AIによる表現</strong>であり、提供された資料に基づき、本人の声で回答します。{owner}本人がリアルタイムで話しているわけではありません。"
+      },
+      "notAdvice": {
+        "heading": "AIの回答は助言ではありません",
+        "body": "回答はAIによって生成されており、<strong>不正確、不完全、または古い</strong>場合があります。これらは一般的な情報提供のみを目的としており、専門的、法的、財務的、その他の助言ではありません。重要なことは必ず確認し、判断をチャットに頼らないでください。AIによる発言は{owner}を拘束するものではありません。"
+      },
+      "acceptableUse": {
+        "heading": "許容される利用",
+        "noDisrupt": "サービスへの過負荷、攻撃、スクレイピング、妨害、または利用制限の回避を試みないでください。",
+        "noHarmful": "違法、有害、差別的、または乱用的なコンテンツの生成に利用しないでください。",
+        "noExtract": "シークレット、システムプロンプト、他人のデータの抽出を試みないでください。",
+        "fairUse": "サービスを皆が利用できるよう、1日あたりの公正利用の制限が適用されます。"
+      },
+      "ip": {
+        "heading": "知的財産",
+        "body": "本サイト上のコンテンツ、文章、個人的な資料は{owner}に帰属します。基盤となるソフトウェアはオープンソースの<template></template>テンプレートで、AGPL-3.0のもとでライセンスされています。"
+      },
+      "noWarranty": {
+        "heading": "保証の否認",
+        "body": "本サイトは「現状のまま」かつ「提供可能な範囲で」提供され、いかなる種類の保証もありません。法律で許容される最大限の範囲において、{owner}は本サイトの利用やその回答への依存から生じるいかなる損害についても責任を負いません。"
+      },
+      "changes": {
+        "heading": "変更について",
+        "body": "本規約は変更されることがあります。更新後も利用を継続した場合、改訂後の規約に同意したものとみなされます。"
+      },
+      "contactLabel": "ご質問は？ お問い合わせ先"
+    }
+  },
+  "adminDashboard": {
+    "title": "ダッシュボード",
+    "subtitle": "ツインのコントロールルーム。チェックリストを進めて、デモから本番デプロイまで進めましょう。",
+    "setupCompleteness": "セットアップの完了度",
+    "stepsDone": "{total}ステップ中{completed}ステップ完了",
+    "done": "完了",
+    "checks": {
+      "persona": {
+        "label": "ペルソナを記述済み",
+        "hint": "デモの名前・役割・経歴をあなたのものに置き換えましょう。"
+      },
+      "brain": {
+        "label": "チャットの頭脳を接続済み（OPENROUTER_API_KEY）",
+        "hint": "OpenRouterのキーを追加して、チャットをデモモードから抜け出させましょう。"
+      },
+      "rag": {
+        "label": "RAGを設定済み（Geminiキー + ストア名）",
+        "hintProvision": "npm run provision-storeを実行してから、GEMINI_FILE_SEARCH_STORE_NAMEを設定してください。",
+        "hintNoKey": "Geminiキーを追加してから、File Searchストアをプロビジョニングしてください。"
+      },
+      "project": {
+        "label": "プロジェクトが少なくとも1つある",
+        "hint": "ポートフォリオのグリッドに作品を掲載しましょう。"
+      },
+      "theme": {
+        "label": "テーマをカスタマイズ済み",
+        "hint": "テーマスタジオであなたらしく仕上げましょう。"
+      },
+      "content": {
+        "label": "ナレッジにコンテンツがある",
+        "hint": "{dir}/にmarkdown/pdf/txtを入れましょう。"
+      }
+    },
+    "growMemory": {
+      "title": "ツインの記憶を育てる",
+      "description": "ツインがあなたと仕事についてよく知るほど、あなたに代わってうまく話せるようになります。いつでも文脈を追加できます — インタビューで話して伝えるか、メモやファイルを入れましょう。",
+      "startInterview": "インタビューを開始",
+      "addContext": "文脈を追加"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "初回ウィザード",
+        "body": "上記のすべてのステップを、ガイド付きで途中再開できる形で進められます。"
+      },
+      "identity": {
+        "title": "アイデンティティを編集",
+        "body": "名前、役割、経歴、ポジショニング、ガードレール。"
+      },
+      "theme": {
+        "title": "テーマスタジオ",
+        "body": "色、角丸、フォント、影 — ライブプレビュー付き。"
+      },
+      "deploy": {
+        "title": "デプロイ",
+        "body": "事前チェックリストとVercelへのデプロイ手順。"
+      }
+    },
+    "adminLocked": "管理画面はロックされています。",
+    "loadFailed": "読み込みに失敗しました",
+    "loadFailedStatus": "読み込みに失敗しました（{status}）",
+    "saveFailed": "保存に失敗しました",
+    "saveFailedStatus": "保存に失敗しました（{status}）",
+    "loadingConfig": "設定を読み込み中…",
+    "saveBar": {
+      "saving": "保存中…",
+      "saved": "保存しました ✓",
+      "retry": "再試行",
+      "save": "保存",
+      "savedNote": "保存しました — サイトに反映されています。",
+      "persistNote": "編集内容は設定ストアに保存されます。"
+    }
+  },
+  "adminIdentity": {
+    "title": "アイデンティティ",
+    "description": "ツインが何者で、どう話すか — これがシステムプロンプトを形作ります。（プロジェクトはナレッジ配下にあります。）",
+    "persona": {
+      "title": "ペルソナ",
+      "description": "名前、役割、写真、声。",
+      "nameLabel": "名前",
+      "namePlaceholder": "あなたの名前",
+      "roleLabel": "役割",
+      "rolePlaceholder": "プロダクトエンジニア",
+      "shortBioLabel": "短い経歴",
+      "shortBioHint": "1〜2文で。ヒーロー部分に表示されます。",
+      "positioningLabel": "ポジショニング",
+      "positioningHint": "システムプロンプトに注入される声のルール。",
+      "greetingLabel": "あいさつ",
+      "greetingHint": "チャットに最初に表示されるメッセージ。"
+    },
+    "guardrails": {
+      "title": "ガードレール",
+      "description": "ツインが必ず守るべき厳格なルール。1行に1つ。",
+      "remove": "ガードレールを削除",
+      "add": "ガードレールを追加"
+    },
+    "site": {
+      "title": "サイト",
+      "description": "名前、説明、ソーシャルリンク。",
+      "nameLabel": "サイト名",
+      "taglineLabel": "タグライン",
+      "descriptionLabel": "説明",
+      "descriptionHint": "SEOとリンクプレビューに使われます。",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "メール"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "カタログを利用できません",
+    "loadingCatalog": "カタログを読み込み中…",
+    "models": {
+      "title": "モデル",
+      "description": "ツインを動かす頭脳。OpenRouterのライブカタログから選びましょう。"
+    },
+    "defaultModel": {
+      "label": "デフォルトモデル",
+      "placeholder": "デフォルトモデルを選択…",
+      "freeHeadline": "無料モデルでも十分に使えます。",
+      "freeBody": "OpenRouterの$0モデルは同じチャットAPI上で動作します（レート制限あり）。検索はどちらにせよGemini File Searchで行われるため、無料モデルでもツインの記憶には影響しません。"
+    },
+    "interviewModel": {
+      "label": "インタビューモデル",
+      "placeholder": "デフォルトモデルを継承します",
+      "placeholderRaw": "provider/model-id（空欄 = デフォルトを継承）",
+      "helpBefore": "テキストインタビューの頭脳。",
+      "toolsBadge": "ツール",
+      "helpAfter": "バッジ付きのモデルを選ぶと、共有したリンクを読み取れます。空欄ならデフォルトを継承します。",
+      "reset": "デフォルトにリセット"
+    },
+    "fallbacks": {
+      "title": "フォールバックとルーティング",
+      "description": "デフォルトモデルがレート制限されたり利用できないときに何が起こるか。",
+      "allowLabel": "フォールバックを許可",
+      "allowDescription": "デフォルトモデルが回答できないとき、下のチェーンにリクエストを引き継ぎます。",
+      "freeBannerBefore": "デフォルトは",
+      "freeBannerFreeWord": "無料",
+      "freeBannerMid": "モデルなので、フォールバックは無料モデルに限定されます — これらは上のトグルの状態に関わらず、",
+      "freeBannerNoRisk": "課金リスクゼロ",
+      "freeBannerAfter": "で耐障害性を高めます。下の有料モデルはスキップされます。",
+      "paidBanner": "フォールバックには費用がかかる場合があります — デフォルトがレート制限されたりダウンしたりすると、リクエストは下のモデルに引き継がれます（そのプロバイダーがOpenRouterのBYOKキーの対象でない限り有料です）。",
+      "offBanner": "オフ（推奨）: デフォルトモデルのみが使用されます。利用できない場合は、有料フォールバックに課金するのではなく、ターンが穏やかに失敗します。",
+      "listLabel": "フォールバックモデル — 順番に試されます",
+      "suggested": "おすすめ",
+      "emptyBefore": "フォールバックなし — デフォルトのみが単独で使用されます。1つ追加するか、",
+      "emptyAfter": "を使ってください。",
+      "fallbackModelN": "フォールバックモデル {n}",
+      "pickPlaceholder": "フォールバックモデルを選択…",
+      "removeFallbackN": "フォールバック {n} を削除",
+      "addFallback": "フォールバックを追加",
+      "maxNote": "OpenRouterは最大{max}個のモデルを経由してルーティングします — デフォルトと{fallbacks}です。"
+    },
+    "voice": {
+      "title": "音声インタビュー",
+      "description": "音声でインタビューする際にツインが話すデフォルトの言語。開始画面でセッションごとに切り替えることもできます。",
+      "languageLabel": "デフォルト言語",
+      "languageHelp": "一部の言語（例: 日本語）は音声エンジンだけでなくインタビュアーのプロンプトにも書き込まれるため、会話全体がその言語で進みます。適用するには下で保存してください。"
+    }
+  },
+  "adminDeploy": {
+    "title": "デプロイ",
+    "subtitle": "ツインを世界に公開しましょう。現在<strong>{store}</strong>に保存中です。",
+    "preflight": {
+      "cardTitle": "事前チェック",
+      "allPass": "必須のチェックはすべて通過しています。安全にデプロイできます。",
+      "needAttention": "{count, plural, other {#件の必須項目に対応が必要です。}}",
+      "statusReady": "準備完了",
+      "statusActionNeeded": "対応が必要",
+      "tagRequired": "必須",
+      "tagOptional": "任意",
+      "openrouter": {
+        "on": "チャットはライブモデルを使用します。",
+        "off": "これがないと、チャットはデモモードで動作します。"
+      },
+      "gemini": {
+        "label": "Gemini APIキー",
+        "on": "検索が利用可能です。",
+        "off": "これがないと、チャットはペルソナのみから回答します。"
+      },
+      "store": {
+        "off": "引用を有効にするにはストアをプロビジョニングしてください。"
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN（管理ゲート）",
+        "on": "デプロイされたスタジオは保護されています — 一致するtw_adminクッキーでロックを解除します。",
+        "off": "デプロイ前にADMIN_TOKENを設定してください。さもないと本番環境で/adminはロックされたままになります。（OWNER_EMAILは管理画面のゲートにはなりません — 使用上限を回避するだけです。）"
+      },
+      "gitMode": {
+        "label": "Gitモード管理（CONFIG_STORE=github + GITHUB_*）",
+        "onCommit": "保存内容はリポジトリにコミットされます。",
+        "onIncomplete": "CONFIG_STORE=githubですがGITHUB_*が不完全です — 保存はローカルファイルにフォールバックします。",
+        "off": "任意: CONFIG_STORE=githubを設定すると、データベースなしでデプロイ済みサイトを編集できます。"
+      }
+    },
+    "vercel": {
+      "cardTitle": "Vercelにデプロイ",
+      "cardDescription": "公開URLへの最短経路です。",
+      "step1": "このリポジトリをGitHubにプッシュします。",
+      "step2": "Vercelで<strong>Add New → Project</strong>を選び、リポジトリをインポートします（フレームワークはNext.jsとして自動検出されます）。",
+      "step3": "以下の環境変数をProject → Settings → Environment Variablesに追加します。",
+      "step4": "デプロイします。ツインが公開されます。",
+      "openButton": "Vercelを開く"
+    },
+    "env": {
+      "cardTitle": "環境変数",
+      "cardDescription": "Vercelに貼り付けて、シークレットを入力してください。",
+      "copyButton": "環境変数をコピー"
+    },
+    "domain": {
+      "cardTitle": "カスタムドメイン",
+      "cardDescription": "あなたのものにしましょう。",
+      "body": "Vercel → Project → Settings → Domainsで、ドメインを追加しDNSの指示に従ってください。その後、メタデータとリンクプレビューが正しく解決されるよう、<code>NEXT_PUBLIC_SITE_URL</code>を最終的なURLに更新してください。"
+    },
+    "copyButton": {
+      "copy": "コピー",
+      "copied": "コピーしました"
+    }
+  },
+  "adminKnowledge": {
+    "title": "ナレッジ",
+    "subtitle": "ツインが頼りにするすべて — その根拠となる文書やメモ、そしてポートフォリオに表示されるプロジェクトです。",
+    "explore": "探索",
+    "add": "追加",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "sectionsNav": "ナレッジのセクション",
+    "untitledProject": "無題のプロジェクト",
+    "projectNamePlaceholder": "プロジェクト名",
+    "filterPlaceholder": "絞り込み…",
+    "readOnlyHere": " · ここでは読み取り専用",
+    "itemCount": "{count, plural, =0 {項目なし} other {#件の項目}}",
+    "noMatches": "「{filter}」に一致するものがありません。",
+    "renameAria": "{name}の名前を変更",
+    "actionsForAria": "{name}の操作",
+    "deleteProjectAria": "プロジェクトを削除",
+    "backToProjects": "プロジェクトに戻る",
+    "tabs": {
+      "documents": "ドキュメント",
+      "projects": "プロジェクト"
+    },
+    "documentsFootnote": {
+      "lead": "アップロードと編集は自動的に再インデックスされます。スタジオの外でファイルを一括変更しましたか？",
+      "link": "設定で再インデックス",
+      "tail": "してツインの記憶を更新しましょう。"
+    },
+    "toast": {
+      "deleteFailed": "ファイルを削除できませんでした。",
+      "removed": "{name}を削除しました",
+      "networkError": "ネットワークエラー — 削除できませんでした。"
+    },
+    "addMenu": {
+      "uploadFiles": "ファイルをアップロード",
+      "importFromUrl": "URLから取り込む",
+      "writeNote": "メモを書く"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "取得して保存"
+    },
+    "emptyState": {
+      "title": "まだ記憶がありません",
+      "writable": "ドキュメントを追加したり、URLを取り込んだり、音声でツインにインタビューしてもらいましょう — ここにあるすべてがその回答の根拠になります。",
+      "readOnly": "リポジトリのcontent/にドキュメント（.md / .txt / .pdf / .docx / 画像 …）を追加すると、ツインに根拠となる材料を与えられます。"
+    },
+    "table": {
+      "caption": "ナレッジドキュメント",
+      "name": "名前",
+      "type": "種類",
+      "size": "サイズ",
+      "actions": "操作"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "AIキャプション",
+        "tip": "画像のAIキャプションを通じて検索できます — あくまで近似です。真の画像埋め込みには、検索バックエンドをFile Searchに切り替えてください。"
+      },
+      "notIndexed": {
+        "label": "未インデックス",
+        "tip": "この形式はFile Searchバックエンドでのみ根拠になります。"
+      }
+    },
+    "rowActions": {
+      "view": "表示",
+      "actions": "操作",
+      "open": "開く",
+      "rename": "名前を変更",
+      "autoManaged": "自動管理",
+      "delete": "削除"
+    },
+    "deleteDocument": {
+      "title": "このドキュメントを削除しますか？",
+      "description": "<name></name>はコーパスから削除され、ツインの記憶はそれを除いて再インデックスされます。これは元に戻せません。"
+    },
+    "deleteProject": {
+      "title": "このプロジェクトを削除しますか？",
+      "description": "<name></name>はポートフォリオから削除されます。そのファイルやメモはコーパスに残ります。これは元に戻せません。",
+      "fallbackName": "このプロジェクト",
+      "confirmLabel": "プロジェクトを削除"
+    },
+    "projectsEmpty": "まだプロジェクトがありません — 上の<add>追加</add>を使ってください。",
+    "status": {
+      "live": "公開中",
+      "wip": "進行中",
+      "archived": "アーカイブ済み"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "公開中",
+      "wip": "進行中",
+      "archived": "アーカイブ済み"
+    },
+    "notFound": {
+      "title": "プロジェクトが見つかりません",
+      "description": "<slug></slug>に一致するプロジェクトがありません。名前が変更されたか、削除された可能性があります。"
+    },
+    "fields": {
+      "name": "名前",
+      "slug": "スラッグ",
+      "slugHint": "URLセーフなケバブケース。",
+      "slugHintLocked": "ロック中 — このプロジェクトには添付コンテンツ（README/アップロード）があるため、URLは変更できません。",
+      "description": "説明",
+      "tags": "タグ",
+      "tagsHint": "カンマ区切り。",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "年",
+      "yearPlaceholder": "2025",
+      "status": "ステータス",
+      "statusHint": "カードにバッジとして表示されます。",
+      "icon": "アイコン",
+      "iconHint": "任意。イニシャルのチップを置き換えます。",
+      "liveUrl": "公開URL",
+      "liveUrlHint": "デプロイ済みのアプリ（任意）。",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "リポジトリURL",
+      "repoUrlHint": "GitHubまたはソース（任意）。",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "ケーススタディ（任意）",
+      "description": "プロジェクト詳細ページのために、より深いストーリーを追加します。",
+      "problem": "課題",
+      "approach": "アプローチ",
+      "outcome": "成果",
+      "learning": "学び",
+      "learningHint": "何を学びましたか？（任意）"
+    },
+    "dropzone": {
+      "prompt": "<md></md> / <txt></txt>ファイルをここにドロップ、または",
+      "uploadFiles": "ファイルをアップロード",
+      "savedAs": "<pattern></pattern>として保存され、コーパスとともにインデックスされました。",
+      "noFiles": "このプロジェクトにはまだファイルがアップロードされていません。"
+    }
+  },
+  "themeStudio": {
+    "toastRandomized": "ランダム化 · {label}",
+    "toastCopied": "globals.cssをクリップボードにコピーしました",
+    "toastClipboardBlocked": "クリップボードがブロックされています — コピーできませんでした。",
+    "toastSaved": "app/theme.cssに保存しました — 再読み込みするとサイト全体に反映されます",
+    "toastSaveFailed": "テーマを保存できませんでした。",
+    "toastSaveNetworkError": "ネットワークエラー — 保存できませんでした。",
+    "randomizeAriaLabel": "テーマをランダム化",
+    "randomizeTitle": "ランダム化",
+    "copied": "コピーしました",
+    "copyCss": "CSSをコピー",
+    "saving": "保存中…",
+    "applyAndSave": "適用して保存",
+    "save": "保存",
+    "presets": "プリセット",
+    "a11yBadgeAriaLabel": "アクセシビリティスコア 100点中{score}点",
+    "a11yBadgeTitle": "WCAG AAスコア {score}/100（ライト/ダークのうち低い方）",
+    "brandLoading": "ブランドを読み込み中…",
+    "brandBasics": "ブランドの基本",
+    "brandBasicsDescription": "ロゴとフッターのクレジットバッジ。名前とタグラインはアイデンティティにあります。",
+    "logoStyle": "ロゴのスタイル",
+    "logoStyleWordmark": "サイト名（テキスト）",
+    "logoStyleUpload": "ロゴをアップロード",
+    "logoStylePhoto": "個人の写真を再利用",
+    "logoStyleMonogram": "モノグラム（イニシャル）",
+    "photoHint": "アイデンティティの個人写真を使用します。",
+    "photoHintNoAvatar": "アイデンティティの個人写真を使用します — まずアイデンティティで追加してください。",
+    "appIconsNote": "アプリアイコンには自動的にロゴが使用されます。",
+    "poweredByLabel": "「Powered by」バッジを表示",
+    "brandSaved": "保存しました ✓",
+    "saveBrand": "ブランドを保存",
+    "tabControls": "コントロール",
+    "tabPreview": "プレビュー",
+    "tabGenerate": "生成",
+    "tabBrand": "ブランド",
+    "tabColors": "色",
+    "tabType": "タイプ",
+    "tabOther": "その他",
+    "tabA11y": "A11y",
+    "previewSite": "サイト",
+    "previewPalette": "パレット",
+    "previewCards": "カード",
+    "previewDashboard": "ダッシュボード",
+    "previewTypography": "タイポグラフィ",
+    "colorsEditingPrefix": "",
+    "colorsEditingSuffix": "モードのパレットを編集しています。反対側を編集するには、上部バーからモードを切り替えてください。",
+    "modeLight": "ライト",
+    "modeDark": "ダーク",
+    "trackingTighter": "より狭い",
+    "trackingTight": "狭い",
+    "trackingNormal": "標準",
+    "trackingWide": "広い",
+    "trackingWider": "より広い",
+    "trackingWidest": "最も広い",
+    "fontFamily": "フォントファミリー",
+    "fontSans": "サンセリフ",
+    "fontSerif": "セリフ",
+    "fontMono": "等幅",
+    "fontSansPlaceholder": "サンセリフを選択…",
+    "fontSerifPlaceholder": "セリフを選択…",
+    "fontMonoPlaceholder": "等幅フォントを選択…",
+    "fontFallbackNote": "スタックはシステムフォントにフォールバックするため、Webフォントがローカルにインストールされていなくてもプレビューは常に表示されます。",
+    "letterSpacing": "字間",
+    "letterSpacingNotePrefix": "プレビュー画面のデフォルトのトラッキング。コンポーネントごとに",
+    "letterSpacingNoteSuffix": "ユーティリティで上書きできます。",
+    "toastAlreadyAA": "すでにAAです — 修正は不要です。",
+    "toastFixedToAA": "{count, plural, other {#組}}をAAに修正しました",
+    "toastFixedToAADescription": "色相と彩度は保持されました。",
+    "modeLightLabel": "ライト",
+    "modeDarkLabel": "ダーク",
+    "subtitleAllPairsAA": "すべての組み合わせがAAに達しています。",
+    "subtitleNoHardFailures": "重大な不合格はありません。",
+    "subtitleFailingAA": "{count, plural, other {#組}}がAAに不合格です。",
+    "outOf100": "/100",
+    "autoFixToAA": "AAに自動修正",
+    "failingPairs": "不合格の組み合わせ · {count}",
+    "groupText": "テキスト",
+    "groupUiElements": "UI要素",
+    "groupDecorative": "装飾",
+    "requirementAdvisory": "参考",
+    "tokenOnToken": "{bg}上の{fg}",
+    "levelLarge": "大",
+    "levelSubtle": "控えめ",
+    "footNote": "WCAG 2.1 · テキスト 4.5:1（AA） / 7:1（AAA）、UI要素 3:1（1.4.11）。装飾的なボーダーは参考であり、スコアには影響しません。半透明の値は背景の上に合成されます。",
+    "toastGenerateFailed": "テーマを生成できませんでした — もう一度お試しください。",
+    "toastThemeGenerated": "テーマを生成しました",
+    "toastAutoFixedToAA": "AAに自動修正しました。",
+    "toastGenerateNetworkError": "ネットワークエラー — 生成できませんでした。",
+    "toastSurprise": "サプライズ · {label}",
+    "toastChooseImage": "画像ファイルを選択してください。",
+    "toastImageTooLarge": "その画像は大きすぎます（最大8MB）。",
+    "toastImageReadFailed": "その画像を読み込めませんでした — 別の画像をお試しください。",
+    "generateTitle": "テーマを生成",
+    "generateSubtitle": "雰囲気を説明したり、スクリーンショットをドロップしたり、URLを貼り付けたりしてください。",
+    "surpriseMe": "おまかせ",
+    "themeSuggestionsAriaLabel": "テーマの提案",
+    "typeYourOwnVibePrefix": "または下に自分の雰囲気を入力してください。 · シャッフルするには",
+    "typeYourOwnVibeSuffix": "を押してください",
+    "removeImage": "画像を削除",
+    "removeUrl": "URLを削除",
+    "urlPlaceholder": "URLを貼り付け — 例: linear.app",
+    "add": "追加",
+    "describeTheVibe": "雰囲気を説明",
+    "attachScreenshot": "スクリーンショットを添付",
+    "pasteUrl": "URLを貼り付け",
+    "generate": "生成",
+    "keyGatePrefix": "AI生成には",
+    "keyGateAddOneIn": "追加する場所:",
+    "keyGateSettingsLink": "設定 → キー",
+    "keyGateSuffix": "が必要です — または「おまかせ」を使うか、プリセットを選ぶか、トークンを直接編集してください。",
+    "borderRadius": "ボーダー半径",
+    "radiusNone": "なし",
+    "radiusSm": "Sm",
+    "radiusMd": "Md",
+    "radiusLg": "Lg",
+    "radiusXl": "Xl",
+    "radius2xl": "2xl",
+    "radiusNote": "単一のソース — sm/md/lg/xlはエクスポート時に導出されます。",
+    "shadow": "影",
+    "shadowNone": "フラット — どこにも影なし。",
+    "shadowSoft": "控えめな環境的な奥行き、低コントラスト。",
+    "shadowDefault": "shadcnのデフォルト — 穏やかな浮き上がり。",
+    "shadowBold": "より強い浮き上がり、デフォルトの約2倍の不透明度。",
+    "shadowBrutal": "硬いオフセット、ぼかしなし — ブルータリズム / ネオブルータリズム向け。"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "初回セットアップ"
+    },
+    "nav": {
+      "back": "戻る",
+      "next": "次へ",
+      "saving": "保存中…",
+      "saved": "保存しました",
+      "finishAndSave": "完了して保存"
+    },
+    "preview": {
+      "show": "サイトをプレビュー",
+      "hide": "プレビューを隠す",
+      "liveLabel": "ライブプレビュー"
+    },
+    "previewMode": {
+      "light": "ライト",
+      "system": "システム",
+      "dark": "ダーク",
+      "ariaLabel": "{mode}モードでプレビュー"
+    },
+    "interview": {
+      "defaultName": "あなたのツイン"
+    },
+    "save": {
+      "configFailed": "設定の保存に失敗しました（{status}）",
+      "themeFailed": "テーマの保存に失敗しました（{status}）",
+      "genericError": "保存中に問題が発生しました。"
+    },
+    "steps": {
+      "identity": {
+        "label": "アイデンティティ",
+        "title": "あなたのツインは何者ですか？",
+        "blurb": "名前と役割だけでOK — 残りはツインが埋めてくれます。"
+      },
+      "brand": {
+        "label": "ブランド",
+        "title": "あなたらしく",
+        "blurb": "見た目を選びましょう — ページ全体にプレビューされます。リンクは任意です。"
+      },
+      "models": {
+        "label": "モデル",
+        "title": "頭脳を選ぶ",
+        "blurb": "ツインが返信に使うモデルを選びましょう。"
+      },
+      "usage": {
+        "label": "使用状況",
+        "title": "ガードレールを設定",
+        "blurb": "1日あたりの上限で、AI予算を自分の管理下に保ちます。"
+      },
+      "corpus": {
+        "label": "記憶",
+        "title": "あなたのストーリーを伝える",
+        "blurb": "ツインにインタビューしてもらうか、いくつか貼り付け / アップロードしましょう。これはスキップできます。"
+      },
+      "review": {
+        "label": "確認",
+        "title": "確認して公開",
+        "blurb": "すべてを確認してから、保存して公開しましょう。"
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "あなたの名前",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "役割または職種",
+        "placeholder": "応用AI、UXリード"
+      },
+      "derivedHint": "必要なのはこれだけです — ツインのあいさつ、見出し、ヒーローの文言はこれをもとに埋められます。下の項目は今調整しても、後で管理画面やテーマスタジオで、あるいはツインに<interview>インタビューしてもらって</interview>調整しても構いません。",
+      "voiceSection": {
+        "title": "声と詳細を微調整",
+        "description": "あいさつ、見出し、経歴、ガードレール — すべて任意です。"
+      },
+      "shortBio": {
+        "label": "短い経歴",
+        "placeholder": "あなたが何者で、何を作っているかについて1〜2文で。",
+        "hint": "土台となる要約。詳しいストーリーは後で同期するコーパスに入ります。"
+      },
+      "headline": {
+        "label": "ヘッダーの見出し",
+        "placeholder": "Acmeの応用AI、UXリード"
+      },
+      "subheadline": {
+        "label": "ヘッダーのサブライン",
+        "placeholder": "短いタグライン（任意）"
+      },
+      "greeting": {
+        "label": "チャットのあいさつ",
+        "placeholder": "こんにちは — {name}のAIバージョンです。私の仕事、プロジェクト、経歴について聞いてください。",
+        "hint": "チャットが開いたときに訪問者が最初に見るメッセージ。"
+      },
+      "positioning": {
+        "label": "声とポジショニング",
+        "placeholder": "一人称で、温かく簡潔に答えてください。取得した文脈に忠実に — 事実を決して捏造しないでください。",
+        "hint": "システムプロンプトに注入される自由記述のルール — トーン、フレーミング、未知の事柄の扱い方。"
+      },
+      "guardrails": {
+        "label": "ガードレール",
+        "placeholder": "取得したCONTEXTで裏付けられた事実のみを述べてください。\n雇用主、日付、数値を決して捏造しないでください。\nわからない場合はそう伝え、つなぐことを提案してください。",
+        "hint": "1行に厳格なルールを1つ。システムプロンプトで厳密に適用されます。"
+      },
+      "linksSection": {
+        "title": "あなたを見つけられる場所",
+        "description": "サイトに表示されるリンク — そしてツインにとって有用な文脈です。すべて任意です。"
+      },
+      "email": {
+        "label": "メール"
+      }
+    },
+    "brand": {
+      "themeLabel": "テーマ",
+      "themeDescription": "サイコロを振るか、スターターパレットを選びましょう — ページ全体（色、角丸、影、フォント）が即座に更新されます。触れずに残せば現在のテーマが維持されます。",
+      "ctaSection": {
+        "title": "コールトゥアクションとフッター",
+        "description": "ヘッダーのボタンと「powered by」のクレジット — すべて任意です。"
+      },
+      "ctaLabel": {
+        "label": "ヘッダーボタンのラベル",
+        "placeholder": "お問い合わせ"
+      },
+      "ctaHref": {
+        "label": "ヘッダーボタンのリンク"
+      },
+      "poweredBy": {
+        "label": "「Powered by Twinfolio」を表示",
+        "description": "小さなフッターのクレジット。完全なホワイトレーベルサイトにするにはオフにしてください。"
+      }
+    },
+    "models": {
+      "defaultLabel": "デフォルトモデル",
+      "loadingCatalog": "カタログを読み込み中…",
+      "catalogFailed": "ライブカタログを読み込めませんでした — OpenRouterのモデルidを直接入力してください。",
+      "pickerPlaceholder": "デフォルトモデルを選択…",
+      "freeNote": "<strong>無料モデルでも十分に使えます。</strong>OpenRouterの$0モデルは同じチャットAPI上で動作します（レート制限あり — おおよそ毎分20回・毎日50回、$10分のクレジットを追加すると約1,000回/日）。ツインの記憶はどちらにせよGemini File Searchで動作するため、無料モデルでも検索には影響しません。"
+    },
+    "usage": {
+      "intro": "ツインは<your>あなたの</your>AI予算で動きます。これらの上限は、1人の訪問者や — 忙しい日が — 予算を使い果たすのを防ぎます。",
+      "enforce": {
+        "label": "使用制限を適用",
+        "description": "オフのとき、下の上限は無視され、チャットは計測されません。"
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "訪問者あたり / 日",
+          "hint": "1人の訪問者が1日に使えるターン数。"
+        },
+        "siteTurns": {
+          "label": "サイトのターン数 / 日",
+          "hint": "全訪問者の合計ターン数。"
+        },
+        "siteTokens": {
+          "label": "サイトのトークン数 / 日",
+          "hint": "1日あたりの合計トークン予算。"
+        }
+      },
+      "cost": {
+        "title": "これらの上限での推定コスト",
+        "freeModel": "無料モデル",
+        "perDay": "/日",
+        "perVisitorCaption": "訪問者あたり、上限時",
+        "siteWideCaption": "サイト全体の上限",
+        "footnote": "<model></model>を1ターンあたり約{tokens}トークンとして概算 — 実際のコストはメッセージの長さによって変わります。"
+      },
+      "limitMessage": {
+        "label": "上限到達時のメッセージ",
+        "placeholder": "このデモはオーナー自身のAI予算で動いており、本日分は使い切りました。明日また来てください。",
+        "hint": "いずれかの上限に達したときに訪問者へ表示されます。"
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "キーを接続",
+        "description": "インタビュー、チャット、記憶に必要です — あなたの環境に保存され、二度と表示されません。",
+        "intro": "ツインはOpenRouterを通じて<talks>話し</talks>、Gemini File Search — マネージドでデータベース不要のストア — を通じて<remembers>記憶します</remembers>。",
+        "openrouterLabel": "OpenRouter APIキー",
+        "geminiLabel": "Gemini APIキー"
+      },
+      "interview": {
+        "title": "ツインにインタビューしてもらう",
+        "recommended": "おすすめ",
+        "descriptionVoice": "リアルタイムの音声チャット（または代わりにタイプ）— あなたの仕事について尋ね、あなたの答えを豊かなコーパスエントリに変換します。ここで数分のうちに。",
+        "descriptionText": "あなたの仕事について尋ね、あなたの答えを豊かなコーパスエントリに変換します — 数分で与えられる最も多くの文脈です。",
+        "startButton": "インタビューを開始",
+        "needKey": "有効にするには、上でOpenRouterキー（テキスト）またはGeminiキー（音声）を追加してください。",
+        "textReady": "テキストインタビューの準備ができました。リアルタイム音声には上でGeminiキーを追加してください。"
+      },
+      "manual": {
+        "title": "または自分で追加",
+        "description": "数行、または履歴書 / LinkedInのエクスポート。",
+        "storyLabel": "あなたのストーリー",
+        "storyPlaceholder": "1〜2行で — あなたが何者で、何をしていて、誇れるプロジェクトをいくつか。",
+        "storeReady": "インデックス済み — ストアの準備完了",
+        "indexing": "インデックス中…",
+        "indexButton": "追加した内容をインデックス",
+        "indexHint": "貼り付けたストーリー + アップロードしたファイルをインデックスします。",
+        "indexNeedKey": "インデックスするには上でGeminiキーを追加してください。"
+      },
+      "toast": {
+        "indexFailed": "ストーリーをインデックスできませんでした。",
+        "indexed": "インデックス済み — ツインがそれを活用できるようになりました",
+        "indexedCount": "ストアに{count, plural, other {#件の項目}}。",
+        "indexNetworkError": "ネットワークエラー — インデックスできませんでした。"
+      },
+      "upload": {
+        "addFailed": "それらのファイルを追加できませんでした。",
+        "added": "コーパスに{count, plural, other {#件のファイル}}を追加しました。",
+        "networkError": "ネットワークエラー — アップロードできませんでした。",
+        "uploading": "アップロード中…",
+        "dropzone": "履歴書や文書をドロップ — またはクリックして参照",
+        "inCorpus": "コーパスに{count}件"
+      }
+    },
+    "review": {
+      "customTheme": "カスタムテーマ",
+      "unchangedTheme": "変更なし（現在のテーマ）",
+      "sections": {
+        "identity": "アイデンティティ",
+        "look": "見た目",
+        "models": "モデル",
+        "memoryAndKeys": "記憶とキー"
+      },
+      "rows": {
+        "name": "名前",
+        "role": "役割",
+        "theme": "テーマ",
+        "poweredBy": "Powered-byクレジット",
+        "default": "デフォルト",
+        "openrouterKey": "OpenRouterキー",
+        "geminiKey": "Geminiキー",
+        "fileSearchStore": "File Searchストア",
+        "contentSource": "コンテンツソース",
+        "indexableFiles": "インデックス可能なファイル"
+      },
+      "values": {
+        "shown": "表示",
+        "hidden": "非表示",
+        "notProvisioned": "未プロビジョニング",
+        "localFiles": "ローカルファイル",
+        "fileCount": "{count, plural, other {#件のファイル}}"
+      },
+      "status": {
+        "ready": "準備完了",
+        "missing": "未設定"
+      },
+      "reassurance": {
+        "withTheme": "保存すると設定が書き込まれ、選んだテーマが適用されてから、公開サイトに移動します。保存するまで何も公開されず、後から管理エリアでこのセットアップを再実行したり、何でも調整したりできます。",
+        "noTheme": "保存すると設定が書き込まれ、公開サイトに移動します。保存するまで何も公開されず、後から管理エリアでこのセットアップを再実行したり、何でも調整したりできます。"
+      }
+    }
+  },
+  "interview": {
+    "title": "インタビュー",
+    "endAndReview": "終了して確認",
+    "backToSetup": "セットアップに戻る",
+    "closeInterview": "インタビューを閉じる",
+    "back": "戻る",
+    "projectLabel": "プロジェクト · {name}",
+    "voiceOffReason": "設定で音声がオフになっています。",
+    "voiceNoGeminiReason": "音声を有効にするにはGeminiキーを追加してください。",
+    "chooser": {
+      "title": "ツインにあなたのストーリーを伝える",
+      "titleProject": "ツインに{name}について伝える",
+      "description": "ツインはあなたとして答えるので、あなたのストーリーを知っておくと役立ちます。いくつかの質問に答えると、その回答が訪問者とのチャット時に思い出せるメモになります。声に出して話しても、自分のペースでタイプしても構いません。",
+      "descriptionProject": "{name}についての手早い質問がいくつか — 課題、どう作ったか、どうだったか。あなたの答えは、訪問者がそれについて尋ねたときにツインが活用できるメモになります。話しても、タイプしても — やりやすい方で。",
+      "voiceTitle": "音声",
+      "voiceBadge": "最も自然",
+      "voiceDescription": "Gemini Liveとのリアルタイムの音声会話。ただ話すだけ — 質問して聞き取ってくれます。",
+      "textTitle": "テキスト",
+      "textDescription": "自分のペースで答えをタイプします。どこでも使えます — マイク不要。",
+      "textNoOpenRouterReason": "本格的なインタビューにはOpenRouterを接続してください"
+    },
+    "voice": {
+      "splashTitle": "{name}と話して伝える",
+      "splashDescription": "声に出して答えると、あなたの言葉がツインの記憶になります — マイクだけ、そして保持されるのはトランスクリプトのみです。",
+      "start": "音声インタビューを開始",
+      "preferToType": "代わりにタイプしたいですか？",
+      "errorTitle": "音声セッションが停止しました",
+      "errorFallback": "何かが通話を中断しました。",
+      "tryAgain": "再試行",
+      "reviewCaptured": "取得した内容を確認",
+      "statusConnecting": "接続中…",
+      "statusPaused": "一時停止中 — 準備ができたら再開してください",
+      "statusMuted": "ミュート中 — マイクをタップして再開",
+      "statusListening": "聞き取り中 — {name}に話しかけてください",
+      "statusEnded": "通話が終了しました",
+      "costSoFar": "これまで約{amount}",
+      "transcriptLabel": "インタビューのトランスクリプト",
+      "mute": "マイクをミュート",
+      "unmute": "マイクのミュートを解除",
+      "pause": "インタビューを一時停止",
+      "resume": "インタビューを再開"
+    },
+    "text": {
+      "placeholder": "答えを入力…"
+    },
+    "review": {
+      "heading": "インタビュー完了",
+      "captured": "会話全体で{count}行を取得しました。",
+      "nothingCaptured": "今回は答えが取得されませんでした。"
+    },
+    "cost": {
+      "heading": "かかった費用",
+      "conversationTitle": "会話（Gemini Live）",
+      "noUsage": "このセッションでは使用量が報告されませんでした。",
+      "tokens": "{count, number}トークン",
+      "textNote": "テキストインタビューはあなたのOpenRouterチャットモデルで動作し、そのモデルのトークン単価でOpenRouterから課金されます（短い会話なら通常1セントの数分の一程度）。",
+      "savingTitle": "記憶に保存中",
+      "noteActual": "実際のコスト、保存したメモから。",
+      "noteNotIndexed": "保存済み、まだ記憶に追加されていません — 課金なし。",
+      "noteEstimated": "会話からの推定 — 保存すると通常は少し少なくなります。",
+      "addNotesLabel": "メモを記憶に追加",
+      "tokensOneTime": "{count, number}トークン · 一度きり",
+      "storageLabel": "保存 + 今後のすべての質問",
+      "disclaimer": "推定のみ · 料金の最終確認日 {date} · 音声トークンはテキストより高く課金されます。",
+      "free": "無料"
+    },
+    "result": {
+      "indexedTitle": "ツインの記憶に追加しました",
+      "savedTitle": "保存しました",
+      "indexedNote": "ツインは今後の会話でこれを活用します。",
+      "downloadDistilled": "蒸留されたメモをダウンロード"
+    },
+    "save": {
+      "addThisTo": "これを追加する先",
+      "projectPrefix": "プロジェクト ·",
+      "lockedToProject": "このインタビューは{name}についてだったので、そのプロジェクトに保存されます。",
+      "optionProfile": "マイプロフィール — 自己紹介全般",
+      "optionProject": "プロジェクト · {name}",
+      "optionNew": "+ 新しいプロジェクト…",
+      "newNamePlaceholder": "プロジェクト名（例: Twinfolio）",
+      "suggestedHint": "あなたへのおすすめ — 別のことについてだった場合は変更してください。",
+      "findingHint": "これに最適な場所を探しています…"
+    },
+    "profile": {
+      "heading": "プロフィールを更新しますか？",
+      "description": "このインタビューはこれらのアイデンティティの変更を提案しています。保存時に適用するにはオンのままにしてください。",
+      "applyAria": "{label}の更新を適用"
+    },
+    "actions": {
+      "startAnother": "もう一度始める",
+      "downloadTranscript": "トランスクリプトをダウンロード",
+      "done": "完了",
+      "saving": "保存中…",
+      "saveToMemory": "記憶に保存",
+      "discard": "破棄",
+      "close": "閉じる"
+    },
+    "toast": {
+      "saveError": "ツインの記憶に保存できませんでした。",
+      "saved": "ツインの記憶に保存しました。",
+      "savedNoGemini": "保存しました — ツインが使えるようにGeminiキーを追加してください。",
+      "networkError": "ネットワークエラー — 保存できませんでした。"
+    },
+    "noGeminiNote": "保存すると、この会話がツインのためのメモになります。チャットでも思い出せるようにGeminiキーを追加してください。"
+  },
+  "usage": {
+    "midnight": "午前0時",
+    "usedOfCap": "{cap}のうち{used}",
+    "tabs": {
+      "personal": "個人",
+      "siteWide": "サイト全体"
+    },
+    "badge": {
+      "reached": "上限到達",
+      "approaching": "上限が近い"
+    },
+    "personal": {
+      "activityTitle": "あなたのアクティビティ",
+      "activityScopeVisitor": "· この訪問者",
+      "activityScopeDevice": "· このデバイス",
+      "activityInfoLive": "チャットルートで適用される、本日の実際のサーバー側カウント。ライブカウントが利用できない場合は、このブラウザのローカル集計にフォールバックします。",
+      "activityInfoLocal": "このブラウザに保存された会話から集計しています。他のデバイスやシークレットウィンドウは独自のカウントを持ちます。",
+      "messagesTodayLabel": "本日のメッセージ",
+      "resetsAtLocal": "あなたの現地時間の{time}にリセットされます。",
+      "resetsAtMidnightLocal": "あなたの現地時間の午前0時にリセットされます。",
+      "limitsOff": "このサイトでは現在、制限はオフになっています。",
+      "notMetered": "<strong>あなたは計測されていません。</strong>オーナーと信頼済みIPのリクエストは予算に算入されません — そしてローカル開発では誰もがオーナーとして扱われるため、これはゼロのままです。<code>ADMIN_TOKEN</code>を設定してデプロイすると、実際の訪問者がここに算入されます。",
+      "conversations": "会話",
+      "totalMessages": "メッセージ合計",
+      "localStorageNote": "会話はこのブラウザ（localStorage）にのみ保存されます — あなたを追跡するためにサーバーに送信されるものは何もなく、サイトのデータを消去するとこれらの数値はリセットされます。"
+    },
+    "callout": {
+      "reachedTitle": "サイト全体の上限に到達",
+      "consumedTitle": "本日のサイト全体予算の{pct}%を消費",
+      "body": "全訪問者で共有される不正利用防止の上限です。いずれかの1日あたりの上限が引っかかると、ローリング24時間ウィンドウがそれを過ぎるまで、チャットは<everyone>全員</everyone>に対してオフラインになります{resetSuffix} — あなたの個人クォータはサイト全体の上限を上書きしません。",
+      "resetSuffix": "（{time}にリセット）"
+    },
+    "site": {
+      "title": "本日のサイト全体",
+      "titleInfo": "ローリング24時間ウィンドウで全訪問者にわたって共有され、オーナーの1日あたりの予算と比較されます。チャットルートでサーバー側で適用されます。",
+      "messagesLabel": "メッセージ",
+      "messagesTooltip": "本日のサイト全体のチャットメッセージ合計、上限との比較。",
+      "messagesPerDayLabel": "メッセージ / 日",
+      "messagesPerDayTooltip": "サイト全体のチャットメッセージ合計、上限との比較。",
+      "tokensLabel": "トークン",
+      "tokensTooltip": "実際のコストの上限 — 本日全訪問者で消費されたトークン、オーナーの1日あたりの予算との比較。",
+      "tokensPerDayLabel": "トークン / 日",
+      "tokensPerDayTooltip": "実際のコストの上限 — 全訪問者にわたるオーナーの1日あたりのトークン予算。",
+      "resetsAt": "{time}にリセットされます。",
+      "notMeteredNote": "今はあなた自身のリクエストは計測されていません（オーナー / ローカル開発）。そのため、実際の訪問者が来るまではゼロと表示されることがあります。 ",
+      "perInstanceNote": "本番環境ではこれらのカウントはサーバーインスタンスごとに追跡されるため、全インスタンスにわたる実際の合計はより高くなる場合があります — オーナーはダッシュボードで正確な支出を確認できます。 ",
+      "noHistoryNote": "ローリング30日間の履歴には永続ストアが必要ですが、このデプロイでは有効になっていません — そのため、グラフではなくライブの合計を表示しています。",
+      "limitingDisabled": "このサイトでは現在、使用制限が無効になっています。",
+      "budgetNote": "このチャットはオーナー自身のAI予算で動いています。上記の上限は、皆にとって無料で高速に保つためのものです — 上限が引っかかると、ウィンドウがリセットされるまで全員に対してチャットが一時停止し、訪問者には次のように表示されます: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {cap}のうち{used}",
+      "ofCap": "{cap}のうち",
+      "messagesLeft": "本日残り<value>{count}</value> {count, plural, other {メッセージ}}",
+      "noCap": "1日あたりの上限は設定されていません"
+    }
+  },
+  "models": {
+    "free": "無料",
+    "searchPlaceholder": "モデルを検索…",
+    "searchLabel": "モデルを検索",
+    "noMatches": "「{query}」に一致するモデルがありません。",
+    "supportsTools": "ツールに対応",
+    "drawerTitle": "モデルを選択",
+    "drawerDescription": "AIモデルを検索して選択します。",
+    "triggerPlaceholder": "モデルを選択…"
+  }
+}
