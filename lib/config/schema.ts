@@ -47,6 +47,10 @@ export const twinfolioConfigSchema = z.object({
      *  - "monogram"  → initials on the brand color */
     logoStyle: z.enum(["wordmark", "upload", "photo", "monogram"]).default("wordmark"),
     poweredBy: z.boolean(),
+    /** Show the grounding "sources" receipts (the [N] markers + clickable source
+     *  panel) to visitors. Off = the twin still grounds answers in the corpus,
+     *  but never reveals what it pulled from (privacy). Defaults on. */
+    showSources: z.boolean().default(true),
   }),
   persona: z.object({
     name: z.string(),
@@ -144,6 +148,7 @@ export const DEFAULT_CONFIG: TwinfolioConfig = {
     logo: "",
     logoStyle: "wordmark",
     poweredBy: true,
+    showSources: true,
   },
   persona: {
     name: "Your Name",

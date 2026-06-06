@@ -50,6 +50,10 @@ type ChatSurfaceProps = {
   emptyLayout?: "center" | "page";
   /** Extra content under the composer on the empty "page" state (tabs / sources). */
   belowComposer?: ReactNode;
+  /** Preview mode (embedded theme-studio iframe): fully interactive, but
+   *  ephemeral — no localStorage persistence and no /c/{id} URL swap, so test
+   *  chats don't pollute the owner's real history. */
+  preview?: boolean;
 };
 
 /**
@@ -77,6 +81,7 @@ export function ChatSurface({
   hero,
   emptyLayout = "center",
   belowComposer,
+  preview = false,
 }: ChatSurfaceProps) {
   void greeting; // reserved for a future client-rendered greeting bubble
   const prefersReducedMotion = useReducedMotion();
@@ -112,10 +117,11 @@ export function ChatSurface({
   // Persist to the local store whenever messages change. Skips the empty
   // new-chat state (upsertConversation no-ops on an empty array anyway).
   useEffect(() => {
+    if (preview) return; // ephemeral preview — don't persist test chats
     const id = liveIdRef.current;
     if (!id || messages.length === 0) return;
     upsertConversation(id, messages, Date.now(), projectSlug);
-  }, [messages, projectSlug]);
+  }, [messages, projectSlug, preview]);
 
   // Surface a 429 (daily limit) as a toast. The AI SDK puts the response
   // body into error.message; the API returns `{ error, resetAt }` on 429.
@@ -136,7 +142,9 @@ export function ChatSurface({
     // /c/{id} WITHOUT a Next.js navigation (raw History API) so the surface
     // stays mounted and the stream isn't interrupted. On refresh the browser
     // cold-loads /c/{id} normally.
-    if (liveIdRef.current === null) {
+    // Preview mode stays ephemeral — keep the chat interactive but skip the URL
+    // swap + store seed so test chats don't appear in the owner's real history.
+    if (liveIdRef.current === null && !preview) {
       const id = nanoid();
       liveIdRef.current = id;
       if (typeof window !== "undefined") {
@@ -160,7 +168,7 @@ export function ChatSurface({
     }
 
     void sendMessage({ text: trimmed });
-  }, [projectSlug, sendMessage]);
+  }, [projectSlug, sendMessage, preview]);
 
   const isProject = Boolean(projectName);
   const heroNode =

@@ -29,7 +29,13 @@ import {
   PanelLeftOpenIcon,
 } from "@hugeicons/core-free-icons"
 import type { BrandMarkResolved } from "@/lib/brand"
+import { ACCEPT_TEXT, type UploadAccept } from "@/lib/rag/corpus-formats"
 import { cn } from "@/lib/utils"
+import { ThemeStudioProvider } from "@/components/theme-studio/theme-context"
+import {
+  StudioHeaderActions,
+  StudioHeaderControls,
+} from "@/components/theme-studio/studio-header"
 
 import { AdminNav } from "./admin-nav"
 import { AdminBreadcrumbs } from "./admin-breadcrumbs"
@@ -63,7 +69,7 @@ export function AdminShell({
   avatar,
   ownerName,
   canWrite = false,
-  allowPdf = false,
+  upload = { accept: ACCEPT_TEXT, hint: ".md .txt" },
   children,
 }: {
   storeLabel: string
@@ -77,17 +83,46 @@ export function AdminShell({
   ownerName?: string
   /** Corpus writable — gates the New launcher's content actions. */
   canWrite?: boolean
-  /** Backend supports PDFs — drives the launcher's upload accept list. */
-  allowPdf?: boolean
+  /** What the launcher's upload picker accepts (per backend) + its hint label. */
+  upload?: UploadAccept
   children: React.ReactNode
 }) {
   const pathname = usePathname()
+  // Appearance is the Theme Studio: full-bleed, and its studio controls live in
+  // the admin header. We lift ThemeStudioProvider to wrap the header + body for
+  // this route so both share one theme state (one toolbar, not two).
+  const isAppearance = pathname === "/admin/appearance"
   const fullBleed =
-    pathname === "/admin/appearance/theme" || pathname === "/admin/knowledge/map"
+    isAppearance ||
+    pathname === "/admin/appearance/theme" ||
+    pathname === "/admin/knowledge/map"
   // Chromeless: the twin map is a pure full-canvas interaction — drop the top
   // header entirely (the sidebar rail still shows) so the graph owns the whole
   // content area. It carries its own floating Close.
   const chromeless = pathname === "/admin/knowledge/map"
+
+  const header = chromeless ? null : (
+    <AdminHeader
+      storeLabel={storeLabel}
+      hasToken={hasToken}
+      avatar={avatar}
+      ownerName={ownerName}
+      appearance={isAppearance}
+    />
+  )
+
+  const main = fullBleed ? (
+    // Tall, self-scrolling child (Theme Studio): fill the remaining viewport
+    // height below the header and let the page manage its own overflow. min-h-0
+    // lets the flex child actually shrink/scroll.
+    <main className="flex min-h-0 flex-1 flex-col">{children}</main>
+  ) : (
+    // Flex column so each page's SaveBar (mt-auto) pins to the viewport bottom
+    // even when the content is short.
+    <main className="flex flex-1 flex-col p-4 md:p-6">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col">{children}</div>
+    </main>
+  )
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
@@ -95,28 +130,19 @@ export function AdminShell({
         storeLabel={storeLabel}
         brand={brand}
         canWrite={canWrite}
-        allowPdf={allowPdf}
+        upload={upload}
       />
       <SidebarInset className="bg-transparent">
-        {chromeless ? null : (
-          <AdminHeader
-            storeLabel={storeLabel}
-            hasToken={hasToken}
-            avatar={avatar}
-            ownerName={ownerName}
-          />
-        )}
-        {fullBleed ? (
-          // Tall, self-scrolling child (Theme Studio): fill the remaining
-          // viewport height below the header and let the page manage its own
-          // overflow. min-h-0 lets the flex child actually shrink/scroll.
-          <main className="flex min-h-0 flex-1 flex-col">{children}</main>
+        {isAppearance ? (
+          <ThemeStudioProvider>
+            {header}
+            {main}
+          </ThemeStudioProvider>
         ) : (
-          // Flex column so each page's SaveBar (mt-auto) pins to the viewport
-          // bottom even when the content is short.
-          <main className="flex flex-1 flex-col p-4 md:p-6">
-            <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col">{children}</div>
-          </main>
+          <>
+            {header}
+            {main}
+          </>
         )}
       </SidebarInset>
     </SidebarProvider>
@@ -127,12 +153,12 @@ function AdminSidebar({
   storeLabel,
   brand,
   canWrite,
-  allowPdf,
+  upload,
 }: {
   storeLabel: string
   brand?: BrandMarkResolved
   canWrite: boolean
-  allowPdf: boolean
+  upload: UploadAccept
 }) {
   return (
     <Sidebar collapsible="icon" className="border-r-0">
@@ -180,7 +206,7 @@ function AdminSidebar({
         {/* Primary create action, pinned above navigation. Collapses to a
             circular FAB in icon mode (the launcher handles both states). */}
         <div className="px-2 pt-2 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
-          <NewActionLauncher canWrite={canWrite} allowPdf={allowPdf} />
+          <NewActionLauncher canWrite={canWrite} upload={upload} />
         </div>
         <AdminNav />
       </SidebarContent>
@@ -219,26 +245,33 @@ function AdminHeader({
   hasToken,
   avatar,
   ownerName,
+  appearance = false,
 }: {
   storeLabel: string
   hasToken: boolean
   avatar?: string
   ownerName?: string
+  /** On /admin/appearance, fold the Theme Studio controls into this one header. */
+  appearance?: boolean
 }) {
   return (
     <header className="bg-background sticky top-0 z-10 flex h-14 items-center justify-between gap-3 px-3 md:px-6 pt-[env(safe-area-inset-top)]">
-      <div className="flex min-w-0 flex-1 items-center gap-3">
+      <div className="flex min-w-0 items-center gap-3">
         {/* Mobile-only hamburger → opens the offcanvas sidebar Sheet. Desktop
             relies on the rail/header toggle instead. */}
         <SidebarToggle icon={Menu09Icon} className="md:hidden" />
         <AdminBreadcrumbs />
+        {appearance ? <StudioHeaderControls /> : null}
       </div>
-      <AdminUserMenu
-        storeLabel={storeLabel}
-        hasToken={hasToken}
-        avatar={avatar}
-        ownerName={ownerName}
-      />
+      <div className="flex items-center gap-2 sm:gap-3">
+        {appearance ? <StudioHeaderActions /> : null}
+        <AdminUserMenu
+          storeLabel={storeLabel}
+          hasToken={hasToken}
+          avatar={avatar}
+          ownerName={ownerName}
+        />
+      </div>
     </header>
   )
 }

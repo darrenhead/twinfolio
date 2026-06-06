@@ -4,12 +4,13 @@ import { z } from "zod";
 
 import { isAdminRequest } from "@/lib/auth/admin";
 import { config } from "@/lib/config";
+import { MAX_OUTPUT_TOKENS, openrouterProviderOptions } from "@/lib/ai/openrouter";
 import { autoFixToAA } from "@/lib/theme/a11y";
+import { fetchUrlThemeSignal } from "@/lib/theme/fetch-url-signal";
 import {
   themeMetaSchema,
   themePayloadSchema,
   themeTokensSchema,
-  type ThemePayload,
 } from "@/lib/theme/schema";
 
 // Uses the OpenRouter provider + reads process.env — server-only.
@@ -47,7 +48,26 @@ const generationSchema = z.object({
   theme: themeMetaSchema,
 });
 
-type GenerateBody = { vibe?: string; currentPayload?: ThemePayload };
+// The image path needs a multimodal model; config.models.default may be
+// text-only/free. Pin a known vision model, routed through OpenRouter so it
+// stays on the owner's single key + billing meter.
+const VISION_MODEL = "google/gemini-2.5-flash";
+const MAX_IMAGE_CHARS = 7_000_000; // ~5MB raw after base64; reject larger.
+
+const IMAGE_SYSTEM_PROMPT =
+  SYSTEM_PROMPT +
+  `\n\nYou are given a screenshot. Sample its dominant brand color, background tone, accent, and overall mood (density, contrast, warmth) and produce a theme that FEELS like that image — not a literal pixel copy.`;
+
+const URL_SYSTEM_PROMPT =
+  SYSTEM_PROMPT +
+  `\n\nInfer the brand's palette and personality from the signals and copy below. If an explicit theme-color or brand CSS variable is present, honor its hue.`;
+
+// One endpoint, three input shapes. `mode` is optional for back-compat: a bare
+// `{ vibe }` is still treated as a vibe generation.
+type GenerateBody =
+  | { mode?: "vibe"; vibe?: string }
+  | { mode: "image"; image?: string; vibe?: string }
+  | { mode: "url"; url?: string; vibe?: string };
 
 export async function POST(req: Request) {
   // Admin-only: this spends the owner's OpenRouter budget. Gating it closes an
@@ -68,24 +88,85 @@ export async function POST(req: Request) {
     return Response.json({ error: "invalid JSON body" }, { status: 400 });
   }
 
-  const vibe = (body.vibe ?? "").trim();
-  if (!vibe) {
-    return Response.json({ error: "missing vibe" }, { status: 400 });
-  }
+  const mode = body.mode ?? "vibe";
+  const steer = (body.vibe ?? "").trim();
+  const openrouter = createOpenRouter({ apiKey });
 
   try {
-    const openrouter = createOpenRouter({ apiKey });
-    const model = openrouter(config.models.default);
+    let object: unknown;
 
-    const { object } = await generateObject({
-      model,
-      schema: generationSchema,
-      system: SYSTEM_PROMPT,
-      prompt: `Vibe: ${vibe}\n\nGenerate the full theme now.`,
-    });
+    if (mode === "image") {
+      // (2) Screenshot → vision model samples palette + mood.
+      const image = (body as { image?: string }).image ?? "";
+      if (!image.startsWith("data:image/")) {
+        return Response.json({ error: "invalid_image" }, { status: 400 });
+      }
+      if (image.length > MAX_IMAGE_CHARS) {
+        return Response.json({ error: "image_too_large" }, { status: 413 });
+      }
+      try {
+        ({ object } = await generateObject({
+          model: openrouter(VISION_MODEL),
+          schema: generationSchema,
+          system: IMAGE_SYSTEM_PROMPT,
+          maxOutputTokens: MAX_OUTPUT_TOKENS,
+          messages: [
+            {
+              role: "user",
+              content: [
+                {
+                  type: "text",
+                  text:
+                    "Derive a complete light + dark theme from this screenshot. " +
+                    "Translate its palette and mood into oklch tokens." +
+                    (steer ? ` Extra steer: ${steer}.` : ""),
+                },
+                { type: "image", image },
+              ],
+            },
+          ],
+        }));
+      } catch (visionErr) {
+        console.error("[api/theme/generate] vision failed", visionErr);
+        return Response.json({ error: "vision_unavailable" }, { status: 502 });
+      }
+    } else if (mode === "url") {
+      // (3) URL → fetch + extract brand signals, then text-generate.
+      const url = (body as { url?: string }).url ?? "";
+      const signal = await fetchUrlThemeSignal(url);
+      if (!signal.ok) {
+        return Response.json({ error: signal.error, message: signal.message }, { status: signal.status });
+      }
+      ({ object } = await generateObject({
+        model: openrouter(config.models.default),
+        schema: generationSchema,
+        system: URL_SYSTEM_PROMPT,
+        maxOutputTokens: MAX_OUTPUT_TOKENS,
+        providerOptions: openrouterProviderOptions(),
+        prompt:
+          `Site: ${signal.title} (${signal.url})\n` +
+          `BRAND SIGNALS:\n${signal.signals}\n\n` +
+          `PAGE TEXT (truncated):\n${signal.text.slice(0, 4000)}\n\n` +
+          (steer ? `Extra steer: ${steer}\n\n` : "") +
+          `Infer this brand's visual identity and generate the full theme now.`,
+      }));
+    } else {
+      // (1) Text vibe — unchanged behavior.
+      if (!steer) {
+        return Response.json({ error: "missing vibe" }, { status: 400 });
+      }
+      ({ object } = await generateObject({
+        model: openrouter(config.models.default),
+        schema: generationSchema,
+        system: SYSTEM_PROMPT,
+        maxOutputTokens: MAX_OUTPUT_TOKENS,
+        providerOptions: openrouterProviderOptions(),
+        prompt: `Vibe: ${steer}\n\nGenerate the full theme now.`,
+      }));
+    }
 
-    // Final validation through the canonical payload schema, then auto-fix to
-    // AA so brand identity (hue/chroma) survives while contrast is guaranteed.
+    // Shared exit: validate through the canonical payload schema, then auto-fix
+    // to AA so brand identity (hue/chroma) survives while contrast is guaranteed.
     const parsed = themePayloadSchema.safeParse(object);
     if (!parsed.success) {
       return Response.json({ error: "model produced an invalid theme" }, { status: 502 });
@@ -95,6 +176,9 @@ export async function POST(req: Request) {
     return Response.json({ payload });
   } catch (err) {
     console.error("[api/theme/generate] generation failed", err);
-    return Response.json({ error: "generation failed" }, { status: 502 });
+    return Response.json(
+      { error: "generation failed", message: err instanceof Error ? err.message : String(err) },
+      { status: 502 },
+    );
   }
 }

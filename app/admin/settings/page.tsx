@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2, Sparkles, Wrench } from "lucide-react";
+import { Loader2, Plus, Sparkles, Trash2, Wrench } from "lucide-react";
 import { useConfigEditor, SaveBar, EditorStatus } from "../_lib";
 import type { ModelRow, ModelPresets } from "@/app/api/models/route";
 import { CollapsibleSection } from "@/components/admin/collapsible-section";
@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { ModelPicker } from "@/components/models/model-picker";
 import { LanguageSelect } from "@/components/interview/language-select";
+import { MAX_MODELS_IN_CHAIN, SUGGESTED_FALLBACKS, isFreeModel } from "@/lib/ai/model-chain";
 import { cn } from "@/lib/utils";
 
 type PresetKey = "cheap" | "balanced" | "best";
@@ -69,6 +70,10 @@ export default function SettingsModelsPage() {
   const failed = Boolean(catalogError) || models.length === 0;
   const enabled = m.presetsEnabled;
   const anyPreset = enabled.cheap || enabled.balanced || enabled.best;
+  // A free default never routes to paid fallbacks — the chain is restricted to
+  // free models (incl. a built-in free chain), so fallbacks add resilience with
+  // no billing risk regardless of the toggle below.
+  const freeDefault = isFreeModel(m.default);
 
   const patchModels = (patch: Partial<typeof m>) =>
     setConfig({ ...config, models: { ...config.models, ...patch } });
@@ -80,6 +85,17 @@ export default function SettingsModelsPage() {
     patchModels({ presetsEnabled: { cheap: on, balanced: on, best: on } });
   const setInterviewModel = (id: string) =>
     setConfig({ ...config, interview: { ...config.interview, textModel: id } });
+
+  // Owner-editable fallback chain. OpenRouter routes through up to
+  // MAX_MODELS_IN_CHAIN models total (your default + the rest), so cap the
+  // editable fallbacks at MAX_MODELS_IN_CHAIN - 1.
+  const MAX_FALLBACKS = MAX_MODELS_IN_CHAIN - 1;
+  const setFallback = (i: number, id: string) =>
+    patchModels({ fallbacks: m.fallbacks.map((f, j) => (j === i ? id : f)) });
+  const addFallback = () => patchModels({ fallbacks: [...m.fallbacks, ""] });
+  const removeFallback = (i: number) =>
+    patchModels({ fallbacks: m.fallbacks.filter((_, j) => j !== i) });
+  const applySuggestedFallbacks = () => patchModels({ fallbacks: [...SUGGESTED_FALLBACKS] });
 
   const applySuggested = () => {
     if (!suggested) return;
@@ -290,11 +306,18 @@ export default function SettingsModelsPage() {
               />
             </div>
 
-            {config.models.routing.allow_fallbacks ? (
+            {freeDefault ? (
+              <p className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700 dark:text-emerald-400">
+                Your default is a <span className="font-medium">free</span> model, so fallbacks are
+                restricted to free models — they add resilience with{" "}
+                <span className="font-medium">zero billing risk</span>, whether or not the toggle above
+                is on. Any paid models below are skipped.
+              </p>
+            ) : config.models.routing.allow_fallbacks ? (
               <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
-                Fallbacks can cost money — if your default model is rate-limited or down, requests fall
-                through to the models below (which may be paid). With a free default this can silently
-                bill you.
+                Fallbacks can cost money — if your default is rate-limited or down, requests fall
+                through to the models below (paid, unless that provider is covered by your OpenRouter
+                BYOK key).
               </p>
             ) : (
               <p className="rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
@@ -304,29 +327,80 @@ export default function SettingsModelsPage() {
             )}
 
             <div className="space-y-2">
-              <p className="text-xs font-medium text-muted-foreground">
-                Fallback chain — tried in order, only when fallbacks are on.
-              </p>
-              {config.models.fallbacks.length === 0 ? (
-                <p className="text-xs text-muted-foreground">No fallback models configured.</p>
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-medium text-muted-foreground">
+                  Fallback models — tried in order
+                </p>
+                <Button type="button" variant="outline" size="sm" onClick={applySuggestedFallbacks}>
+                  <Sparkles className="h-4 w-4" /> Suggested
+                </Button>
+              </div>
+
+              {m.fallbacks.length === 0 ? (
+                <p className="text-xs text-muted-foreground">
+                  No fallbacks — your default is used on its own. Add one, or use{" "}
+                  <span className="font-medium">Suggested</span>.
+                </p>
               ) : (
-                <ol
+                <div
                   className={cn(
-                    "space-y-1.5 transition-opacity",
-                    config.models.routing.allow_fallbacks ? "opacity-100" : "opacity-40",
+                    "space-y-2 transition-opacity",
+                    !config.models.routing.allow_fallbacks && !freeDefault && "opacity-50",
                   )}
                 >
-                  {config.models.fallbacks.map((id, i) => (
-                    <li key={id} className="flex items-center gap-2.5">
-                      <span className="w-4 shrink-0 text-right text-xs tabular-nums text-muted-foreground">
+                  {m.fallbacks.map((id, i) => (
+                    <div key={i} className="flex items-center gap-2">
+                      <span id={`fallback-${i}-label`} className="sr-only">
+                        Fallback model {i + 1}
+                      </span>
+                      <span
+                        aria-hidden
+                        className="text-muted-foreground w-4 shrink-0 text-right text-xs tabular-nums"
+                      >
                         {i + 1}
                       </span>
-                      <Badge variant="outline" className="truncate font-mono text-[11px] font-normal">
-                        {id}
-                      </Badge>
-                    </li>
+                      <div className="min-w-0 flex-1">
+                        {failed ? (
+                          <Input
+                            aria-labelledby={`fallback-${i}-label`}
+                            value={id}
+                            onChange={(e) => setFallback(i, e.target.value)}
+                            placeholder="provider/model-id"
+                            className="font-mono text-xs"
+                          />
+                        ) : (
+                          <ModelPicker
+                            value={id}
+                            onChange={(v) => setFallback(i, v)}
+                            models={models}
+                            placeholder="Pick a fallback model…"
+                            ariaLabelledby={`fallback-${i}-label`}
+                          />
+                        )}
+                      </div>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => removeFallback(i)}
+                        aria-label={`Remove fallback ${i + 1}`}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
                   ))}
-                </ol>
+                </div>
+              )}
+
+              {m.fallbacks.length < MAX_FALLBACKS ? (
+                <Button type="button" variant="outline" size="sm" onClick={addFallback}>
+                  <Plus className="h-4 w-4" /> Add fallback
+                </Button>
+              ) : (
+                <p className="text-muted-foreground text-[11px]">
+                  OpenRouter routes through up to {MAX_MODELS_IN_CHAIN} models — your default plus{" "}
+                  {MAX_FALLBACKS}.
+                </p>
               )}
             </div>
           </div>

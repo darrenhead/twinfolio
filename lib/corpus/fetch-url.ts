@@ -53,7 +53,7 @@ function ipv6Blocked(addr: string): boolean {
  * formats (bare-integer / hex / octal IPv4), IPv4-mapped IPv6, and private IP
  * literals. DNS names that pass still get a resolution check (assertHostSafe).
  */
-function hostBlockedSync(hostnameRaw: string): boolean {
+export function hostBlockedSync(hostnameRaw: string): boolean {
   const h = hostnameRaw.toLowerCase().replace(/^\[|\]$/g, "");
   if (!h) return true;
   if (h === "localhost" || h.endsWith(".localhost") || h.endsWith(".local") || h.endsWith(".internal")) return true;
@@ -72,7 +72,7 @@ function hostBlockedSync(hostnameRaw: string): boolean {
 }
 
 /** Resolve a DNS hostname and reject if ANY resolved address is private. */
-async function assertHostSafe(hostname: string): Promise<boolean> {
+export async function assertHostSafe(hostname: string): Promise<boolean> {
   const h = hostname.replace(/^\[|\]$/g, "");
   if (h.includes(":") || /^\d{1,3}(\.\d{1,3}){3}$/.test(h)) return true; // IP literal — already screened
   try {
@@ -141,7 +141,7 @@ function decodeEntities(s: string): string {
 }
 
 /** Reduce an HTML document to a readable text note (title + body text). */
-function htmlToText(html: string): { title: string; body: string } {
+export function htmlToText(html: string): { title: string; body: string } {
   const titleMatch = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
   const h1Match = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
   const title = decodeEntities((titleMatch?.[1] ?? h1Match?.[1] ?? "").replace(/<[^>]+>/g, " "))

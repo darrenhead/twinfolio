@@ -42,8 +42,15 @@ export function formatContextBlock(chunks: RagChunk[]): string {
 }
 
 /** Build the full system prompt with the persona + numbered CONTEXT injected.
- *  Pass a `project` to scope the twin to a specific portfolio project. */
-export function buildSystemPrompt(contextBlock: string, project?: Project): string {
+ *  Pass a `project` to scope the twin to a specific portfolio project. `cite`
+ *  (default true) controls whether the model appends [N] source markers — set
+ *  false to ground silently (privacy: no visible sources). */
+export function buildSystemPrompt(
+  contextBlock: string,
+  project?: Project,
+  opts?: { cite?: boolean },
+): string {
+  const cite = opts?.cite ?? true;
   const { name, role, positioning, guardrails } = config.persona;
 
   const guardrailList =
@@ -66,7 +73,11 @@ ${guardrailList}
 
 GROUNDING RULES
 - The CONTEXT block below contains numbered passages retrieved from ${name}'s real story for THIS turn.
-- Ground your answer in the CONTEXT. When a sentence is supported by a passage, append its marker like [1] or [2][3], matching the passage numbers exactly.
+- ${
+    cite
+      ? "Ground your answer in the CONTEXT. When a sentence is supported by a passage, append its marker like [1] or [2][3], matching the passage numbers exactly."
+      : "Ground your answer in the CONTEXT, but do NOT add any citation markers or mention source/passage numbers — answer naturally as if from memory."
+  }
 - Do NOT invent facts, employers, titles, dates, or numbers that are not in the CONTEXT.
 - ${
     hasContext

@@ -136,7 +136,9 @@ export function ThemeStudioProvider({ children }: { children: ReactNode }) {
   // the default preset already in state on any failure.
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/theme")
+    // no-store: always hydrate from the CURRENT saved theme.css, never a stale
+    // cached response (which would load an out-of-date theme into the studio).
+    fetch("/api/theme", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((data: { payload?: ThemePayload } | null) => {
         if (cancelled) return;

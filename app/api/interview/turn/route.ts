@@ -26,6 +26,7 @@ import {
   type UIMessage,
 } from "ai";
 import {
+  MAX_OUTPUT_TOKENS,
   getChatModel,
   hasOpenRouter,
   openrouterProviderOptions,
@@ -119,6 +120,7 @@ export async function POST(req: Request): Promise<Response> {
       model: getChatModel(config.interview.textModel || undefined),
       system,
       messages: await convertToModelMessages(messages),
+      maxOutputTokens: MAX_OUTPUT_TOKENS,
       tools,
       stopWhen: stepCountIs(5),
       providerOptions: openrouterProviderOptions(),

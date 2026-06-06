@@ -1,131 +1,358 @@
 "use client";
 
-import { useState } from "react";
-import { Loader2, Sparkles } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { Dices, Loader2, Sparkles } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowUp02Icon, Attachment01Icon, Link01Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { useThemeStudio } from "@/components/theme-studio/theme-context";
+import { fileToScreenshotDataUrl } from "@/components/onboarding/avatar-upload";
 import { autoFixToAA } from "@/lib/theme/a11y";
+import { randomizeTheme } from "@/lib/theme/randomize";
+import { CHIP_POOL, PLACEHOLDERS, sample } from "@/lib/theme/vibe-pool";
 import type { ThemePayload } from "@/lib/theme/schema";
+import { cn } from "@/lib/utils";
 
 /**
- * Vibe → theme generator. POSTs `{ vibe }` to /api/theme/generate; on a
- * `{ payload }` response it runs the WCAG auto-fixer (so a slightly-off
- * generation still lands AA) and dispatches it.
+ * The Theme Studio "Generate" tab. Three real generation methods, one composer:
+ *   - a free-text VIBE,
+ *   - an attached SCREENSHOT (paperclip → vision model samples palette + mood),
+ *   - a pasted URL (link → server fetches the site + infers a theme).
+ * Plus a "Surprise me" that randomizes locally (no key, no network) and a
+ * shuffleable suggestion-chip grid (press Space on the panel to reshuffle).
  *
- * Degrades silently: with no OpenRouter key the route returns 503 `demo`, and
- * we surface a small "needs a key" note instead of an error. SIMPLE — no
- * streaming.
+ * Generation is key-gated (`hasOpenRouter`) only — there's no usage cap: this is
+ * the owner's admin running on the owner's own key/quota.
  */
-const SUGGESTIONS = [
-  "warm editorial, cream + clay",
-  "neon terminal, dark",
-  "calm clinical SaaS",
-  "playful pastel startup",
-];
+export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolean }) {
+  const { dispatch, payload } = useThemeStudio();
 
-export function GeneratePanel() {
-  const { dispatch } = useThemeStudio();
   const [vibe, setVibe] = useState("");
-  const [generating, setGenerating] = useState(false);
+  const [image, setImage] = useState<{ dataUrl: string; name: string } | null>(null);
+  const [url, setUrl] = useState<string | null>(null);
+  const [urlDraft, setUrlDraft] = useState("");
+  const [urlOpen, setUrlOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [needsKey, setNeedsKey] = useState(false);
+  // The first 6 of the pool are the curated default set (deterministic → no
+  // hydration mismatch); pressing Space reshuffles from the full pool.
+  const [chips, setChips] = useState<string[]>(() => CHIP_POOL.slice(0, 6));
+  const [phIdx, setPhIdx] = useState(0);
 
-  async function generate() {
-    const trimmed = vibe.trim();
-    if (!trimmed || generating) return;
-    setGenerating(true);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const idle = !vibe.trim() && !image && !url;
+  const sendDisabled = busy || idle || !hasOpenRouter;
+  const chipsDisabled = !hasOpenRouter || busy;
+
+  // Auto-grow the textarea (mirrors composer.tsx).
+  useLayoutEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+  }, [vibe]);
+
+  // Rotate the placeholder while the user hasn't typed.
+  useEffect(() => {
+    if (vibe.trim()) return;
+    const id = setInterval(() => setPhIdx((i) => (i + 1) % PLACEHOLDERS.length), 3500);
+    return () => clearInterval(id);
+  }, [vibe]);
+
+  // Space reshuffles the chips — but ONLY on bare panel focus, never while
+  // typing in a field or over a control (so Space still types a space).
+  function onRootKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+    if (e.code !== "Space") return;
+    const t = e.target as HTMLElement;
+    if (t.closest("textarea, input, [contenteditable], button, a")) return;
+    e.preventDefault();
+    setChips(sample(CHIP_POOL, 6));
+  }
+
+  async function generate(input: { vibe?: string; imageDataUrl?: string; url?: string }) {
+    if (busy || !hasOpenRouter) return;
+    setBusy(true);
     setNeedsKey(false);
+
+    const presetName = input.imageDataUrl
+      ? "From screenshot"
+      : input.url
+        ? `From ${input.url.replace(/^https?:\/\//, "").slice(0, 32)}`
+        : `Vibe: ${input.vibe}`;
+
+    const reqBody = input.imageDataUrl
+      ? { mode: "image", image: input.imageDataUrl, vibe: input.vibe || undefined }
+      : input.url
+        ? { mode: "url", url: input.url, vibe: input.vibe || undefined }
+        : { mode: "vibe", vibe: (input.vibe ?? "").trim() };
+
     try {
       const res = await fetch("/api/theme/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ vibe: trimmed }),
+        body: JSON.stringify(reqBody),
       });
-
       if (res.status === 503) {
-        // No OpenRouter key configured — demo mode. Degrade quietly.
         setNeedsKey(true);
         return;
       }
       if (!res.ok) {
-        toast.error("Couldn't generate a theme — try a different vibe.");
+        const j = (await res.json().catch(() => null)) as { message?: string } | null;
+        toast.error(j?.message ?? "Couldn't generate a theme — try again.");
         return;
       }
-
       const data = (await res.json()) as { payload?: ThemePayload };
       if (data?.payload) {
         const { payload: fixed } = autoFixToAA(data.payload);
-        dispatch({ type: "set-payload", payload: fixed, presetName: `Vibe: ${trimmed}` });
+        dispatch({ type: "set-payload", payload: fixed, presetName });
         toast.success("Theme generated", { description: "Auto-fixed to AA." });
       }
     } catch {
       toast.error("Network error — couldn't generate.");
     } finally {
-      setGenerating(false);
+      setBusy(false);
     }
   }
 
+  // Surprise me — client-only randomize. ZERO keys, no network, no daily count.
+  function surprise() {
+    if (busy) return;
+    const { payload: next, label } = randomizeTheme(payload);
+    dispatch({ type: "set-payload", payload: next, presetName: label });
+    toast.success(`Surprise · ${label}`);
+  }
+
+  async function onPickImage(file: File | undefined) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please choose an image file.");
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      toast.error("That image is too large (max 8MB).");
+      return;
+    }
+    try {
+      const dataUrl = await fileToScreenshotDataUrl(file);
+      setImage({ dataUrl, name: file.name });
+    } catch {
+      toast.error("Couldn't read that image — try another.");
+    }
+  }
+
+  function submitComposer() {
+    if (image) return void generate({ imageDataUrl: image.dataUrl, vibe: vibe.trim() || undefined });
+    if (url) return void generate({ url, vibe: vibe.trim() || undefined });
+    if (vibe.trim()) return void generate({ vibe: vibe.trim() });
+  }
+
+  function commitUrl() {
+    const u = urlDraft.trim();
+    setUrl(u || null);
+    setUrlOpen(false);
+    setUrlDraft("");
+  }
+
   return (
-    <div className="flex flex-col gap-4 p-4">
-      <div className="flex flex-col gap-1.5">
-        <h3 className="text-[11px] font-semibold uppercase tracking-wide text-foreground/80">
-          Generate from a vibe
-        </h3>
-        <p className="text-[11px] text-muted-foreground">
-          Describe the feeling you want — colors, mood, density — and the model
-          drafts a full light + dark theme.
+    <div className="flex h-full flex-col" tabIndex={-1} onKeyDown={onRootKeyDown}>
+      {/* HERO */}
+      <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-6 text-center">
+        <div className="border-border bg-muted/40 flex size-12 items-center justify-center rounded-2xl border">
+          <Sparkles className="text-foreground/80 size-5" aria-hidden />
+        </div>
+        <div className="space-y-1">
+          <h3 className="text-base font-semibold">Generate a theme</h3>
+          <p className="text-muted-foreground text-[13px]">
+            Describe a vibe, drop a screenshot, or paste a URL.
+          </p>
+        </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="rounded-full"
+          onClick={surprise}
+          disabled={busy}
+        >
+          <Dices className="size-4" /> Surprise me
+        </Button>
+
+        <div
+          role="group"
+          aria-label="Theme suggestions"
+          className="grid w-full max-w-[360px] grid-cols-2 gap-2"
+        >
+          {chips.map((chip) => (
+            <button
+              key={chip}
+              type="button"
+              disabled={chipsDisabled}
+              onClick={() => {
+                setVibe(chip);
+                void generate({ vibe: chip });
+              }}
+              className="border-border text-muted-foreground hover:bg-muted hover:text-foreground truncate rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors disabled:opacity-50"
+            >
+              {chip}
+            </button>
+          ))}
+        </div>
+
+        <p className="text-muted-foreground text-[11px]">
+          Or type your own vibe below. · press{" "}
+          <kbd className="border-border rounded border px-1 font-sans">Space</kbd> to shuffle
         </p>
       </div>
 
-      <Textarea
-        value={vibe}
-        onChange={(event) => setVibe(event.target.value)}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
-            event.preventDefault();
-            void generate();
-          }
-        }}
-        placeholder="e.g. warm editorial magazine, cream paper, deep ink, a single amber accent"
-        className="min-h-24 resize-none"
-      />
+      {/* COMPOSER */}
+      <div className="shrink-0 p-3">
+        <div className="bg-card focus-within:ring-ring/40 flex flex-col gap-1.5 rounded-[28px] border p-2 shadow-sm transition-shadow focus-within:shadow-md focus-within:ring-4">
+          {image || url ? (
+            <div className="flex flex-wrap gap-1.5 px-1 pt-1">
+              {image ? (
+                <span className="bg-muted inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px]">
+                  <span className="max-w-[160px] truncate">{image.name}</span>
+                  <button
+                    type="button"
+                    onClick={() => setImage(null)}
+                    aria-label="Remove image"
+                    className="text-muted-foreground hover:text-foreground leading-none"
+                  >
+                    ×
+                  </button>
+                </span>
+              ) : null}
+              {url ? (
+                <span className="bg-muted inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px]">
+                  <span className="max-w-[180px] truncate">{url.replace(/^https?:\/\//, "")}</span>
+                  <button
+                    type="button"
+                    onClick={() => setUrl(null)}
+                    aria-label="Remove URL"
+                    className="text-muted-foreground hover:text-foreground leading-none"
+                  >
+                    ×
+                  </button>
+                </span>
+              ) : null}
+            </div>
+          ) : null}
 
-      <div className="flex flex-wrap gap-1.5">
-        {SUGGESTIONS.map((s) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => setVibe(s)}
-            className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          >
-            {s}
-          </button>
-        ))}
+          {urlOpen ? (
+            <div className="flex items-center gap-2 px-2 pt-1">
+              <HugeiconsIcon icon={Link01Icon} className="text-muted-foreground size-4 shrink-0" />
+              <input
+                autoFocus
+                value={urlDraft}
+                onChange={(e) => setUrlDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    commitUrl();
+                  }
+                  if (e.key === "Escape") {
+                    setUrlOpen(false);
+                    setUrlDraft("");
+                  }
+                }}
+                placeholder="Paste a URL — e.g. linear.app"
+                inputMode="url"
+                className="placeholder:text-muted-foreground/70 flex-1 bg-transparent text-[13px] outline-none"
+              />
+              <button type="button" onClick={commitUrl} className="text-primary text-[12px] font-medium">
+                Add
+              </button>
+            </div>
+          ) : null}
+
+          <textarea
+            ref={textareaRef}
+            value={vibe}
+            onChange={(e) => setVibe(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                submitComposer();
+              }
+            }}
+            rows={1}
+            placeholder={PLACEHOLDERS[phIdx]}
+            aria-label="Describe the vibe"
+            className="placeholder:text-muted-foreground/80 max-h-[160px] min-h-[40px] w-full resize-none bg-transparent px-2 py-1.5 text-[14px] leading-6 outline-none"
+          />
+
+          <div className="flex items-center justify-between px-1">
+            <div className="flex items-center gap-1">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-9 rounded-full"
+                onClick={() => fileInputRef.current?.click()}
+                aria-label="Attach a screenshot"
+                title="Attach a screenshot"
+              >
+                <HugeiconsIcon icon={Attachment01Icon} className="size-[18px]" strokeWidth={1.5} />
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className={cn("size-9 rounded-full", urlOpen && "bg-muted text-foreground")}
+                onClick={() => setUrlOpen((v) => !v)}
+                aria-label="Paste a URL"
+                title="Paste a URL"
+              >
+                <HugeiconsIcon icon={Link01Icon} className="size-[18px]" strokeWidth={1.5} />
+              </Button>
+            </div>
+            <Button
+              type="button"
+              size="icon"
+              className="size-10 rounded-full"
+              onClick={submitComposer}
+              disabled={sendDisabled}
+              aria-label="Generate"
+            >
+              {busy ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <HugeiconsIcon icon={ArrowUp02Icon} className="size-[18px]" strokeWidth={2} />
+              )}
+            </Button>
+          </div>
+        </div>
+
+        {!hasOpenRouter || needsKey ? (
+          <p className="border-border/60 text-muted-foreground mt-2 rounded-md border border-dashed p-3 text-[11px] leading-relaxed">
+            AI generation needs an <code className="font-mono">OPENROUTER_API_KEY</code>. Add one in{" "}
+            <Link
+              href="/admin/settings/keys"
+              className="text-foreground underline underline-offset-2 hover:opacity-80"
+            >
+              Settings → Keys
+            </Link>{" "}
+            — or use Surprise me, pick a preset, or edit tokens directly.
+          </p>
+        ) : null}
+
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={(e) => {
+            void onPickImage(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
       </div>
-
-      <Button type="button" onClick={() => void generate()} disabled={generating || !vibe.trim()}>
-        {generating ? (
-          <>
-            <Loader2 className="size-4 animate-spin" /> Generating…
-          </>
-        ) : (
-          <>
-            <Sparkles className="size-4" /> Generate theme
-          </>
-        )}
-      </Button>
-
-      {needsKey ? (
-        <p className="rounded-md border border-dashed border-border/60 p-3 text-[11px] leading-relaxed text-muted-foreground">
-          AI generation needs an <code className="font-mono">OPENROUTER_API_KEY</code>.
-          Without one this stays manual — pick a preset, hit Randomize, or edit
-          tokens directly.
-        </p>
-      ) : (
-        <p className="text-[10px] text-muted-foreground">⌘/Ctrl + Enter to generate.</p>
-      )}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Copy, Dices, Eye, Loader2, Palette } from "lucide-react";
+import { Check, Copy, Dices, Eye, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -22,15 +22,27 @@ import { randomizeTheme } from "@/lib/theme/randomize";
 import { cn } from "@/lib/utils";
 
 /**
- * Studio topbar. Holds: brand label, presets dropdown (with swatch rows),
- * mode switch, A11y score chip (jumps to the A11y tab), Randomize, Copy CSS,
- * and the primary Apply & Save.
- *
- * Single-tenant port — DROPPED: account, save-to-cloud, sharing, command
- * palette, install/export-registry, fullscreen. Apply & Save POSTs the payload
- * to /api/theme which writes app/theme.css.
+ * Studio controls split to live INSIDE the admin header on /admin/appearance —
+ * one toolbar, not two. Left cluster sits next to the "Appearance" breadcrumb;
+ * right cluster sits before the owner menu. Both read the ThemeStudioProvider
+ * that AdminShell lifts to wrap the header + body for this route, so they share
+ * one state with the studio panes below.
  */
-export function StudioTopbar({ onJumpToA11y }: { onJumpToA11y?: () => void }) {
+
+/** LEFT — preset menu, right after the "Appearance" breadcrumb. */
+export function StudioHeaderControls() {
+  return (
+    <div className="flex min-w-0 items-center gap-2">
+      <span className="text-border hidden sm:inline" aria-hidden>
+        |
+      </span>
+      <PresetMenu />
+    </div>
+  );
+}
+
+/** RIGHT — mode / a11y / randomize / copy / save (before the owner menu). */
+export function StudioHeaderActions() {
   const { payload, mode, setMode, dispatch } = useThemeStudio();
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -76,53 +88,31 @@ export function StudioTopbar({ onJumpToA11y }: { onJumpToA11y?: () => void }) {
   };
 
   return (
-    <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-border bg-background px-3 py-3 sm:px-4">
-      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-        <span className="inline-flex shrink-0 items-center gap-2 px-1.5 py-1">
-          <Palette className="size-4 text-primary" />
-          <span className="text-sm font-semibold tracking-tight text-foreground">
-            Theme Studio
-          </span>
-        </span>
-        <div className="hidden lg:flex">
-          <PresetMenu />
-        </div>
-      </div>
-
-      <div className="flex items-center gap-1.5">
-        <ModeSwitch mode={mode} onChange={setMode} />
-
-        <TopbarSeparator />
-
-        <div className="hidden sm:inline-flex">
-          <A11yBadge score={a11yScore} onClick={onJumpToA11y} />
-        </div>
-
-        <TopbarSeparator />
-
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          onClick={handleRandom}
-          aria-label="Randomize theme"
-          title="Randomize"
-        >
-          <Dices className="size-4" />
-        </Button>
-
-        <Button type="button" variant="outline" size="default" onClick={handleCopy}>
-          {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-          <span className="hidden sm:inline">{copied ? "Copied" : "Copy CSS"}</span>
-        </Button>
-
-        <Button type="button" size="default" onClick={handleSave} disabled={saving}>
-          {saving ? <Loader2 className="size-4 animate-spin" /> : null}
-          <span className="hidden sm:inline">{saving ? "Saving…" : "Apply & Save"}</span>
-          <span className="sm:hidden">{saving ? "…" : "Save"}</span>
-        </Button>
-      </div>
-    </header>
+    <div className="flex items-center gap-1 sm:gap-1.5">
+      <ModeSwitch mode={mode} onChange={setMode} />
+      <Separator />
+      <A11yBadge score={a11yScore} />
+      <Separator />
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        onClick={handleRandom}
+        aria-label="Randomize theme"
+        title="Randomize"
+      >
+        <Dices className="size-4" />
+      </Button>
+      <Button type="button" variant="outline" size="default" onClick={handleCopy}>
+        {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+        <span className="hidden lg:inline">{copied ? "Copied" : "Copy CSS"}</span>
+      </Button>
+      <Button type="button" size="default" onClick={handleSave} disabled={saving}>
+        {saving ? <Loader2 className="size-4 animate-spin" /> : null}
+        <span className="hidden sm:inline">{saving ? "Saving…" : "Apply & Save"}</span>
+        <span className="sm:hidden">{saving ? "…" : "Save"}</span>
+      </Button>
+    </div>
   );
 }
 
@@ -132,12 +122,12 @@ function PresetMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button type="button" variant="outline" size="sm" className="max-w-[200px]">
+        <Button type="button" variant="outline" size="sm" className="max-w-[160px]">
           <span className="truncate">{presetName}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-60">
-        <DropdownMenuLabel className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+        <DropdownMenuLabel className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
           Presets
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
@@ -153,7 +143,7 @@ function PresetMenu() {
                 {swatches.map((color, i) => (
                   <span
                     key={i}
-                    className="size-3 rounded-full border border-border/40 bg-clip-padding shadow-sm"
+                    className="border-border/40 size-3 rounded-full border bg-clip-padding shadow-sm"
                     style={{ backgroundColor: color, zIndex: swatches.length - i }}
                   />
                 ))}
@@ -168,33 +158,30 @@ function PresetMenu() {
   );
 }
 
-/** Contrast-audit chip — tinted by severity; jumps to the A11y tab. */
-function A11yBadge({ score, onClick }: { score: number; onClick?: () => void }) {
+/** Contrast-audit chip — tinted by severity (read-only; details live in the A11y tab). */
+function A11yBadge({ score }: { score: number }) {
   const sev = scoreSeverity(score);
   const colorClass =
     sev === "good"
-      ? "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/15"
+      ? "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10"
       : sev === "warn"
-        ? "text-amber-600 dark:text-amber-400 bg-amber-500/10 hover:bg-amber-500/15"
-        : "text-red-600 dark:text-red-400 bg-red-500/10 hover:bg-red-500/15";
+        ? "text-amber-600 dark:text-amber-400 bg-amber-500/10"
+        : "text-red-600 dark:text-red-400 bg-red-500/10";
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={!onClick}
+    <span
       aria-label={`Accessibility score ${score} out of 100`}
       title={`WCAG AA score ${score}/100 (worst of light/dark)`}
       className={cn(
-        "inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs font-semibold transition-colors disabled:cursor-default",
+        "inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs font-semibold",
         colorClass,
       )}
     >
       <Eye className="size-4" />
       <span className="tabular-nums">{score}</span>
-    </button>
+    </span>
   );
 }
 
-function TopbarSeparator() {
-  return <span aria-hidden className="mx-1 hidden h-5 w-px bg-border sm:inline-block" />;
+function Separator() {
+  return <span aria-hidden className="bg-border mx-0.5 hidden h-5 w-px sm:inline-block" />;
 }

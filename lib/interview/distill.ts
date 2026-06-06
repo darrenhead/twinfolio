@@ -8,7 +8,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { generateText } from "ai";
 
-import { getChatModel, hasOpenRouter, openrouterProviderOptions } from "@/lib/ai/openrouter";
+import {
+  MAX_OUTPUT_TOKENS,
+  getChatModel,
+  hasOpenRouter,
+  openrouterProviderOptions,
+} from "@/lib/ai/openrouter";
 import {
   buildDistillSystemPrompt,
   buildProfileMergeSystemPrompt,
@@ -88,6 +93,7 @@ export async function distillTranscript(
       // Low temperature: distillation should faithfully reorganize what was said
       // (preserving wording + language), not creatively rewrite or translate it.
       temperature: 0.3,
+      maxOutputTokens: MAX_OUTPUT_TOKENS,
       providerOptions: openrouterProviderOptions(),
     });
 
@@ -134,6 +140,7 @@ export async function mergeIntoProfile(
       prompt: `CURRENT DOCUMENT\n\n${existingProfile}\n\n---\n\nNEW NOTES FROM THE LATEST INTERVIEW\n\n${newNotes}`,
       // Low temperature: this is a faithful reconciliation, not a rewrite.
       temperature: 0.3,
+      maxOutputTokens: MAX_OUTPUT_TOKENS,
       providerOptions: openrouterProviderOptions(),
     });
 
@@ -166,6 +173,7 @@ export async function classifyTarget(
       // Cap the transcript — the classifier only needs the gist, not every word.
       prompt: transcriptToText(transcript).slice(0, 12_000),
       temperature: 0,
+      maxOutputTokens: MAX_OUTPUT_TOKENS,
       providerOptions: openrouterProviderOptions(),
     });
     return parseRouteTarget(text, projects);
@@ -196,6 +204,7 @@ export async function suggestProfileUpdates(
       system: buildProfileSuggestSystemPrompt(current),
       prompt: transcriptToText(transcript).slice(0, 12_000),
       temperature: 0.2,
+      maxOutputTokens: MAX_OUTPUT_TOKENS,
       providerOptions: openrouterProviderOptions(),
     });
 

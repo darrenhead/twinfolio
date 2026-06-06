@@ -1,12 +1,9 @@
-import { StudioShell } from "@/components/theme-studio/studio-shell";
+import { redirect } from "next/navigation";
 
-export default function AppearanceThemePage() {
-  // Full-bleed: AdminShell gives /admin/appearance/theme a flex-fill <main>
-  // below its h-14 header, so the studio fills that with min-h-0 and owns its
-  // own topbar + independent scroll panes.
-  return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <StudioShell />
-    </div>
-  );
+/**
+ * Legacy route. The Theme Studio is now the Appearance page itself, so this
+ * old deep-link just forwards there (mirrors app/admin/branding/page.tsx).
+ */
+export default function AppearanceThemeRedirect() {
+  redirect("/admin/appearance");
 }

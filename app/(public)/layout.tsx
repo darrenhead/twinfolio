@@ -2,6 +2,7 @@ import { cookies } from "next/headers"
 
 import { SiteHeader } from "@/components/layout/site-header"
 import { SiteSidebar } from "@/components/layout/site-sidebar"
+import { PreviewThemeBridge } from "@/components/layout/preview-theme-bridge"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { resolveBrandMark } from "@/lib/brand"
 import { config } from "@/lib/config"
@@ -27,6 +28,9 @@ export default async function PublicLayout({
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
+      {/* No-op on the live site; applies the studio's draft theme when this
+          site is embedded as a preview iframe in the admin (?preview=1). */}
+      <PreviewThemeBridge />
       <SiteSidebar
         name={name}
         avatar={avatar}

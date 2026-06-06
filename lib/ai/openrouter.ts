@@ -16,6 +16,15 @@ export function hasOpenRouter(): boolean {
 }
 
 /**
+ * Cap on model output tokens for every LLM call. Without it the AI SDK lets the
+ * provider default to the model's MAX output (65k+ on Gemini), which OpenRouter
+ * pre-authorizes credits for — failing on low-balance/BYOK accounts before the
+ * (≈$0) BYOK cost even applies. A few thousand tokens covers a chat reply, an
+ * interview turn, a distilled note, or a full theme JSON.
+ */
+export const MAX_OUTPUT_TOKENS = 8192;
+
+/**
  * Resolve a chat model from OpenRouter. Identity (Referer/Title) is sourced
  * from the site config so OpenRouter can attribute traffic to this deployment.
  */

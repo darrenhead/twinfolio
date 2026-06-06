@@ -10,9 +10,17 @@ import { config } from "@/lib/config";
  * With `conversationId={null}` the surface renders the centered
  * "Hey, I'm {name}" landing with a pill composer. Once a visitor starts a
  * chat it persists to localStorage and the URL becomes `/c/<id>`.
+ *
+ * `?preview=1` (set when embedded as the admin Theme Studio preview iframe)
+ * runs the chat ephemerally — no history persistence, no URL swap.
  */
-export default function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ preview?: string }>;
+}) {
   const { persona } = config;
+  const { preview } = await searchParams;
   return (
     <ChatSurface
       conversationId={null}
@@ -21,6 +29,7 @@ export default function HomePage() {
       heroSubtitle={persona.heroSubtitle}
       composerPlaceholder={persona.composerPlaceholder}
       greeting={persona.greeting}
+      preview={preview === "1"}
     />
   );
 }

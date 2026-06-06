@@ -8,6 +8,7 @@ import {
   type UIMessage,
 } from "ai";
 import {
+  MAX_OUTPUT_TOKENS,
   getChatModel,
   hasOpenRouter,
   openrouterProviderOptions,
@@ -85,25 +86,31 @@ export async function POST(req: Request): Promise<Response> {
   const chunks: RagChunk[] = await getRagBackend()
     .retrieve(ragQuery)
     .catch(() => []);
-  const system = buildSystemPrompt(formatContextBlock(chunks), project);
+  // Privacy: when sources are hidden, the twin still grounds in the corpus but
+  // emits no [N] markers (prompt) and no citation receipts (stream, below).
+  const showSources = config.site.showSources;
+  const system = buildSystemPrompt(formatContextBlock(chunks), project, { cite: showSources });
 
   const live = hasOpenRouter();
 
   const stream = createUIMessageStream<UIMessage>({
     execute: async ({ writer }) => {
-      // Emit citations FIRST so the UI can render the source strip immediately.
-      chunks.forEach((chunk, i) => {
-        writer.write({
-          type: "data-citation",
-          id: chunk.id,
-          data: {
-            n: i + 1,
-            sourceName: chunk.sourceName,
-            snippet: chunk.content.slice(0, 400),
-            similarity: chunk.similarity,
-          },
+      // Emit citations FIRST so the UI can render the source strip immediately —
+      // unless the owner has hidden sources for privacy.
+      if (showSources) {
+        chunks.forEach((chunk, i) => {
+          writer.write({
+            type: "data-citation",
+            id: chunk.id,
+            data: {
+              n: i + 1,
+              sourceName: chunk.sourceName,
+              snippet: chunk.content.slice(0, 400),
+              similarity: chunk.similarity,
+            },
+          });
         });
-      });
+      }
 
       if (live) {
         // ── Real path: stream from the model via OpenRouter ──────────────────
@@ -111,6 +118,7 @@ export async function POST(req: Request): Promise<Response> {
           model: getChatModel(),
           system,
           messages: await convertToModelMessages(messages),
+          maxOutputTokens: MAX_OUTPUT_TOKENS,
           providerOptions: openrouterProviderOptions(),
           onFinish: ({ totalUsage }) => {
             // Reconcile the pre-charged estimate against real token usage.
@@ -139,12 +147,12 @@ export async function POST(req: Request): Promise<Response> {
       const sourceLine =
         chunks.length > 0
           ? `I also found ${chunks.length} relevant source${chunks.length === 1 ? "" : "s"} in the RAG corpus for your question — you'd see those cited once a model key is connected.`
-          : `RAG found no matching sources for that question yet (and no Gemini key is set), so there's nothing to cite right now.`;
+          : `RAG found no matching sources for that question yet (the retrieval index may be empty or not built), so there's nothing to cite right now.`;
 
       const lines = [
         "Hey — thanks for trying the chat! ",
         "I'm running in **demo mode** right now: no model key is connected, so this is a canned reply rather than a real, grounded answer. ",
-        "To bring me to life, add an `OPENROUTER_API_KEY` (and optionally a Gemini File Search store for RAG) to `.env.local` and reload. ",
+        "To bring me to life, add an `OPENROUTER_API_KEY` to `.env.local` and reload — that one key powers both chat and the local memory index. ",
         sourceLine,
       ];
 

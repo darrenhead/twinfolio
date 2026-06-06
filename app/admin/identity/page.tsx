@@ -123,7 +123,7 @@ export default function IdentityPage() {
           </div>
         </CollapsibleSection>
 
-        <CollapsibleSection title="Site" description="Name, tagline, and social links.">
+        <CollapsibleSection title="Site" description="Name, description, and social links.">
           <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Site name">
@@ -133,6 +133,12 @@ export default function IdentityPage() {
                 <Input value={config.site.tagline} onChange={(e) => patchSite({ tagline: e.target.value })} />
               </Field>
             </div>
+            <Field label="Description" hint="Used for SEO and link previews.">
+              <Input
+                value={config.site.description}
+                onChange={(e) => patchSite({ description: e.target.value })}
+              />
+            </Field>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="GitHub">
                 <Input

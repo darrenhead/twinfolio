@@ -46,6 +46,38 @@ export function fileToAvatarDataUrl(file: File): Promise<string> {
 }
 
 /**
+ * Downscale a SCREENSHOT to a ≤768px webp data URL — bigger than the avatar cap
+ * so UI/text detail survives for the Theme Studio's vision palette/mood
+ * extraction, while keeping the upload payload to tens of KB. Same FileReader →
+ * canvas → webp plumbing as {@link fileToAvatarDataUrl}.
+ */
+export function fileToScreenshotDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(reader.error ?? new Error("read failed"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("decode failed"));
+      img.onload = () => {
+        const max = 768;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return reject(new Error("no canvas"));
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/webp", 0.85));
+      };
+      img.src = reader.result as string;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/**
  * Avatar field — a circular dropzone showing the owner's initials until they
  * upload a photo (click to pick, or drag & drop). The image is stored inline on
  * `persona.avatar` as a small data URL.
