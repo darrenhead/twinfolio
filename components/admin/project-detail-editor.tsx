@@ -61,10 +61,22 @@ export function ProjectDetailEditor({
   // Whether the slug still tracks the name (auto-derive) vs. the user having
   // taken manual control of it. Only relevant when !slugLocked.
   const [slugTracksName, setSlugTracksName] = React.useState(true);
+  // Track the project by slug, but follow it through renames. Editing the Name
+  // auto-derives the slug; if we kept looking the project up by the immutable
+  // ROUTE slug it would vanish the instant a key is pressed (the "Project not
+  // found" flash). So we hold a local `currentSlug` that the rename handlers
+  // advance, and re-sync it whenever the ROUTE slug changes (save→replace, or
+  // navigating to a different project) via the standard reset-on-prop-change.
+  const [currentSlug, setCurrentSlug] = React.useState(slug);
+  const [routeSlug, setRouteSlug] = React.useState(slug);
+  if (slug !== routeSlug) {
+    setRouteSlug(slug);
+    setCurrentSlug(slug);
+  }
 
   if (!config) return <EditorStatus state={state} error={error} />;
 
-  const index = config.projects.findIndex((p) => p.slug === slug);
+  const index = config.projects.findIndex((p) => p.slug === currentSlug);
   const proj = index === -1 ? undefined : config.projects[index];
 
   if (!proj) {
@@ -91,13 +103,20 @@ export function ProjectDetailEditor({
   // Typing the Name derives the Slug while it still tracks the name (and the
   // project isn't slug-locked) — replicating the old name→slug autotrack.
   const onName = (name: string) => {
-    if (!slugLocked && slugTracksName) patch({ name, slug: slugify(name) });
-    else patch({ name });
+    if (!slugLocked && slugTracksName) {
+      const nextSlug = slugify(name);
+      patch({ name, slug: nextSlug });
+      setCurrentSlug(nextSlug); // follow the auto-derived slug so the lookup holds
+    } else {
+      patch({ name });
+    }
   };
 
   const onSlug = (value: string) => {
     setSlugTracksName(false); // the user took manual control of the slug
-    patch({ slug: slugify(value) });
+    const nextSlug = slugify(value);
+    patch({ slug: nextSlug });
+    setCurrentSlug(nextSlug);
   };
 
   const onSave = async () => {
