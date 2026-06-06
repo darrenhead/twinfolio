@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useTranslations } from "next-intl"
 
 /**
  * Admin chrome breadcrumb trail, shown in the sticky topbar. Built off the URL
@@ -11,29 +12,34 @@ import { usePathname } from "next/navigation"
  *
  * Adapted from darrenhead's admin breadcrumbs for the template's nav.
  */
-const LABELS: Record<string, string> = {
-  onboarding: "Onboarding",
-  identity: "Identity",
-  knowledge: "Knowledge",
-  branding: "Branding",
-  appearance: "Appearance",
-  theme: "Theme",
-  models: "Models",
-  usage: "Usage",
-  settings: "Settings",
-  deploy: "Deploy",
+// Maps a URL segment to its translation key under the adminNav namespace.
+const LABEL_KEYS: Record<string, string> = {
+  onboarding: "onboarding",
+  identity: "identity",
+  knowledge: "knowledge",
+  branding: "branding",
+  appearance: "appearance",
+  theme: "theme",
+  models: "models",
+  usage: "usage",
+  settings: "settings",
+  deploy: "deploy",
 }
+
+type Translator = ReturnType<typeof useTranslations>
 
 type Crumb = { href: string; label: string }
 
-function labelFor(segment: string): string {
-  return LABELS[segment] ?? segment.charAt(0).toUpperCase() + segment.slice(1)
+function labelFor(segment: string, t: Translator): string {
+  return segment in LABEL_KEYS
+    ? t(LABEL_KEYS[segment])
+    : segment.charAt(0).toUpperCase() + segment.slice(1)
 }
 
-function getCrumbs(pathname: string): Crumb[] {
+function getCrumbs(pathname: string, t: Translator): Crumb[] {
   const parts = pathname.split("/").filter(Boolean)
   if (parts.length === 0 || parts[0] !== "admin") return []
-  if (parts.length === 1) return [{ href: "/admin", label: "Dashboard" }]
+  if (parts.length === 1) return [{ href: "/admin", label: t("dashboard") }]
 
   const tail = parts.slice(1)
   return tail.map((segment, i) => {
@@ -42,9 +48,9 @@ function getCrumbs(pathname: string): Crumb[] {
     const label =
       tail[i - 1] === "knowledge"
         ? segment === "new"
-          ? "New note"
+          ? t("newNote")
           : safeDecode(segment)
-        : labelFor(segment)
+        : labelFor(segment, t)
     return { href: "/admin/" + tail.slice(0, i + 1).join("/"), label }
   })
 }
@@ -59,12 +65,13 @@ function safeDecode(segment: string): string {
 
 export function AdminBreadcrumbs() {
   const pathname = usePathname()
-  const crumbs = getCrumbs(pathname ?? "/admin")
+  const t = useTranslations("adminNav")
+  const crumbs = getCrumbs(pathname ?? "/admin", t)
 
   if (crumbs.length === 0) return null
 
   return (
-    <nav aria-label="Breadcrumb" className="min-w-0">
+    <nav aria-label={t("breadcrumb")} className="min-w-0">
       <ol className="flex min-w-0 items-center gap-1.5 text-xs">
         {crumbs.map((c, i) => {
           const isLast = i === crumbs.length - 1

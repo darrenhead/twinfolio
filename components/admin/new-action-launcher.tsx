@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Popover } from "radix-ui";
 import { toast } from "sonner";
 import {
@@ -67,6 +68,7 @@ export function NewActionLauncher({
   upload: UploadAccept;
 }) {
   const router = useRouter();
+  const t = useTranslations("adminNav");
   const isMobile = useIsMobile();
   const { state } = useSidebar();
   const collapsed = state === "collapsed" && !isMobile;
@@ -151,7 +153,7 @@ export function NewActionLauncher({
       close();
       router.push(`/admin/knowledge/projects/${slug}`);
     } catch {
-      toast.error("Couldn't create a project — try the Knowledge tab.");
+      toast.error(t("createProjectError"));
     } finally {
       setBusy(false);
     }
@@ -162,7 +164,7 @@ export function NewActionLauncher({
   const trigger = (
     <button
       type="button"
-      aria-label="New"
+      aria-label={t("new")}
       className={cn(
         "group/new-fab bg-primary text-primary-foreground ring-offset-background focus-visible:ring-ring relative flex h-11 w-full items-center gap-2 rounded-lg px-3 text-sm font-medium shadow-sm outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-offset-2",
         // Collapsed rail → circular 40px FAB, icon only.
@@ -170,7 +172,7 @@ export function NewActionLauncher({
       )}
     >
       <Plus className="size-[18px] shrink-0" strokeWidth={2.25} aria-hidden />
-      <span className="group-data-[collapsible=icon]:hidden">New</span>
+      <span className="group-data-[collapsible=icon]:hidden">{t("new")}</span>
       <ChevronDown
         className="ml-auto size-4 shrink-0 opacity-70 group-data-[collapsible=icon]:hidden"
         aria-hidden
@@ -182,47 +184,47 @@ export function NewActionLauncher({
 
   const menu = (
     <div className="flex flex-col gap-0.5 p-1.5">
-      <ActionRow icon={Mic} label="Start an interview" emphasized disabled={busy} onClick={goInterview} />
+      <ActionRow icon={Mic} label={t("startInterview")} emphasized disabled={busy} onClick={goInterview} />
       {canWrite ? (
         <>
           <Divider />
           <ActionRow
             icon={Upload}
-            label="Upload files"
+            label={t("uploadFiles")}
             hint={upload.hint}
             disabled={busy}
             onClick={pickFiles}
           />
-          <ActionRow icon={Link2} label="Import from URL" disabled={busy} onClick={() => setView("url")} />
-          <ActionRow icon={Pencil} label="Write a note" disabled={busy} onClick={goNote} />
+          <ActionRow icon={Link2} label={t("importFromUrl")} disabled={busy} onClick={() => setView("url")} />
+          <ActionRow icon={Pencil} label={t("writeNote")} disabled={busy} onClick={goNote} />
         </>
       ) : null}
       <Divider />
-      <ActionRow icon={FolderPlus} label="Add a project" disabled={busy} onClick={createProject} />
+      <ActionRow icon={FolderPlus} label={t("addProject")} disabled={busy} onClick={createProject} />
     </div>
   );
 
   const urlView = (
     <div className="flex flex-col gap-2 p-3">
-      <p className="text-muted-foreground px-1 text-xs">Import a web page as a note.</p>
+      <p className="text-muted-foreground px-1 text-xs">{t("importWebPageHint")}</p>
       <Input
         value={url}
         onChange={(e) => setUrl(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter") void doImport();
         }}
-        placeholder="https://example.com/article"
+        placeholder={t("urlPlaceholder")}
         inputMode="url"
         autoFocus
         className="h-9"
       />
       <div className="flex items-center justify-end gap-2">
         <Button type="button" size="sm" variant="ghost" onClick={() => setView("menu")} disabled={busy}>
-          Back
+          {t("back")}
         </Button>
         <Button type="button" size="sm" onClick={() => void doImport()} disabled={busy || !url.trim()}>
           {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-          Fetch &amp; save
+          {t("fetchAndSave")}
         </Button>
       </div>
     </div>
@@ -251,9 +253,9 @@ export function NewActionLauncher({
           <DrawerTrigger asChild>{trigger}</DrawerTrigger>
           <DrawerContent>
             <DrawerHeader className="pb-0">
-              <DrawerTitle>{view === "url" ? "Import from URL" : "New"}</DrawerTitle>
+              <DrawerTitle>{view === "url" ? t("importFromUrl") : t("new")}</DrawerTitle>
               <DrawerDescription className="sr-only">
-                Quick actions to grow your twin
+                {t("drawerDescription")}
               </DrawerDescription>
             </DrawerHeader>
             <div className="px-2 pb-[max(env(safe-area-inset-bottom),12px)]">
@@ -276,7 +278,7 @@ export function NewActionLauncher({
             <TooltipTrigger asChild>
               <Popover.Trigger asChild>{trigger}</Popover.Trigger>
             </TooltipTrigger>
-            <TooltipContent side="right">New</TooltipContent>
+            <TooltipContent side="right">{t("new")}</TooltipContent>
           </Tooltip>
         ) : (
           <Popover.Trigger asChild>{trigger}</Popover.Trigger>

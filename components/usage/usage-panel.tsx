@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import { useTranslations } from "next-intl";
+
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   InformationCircleIcon,
@@ -115,8 +117,8 @@ function useLiveUsage(): LiveUsage | null {
 }
 
 /** Format a reset timestamp as a short local time, e.g. "midnight" / "12:00 AM". */
-function resetLabel(resetAt: number): string {
-  if (!Number.isFinite(resetAt) || resetAt <= 0) return "midnight";
+function resetLabel(resetAt: number, midnightLabel: string): string {
+  if (!Number.isFinite(resetAt) || resetAt <= 0) return midnightLabel;
   return new Date(resetAt).toLocaleTimeString("en-US", {
     hour: "numeric",
     minute: "2-digit",
@@ -165,6 +167,7 @@ export function UsagePanel({
   enabled: boolean;
   limitMessage: string;
 }) {
+  const t = useTranslations("usage");
   const conversations = useConversations();
   const live = useLiveUsage();
   const today = startOfToday();
@@ -201,10 +204,10 @@ export function UsagePanel({
     <Tabs defaultValue="personal" className="flex flex-col gap-6">
       <TabsList className="w-full sm:w-auto">
         <TabsTrigger value="personal" className="flex-1 sm:flex-none">
-          Personal
+          {t("tabs.personal")}
         </TabsTrigger>
         <TabsTrigger value="site" className="flex-1 gap-1.5 sm:flex-none">
-          Site-wide
+          {t("tabs.siteWide")}
           {siteAlert !== "ok" ? (
             <span
               aria-hidden
@@ -222,16 +225,18 @@ export function UsagePanel({
         <section className="bg-card border-border/60 rounded-2xl border p-5 sm:p-6">
           <header className="mb-5 flex items-center gap-2">
             <h2 className="text-foreground text-sm font-medium">
-              Your activity{" "}
+              {t("personal.activityTitle")}{" "}
               <span className="text-muted-foreground font-normal">
-                {live ? "· this visitor" : "· this device"}
+                {live
+                  ? t("personal.activityScopeVisitor")
+                  : t("personal.activityScopeDevice")}
               </span>
             </h2>
             <MetricInfo
               content={
                 live
-                  ? "Your real server-side count today, as enforced by the chat route. Falls back to this browser's local tally if the live count is unavailable."
-                  : "Counted from conversations stored in this browser. Other devices and incognito windows have their own count."
+                  ? t("personal.activityInfoLive")
+                  : t("personal.activityInfoLocal")
               }
             />
             {liveEnabled ? (
@@ -249,26 +254,33 @@ export function UsagePanel({
           <BudgetRing
             used={visitorTurnsToday}
             cap={liveCaps.perVisitorDailyTurns}
-            label="Messages today"
+            label={t("personal.messagesTodayLabel")}
             sublabel={
               liveEnabled
                 ? live
-                  ? `Resets at ${resetLabel(live.visitor.resetAt)}, your local time.`
-                  : "Resets at midnight, your local time."
-                : "Limits are currently off for this site."
+                  ? t("personal.resetsAtLocal", {
+                      time: resetLabel(
+                        live.visitor.resetAt,
+                        t("midnight"),
+                      ),
+                    })
+                  : t("personal.resetsAtMidnightLocal")
+                : t("personal.limitsOff")
             }
           />
 
           {live && liveEnabled && !live.metered ? (
             <p className="text-muted-foreground/80 border-border/60 mt-5 rounded-xl border border-dashed px-3 py-2.5 text-xs leading-relaxed">
-              <span className="text-foreground font-medium">
-                You&apos;re not being metered.
-              </span>{" "}
-              Owner and trusted-IP requests don&apos;t count against the budget — and in
-              local development everyone is treated as the owner, so this stays at zero.
-              Deploy with an{" "}
-              <code className="bg-muted rounded px-1 py-0.5 text-[11px]">ADMIN_TOKEN</code>{" "}
-              set and real visitors will count here.
+              {t.rich("personal.notMetered", {
+                strong: (chunks) => (
+                  <span className="text-foreground font-medium">{chunks}</span>
+                ),
+                code: (chunks) => (
+                  <code className="bg-muted rounded px-1 py-0.5 text-[11px]">
+                    {chunks}
+                  </code>
+                ),
+              })}
             </p>
           ) : null}
         </section>
@@ -279,21 +291,19 @@ export function UsagePanel({
               <HugeiconsIcon icon={BubbleChatIcon} className="size-4" strokeWidth={1.5} />
             }
             value={conversations.length}
-            label="Conversations"
+            label={t("personal.conversations")}
           />
           <StatTile
             icon={
               <HugeiconsIcon icon={Message02Icon} className="size-4" strokeWidth={1.5} />
             }
             value={totalTurns}
-            label="Total messages"
+            label={t("personal.totalMessages")}
           />
         </section>
 
         <p className="text-muted-foreground/80 text-xs leading-relaxed">
-          Conversations are stored only in this browser (localStorage) — nothing is
-          sent to a server to track you, and clearing your site data resets these
-          numbers.
+          {t("personal.localStorageNote")}
         </p>
       </TabsContent>
 
@@ -303,68 +313,71 @@ export function UsagePanel({
 
         <section className="bg-card border-border/60 rounded-2xl border p-5 sm:p-6">
           <header className="mb-4 flex items-center gap-2">
-            <h2 className="text-foreground text-sm font-medium">Site-wide today</h2>
-            <MetricInfo content="Shared across every visitor on a rolling 24h window, vs the owner's daily budget. Enforced server-side in the chat route." />
+            <h2 className="text-foreground text-sm font-medium">
+              {t("site.title")}
+            </h2>
+            <MetricInfo content={t("site.titleInfo")} />
           </header>
 
           {liveEnabled ? (
             <div className="space-y-4">
               {siteTurns !== null ? (
                 <LimitLine
-                  label="Messages"
-                  tooltip="Total chat messages site-wide today, vs the cap."
+                  label={t("site.messagesLabel")}
+                  tooltip={t("site.messagesTooltip")}
                   used={siteTurns}
                   cap={liveCaps.siteDailyTurns}
                 />
               ) : (
                 <LimitRow
-                  label="Messages / day"
-                  tooltip="Total chat messages site-wide, vs the cap."
+                  label={t("site.messagesPerDayLabel")}
+                  tooltip={t("site.messagesPerDayTooltip")}
                   value={fmt(liveCaps.siteDailyTurns)}
                 />
               )}
               {siteTokens !== null ? (
                 <LimitLine
-                  label="Tokens"
-                  tooltip="The real cost ceiling — tokens spent across all visitors today, vs the owner's daily budget."
+                  label={t("site.tokensLabel")}
+                  tooltip={t("site.tokensTooltip")}
                   used={siteTokens}
                   cap={liveCaps.siteDailyTokens}
                   format={fmtCompact}
                 />
               ) : (
                 <LimitRow
-                  label="Tokens / day"
-                  tooltip="The real cost ceiling — the owner's daily token budget across all visitors."
+                  label={t("site.tokensPerDayLabel")}
+                  tooltip={t("site.tokensPerDayTooltip")}
                   value={fmtCompact(liveCaps.siteDailyTokens)}
                 />
               )}
 
               <p className="text-muted-foreground/70 border-border/60 border-t pt-3 text-xs leading-relaxed">
                 {live ? (
-                  <>Resets at {resetLabel(live.site.resetAt)}. </>
+                  <>
+                    {t("site.resetsAt", {
+                      time: resetLabel(live.site.resetAt, t("midnight")),
+                    })}{" "}
+                  </>
                 ) : null}
-                {live && !live.metered
-                  ? "Right now your own requests aren't metered (owner / local dev), so these can read zero until real visitors arrive. "
-                  : ""}
-                {live?.perInstance
-                  ? "In production these counts are tracked per server instance, so the true total across all instances may be higher — the owner sees exact spend on their dashboard. "
-                  : ""}
-                A rolling 30-day history would need a persistent store, which isn&apos;t
-                enabled on this deployment — so we show live totals rather than a chart.
+                {live && !live.metered ? t("site.notMeteredNote") : ""}
+                {live?.perInstance ? t("site.perInstanceNote") : ""}
+                {t("site.noHistoryNote")}
               </p>
             </div>
           ) : (
             <p className="text-muted-foreground text-sm">
-              Usage limiting is currently disabled for this site.
+              {t("site.limitingDisabled")}
             </p>
           )}
         </section>
 
         <p className="text-muted-foreground/80 rounded-xl border border-dashed px-3 py-2.5 text-xs leading-relaxed">
-          This chat runs on the owner&apos;s own AI budget. The caps above keep it free
-          and fast for everyone — when a cap trips, the chat pauses for everyone until
-          the window resets, and visitors see:{" "}
-          <span className="text-foreground">&ldquo;{limitMessage}&rdquo;</span>
+          {t.rich("site.budgetNote", {
+            message: limitMessage,
+            quoted: (chunks) => (
+              <span className="text-foreground">&ldquo;{chunks}&rdquo;</span>
+            ),
+          })}
         </p>
       </TabsContent>
     </Tabs>
@@ -380,6 +393,7 @@ function CapBadge({
   state: CapState;
   className?: string;
 }) {
+  const t = useTranslations("usage");
   if (state === "ok") return null;
   const reached = state === "reached";
   return (
@@ -392,7 +406,7 @@ function CapBadge({
         className,
       )}
     >
-      {reached ? "Cap reached" : "Cap approaching"}
+      {reached ? t("badge.reached") : t("badge.approaching")}
     </span>
   );
 }
@@ -407,6 +421,7 @@ function CapCallout({
   pct: number | null;
   resetAt?: number;
 }) {
+  const t = useTranslations("usage");
   if (state === "ok" || pct === null) return null;
   const reached = state === "reached";
   return (
@@ -422,15 +437,19 @@ function CapCallout({
         <CapBadge state={state} />
         <span className="text-foreground text-sm font-medium">
           {reached
-            ? "Site-wide cap reached"
-            : `${Math.round(pct)}% of today's site-wide budget consumed`}
+            ? t("callout.reachedTitle")
+            : t("callout.consumedTitle", { pct: Math.round(pct) })}
         </span>
       </div>
       <p className="text-muted-foreground text-xs leading-relaxed">
-        Anti-abuse ceilings shared across every visitor. When any daily cap trips,
-        the chat goes offline for <em>everyone</em> until the rolling 24h window
-        slides past it{resetAt ? ` (resets at ${resetLabel(resetAt)})` : ""} — your
-        personal quota doesn&apos;t override the site-wide one.
+        {t.rich("callout.body", {
+          resetSuffix: resetAt
+            ? t("callout.resetSuffix", {
+                time: resetLabel(resetAt, t("midnight")),
+              })
+            : "",
+          everyone: (chunks) => <em>{chunks}</em>,
+        })}
       </p>
     </div>
   );
@@ -474,6 +493,7 @@ function LimitLine({
   cap: number;
   format?: (n: number) => string;
 }) {
+  const t = useTranslations("usage");
   const hasCap = cap > 0;
   const displayUsed = hasCap ? Math.min(used, cap) : used;
   const pct = hasCap ? Math.min(100, (displayUsed / cap) * 100) : 0;
@@ -494,7 +514,7 @@ function LimitLine({
               exhausted ? "text-rose-600 dark:text-rose-400" : "text-foreground",
             )}
           >
-            {format(displayUsed)} of {format(cap)}
+            {t("usedOfCap", { used: format(displayUsed), cap: format(cap) })}
           </span>
           {hasCap ? (
             <span className="text-muted-foreground/70"> · {pctRounded}%</span>

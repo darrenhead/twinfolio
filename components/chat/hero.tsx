@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 
@@ -31,8 +32,9 @@ function initialsOf(name: string): string {
  * persona's initials when no avatar image is configured.
  */
 export function Hero({ name, avatar, subtitle, eyebrow, title, monogram }: HeroProps) {
+  const t = useTranslations("chat");
   const firstName = name.trim().split(/\s+/)[0] || name;
-  const heading = title ?? `Hey, I'm ${firstName}.`;
+  const heading = title ?? t("hero.greeting", { name: firstName });
   const circleText = monogram ?? initialsOf(name);
   // Persona mode uses the avatar image when set; project mode always uses a monogram.
   const showAvatar = !title && Boolean(avatar);

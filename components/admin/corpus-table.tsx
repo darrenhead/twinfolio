@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import {
   FileText,
   Link2,
@@ -71,6 +72,7 @@ export function CorpusTable({
    *  header) owns it; drag-to-upload still works either way. */
   showAdd?: boolean;
 }) {
+  const t = useTranslations("adminKnowledge");
   const router = useRouter();
   const refresh = React.useCallback(() => router.refresh(), [router]);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
@@ -120,18 +122,18 @@ export function CorpusTable({
         });
         const data = (await res.json().catch(() => null)) as { message?: string; error?: string } | null;
         if (!res.ok) {
-          toast.error(data?.message ?? data?.error ?? "Couldn't delete the file.");
+          toast.error(data?.message ?? data?.error ?? t("toast.deleteFailed"));
           return;
         }
-        toast.success(`Removed ${name}`);
+        toast.success(t("toast.removed", { name }));
         refresh();
       } catch {
-        toast.error("Network error — couldn't delete.");
+        toast.error(t("toast.networkError"));
       } finally {
         setDeleting(null);
       }
     },
-    [refresh],
+    [refresh, t],
   );
 
   // Confirmed deletion: run the delete, then close the dialog (the row's spinner
@@ -205,15 +207,15 @@ export function CorpusTable({
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="text-muted-foreground text-sm">
-          {files.length} item{files.length === 1 ? "" : "s"}
-          {canWrite ? null : " · read-only here"}
+          {t("itemCount", { count: files.length })}
+          {canWrite ? null : t("readOnlyHere")}
         </div>
         <div className="flex items-center gap-2">
           {files.length > 8 ? (
             <Input
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
-              placeholder="Filter…"
+              placeholder={t("filterPlaceholder")}
               className="h-9 w-36 sm:w-48"
             />
           ) : null}
@@ -222,7 +224,7 @@ export function CorpusTable({
               <DropdownMenuTrigger asChild>
                 <Button type="button" size="sm" disabled={busy}>
                   {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Plus className="size-4" aria-hidden />}
-                  Add
+                  {t("add")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
@@ -232,7 +234,7 @@ export function CorpusTable({
                   }}
                 >
                   <Upload className="size-4" aria-hidden />
-                  Upload files
+                  {t("addMenu.uploadFiles")}
                   <span className="text-muted-foreground/70 ml-auto text-[11px]">
                     {upload.hint}
                   </span>
@@ -243,12 +245,12 @@ export function CorpusTable({
                   }}
                 >
                   <Link2 className="size-4" aria-hidden />
-                  Import from URL
+                  {t("addMenu.importFromUrl")}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onSelect={() => router.push("/admin/knowledge/new")}>
                   <Pencil className="size-4" aria-hidden />
-                  Write a note
+                  {t("addMenu.writeNote")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -266,7 +268,7 @@ export function CorpusTable({
             onKeyDown={(e) => {
               if (e.key === "Enter") void importUrl();
             }}
-            placeholder="https://example.com/article"
+            placeholder={t("urlImporter.placeholder")}
             inputMode="url"
             autoFocus
             className="h-9 flex-1"
@@ -274,7 +276,7 @@ export function CorpusTable({
           <div className="flex items-center gap-2">
             <Button type="button" size="sm" onClick={() => void importUrl()} disabled={busy || !url.trim()}>
               {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-              Fetch &amp; save
+              {t("urlImporter.fetchAndSave")}
             </Button>
             <Button
               type="button"
@@ -285,7 +287,7 @@ export function CorpusTable({
                 setUrl("");
               }}
             >
-              Cancel
+              {t("cancel")}
             </Button>
           </div>
         </div>
@@ -295,23 +297,21 @@ export function CorpusTable({
       {files.length === 0 ? (
         <div className="rounded-xl border border-dashed border-border bg-muted/20 px-6 py-12 text-center">
           <FileText className="text-muted-foreground/60 mx-auto size-7" aria-hidden />
-          <p className="text-foreground mt-3 text-sm font-medium">No memories yet</p>
+          <p className="text-foreground mt-3 text-sm font-medium">{t("emptyState.title")}</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-sm text-sm">
-            {canWrite
-              ? "Add a document, import a URL, or interview your twin by voice — everything here grounds its answers."
-              : "Add documents (.md / .txt / .pdf / .docx / images …) to content/ in the repo to give your twin something to ground on."}
+            {canWrite ? t("emptyState.writable") : t("emptyState.readOnly")}
           </p>
         </div>
       ) : (
         <div className="overflow-hidden rounded-xl border border-border">
           <table className="w-full border-collapse text-sm">
-            <caption className="sr-only">Knowledge documents</caption>
+            <caption className="sr-only">{t("table.caption")}</caption>
             <thead>
               <tr className="border-b border-border bg-muted/30 text-left">
-                <th scope="col" className="text-muted-foreground px-4 py-2.5 font-medium">Name</th>
-                <th scope="col" className="text-muted-foreground hidden px-3 py-2.5 font-medium sm:table-cell">Type</th>
-                <th scope="col" className="text-muted-foreground px-3 py-2.5 text-right font-medium">Size</th>
-                <th scope="col" className="w-10 px-2 py-2.5"><span className="sr-only">Actions</span></th>
+                <th scope="col" className="text-muted-foreground px-4 py-2.5 font-medium">{t("table.name")}</th>
+                <th scope="col" className="text-muted-foreground hidden px-3 py-2.5 font-medium sm:table-cell">{t("table.type")}</th>
+                <th scope="col" className="text-muted-foreground px-3 py-2.5 text-right font-medium">{t("table.size")}</th>
+                <th scope="col" className="w-10 px-2 py-2.5"><span className="sr-only">{t("table.actions")}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -328,14 +328,14 @@ export function CorpusTable({
                     ? null
                     : isImageExt(f.name) && backend === "local"
                       ? {
-                          label: "AI caption",
+                          label: t("indexNote.aiCaption.label"),
                           amber: false,
-                          tip: "Searchable via an AI caption of the image — an approximation. For true image embeddings, switch the retrieval backend to File Search.",
+                          tip: t("indexNote.aiCaption.tip"),
                         }
                       : {
-                          label: "Not indexed",
+                          label: t("indexNote.notIndexed.label"),
                           amber: true,
-                          tip: "This format only grounds under the File Search backend.",
+                          tip: t("indexNote.notIndexed.tip"),
                         };
                 // Renamable: writable, a text doc, and not an auto-managed file.
                 const canRename = canWrite && isText && !isConventionFile(f.name);
@@ -355,7 +355,7 @@ export function CorpusTable({
                             }}
                             disabled={savingRename}
                             autoFocus
-                            aria-label={`Rename ${f.name}`}
+                            aria-label={t("renameAria", { name: f.name })}
                             className="h-8 flex-1 font-mono text-[13px]"
                           />
                           <Button
@@ -365,10 +365,10 @@ export function CorpusTable({
                             disabled={savingRename || !renameDraft.trim()}
                           >
                             {savingRename ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-                            Save
+                            {t("save")}
                           </Button>
                           <Button type="button" size="sm" variant="ghost" onClick={cancelRename} disabled={savingRename}>
-                            Cancel
+                            {t("cancel")}
                           </Button>
                         </div>
                       ) : (
@@ -417,7 +417,7 @@ export function CorpusTable({
               {shown.length === 0 ? (
                 <tr>
                   <td colSpan={4} className="text-muted-foreground px-4 py-6 text-center text-sm">
-                    No matches for “{filter}”.
+                    {t("noMatches", { filter })}
                   </td>
                 </tr>
               ) : null}
@@ -443,15 +443,11 @@ export function CorpusTable({
         onOpenChange={(open) => {
           if (!open) setPendingDelete(null);
         }}
-        title="Delete this document?"
-        description={
-          <>
-            <span className="text-foreground font-mono">{pendingDelete}</span>{" "}
-            will be removed from your corpus and your twin&rsquo;s memory will be re-indexed without
-            it. This can&rsquo;t be undone.
-          </>
-        }
-        confirmLabel="Delete"
+        title={t("deleteDocument.title")}
+        description={t.rich("deleteDocument.description", {
+          name: () => <span className="text-foreground font-mono">{pendingDelete}</span>,
+        })}
+        confirmLabel={t("delete")}
         busy={deleting !== null}
         onConfirm={() => void confirmDelete()}
       />
@@ -475,11 +471,12 @@ function RowActions({
   onRename: () => void;
   onDelete: () => void;
 }) {
+  const t = useTranslations("adminKnowledge");
   if (!canWrite) {
     return (
       <Link
         href={href}
-        aria-label="View"
+        aria-label={t("rowActions.view")}
         className="text-muted-foreground hover:text-foreground inline-flex size-8 items-center justify-center rounded-md transition-colors"
       >
         <Pencil className="size-4" aria-hidden />
@@ -491,7 +488,7 @@ function RowActions({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label="Actions"
+          aria-label={t("rowActions.actions")}
           disabled={deleting}
           className="text-muted-foreground hover:text-foreground hover:bg-accent inline-flex size-8 items-center justify-center rounded-md transition-colors disabled:opacity-50"
         >
@@ -502,7 +499,7 @@ function RowActions({
         <DropdownMenuItem asChild>
           <Link href={href}>
             <Pencil className="size-4" aria-hidden />
-            Open
+            {t("rowActions.open")}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem
@@ -510,15 +507,15 @@ function RowActions({
           onSelect={canRename ? onRename : undefined}
         >
           <PenLine className="size-4" aria-hidden />
-          Rename
+          {t("rowActions.rename")}
           {canRename ? null : (
-            <span className="text-muted-foreground/70 ml-auto text-[11px]">Auto-managed</span>
+            <span className="text-muted-foreground/70 ml-auto text-[11px]">{t("rowActions.autoManaged")}</span>
           )}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onSelect={onDelete}>
           <Trash2 className="size-4" aria-hidden />
-          Delete
+          {t("rowActions.delete")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

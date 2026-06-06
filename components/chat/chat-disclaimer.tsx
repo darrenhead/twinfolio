@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 
@@ -9,6 +10,7 @@ import { cn } from "@/lib/utils";
  * the Terms & Privacy pages so "by chatting you agree" has somewhere to point.
  */
 export function ChatDisclaimer({ className }: { className?: string }) {
+  const t = useTranslations("chat");
   return (
     <p
       className={cn(
@@ -16,16 +18,18 @@ export function ChatDisclaimer({ className }: { className?: string }) {
         className,
       )}
     >
-      Responses are AI-generated and may be inaccurate — verify anything important.
-      By chatting, you agree to the{" "}
-      <Link href="/terms" className="hover:text-foreground underline underline-offset-2">
-        Terms
-      </Link>{" "}
-      &amp;{" "}
-      <Link href="/privacy" className="hover:text-foreground underline underline-offset-2">
-        Privacy
-      </Link>
-      .
+      {t.rich("disclaimer", {
+        terms: (chunks) => (
+          <Link href="/terms" className="hover:text-foreground underline underline-offset-2">
+            {chunks}
+          </Link>
+        ),
+        privacy: (chunks) => (
+          <Link href="/privacy" className="hover:text-foreground underline underline-offset-2">
+            {chunks}
+          </Link>
+        ),
+      })}
     </p>
   );
 }

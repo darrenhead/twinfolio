@@ -1,6 +1,7 @@
 "use client";
 
 import { Palette } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import type { StepProps } from "@/components/onboarding/types";
 import { OnboardingThemePicker } from "@/components/onboarding/theme-picker";
@@ -14,6 +15,7 @@ import { Switch } from "@/components/ui/switch";
  * optional disclosure for social links, the header CTA, and the footer credit.
  */
 export function BrandStep({ draft, update, themePayload, setThemePayload }: StepProps) {
+  const t = useTranslations("onboarding");
   const { site, cta } = draft;
 
   return (
@@ -23,32 +25,29 @@ export function BrandStep({ draft, update, themePayload, setThemePayload }: Step
         <div className="space-y-1">
           <h3 className="flex items-center gap-2 text-sm font-medium">
             <Palette className="size-4 text-muted-foreground" aria-hidden />
-            Theme
+            {t("brand.themeLabel")}
           </h3>
-          <p className="text-xs text-muted-foreground">
-            Roll the dice or pick a starter palette — the whole page (colors, corners, shadows,
-            fonts) updates instantly. Leave it untouched to keep the current theme.
-          </p>
+          <p className="text-xs text-muted-foreground">{t("brand.themeDescription")}</p>
         </div>
         <OnboardingThemePicker themePayload={themePayload} setThemePayload={setThemePayload} />
       </section>
 
       {/* Optional: header CTA + footer credit. (Social links live on Identity.) */}
       <CollapsibleSection
-        title="Call-to-action & footer"
-        description="Your header button and the “powered by” credit — all optional."
+        title={t("brand.ctaSection.title")}
+        description={t("brand.ctaSection.description")}
       >
         <div className="grid gap-5 sm:grid-cols-2">
           <TextField
             id="cta-label"
-            label="Header button label"
+            label={t("brand.ctaLabel.label")}
             value={cta.label}
             onChange={(v) => update("cta", { label: v })}
-            placeholder="Get in touch"
+            placeholder={t("brand.ctaLabel.placeholder")}
           />
           <TextField
             id="cta-href"
-            label="Header button link"
+            label={t("brand.ctaHref.label")}
             value={cta.href}
             onChange={(v) => update("cta", { href: v })}
             placeholder="/contact"
@@ -60,11 +59,9 @@ export function BrandStep({ draft, update, themePayload, setThemePayload }: Step
           className="-mx-2 flex items-center justify-between gap-4 rounded-lg px-2 py-2 transition-colors hover:bg-muted/50"
         >
           <span className="space-y-0.5">
-            <span className="block text-sm font-medium">
-              Show &ldquo;Powered by Twinfolio&rdquo;
-            </span>
+            <span className="block text-sm font-medium">{t("brand.poweredBy.label")}</span>
             <span className="block text-xs text-muted-foreground">
-              A small footer credit. Turn it off for a fully white-label site.
+              {t("brand.poweredBy.description")}
             </span>
           </span>
           <Switch

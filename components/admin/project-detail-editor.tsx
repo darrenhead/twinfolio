@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Lock, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import type { Project, ProjectStatus } from "@/lib/types";
 import { CollapsibleSection } from "@/components/admin/collapsible-section";
@@ -17,11 +18,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 
-const STATUS_OPTIONS: { value: "" | ProjectStatus; label: string }[] = [
-  { value: "", label: "—" },
-  { value: "live", label: "Live" },
-  { value: "wip", label: "In progress" },
-  { value: "archived", label: "Archived" },
+const STATUS_OPTIONS: { value: "" | ProjectStatus; labelKey: string }[] = [
+  { value: "", labelKey: "statusOptions.none" },
+  { value: "live", labelKey: "statusOptions.live" },
+  { value: "wip", labelKey: "statusOptions.wip" },
+  { value: "archived", labelKey: "statusOptions.archived" },
 ];
 
 /** Derive a URL-safe, kebab-case slug from a name (mirrors the old inline rule). */
@@ -56,6 +57,7 @@ export function ProjectDetailEditor({
   /** When true, the project already has attached content; its URL is frozen. */
   slugLocked: boolean;
 }) {
+  const t = useTranslations("adminKnowledge");
   const router = useRouter();
   const { config, setConfig, state, error, save } = useConfigEditor();
 
@@ -86,10 +88,11 @@ export function ProjectDetailEditor({
       <div className="flex flex-1 flex-col gap-4">
         <BackLink />
         <div className="bg-muted/20 flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-border px-6 py-16 text-center">
-          <p className="text-foreground text-sm font-medium">Project not found</p>
+          <p className="text-foreground text-sm font-medium">{t("notFound.title")}</p>
           <p className="text-muted-foreground mt-1 max-w-md text-sm">
-            No project matches <span className="font-mono">{slug}</span>. It may have been renamed
-            or removed.
+            {t.rich("notFound.description", {
+              slug: () => <span className="font-mono">{slug}</span>,
+            })}
           </p>
         </div>
       </div>
@@ -146,34 +149,30 @@ export function ProjectDetailEditor({
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <BackLink />
-          <h1 className="truncate text-lg font-medium">{proj.name || "Untitled project"}</h1>
+          <h1 className="truncate text-lg font-medium">{proj.name || t("untitledProject")}</h1>
         </div>
         <Button
           type="button"
           variant="outline"
           size="sm"
-          aria-label="Delete project"
+          aria-label={t("deleteProjectAria")}
           onClick={() => setConfirmingDelete(true)}
           disabled={state === "saving"}
         >
           <Trash2 className="size-4" aria-hidden />
-          Delete
+          {t("delete")}
         </Button>
       </div>
 
       <div className="space-y-6">
         {/* 1. Basics */}
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Name">
+          <Field label={t("fields.name")}>
             <Input value={proj.name} onChange={(e) => onName(e.target.value)} />
           </Field>
           <Field
-            label="Slug"
-            hint={
-              slugLocked
-                ? "Locked — this project has attached content (README/uploads), so its URL can't change."
-                : "URL-safe, kebab-case."
-            }
+            label={t("fields.slug")}
+            hint={slugLocked ? t("fields.slugHintLocked") : t("fields.slugHint")}
           >
             {slugLocked ? (
               <div className="border-input bg-muted/40 text-muted-foreground flex h-11 w-full items-center gap-2 rounded-lg border px-3.5 py-2 font-mono text-sm">
@@ -187,7 +186,7 @@ export function ProjectDetailEditor({
         </div>
 
         {/* 2. Description */}
-        <Field label="Description">
+        <Field label={t("fields.description")}>
           <Textarea
             value={proj.description}
             onChange={(e) => patch({ description: e.target.value })}
@@ -197,31 +196,31 @@ export function ProjectDetailEditor({
 
         {/* 3. Metadata: tags, year, status, icon */}
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Tags" hint="Comma-separated.">
+          <Field label={t("fields.tags")} hint={t("fields.tagsHint")}>
             <Input
               value={proj.tags.join(", ")}
               onChange={(e) =>
                 patch({
                   tags: e.target.value
                     .split(",")
-                    .map((t) => t.trim())
+                    .map((tag) => tag.trim())
                     .filter(Boolean),
                 })
               }
-              placeholder="TypeScript, React"
+              placeholder={t("fields.tagsPlaceholder")}
             />
           </Field>
-          <Field label="Year">
+          <Field label={t("fields.year")}>
             <Input
               type="number"
               value={proj.year ?? ""}
               onChange={(e) =>
                 patch({ year: e.target.value ? Number(e.target.value) : undefined })
               }
-              placeholder="2025"
+              placeholder={t("fields.yearPlaceholder")}
             />
           </Field>
-          <Field label="Status" hint="Shown as a badge on the card.">
+          <Field label={t("fields.status")} hint={t("fields.statusHint")}>
             <select
               value={proj.status ?? ""}
               onChange={(e) =>
@@ -231,12 +230,12 @@ export function ProjectDetailEditor({
             >
               {STATUS_OPTIONS.map((o) => (
                 <option key={o.value} value={o.value}>
-                  {o.label}
+                  {t(o.labelKey)}
                 </option>
               ))}
             </select>
           </Field>
-          <Field label="Icon" hint="Optional. Replaces the initials chip.">
+          <Field label={t("fields.icon")} hint={t("fields.iconHint")}>
             <ProjectIconUpload
               value={proj.iconPath}
               onChange={(path) => patch({ iconPath: path || undefined })}
@@ -246,20 +245,20 @@ export function ProjectDetailEditor({
 
         {/* 4. Links */}
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Live URL" hint="The deployed app (optional).">
+          <Field label={t("fields.liveUrl")} hint={t("fields.liveUrlHint")}>
             <Input
               type="url"
               value={proj.links?.live ?? ""}
               onChange={(e) => patch({ links: { ...proj.links, live: e.target.value || undefined } })}
-              placeholder="https://example.com"
+              placeholder={t("fields.liveUrlPlaceholder")}
             />
           </Field>
-          <Field label="Repo URL" hint="GitHub or source (optional).">
+          <Field label={t("fields.repoUrl")} hint={t("fields.repoUrlHint")}>
             <Input
               type="url"
               value={proj.links?.repo ?? ""}
               onChange={(e) => patch({ links: { ...proj.links, repo: e.target.value || undefined } })}
-              placeholder="https://github.com/you/repo"
+              placeholder={t("fields.repoUrlPlaceholder")}
             />
           </Field>
         </div>
@@ -276,32 +275,32 @@ export function ProjectDetailEditor({
 
         {/* 6. Case study (collapsed by default) */}
         <CollapsibleSection
-          title="Case Study (Optional)"
-          description="Add a deeper narrative for the project detail page."
+          title={t("caseStudy.title")}
+          description={t("caseStudy.description")}
         >
           <div className="grid gap-3 sm:grid-cols-2">
-            <Field label="Problem">
+            <Field label={t("caseStudy.problem")}>
               <Textarea
                 value={proj.caseStudy?.problem ?? ""}
                 onChange={(e) => patchCaseStudy(patch, proj, { problem: e.target.value })}
                 rows={3}
               />
             </Field>
-            <Field label="Approach">
+            <Field label={t("caseStudy.approach")}>
               <Textarea
                 value={proj.caseStudy?.approach ?? ""}
                 onChange={(e) => patchCaseStudy(patch, proj, { approach: e.target.value })}
                 rows={3}
               />
             </Field>
-            <Field label="Outcome">
+            <Field label={t("caseStudy.outcome")}>
               <Textarea
                 value={proj.caseStudy?.outcome ?? ""}
                 onChange={(e) => patchCaseStudy(patch, proj, { outcome: e.target.value })}
                 rows={3}
               />
             </Field>
-            <Field label="Learning" hint="What did you learn? (optional)">
+            <Field label={t("caseStudy.learning")} hint={t("caseStudy.learningHint")}>
               <Textarea
                 value={proj.caseStudy?.learning ?? ""}
                 onChange={(e) => patchCaseStudy(patch, proj, { learning: e.target.value })}
@@ -317,15 +316,13 @@ export function ProjectDetailEditor({
       <ConfirmDialog
         open={confirmingDelete}
         onOpenChange={setConfirmingDelete}
-        title="Delete this project?"
-        description={
-          <>
-            <span className="text-foreground font-medium">{proj.name || "This project"}</span>{" "}
-            will be removed from your portfolio. Any files and notes it has stay in your corpus.
-            This can&rsquo;t be undone.
-          </>
-        }
-        confirmLabel="Delete project"
+        title={t("deleteProject.title")}
+        description={t.rich("deleteProject.description", {
+          name: () => (
+            <span className="text-foreground font-medium">{proj.name || t("deleteProject.fallbackName")}</span>
+          ),
+        })}
+        confirmLabel={t("deleteProject.confirmLabel")}
         busy={state === "saving"}
         onConfirm={remove}
       />
@@ -335,10 +332,11 @@ export function ProjectDetailEditor({
 
 /** Back to the compact projects list. */
 function BackLink() {
+  const t = useTranslations("adminKnowledge");
   return (
     <Link
       href="/admin/knowledge/projects"
-      aria-label="Back to Projects"
+      aria-label={t("backToProjects")}
       className="text-muted-foreground hover:text-foreground hover:bg-accent inline-flex size-8 shrink-0 items-center justify-center rounded-md transition-colors"
     >
       <ArrowLeft className="size-4" aria-hidden />

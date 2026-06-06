@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 
 /**
  * Shared chrome for the /privacy and /terms pages: a centred prose column with a
@@ -17,13 +18,14 @@ export function LegalShell({
   updated: string;
   children: ReactNode;
 }) {
+  const t = useTranslations("legal");
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-10 sm:px-6 sm:py-16">
       <header className="space-y-2">
         <h1 className="font-heading text-foreground text-3xl font-medium tracking-tight sm:text-4xl">
           {title}
         </h1>
-        <p className="text-muted-foreground text-sm">Last updated: {updated}</p>
+        <p className="text-muted-foreground text-sm">{t("lastUpdated", { updated })}</p>
       </header>
 
       <article

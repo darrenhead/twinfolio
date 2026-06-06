@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 
 /** Copies the given text to the clipboard with brief "copied" feedback. */
-export function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
+export function CopyButton({ text, label }: { text: string; label?: string }) {
+  const t = useTranslations("adminDeploy");
   const [copied, setCopied] = useState(false);
+  const buttonLabel = label ?? t("copyButton.copy");
 
   return (
     <Button
@@ -24,7 +27,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
       }}
     >
       {copied ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
-      {copied ? "Copied" : label}
+      {copied ? t("copyButton.copied") : buttonLabel}
     </Button>
   );
 }

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
   Check,
   ChevronLeft,
@@ -43,9 +44,8 @@ import { StepSwitcher } from "./step-switcher";
 
 type StepDef = {
   id: StepId;
-  label: string;
-  title: string;
-  blurb: string;
+  /** i18n key suffix under "onboarding" for this step's label/title/blurb. */
+  key: string;
   icon: LucideIcon;
   /** Show the live site preview pane alongside this step. Only the steps that
    *  change something visual (Brand's theme, the final Review) earn it — the
@@ -57,36 +57,28 @@ type StepDef = {
 const STEPS: StepDef[] = [
   {
     id: "identity",
-    label: "Identity",
-    title: "Who is your twin?",
-    blurb: "Just your name and role — your twin fills in the rest.",
+    key: "identity",
     icon: User,
     preview: false,
     Component: IdentityStep,
   },
   {
     id: "brand",
-    label: "Brand",
-    title: "Make it yours",
-    blurb: "Pick a look — it previews across the whole page. Links are optional.",
+    key: "brand",
     icon: Palette,
     preview: true,
     Component: BrandStep,
   },
   {
     id: "models",
-    label: "Models",
-    title: "Choose the brain",
-    blurb: "Pick the model your twin replies with.",
+    key: "models",
     icon: Cpu,
     preview: false,
     Component: ModelsStep,
   },
   {
     id: "usage",
-    label: "Usage",
-    title: "Set your guardrails",
-    blurb: "Daily caps so your AI budget stays in your control.",
+    key: "usage",
     icon: Gauge,
     preview: false,
     Component: UsageStep,
@@ -96,18 +88,14 @@ const STEPS: StepDef[] = [
   // can test the result before publishing.
   {
     id: "corpus",
-    label: "Memory",
-    title: "Give it your story",
-    blurb: "Let your twin interview you — or paste / upload a few things. You can skip this.",
+    key: "corpus",
     icon: FolderOpen,
     preview: false,
     Component: CorpusStep,
   },
   {
     id: "review",
-    label: "Review",
-    title: "Review & launch",
-    blurb: "Confirm everything, then save and go live.",
+    key: "review",
     icon: ClipboardCheck,
     preview: true,
     Component: ReviewStep,
@@ -124,6 +112,7 @@ export function OnboardingWizard({
   serverFlags: ServerFlags;
 }) {
   const router = useRouter();
+  const t = useTranslations("onboarding");
 
   const [draft, setDraft] = React.useState<TwinfolioConfig>(initialConfig);
   const [themePayload, setThemePayload] = React.useState<ThemePayload | null>(null);
@@ -252,7 +241,7 @@ export function OnboardingWizard({
       });
       if (!configRes.ok) {
         const detail = await safeError(configRes);
-        throw new Error(detail ?? `Saving config failed (${configRes.status})`);
+        throw new Error(detail ?? t("save.configFailed", { status: configRes.status }));
       }
 
       if (themePayload) {
@@ -263,7 +252,7 @@ export function OnboardingWizard({
         });
         if (!themeRes.ok) {
           const detail = await safeError(themeRes);
-          throw new Error(detail ?? `Saving theme failed (${themeRes.status})`);
+          throw new Error(detail ?? t("save.themeFailed", { status: themeRes.status }));
         }
       }
 
@@ -272,9 +261,9 @@ export function OnboardingWizard({
       router.push("/");
     } catch (err) {
       setSaveState("error");
-      setSaveError(err instanceof Error ? err.message : "Something went wrong while saving.");
+      setSaveError(err instanceof Error ? err.message : t("save.genericError"));
     }
-  }, [draft, themePayload, router]);
+  }, [draft, themePayload, router, t]);
 
   const StepComponent = current.Component;
 
@@ -285,7 +274,7 @@ export function OnboardingWizard({
            and takes over the full surface, returning to the step on close. */
         <InterviewExperience
           variant="embedded"
-          name={draft.persona.name?.trim() || "your twin"}
+          name={draft.persona.name?.trim() || t("interview.defaultName")}
           hasOpenRouter={serverFlags.hasOpenRouter}
           hasGemini={serverFlags.hasGemini}
           voiceEnabled={draft.interview.voiceEnabled}
@@ -307,12 +296,16 @@ export function OnboardingWizard({
                 <div className="flex min-w-0 flex-col leading-tight">
                   <span className="font-heading text-sm font-semibold tracking-tight">Twinfolio</span>
                   <span className="text-muted-foreground text-[10px] font-medium tracking-wide uppercase">
-                    First-run setup
+                    {t("header.firstRunSetup")}
                   </span>
                 </div>
               </div>
               <StepSwitcher
-                steps={STEPS}
+                steps={STEPS.map((s) => ({
+                  id: s.id,
+                  label: t(`steps.${s.key}.label`),
+                  icon: s.icon,
+                }))}
                 currentIndex={currentIndex}
                 onJump={(id) => goTo(id as StepId)}
               />
@@ -341,9 +334,11 @@ export function OnboardingWizard({
         >
           <div className="mb-7">
             <h1 className="font-heading text-2xl font-semibold tracking-tight md:text-3xl">
-              {current.title}
+              {t(`steps.${current.key}.title`)}
             </h1>
-            <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">{current.blurb}</p>
+            <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
+              {t(`steps.${current.key}.blurb`)}
+            </p>
           </div>
 
           <StepComponent {...stepProps} />
@@ -363,7 +358,7 @@ export function OnboardingWizard({
                 ) : (
                   <Eye className="size-4" aria-hidden />
                 )}
-                {showPreviewMobile ? "Hide preview" : "Preview your site"}
+                {showPreviewMobile ? t("preview.hide") : t("preview.show")}
               </Button>
               {showPreviewMobile ? (
                 <div className="mt-4 h-[28rem] overflow-hidden rounded-xl">
@@ -383,7 +378,7 @@ export function OnboardingWizard({
                 <span className="flex items-center gap-2">
                   <Eye className="text-muted-foreground size-4" aria-hidden />
                   <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-                    Live preview
+                    {t("preview.liveLabel")}
                   </span>
                 </span>
                 <PreviewModeSwitch mode={previewMode} onChange={setPreviewMode} />
@@ -407,7 +402,7 @@ export function OnboardingWizard({
             disabled={isFirst || saveState === "saving"}
           >
             <ChevronLeft className="size-4" aria-hidden />
-            Back
+            {t("nav.back")}
           </Button>
 
           <div className="flex items-center gap-3">
@@ -427,23 +422,23 @@ export function OnboardingWizard({
                 {saveState === "saving" ? (
                   <>
                     <Loader2 className="size-4 animate-spin" aria-hidden />
-                    Saving…
+                    {t("nav.saving")}
                   </>
                 ) : saveState === "saved" ? (
                   <>
                     <Check className="size-4" aria-hidden />
-                    Saved
+                    {t("nav.saved")}
                   </>
                 ) : (
                   <>
                     <Rocket className="size-4" aria-hidden />
-                    Finish &amp; save
+                    {t("nav.finishAndSave")}
                   </>
                 )}
               </Button>
             ) : (
               <Button type="button" onClick={next} size="lg">
-                Next
+                {t("nav.next")}
                 <ChevronRight className="size-4" aria-hidden />
               </Button>
             )}
@@ -484,10 +479,11 @@ function PreviewModeSwitch({
   mode: "light" | "dark" | "system";
   onChange: (m: "light" | "dark" | "system") => void;
 }) {
+  const t = useTranslations("onboarding");
   const opts = [
-    { key: "light", icon: Sun, label: "Light" },
-    { key: "system", icon: Monitor, label: "System" },
-    { key: "dark", icon: Moon, label: "Dark" },
+    { key: "light", icon: Sun, label: t("previewMode.light") },
+    { key: "system", icon: Monitor, label: t("previewMode.system") },
+    { key: "dark", icon: Moon, label: t("previewMode.dark") },
   ] as const;
   return (
     <div className="border-border/60 bg-background flex items-center gap-0.5 rounded-full border p-0.5">
@@ -496,7 +492,7 @@ function PreviewModeSwitch({
           key={key}
           type="button"
           onClick={() => onChange(key)}
-          aria-label={`Preview in ${label.toLowerCase()} mode`}
+          aria-label={t("previewMode.ariaLabel", { mode: label.toLowerCase() })}
           aria-pressed={mode === key}
           title={label}
           className={cn(

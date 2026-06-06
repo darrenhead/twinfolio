@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import type { TwinfolioConfig } from "@/lib/config/schema";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +14,7 @@ export type SaveState = "idle" | "loading" | "saving" | "saved" | "error";
  */
 export function useConfigEditor() {
   const router = useRouter();
+  const t = useTranslations("adminDashboard");
   const [config, setConfig] = useState<TwinfolioConfig | null>(null);
   const [storeLabel, setStoreLabel] = useState<string>("");
   const [state, setState] = useState<SaveState>("loading");
@@ -23,7 +25,10 @@ export function useConfigEditor() {
     (async () => {
       try {
         const res = await fetch("/api/config", { cache: "no-store" });
-        if (!res.ok) throw new Error(res.status === 401 ? "Admin locked." : `Load failed (${res.status})`);
+        if (!res.ok)
+          throw new Error(
+            res.status === 401 ? t("adminLocked") : t("loadFailedStatus", { status: res.status }),
+          );
         const json = (await res.json()) as { config: TwinfolioConfig; store: string };
         if (!alive) return;
         setConfig(json.config);
@@ -31,14 +36,14 @@ export function useConfigEditor() {
         setState("idle");
       } catch (e) {
         if (!alive) return;
-        setError(e instanceof Error ? e.message : "Load failed");
+        setError(e instanceof Error ? e.message : t("loadFailed"));
         setState("error");
       }
     })();
     return () => {
       alive = false;
     };
-  }, []);
+  }, [t]);
 
   /** Save the given config (or the current one). Resolves true on success. */
   const save = useCallback(
@@ -55,7 +60,7 @@ export function useConfigEditor() {
         });
         if (!res.ok) {
           const j = (await res.json().catch(() => ({}))) as { error?: string };
-          throw new Error(j.error ?? `Save failed (${res.status})`);
+          throw new Error(j.error ?? t("saveFailedStatus", { status: res.status }));
         }
         setConfig(body);
         setState("saved");
@@ -65,12 +70,12 @@ export function useConfigEditor() {
         setTimeout(() => setState((s) => (s === "saved" ? "idle" : s)), 2500);
         return true;
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Save failed");
+        setError(e instanceof Error ? e.message : t("saveFailed"));
         setState("error");
         return false;
       }
     },
-    [config, router],
+    [config, router, t],
   );
 
   return { config, setConfig, storeLabel, state, error, save };
@@ -104,17 +109,24 @@ export function SaveBar({
   onSave: () => void;
   disabled?: boolean;
 }) {
+  const t = useTranslations("adminDashboard");
   const label =
-    state === "saving" ? "Saving…" : state === "saved" ? "Saved ✓" : state === "error" ? "Retry" : "Save";
+    state === "saving"
+      ? t("saveBar.saving")
+      : state === "saved"
+        ? t("saveBar.saved")
+        : state === "error"
+          ? t("saveBar.retry")
+          : t("saveBar.save");
   return (
     <div className="bg-background sticky bottom-0 mt-auto flex items-center justify-between gap-3 border-t border-border py-4">
       <div className="text-sm">
         {state === "error" && error ? (
           <span className="text-destructive">{error}</span>
         ) : state === "saved" ? (
-          <span className="text-muted-foreground">Saved — your site reflects it now.</span>
+          <span className="text-muted-foreground">{t("saveBar.savedNote")}</span>
         ) : (
-          <span className="text-muted-foreground">Edits persist to your config store.</span>
+          <span className="text-muted-foreground">{t("saveBar.persistNote")}</span>
         )}
       </div>
       <button
@@ -134,8 +146,9 @@ export function SaveBar({
 
 /** Centered loading / error placeholder while the editor boots. */
 export function EditorStatus({ state, error }: { state: SaveState; error: string | null }) {
+  const t = useTranslations("adminDashboard");
   if (state === "loading") {
-    return <p className="text-sm text-muted-foreground">Loading config…</p>;
+    return <p className="text-sm text-muted-foreground">{t("loadingConfig")}</p>;
   }
   if (state === "error" && error) {
     return <p className="text-sm text-destructive">{error}</p>;

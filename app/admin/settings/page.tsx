@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Loader2, Plus, Sparkles, Trash2, Wrench } from "lucide-react";
 import { useConfigEditor, SaveBar, EditorStatus } from "../_lib";
 import type { ModelRow } from "@/app/api/models/route";
@@ -23,6 +24,7 @@ import { cn } from "@/lib/utils";
  * catalog can't load.
  */
 export default function SettingsModelsPage() {
+  const t = useTranslations("adminSettings");
   const { config, setConfig, state, error, save } = useConfigEditor();
   const [models, setModels] = useState<ModelRow[]>([]);
   const [catalogError, setCatalogError] = useState<string | null>(null);
@@ -41,7 +43,7 @@ export default function SettingsModelsPage() {
         setModels(json.models ?? []);
         if (json.error) setCatalogError(json.error);
       } catch (e) {
-        if (alive) setCatalogError(e instanceof Error ? e.message : "Catalog unavailable");
+        if (alive) setCatalogError(e instanceof Error ? e.message : t("catalogUnavailable"));
       } finally {
         if (alive) setLoading(false);
       }
@@ -82,22 +84,22 @@ export default function SettingsModelsPage() {
     <>
       <div className="space-y-6">
         <CollapsibleSection
-          title="Models"
-          description="The brain your twin runs on. Pick from the live OpenRouter catalog."
+          title={t("models.title")}
+          description={t("models.description")}
           defaultOpen
         >
           <div className="space-y-6">
             {loading ? (
               <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
                 <Loader2 className="size-3.5 animate-spin" aria-hidden />
-                Loading catalog…
+                {t("loadingCatalog")}
               </span>
             ) : null}
 
             {/* Default ------------------------------------------------------ */}
             <section className="space-y-2.5">
               <Label id="model-default-label" className="text-sm font-medium">
-                Default model
+                {t("defaultModel.label")}
               </Label>
               {failed ? (
                 <Input
@@ -112,29 +114,27 @@ export default function SettingsModelsPage() {
                   value={m.default}
                   onChange={(id) => patchModels({ default: id })}
                   models={models}
-                  placeholder="Select the default model…"
+                  placeholder={t("defaultModel.placeholder")}
                   ariaLabelledby="model-default-label"
                 />
               )}
               <p className="text-muted-foreground bg-muted/40 rounded-lg px-3 py-2 text-xs leading-relaxed">
-                <span className="text-foreground font-medium">Free models work great here.</span>{" "}
-                OpenRouter&rsquo;s $0 models run over the same chat API (rate-limited). Retrieval runs
-                on Gemini File Search either way, so a free model doesn&rsquo;t affect your twin&rsquo;s
-                memory.
+                <span className="text-foreground font-medium">{t("defaultModel.freeHeadline")}</span>{" "}
+                {t("defaultModel.freeBody")}
               </p>
             </section>
 
             {/* Interview ---------------------------------------------------- */}
             <section className="border-border space-y-2.5 border-t pt-6">
               <Label id="model-interview-label" className="text-sm font-medium">
-                Interview model
+                {t("interviewModel.label")}
               </Label>
               {failed ? (
                 <Input
                   aria-labelledby="model-interview-label"
                   value={config.interview.textModel}
                   onChange={(e) => setInterviewModel(e.target.value)}
-                  placeholder="provider/model-id (blank = inherit default)"
+                  placeholder={t("interviewModel.placeholderRaw")}
                   className="font-mono text-xs"
                 />
               ) : (
@@ -142,17 +142,17 @@ export default function SettingsModelsPage() {
                   value={config.interview.textModel}
                   onChange={setInterviewModel}
                   models={models}
-                  placeholder="Inherits the default model"
+                  placeholder={t("interviewModel.placeholder")}
                   ariaLabelledby="model-interview-label"
                 />
               )}
               <p className="text-muted-foreground flex flex-wrap items-center gap-x-1.5 text-xs">
                 <span>
-                  The text-interview brain. Pick a model with the{" "}
+                  {t("interviewModel.helpBefore")}{" "}
                   <Badge variant="outline" className="mx-0.5 gap-1 align-middle text-[10px]">
-                    <Wrench className="h-3 w-3" /> tools
+                    <Wrench className="h-3 w-3" /> {t("interviewModel.toolsBadge")}
                   </Badge>{" "}
-                  badge so it can read links you share. Empty inherits Default.
+                  {t("interviewModel.helpAfter")}
                 </span>
                 {config.interview.textModel ? (
                   <button
@@ -160,7 +160,7 @@ export default function SettingsModelsPage() {
                     onClick={() => setInterviewModel("")}
                     className="text-foreground underline-offset-2 hover:underline"
                   >
-                    Reset to Default
+                    {t("interviewModel.reset")}
                   </button>
                 ) : null}
               </p>
@@ -169,17 +169,17 @@ export default function SettingsModelsPage() {
         </CollapsibleSection>
 
         <CollapsibleSection
-          title="Fallbacks & routing"
-          description="What happens when your default model is rate-limited or unavailable."
+          title={t("fallbacks.title")}
+          description={t("fallbacks.description")}
         >
           <div className="space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-1">
                 <Label htmlFor="allow-fallbacks" className="cursor-pointer">
-                  Allow fallbacks
+                  {t("fallbacks.allowLabel")}
                 </Label>
                 <p className="text-xs text-muted-foreground">
-                  Let requests fall through to the chain below when the default model can&apos;t answer.
+                  {t("fallbacks.allowDescription")}
                 </p>
               </div>
               <Switch
@@ -199,38 +199,34 @@ export default function SettingsModelsPage() {
 
             {freeDefault ? (
               <p className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700 dark:text-emerald-400">
-                Your default is a <span className="font-medium">free</span> model, so fallbacks are
-                restricted to free models — they add resilience with{" "}
-                <span className="font-medium">zero billing risk</span>, whether or not the toggle above
-                is on. Any paid models below are skipped.
+                {t("fallbacks.freeBannerBefore")} <span className="font-medium">{t("fallbacks.freeBannerFreeWord")}</span> {t("fallbacks.freeBannerMid")}{" "}
+                <span className="font-medium">{t("fallbacks.freeBannerNoRisk")}</span>
+                {t("fallbacks.freeBannerAfter")}
               </p>
             ) : config.models.routing.allow_fallbacks ? (
               <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
-                Fallbacks can cost money — if your default is rate-limited or down, requests fall
-                through to the models below (paid, unless that provider is covered by your OpenRouter
-                BYOK key).
+                {t("fallbacks.paidBanner")}
               </p>
             ) : (
               <p className="rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
-                Off (recommended): only your default model is used; if it&apos;s unavailable the turn
-                fails gracefully instead of billing a paid fallback.
+                {t("fallbacks.offBanner")}
               </p>
             )}
 
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-xs font-medium text-muted-foreground">
-                  Fallback models — tried in order
+                  {t("fallbacks.listLabel")}
                 </p>
                 <Button type="button" variant="outline" size="sm" onClick={applySuggestedFallbacks}>
-                  <Sparkles className="h-4 w-4" /> Suggested
+                  <Sparkles className="h-4 w-4" /> {t("fallbacks.suggested")}
                 </Button>
               </div>
 
               {m.fallbacks.length === 0 ? (
                 <p className="text-xs text-muted-foreground">
-                  No fallbacks — your default is used on its own. Add one, or use{" "}
-                  <span className="font-medium">Suggested</span>.
+                  {t("fallbacks.emptyBefore")}{" "}
+                  <span className="font-medium">{t("fallbacks.suggested")}</span>{t("fallbacks.emptyAfter")}
                 </p>
               ) : (
                 <div
@@ -242,7 +238,7 @@ export default function SettingsModelsPage() {
                   {m.fallbacks.map((id, i) => (
                     <div key={i} className="flex items-center gap-2">
                       <span id={`fallback-${i}-label`} className="sr-only">
-                        Fallback model {i + 1}
+                        {t("fallbacks.fallbackModelN", { n: i + 1 })}
                       </span>
                       <span
                         aria-hidden
@@ -264,7 +260,7 @@ export default function SettingsModelsPage() {
                             value={id}
                             onChange={(v) => setFallback(i, v)}
                             models={models}
-                            placeholder="Pick a fallback model…"
+                            placeholder={t("fallbacks.pickPlaceholder")}
                             ariaLabelledby={`fallback-${i}-label`}
                           />
                         )}
@@ -274,7 +270,7 @@ export default function SettingsModelsPage() {
                         variant="ghost"
                         size="icon"
                         onClick={() => removeFallback(i)}
-                        aria-label={`Remove fallback ${i + 1}`}
+                        aria-label={t("fallbacks.removeFallbackN", { n: i + 1 })}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -285,12 +281,11 @@ export default function SettingsModelsPage() {
 
               {m.fallbacks.length < MAX_FALLBACKS ? (
                 <Button type="button" variant="outline" size="sm" onClick={addFallback}>
-                  <Plus className="h-4 w-4" /> Add fallback
+                  <Plus className="h-4 w-4" /> {t("fallbacks.addFallback")}
                 </Button>
               ) : (
                 <p className="text-muted-foreground text-[11px]">
-                  OpenRouter routes through up to {MAX_MODELS_IN_CHAIN} models — your default plus{" "}
-                  {MAX_FALLBACKS}.
+                  {t("fallbacks.maxNote", { max: MAX_MODELS_IN_CHAIN, fallbacks: MAX_FALLBACKS })}
                 </p>
               )}
             </div>
@@ -298,11 +293,11 @@ export default function SettingsModelsPage() {
         </CollapsibleSection>
 
         <CollapsibleSection
-          title="Voice interview"
-          description="The default language your twin speaks when it interviews you by voice. You can still switch it per session on the start screen."
+          title={t("voice.title")}
+          description={t("voice.description")}
         >
           <div className="space-y-2">
-            <Label htmlFor="interview-language">Default language</Label>
+            <Label htmlFor="interview-language">{t("voice.languageLabel")}</Label>
             <LanguageSelect
               id="interview-language"
               value={config.interview.voiceLanguage ?? ""}
@@ -315,8 +310,7 @@ export default function SettingsModelsPage() {
               triggerClassName="w-full sm:max-w-xs"
             />
             <p className="text-muted-foreground text-xs">
-              Some languages (e.g. Japanese) are also written into the interviewer prompt — not just
-              the speech engine — so the whole conversation stays in that language. Save below to apply.
+              {t("voice.languageHelp")}
             </p>
           </div>
         </CollapsibleSection>

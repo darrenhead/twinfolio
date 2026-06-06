@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { AlertTriangle, Wand2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ import { cn } from "@/lib/utils";
  * many pairs it touched.
  */
 export function A11yPanel() {
+  const t = useTranslations("themeStudio");
   const { payload, dispatch } = useThemeStudio();
   const report = useMemo(() => auditTheme(payload), [payload]);
 
@@ -46,12 +48,12 @@ export function A11yPanel() {
   const handleAutoFix = () => {
     const { payload: fixed, changes } = autoFixToAA(payload);
     if (changes.length === 0) {
-      toast.info("Already AA — nothing to fix.");
+      toast.info(t("toastAlreadyAA"));
       return;
     }
     dispatch({ type: "set-payload", payload: fixed, presetName: "Custom (AA-fixed)" });
-    toast.success(`Fixed ${changes.length} ${changes.length === 1 ? "pair" : "pairs"} to AA`, {
-      description: "Hue + chroma preserved.",
+    toast.success(t("toastFixedToAA", { count: changes.length }), {
+      description: t("toastFixedToAADescription"),
     });
   };
 
@@ -68,10 +70,10 @@ export function A11yPanel() {
       <Tabs defaultValue="light" className="flex flex-col gap-3">
         <TabsList className="self-start bg-muted/60">
           <TabsTrigger value="light" className="gap-1.5">
-            Light <ModeScorePill score={report.light.score} />
+            {t("modeLightLabel")} <ModeScorePill score={report.light.score} />
           </TabsTrigger>
           <TabsTrigger value="dark" className="gap-1.5">
-            Dark <ModeScorePill score={report.dark.score} />
+            {t("modeDarkLabel")} <ModeScorePill score={report.dark.score} />
           </TabsTrigger>
         </TabsList>
         <TabsContent value="light" className="m-0 flex flex-col gap-3">
@@ -98,13 +100,14 @@ function ScoreHeader({
   failingCount: number;
   onAutoFix: () => void;
 }) {
+  const t = useTranslations("themeStudio");
   const sev = scoreSeverity(overall);
   const subtitle =
     failingCount === 0
       ? sev === "good"
-        ? "All pairs hit AA."
-        : "No hard failures."
-      : `${failingCount} pair${failingCount === 1 ? "" : "s"} failing AA.`;
+        ? t("subtitleAllPairsAA")
+        : t("subtitleNoHardFailures")
+      : t("subtitleFailingAA", { count: failingCount });
 
   return (
     <div className="rounded-lg border border-border bg-card p-3">
@@ -122,12 +125,12 @@ function ScoreHeader({
           >
             {overall}
           </span>
-          <span className="text-xs text-muted-foreground">/100</span>
+          <span className="text-xs text-muted-foreground">{t("outOf100")}</span>
         </div>
         {failingCount > 0 ? (
           <Button type="button" size="sm" onClick={onAutoFix}>
             <Wand2 className="size-3.5" />
-            Auto-fix to AA
+            {t("autoFixToAA")}
           </Button>
         ) : null}
       </div>
@@ -143,11 +146,12 @@ function IssuesCallout({
 }: {
   rows: ReadonlyArray<{ mode: ThemeMode; pair: ContrastPair }>;
 }) {
+  const t = useTranslations("themeStudio");
   return (
     <section className="flex flex-col gap-2">
       <h3 className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-foreground/80">
         <AlertTriangle className="size-3 text-red-500" />
-        Failing pairs · {rows.length}
+        {t("failingPairs", { count: rows.length })}
       </h3>
       <ul className="flex flex-col gap-1">
         {rows.map(({ mode, pair }) => (
@@ -179,6 +183,7 @@ function IssueRow({ mode, pair }: { mode: ThemeMode; pair: ContrastPair }) {
 // ─── Per-mode breakdown ───────────────────────────────────────────
 
 function ModeSection({ report }: { report: ModeReport }) {
+  const t = useTranslations("themeStudio");
   const text = report.pairs.filter((p) => p.kind === "text");
   const ui = report.pairs.filter((p) => p.kind === "ui");
   const advisory = report.pairs.filter((p) => p.kind === "ui-advisory");
@@ -187,10 +192,10 @@ function ModeSection({ report }: { report: ModeReport }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <Group label="Text" requirement="4.5:1" pairs={sortPairs(text)} />
-      <Group label="UI elements" requirement="3:1" pairs={sortPairs(ui)} />
+      <Group label={t("groupText")} requirement="4.5:1" pairs={sortPairs(text)} />
+      <Group label={t("groupUiElements")} requirement="3:1" pairs={sortPairs(ui)} />
       {advisory.length > 0 ? (
-        <Group label="Decorative" requirement="advisory" pairs={sortPairs(advisory)} />
+        <Group label={t("groupDecorative")} requirement={t("requirementAdvisory")} pairs={sortPairs(advisory)} />
       ) : null}
     </div>
   );
@@ -221,6 +226,7 @@ function Group({
 }
 
 function PairRow({ pair }: { pair: ContrastPair }) {
+  const t = useTranslations("themeStudio");
   const isAdvisoryBelow = pair.kind === "ui-advisory" && pair.level === "Advisory";
   const isHardFail = !pair.passes && pair.kind !== "ui-advisory";
 
@@ -240,7 +246,7 @@ function PairRow({ pair }: { pair: ContrastPair }) {
       <div className="flex min-w-0 flex-1 flex-col leading-tight">
         <span className="truncate text-xs font-medium text-foreground">{pair.label}</span>
         <span className="truncate text-[10px] text-muted-foreground">
-          {pair.fgToken} on {pair.bgToken}
+          {t("tokenOnToken", { fg: pair.fgToken, bg: pair.bgToken })}
         </span>
       </div>
       <span
@@ -308,6 +314,7 @@ function ModeScorePill({ score }: { score: number }) {
 }
 
 function LevelPill({ level, threshold }: { level: PairLevel; threshold: number }) {
+  const t = useTranslations("themeStudio");
   const map: Record<PairLevel, { label: string; className: string }> = {
     AAA: {
       label: "AAA",
@@ -318,11 +325,11 @@ function LevelPill({ level, threshold }: { level: PairLevel; threshold: number }
       className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
     },
     "AA-Large": {
-      label: "Large",
+      label: t("levelLarge"),
       className: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
     },
     Advisory: {
-      label: "Subtle",
+      label: t("levelSubtle"),
       className: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
     },
     Fail: {
@@ -344,11 +351,10 @@ function LevelPill({ level, threshold }: { level: PairLevel; threshold: number }
 }
 
 function FootNote() {
+  const t = useTranslations("themeStudio");
   return (
     <p className="rounded-md border border-dashed border-border/60 p-3 text-[10px] leading-relaxed text-muted-foreground">
-      WCAG 2.1 · text 4.5:1 (AA) / 7:1 (AAA), UI elements 3:1 (1.4.11). Decorative
-      borders are advisory — they don&apos;t count against the score. Translucent
-      values are composited over their background.
+      {t("footNote")}
     </p>
   );
 }

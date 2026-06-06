@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { ArrowLeft, Mic, MicOff, Pause, PhoneOff, Play } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -49,6 +50,7 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
     { twinName, liveModel, voiceLanguage, avatarUrl, projectScope, onEnd, onExit, onCanEndChange },
     ref,
   ) {
+    const t = useTranslations("interview");
     const sessionRef = React.useRef<LiveInterviewSession | null>(null);
     // Stable sampler the orb polls each frame for the live speaking amplitudes.
     // It reads sessionRef lazily, so it keeps working across session restarts.
@@ -194,11 +196,10 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
             <VoiceOrb state="closed" />
             <div className="max-w-sm space-y-2">
               <h2 className="text-2xl font-semibold tracking-tight">
-                Talk it through with {twinName}
+                {t("voice.splashTitle", { name: twinName })}
               </h2>
               <p className="text-muted-foreground text-[15px] leading-relaxed text-balance">
-                Answer out loud and your words become your twin&rsquo;s memory — just your mic, and
-                only the transcript is kept.
+                {t("voice.splashDescription")}
               </p>
             </div>
             <div className="flex flex-col items-center gap-3">
@@ -208,7 +209,7 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
                 className="h-14 rounded-full px-9 text-base shadow-md transition-shadow hover:shadow-lg"
               >
                 <Mic className="size-5" aria-hidden />
-                Start voice interview
+                {t("voice.start")}
               </Button>
               <LanguageSelect
                 value={language}
@@ -225,7 +226,7 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
               onClick={onExit}
               className="text-muted-foreground hover:text-foreground text-xs"
             >
-              Prefer to type instead?
+              {t("voice.preferToType")}
             </button>
           </div>
         </div>
@@ -238,15 +239,15 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
         <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 text-center">
           <VoiceOrb state="error" />
           <div className="max-w-md space-y-2">
-            <h2 className="text-lg font-semibold">The voice session stopped</h2>
+            <h2 className="text-lg font-semibold">{t("voice.errorTitle")}</h2>
             <p className="text-muted-foreground text-sm">
-              {error ?? "Something interrupted the call."}
+              {error ?? t("voice.errorFallback")}
             </p>
           </div>
           <div className="flex gap-3">
             <Button type="button" onClick={start}>
               <Mic className="size-4" aria-hidden />
-              Try again
+              {t("voice.tryAgain")}
             </Button>
             {entries.length > 0 ? (
               <Button
@@ -256,12 +257,12 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
                   onEnd({ transcript: entriesRef.current, usage: usageRef.current, language })
                 }
               >
-                Review what we captured
+                {t("voice.reviewCaptured")}
               </Button>
             ) : (
               <Button type="button" variant="ghost" onClick={onExit}>
                 <ArrowLeft className="size-4" aria-hidden />
-                Back
+                {t("back")}
               </Button>
             )}
           </div>
@@ -296,19 +297,19 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
               {activity
                 ? activity
                 : state === "connecting"
-                  ? "Connecting…"
+                  ? t("voice.statusConnecting")
                   : paused
-                    ? "Paused — resume when you’re ready"
+                    ? t("voice.statusPaused")
                     : state === "live"
                       ? muted
-                        ? "Muted — tap the mic to resume"
-                        : `Listening — just talk to ${twinName}`
-                      : "Call ended"}
+                        ? t("voice.statusMuted")
+                        : t("voice.statusListening", { name: twinName })
+                      : t("voice.statusEnded")}
             </span>
           </div>
           {liveCost.totalUsd > 0 ? (
             <span className="text-muted-foreground/70 text-xs tabular-nums">
-              ~{formatUsd(liveCost.totalUsd)} so far
+              {t("voice.costSoFar", { amount: formatUsd(liveCost.totalUsd) })}
             </span>
           ) : null}
         </div>
@@ -320,7 +321,7 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
           role="log"
           aria-live="polite"
           aria-atomic="false"
-          aria-label="Interview transcript"
+          aria-label={t("voice.transcriptLabel")}
         >
           <div className="mx-auto w-full max-w-2xl">
             <TranscriptView
@@ -340,7 +341,7 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
             size="icon"
             onClick={toggleMute}
             disabled={state !== "live"}
-            aria-label={muted ? "Unmute microphone" : "Mute microphone"}
+            aria-label={muted ? t("voice.unmute") : t("voice.mute")}
             className="size-12 rounded-full"
           >
             {muted ? (
@@ -355,7 +356,7 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
             size="icon"
             onClick={togglePause}
             disabled={state !== "live" && !paused}
-            aria-label={paused ? "Resume interview" : "Pause interview"}
+            aria-label={paused ? t("voice.resume") : t("voice.pause")}
             className="size-12 rounded-full"
           >
             {paused ? (
@@ -372,7 +373,7 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
             className="h-12 rounded-full"
           >
             <PhoneOff className="size-4" aria-hidden />
-            End &amp; review
+            {t("endAndReview")}
           </Button>
         </div>
       </div>

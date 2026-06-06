@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Edit02Icon } from "@hugeicons/core-free-icons"
 
@@ -22,12 +23,13 @@ const COLLAPSED_HIDE = "group-data-[collapsible=icon]:hidden"
 export function NewChatButton() {
   const pathname = usePathname()
   const isActive = pathname === "/"
+  const t = useTranslations("nav")
 
   return (
     <SidebarMenuButton
       asChild
       isActive={isActive}
-      tooltip="New chat"
+      tooltip={t("newChat")}
       className={`font-medium ${MENU_BUTTON_BASE}`}
     >
       <Link href="/">
@@ -36,7 +38,7 @@ export function NewChatButton() {
           className="size-[22px]"
           strokeWidth={1.5}
         />
-        <span className={COLLAPSED_HIDE}>New chat</span>
+        <span className={COLLAPSED_HIDE}>{t("newChat")}</span>
       </Link>
     </SidebarMenuButton>
   )

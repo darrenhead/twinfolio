@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { UIMessage } from "ai";
+import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { BookOpen01Icon } from "@hugeicons/core-free-icons";
 
@@ -37,6 +38,7 @@ type CitationStripProps = {
  * streams no `data-citation` parts, so this renders nothing.
  */
 export function CitationStrip({ citations, className }: CitationStripProps) {
+  const t = useTranslations("chat");
   const [open, setOpen] = useState(false);
   if (citations.length === 0) return null;
 
@@ -47,7 +49,7 @@ export function CitationStrip({ citations, className }: CitationStripProps) {
           type="button"
           onClick={() => setOpen(true)}
           className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-[12px] leading-none transition-colors"
-          aria-label={`View ${citations.length} source${citations.length === 1 ? "" : "s"}`}
+          aria-label={t("citations.viewSources", { count: citations.length })}
         >
           <HugeiconsIcon
             icon={BookOpen01Icon}
@@ -55,7 +57,7 @@ export function CitationStrip({ citations, className }: CitationStripProps) {
             strokeWidth={1.75}
           />
           <span className="font-medium tabular-nums">
-            {citations.length} {citations.length === 1 ? "source" : "sources"}
+            {t("citations.sourceCount", { count: citations.length })}
           </span>
         </button>
         {citations.map((c) => (
@@ -63,8 +65,11 @@ export function CitationStrip({ citations, className }: CitationStripProps) {
             key={c.n}
             type="button"
             onClick={() => setOpen(true)}
-            title={citationTitle(c)}
-            aria-label={`Source ${c.n}: ${c.sourceName ?? "untitled"}`}
+            title={citationTitle(c, t)}
+            aria-label={t("citations.sourceLabel", {
+              n: c.n,
+              name: c.sourceName ?? t("citations.untitledShort"),
+            })}
             className={cn(
               "border-border/60 bg-card/60 text-muted-foreground inline-flex h-5 min-w-5 items-center justify-center rounded-full border px-1.5",
               "text-[11px] font-semibold leading-none tabular-nums",
@@ -81,10 +86,10 @@ export function CitationStrip({ citations, className }: CitationStripProps) {
         <SheetContent side="right" className="w-full gap-0 p-0 sm:max-w-md">
           <SheetHeader className="border-border border-b">
             <SheetTitle>
-              {citations.length} source{citations.length === 1 ? "" : "s"}
+              {t("citations.sourceCount", { count: citations.length })}
             </SheetTitle>
             <SheetDescription>
-              The passages this answer was grounded in, with how closely each matched.
+              {t("citations.panelDescription")}
             </SheetDescription>
           </SheetHeader>
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
@@ -95,10 +100,10 @@ export function CitationStrip({ citations, className }: CitationStripProps) {
                     {c.n}
                   </span>
                   <span className="min-w-0 flex-1 truncate text-sm font-medium">
-                    {c.sourceName ?? "Untitled source"}
+                    {c.sourceName ?? t("citations.untitledSource")}
                   </span>
                   <span className="text-muted-foreground shrink-0 text-[11px] tabular-nums">
-                    {Math.round(c.similarity * 100)}% match
+                    {t("citations.match", { percent: Math.round(c.similarity * 100) })}
                   </span>
                 </div>
                 <p className="text-muted-foreground text-[13px] leading-relaxed">{c.snippet}</p>
@@ -111,9 +116,12 @@ export function CitationStrip({ citations, className }: CitationStripProps) {
   );
 }
 
-function citationTitle(c: Citation): string {
-  const name = c.sourceName ?? "Untitled source";
-  const match = `${Math.round(c.similarity * 100)}% match`;
+function citationTitle(
+  c: Citation,
+  t: ReturnType<typeof useTranslations>,
+): string {
+  const name = c.sourceName ?? t("citations.untitledSource");
+  const match = t("citations.match", { percent: Math.round(c.similarity * 100) });
   const snippet = c.snippet ? `\n\n${c.snippet}` : "";
   return `${name} · ${match}${snippet}`;
 }

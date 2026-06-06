@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Dices, Loader2, Sparkles } from "lucide-react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUp02Icon, Attachment01Icon, Link01Icon } from "@hugeicons/core-free-icons";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ import { cn } from "@/lib/utils";
  * the owner's admin running on the owner's own key/quota.
  */
 export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolean }) {
+  const t = useTranslations("themeStudio");
   const { dispatch, payload } = useThemeStudio();
 
   const [vibe, setVibe] = useState("");
@@ -103,17 +105,17 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
       }
       if (!res.ok) {
         const j = (await res.json().catch(() => null)) as { message?: string } | null;
-        toast.error(j?.message ?? "Couldn't generate a theme — try again.");
+        toast.error(j?.message ?? t("toastGenerateFailed"));
         return;
       }
       const data = (await res.json()) as { payload?: ThemePayload };
       if (data?.payload) {
         const { payload: fixed } = autoFixToAA(data.payload);
         dispatch({ type: "set-payload", payload: fixed, presetName });
-        toast.success("Theme generated", { description: "Auto-fixed to AA." });
+        toast.success(t("toastThemeGenerated"), { description: t("toastAutoFixedToAA") });
       }
     } catch {
-      toast.error("Network error — couldn't generate.");
+      toast.error(t("toastGenerateNetworkError"));
     } finally {
       setBusy(false);
     }
@@ -124,24 +126,24 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
     if (busy) return;
     const { payload: next, label } = randomizeTheme(payload);
     dispatch({ type: "set-payload", payload: next, presetName: label });
-    toast.success(`Surprise · ${label}`);
+    toast.success(t("toastSurprise", { label }));
   }
 
   async function onPickImage(file: File | undefined) {
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      toast.error("Please choose an image file.");
+      toast.error(t("toastChooseImage"));
       return;
     }
     if (file.size > 8 * 1024 * 1024) {
-      toast.error("That image is too large (max 8MB).");
+      toast.error(t("toastImageTooLarge"));
       return;
     }
     try {
       const dataUrl = await fileToScreenshotDataUrl(file);
       setImage({ dataUrl, name: file.name });
     } catch {
-      toast.error("Couldn't read that image — try another.");
+      toast.error(t("toastImageReadFailed"));
     }
   }
 
@@ -166,9 +168,9 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
           <Sparkles className="text-foreground/80 size-5" aria-hidden />
         </div>
         <div className="space-y-1">
-          <h3 className="text-base font-semibold">Generate a theme</h3>
+          <h3 className="text-base font-semibold">{t("generateTitle")}</h3>
           <p className="text-muted-foreground text-[13px]">
-            Describe a vibe, drop a screenshot, or paste a URL.
+            {t("generateSubtitle")}
           </p>
         </div>
 
@@ -180,12 +182,12 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
           onClick={surprise}
           disabled={busy}
         >
-          <Dices className="size-4" /> Surprise me
+          <Dices className="size-4" /> {t("surpriseMe")}
         </Button>
 
         <div
           role="group"
-          aria-label="Theme suggestions"
+          aria-label={t("themeSuggestionsAriaLabel")}
           className="grid w-full max-w-[360px] grid-cols-2 gap-2"
         >
           {chips.map((chip) => (
@@ -205,8 +207,8 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
         </div>
 
         <p className="text-muted-foreground text-[11px]">
-          Or type your own vibe below. · press{" "}
-          <kbd className="border-border rounded border px-1 font-sans">Space</kbd> to shuffle
+          {t("typeYourOwnVibePrefix")}{" "}
+          <kbd className="border-border rounded border px-1 font-sans">Space</kbd> {t("typeYourOwnVibeSuffix")}
         </p>
       </div>
 
@@ -221,7 +223,7 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
                   <button
                     type="button"
                     onClick={() => setImage(null)}
-                    aria-label="Remove image"
+                    aria-label={t("removeImage")}
                     className="text-muted-foreground hover:text-foreground leading-none"
                   >
                     ×
@@ -234,7 +236,7 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
                   <button
                     type="button"
                     onClick={() => setUrl(null)}
-                    aria-label="Remove URL"
+                    aria-label={t("removeUrl")}
                     className="text-muted-foreground hover:text-foreground leading-none"
                   >
                     ×
@@ -261,12 +263,12 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
                     setUrlDraft("");
                   }
                 }}
-                placeholder="Paste a URL — e.g. linear.app"
+                placeholder={t("urlPlaceholder")}
                 inputMode="url"
                 className="placeholder:text-muted-foreground/70 flex-1 bg-transparent text-[13px] outline-none"
               />
               <button type="button" onClick={commitUrl} className="text-primary text-[12px] font-medium">
-                Add
+                {t("add")}
               </button>
             </div>
           ) : null}
@@ -283,7 +285,7 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
             }}
             rows={1}
             placeholder={PLACEHOLDERS[phIdx]}
-            aria-label="Describe the vibe"
+            aria-label={t("describeTheVibe")}
             className="placeholder:text-muted-foreground/80 max-h-[160px] min-h-[40px] w-full resize-none bg-transparent px-2 py-1.5 text-[14px] leading-6 outline-none"
           />
 
@@ -295,8 +297,8 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
                 size="icon"
                 className="size-9 rounded-full"
                 onClick={() => fileInputRef.current?.click()}
-                aria-label="Attach a screenshot"
-                title="Attach a screenshot"
+                aria-label={t("attachScreenshot")}
+                title={t("attachScreenshot")}
               >
                 <HugeiconsIcon icon={Attachment01Icon} className="size-[18px]" strokeWidth={1.5} />
               </Button>
@@ -306,8 +308,8 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
                 size="icon"
                 className={cn("size-9 rounded-full", urlOpen && "bg-muted text-foreground")}
                 onClick={() => setUrlOpen((v) => !v)}
-                aria-label="Paste a URL"
-                title="Paste a URL"
+                aria-label={t("pasteUrl")}
+                title={t("pasteUrl")}
               >
                 <HugeiconsIcon icon={Link01Icon} className="size-[18px]" strokeWidth={1.5} />
               </Button>
@@ -318,7 +320,7 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
               className="size-10 rounded-full"
               onClick={submitComposer}
               disabled={sendDisabled}
-              aria-label="Generate"
+              aria-label={t("generate")}
             >
               {busy ? (
                 <Loader2 className="size-4 animate-spin" />
@@ -331,14 +333,14 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
 
         {!hasOpenRouter || needsKey ? (
           <p className="border-border/60 text-muted-foreground mt-2 rounded-md border border-dashed p-3 text-[11px] leading-relaxed">
-            AI generation needs an <code className="font-mono">OPENROUTER_API_KEY</code>. Add one in{" "}
+            {t("keyGatePrefix")} <code className="font-mono">OPENROUTER_API_KEY</code>. {t("keyGateAddOneIn")}{" "}
             <Link
               href="/admin/settings/keys"
               className="text-foreground underline underline-offset-2 hover:opacity-80"
             >
-              Settings → Keys
+              {t("keyGateSettingsLink")}
             </Link>{" "}
-            — or use Surprise me, pick a preset, or edit tokens directly.
+            {t("keyGateSuffix")}
           </p>
         ) : null}
 

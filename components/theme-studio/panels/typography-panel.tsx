@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { Slider } from "@/components/ui/slider";
 import {
   FontCombobox,
@@ -17,16 +19,17 @@ import { cn } from "@/lib/utils";
  * `set-meta`.
  */
 
-const TRACKING_PRESETS: ReadonlyArray<{ label: string; value: string }> = [
-  { label: "Tighter", value: "-0.05em" },
-  { label: "Tight", value: "-0.025em" },
-  { label: "Normal", value: "0em" },
-  { label: "Wide", value: "0.025em" },
-  { label: "Wider", value: "0.05em" },
-  { label: "Widest", value: "0.1em" },
+const TRACKING_PRESETS: ReadonlyArray<{ labelKey: string; value: string }> = [
+  { labelKey: "trackingTighter", value: "-0.05em" },
+  { labelKey: "trackingTight", value: "-0.025em" },
+  { labelKey: "trackingNormal", value: "0em" },
+  { labelKey: "trackingWide", value: "0.025em" },
+  { labelKey: "trackingWider", value: "0.05em" },
+  { labelKey: "trackingWidest", value: "0.1em" },
 ];
 
 export function TypographyPanel() {
+  const t = useTranslations("themeStudio");
   const { payload, setMeta } = useThemeStudio();
   const letterSpacing = payload.theme["letter-spacing"] ?? "0em";
   const lsEm = parseFloat(letterSpacing);
@@ -39,46 +42,45 @@ export function TypographyPanel() {
     <div className="flex flex-col gap-7 p-4">
       <section className="flex flex-col gap-3">
         <h3 className="text-[11px] font-semibold uppercase tracking-wide text-foreground/80">
-          Font family
+          {t("fontFamily")}
         </h3>
 
-        <FontField label="Sans-serif">
+        <FontField label={t("fontSans")}>
           <FontCombobox
             fonts={SANS_FONTS}
             currentStack={payload.theme["font-sans"]}
             onPick={(preset) => pickFont("font-sans", preset)}
-            placeholder="Pick a sans-serif…"
+            placeholder={t("fontSansPlaceholder")}
           />
         </FontField>
 
-        <FontField label="Serif">
+        <FontField label={t("fontSerif")}>
           <FontCombobox
             fonts={SERIF_FONTS}
             currentStack={payload.theme["font-serif"]}
             onPick={(preset) => pickFont("font-serif", preset)}
-            placeholder="Pick a serif…"
+            placeholder={t("fontSerifPlaceholder")}
           />
         </FontField>
 
-        <FontField label="Mono">
+        <FontField label={t("fontMono")}>
           <FontCombobox
             fonts={MONO_FONTS}
             currentStack={payload.theme["font-mono"]}
             onPick={(preset) => pickFont("font-mono", preset)}
-            placeholder="Pick a monospace…"
+            placeholder={t("fontMonoPlaceholder")}
           />
         </FontField>
 
         <p className="text-[11px] text-muted-foreground">
-          Stacks fall back to a system family, so the preview always renders even
-          if a web font isn&apos;t installed locally.
+          {t("fontFallbackNote")}
         </p>
       </section>
 
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <h3 className="text-[11px] font-semibold uppercase tracking-wide text-foreground/80">
-            Letter spacing
+            {t("letterSpacing")}
           </h3>
           <span className="font-mono text-xs tabular-nums text-muted-foreground">
             {letterSpacing}
@@ -100,7 +102,7 @@ export function TypographyPanel() {
                     : "border border-border text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
-                {preset.label}
+                {t(preset.labelKey)}
               </button>
             );
           })}
@@ -115,8 +117,8 @@ export function TypographyPanel() {
         />
 
         <p className="text-[11px] text-muted-foreground">
-          Default tracking for the preview surface. Override per component with the{" "}
-          <code className="font-mono">tracking-*</code> utilities.
+          {t("letterSpacingNotePrefix")}{" "}
+          <code className="font-mono">tracking-*</code> {t("letterSpacingNoteSuffix")}
         </p>
       </section>
     </div>

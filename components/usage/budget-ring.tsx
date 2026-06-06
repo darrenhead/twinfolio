@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { cn } from "@/lib/utils";
 
 /**
@@ -30,6 +32,7 @@ export function BudgetRing({
   label: string;
   sublabel?: string;
 }) {
+  const t = useTranslations("usage");
   const hasCap = cap > 0;
   const displayUsed = hasCap ? Math.min(used, cap) : used;
   const pct = hasCap ? Math.min(100, (displayUsed / cap) * 100) : 0;
@@ -49,7 +52,11 @@ export function BudgetRing({
           viewBox={`0 0 ${size} ${size}`}
           className="size-full -rotate-90"
           role="img"
-          aria-label={`${label}: ${displayUsed} of ${cap}`}
+          aria-label={t("ring.ariaLabel", {
+            label,
+            used: displayUsed,
+            cap,
+          })}
         >
           {/* Track */}
           <circle
@@ -84,7 +91,7 @@ export function BudgetRing({
           </span>
           {hasCap ? (
             <span className="text-muted-foreground text-xs tabular-nums">
-              of {cap}
+              {t("ring.ofCap", { cap })}
             </span>
           ) : null}
         </div>
@@ -94,13 +101,19 @@ export function BudgetRing({
         <span className="text-foreground text-sm font-medium">{label}</span>
         {hasCap ? (
           <span className="text-muted-foreground text-sm">
-            <span className="text-foreground font-medium tabular-nums">
-              {remaining}
-            </span>{" "}
-            {remaining === 1 ? "message" : "messages"} left today
+            {t.rich("ring.messagesLeft", {
+              count: remaining,
+              value: (chunks) => (
+                <span className="text-foreground font-medium tabular-nums">
+                  {chunks}
+                </span>
+              ),
+            })}
           </span>
         ) : (
-          <span className="text-muted-foreground text-sm">No daily cap set</span>
+          <span className="text-muted-foreground text-sm">
+            {t("ring.noCap")}
+          </span>
         )}
         {sublabel ? (
           <span className="text-muted-foreground/80 text-xs">{sublabel}</span>

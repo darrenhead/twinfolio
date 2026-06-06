@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Check, Copy, Dices, Eye, Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -43,6 +44,7 @@ export function StudioHeaderControls() {
 
 /** RIGHT — mode / a11y / randomize / copy / save (before the owner menu). */
 export function StudioHeaderActions() {
+  const t = useTranslations("themeStudio");
   const { payload, mode, setMode, dispatch } = useThemeStudio();
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -52,17 +54,17 @@ export function StudioHeaderActions() {
   const handleRandom = () => {
     const { payload: next, label } = randomizeTheme(payload);
     dispatch({ type: "set-payload", payload: next, presetName: label });
-    toast.success(`Randomized · ${label}`);
+    toast.success(t("toastRandomized", { label }));
   };
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(generateGlobalsCss(payload));
       setCopied(true);
-      toast.success("Copied globals.css to clipboard");
+      toast.success(t("toastCopied"));
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error("Clipboard blocked — couldn't copy.");
+      toast.error(t("toastClipboardBlocked"));
     }
   };
 
@@ -75,13 +77,13 @@ export function StudioHeaderActions() {
         body: JSON.stringify(payload),
       });
       if (res.ok) {
-        toast.success("Saved to app/theme.css — reload to see it across the site");
+        toast.success(t("toastSaved"));
       } else {
         const body = (await res.json().catch(() => ({}))) as { error?: string };
-        toast.error(body.error ?? "Couldn't save the theme.");
+        toast.error(body.error ?? t("toastSaveFailed"));
       }
     } catch {
-      toast.error("Network error — couldn't save.");
+      toast.error(t("toastSaveNetworkError"));
     } finally {
       setSaving(false);
     }
@@ -98,19 +100,19 @@ export function StudioHeaderActions() {
         variant="ghost"
         size="icon"
         onClick={handleRandom}
-        aria-label="Randomize theme"
-        title="Randomize"
+        aria-label={t("randomizeAriaLabel")}
+        title={t("randomizeTitle")}
       >
         <Dices className="size-4" />
       </Button>
       <Button type="button" variant="outline" size="default" onClick={handleCopy}>
         {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-        <span className="hidden lg:inline">{copied ? "Copied" : "Copy CSS"}</span>
+        <span className="hidden lg:inline">{copied ? t("copied") : t("copyCss")}</span>
       </Button>
       <Button type="button" size="default" onClick={handleSave} disabled={saving}>
         {saving ? <Loader2 className="size-4 animate-spin" /> : null}
-        <span className="hidden sm:inline">{saving ? "Saving…" : "Apply & Save"}</span>
-        <span className="sm:hidden">{saving ? "…" : "Save"}</span>
+        <span className="hidden sm:inline">{saving ? t("saving") : t("applyAndSave")}</span>
+        <span className="sm:hidden">{saving ? "…" : t("save")}</span>
       </Button>
     </div>
   );
@@ -118,6 +120,7 @@ export function StudioHeaderActions() {
 
 /** Presets dropdown — name + swatch row per the engine's presetSwatches. */
 function PresetMenu() {
+  const t = useTranslations("themeStudio");
   const { presetName, applyPreset } = useThemeStudio();
   return (
     <DropdownMenu>
@@ -128,7 +131,7 @@ function PresetMenu() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-60">
         <DropdownMenuLabel className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
-          Presets
+          {t("presets")}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         {PRESETS.map((preset) => {
@@ -160,6 +163,7 @@ function PresetMenu() {
 
 /** Contrast-audit chip — tinted by severity (read-only; details live in the A11y tab). */
 function A11yBadge({ score }: { score: number }) {
+  const t = useTranslations("themeStudio");
   const sev = scoreSeverity(score);
   const colorClass =
     sev === "good"
@@ -169,8 +173,8 @@ function A11yBadge({ score }: { score: number }) {
         : "text-red-600 dark:text-red-400 bg-red-500/10";
   return (
     <span
-      aria-label={`Accessibility score ${score} out of 100`}
-      title={`WCAG AA score ${score}/100 (worst of light/dark)`}
+      aria-label={t("a11yBadgeAriaLabel", { score })}
+      title={t("a11yBadgeTitle", { score })}
       className={cn(
         "inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs font-semibold",
         colorClass,

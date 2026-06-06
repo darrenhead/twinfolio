@@ -1,10 +1,11 @@
 import Link from "next/link"
+import { useTranslations } from "next-intl"
 
 import { cn } from "@/lib/utils"
 
 const LEGAL_LINKS = [
-  { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
+  { href: "/privacy", labelKey: "privacy" },
+  { href: "/terms", labelKey: "terms" },
 ] as const
 
 /**
@@ -25,10 +26,12 @@ export function LegalCorner({
   variant?: "corner" | "strip"
   className?: string
 }) {
+  const t = useTranslations("nav")
+
   if (variant === "corner") {
     return (
       <nav
-        aria-label="Legal"
+        aria-label={t("legal")}
         className={cn(
           "text-muted-foreground/70 absolute right-4 bottom-3 z-20 hidden items-center gap-1.5 text-[11px] md:flex",
           className,
@@ -42,7 +45,7 @@ export function LegalCorner({
               </span>
             )}
             <Link href={link.href} className="hover:text-foreground transition">
-              {link.label}
+              {t(link.labelKey)}
             </Link>
           </span>
         ))}
@@ -52,7 +55,7 @@ export function LegalCorner({
 
   return (
     <nav
-      aria-label="Legal"
+      aria-label={t("legal")}
       className={cn(
         "text-muted-foreground/70 flex items-center justify-center gap-1.5 text-[11px]",
         className,
@@ -69,7 +72,7 @@ export function LegalCorner({
             href={link.href}
             className="hover:text-foreground py-1 transition"
           >
-            {link.label}
+            {t(link.labelKey)}
           </Link>
         </span>
       ))}

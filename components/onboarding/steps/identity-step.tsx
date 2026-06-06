@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 
 import type { StepProps } from "@/components/onboarding/types";
 import {
@@ -63,6 +64,7 @@ function derivedValues(name: string, role: string): Record<DerivedKey, string> {
  * the Theme Studio, or by letting the twin interview them.
  */
 export function IdentityStep({ draft, update, touched, markTouched }: StepProps) {
+  const t = useTranslations("onboarding");
   const { persona, site } = draft;
   const social = site.social;
 
@@ -100,82 +102,84 @@ export function IdentityStep({ draft, update, touched, markTouched }: StepProps)
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField
           id="persona-name"
-          label="Your name"
+          label={t("identity.name.label")}
           value={persona.name}
           onChange={(v) => applyDerived({ name: v }, v, persona.role)}
-          placeholder="Ada Lovelace"
+          placeholder={t("identity.name.placeholder")}
           autoFocus
         />
         <TextField
           id="persona-role"
-          label="Role or craft"
+          label={t("identity.role.label")}
           value={persona.role}
           onChange={(v) => applyDerived({ role: v }, persona.name, v)}
-          placeholder="Applied AI, UX Lead"
+          placeholder={t("identity.role.placeholder")}
         />
       </div>
 
       <p className="text-sm leading-relaxed text-muted-foreground">
-        That&rsquo;s all we need — your twin&rsquo;s greeting, headline, and hero copy are filled in
-        from this. Tweak anything below now, or refine it later in the admin, the Theme Studio, or by
-        letting your twin <span className="font-medium text-foreground">interview you</span>.
+        {t.rich("identity.derivedHint", {
+          interview: (chunks) => (
+            <span className="font-medium text-foreground">{chunks}</span>
+          ),
+        })}
       </p>
 
       {/* Optional, collapsed by default. */}
       <CollapsibleSection
-        title="Fine-tune voice & details"
-        description="Greeting, headline, bio, and guardrails — all optional."
+        title={t("identity.voiceSection.title")}
+        description={t("identity.voiceSection.description")}
       >
         <TextAreaField
           id="persona-shortBio"
-          label="Short bio"
+          label={t("identity.shortBio.label")}
           value={persona.shortBio}
           onChange={(v) => edit("shortBio", v)}
-          placeholder="A sentence or two about who you are and what you build."
+          placeholder={t("identity.shortBio.placeholder")}
           rows={3}
-          hint="A grounding summary. Your full story lives in the corpus you sync later."
+          hint={t("identity.shortBio.hint")}
         />
 
         <div className="grid gap-5 sm:grid-cols-2">
           <TextField
             id="persona-headline"
-            label="Header headline"
+            label={t("identity.headline.label")}
             value={persona.headline}
             onChange={(v) => edit("headline", v)}
-            placeholder="Applied AI, UX Lead at Acme"
+            placeholder={t("identity.headline.placeholder")}
           />
           <TextField
             id="persona-subheadline"
-            label="Header sub-line"
+            label={t("identity.subheadline.label")}
             value={persona.subheadline}
             onChange={(v) => edit("subheadline", v)}
-            placeholder="A short tagline (optional)"
+            placeholder={t("identity.subheadline.placeholder")}
           />
         </div>
 
         <TextAreaField
           id="persona-greeting"
-          label="Chat greeting"
+          label={t("identity.greeting.label")}
           value={persona.greeting}
           onChange={(v) => edit("greeting", v)}
-          placeholder="Hi — I'm an AI version of {name}. Ask me about my work, projects, or background."
+          placeholder={t("identity.greeting.placeholder")}
           rows={2}
-          hint="The first message a visitor sees when the chat opens."
+          hint={t("identity.greeting.hint")}
         />
 
         <TextAreaField
           id="persona-positioning"
-          label="Voice & positioning"
+          label={t("identity.positioning.label")}
           value={persona.positioning}
           onChange={(v) => edit("positioning", v)}
-          placeholder="Answer in the first person, warmly and concisely. Stay grounded in retrieved context — never invent facts."
+          placeholder={t("identity.positioning.placeholder")}
           rows={4}
-          hint="Free-text rules injected into the system prompt — tone, framing, and how to handle unknowns."
+          hint={t("identity.positioning.hint")}
         />
 
         <TextAreaField
           id="persona-guardrails"
-          label="Guardrails"
+          label={t("identity.guardrails.label")}
           value={persona.guardrails.join("\n")}
           onChange={(v) =>
             edit(
@@ -186,17 +190,15 @@ export function IdentityStep({ draft, update, touched, markTouched }: StepProps)
                 .filter(Boolean),
             )
           }
-          placeholder={
-            "Only state facts supported by the retrieved CONTEXT.\nNever fabricate employers, dates, or metrics.\nIf unsure, say so and offer to connect."
-          }
+          placeholder={t("identity.guardrails.placeholder")}
           rows={4}
-          hint="One hard rule per line. Enforced strictly in the system prompt."
+          hint={t("identity.guardrails.hint")}
         />
       </CollapsibleSection>
 
       <CollapsibleSection
-        title="Where to find you"
-        description="Links shown on your site — and useful context for your twin. All optional."
+        title={t("identity.linksSection.title")}
+        description={t("identity.linksSection.description")}
       >
         <div className="grid gap-5 sm:grid-cols-2">
           <TextField
@@ -229,7 +231,7 @@ export function IdentityStep({ draft, update, touched, markTouched }: StepProps)
           />
           <TextField
             id="id-email"
-            label="Email"
+            label={t("identity.email.label")}
             value={social.email ?? ""}
             onChange={(v) => update("site", { social: { ...social, email: v } })}
             placeholder="you@example.com"

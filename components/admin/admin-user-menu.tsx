@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useTheme } from "next-themes"
+import { useTranslations } from "next-intl"
 import { ArrowLeft, Lock, Moon, Sun, UserCog } from "lucide-react"
 
 import {
@@ -45,6 +46,7 @@ export function AdminUserMenu({
   /** Persona name — drives the initials fallback. */
   ownerName?: string
 }) {
+  const t = useTranslations("adminChrome")
   const { resolvedTheme, setTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
   const initials = ownerName ? initialsOf(ownerName) : ""
@@ -63,7 +65,7 @@ export function AdminUserMenu({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label="Owner menu"
+          aria-label={t("ownerMenu")}
           className="ring-offset-background focus-visible:ring-ring inline-flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border/60 bg-muted text-muted-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
         >
           {avatar ? (
@@ -79,17 +81,17 @@ export function AdminUserMenu({
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel className="space-y-0.5">
           <span className="text-foreground block text-sm font-medium leading-tight">
-            Owner
+            {t("owner")}
           </span>
           <span className="text-muted-foreground block truncate text-xs font-normal leading-tight">
-            Saving to {storeLabel}
+            {t("savingTo", { storeLabel })}
           </span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link href="/" className="cursor-pointer">
             <ArrowLeft className="size-4" aria-hidden />
-            View site
+            {t("viewSite")}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem
@@ -103,7 +105,7 @@ export function AdminUserMenu({
           ) : (
             <Moon className="size-4" aria-hidden />
           )}
-          {isDark ? "Light mode" : "Dark mode"}
+          {isDark ? t("lightMode") : t("darkMode")}
         </DropdownMenuItem>
         {hasToken ? (
           <>
@@ -115,7 +117,7 @@ export function AdminUserMenu({
               }}
             >
               <Lock className="size-4" aria-hidden />
-              Lock Studio
+              {t("lockStudio")}
             </DropdownMenuItem>
           </>
         ) : null}

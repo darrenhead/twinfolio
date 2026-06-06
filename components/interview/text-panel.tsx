@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Chat, useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
+import { useTranslations } from "next-intl";
 
 import { ChatThread } from "@/components/chat/chat-thread";
 import { Composer } from "@/components/chat/composer";
@@ -34,6 +35,7 @@ type TextPanelProps = {
 export const TextPanel = React.forwardRef<InterviewPanelHandle, TextPanelProps>(
   function TextPanel({ twinName, projectScope, onEnd, onCanEndChange }, ref) {
     void twinName;
+    const t = useTranslations("interview");
 
     // The scope is fixed for the panel's lifetime (it comes from the page's
     // searchParams), so threading it into every turn's body is correct — each
@@ -110,7 +112,7 @@ export const TextPanel = React.forwardRef<InterviewPanelHandle, TextPanelProps>(
         {/* Identical to the public chat composer wrapper. */}
         <div className="relative z-30 mx-auto w-full max-w-3xl px-3 pb-[max(env(safe-area-inset-bottom),12px)] md:px-6 md:pb-4">
           <Composer
-            placeholder="Type your answer…"
+            placeholder={t("text.placeholder")}
             onSend={(text) => sendMessage({ text })}
             status={status}
             onStop={stop}

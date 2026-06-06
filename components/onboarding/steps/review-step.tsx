@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2, XCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import type { StepProps } from "@/components/onboarding/types";
 import { PRESETS } from "@/lib/theme/presets";
@@ -12,57 +13,60 @@ import { cn } from "@/lib/utils";
  * reassures the owner about what's about to happen.
  */
 export function ReviewStep({ draft, themePayload, serverFlags }: StepProps) {
+  const t = useTranslations("onboarding");
   const { persona, site, models } = draft;
   const { hasOpenRouter, hasGemini, storeName, contentFiles, storeLabel } = serverFlags;
 
   const themeName =
     themePayload != null
-      ? (PRESETS.find((p) => p.payload === themePayload)?.name ?? "Custom theme")
-      : "Unchanged (current theme)";
+      ? (PRESETS.find((p) => p.payload === themePayload)?.name ?? t("review.customTheme"))
+      : t("review.unchangedTheme");
 
   return (
     <div className="space-y-8">
       {/* Identity — site name + tagline are inferred from these. */}
-      <Section title="Identity">
-        <Row label="Name" value={persona.name || "—"} />
-        <Row label="Role" value={persona.role || "—"} />
+      <Section title={t("review.sections.identity")}>
+        <Row label={t("review.rows.name")} value={persona.name || "—"} />
+        <Row label={t("review.rows.role")} value={persona.role || "—"} />
       </Section>
 
       {/* Look */}
-      <Section title="Look">
-        <Row label="Theme" value={themeName} />
-        <Row label="Powered-by credit" value={site.poweredBy ? "Shown" : "Hidden"} />
+      <Section title={t("review.sections.look")}>
+        <Row label={t("review.rows.theme")} value={themeName} />
+        <Row
+          label={t("review.rows.poweredBy")}
+          value={site.poweredBy ? t("review.values.shown") : t("review.values.hidden")}
+        />
       </Section>
 
       {/* Models */}
-      <Section title="Models">
-        <Row label="Default" value={models.default} mono />
+      <Section title={t("review.sections.models")}>
+        <Row label={t("review.rows.default")} value={models.default} mono />
       </Section>
 
       {/* Corpus & keys */}
-      <Section title="Memory & keys">
-        <StatusRow ok={hasOpenRouter} label="OpenRouter key" />
-        <StatusRow ok={hasGemini} label="Gemini key" />
+      <Section title={t("review.sections.memoryAndKeys")}>
+        <StatusRow ok={hasOpenRouter} label={t("review.rows.openrouterKey")} />
+        <StatusRow ok={hasGemini} label={t("review.rows.geminiKey")} />
         <StatusRow
           ok={storeName.trim().length > 0}
-          label="File Search store"
-          detail={storeName.trim().length > 0 ? storeName : "Not provisioned"}
+          label={t("review.rows.fileSearchStore")}
+          detail={storeName.trim().length > 0 ? storeName : t("review.values.notProvisioned")}
           mono={storeName.trim().length > 0}
         />
-        <Row label="Content source" value={storeLabel || "Local files"} />
+        <Row label={t("review.rows.contentSource")} value={storeLabel || t("review.values.localFiles")} />
         <Row
-          label="Indexable files"
-          value={`${contentFiles} file${contentFiles === 1 ? "" : "s"}`}
+          label={t("review.rows.indexableFiles")}
+          value={t("review.values.fileCount", { count: contentFiles })}
         />
       </Section>
 
       {/* Reassurance */}
       <div className="rounded-xl bg-muted/40 p-4 text-sm text-muted-foreground">
         <p>
-          Saving writes your config and{" "}
-          {themePayload != null ? "applies the chosen theme, then " : ""}
-          takes you to your live site. Nothing is published until you save, and you can re-run this
-          setup or tweak anything later from the admin area.
+          {themePayload != null
+            ? t("review.reassurance.withTheme")
+            : t("review.reassurance.noTheme")}
         </p>
       </div>
     </div>
@@ -113,6 +117,7 @@ function StatusRow({
   detail?: string;
   mono?: boolean;
 }) {
+  const t = useTranslations("onboarding");
   return (
     <div className="flex items-center justify-between gap-4 py-2.5">
       <dt className="text-sm text-muted-foreground">{label}</dt>
@@ -125,9 +130,9 @@ function StatusRow({
           </span>
         ) : null}
         {ok ? (
-          <CheckCircle2 className="size-4 shrink-0 text-primary" aria-label="Ready" />
+          <CheckCircle2 className="size-4 shrink-0 text-primary" aria-label={t("review.status.ready")} />
         ) : (
-          <XCircle className="size-4 shrink-0 text-muted-foreground" aria-label="Missing" />
+          <XCircle className="size-4 shrink-0 text-muted-foreground" aria-label={t("review.status.missing")} />
         )}
       </dd>
     </div>

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import type { StepProps } from "@/components/onboarding/types";
 import { Input } from "@/components/ui/input";
@@ -19,6 +20,7 @@ type ModelsResponse = {
  * input if the fetch fails.
  */
 export function ModelsStep({ draft, update }: StepProps) {
+  const t = useTranslations("onboarding");
   const [models, setModels] = React.useState<ModelOption[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [failed, setFailed] = React.useState(false);
@@ -52,12 +54,12 @@ export function ModelsStep({ draft, update }: StepProps) {
       <section className="space-y-2.5">
         <div className="flex items-center justify-between gap-3">
           <Label id="model-default-label" className="text-sm font-medium">
-            Default model
+            {t("models.defaultLabel")}
           </Label>
           {loading ? (
             <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <Loader2 className="size-3.5 animate-spin" aria-hidden />
-              Loading catalog…
+              {t("models.loadingCatalog")}
             </span>
           ) : null}
         </div>
@@ -71,25 +73,22 @@ export function ModelsStep({ draft, update }: StepProps) {
               placeholder="provider/model-id"
               className="font-mono text-xs"
             />
-            <p className="text-xs text-muted-foreground">
-              Couldn&rsquo;t load the live catalog — enter an OpenRouter model id directly.
-            </p>
+            <p className="text-xs text-muted-foreground">{t("models.catalogFailed")}</p>
           </div>
         ) : (
           <ModelPicker
             value={cfgModels.default}
             onChange={(id) => update("models", { default: id })}
             models={models}
-            placeholder="Select the default model…"
+            placeholder={t("models.pickerPlaceholder")}
             ariaLabelledby="model-default-label"
           />
         )}
 
         <p className="rounded-lg bg-muted/40 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
-          <span className="font-medium text-foreground">Free models work great here.</span>{" "}
-          OpenRouter&rsquo;s $0 models run over the same chat API (rate-limited — roughly 20/min and
-          50/day, ~1,000/day once you&rsquo;ve added $10 in credits). Your twin&rsquo;s memory runs
-          on Gemini File Search either way, so a free model has no effect on retrieval.
+          {t.rich("models.freeNote", {
+            strong: (chunks) => <span className="font-medium text-foreground">{chunks}</span>,
+          })}
         </p>
       </section>
     </div>

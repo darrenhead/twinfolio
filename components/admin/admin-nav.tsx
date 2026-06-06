@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useTranslations } from "next-intl"
 import {
   LayoutDashboard,
   User,
@@ -22,7 +23,7 @@ import {
 
 type NavItem = {
   href: string
-  label: string
+  labelKey: string
   icon: LucideIcon
 }
 
@@ -32,12 +33,12 @@ type NavItem = {
 // reached from the Dashboard's "First-run wizard" card or on first use. Every
 // field it sets is editable here as-and-when (Identity, Branding, Corpus…).
 export const ADMIN_NAV: NavItem[] = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/identity", label: "Identity", icon: User },
-  { href: "/admin/knowledge", label: "Knowledge", icon: FolderOpen },
-  { href: "/admin/appearance", label: "Appearance", icon: Palette },
-  { href: "/admin/settings", label: "Settings", icon: Settings },
-  { href: "/admin/deploy", label: "Deploy", icon: Rocket },
+  { href: "/admin", labelKey: "dashboard", icon: LayoutDashboard },
+  { href: "/admin/identity", labelKey: "identity", icon: User },
+  { href: "/admin/knowledge", labelKey: "knowledge", icon: FolderOpen },
+  { href: "/admin/appearance", labelKey: "appearance", icon: Palette },
+  { href: "/admin/settings", labelKey: "settings", icon: Settings },
+  { href: "/admin/deploy", labelKey: "deploy", icon: Rocket },
 ]
 
 // Match the public sidebar's button rhythm for consistency across the app:
@@ -54,6 +55,7 @@ const COLLAPSED_HIDE = "group-data-[collapsible=icon]:hidden"
  */
 export function AdminNav() {
   const pathname = usePathname()
+  const t = useTranslations("adminNav")
 
   return (
     <SidebarGroup>
@@ -71,12 +73,12 @@ export function AdminNav() {
                 <SidebarMenuButton
                   asChild
                   isActive={isActive}
-                  tooltip={item.label}
+                  tooltip={t(item.labelKey)}
                   className={MENU_BUTTON_BASE}
                 >
                   <Link href={item.href}>
                     <Icon className="size-[22px]" strokeWidth={1.5} />
-                    <span className={COLLAPSED_HIDE}>{item.label}</span>
+                    <span className={COLLAPSED_HIDE}>{t(item.labelKey)}</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

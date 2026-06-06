@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { Slider } from "@/components/ui/slider";
 import { useThemeStudio } from "@/components/theme-studio/theme-context";
 import { SHADOW_PRESETS, normalizeShadowPreset, type ShadowPreset } from "@/lib/theme/schema";
@@ -12,35 +14,36 @@ import { cn } from "@/lib/utils";
  * for fine control.
  */
 
-const RADIUS_PRESETS: ReadonlyArray<{ label: string; value: string }> = [
-  { label: "None", value: "0rem" },
-  { label: "Sm", value: "0.3rem" },
-  { label: "Md", value: "0.5rem" },
-  { label: "Lg", value: "0.75rem" },
-  { label: "Xl", value: "1rem" },
-  { label: "2xl", value: "1.5rem" },
+const RADIUS_PRESETS: ReadonlyArray<{ labelKey: string; value: string }> = [
+  { labelKey: "radiusNone", value: "0rem" },
+  { labelKey: "radiusSm", value: "0.3rem" },
+  { labelKey: "radiusMd", value: "0.5rem" },
+  { labelKey: "radiusLg", value: "0.75rem" },
+  { labelKey: "radiusXl", value: "1rem" },
+  { labelKey: "radius2xl", value: "1.5rem" },
 ];
 
-const SHADOW_DESCRIPTIONS: Record<ShadowPreset, string> = {
-  none: "Flat — no shadows anywhere.",
-  soft: "Subtle ambient depth, low contrast.",
-  default: "shadcn defaults — gentle elevation.",
-  bold: "Stronger lift, ~2× default opacity.",
-  brutal: "Hard offsets, no blur — for brutalism / neobrutalism.",
+const SHADOW_DESCRIPTION_KEYS: Record<ShadowPreset, string> = {
+  none: "shadowNone",
+  soft: "shadowSoft",
+  default: "shadowDefault",
+  bold: "shadowBold",
+  brutal: "shadowBrutal",
 };
 
 export function OtherPanel() {
+  const t = useTranslations("themeStudio");
   const { payload, setMeta } = useThemeStudio();
   const radiusRem = parseFloat(payload.theme.radius);
   // Normalize: a generated payload can carry an out-of-enum shadow, and
-  // SHADOW_DESCRIPTIONS[shadow] is indexed unguarded below.
+  // SHADOW_DESCRIPTION_KEYS[shadow] is indexed unguarded below.
   const shadow: ShadowPreset = normalizeShadowPreset(payload.theme.shadow);
 
   return (
     <div className="flex flex-col gap-7 p-4">
-      <ControlSection label="Border radius" valueDisplay={payload.theme.radius}>
+      <ControlSection label={t("borderRadius")} valueDisplay={payload.theme.radius}>
         <PresetChips
-          presets={RADIUS_PRESETS}
+          presets={RADIUS_PRESETS.map((p) => ({ label: t(p.labelKey), value: p.value }))}
           value={payload.theme.radius}
           onChange={(value) => setMeta("radius", value)}
         />
@@ -52,13 +55,13 @@ export function OtherPanel() {
           onValueChange={(next) => setMeta("radius", `${next.toFixed(3)}rem`)}
         />
         <p className="text-[11px] text-muted-foreground">
-          Single source — sm/md/lg/xl derive on export.
+          {t("radiusNote")}
         </p>
       </ControlSection>
 
-      <ControlSection label="Shadow" valueDisplay={shadow}>
+      <ControlSection label={t("shadow")} valueDisplay={shadow}>
         <ShadowChips value={shadow} onChange={(value) => setMeta("shadow", value)} />
-        <p className="text-[11px] text-muted-foreground">{SHADOW_DESCRIPTIONS[shadow]}</p>
+        <p className="text-[11px] text-muted-foreground">{t(SHADOW_DESCRIPTION_KEYS[shadow])}</p>
       </ControlSection>
     </div>
   );

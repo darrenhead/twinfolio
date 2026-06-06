@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { IconSvgElement } from "@hugeicons/react";
 import {
@@ -33,6 +34,7 @@ type Channel = {
  * skipped so the page degrades cleanly when social links aren't set.
  */
 export default function ContactPage() {
+  const t = useTranslations("contact");
   const { social } = config.site;
   const { name } = config.persona;
 
@@ -40,7 +42,7 @@ export default function ContactPage() {
   if (social.email) {
     channels.push({
       key: "email",
-      label: "Email",
+      label: t("channels.email"),
       value: social.email,
       href: social.email.startsWith("mailto:")
         ? social.email
@@ -52,7 +54,7 @@ export default function ContactPage() {
   if (social.github) {
     channels.push({
       key: "github",
-      label: "GitHub",
+      label: t("channels.github"),
       value: handleFromUrl(social.github),
       href: social.github,
       icon: GithubIcon,
@@ -62,7 +64,7 @@ export default function ContactPage() {
   if (social.linkedin) {
     channels.push({
       key: "linkedin",
-      label: "LinkedIn",
+      label: t("channels.linkedin"),
       value: handleFromUrl(social.linkedin),
       href: social.linkedin,
       icon: Linkedin01Icon,
@@ -72,7 +74,7 @@ export default function ContactPage() {
   if (social.x) {
     channels.push({
       key: "x",
-      label: "X",
+      label: t("channels.x"),
       value: handleFromUrl(social.x),
       href: social.x,
       icon: NewTwitterIcon,
@@ -84,21 +86,20 @@ export default function ContactPage() {
     <main className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col gap-12 px-4 py-10 sm:px-6 sm:py-16">
       <header className="flex flex-col gap-4">
         <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
-          Get in touch
+          {t("heading")}
         </h1>
         <p className="text-muted-foreground max-w-2xl text-base sm:text-lg">
-          The fastest way to reach {name || "me"} is below. Or just ask the
-          chat — it knows the work and can point you in the right direction.
+          {t("description", { name: name || t("nameFallback") })}
         </p>
       </header>
 
       {channels.length === 0 ? (
         <p className="text-muted-foreground text-sm">
-          No contact channels are configured yet. Add them under{" "}
+          {t("emptyState.before")}{" "}
           <code className="bg-muted rounded px-1 py-0.5 font-mono text-[0.85em]">
             site.social
           </code>{" "}
-          in twinfolio.json or via /admin.
+          {t("emptyState.after")}
         </p>
       ) : (
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -114,6 +115,7 @@ export default function ContactPage() {
 }
 
 function ContactCard({ channel }: { channel: Channel }) {
+  const t = useTranslations("contact");
   const { label, value, href, icon, external } = channel;
   const linkProps = external
     ? { target: "_blank", rel: "noopener noreferrer" as const }
@@ -123,7 +125,7 @@ function ContactCard({ channel }: { channel: Channel }) {
     <article className="group border-border bg-card hover:border-foreground/20 focus-within:border-foreground/20 relative flex w-full items-center gap-4 rounded-xl border p-4 transition-colors">
       <a
         href={href}
-        aria-label={`${label}: ${value}`}
+        aria-label={t("cardAriaLabel", { label, value })}
         className="focus-visible:outline-ring/40 absolute inset-0 z-0 rounded-xl focus-visible:outline-2"
         {...linkProps}
       />

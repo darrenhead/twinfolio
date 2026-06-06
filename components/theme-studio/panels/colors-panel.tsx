@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { ColorPicker } from "@/components/theme-studio/panels/color-picker";
 import { useThemeStudio } from "@/components/theme-studio/theme-context";
 import { COLOR_TOKEN_GROUPS } from "@/lib/theme/schema";
@@ -10,17 +12,18 @@ import { COLOR_TOKEN_GROUPS } from "@/lib/theme/schema";
  * currently-selected mode — toggle Light/Dark in the topbar to edit the other.
  */
 export function ColorsPanel() {
+  const t = useTranslations("themeStudio");
   const { payload, mode, setColor } = useThemeStudio();
   const tokens = payload[mode];
 
   return (
     <div className="flex flex-col gap-6 p-4">
       <p className="text-xs text-muted-foreground">
-        Editing the{" "}
+        {t("colorsEditingPrefix")}{" "}
         <span className="font-medium text-foreground">
-          {mode === "light" ? "light" : "dark"}
+          {mode === "light" ? t("modeLight") : t("modeDark")}
         </span>{" "}
-        mode palette. Switch modes from the top bar to edit the other side.
+        {t("colorsEditingSuffix")}
       </p>
 
       {COLOR_TOKEN_GROUPS.map((group) => (

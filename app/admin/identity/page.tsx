@@ -1,6 +1,7 @@
 "use client";
 
 import { Plus, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useConfigEditor, SectionHeader, SaveBar, EditorStatus } from "../_lib";
 import type { TwinfolioConfig } from "@/lib/config/schema";
 import { AvatarUpload } from "@/components/onboarding/avatar-upload";
@@ -11,12 +12,13 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 
 export default function IdentityPage() {
+  const t = useTranslations("adminIdentity");
   const { config, setConfig, state, error, save } = useConfigEditor();
 
   if (!config) {
     return (
       <>
-        <SectionHeader title="Identity" />
+        <SectionHeader title={t("title")} />
         <EditorStatus state={state} error={error} />
       </>
     );
@@ -34,12 +36,12 @@ export default function IdentityPage() {
   return (
     <>
       <SectionHeader
-        title="Identity"
-        description="Who your twin is and how it speaks — this shapes the system prompt. (Your projects live under Knowledge.)"
+        title={t("title")}
+        description={t("description")}
       />
 
       <div className="space-y-6">
-        <CollapsibleSection title="Persona" description="Name, role, photo, and voice." defaultOpen>
+        <CollapsibleSection title={t("persona.title")} description={t("persona.description")} defaultOpen>
           <div className="space-y-4">
             <AvatarUpload
               name={config.persona.name}
@@ -47,36 +49,36 @@ export default function IdentityPage() {
               onChange={(dataUrl) => patchPersona({ avatar: dataUrl })}
             />
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Name">
+              <Field label={t("persona.nameLabel")}>
                 <Input
                   value={config.persona.name}
                   onChange={(e) => patchPersona({ name: e.target.value })}
-                  placeholder="Your Name"
+                  placeholder={t("persona.namePlaceholder")}
                 />
               </Field>
-              <Field label="Role">
+              <Field label={t("persona.roleLabel")}>
                 <Input
                   value={config.persona.role}
                   onChange={(e) => patchPersona({ role: e.target.value })}
-                  placeholder="Product Engineer"
+                  placeholder={t("persona.rolePlaceholder")}
                 />
               </Field>
             </div>
-            <Field label="Short bio" hint="One or two sentences. Shown on the hero.">
+            <Field label={t("persona.shortBioLabel")} hint={t("persona.shortBioHint")}>
               <Textarea
                 value={config.persona.shortBio}
                 onChange={(e) => patchPersona({ shortBio: e.target.value })}
                 rows={3}
               />
             </Field>
-            <Field label="Positioning" hint="Voice rules injected into the system prompt.">
+            <Field label={t("persona.positioningLabel")} hint={t("persona.positioningHint")}>
               <Textarea
                 value={config.persona.positioning}
                 onChange={(e) => patchPersona({ positioning: e.target.value })}
                 rows={4}
               />
             </Field>
-            <Field label="Greeting" hint="First message shown in the chat.">
+            <Field label={t("persona.greetingLabel")} hint={t("persona.greetingHint")}>
               <Textarea
                 value={config.persona.greeting}
                 onChange={(e) => patchPersona({ greeting: e.target.value })}
@@ -87,8 +89,8 @@ export default function IdentityPage() {
         </CollapsibleSection>
 
         <CollapsibleSection
-          title="Guardrails"
-          description="Hard rules the twin must follow. One per line."
+          title={t("guardrails.title")}
+          description={t("guardrails.description")}
         >
           <div className="space-y-3">
             {config.persona.guardrails.map((rule, i) => (
@@ -105,7 +107,7 @@ export default function IdentityPage() {
                   type="button"
                   variant="ghost"
                   size="icon"
-                  aria-label="Remove guardrail"
+                  aria-label={t("guardrails.remove")}
                   onClick={() => setGuardrails(config.persona.guardrails.filter((_, j) => j !== i))}
                 >
                   <Trash2 className="h-4 w-4" />
@@ -118,50 +120,50 @@ export default function IdentityPage() {
               size="sm"
               onClick={() => setGuardrails([...config.persona.guardrails, ""])}
             >
-              <Plus className="h-4 w-4" /> Add guardrail
+              <Plus className="h-4 w-4" /> {t("guardrails.add")}
             </Button>
           </div>
         </CollapsibleSection>
 
-        <CollapsibleSection title="Site" description="Name, description, and social links.">
+        <CollapsibleSection title={t("site.title")} description={t("site.description")}>
           <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Site name">
+              <Field label={t("site.nameLabel")}>
                 <Input value={config.site.name} onChange={(e) => patchSite({ name: e.target.value })} />
               </Field>
-              <Field label="Tagline">
+              <Field label={t("site.taglineLabel")}>
                 <Input value={config.site.tagline} onChange={(e) => patchSite({ tagline: e.target.value })} />
               </Field>
             </div>
-            <Field label="Description" hint="Used for SEO and link previews.">
+            <Field label={t("site.descriptionLabel")} hint={t("site.descriptionHint")}>
               <Input
                 value={config.site.description}
                 onChange={(e) => patchSite({ description: e.target.value })}
               />
             </Field>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="GitHub">
+              <Field label={t("site.githubLabel")}>
                 <Input
                   value={config.site.social.github ?? ""}
                   onChange={(e) => patchSocial({ github: e.target.value || undefined })}
                   placeholder="https://github.com/you"
                 />
               </Field>
-              <Field label="LinkedIn">
+              <Field label={t("site.linkedinLabel")}>
                 <Input
                   value={config.site.social.linkedin ?? ""}
                   onChange={(e) => patchSocial({ linkedin: e.target.value || undefined })}
                   placeholder="https://linkedin.com/in/you"
                 />
               </Field>
-              <Field label="X / Twitter">
+              <Field label={t("site.xLabel")}>
                 <Input
                   value={config.site.social.x ?? ""}
                   onChange={(e) => patchSocial({ x: e.target.value || undefined })}
                   placeholder="https://x.com/you"
                 />
               </Field>
-              <Field label="Email">
+              <Field label={t("site.emailLabel")}>
                 <Input
                   value={config.site.social.email ?? ""}
                   onChange={(e) => patchSocial({ email: e.target.value || undefined })}

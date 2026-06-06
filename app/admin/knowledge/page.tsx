@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
 import { config } from "@/lib/config";
 import { canWriteEnv } from "@/lib/keys/env-file";
@@ -15,6 +16,7 @@ export const runtime = "nodejs";
  * (KnowledgeChrome), so they stay put as the list grows.
  */
 export default async function KnowledgeDocumentsPage() {
+  const t = await getTranslations("adminKnowledge");
   const files = await listCorpus();
   const canWrite = canWriteCorpus();
   const backend = config.rag.backend;
@@ -26,16 +28,15 @@ export default async function KnowledgeDocumentsPage() {
     <section className="space-y-3">
       <CorpusTable files={files} canWrite={canWrite} backend={backend} upload={upload} showAdd={false} />
       <p className="text-muted-foreground/80 px-1 text-xs">
-        Uploads and edits re-index automatically. Bulk-changed files outside the
-        Studio?{" "}
+        {t("documentsFootnote.lead")}{" "}
         <Link
           href="/admin/settings/keys"
           className="text-foreground inline-flex items-center gap-1 underline-offset-2 hover:underline"
         >
-          Re-index in Settings
+          {t("documentsFootnote.link")}
           <ArrowRight className="size-3" aria-hidden />
         </Link>{" "}
-        to refresh your twin&rsquo;s memory.
+        {t("documentsFootnote.tail")}
       </p>
     </section>
   );

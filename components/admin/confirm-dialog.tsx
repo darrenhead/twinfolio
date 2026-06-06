@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import {
   AlertDialog,
@@ -26,8 +27,8 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   description,
-  confirmLabel = "Delete",
-  cancelLabel = "Cancel",
+  confirmLabel,
+  cancelLabel,
   destructive = true,
   busy = false,
   onConfirm,
@@ -44,6 +45,9 @@ export function ConfirmDialog({
   busy?: boolean;
   onConfirm: () => void;
 }) {
+  const t = useTranslations("adminKnowledge");
+  const confirmText = confirmLabel ?? t("delete");
+  const cancelText = cancelLabel ?? t("cancel");
   return (
     <AlertDialog open={open} onOpenChange={busy ? undefined : onOpenChange}>
       <AlertDialogContent
@@ -66,7 +70,7 @@ export function ConfirmDialog({
             onClick={() => onOpenChange(false)}
             disabled={busy}
           >
-            {cancelLabel}
+            {cancelText}
           </Button>
           <Button
             type="button"
@@ -75,7 +79,7 @@ export function ConfirmDialog({
             disabled={busy}
           >
             {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-            {confirmLabel}
+            {confirmText}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

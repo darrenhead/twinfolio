@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { FileText, Loader2, Upload } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -39,6 +40,7 @@ export function ProjectFiles({
   /** Optional extra callback after a successful upload (e.g. router.refresh). */
   onRefresh?: () => void;
 }) {
+  const t = useTranslations("adminKnowledge");
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [busy, setBusy] = React.useState(false);
   const [dragging, setDragging] = React.useState(false);
@@ -94,8 +96,10 @@ export function ProjectFiles({
       >
         <FileText className="text-muted-foreground/60 mx-auto size-6" aria-hidden />
         <p className="text-muted-foreground mt-2 text-sm">
-          Drop <span className="font-mono text-[13px]">.md</span> /{" "}
-          <span className="font-mono text-[13px]">.txt</span> files here, or
+          {t.rich("dropzone.prompt", {
+            md: () => <span className="font-mono text-[13px]">.md</span>,
+            txt: () => <span className="font-mono text-[13px]">.txt</span>,
+          })}
         </p>
         <Button
           type="button"
@@ -110,10 +114,12 @@ export function ProjectFiles({
           ) : (
             <Upload className="size-4" aria-hidden />
           )}
-          Upload files
+          {t("dropzone.uploadFiles")}
         </Button>
         <p className="text-muted-foreground/70 mt-2 text-xs">
-          Saved as <span className="font-mono">project-{slug}-…</span> and indexed with your corpus.
+          {t.rich("dropzone.savedAs", {
+            pattern: () => <span className="font-mono">project-{slug}-…</span>,
+          })}
         </p>
       </div>
 
@@ -127,7 +133,7 @@ export function ProjectFiles({
           ))}
         </ul>
       ) : (
-        <p className="text-muted-foreground px-1 text-sm">No files uploaded for this project yet.</p>
+        <p className="text-muted-foreground px-1 text-sm">{t("dropzone.noFiles")}</p>
       )}
 
       <input

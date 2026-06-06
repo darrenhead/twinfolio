@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
   FolderLibraryIcon,
@@ -48,16 +49,14 @@ const COLLAPSED_HIDE = "group-data-[collapsible=icon]:hidden"
 
 type NavItem = {
   href: string
-  label: string
-  tooltip: string
+  labelKey: "projects"
   icon: typeof FolderLibraryIcon
 }
 
 const NAV_ITEMS: NavItem[] = [
   {
     href: "/projects",
-    label: "Projects",
-    tooltip: "Projects",
+    labelKey: "projects",
     icon: FolderLibraryIcon,
   },
 ]
@@ -86,6 +85,7 @@ export function SiteSidebar({
   hasProjects?: boolean
 }) {
   const pathname = usePathname()
+  const t = useTranslations("nav")
 
   // Hide the Projects nav item when the owner has no projects to show.
   const navItems = NAV_ITEMS.filter((i) => i.href !== "/projects" || hasProjects)
@@ -134,7 +134,7 @@ export function SiteSidebar({
                       <SidebarMenuButton
                         asChild
                         isActive={isActive}
-                        tooltip={item.tooltip}
+                        tooltip={t(item.labelKey)}
                         className={MENU_BUTTON_BASE}
                       >
                         <Link href={item.href}>
@@ -143,7 +143,7 @@ export function SiteSidebar({
                             className="size-[22px]"
                             strokeWidth={1.5}
                           />
-                          <span className={COLLAPSED_HIDE}>{item.label}</span>
+                          <span className={COLLAPSED_HIDE}>{t(item.labelKey)}</span>
                         </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>

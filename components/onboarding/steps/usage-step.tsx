@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Coins, ShieldCheck } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import type { StepProps } from "@/components/onboarding/types";
 import { TextAreaField, TextField } from "@/components/onboarding/fields";
@@ -14,6 +15,7 @@ import { estimateUsageCost, formatUsd } from "@/lib/usage/cost";
  * cost projection at those caps based on the default model's price.
  */
 export function UsageStep({ draft, update }: StepProps) {
+  const t = useTranslations("onboarding");
   const { usage, models } = draft;
   const { caps } = usage;
 
@@ -56,8 +58,9 @@ export function UsageStep({ draft, update }: StepProps) {
   return (
     <div className="space-y-8">
       <p className="text-sm leading-relaxed text-muted-foreground">
-        Your twin runs on <strong className="font-medium text-foreground">your</strong> AI budget.
-        These caps stop a single visitor — or a busy day — from running it dry.
+        {t.rich("usage.intro", {
+          your: (chunks) => <strong className="font-medium text-foreground">{chunks}</strong>,
+        })}
       </p>
 
       {/* Enable toggle — borderless row with a subtle hover. */}
@@ -68,10 +71,10 @@ export function UsageStep({ draft, update }: StepProps) {
         <span className="space-y-0.5">
           <span className="flex items-center gap-2 text-sm font-medium">
             <ShieldCheck className="size-4 text-muted-foreground" aria-hidden />
-            Enforce usage limits
+            {t("usage.enforce.label")}
           </span>
           <span className="block text-xs text-muted-foreground">
-            When off, the caps below are ignored and the chat is unmetered.
+            {t("usage.enforce.description")}
           </span>
         </span>
         <Switch
@@ -85,33 +88,33 @@ export function UsageStep({ draft, update }: StepProps) {
       <section className="grid gap-5 border-t border-border/50 pt-8 sm:grid-cols-3">
         <TextField
           id="cap-perVisitor"
-          label="Per-visitor / day"
+          label={t("usage.caps.perVisitor.label")}
           type="number"
           inputMode="numeric"
           disabled={!usage.enabled}
           value={String(caps.perVisitorDailyTurns)}
           onChange={(v) => setCap("perVisitorDailyTurns", v)}
-          hint="Turns one visitor gets per day."
+          hint={t("usage.caps.perVisitor.hint")}
         />
         <TextField
           id="cap-siteTurns"
-          label="Site turns / day"
+          label={t("usage.caps.siteTurns.label")}
           type="number"
           inputMode="numeric"
           disabled={!usage.enabled}
           value={String(caps.siteDailyTurns)}
           onChange={(v) => setCap("siteDailyTurns", v)}
-          hint="Total turns across all visitors."
+          hint={t("usage.caps.siteTurns.hint")}
         />
         <TextField
           id="cap-siteTokens"
-          label="Site tokens / day"
+          label={t("usage.caps.siteTokens.label")}
           type="number"
           inputMode="numeric"
           disabled={!usage.enabled}
           value={String(caps.siteDailyTokens)}
           onChange={(v) => setCap("siteDailyTokens", v)}
-          hint="Total tokens budget per day."
+          hint={t("usage.caps.siteTokens.hint")}
         />
       </section>
 
@@ -120,10 +123,10 @@ export function UsageStep({ draft, update }: StepProps) {
         <div className="space-y-3 rounded-xl bg-muted/40 p-4">
           <div className="flex items-center gap-2 text-sm font-medium">
             <Coins className="size-4 text-muted-foreground" aria-hidden />
-            Estimated cost at these caps
+            {t("usage.cost.title")}
             {est.isFree ? (
               <span className="rounded-full bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
-                Free model
+                {t("usage.cost.freeModel")}
               </span>
             ) : null}
           </div>
@@ -131,21 +134,27 @@ export function UsageStep({ draft, update }: StepProps) {
             <div>
               <div className="text-lg font-semibold tabular-nums">
                 {formatUsd(est.perVisitorUsd)}
-                <span className="ml-0.5 text-xs font-normal text-muted-foreground">/day</span>
+                <span className="ml-0.5 text-xs font-normal text-muted-foreground">
+                  {t("usage.cost.perDay")}
+                </span>
               </div>
-              <p className="text-xs text-muted-foreground">Per visitor, at their cap</p>
+              <p className="text-xs text-muted-foreground">{t("usage.cost.perVisitorCaption")}</p>
             </div>
             <div>
               <div className="text-lg font-semibold tabular-nums">
                 {formatUsd(est.siteUsd)}
-                <span className="ml-0.5 text-xs font-normal text-muted-foreground">/day</span>
+                <span className="ml-0.5 text-xs font-normal text-muted-foreground">
+                  {t("usage.cost.perDay")}
+                </span>
               </div>
-              <p className="text-xs text-muted-foreground">Site-wide ceiling</p>
+              <p className="text-xs text-muted-foreground">{t("usage.cost.siteWideCaption")}</p>
             </div>
           </div>
           <p className="text-[11px] leading-relaxed text-muted-foreground">
-            Rough estimate using <span className="text-foreground">{priceRow?.name}</span> at ~
-            {tokensPerTurn.toLocaleString()} tokens/turn — actual cost varies with message length.
+            {t.rich("usage.cost.footnote", {
+              model: () => <span className="text-foreground">{priceRow?.name}</span>,
+              tokens: tokensPerTurn.toLocaleString(),
+            })}
           </p>
         </div>
       ) : null}
@@ -153,13 +162,13 @@ export function UsageStep({ draft, update }: StepProps) {
       {/* Limit message */}
       <TextAreaField
         id="usage-limitMessage"
-        label="Limit-reached message"
+        label={t("usage.limitMessage.label")}
         value={usage.limitMessage}
         onChange={(v) => update("usage", { limitMessage: v })}
-        placeholder="This demo runs on the owner's own AI budget, which is spent for today. Please check back tomorrow."
+        placeholder={t("usage.limitMessage.placeholder")}
         rows={3}
         disabled={!usage.enabled}
-        hint="Shown to a visitor when any cap is reached."
+        hint={t("usage.limitMessage.hint")}
       />
     </div>
   );

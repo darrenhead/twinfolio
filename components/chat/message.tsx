@@ -2,6 +2,7 @@
 
 import { memo, useMemo, useState, type ComponentProps } from "react";
 import type { UIMessage } from "ai";
+import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -131,13 +132,14 @@ function AssistantMarkdown({ text }: { text: string }) {
 }
 
 function CopyButton({ text }: { text: string }) {
+  const t = useTranslations("chat");
   const [copied, setCopied] = useState(false);
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <button
           type="button"
-          aria-label={copied ? "Copied" : "Copy"}
+          aria-label={copied ? t("copy.copied") : t("copy.copy")}
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(text);
@@ -156,7 +158,7 @@ function CopyButton({ text }: { text: string }) {
           />
         </button>
       </TooltipTrigger>
-      <TooltipContent side="bottom">{copied ? "Copied" : "Copy"}</TooltipContent>
+      <TooltipContent side="bottom">{copied ? t("copy.copied") : t("copy.copy")}</TooltipContent>
     </Tooltip>
   );
 }

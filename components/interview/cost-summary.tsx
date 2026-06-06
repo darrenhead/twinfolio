@@ -11,6 +11,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -64,6 +65,7 @@ export function CostSummary({
   onRestart: () => void;
   onClose: () => void;
 }) {
+  const t = useTranslations("interview");
   const [saving, setSaving] = React.useState(false);
   const [result, setResult] = React.useState<SaveResult | null>(null);
 
@@ -169,17 +171,13 @@ export function CostSummary({
       });
       const data = (await res.json().catch(() => null)) as SaveResult | null;
       if (!res.ok || !data?.ok) {
-        toast.error(data?.error ?? "Couldn't save to your twin's memory.");
+        toast.error(data?.error ?? t("toast.saveError"));
         return;
       }
       setResult(data);
-      toast.success(
-        data.indexed
-          ? "Saved to your twin's memory."
-          : "Saved — add a Gemini key so your twin can use it.",
-      );
+      toast.success(data.indexed ? t("toast.saved") : t("toast.savedNoGemini"));
     } catch {
-      toast.error("Network error — couldn't save.");
+      toast.error(t("toast.networkError"));
     } finally {
       setSaving(false);
     }
@@ -198,18 +196,18 @@ export function CostSummary({
   return (
     <div className="mx-auto w-full max-w-2xl space-y-6 p-6">
       <header className="space-y-1 text-center">
-        <h2 className="text-xl font-semibold tracking-tight">Interview complete</h2>
+        <h2 className="text-xl font-semibold tracking-tight">{t("review.heading")}</h2>
         <p className="text-muted-foreground text-sm">
           {youTurns > 0
-            ? `Captured ${transcript.length} lines across the conversation.`
-            : "No answers were captured this time."}
+            ? t("review.captured", { count: transcript.length })
+            : t("review.nothingCaptured")}
         </p>
       </header>
 
       {/* Cost breakdown */}
       <section className="border-border space-y-4 rounded-xl border p-5">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold">What this cost</h3>
+          <h3 className="text-sm font-semibold">{t("cost.heading")}</h3>
           <span className="text-muted-foreground text-lg font-semibold tabular-nums">
             {formatUsd(sessionTotal)}
           </span>
@@ -218,49 +216,44 @@ export function CostSummary({
         {/* Live session (voice only) */}
         {mode === "voice" ? (
           <CostBlock
-            title="The conversation (Gemini Live)"
+            title={t("cost.conversationTitle")}
             total={live?.totalUsd ?? 0}
-            empty="No usage was reported for this session."
+            empty={t("cost.noUsage")}
             lines={
               live?.lines.map((l) => ({
                 label: l.label,
-                detail: `${l.tokens.toLocaleString()} tokens`,
+                detail: t("cost.tokens", { count: l.tokens }),
                 usd: l.usd,
               })) ?? []
             }
           />
         ) : (
-          <p className="text-muted-foreground text-xs leading-relaxed">
-            The text interview runs on your OpenRouter chat model and is billed by OpenRouter at
-            that model&rsquo;s per-token rate (typically a fraction of a cent for a short
-            conversation).
-          </p>
+          <p className="text-muted-foreground text-xs leading-relaxed">{t("cost.textNote")}</p>
         )}
 
         {/* Enrichment (both modes) */}
         <CostBlock
-          title="Saving to memory"
+          title={t("cost.savingTitle")}
           total={enrichUsd}
           note={
             result
               ? indexed
-                ? "Actual cost, from your saved notes."
-                : "Saved, not added to memory yet — no charge."
-              : "Estimated from the conversation — usually a bit less once saved."
+                ? t("cost.noteActual")
+                : t("cost.noteNotIndexed")
+              : t("cost.noteEstimated")
           }
           lines={[
             {
-              label: "Add your notes to memory",
-              detail: `${enrichTokens.toLocaleString()} tokens · one-time`,
+              label: t("cost.addNotesLabel"),
+              detail: t("cost.tokensOneTime", { count: enrichTokens }),
               usd: enrichUsd,
             },
-            { label: "Storage + every future question", detail: "free", usd: 0 },
+            { label: t("cost.storageLabel"), detail: "free", usd: 0 },
           ]}
         />
 
         <p className="text-muted-foreground/70 text-[11px]">
-          Estimates only · rates last verified {RATES_LAST_VERIFIED} · audio tokens are billed
-          higher than text.
+          {t("cost.disclaimer", { date: RATES_LAST_VERIFIED })}
         </p>
       </section>
 
@@ -281,12 +274,10 @@ export function CostSummary({
           )}
           <div className="min-w-0 space-y-1">
             <p className="font-medium">
-              {result.indexed ? "Added to your twin's memory" : "Saved"}
+              {result.indexed ? t("result.indexedTitle") : t("result.savedTitle")}
             </p>
             <p className="text-muted-foreground break-words text-xs">
-              {result.indexed
-                ? "Your twin will draw on this in future conversations."
-                : result.note}
+              {result.indexed ? t("result.indexedNote") : result.note}
             </p>
             {result.markdown ? (
               <button
@@ -295,7 +286,7 @@ export function CostSummary({
                 className="text-primary inline-flex items-center gap-1 text-xs font-medium hover:underline"
               >
                 <Download className="size-3.5" aria-hidden />
-                Download the distilled notes
+                {t("result.downloadDistilled")}
               </button>
             ) : null}
           </div>
@@ -307,12 +298,13 @@ export function CostSummary({
           owner can override before saving. */}
       {!result && canSave && projectScope ? (
         <div className="border-border space-y-1 rounded-xl border p-4">
-          <p className="text-sm font-medium">Add this to</p>
+          <p className="text-sm font-medium">{t("save.addThisTo")}</p>
           <p className="text-muted-foreground text-sm">
-            Project · <span className="text-foreground font-medium">{projectScope.name}</span>
+            {t("save.projectPrefix")}{" "}
+            <span className="text-foreground font-medium">{projectScope.name}</span>
           </p>
           <p className="text-muted-foreground text-xs">
-            This interview was about {projectScope.name}, so it saves to that project.
+            {t("save.lockedToProject", { name: projectScope.name })}
           </p>
         </div>
       ) : null}
@@ -321,7 +313,7 @@ export function CostSummary({
       {!result && canSave && !projectScope ? (
         <div className="border-border space-y-2 rounded-xl border p-4">
           <label htmlFor="save-target" className="text-sm font-medium">
-            Add this to
+            {t("save.addThisTo")}
           </label>
           <select
             id="save-target"
@@ -330,13 +322,13 @@ export function CostSummary({
             disabled={saving}
             className="border-input bg-background focus-visible:ring-ring/40 w-full rounded-lg border px-3 py-2 text-sm outline-none focus-visible:ring-2 disabled:opacity-60"
           >
-            <option value="profile">My profile — general about-me</option>
+            <option value="profile">{t("save.optionProfile")}</option>
             {plan?.projects.map((p) => (
               <option key={p.slug} value={`project:${p.slug}`}>
-                Project · {p.name}
+                {t("save.optionProject", { name: p.name })}
               </option>
             ))}
-            <option value="new">+ New project…</option>
+            <option value="new">{t("save.optionNew")}</option>
           </select>
           {sel === "new" ? (
             <input
@@ -344,14 +336,12 @@ export function CostSummary({
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               disabled={saving}
-              placeholder="Project name (e.g. Twinfolio)"
+              placeholder={t("save.newNamePlaceholder")}
               className="border-input bg-background focus-visible:ring-ring/40 w-full rounded-lg border px-3 py-2 text-sm outline-none focus-visible:ring-2 disabled:opacity-60"
             />
           ) : null}
           <p className="text-muted-foreground text-xs">
-            {plan
-              ? "Suggested for you — change it if this was about something else."
-              : "Finding the best place for this…"}
+            {plan ? t("save.suggestedHint") : t("save.findingHint")}
           </p>
         </div>
       ) : null}
@@ -360,10 +350,8 @@ export function CostSummary({
       {!result && canSave && plan && plan.profileSuggestions.length > 0 ? (
         <div className="border-border space-y-3 rounded-xl border p-4">
           <div className="space-y-0.5">
-            <p className="text-sm font-medium">Update your profile?</p>
-            <p className="text-muted-foreground text-xs">
-              This interview suggests these identity changes. Leave on to apply when you save.
-            </p>
+            <p className="text-sm font-medium">{t("profile.heading")}</p>
+            <p className="text-muted-foreground text-xs">{t("profile.description")}</p>
           </div>
           {plan.profileSuggestions.map((s) => (
             <div key={s.field} className="flex items-start justify-between gap-3">
@@ -388,7 +376,7 @@ export function CostSummary({
                   })
                 }
                 disabled={saving}
-                aria-label={`Apply ${s.label} update`}
+                aria-label={t("profile.applyAria", { label: s.label })}
               />
             </div>
           ))}
@@ -403,14 +391,14 @@ export function CostSummary({
           <>
             <Button type="button" variant="outline" onClick={onRestart}>
               <RotateCcw className="size-4" aria-hidden />
-              Start another
+              {t("actions.startAnother")}
             </Button>
             <Button type="button" variant="ghost" onClick={downloadTranscript}>
               <Download className="size-4" aria-hidden />
-              Download transcript
+              {t("actions.downloadTranscript")}
             </Button>
             <Button type="button" onClick={onClose} className="ml-auto">
-              Done
+              {t("actions.done")}
               <ArrowRight className="size-4" aria-hidden />
             </Button>
           </>
@@ -424,18 +412,18 @@ export function CostSummary({
               {saving ? (
                 <>
                   <Loader2 className="size-4 animate-spin" aria-hidden />
-                  Saving…
+                  {t("actions.saving")}
                 </>
               ) : (
                 <>
                   <Database className="size-4" aria-hidden />
-                  Save to memory
+                  {t("actions.saveToMemory")}
                 </>
               )}
             </Button>
             <Button type="button" variant="outline" onClick={downloadTranscript} disabled={saving}>
               <Download className="size-4" aria-hidden />
-              Download transcript
+              {t("actions.downloadTranscript")}
             </Button>
             <Button
               type="button"
@@ -444,7 +432,7 @@ export function CostSummary({
               disabled={saving}
               className="text-muted-foreground ml-auto"
             >
-              Discard
+              {t("actions.discard")}
             </Button>
           </>
         ) : (
@@ -452,11 +440,11 @@ export function CostSummary({
             {transcript.length > 0 ? (
               <Button type="button" variant="outline" onClick={downloadTranscript}>
                 <Download className="size-4" aria-hidden />
-                Download transcript
+                {t("actions.downloadTranscript")}
               </Button>
             ) : null}
             <Button type="button" variant="ghost" onClick={onClose} className="ml-auto">
-              Close
+              {t("actions.close")}
               <ArrowRight className="size-4" aria-hidden />
             </Button>
           </>
@@ -464,10 +452,7 @@ export function CostSummary({
       </div>
 
       {!hasGemini && canSave ? (
-        <p className="text-muted-foreground text-center text-xs">
-          Saving turns this conversation into notes for your twin. Add a Gemini key so it can recall
-          them in chat too.
-        </p>
+        <p className="text-muted-foreground text-center text-xs">{t("noGeminiNote")}</p>
       ) : null}
     </div>
   );
@@ -486,6 +471,7 @@ function CostBlock({
   note?: string;
   empty?: string;
 }) {
+  const t = useTranslations("interview");
   const visible = lines.filter((l) => l.usd > 0 || l.detail === "free");
   return (
     <div className="space-y-2">
@@ -505,7 +491,7 @@ function CostBlock({
                 {l.label} <span className="text-muted-foreground/60">· {l.detail}</span>
               </span>
               <span className="text-foreground/80 shrink-0 tabular-nums">
-                {l.usd > 0 ? formatUsd(l.usd) : "free"}
+                {l.usd > 0 ? formatUsd(l.usd) : t("cost.free")}
               </span>
             </li>
           ))}

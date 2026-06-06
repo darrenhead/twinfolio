@@ -1,18 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 /**
- * Status texts that cycle while the model thinks. Short so the layout
- * doesn't reflow on swap; the loop ends on the generic "Thinking…" catch-all.
+ * Keys for the status texts that cycle while the model thinks. Short so the
+ * layout doesn't reflow on swap; the loop ends on the generic "Thinking…"
+ * catch-all.
  */
-const STATUS_TEXTS = [
-  "Reading my notes…",
-  "Searching the corpus…",
-  "Pulling relevant context…",
-  "Composing an answer…",
-  "Thinking…",
+const STATUS_KEYS = [
+  "thinking.readingNotes",
+  "thinking.searchingCorpus",
+  "thinking.pullingContext",
+  "thinking.composingAnswer",
+  "thinking.thinking",
 ] as const;
 
 const ROTATE_MS = 1800;
@@ -23,16 +25,19 @@ const ROTATE_MS = 1800;
  * in the new assistant message.
  */
 export function ThinkingIndicator() {
+  const t = useTranslations("chat");
   const [idx, setIdx] = useState(0);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (prefersReducedMotion) return;
     const id = setInterval(() => {
-      setIdx((i) => (i + 1) % STATUS_TEXTS.length);
+      setIdx((i) => (i + 1) % STATUS_KEYS.length);
     }, ROTATE_MS);
     return () => clearInterval(id);
   }, [prefersReducedMotion]);
+
+  const statusText = t(STATUS_KEYS[idx]);
 
   return (
     <div className="ml-1 flex items-center gap-3">
@@ -68,7 +73,7 @@ export function ThinkingIndicator() {
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
-          key={STATUS_TEXTS[idx]}
+          key={statusText}
           initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
@@ -76,7 +81,7 @@ export function ThinkingIndicator() {
           className="text-muted-foreground text-sm"
           aria-live="polite"
         >
-          {STATUS_TEXTS[idx]}
+          {statusText}
         </motion.span>
       </AnimatePresence>
     </div>

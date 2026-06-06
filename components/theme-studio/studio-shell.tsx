@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Eye, Settings2, Sparkles } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useThemeStudio, type PreviewBlock } from "@/components/theme-studio/theme-context";
@@ -47,6 +48,7 @@ export function StudioShell({ hasOpenRouter }: StudioShellProps) {
 }
 
 function StudioShellInner({ hasOpenRouter }: StudioShellProps) {
+  const t = useTranslations("themeStudio");
   const { previewBlock, setPreviewBlock } = useThemeStudio();
   // Lead with Generate when the owner can actually use it; otherwise the
   // manual palette is the most useful landing tab.
@@ -61,11 +63,11 @@ function StudioShellInner({ hasOpenRouter }: StudioShellProps) {
           <TabsList className="w-full bg-muted/60">
             <TabsTrigger value="controls" className="flex-1 gap-1.5">
               <Settings2 className="size-4" />
-              Controls
+              {t("tabControls")}
             </TabsTrigger>
             <TabsTrigger value="preview" className="flex-1 gap-1.5">
               <Eye className="size-4" />
-              Preview
+              {t("tabPreview")}
             </TabsTrigger>
           </TabsList>
         </Tabs>
@@ -86,13 +88,13 @@ function StudioShellInner({ hasOpenRouter }: StudioShellProps) {
             <TabsList className="bg-muted/60">
               <TabsTrigger value="generate" className="gap-1.5">
                 <Sparkles className="size-3.5" />
-                Generate
+                {t("tabGenerate")}
               </TabsTrigger>
-              <TabsTrigger value="brand">Brand</TabsTrigger>
-              <TabsTrigger value="colors">Colors</TabsTrigger>
-              <TabsTrigger value="typography">Type</TabsTrigger>
-              <TabsTrigger value="other">Other</TabsTrigger>
-              <TabsTrigger value="a11y">A11y</TabsTrigger>
+              <TabsTrigger value="brand">{t("tabBrand")}</TabsTrigger>
+              <TabsTrigger value="colors">{t("tabColors")}</TabsTrigger>
+              <TabsTrigger value="typography">{t("tabType")}</TabsTrigger>
+              <TabsTrigger value="other">{t("tabOther")}</TabsTrigger>
+              <TabsTrigger value="a11y">{t("tabA11y")}</TabsTrigger>
             </TabsList>
           </div>
           <TabsContent value="generate" className="m-0 min-h-0 flex-1 overflow-y-auto">
@@ -126,11 +128,11 @@ function StudioShellInner({ hasOpenRouter }: StudioShellProps) {
         >
           <div className="flex overflow-x-auto border-b border-border px-3 py-2">
             <TabsList className="bg-muted/60">
-              <TabsTrigger value="site">Site</TabsTrigger>
-              <TabsTrigger value="palette">Palette</TabsTrigger>
-              <TabsTrigger value="cards">Cards</TabsTrigger>
-              <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
-              <TabsTrigger value="typography">Typography</TabsTrigger>
+              <TabsTrigger value="site">{t("previewSite")}</TabsTrigger>
+              <TabsTrigger value="palette">{t("previewPalette")}</TabsTrigger>
+              <TabsTrigger value="cards">{t("previewCards")}</TabsTrigger>
+              <TabsTrigger value="dashboard">{t("previewDashboard")}</TabsTrigger>
+              <TabsTrigger value="typography">{t("previewTypography")}</TabsTrigger>
             </TabsList>
           </div>
           {/* "Site" is a live iframe of the real public site (self-themed via

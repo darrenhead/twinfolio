@@ -10,6 +10,8 @@ import {
   StopIcon,
 } from "@hugeicons/core-free-icons";
 
+import { useTranslations } from "next-intl";
+
 import { Button } from "@/components/ui/button";
 import { useRipple } from "@/hooks/use-ripple";
 import { cn } from "@/lib/utils";
@@ -34,8 +36,6 @@ const MAX_TEXTAREA_HEIGHT = 200;
 // Anything over ~50px means content has wrapped to a second line.
 const MULTILINE_THRESHOLD = 50;
 
-const DEFAULT_PLACEHOLDER = "Ask me anything…";
-
 /**
  * Rounded pill composer (Gemini/Claude style). Single-line collapses to a
  * full pill with `[+] [textarea] [mic / send]` in one row; multi-line stacks
@@ -54,6 +54,7 @@ export function Composer({
   onStop,
   autoFocus,
 }: ComposerProps) {
+  const t = useTranslations("chat");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const ripple = useRipple();
   const [value, setValue] = useState("");
@@ -101,7 +102,7 @@ export function Composer({
       type="button"
       variant="ghost"
       size="icon"
-      aria-label="Add"
+      aria-label={t("composer.add")}
       className="size-9 shrink-0 rounded-full"
     >
       <HugeiconsIcon icon={Add01Icon} className="size-[20px]" strokeWidth={1.5} />
@@ -114,7 +115,7 @@ export function Composer({
       variant="ghost"
       size="icon"
       onClick={() => setListening((v) => !v)}
-      aria-label={listening ? "Stop listening" : "Voice input"}
+      aria-label={listening ? t("composer.stopListening") : t("composer.voiceInput")}
       aria-pressed={listening}
       className={cn(
         "size-9 shrink-0 rounded-full",
@@ -135,7 +136,7 @@ export function Composer({
         type="button"
         size="icon"
         onClick={onStop}
-        aria-label="Stop generating"
+        aria-label={t("composer.stopGenerating")}
         className="bg-foreground/80 hover:bg-foreground/70 text-background size-10 shrink-0 rounded-full"
       >
         <HugeiconsIcon icon={StopIcon} className="size-[16px]" strokeWidth={2} />
@@ -150,7 +151,7 @@ export function Composer({
         onPointerDown={ripple}
         disabled={disabled}
         className="relative size-10 shrink-0 overflow-hidden rounded-full"
-        aria-label="Send message"
+        aria-label={t("composer.sendMessage")}
       >
         <HugeiconsIcon icon={ArrowUp02Icon} className="size-[20px]" strokeWidth={2} />
       </Button>
@@ -183,7 +184,7 @@ export function Composer({
           : "focus-within:ring-ring/40 shadow-sm focus-within:shadow-md focus-within:ring-4",
       )}
       role="search"
-      aria-label="Ask"
+      aria-label={t("composer.ask")}
     >
       <div className={cn("relative min-w-0", isStacked ? "w-full" : "order-2 flex-1")}>
         <textarea
@@ -193,8 +194,8 @@ export function Composer({
           onKeyDown={onKeyDown}
           rows={1}
           autoFocus={autoFocus}
-          aria-label="Message"
-          placeholder={placeholder ?? DEFAULT_PLACEHOLDER}
+          aria-label={t("composer.message")}
+          placeholder={placeholder ?? t("composer.placeholder")}
           className={cn(
             // `block` kills the inline-element descender gap below the textarea
             // (it defaults to inline-block), which otherwise left ~6px of phantom

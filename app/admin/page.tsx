@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
+import { useTranslations } from "next-intl";
 import { CheckCircle2, Circle, ArrowRight, Mic, Plus } from "lucide-react";
 import { config } from "@/lib/config";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
@@ -26,6 +27,7 @@ function contentHasFiles(dir: string): boolean {
 }
 
 export default function AdminDashboardPage() {
+  const t = useTranslations("adminDashboard");
   const personaEdited =
     config.persona.name !== "Your Name" && config.persona.name !== "Alex Rivers";
   const hasOpenRouter = Boolean(process.env.OPENROUTER_API_KEY);
@@ -41,41 +43,41 @@ export default function AdminDashboardPage() {
 
   const checks: Check[] = [
     {
-      label: "Persona written",
+      label: t("checks.persona.label"),
       done: personaEdited,
-      hint: "Replace the demo name/role/bio with yours.",
+      hint: t("checks.persona.hint"),
       href: "/admin/identity",
     },
     {
-      label: "Chat brain connected (OPENROUTER_API_KEY)",
+      label: t("checks.brain.label"),
       done: hasOpenRouter,
-      hint: "Add an OpenRouter key so chat leaves demo mode.",
+      hint: t("checks.brain.hint"),
       href: "/admin/deploy",
     },
     {
-      label: "RAG configured (Gemini key + store name)",
+      label: t("checks.rag.label"),
       done: hasGemini && hasStoreName,
       hint: hasGemini
-        ? "Run npm run provision-store, then set GEMINI_FILE_SEARCH_STORE_NAME."
-        : "Add a Gemini key, then provision a File Search store.",
+        ? t("checks.rag.hintProvision")
+        : t("checks.rag.hintNoKey"),
       href: "/admin/knowledge",
     },
     {
-      label: "At least one project",
+      label: t("checks.project.label"),
       done: hasProjects,
-      hint: "Showcase work in your portfolio grid.",
+      hint: t("checks.project.hint"),
       href: "/admin/knowledge/projects",
     },
     {
-      label: "Theme customized",
+      label: t("checks.theme.label"),
       done: themeCustomized,
-      hint: "Make it yours in the Theme Studio.",
+      hint: t("checks.theme.hint"),
       href: "/admin/appearance/theme",
     },
     {
-      label: "Knowledge has content",
+      label: t("checks.content.label"),
       done: hasContent,
-      hint: `Drop markdown/pdf/txt into ${config.rag.contentDir}/.`,
+      hint: t("checks.content.hint", { dir: config.rag.contentDir }),
       href: "/admin/knowledge",
     },
   ];
@@ -86,9 +88,9 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Your twin&apos;s control room. Work through the checklist to go from demo to deployed.
+          {t("subtitle")}
         </p>
       </header>
 
@@ -96,9 +98,9 @@ export default function AdminDashboardPage() {
         <CardHeader>
           <div className="flex items-center justify-between gap-4">
             <div>
-              <CardTitle>Setup completeness</CardTitle>
+              <CardTitle>{t("setupCompleteness")}</CardTitle>
               <CardDescription>
-                {completed} of {checks.length} steps done
+                {t("stepsDone", { completed, total: checks.length })}
               </CardDescription>
             </div>
             <div className="text-3xl font-bold tabular-nums">{pct}%</div>
@@ -125,7 +127,7 @@ export default function AdminDashboardPage() {
                     ) : null}
                   </span>
                   {c.done ? (
-                    <Badge variant="secondary">Done</Badge>
+                    <Badge variant="secondary">{t("done")}</Badge>
                   ) : (
                     <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                   )}
@@ -138,23 +140,22 @@ export default function AdminDashboardPage() {
 
       <Card className="border-primary/30 bg-primary/[0.03]">
         <CardHeader>
-          <CardTitle className="text-base">Grow your twin&apos;s memory</CardTitle>
+          <CardTitle className="text-base">{t("growMemory.title")}</CardTitle>
           <CardDescription>
-            The more your twin knows about you and your work, the better it speaks on your behalf.
-            Add context any time — talk it through in an interview, or drop in notes and files.
+            {t("growMemory.description")}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-3">
           <Button asChild>
             <Link href="/interview">
               <Mic className="h-4 w-4" />
-              Start an interview
+              {t("growMemory.startInterview")}
             </Link>
           </Button>
           <Button variant="outline" asChild>
             <Link href="/admin/knowledge">
               <Plus className="h-4 w-4" />
-              Add context
+              {t("growMemory.addContext")}
             </Link>
           </Button>
         </CardContent>
@@ -163,23 +164,23 @@ export default function AdminDashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2">
         <QuickLink
           href="/welcome"
-          title="First-run wizard"
-          body="A guided, resumable walkthrough of every step above."
+          title={t("quickLinks.wizard.title")}
+          body={t("quickLinks.wizard.body")}
         />
         <QuickLink
           href="/admin/identity"
-          title="Edit your identity"
-          body="Name, role, bio, positioning, and guardrails."
+          title={t("quickLinks.identity.title")}
+          body={t("quickLinks.identity.body")}
         />
         <QuickLink
           href="/admin/appearance/theme"
-          title="Theme Studio"
-          body="Colors, radius, fonts, and shadows — live preview."
+          title={t("quickLinks.theme.title")}
+          body={t("quickLinks.theme.body")}
         />
         <QuickLink
           href="/admin/deploy"
-          title="Deploy"
-          body="Preflight checklist and Vercel deploy steps."
+          title={t("quickLinks.deploy.title")}
+          body={t("quickLinks.deploy.body")}
         />
       </div>
     </div>

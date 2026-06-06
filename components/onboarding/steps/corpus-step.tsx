@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { CheckCircle2, Database, Loader2, MessagesSquare, Sparkles, Upload } from "lucide-react";
 
 import type { StepProps } from "@/components/onboarding/types";
@@ -19,6 +20,7 @@ import { cn } from "@/lib/utils";
  * optional — Next always works; you can ground your twin later from the admin.
  */
 export function CorpusStep({ draft, update, serverFlags, startInterview }: StepProps) {
+  const t = useTranslations("onboarding");
   const router = useRouter();
   const { hasOpenRouter, hasGemini, storeName, contentFiles } = serverFlags;
   const storeProvisioned = storeName.trim().length > 0;
@@ -45,19 +47,22 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
         | { storeName?: string; indexed?: number; note?: string; message?: string; error?: string }
         | null;
       if (!res.ok) {
-        toast.error(data?.message ?? data?.error ?? "Couldn't index your story.");
+        toast.error(data?.message ?? data?.error ?? t("corpus.toast.indexFailed"));
         return;
       }
-      toast.success("Indexed — your twin can draw on it now", {
-        description: data?.indexed != null ? `${data.indexed} item${data.indexed === 1 ? "" : "s"} in the store.` : undefined,
+      toast.success(t("corpus.toast.indexed"), {
+        description:
+          data?.indexed != null
+            ? t("corpus.toast.indexedCount", { count: data.indexed })
+            : undefined,
       });
       refresh();
     } catch {
-      toast.error("Network error — couldn't index.");
+      toast.error(t("corpus.toast.indexNetworkError"));
     } finally {
       setProvisioning(false);
     }
-  }, [seedText, refresh]);
+  }, [seedText, refresh, t]);
 
   const handleStartInterview = React.useCallback(() => {
     // Launch in place — the interview takes over the main area and returns here
@@ -71,18 +76,19 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
       {/* Keys first AND open — they're the prerequisite for the interview, chat,
           and memory, so the fields must be visible/actionable, not hidden. */}
       <CollapsibleSection
-        title="Connect your keys"
-        description="Needed for the interview, chat, and memory — saved to your environment, never shown again."
+        title={t("corpus.keys.title")}
+        description={t("corpus.keys.description")}
         defaultOpen
       >
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Your twin <span className="font-medium text-foreground">talks</span> through OpenRouter and{" "}
-          <span className="font-medium text-foreground">remembers</span> through Gemini File Search —
-          a managed, no-database store.
+          {t.rich("corpus.keys.intro", {
+            talks: (chunks) => <span className="font-medium text-foreground">{chunks}</span>,
+            remembers: (chunks) => <span className="font-medium text-foreground">{chunks}</span>,
+          })}
         </p>
         <div className="space-y-2">
-          <KeyField provider="openrouter" label="OpenRouter API key" present={hasOpenRouter} onSaved={refresh} />
-          <KeyField provider="gemini" label="Gemini API key" present={hasGemini} onSaved={refresh} />
+          <KeyField provider="openrouter" label={t("corpus.keys.openrouterLabel")} present={hasOpenRouter} onSaved={refresh} />
+          <KeyField provider="gemini" label={t("corpus.keys.geminiLabel")} present={hasGemini} onSaved={refresh} />
         </div>
       </CollapsibleSection>
 
@@ -91,41 +97,37 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
         <div className="space-y-1">
           <h3 className="flex flex-wrap items-center gap-2 text-sm font-semibold">
             <Sparkles className="size-4 text-primary" aria-hidden />
-            Let your twin interview you
-            <Badge variant="secondary">Recommended</Badge>
+            {t("corpus.interview.title")}
+            <Badge variant="secondary">{t("corpus.interview.recommended")}</Badge>
           </h3>
           <p className="text-xs leading-relaxed text-muted-foreground">
             {canVoice
-              ? "A realtime voice chat (or type instead) — it asks about your work and turns your answers into rich corpus entries, right here in a few minutes."
-              : "It asks about your work and turns your answers into rich corpus entries — the most context you can give it, in a few minutes."}
+              ? t("corpus.interview.descriptionVoice")
+              : t("corpus.interview.descriptionText")}
           </p>
         </div>
         <Button type="button" onClick={handleStartInterview} disabled={!canInterview} className="w-fit">
           <MessagesSquare className="size-4" aria-hidden />
-          Start interview
+          {t("corpus.interview.startButton")}
         </Button>
         {!canInterview ? (
-          <p className="text-xs text-muted-foreground">
-            Add an OpenRouter key (text) or a Gemini key (voice) above to enable it.
-          </p>
+          <p className="text-xs text-muted-foreground">{t("corpus.interview.needKey")}</p>
         ) : !canVoice ? (
-          <p className="text-xs text-muted-foreground">
-            Text interview ready. Add a Gemini key above for realtime voice.
-          </p>
+          <p className="text-xs text-muted-foreground">{t("corpus.interview.textReady")}</p>
         ) : null}
       </section>
 
       {/* Or add it yourself — collapsible to keep the step calm. */}
       <CollapsibleSection
-        title="Or add it yourself"
-        description="A few lines, or a résumé / LinkedIn export."
+        title={t("corpus.manual.title")}
+        description={t("corpus.manual.description")}
       >
         <TextAreaField
           id="corpus-seed"
-          label="Your story"
+          label={t("corpus.manual.storyLabel")}
           value={seedText}
           onChange={(v) => update("rag", { seedText: v })}
-          placeholder="A line or two — who you are, what you do, a couple of projects you're proud of."
+          placeholder={t("corpus.manual.storyPlaceholder")}
           rows={4}
         />
         <StoryFiles contentFiles={contentFiles} onUploaded={refresh} />
@@ -134,7 +136,7 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <CheckCircle2 className="size-4 shrink-0 text-primary" aria-hidden />
             <span>
-              Indexed — store ready{" "}
+              {t("corpus.manual.storeReady")}{" "}
               <span className="font-mono text-xs text-foreground">{storeName}</span>
             </span>
           </div>
@@ -144,19 +146,19 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
               {provisioning ? (
                 <>
                   <Loader2 className="size-4 animate-spin" aria-hidden />
-                  Indexing…
+                  {t("corpus.manual.indexing")}
                 </>
               ) : (
                 <>
                   <Database className="size-4" aria-hidden />
-                  Index what I&apos;ve added
+                  {t("corpus.manual.indexButton")}
                 </>
               )}
             </Button>
             <p className="text-xs text-muted-foreground">
               {hasGemini
-                ? "Indexes your pasted story + any uploaded files."
-                : "Add a Gemini key above to index."}
+                ? t("corpus.manual.indexHint")
+                : t("corpus.manual.indexNeedKey")}
             </p>
           </div>
         )}
@@ -173,6 +175,7 @@ function StoryFiles({
   contentFiles: number;
   onUploaded: () => void;
 }) {
+  const t = useTranslations("onboarding");
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
@@ -189,18 +192,18 @@ function StoryFiles({
           | { count?: number; message?: string; error?: string }
           | null;
         if (!res.ok) {
-          toast.error(data?.message ?? data?.error ?? "Couldn't add those files.");
+          toast.error(data?.message ?? data?.error ?? t("corpus.upload.addFailed"));
           return;
         }
-        toast.success(`Added ${data?.count ?? 0} file${data?.count === 1 ? "" : "s"} to your corpus.`);
+        toast.success(t("corpus.upload.added", { count: data?.count ?? 0 }));
         onUploaded();
       } catch {
-        toast.error("Network error — couldn't upload.");
+        toast.error(t("corpus.upload.networkError"));
       } finally {
         setBusy(false);
       }
     },
-    [onUploaded],
+    [onUploaded, t],
   );
 
   return (
@@ -231,10 +234,13 @@ function StoryFiles({
           <Upload className="size-4" aria-hidden />
         )}
         <span>
-          {busy ? "Uploading…" : "Drop a résumé or doc — or click to browse"}
+          {busy ? t("corpus.upload.uploading") : t("corpus.upload.dropzone")}
           <span className="text-muted-foreground/70"> · .md, .txt, .pdf</span>
           {contentFiles > 0 ? (
-            <span className="text-muted-foreground/70"> · {contentFiles} in corpus</span>
+            <span className="text-muted-foreground/70">
+              {" · "}
+              {t("corpus.upload.inCorpus", { count: contentFiles })}
+            </span>
           ) : null}
         </span>
       </button>

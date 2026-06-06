@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { BubbleChatIcon } from "@hugeicons/core-free-icons";
 
@@ -21,32 +22,32 @@ export const metadata: Metadata = {
  * template is single-tenant and fully config-driven.
  */
 export default function ProjectsPage() {
+  const t = useTranslations("projects");
   const projects = sortByYearDesc(config.projects);
 
   return (
     <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col gap-12 px-4 py-10 sm:px-6 sm:py-16">
       <header className="flex flex-col gap-4">
         <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
-          Projects
+          {t("heading")}
         </h1>
         <p className="text-muted-foreground max-w-2xl text-base sm:text-lg">
-          Things I&apos;ve built and shipped. Open any one to chat about it —
-          ask about the problem, the approach, or the tech.
+          {t("intro")}
         </p>
       </header>
 
-      <section aria-label="Projects" className="flex flex-col gap-4">
+      <section aria-label={t("sectionLabel")} className="flex flex-col gap-4">
         {projects.length === 0 ? (
           <p className="text-muted-foreground py-8 text-center text-sm">
-            No projects yet. Add some in{" "}
+            {t("emptyState.before")}{" "}
             <code className="bg-muted rounded px-1 py-0.5 font-mono text-[0.85em]">
               twinfolio.json
             </code>{" "}
-            or via /admin.
+            {t("emptyState.after")}
           </p>
         ) : (
           <ul
-            aria-label="Project list"
+            aria-label={t("listLabel")}
             className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
           >
             {projects.map((project) => (
@@ -83,6 +84,7 @@ function initials(name: string): string {
 }
 
 function ProjectCard({ project }: { project: Project }) {
+  const t = useTranslations("projects");
   const { slug, name, description, tags, year, iconPath } = project;
   const detailHref = `/projects/${slug}`;
 
@@ -96,7 +98,7 @@ function ProjectCard({ project }: { project: Project }) {
           footer Visit pill sits above this via z-index. */}
       <Link
         href={detailHref}
-        aria-label={`Chat about ${name}`}
+        aria-label={t("chatAbout", { name })}
         className="focus-visible:outline-ring/40 absolute inset-0 z-0 rounded-xl focus-visible:outline-2"
       />
 
@@ -138,7 +140,7 @@ function ProjectCard({ project }: { project: Project }) {
       </p>
 
       {tags.length > 0 ? (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
+        <ul className="flex flex-wrap gap-1.5" aria-label={t("tagsLabel")}>
           {tags.map((tag) => (
             <li
               key={tag}
@@ -160,7 +162,7 @@ function ProjectCard({ project }: { project: Project }) {
           className="bg-primary text-primary-foreground inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium"
         >
           <HugeiconsIcon icon={BubbleChatIcon} strokeWidth={1.75} className="size-4" />
-          Chat
+          {t("chat")}
         </span>
       </footer>
     </article>

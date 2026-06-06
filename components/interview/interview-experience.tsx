@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowLeft, Mic, MessageSquareText, PhoneOff, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -67,6 +68,7 @@ export function InterviewExperience({
   variant?: "standalone" | "embedded";
   onClose?: () => void;
 }) {
+  const t = useTranslations("interview");
   const voiceAvailable = voiceEnabled && hasGemini;
 
   const [phase, setPhase] = React.useState<Phase>(() => {
@@ -104,7 +106,7 @@ export function InterviewExperience({
       className="rounded-full"
     >
       <PhoneOff className="size-3.5" aria-hidden />
-      End &amp; review
+      {t("endAndReview")}
     </Button>
   ) : null;
 
@@ -180,7 +182,7 @@ export function InterviewExperience({
               className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm font-medium"
             >
               <ArrowLeft className="size-4" aria-hidden />
-              Back to setup
+              {t("backToSetup")}
             </button>
             <div className="flex items-center gap-2">
               {endButton}
@@ -198,7 +200,7 @@ export function InterviewExperience({
   return (
     <div className="bg-background flex h-dvh flex-col">
       <header className="flex h-14 shrink-0 items-center justify-between px-4">
-        <div className="text-sm font-medium">Interview</div>
+        <div className="text-sm font-medium">{t("title")}</div>
         <div className="flex items-center gap-2">
           {endButton}
           <LanguagePicker />
@@ -206,7 +208,7 @@ export function InterviewExperience({
           <Link
             href="/admin"
             className="text-muted-foreground hover:bg-muted hover:text-foreground flex size-9 items-center justify-center rounded-full transition-colors"
-            aria-label="Close interview"
+            aria-label={t("closeInterview")}
           >
             <X className="size-4" aria-hidden />
           </Link>
@@ -232,10 +234,11 @@ function ModeChooser({
   projectScope?: ProjectScope;
   onPick: (mode: InterviewMode) => void;
 }) {
+  const t = useTranslations("interview");
   const voiceReason = !voiceEnabled
-    ? "Voice is turned off in settings."
+    ? t("voiceOffReason")
     : !hasGemini
-      ? "Add a Gemini key to enable voice."
+      ? t("voiceNoGeminiReason")
       : null;
 
   return (
@@ -243,25 +246,27 @@ function ModeChooser({
       <div className="max-w-lg space-y-2 text-center">
         {projectScope ? (
           <p className="text-primary text-xs font-medium tracking-wide uppercase">
-            Project · {projectScope.name}
+            {t("projectLabel", { name: projectScope.name })}
           </p>
         ) : null}
         <h1 className="text-2xl font-semibold tracking-tight">
-          {projectScope ? `Tell your twin about ${projectScope.name}` : "Tell your twin your story"}
+          {projectScope
+            ? t("chooser.titleProject", { name: projectScope.name })
+            : t("chooser.title")}
         </h1>
         <p className="text-muted-foreground text-sm leading-relaxed">
           {projectScope
-            ? `A few quick questions about ${projectScope.name} — the problem, how you built it, how it went. Your answers become notes your twin can draw on when visitors ask about it. Talk it through, or type — whichever's easier.`
-            : "Your twin answers as you, so it helps to know your story. Walk through a few questions and your answers become notes it can recall when visitors chat. Talk it through out loud, or type at your own pace."}
+            ? t("chooser.descriptionProject", { name: projectScope.name })
+            : t("chooser.description")}
         </p>
       </div>
 
       <div className="grid w-full max-w-2xl gap-4 sm:grid-cols-2">
         <ModeCard
           icon={<Mic className="size-5" aria-hidden />}
-          title="Voice"
-          badge="Most natural"
-          description="A realtime spoken conversation with Gemini Live. Just talk — it asks and listens."
+          title={t("chooser.voiceTitle")}
+          badge={t("chooser.voiceBadge")}
+          description={t("chooser.voiceDescription")}
           disabled={!voiceAvailable}
           reason={voiceReason}
           reasonHref={voiceEnabled && !hasGemini ? "/admin/settings/keys" : undefined}
@@ -269,9 +274,9 @@ function ModeChooser({
         />
         <ModeCard
           icon={<MessageSquareText className="size-5" aria-hidden />}
-          title="Text"
-          description="Type your answers at your own pace. Works anywhere — no mic needed."
-          reason={hasOpenRouter ? null : "Connect OpenRouter for a real interview"}
+          title={t("chooser.textTitle")}
+          description={t("chooser.textDescription")}
+          reason={hasOpenRouter ? null : t("chooser.textNoOpenRouterReason")}
           reasonHref={hasOpenRouter ? undefined : "/admin/settings/keys"}
           onClick={() => onPick("text")}
         />

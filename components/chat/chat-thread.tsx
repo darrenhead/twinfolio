@@ -2,6 +2,7 @@
 
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type { UIMessage } from "ai";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
@@ -26,6 +27,7 @@ type ChatThreadProps = {
 export const ChatThread = memo(ChatThreadComponent);
 
 function ChatThreadComponent({ messages, status }: ChatThreadProps) {
+  const t = useTranslations("chat");
   const scrollerRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const lastAnchoredIdRef = useRef<string | null>(null);
@@ -150,7 +152,7 @@ function ChatThreadComponent({ messages, status }: ChatThreadProps) {
             key="scroll-to-bottom"
             type="button"
             onClick={handleScrollToBottom}
-            aria-label="Scroll to latest message"
+            aria-label={t("scrollToLatest")}
             initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}

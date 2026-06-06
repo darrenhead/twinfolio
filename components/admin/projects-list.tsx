@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Loader2, MoreHorizontal, Pencil, PenLine, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import type { Project, ProjectStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -20,17 +21,17 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 /** Status pill copy + tone, keyed by the project lifecycle (mirrors the site hero). */
-const STATUS: Record<ProjectStatus, { label: string; className: string }> = {
+const STATUS: Record<ProjectStatus, { labelKey: string; className: string }> = {
   live: {
-    label: "Live",
+    labelKey: "status.live",
     className: "bg-emerald-500/10 text-emerald-700 ring-emerald-500/20 dark:text-emerald-400",
   },
   wip: {
-    label: "In progress",
+    labelKey: "status.wip",
     className: "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400",
   },
   archived: {
-    label: "Archived",
+    labelKey: "status.archived",
     className: "bg-muted text-muted-foreground ring-border",
   },
 };
@@ -55,6 +56,7 @@ function initials(name: string): string {
  * orphan. Slug changes live in the detail editor, which knows the lock state.
  */
 export function ProjectsList() {
+  const t = useTranslations("adminKnowledge");
   const { config, state, error, save } = useKnowledgeEditor();
 
   // Inline rename: which slug is being renamed, its draft name, and save-busy.
@@ -109,7 +111,9 @@ export function ProjectsList() {
   if (config.projects.length === 0) {
     return (
       <p className="text-muted-foreground text-sm">
-        No projects yet — use <span className="text-foreground font-medium">Add</span> above.
+        {t.rich("projectsEmpty", {
+          add: (chunks) => <span className="text-foreground font-medium">{chunks}</span>,
+        })}
       </p>
     );
   }
@@ -141,17 +145,15 @@ export function ProjectsList() {
         onOpenChange={(open) => {
           if (!open) setPendingDelete(null);
         }}
-        title="Delete this project?"
-        description={
-          <>
+        title={t("deleteProject.title")}
+        description={t.rich("deleteProject.description", {
+          name: () => (
             <span className="text-foreground font-medium">
-              {pendingDelete?.name || "This project"}
-            </span>{" "}
-            will be removed from your portfolio. Any files and notes it has stay in your corpus.
-            This can&rsquo;t be undone.
-          </>
-        }
-        confirmLabel="Delete"
+              {pendingDelete?.name || t("deleteProject.fallbackName")}
+            </span>
+          ),
+        })}
+        confirmLabel={t("delete")}
         busy={deleting}
         onConfirm={() => void confirmDelete()}
       />
@@ -205,8 +207,9 @@ function ProjectRow({
   onRenameCancel: () => void;
   onDelete: () => void;
 }) {
+  const t = useTranslations("adminKnowledge");
   const badge = project.status ? STATUS[project.status] : undefined;
-  const name = project.name || "Untitled project";
+  const name = project.name || t("untitledProject");
   const href = `/admin/knowledge/projects/${encodeURIComponent(project.slug)}`;
 
   if (renaming) {
@@ -222,8 +225,8 @@ function ProjectRow({
           }}
           disabled={savingRename}
           autoFocus
-          aria-label={`Rename ${name}`}
-          placeholder="Project name"
+          aria-label={t("renameAria", { name })}
+          placeholder={t("projectNamePlaceholder")}
           className="h-8 min-w-0 flex-1"
         />
         <Button
@@ -233,7 +236,7 @@ function ProjectRow({
           disabled={savingRename || !renameDraft.trim()}
         >
           {savingRename ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-          Save
+          {t("save")}
         </Button>
         <Button
           type="button"
@@ -242,7 +245,7 @@ function ProjectRow({
           onClick={onRenameCancel}
           disabled={savingRename}
         >
-          Cancel
+          {t("cancel")}
         </Button>
       </li>
     );
@@ -270,7 +273,7 @@ function ProjectRow({
               badge.className,
             )}
           >
-            {badge.label}
+            {t(badge.labelKey)}
           </span>
         ) : null}
       </Link>
@@ -279,7 +282,7 @@ function ProjectRow({
         <DropdownMenuTrigger asChild>
           <button
             type="button"
-            aria-label={`Actions for ${name}`}
+            aria-label={t("actionsForAria", { name })}
             className="text-muted-foreground hover:text-foreground hover:bg-accent mr-2 inline-flex size-8 shrink-0 items-center justify-center rounded-md transition-colors"
           >
             <MoreHorizontal className="size-4" aria-hidden />
@@ -289,17 +292,17 @@ function ProjectRow({
           <DropdownMenuItem asChild>
             <Link href={href}>
               <Pencil className="size-4" aria-hidden />
-              Open
+              {t("rowActions.open")}
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={onRenameStart}>
             <PenLine className="size-4" aria-hidden />
-            Rename
+            {t("rowActions.rename")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onSelect={onDelete}>
             <Trash2 className="size-4" aria-hidden />
-            Delete
+            {t("rowActions.delete")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

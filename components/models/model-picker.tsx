@@ -4,6 +4,7 @@ import * as React from "react";
 import { Popover } from "radix-ui";
 import { Drawer } from "vaul";
 import { Check, ChevronsUpDown, Search, Wrench } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
@@ -21,9 +22,10 @@ export type ModelOption = {
 
 /** Small green "Free" pill for $0 OpenRouter models. */
 function FreeBadge() {
+  const t = useTranslations("models");
   return (
     <span className="rounded-full bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
-      Free
+      {t("free")}
     </span>
   );
 }
@@ -120,6 +122,7 @@ function ModelList({
   onPick: (id: string) => void;
   autoFocusSearch?: boolean;
 }) {
+  const t = useTranslations("models");
   const groups = React.useMemo(() => groupAndFilter(models, query), [models, query]);
   const empty = groups.length === 0;
 
@@ -134,8 +137,8 @@ function ModelList({
           autoFocus={autoFocusSearch}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search models…"
-          aria-label="Search models"
+          placeholder={t("searchPlaceholder")}
+          aria-label={t("searchLabel")}
           className="h-10 w-full rounded-3xl bg-muted/60 pl-10 pr-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:bg-muted"
         />
       </div>
@@ -143,7 +146,7 @@ function ModelList({
       <div className="mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 pb-2">
         {empty ? (
           <p className="px-3 py-8 text-center text-sm text-muted-foreground">
-            No models match &ldquo;{query}&rdquo;.
+            {t("noMatches", { query })}
           </p>
         ) : (
           groups.map((group) => (
@@ -176,7 +179,7 @@ function ModelList({
                       {m.supportsTools ? (
                         <Wrench
                           className="size-3.5 text-muted-foreground"
-                          aria-label="Supports tools"
+                          aria-label={t("supportsTools")}
                         />
                       ) : null}
                       {m.isFree ? (
@@ -252,12 +255,14 @@ export function ModelPicker({
   value,
   onChange,
   models,
-  placeholder = "Select a model…",
+  placeholder,
   ariaLabelledby,
 }: ModelPickerProps) {
+  const t = useTranslations("models");
   const isMobile = useIsMobile();
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
+  const resolvedPlaceholder = placeholder ?? t("triggerPlaceholder");
 
   const selected = React.useMemo(
     () => models.find((m) => m.id === value) ?? null,
@@ -285,7 +290,7 @@ export function ModelPicker({
           <TriggerButton
             selected={selected}
             value={value}
-            placeholder={placeholder}
+            placeholder={resolvedPlaceholder}
             aria-labelledby={ariaLabelledby}
           />
         </Drawer.Trigger>
@@ -294,10 +299,10 @@ export function ModelPicker({
           <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mt-24 flex flex-col rounded-t-3xl bg-popover pb-[env(safe-area-inset-bottom)] text-popover-foreground shadow-xl outline-none">
             <div className="mx-auto mt-3 mb-1 h-1.5 w-10 shrink-0 rounded-full bg-muted-foreground/30" />
             <Drawer.Title className="px-4 pt-1 pb-2 text-sm font-medium">
-              Choose a model
+              {t("drawerTitle")}
             </Drawer.Title>
             <Drawer.Description className="sr-only">
-              Search and select an AI model.
+              {t("drawerDescription")}
             </Drawer.Description>
             <ModelList
               models={models}
@@ -318,7 +323,7 @@ export function ModelPicker({
         <TriggerButton
           selected={selected}
           value={value}
-          placeholder={placeholder}
+          placeholder={resolvedPlaceholder}
           aria-labelledby={ariaLabelledby}
         />
       </Popover.Trigger>

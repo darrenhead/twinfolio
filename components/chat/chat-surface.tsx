@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { Chat, useChat } from "@ai-sdk/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
@@ -84,6 +85,7 @@ export function ChatSurface({
   preview = false,
 }: ChatSurfaceProps) {
   void greeting; // reserved for a future client-rendered greeting bubble
+  const t = useTranslations("chat");
   const prefersReducedMotion = useReducedMotion();
 
   // Live id — seeded from the prop, bumped to a freshly-minted id on the
@@ -130,9 +132,9 @@ export function ChatSurface({
     if (status !== "error" || !error) return;
     if (lastToastedRef.current === error.message) return;
     lastToastedRef.current = error.message;
-    const parsed = parseLimitError(error);
+    const parsed = parseLimitError(error, t);
     if (parsed) toast(parsed.message);
-  }, [status, error]);
+  }, [status, error, t]);
 
   const handleSend = useCallback((text: string) => {
     const trimmed = text.trim();
@@ -178,7 +180,7 @@ export function ChatSurface({
         name={name}
         avatar=""
         subtitle={projectTagline ?? ""}
-        eyebrow="Project"
+        eyebrow={t("project")}
         title={projectName}
         monogram={monogramOf(projectName ?? "")}
       />
@@ -332,32 +334,40 @@ function monogramOf(name: string): string {
  * API returns `{ error, resetAt }` on a 429; anything else falls back to a
  * generic copy so the toast still reads cleanly.
  */
-function parseLimitError(err: Error): { message: string } | null {
+function parseLimitError(
+  err: Error,
+  t: ReturnType<typeof useTranslations>,
+): { message: string } | null {
   try {
     const parsed = JSON.parse(err.message) as {
       error?: string;
       resetAt?: string;
     };
     if (typeof parsed.error === "string") {
-      const reset = formatResetTime(parsed.resetAt);
+      const reset = formatResetTime(parsed.resetAt, t);
       return {
-        message: reset ? `${parsed.error} Resets in ${reset}.` : parsed.error,
+        message: reset
+          ? t("limit.withReset", { error: parsed.error, reset })
+          : parsed.error,
       };
     }
   } catch {
     /* not JSON — likely a network / model error */
   }
-  return { message: "Something went wrong. Please try again." };
+  return { message: t("genericError") };
 }
 
-function formatResetTime(iso: string | undefined): string | null {
+function formatResetTime(
+  iso: string | undefined,
+  t: ReturnType<typeof useTranslations>,
+): string | null {
   if (!iso) return null;
   const ms = new Date(iso).getTime() - Date.now();
   if (!Number.isFinite(ms) || ms <= 0) return null;
   const hours = Math.round(ms / (1000 * 60 * 60));
-  if (hours < 1) return "less than an hour";
-  if (hours === 1) return "1 hour";
-  if (hours < 24) return `${hours} hours`;
+  if (hours < 1) return t("resetTime.lessThanAnHour");
+  if (hours === 1) return t("resetTime.oneHour");
+  if (hours < 24) return t("resetTime.hours", { hours });
   const days = Math.round(hours / 24);
-  return days === 1 ? "1 day" : `${days} days`;
+  return days === 1 ? t("resetTime.oneDay") : t("resetTime.days", { days });
 }

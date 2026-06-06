@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Eye, EyeOff, Loader2, Lock } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,7 @@ import { cn } from "@/lib/utils";
  * it explains how to set one — no database, just one env secret.
  */
 export function AdminLogin({ hasToken }: { hasToken: boolean }) {
+  const t = useTranslations("adminChrome");
   const [password, setPassword] = React.useState("");
   const [show, setShow] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
@@ -36,9 +38,9 @@ export function AdminLogin({ hasToken }: { hasToken: boolean }) {
         return;
       }
       const data = (await res.json().catch(() => ({}))) as { message?: string };
-      setError(data.message ?? "Incorrect password.");
+      setError(data.message ?? t("incorrectPassword"));
     } catch {
-      setError("Couldn't reach the server. Try again.");
+      setError(t("serverUnreachable"));
     } finally {
       setBusy(false);
     }
@@ -50,11 +52,11 @@ export function AdminLogin({ hasToken }: { hasToken: boolean }) {
         <Lock className="text-muted-foreground size-6" aria-hidden />
       </div>
       <div className="space-y-1 text-center">
-        <h1 className="text-xl font-semibold">Admin Studio</h1>
+        <h1 className="text-xl font-semibold">{t("adminStudio")}</h1>
         <p className="text-muted-foreground text-sm">
           {hasToken
-            ? "Enter your admin password to continue."
-            : "This deploy has no admin password set."}
+            ? t("enterPasswordPrompt")
+            : t("noPasswordSet")}
         </p>
       </div>
 
@@ -68,7 +70,7 @@ export function AdminLogin({ hasToken }: { hasToken: boolean }) {
                 setPassword(e.target.value);
                 if (error) setError(null);
               }}
-              placeholder="Admin password"
+              placeholder={t("passwordPlaceholder")}
               autoFocus
               autoComplete="current-password"
               className={cn(
@@ -79,7 +81,7 @@ export function AdminLogin({ hasToken }: { hasToken: boolean }) {
             <button
               type="button"
               onClick={() => setShow((s) => !s)}
-              aria-label={show ? "Hide password" : "Show password"}
+              aria-label={show ? t("hidePassword") : t("showPassword")}
               className="text-muted-foreground hover:text-foreground absolute top-1/2 right-2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full transition-colors"
             >
               {show ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
@@ -88,15 +90,15 @@ export function AdminLogin({ hasToken }: { hasToken: boolean }) {
           {error ? <p className="text-destructive text-xs">{error}</p> : null}
           <Button type="submit" disabled={!password || busy} className="w-full">
             {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-            {busy ? "Checking…" : "Unlock Studio"}
+            {busy ? t("checking") : t("unlockStudio")}
           </Button>
         </form>
       ) : (
         <div className="border-border bg-muted/30 text-muted-foreground w-full space-y-2 rounded-lg border p-4 text-left text-xs leading-relaxed">
           <p>
-            Set <code className="bg-muted rounded px-1 py-0.5 font-mono">ADMIN_TOKEN</code> to a long
-            random value in your host&rsquo;s environment, then reload and sign in with it. That one
-            secret <em>is</em> the password — no database required.
+            {t("setupSetPrefix")}{" "}
+            <code className="bg-muted rounded px-1 py-0.5 font-mono">ADMIN_TOKEN</code>{" "}
+            {t("setupMiddle")} <em>{t("setupIs")}</em> {t("setupSuffix")}
           </p>
           <p className="font-mono break-all">
             ADMIN_TOKEN={"{"}a long random string{"}"}
@@ -108,7 +110,7 @@ export function AdminLogin({ hasToken }: { hasToken: boolean }) {
         href="/"
         className="text-muted-foreground hover:text-foreground text-sm underline-offset-4 hover:underline"
       >
-        ← Back to site
+        {t("backToSite")}
       </Link>
     </div>
   );

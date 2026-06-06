@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 
@@ -11,14 +12,17 @@ import { config } from "@/lib/config";
 import type { Project } from "@/lib/types";
 
 /** Starter questions for a project chat, derived from its case study + tags. */
-function suggestedPrompts(project: Project): string[] {
+function suggestedPrompts(
+  project: Project,
+  t: ReturnType<typeof useTranslations>,
+): string[] {
   const cs = project.caseStudy;
   return [
-    cs?.problem ? "What problem did this solve?" : null,
-    cs?.approach ? "How did you build it?" : null,
-    cs?.outcome ? "What was the outcome?" : null,
-    project.tags.length ? "What's the tech stack?" : null,
-    cs?.learning ? "What did you learn?" : null,
+    cs?.problem ? t("prompts.problem") : null,
+    cs?.approach ? t("prompts.approach") : null,
+    cs?.outcome ? t("prompts.outcome") : null,
+    project.tags.length ? t("prompts.techStack") : null,
+    cs?.learning ? t("prompts.learning") : null,
   ].filter((p): p is string => Boolean(p));
 }
 
@@ -40,6 +44,7 @@ export function ProjectChat({
   /** Uploaded `project-<slug>-*` files (name + text), surfaced as "file" sources. */
   files?: ProjectFile[];
 }) {
+  const t = useTranslations("chat");
   const project = config.projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
@@ -51,7 +56,7 @@ export function ProjectChat({
           className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
         >
           <HugeiconsIcon icon={ArrowLeft01Icon} strokeWidth={1.75} className="size-4" />
-          All projects
+          {t("allProjects")}
         </Link>
       </div>
 
@@ -61,12 +66,12 @@ export function ProjectChat({
         name={config.persona.name}
         avatar=""
         heroSubtitle={project.description}
-        composerPlaceholder={`New chat in ${project.name}…`}
+        composerPlaceholder={t("newChatIn", { name: project.name })}
         greeting=""
         projectSlug={project.slug}
         projectName={project.name}
         projectTagline={project.description}
-        suggestedPrompts={suggestedPrompts(project)}
+        suggestedPrompts={suggestedPrompts(project, t)}
         hero={<ProjectHero project={project} />}
         emptyLayout="page"
         belowComposer={<ProjectSources project={project} readme={readme} files={files} />}

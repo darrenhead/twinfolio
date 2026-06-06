@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { useTranslations } from "next-intl"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Analytics01Icon } from "@hugeicons/core-free-icons"
 
@@ -17,15 +18,16 @@ const COLLAPSED_HIDE = "group-data-[collapsible=icon]:hidden"
  * the porting rules; this template surfaces the link without a number.
  */
 export function UsageMark() {
+  const t = useTranslations("adminChrome")
   return (
-    <SidebarMenuButton asChild tooltip="Usage" className={MENU_BUTTON_BASE}>
+    <SidebarMenuButton asChild tooltip={t("usage")} className={MENU_BUTTON_BASE}>
       <Link href="/usage">
         <HugeiconsIcon
           icon={Analytics01Icon}
           className="size-[22px]"
           strokeWidth={1.5}
         />
-        <span className={COLLAPSED_HIDE}>Usage</span>
+        <span className={COLLAPSED_HIDE}>{t("usage")}</span>
       </Link>
     </SidebarMenuButton>
   )

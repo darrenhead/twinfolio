@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Dialog } from "radix-ui";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Search01Icon, BubbleChatIcon } from "@hugeicons/core-free-icons";
@@ -20,6 +21,7 @@ const COLLAPSED_HIDE = "group-data-[collapsible=icon]:hidden";
  */
 export function SearchChatsButton() {
   const router = useRouter();
+  const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const conversations = useConversations();
@@ -39,9 +41,9 @@ export function SearchChatsButton() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
-        <SidebarMenuButton tooltip="Search chats" className={MENU_BUTTON_BASE}>
+        <SidebarMenuButton tooltip={t("searchChats")} className={MENU_BUTTON_BASE}>
           <HugeiconsIcon icon={Search01Icon} className="size-[22px]" strokeWidth={1.5} />
-          <span className={COLLAPSED_HIDE}>Search chats</span>
+          <span className={COLLAPSED_HIDE}>{t("searchChats")}</span>
         </SidebarMenuButton>
       </Dialog.Trigger>
 
@@ -51,7 +53,7 @@ export function SearchChatsButton() {
           className="bg-popover text-popover-foreground fixed top-[18%] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-2xl border shadow-xl"
           aria-describedby={undefined}
         >
-          <Dialog.Title className="sr-only">Search conversations</Dialog.Title>
+          <Dialog.Title className="sr-only">{t("searchConversations")}</Dialog.Title>
 
           <div className="flex items-center gap-2 border-b px-4">
             <HugeiconsIcon
@@ -63,7 +65,7 @@ export function SearchChatsButton() {
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search your conversations…"
+              placeholder={t("searchPlaceholder")}
               className="placeholder:text-muted-foreground h-12 w-full bg-transparent text-base outline-none"
             />
           </div>
@@ -72,8 +74,8 @@ export function SearchChatsButton() {
             {results.length === 0 ? (
               <p className="text-muted-foreground px-3 py-6 text-center text-sm">
                 {conversations.length === 0
-                  ? "No conversations yet. Start a chat and it'll show up here."
-                  : "No matches."}
+                  ? t("searchEmptyNoChats")
+                  : t("searchEmptyNoMatches")}
               </p>
             ) : (
               <ul className="flex flex-col">

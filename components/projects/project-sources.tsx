@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -68,6 +69,7 @@ export function ProjectSources({
   readme: string | null;
   files?: ProjectFile[];
 }) {
+  const t = useTranslations("projects");
   const sources = useMemo(
     () => deriveSources(project, Boolean(readme), files),
     [project, readme, files],
@@ -82,9 +84,9 @@ export function ProjectSources({
 
   return (
     <div className="flex flex-col gap-4">
-      <nav className="border-border flex gap-1 border-b" aria-label="Project">
-        <Tab label="Chats" active={tab === "chats"} onClick={() => setTab("chats")} count={chats.length} />
-        <Tab label="Sources" active={tab === "sources"} onClick={() => setTab("sources")} count={sources.length} />
+      <nav className="border-border flex gap-1 border-b" aria-label={t("navLabel")}>
+        <Tab label={t("tabs.chats")} active={tab === "chats"} onClick={() => setTab("chats")} count={chats.length} />
+        <Tab label={t("tabs.sources")} active={tab === "sources"} onClick={() => setTab("sources")} count={sources.length} />
       </nav>
 
       {tab === "sources" ? (
@@ -97,7 +99,7 @@ export function ProjectSources({
             ))}
           </ul>
         ) : (
-          <p className="text-muted-foreground px-1 py-6 text-sm">No sources yet.</p>
+          <p className="text-muted-foreground px-1 py-6 text-sm">{t("noSources")}</p>
         )
       ) : chats.length ? (
         <ul className="divide-border border-border divide-y overflow-hidden rounded-xl border">
@@ -112,7 +114,7 @@ export function ProjectSources({
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="text-foreground block truncate text-sm font-medium">{c.title}</span>
-                  <span className="text-muted-foreground block text-xs">{relativeTime(c.updatedAt)}</span>
+                  <span className="text-muted-foreground block text-xs">{relativeTime(c.updatedAt, t)}</span>
                 </span>
                 <ChevronRight className="text-muted-foreground/60 size-4 shrink-0" aria-hidden />
               </Link>
@@ -121,7 +123,7 @@ export function ProjectSources({
         </ul>
       ) : (
         <p className="text-muted-foreground px-1 py-6 text-sm">
-          No chats yet — ask something above to start one.
+          {t("noChats")}
         </p>
       )}
 
@@ -223,6 +225,7 @@ function SourceSheet({
   readme: string | null;
   onClose: () => void;
 }) {
+  const t = useTranslations("projects");
   const reduce = useReducedMotion();
   // Portal to <body>: the empty-state chat surface animates with a `scale`
   // transform, which would otherwise trap this fixed overlay in its stacking
@@ -261,7 +264,7 @@ function SourceSheet({
         >
           <button
             type="button"
-            aria-label="Close"
+            aria-label={t("close")}
             onClick={onClose}
             className="bg-foreground/20 absolute inset-0 backdrop-blur-[1px]"
           />
@@ -282,14 +285,14 @@ function SourceSheet({
                     rel="noopener noreferrer"
                     className="text-muted-foreground hover:bg-accent hover:text-foreground inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-colors"
                   >
-                    Open
+                    {t("open")}
                     <ExternalLink className="size-3.5" aria-hidden />
                   </a>
                 ) : null}
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label="Close"
+                  aria-label={t("close")}
                   className="text-muted-foreground hover:bg-accent hover:text-foreground inline-flex size-7 items-center justify-center rounded-md transition-colors"
                 >
                   <X className="size-4" aria-hidden />
@@ -315,27 +318,31 @@ function SourceBody({
   project: Project;
   readme: string | null;
 }) {
+  const t = useTranslations("projects");
   if (source.kind === "site" && source.url) {
+    const siteUrl = source.url;
     return (
       <div className="flex min-h-0 flex-1 flex-col">
         <iframe
           src={source.url}
-          title={`${project.name} — live site`}
+          title={t("liveSiteTitle", { name: project.name })}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           className="min-h-0 w-full flex-1 border-0 bg-white"
         />
         <p className="text-muted-foreground/80 border-border shrink-0 border-t px-4 py-2 text-center text-xs">
-          Some sites block embedding — if the preview is blank,{" "}
-          <a
-            href={source.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground underline-offset-2 hover:underline"
-          >
-            open it directly
-          </a>
-          .
+          {t.rich("embedBlocked", {
+            link: (chunks) => (
+              <a
+                href={siteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground underline-offset-2 hover:underline"
+              >
+                {chunks}
+              </a>
+            ),
+          })}
         </p>
       </div>
     );
@@ -344,10 +351,10 @@ function SourceBody({
   if (source.kind === "casestudy" && project.caseStudy) {
     const cs = project.caseStudy;
     const sections: [string, string | undefined][] = [
-      ["Problem", cs.problem],
-      ["Approach", cs.approach],
-      ["Outcome", cs.outcome],
-      ["What I learned", cs.learning],
+      [t("caseStudy.problem"), cs.problem],
+      [t("caseStudy.approach"), cs.approach],
+      [t("caseStudy.outcome"), cs.outcome],
+      [t("caseStudy.learning"), cs.learning],
     ];
     return (
       <div className="flex-1 space-y-5 overflow-y-auto px-4 py-5">
@@ -368,7 +375,7 @@ function SourceBody({
   if (source.kind === "techstack") {
     return (
       <div className="flex-1 overflow-y-auto px-4 py-5">
-        <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
+        <ul className="flex flex-wrap gap-2" aria-label={t("techStackLabel")}>
           {project.tags.map((tag) => (
             <li
               key={tag}
@@ -401,8 +408,11 @@ function SourceBody({
           </div>
         ) : (
           <p className="text-muted-foreground text-sm leading-relaxed">
-            <span className="text-foreground/80 font-mono text-[13px]">{source.subtitle}</span>{" "}
-            grounds this project&rsquo;s chat but can&rsquo;t be previewed here.
+            {t.rich("fileNotPreviewable", {
+              file: () => (
+                <span className="text-foreground/80 font-mono text-[13px]">{source.subtitle}</span>
+              ),
+            })}
           </p>
         )}
       </div>
@@ -413,14 +423,17 @@ function SourceBody({
 }
 
 /** Compact relative time: "just now", "5m ago", "3h ago", "2d ago", else a date. */
-function relativeTime(ts: number): string {
+function relativeTime(
+  ts: number,
+  t: (key: string, values?: Record<string, number>) => string,
+): string {
   const diff = Date.now() - ts;
   const m = Math.floor(diff / 60_000);
-  if (m < 1) return "just now";
-  if (m < 60) return `${m}m ago`;
+  if (m < 1) return t("time.justNow");
+  if (m < 60) return t("time.minutesAgo", { count: m });
   const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h ago`;
+  if (h < 24) return t("time.hoursAgo", { count: h });
   const d = Math.floor(h / 24);
-  if (d < 7) return `${d}d ago`;
+  if (d < 7) return t("time.daysAgo", { count: d });
   return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }

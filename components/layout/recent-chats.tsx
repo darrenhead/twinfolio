@@ -3,6 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { toast } from "sonner"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
@@ -41,13 +42,14 @@ import { cn } from "@/lib/utils"
 export function RecentChats() {
   const conversations = useConversations()
   const pathname = usePathname()
+  const t = useTranslations("nav")
   // Matches both /c/<id> and /projects/<slug>/c/<id>.
   const activeId = pathname.match(/(?:^\/c\/|\/c\/)([^/?#]+)/)?.[1] ?? null
 
   if (conversations.length === 0) {
     return (
       <p className="text-muted-foreground/70 px-2 py-1 text-xs italic">
-        No conversations yet.
+        {t("noConversations")}
       </p>
     )
   }
@@ -55,7 +57,7 @@ export function RecentChats() {
   return (
     <div>
       <div className="text-muted-foreground/70 mb-1 px-2 text-[10px] font-semibold uppercase tracking-wide">
-        Recent
+        {t("recent")}
       </div>
       <ul className="flex flex-col gap-0.5 px-1">
         {conversations.map((conv) => (
@@ -78,6 +80,7 @@ function ConversationItem({
   isActive: boolean
 }) {
   const router = useRouter()
+  const t = useTranslations("nav")
   const triggerRipple = useRipple()
   const [menuOpen, setMenuOpen] = useState(false)
   const [renaming, setRenaming] = useState(false)
@@ -94,7 +97,7 @@ function ConversationItem({
   const onDelete = () => {
     const wasActive = isActive
     deleteConversation(item.id)
-    toast.success("Conversation deleted")
+    toast.success(t("conversationDeleted"))
     if (wasActive) router.push("/")
   }
 
@@ -120,7 +123,7 @@ function ConversationItem({
             }}
             maxLength={200}
             autoFocus
-            aria-label="Conversation title"
+            aria-label={t("conversationTitle")}
             className="h-9"
           />
         </form>
@@ -131,7 +134,7 @@ function ConversationItem({
   const kebab = (
     <button
       type="button"
-      aria-label="Chat actions"
+      aria-label={t("chatActions")}
       onPointerDown={(e) => {
         e.stopPropagation()
         triggerRipple(e)
@@ -189,7 +192,7 @@ function ConversationItem({
                 className="size-3.5"
                 strokeWidth={1.5}
               />
-              Rename
+              {t("rename")}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -202,7 +205,7 @@ function ConversationItem({
                 className="size-3.5"
                 strokeWidth={1.5}
               />
-              Delete
+              {t("delete")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
