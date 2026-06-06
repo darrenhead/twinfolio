@@ -16,6 +16,7 @@ import {
 import { buildSystemPrompt, formatContextBlock } from "@/lib/ai/system-prompt";
 import { isAdminRequest } from "@/lib/auth/admin";
 import { config } from "@/lib/config";
+import { LOCALE_COOKIE, localeEnglishName } from "@/lib/i18n/config";
 import { getRagBackend } from "@/lib/rag";
 import type { RagChunk } from "@/lib/types";
 import {
@@ -89,7 +90,13 @@ export async function POST(req: Request): Promise<Response> {
   // Privacy: when sources are hidden, the twin still grounds in the corpus but
   // emits no [N] markers (prompt) and no citation receipts (stream, below).
   const showSources = config.site.showSources;
-  const system = buildSystemPrompt(formatContextBlock(chunks), project, { cite: showSources });
+  // The visitor's UI language is the fallback reply language; the twin still
+  // mirrors whatever language they actually type in.
+  const localeName = localeEnglishName(cookieStore.get(LOCALE_COOKIE)?.value ?? "en");
+  const system = buildSystemPrompt(formatContextBlock(chunks), project, {
+    cite: showSources,
+    localeName,
+  });
 
   const live = hasOpenRouter();
 

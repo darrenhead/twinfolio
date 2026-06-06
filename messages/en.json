@@ -1,0 +1,25 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "open": "Open",
+    "close": "Close",
+    "rename": "Rename",
+    "add": "Add",
+    "back": "Back",
+    "loading": "Loading…",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "retry": "Try again",
+    "confirm": "Confirm",
+    "done": "Done"
+  },
+  "languagePicker": {
+    "trigger": "Language",
+    "title": "Choose a language",
+    "description": "Set the language for the interface. Your portfolio content stays as written.",
+    "current": "Current language"
+  }
+}

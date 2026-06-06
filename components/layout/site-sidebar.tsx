@@ -17,6 +17,7 @@ import { NewChatButton } from "@/components/layout/new-chat-button"
 import { RecentChats } from "@/components/layout/recent-chats"
 import { SearchChatsButton } from "@/components/layout/search-chats-button"
 import { ThemeToggleRow } from "@/components/layout/theme-toggle-row"
+import { LanguageRow } from "@/components/layout/language-row"
 import { UsageMark } from "@/components/layout/usage-mark"
 import { SidebarToggle } from "@/components/controls/sidebar-trigger"
 import {
@@ -166,6 +167,9 @@ export function SiteSidebar({
         <SidebarMenu>
           <SidebarMenuItem>
             <ThemeToggleRow />
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <LanguageRow />
           </SidebarMenuItem>
           <SidebarMenuItem>
             <UsageMark />

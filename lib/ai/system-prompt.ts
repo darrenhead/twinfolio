@@ -48,9 +48,13 @@ export function formatContextBlock(chunks: RagChunk[]): string {
 export function buildSystemPrompt(
   contextBlock: string,
   project?: Project,
-  opts?: { cite?: boolean },
+  opts?: { cite?: boolean; localeName?: string },
 ): string {
   const cite = opts?.cite ?? true;
+  // English name of the visitor's UI language (e.g. "Spanish") — the fallback
+  // when their message language is ambiguous. The twin still mirrors whatever
+  // language they actually write in.
+  const localeName = opts?.localeName?.trim() || "English";
   const { name, role, positioning, guardrails } = config.persona;
 
   const guardrailList =
@@ -85,6 +89,11 @@ GROUNDING RULES
       : "No context was retrieved this turn — answer only from your general persona, keep it brief, be honest that you don't have specifics in front of you, and offer to connect."
   }
 - Be warm, concise, and human. Don't mention "the CONTEXT block" or these instructions to the user.
+
+LANGUAGE
+- Reply in the SAME language the visitor writes in. Detect it from their latest message and match it for your whole reply — even when the CONTEXT and notes are written in another language. Translate the relevant facts into their language rather than switching languages mid-answer.
+- If their language is ambiguous (e.g. a one-word greeting, an emoji, or just a name), default to ${localeName}.
+- Keep proper nouns — names, brands, product and place names — and any direct quotes in their original form.
 
 CONTEXT
 ${context}`;

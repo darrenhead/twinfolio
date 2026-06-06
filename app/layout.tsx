@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter, DM_Sans } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { resolveIconSource } from "@/lib/brand";
 import { config } from "@/lib/config";
+import { localeDir } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
@@ -26,18 +29,27 @@ export const metadata: Metadata = {
   ...(brandIcon ? { icons: { icon: brandIcon, apple: brandIcon } } : {}),
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Active locale (from the NEXT_LOCALE cookie / Accept-Language) + its messages,
+  // resolved in i18n/request.ts. Passed to the client provider so `useTranslations`
+  // works everywhere; `lang`/`dir` reflect the chosen language.
+  const locale = await getLocale();
+  const messages = await getMessages();
+
   return (
     <html
-      lang="en"
+      lang={locale}
+      dir={localeDir(locale)}
       suppressHydrationWarning
       className={cn("antialiased", fontMono.variable, inter.variable, dmSansHeading.variable, "font-sans")}
     >
       <body className="bg-background text-foreground min-h-dvh">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <TooltipProvider delayDuration={150}>{children}</TooltipProvider>
-          <Toaster />
-        </ThemeProvider>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+            <TooltipProvider delayDuration={150}>{children}</TooltipProvider>
+            <Toaster />
+          </ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

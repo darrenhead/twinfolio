@@ -41,6 +41,7 @@ import { AdminNav } from "./admin-nav"
 import { AdminBreadcrumbs } from "./admin-breadcrumbs"
 import { AdminUserMenu } from "./admin-user-menu"
 import { NewActionLauncher } from "./new-action-launcher"
+import { LanguagePicker } from "@/components/i18n/language-picker"
 
 const MENU_BUTTON_BASE =
   "h-11 text-sm group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:justify-center"
@@ -265,6 +266,7 @@ function AdminHeader({
       </div>
       <div className="flex items-center gap-2 sm:gap-3">
         {appearance ? <StudioHeaderActions /> : null}
+        <LanguagePicker />
         <AdminUserMenu
           storeLabel={storeLabel}
           hasToken={hasToken}

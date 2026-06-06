@@ -7,6 +7,7 @@ import { ArrowLeft, Mic, MessageSquareText, PhoneOff, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/site/theme-toggle";
+import { LanguagePicker } from "@/components/i18n/language-picker";
 import { VoicePanel } from "@/components/interview/voice-panel";
 import { TextPanel } from "@/components/interview/text-panel";
 import { CostSummary } from "@/components/interview/cost-summary";
@@ -183,6 +184,7 @@ export function InterviewExperience({
             </button>
             <div className="flex items-center gap-2">
               {endButton}
+              <LanguagePicker />
               <ThemeToggle />
             </div>
           </div>
@@ -199,6 +201,7 @@ export function InterviewExperience({
         <div className="text-sm font-medium">Interview</div>
         <div className="flex items-center gap-2">
           {endButton}
+          <LanguagePicker />
           <ThemeToggle />
           <Link
             href="/admin"
