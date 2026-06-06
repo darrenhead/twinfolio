@@ -110,7 +110,9 @@
       "toggleTheme": "Alternar tema",
       "darkMode": "Modo escuro",
       "lightMode": "Modo claro"
-    }
+    },
+    "openSidebar": "Abrir barra lateral",
+    "closeSidebar": "Fechar barra lateral"
   },
   "adminNav": {
     "dashboard": "Painel",

@@ -110,7 +110,9 @@
       "toggleTheme": "テーマを切り替え",
       "darkMode": "ダークモード",
       "lightMode": "ライトモード"
-    }
+    },
+    "openSidebar": "サイドバーを開く",
+    "closeSidebar": "サイドバーを閉じる"
   },
   "adminNav": {
     "dashboard": "ダッシュボード",

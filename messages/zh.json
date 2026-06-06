@@ -110,7 +110,9 @@
       "toggleTheme": "切换主题",
       "darkMode": "深色模式",
       "lightMode": "浅色模式"
-    }
+    },
+    "openSidebar": "打开侧边栏",
+    "closeSidebar": "关闭侧边栏"
   },
   "adminNav": {
     "dashboard": "仪表盘",

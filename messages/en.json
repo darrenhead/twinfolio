@@ -110,7 +110,9 @@
       "toggleTheme": "Toggle theme",
       "darkMode": "Dark mode",
       "lightMode": "Light mode"
-    }
+    },
+    "openSidebar": "Open sidebar",
+    "closeSidebar": "Close sidebar"
   },
   "adminNav": {
     "dashboard": "Dashboard",

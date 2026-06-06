@@ -110,7 +110,9 @@
       "toggleTheme": "Переключить тему",
       "darkMode": "Тёмная тема",
       "lightMode": "Светлая тема"
-    }
+    },
+    "openSidebar": "Открыть боковую панель",
+    "closeSidebar": "Закрыть боковую панель"
   },
   "adminNav": {
     "dashboard": "Панель управления",

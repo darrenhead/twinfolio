@@ -110,7 +110,9 @@
       "toggleTheme": "테마 전환",
       "darkMode": "다크 모드",
       "lightMode": "라이트 모드"
-    }
+    },
+    "openSidebar": "사이드바 열기",
+    "closeSidebar": "사이드바 닫기"
   },
   "adminNav": {
     "dashboard": "대시보드",

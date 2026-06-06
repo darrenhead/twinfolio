@@ -110,7 +110,9 @@
       "toggleTheme": "थीम टॉगल करें",
       "darkMode": "डार्क मोड",
       "lightMode": "लाइट मोड"
-    }
+    },
+    "openSidebar": "साइडबार खोलें",
+    "closeSidebar": "साइडबार बंद करें"
   },
   "adminNav": {
     "dashboard": "डैशबोर्ड",

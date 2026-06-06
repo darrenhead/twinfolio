@@ -110,7 +110,9 @@
       "toggleTheme": "Basculer le thème",
       "darkMode": "Mode sombre",
       "lightMode": "Mode clair"
-    }
+    },
+    "openSidebar": "Ouvrir la barre latérale",
+    "closeSidebar": "Fermer la barre latérale"
   },
   "adminNav": {
     "dashboard": "Tableau de bord",

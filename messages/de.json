@@ -110,7 +110,9 @@
       "toggleTheme": "Theme umschalten",
       "darkMode": "Dunkler Modus",
       "lightMode": "Heller Modus"
-    }
+    },
+    "openSidebar": "Seitenleiste öffnen",
+    "closeSidebar": "Seitenleiste schließen"
   },
   "adminNav": {
     "dashboard": "Dashboard",

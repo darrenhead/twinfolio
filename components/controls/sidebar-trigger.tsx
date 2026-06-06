@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { SidebarLeft01Icon } from "@hugeicons/core-free-icons"
 
@@ -41,6 +42,7 @@ export function SidebarToggle({
   icon = SidebarLeft01Icon,
   hoverIcon,
 }: SidebarToggleProps) {
+  const t = useTranslations("nav")
   const { open, openMobile, isMobile, toggleSidebar } = useSidebar()
   const isOpen = isMobile ? openMobile : open
   const onRipple = useRipple()
@@ -56,7 +58,7 @@ export function SidebarToggle({
           size="icon"
           onClick={toggleSidebar}
           onPointerDown={onRipple}
-          aria-label={isOpen ? "Close sidebar" : "Open sidebar"}
+          aria-label={isOpen ? t("closeSidebar") : t("openSidebar")}
           // 44×44 meets Apple HIG / Material's minimum touch-target.
           // The icon stays 22px; the extra padding is the hit area.
           // `relative overflow-hidden` lets the ripple span anchor +
@@ -84,7 +86,7 @@ export function SidebarToggle({
         </Button>
       </TooltipTrigger>
       <TooltipContent>
-        {isOpen ? "Close sidebar" : "Open sidebar"} ·{" "}
+        {isOpen ? t("closeSidebar") : t("openSidebar")} ·{" "}
         <kbd className="font-mono text-[10px]">⌘ B</kbd>
       </TooltipContent>
     </Tooltip>
