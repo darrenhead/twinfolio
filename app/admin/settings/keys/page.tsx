@@ -112,7 +112,6 @@ function KeysInfo() {
         type="button"
         aria-label="How keys are stored"
         className="text-muted-foreground hover:text-foreground -m-1 rounded-md p-1 transition-colors"
-        onClick={(e) => e.stopPropagation()}
       >
         <Info className="size-4" aria-hidden />
       </TooltipTrigger>
