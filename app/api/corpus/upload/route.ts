@@ -1,22 +1,60 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { basename, extname, join, resolve } from "node:path";
 import { NextResponse } from "next/server";
+import { GoogleGenAI } from "@google/genai";
 
 import { isAdminRequest } from "@/lib/auth/admin";
 import { isSameOrigin } from "@/lib/auth/same-origin";
 import { config } from "@/lib/config";
 import { canWriteEnv } from "@/lib/keys/env-file";
-import { blobEnabled } from "@/lib/rag/vectors-file";
+import { CORPUS_EXTS, isIndexable, isRichExt } from "@/lib/rag/corpus-formats";
+import { resolveGeminiApiKey } from "@/lib/rag/types";
+import { uploadFilesToStore } from "@/lib/rag/file-search-index";
+import { buildLocalIndex } from "@/lib/rag/local-index";
+import { blobEnabled, canWriteVectors } from "@/lib/rag/vectors-file";
 import { writeCorpusFile } from "@/lib/rag/corpus-store";
 
-// Writes uploaded corpus files to content/ — server-only, dev-only.
+// Writes uploaded corpus files to content/ + re-indexes them — server-only. The
+// index step can run long (per-file File Search upload), so allow up to 5 min.
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 300;
 
-const ALLOWED = new Set([".md", ".mdx", ".txt", ".pdf"]);
+const ALLOWED = new Set<string>(CORPUS_EXTS);
 const MAX_BYTES = 20 * 1024 * 1024; // 20MB per file
 const MAX_FILES = 25;
 const MAX_TOTAL_BYTES = 100 * 1024 * 1024; // 100MB aggregate
+
+/**
+ * Re-index the corpus right after an upload so the twin's memory reflects the new
+ * files immediately — no separate "Re-index in Settings" trip. Returns whether
+ * anything was actually re-indexed. Best-effort: the caller swallows failures so
+ * a flaky index never fails the upload itself.
+ *
+ *   • local backend      → rebuild the embeddings index (reads FS + Blob).
+ *   • filesearch backend → upload JUST the new files into the EXISTING store
+ *     (incremental — never re-pushes the whole corpus, so no duplicate chunks).
+ *     With no store yet, indexing is left to the explicit Settings provision (it
+ *     creates the store), so an upload can't race a second store before the env
+ *     reload picks up the first. File Search reads local paths, so the text-only
+ *     Blob path (prod) can't incrementally index here.
+ *   • none backend / no key / read-only → nothing to do.
+ */
+async function autoIndex(newFilePaths: string[], useBlob: boolean): Promise<boolean> {
+  if (config.rag.backend === "local") {
+    if (!canWriteVectors()) return false;
+    await buildLocalIndex();
+    return true;
+  }
+  if (config.rag.backend === "filesearch") {
+    const apiKey = resolveGeminiApiKey();
+    const storeName = config.rag.storeName.trim();
+    if (!apiKey || !storeName || useBlob || newFilePaths.length === 0) return false;
+    const ai = new GoogleGenAI({ apiKey });
+    await uploadFilesToStore(ai, storeName, newFilePaths);
+    return true;
+  }
+  return false;
+}
 
 /** Make a filename safe to join under content/ (no slashes, no traversal). */
 function sanitize(name: string): string {
@@ -55,10 +93,11 @@ function uniqueName(dir: string, safe: string): string {
 }
 
 /**
- * POST /api/corpus/upload — accept multipart "files" and drop them into the
- * corpus directory so they get indexed on the next provision. Admin-gated and
- * dev-only (the serverless filesystem is read-only); in prod, instruct the
- * owner to add files to content/ in the repo instead.
+ * POST /api/corpus/upload — accept multipart "files", drop them into the corpus
+ * directory, and auto-index the new files so the twin's memory updates right away
+ * (see autoIndex — incremental for File Search, full rebuild for local). Admin-
+ * gated and dev-only for rich/binary formats (the serverless filesystem is read-
+ * only); in prod, add files to content/ in the repo or use Blob for text.
  */
 export async function POST(req: Request) {
   if (!isAdminRequest(req)) {
@@ -113,6 +152,9 @@ export async function POST(req: Request) {
   try {
     if (!useBlob) mkdirSync(contentDir, { recursive: true });
     const written: string[] = [];
+    // Absolute paths of FS writes — what File Search needs to index incrementally
+    // (the Blob path stores text only and yields no local path).
+    const writtenPaths: string[] = [];
     const skipped: string[] = [];
     for (const file of files) {
       const ext = extname(file.name).toLowerCase();
@@ -129,9 +171,9 @@ export async function POST(req: Request) {
       // list them; global uploads keep the bare sanitized name.
       const named = slug ? `project-${slug}-${sanitize(file.name)}` : sanitize(file.name);
       if (useBlob) {
-        // The Blob corpus is text-only (the local index reads text); a PDF
-        // would need File Search or committing to the repo.
-        if (ext === ".pdf") {
+        // The Blob corpus is text-only (the local index reads text); rich formats
+        // (PDF, Office, images) need File Search or committing to the repo.
+        if (isRichExt(file.name)) {
           skipped.push(file.name);
           continue;
         }
@@ -141,15 +183,42 @@ export async function POST(req: Request) {
         const safe = uniqueName(contentDir, named);
         writeFileSync(join(contentDir, safe), buf);
         written.push(safe);
+        writtenPaths.push(join(contentDir, safe));
       }
     }
     if (written.length === 0) {
       return NextResponse.json(
-        { error: "unsupported", message: "Only .md, .txt, .mdx, or .pdf files under 20MB." },
+        {
+          error: "unsupported",
+          message: "Unsupported or oversized files. Accepts text, PDF, Office docs, and PNG/JPEG images under 20MB.",
+        },
         { status: 400 },
       );
     }
-    return NextResponse.json({ ok: true, written, skipped, count: written.length });
+    // Refresh the twin's memory immediately (best-effort — never fail the upload).
+    const indexed = await autoIndex(writtenPaths, useBlob).catch((err) => {
+      console.warn("[api/corpus/upload] auto-index failed:", err);
+      return false;
+    });
+    // Honesty: which just-saved files won't actually GROUND on the current backend
+    // (e.g. a PDF on the Local backend)? The client surfaces these + a nudge so the
+    // success toast never claims a file is in memory when it isn't.
+    const unindexable = written.filter((n) => !isIndexable(n, config.rag.backend));
+    const unindexableNote =
+      unindexable.length === 0
+        ? undefined
+        : config.rag.backend === "none"
+          ? "Retrieval is off — turn on Local or File Search in Settings to ground your corpus."
+          : "Local memory grounds text & images. PDFs and Office docs need the File Search backend.";
+    return NextResponse.json({
+      ok: true,
+      written,
+      skipped,
+      count: written.length,
+      indexed,
+      unindexable,
+      unindexableNote,
+    });
   } catch (err) {
     console.error("[api/corpus/upload] write failed:", err);
     return NextResponse.json(

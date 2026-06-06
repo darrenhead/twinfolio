@@ -8,6 +8,7 @@ import { Maximize2, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { nextProjectSlug } from "@/lib/projects/slug";
 import { Button } from "@/components/ui/button";
+import { type UploadAccept } from "@/lib/rag/corpus-formats";
 import { useConfigEditor } from "@/app/admin/_lib";
 import { CorpusAddMenu } from "@/components/admin/corpus-add-menu";
 
@@ -36,12 +37,12 @@ export function useKnowledgeEditor(): Editor {
  */
 export function KnowledgeChrome({
   canWrite,
-  allowPdf,
+  upload,
   hasData,
   children,
 }: {
   canWrite: boolean;
-  allowPdf: boolean;
+  upload: UploadAccept;
   hasData: boolean;
   children: ReactNode;
 }) {
@@ -49,7 +50,7 @@ export function KnowledgeChrome({
   const onTab = pathname === "/admin/knowledge" || pathname === "/admin/knowledge/projects";
   if (!onTab) return <>{children}</>;
   return (
-    <KnowledgeTabShell pathname={pathname} canWrite={canWrite} allowPdf={allowPdf} hasData={hasData}>
+    <KnowledgeTabShell pathname={pathname} canWrite={canWrite} upload={upload} hasData={hasData}>
       {children}
     </KnowledgeTabShell>
   );
@@ -58,13 +59,13 @@ export function KnowledgeChrome({
 function KnowledgeTabShell({
   pathname,
   canWrite,
-  allowPdf,
+  upload,
   hasData,
   children,
 }: {
   pathname: string;
   canWrite: boolean;
-  allowPdf: boolean;
+  upload: UploadAccept;
   hasData: boolean;
   children: ReactNode;
 }) {
@@ -111,7 +112,7 @@ function KnowledgeTabShell({
                 </Link>
               </Button>
             ) : null}
-            {onDocuments && canWrite ? <CorpusAddMenu allowPdf={allowPdf} /> : null}
+            {onDocuments && canWrite ? <CorpusAddMenu upload={upload} /> : null}
             {onProjects ? (
               <Button type="button" size="sm" onClick={addProject} disabled={!editor.config}>
                 <Plus className="size-4" aria-hidden />

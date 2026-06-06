@@ -13,13 +13,17 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync,
 import { join, resolve } from "node:path";
 
 import { config } from "@/lib/config";
+import { CORPUS_EXTS, IMAGE_EXTS } from "@/lib/rag/corpus-formats";
 import { blobEnabled } from "@/lib/rag/vectors-file";
 
 const CORPUS_BLOB_PREFIX = "twinfolio/content/";
 /** Text docs the local index can embed + the editor can open (UTF-8). */
 const TEXT = /\.(md|mdx|txt)$/i;
-/** Everything the admin lists as corpus data — text + PDFs (File Search reads PDFs). */
-const LISTABLE = /\.(md|mdx|txt|pdf)$/i;
+/** Image formats the local index captions + embeds (PNG/JPEG). From corpus-formats. */
+const IMAGE = new RegExp(`\\.(${IMAGE_EXTS.map((e) => e.slice(1)).join("|")})$`, "i");
+/** Everything the admin lists as corpus data — text + rich (PDF, Office, image)
+ *  formats File Search reads. Built from the canonical CORPUS_EXTS set. */
+const LISTABLE = new RegExp(`\\.(${CORPUS_EXTS.map((e) => e.slice(1)).join("|")})$`, "i");
 
 export type CorpusFile = { name: string; sizeKb: number; ext: string };
 
@@ -107,6 +111,46 @@ export async function readCorpusDocs(): Promise<{ name: string; text: string }[]
     }
   }
   return [...docs.entries()].map(([name, text]) => ({ name, text }));
+}
+
+/**
+ * Read every IMAGE corpus file as { name, bytes }. Used by the local index
+ * builder to caption + embed images (PNG/JPEG). Mirrors readCorpusDocs: bundled
+ * content/ merged with Blob, Blob winning by name. Returns raw bytes (Buffer) —
+ * the captioner base64-encodes them for the vision model. Never throws: a single
+ * unreadable file is skipped.
+ */
+export async function readCorpusImages(): Promise<{ name: string; bytes: Buffer }[]> {
+  const images = new Map<string, Buffer>();
+  for (const f of fsFiles(IMAGE)) {
+    try {
+      images.set(f.name, readFileSync(join(contentDir(), f.name)));
+    } catch {
+      /* ignore */
+    }
+  }
+  if (blobEnabled()) {
+    try {
+      const { list } = await import("@vercel/blob");
+      const { blobs } = await list({ prefix: CORPUS_BLOB_PREFIX });
+      for (const b of blobs) {
+        const name = b.pathname.slice(CORPUS_BLOB_PREFIX.length);
+        if (name && IMAGE.test(name)) {
+          try {
+            const res = await fetch(b.url, { cache: "no-store" });
+            if (res.ok) {
+              images.set(name, Buffer.from(await res.arrayBuffer()));
+            }
+          } catch {
+            /* skip this image */
+          }
+        }
+      }
+    } catch (err) {
+      console.error("[rag/corpus] Blob image read failed:", err);
+    }
+  }
+  return [...images.entries()].map(([name, bytes]) => ({ name, bytes }));
 }
 
 /**

@@ -22,13 +22,14 @@ import {
   type Operation,
   type UploadToFileSearchStoreResponse,
 } from "@google/genai";
-import { mimeTypeForPath, resolveGeminiApiKey } from "@/lib/rag/types";
+import { resolveGeminiApiKey } from "@/lib/rag/types";
+import { CORPUS_EXTS, mimeTypeForPath } from "@/lib/rag/corpus-formats";
 
 type UploadOperation = Operation<UploadToFileSearchStoreResponse>;
 
 const ROOT = process.cwd();
 const MANIFEST_PATH = join(ROOT, ".twinfolio-ingest.json");
-const SUPPORTED_EXT = new Set([".md", ".txt", ".pdf", ".html"]);
+const SUPPORTED_EXT = new Set<string>(CORPUS_EXTS);
 const POLL_INTERVAL_MS = 2000;
 const POLL_TIMEOUT_MS = 5 * 60 * 1000;
 
@@ -129,7 +130,7 @@ async function main(): Promise<void> {
   const files = collect(inputPath);
   if (files.length === 0) {
     console.error(
-      `\n✗ No supported corpus files (.md / .txt / .pdf / .html) found at "${inputPath}".\n`,
+      `\n✗ No supported corpus files (text, PDF, Office docs, or PNG/JPEG images) found at "${inputPath}".\n`,
     );
     process.exit(1);
   }

@@ -13,6 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { type UploadAccept } from "@/lib/rag/corpus-formats";
 import { uploadCorpusFiles, importCorpusUrl } from "@/lib/corpus/client";
 
 /**
@@ -20,7 +21,7 @@ import { uploadCorpusFiles, importCorpusUrl } from "@/lib/corpus/client";
  * Self-contained: upload files · import a URL · write a note. The data table's
  * drag-to-upload shares the same upload path (lib/corpus/client).
  */
-export function CorpusAddMenu({ allowPdf }: { allowPdf: boolean }) {
+export function CorpusAddMenu({ upload }: { upload: UploadAccept }) {
   const router = useRouter();
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const [busy, setBusy] = React.useState(false);
@@ -66,7 +67,7 @@ export function CorpusAddMenu({ allowPdf }: { allowPdf: boolean }) {
             <Upload className="size-4" aria-hidden />
             Upload files
             <span className="text-muted-foreground/70 ml-auto text-[11px]">
-              {allowPdf ? ".md .txt .pdf" : ".md .txt"}
+              {upload.hint}
             </span>
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => setShowUrl(true)}>
@@ -119,7 +120,7 @@ export function CorpusAddMenu({ allowPdf }: { allowPdf: boolean }) {
       <input
         ref={fileInputRef}
         type="file"
-        accept={allowPdf ? ".md,.mdx,.txt,.pdf" : ".md,.mdx,.txt"}
+        accept={upload.accept}
         multiple
         className="hidden"
         onChange={(e) => {

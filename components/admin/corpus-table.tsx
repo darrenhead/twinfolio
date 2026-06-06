@@ -27,11 +27,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { isImageExt, isTextExt, type UploadAccept } from "@/lib/rag/corpus-formats";
 import { uploadCorpusFiles, importCorpusUrl, renameCorpusFile } from "@/lib/corpus/client";
 
 export type CorpusRow = { name: string; sizeKb: number; ext: string };
-
-const TEXT_EXTS = new Set([".md", ".mdx", ".txt"]);
 
 /**
  * Auto-managed docs the UI won't let you rename here — the persona `profile.md`
@@ -59,14 +58,14 @@ export function CorpusTable({
   files,
   canWrite,
   backend,
-  allowPdf,
+  upload,
   showAdd = true,
 }: {
   files: CorpusRow[];
   canWrite: boolean;
   backend: "local" | "filesearch" | "none";
-  /** Whether PDF uploads are advertised — only true where they actually index. */
-  allowPdf: boolean;
+  /** What the upload picker accepts (per backend) + its hint label. */
+  upload: UploadAccept;
   /** Show the inline Add menu. False when an external Add (e.g. the Knowledge
    *  header) owns it; drag-to-upload still works either way. */
   showAdd?: boolean;
@@ -224,7 +223,7 @@ export function CorpusTable({
                   <Upload className="size-4" aria-hidden />
                   Upload files
                   <span className="text-muted-foreground/70 ml-auto text-[11px]">
-                    {allowPdf ? ".md .txt .pdf" : ".md .txt"}
+                    {upload.hint}
                   </span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
@@ -289,7 +288,7 @@ export function CorpusTable({
           <p className="text-muted-foreground mx-auto mt-1 max-w-sm text-sm">
             {canWrite
               ? "Add a document, import a URL, or interview your twin by voice — everything here grounds its answers."
-              : "Add .md / .txt / .pdf files to content/ in the repo to give your twin something to ground on."}
+              : "Add documents (.md / .txt / .pdf / .docx / images …) to content/ in the repo to give your twin something to ground on."}
           </p>
         </div>
       ) : (
@@ -306,11 +305,27 @@ export function CorpusTable({
             </thead>
             <tbody>
               {shown.map((f) => {
-                const isText = TEXT_EXTS.has(f.ext);
+                const isText = isTextExt(f.name);
                 const href = `/admin/knowledge/${encodeURIComponent(f.name)}`;
-                // A non-text file (PDF) only grounds answers under File Search.
-                // Under the local/none backends it's indexed by nothing — say so.
-                const pdfNote = !isText && backend !== "filesearch" ? "Not indexed" : null;
+                // How a non-text file grounds answers, by backend:
+                //  • File Search → everything is indexed natively (no badge)
+                //  • Local → images index via an AI caption (an approximation);
+                //    PDFs/Office docs aren't indexed at all
+                //  • None → nothing is indexed
+                const indexNote =
+                  isText || backend === "filesearch"
+                    ? null
+                    : isImageExt(f.name) && backend === "local"
+                      ? {
+                          label: "AI caption",
+                          amber: false,
+                          tip: "Searchable via an AI caption of the image — an approximation. For true image embeddings, switch the retrieval backend to File Search.",
+                        }
+                      : {
+                          label: "Not indexed",
+                          amber: true,
+                          tip: "This format only grounds under the File Search backend.",
+                        };
                 // Renamable: writable, a text doc, and not an auto-managed file.
                 const canRename = canWrite && isText && !isConventionFile(f.name);
                 const isRenaming = renaming === f.name;
@@ -352,12 +367,18 @@ export function CorpusTable({
                             aria-hidden
                           />
                           <span className="truncate font-mono text-[13px] group-hover:underline">{f.name}</span>
-                          {pdfNote ? (
+                          {indexNote ? (
                             <Badge
                               variant="outline"
-                              className="text-amber-600 dark:text-amber-500 border-amber-500/40 shrink-0 text-[10px]"
+                              title={indexNote.tip}
+                              className={cn(
+                                "shrink-0 text-[10px]",
+                                indexNote.amber
+                                  ? "text-amber-600 dark:text-amber-500 border-amber-500/40"
+                                  : "text-primary border-primary/40",
+                              )}
                             >
-                              {pdfNote}
+                              {indexNote.label}
                             </Badge>
                           ) : null}
                         </Link>
@@ -397,7 +418,7 @@ export function CorpusTable({
       <input
         ref={fileInputRef}
         type="file"
-        accept={allowPdf ? ".md,.mdx,.txt,.pdf" : ".md,.mdx,.txt"}
+        accept={upload.accept}
         multiple
         className="hidden"
         onChange={(e) => {

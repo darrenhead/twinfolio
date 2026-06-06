@@ -6,7 +6,8 @@
 // layer — Blob in prod, file in dev). No LLM in the retrieval path, so sub-1s.
 // ─────────────────────────────────────────────────────────────────────────────
 import { config } from "@/lib/config";
-import { resolveGeminiApiKey, type RagBackend, type RagChunk } from "@/lib/rag/types";
+import { hasOpenRouter } from "@/lib/ai/openrouter";
+import { type RagBackend, type RagChunk } from "@/lib/rag/types";
 import { embedQuery } from "@/lib/rag/embeddings";
 import { loadVectors } from "@/lib/rag/vectors-file";
 
@@ -24,14 +25,15 @@ function dot(a: number[], b: number[]): number {
 }
 
 /**
- * Local embeddings backend. `ready` is optimistic (a Gemini key is present);
- * retrieve() returns [] gracefully when the index is empty/unavailable.
+ * Local embeddings backend. `ready` is optimistic (an OpenRouter key is present
+ * — the same key powers chat + embeddings); retrieve() returns [] gracefully
+ * when the index is empty/unavailable.
  */
 export class LocalVectorBackend implements RagBackend {
   readonly ready: boolean;
 
   constructor() {
-    this.ready = Boolean(resolveGeminiApiKey());
+    this.ready = hasOpenRouter();
   }
 
   async retrieve(query: string, opts?: { topK?: number }): Promise<RagChunk[]> {

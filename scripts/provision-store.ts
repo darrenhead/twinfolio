@@ -26,13 +26,14 @@ import {
   type UploadToFileSearchStoreResponse,
 } from "@google/genai";
 import { config } from "@/lib/config";
-import { mimeTypeForPath, resolveGeminiApiKey } from "@/lib/rag/types";
+import { resolveGeminiApiKey } from "@/lib/rag/types";
+import { CORPUS_EXTS, MULTIMODAL_EMBEDDING_MODEL, mimeTypeForPath } from "@/lib/rag/corpus-formats";
 
 type UploadOperation = Operation<UploadToFileSearchStoreResponse>;
 
 const ROOT = process.cwd();
 const MANIFEST_PATH = join(ROOT, ".twinfolio-ingest.json");
-const SUPPORTED_EXT = new Set([".md", ".txt", ".pdf", ".html"]);
+const SUPPORTED_EXT = new Set<string>(CORPUS_EXTS);
 const POLL_INTERVAL_MS = 2000;
 const POLL_TIMEOUT_MS = 5 * 60 * 1000;
 
@@ -148,7 +149,7 @@ async function main(): Promise<void> {
   if (files.length === 0) {
     console.error(
       `\n✗ No corpus files found in "${config.rag.contentDir}".\n` +
-        "  Add .md / .txt / .pdf / .html files there, then re-run.\n",
+        "  Add documents (.md / .txt / .pdf / .docx / images …) there, then re-run.\n",
     );
     process.exit(1);
   }
@@ -163,7 +164,10 @@ async function main(): Promise<void> {
   } else {
     const displayName = `${config.site.name}-corpus`;
     console.log(`Creating File Search store "${displayName}"…`);
-    const store = await ai.fileSearchStores.create({ config: { displayName } });
+    // Multimodal embedding model so images (PNG/JPEG) ground, not just text.
+    const store = await ai.fileSearchStores.create({
+      config: { displayName, embeddingModel: MULTIMODAL_EMBEDDING_MODEL },
+    });
     storeName = store.name ?? "";
     if (!storeName) throw new Error("Store created but no name was returned.");
     manifest.storeName = storeName;

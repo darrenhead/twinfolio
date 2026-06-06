@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, FileText, KeyRound } from "lucide-react";
+import { AlertCircle, CheckCircle2, FileText, Info } from "lucide-react";
 
 import { config } from "@/lib/config";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
@@ -8,7 +8,13 @@ import { AdminKeys } from "@/components/admin/admin-keys";
 import { BackendField } from "@/components/admin/backend-field";
 import { RetrievalModelField } from "@/components/admin/retrieval-model-field";
 import { ReindexButton } from "@/components/admin/reindex-button";
+import { ShowSourcesField } from "@/components/admin/show-sources-field";
 import { Badge } from "@/components/ui/badge";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export const runtime = "nodejs";
 
@@ -29,20 +35,11 @@ export default async function SettingsKeysPage() {
     <div className="space-y-6">
       <CollapsibleSection
         title="Connections"
-        description="API keys your twin needs: OpenRouter for chat, Gemini for memory (File Search + embeddings)."
+        description="The API keys your twin runs on."
         defaultOpen
+        action={<KeysInfo />}
       >
-        <div className="space-y-4">
-          <div className="text-muted-foreground flex items-start gap-3 rounded-md border border-border bg-muted/30 px-4 py-3 text-sm">
-            <KeyRound className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
-            <span>
-              Saved to <code className="font-mono">.env.local</code> in dev (host env vars in
-              production). Use Disconnect to revoke a key. Your twin still runs with no keys — it
-              falls back to a demo reply and persona-only answers.
-            </span>
-          </div>
-          <AdminKeys hasOpenRouter={hasOpenRouter} hasGemini={hasGemini} />
-        </div>
+        <AdminKeys hasOpenRouter={hasOpenRouter} hasGemini={hasGemini} />
       </CollapsibleSection>
 
       <CollapsibleSection
@@ -68,12 +65,14 @@ export default async function SettingsKeysPage() {
                     : "Add files under Knowledge, then index to build the vectors file."
                 }
               />
-              <ReindexButton provisioned={provisioned} hasGemini={hasGemini} />
+              <ReindexButton
+                provisioned={provisioned}
+                canIndex={hasOpenRouter}
+                missingKeyHint="Add an OpenRouter key (in Connections above) to build the retrieval index."
+              />
               <p className="text-muted-foreground/80 text-xs">
-                Sub-1s retrieval, no database.{" "}
-                {local.where === "blob"
-                  ? "Re-index updates Vercel Blob live — no redeploy needed."
-                  : "Commit content/.vectors.json so it ships with your deploy (or add Vercel Blob to update without redeploying)."}
+                Images index by AI caption here — an approximation. For true image embeddings, switch
+                the backend above to File Search.
               </p>
             </div>
           ) : backend === "filesearch" ? (
@@ -85,7 +84,11 @@ export default async function SettingsKeysPage() {
                 title="File Search store"
                 detail={storeSet ? storeName : "Index below (or run provision-store) to create + populate the store."}
               />
-              <ReindexButton provisioned={provisioned} hasGemini={hasGemini} />
+              <ReindexButton
+                provisioned={provisioned}
+                canIndex={hasGemini}
+                missingKeyHint="Add a Gemini key (in Connections above) to build the File Search store."
+              />
               <RetrievalModelField />
             </div>
           ) : (
@@ -93,9 +96,32 @@ export default async function SettingsKeysPage() {
               Retrieval is off — the twin answers from its persona only.
             </p>
           )}
+
+          <ShowSourcesField />
         </div>
       </CollapsibleSection>
     </div>
+  );
+}
+
+/** Terse degrade-mode + storage note, tucked behind an info affordance. */
+function KeysInfo() {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        type="button"
+        aria-label="How keys are stored"
+        className="text-muted-foreground hover:text-foreground -m-1 rounded-md p-1 transition-colors"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <Info className="size-4" aria-hidden />
+      </TooltipTrigger>
+      <TooltipContent side="bottom" className="max-w-xs leading-relaxed">
+        Saved to <code className="font-mono">.env.local</code> in dev (host env vars in
+        production). Disconnect revokes a key. With no keys, the twin still runs — a demo reply
+        plus persona-only answers.
+      </TooltipContent>
+    </Tooltip>
   );
 }
 

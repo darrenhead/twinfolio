@@ -8,6 +8,7 @@ import {
 import { getConfigStore } from "@/lib/config/get-store";
 import { resolveBrandMark } from "@/lib/brand";
 import { canWriteEnv } from "@/lib/keys/env-file";
+import { uploadAccept } from "@/lib/rag/corpus-formats";
 import { canWriteCorpus } from "@/lib/rag/corpus-store";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { AdminLogin } from "@/components/admin/admin-login";
@@ -34,7 +35,7 @@ export default async function AdminLayout({
   // Gate the New launcher's content actions to a writable corpus (same checks
   // the Knowledge header uses), so it degrades on read-only/git-mode setups.
   const canWrite = canWriteCorpus();
-  const allowPdf = cfg.rag.backend === "filesearch" && canWriteEnv();
+  const upload = uploadAccept(canWriteEnv());
 
   return (
     <AdminShell
@@ -45,7 +46,7 @@ export default async function AdminLayout({
       avatar={cfg.persona.avatar}
       ownerName={cfg.persona.name}
       canWrite={canWrite}
-      allowPdf={allowPdf}
+      upload={upload}
     >
       {children}
     </AdminShell>

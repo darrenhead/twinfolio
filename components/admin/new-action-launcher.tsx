@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/tooltip";
 import { useSidebar } from "@/components/ui/sidebar";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { type UploadAccept } from "@/lib/rag/corpus-formats";
 import { uploadCorpusFiles, importCorpusUrl } from "@/lib/corpus/client";
 import { nextProjectSlug } from "@/lib/projects/slug";
 import type { TwinfolioConfig } from "@/lib/config/schema";
@@ -58,12 +59,12 @@ import { cn } from "@/lib/utils";
  */
 export function NewActionLauncher({
   canWrite,
-  allowPdf,
+  upload,
 }: {
   /** Corpus is writable — gates the upload / import / note items. */
   canWrite: boolean;
-  /** Backend supports PDFs — drives the upload accept list + hint. */
-  allowPdf: boolean;
+  /** What the upload picker accepts (per backend) + its hint label. */
+  upload: UploadAccept;
 }) {
   const router = useRouter();
   const isMobile = useIsMobile();
@@ -188,7 +189,7 @@ export function NewActionLauncher({
           <ActionRow
             icon={Upload}
             label="Upload files"
-            hint={allowPdf ? ".md .txt .pdf" : ".md .txt"}
+            hint={upload.hint}
             disabled={busy}
             onClick={pickFiles}
           />
@@ -231,7 +232,7 @@ export function NewActionLauncher({
     <input
       ref={fileInputRef}
       type="file"
-      accept={allowPdf ? ".md,.mdx,.txt,.pdf" : ".md,.mdx,.txt"}
+      accept={upload.accept}
       multiple
       className="hidden"
       onChange={(e) => {

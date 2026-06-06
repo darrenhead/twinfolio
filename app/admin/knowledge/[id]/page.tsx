@@ -1,7 +1,7 @@
-import { extname } from "node:path";
 import { notFound } from "next/navigation";
 
 import { resolveGeminiApiKey } from "@/lib/rag/types";
+import { isTextExt } from "@/lib/rag/corpus-formats";
 import { canWriteCorpus, corpusFileExists, readCorpusFile } from "@/lib/rag/corpus-store";
 import { safeExistingName, DELETABLE_EXT } from "@/lib/rag/corpus-name";
 import { CorpusDocEditor } from "@/components/admin/corpus-doc-editor";
@@ -27,8 +27,9 @@ export default async function KnowledgeDocPage({ params }: { params: Promise<{ i
   const safe = safeExistingName(decoded, DELETABLE_EXT);
   if (!safe) notFound();
 
-  const isPdf = extname(safe).toLowerCase() === ".pdf";
-  if (isPdf) {
+  // Rich formats (PDF, Office docs, images) aren't UTF-8 — show the binary notice
+  // instead of the text editor.
+  if (!isTextExt(safe)) {
     if (!(await corpusFileExists(safe))) notFound();
     return (
       <CorpusDocEditor creating={false} name={safe} initialText="" mode="binary" canWrite={canWrite} hasGemini={hasGemini} />

@@ -37,6 +37,17 @@ describe("safeExistingName", () => {
     expect(safeExistingName("doc.pdf", TEXT_EXT)).toBeNull();
   });
 
+  it("accepts images + Office docs via the broadened deletable set", () => {
+    // DELETABLE_EXT widened to the full corpus set, so images/docs are openable +
+    // deletable in the admin — not just text + PDF.
+    expect(safeExistingName("photo.png", DELETABLE_EXT)).toBe("photo.png");
+    expect(safeExistingName("shot.jpeg", DELETABLE_EXT)).toBe("shot.jpeg");
+    expect(safeExistingName("deck.pptx", DELETABLE_EXT)).toBe("deck.pptx");
+    expect(safeExistingName("data.csv", DELETABLE_EXT)).toBe("data.csv");
+    // …but they're still NOT text-editable (the text-only set rejects them).
+    expect(safeExistingName("photo.png", TEXT_EXT)).toBeNull();
+  });
+
   it("rejects empty / non-string input", () => {
     expect(safeExistingName("", TEXT_EXT)).toBeNull();
     expect(safeExistingName(undefined, TEXT_EXT)).toBeNull();

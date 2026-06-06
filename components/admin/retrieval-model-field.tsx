@@ -1,11 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { Check, Loader2 } from "lucide-react";
+import { Check, Info, Loader2 } from "lucide-react";
 
 import { useConfigEditor } from "@/app/admin/_lib";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { fieldControlClass } from "@/components/onboarding/fields";
 import { cn } from "@/lib/utils";
 
@@ -51,13 +52,21 @@ export function RetrievalModelField() {
 
   return (
     <div className="space-y-3">
-      <div className="space-y-1.5">
+      <div className="flex items-center gap-1.5">
         <Label htmlFor="retrieval-model">Memory retrieval model · Gemini</Label>
-        <p className="text-muted-foreground text-xs leading-relaxed">
-          The Gemini model that searches your corpus via File Search and returns the matching
-          passages. It&rsquo;s separate from your chat model — File Search is Gemini-only, so this is
-          always Gemini; your OpenRouter chat model then answers using what it finds.
-        </p>
+        <Tooltip>
+          <TooltipTrigger
+            type="button"
+            aria-label="Why this is a separate Gemini model"
+            className="text-muted-foreground hover:text-foreground -m-1 rounded-md p-1 transition-colors"
+          >
+            <Info className="size-3.5" aria-hidden />
+          </TooltipTrigger>
+          <TooltipContent side="top" className="max-w-xs leading-relaxed">
+            File Search is Gemini-only, so this stays Gemini even though your chat runs on
+            OpenRouter. It finds the matching passages; your chat model answers using them.
+          </TooltipContent>
+        </Tooltip>
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -120,14 +129,25 @@ export function RetrievalModelField() {
       </div>
 
       {!showCustom && activeHint ? (
-        <p className="text-muted-foreground/80 text-xs">{activeHint}</p>
+        <p className="text-muted-foreground/80 flex flex-wrap items-center gap-1 text-xs">
+          <span>{activeHint}</span>
+          <Tooltip>
+            <TooltipTrigger
+              type="button"
+              aria-label="Why the -latest aliases"
+              className="hover:text-foreground -m-1 rounded-md p-1 transition-colors"
+            >
+              <Info className="size-3.5" aria-hidden />
+            </TooltipTrigger>
+            <TooltipContent side="top" className="max-w-xs leading-relaxed">
+              The <code className="font-mono">-latest</code> aliases auto-track Google&rsquo;s
+              current model, so they won&rsquo;t break when a dated id (like{" "}
+              <code className="font-mono">gemini-2.5-flash</code>) is retired.
+            </TooltipContent>
+          </Tooltip>
+        </p>
       ) : null}
       {state === "error" && error ? <p className="text-destructive text-xs">{error}</p> : null}
-      <p className="text-muted-foreground/70 text-[11px]">
-        Tip: the <code className="font-mono">-latest</code> aliases auto-track Google&rsquo;s current
-        model, so they won&rsquo;t break when a dated id (like{" "}
-        <code className="font-mono">gemini-2.5-flash</code>) is retired.
-      </p>
     </div>
   );
 }

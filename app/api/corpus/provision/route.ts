@@ -1,17 +1,15 @@
-import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { extname, join, relative, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { NextResponse } from "next/server";
-import {
-  GoogleGenAI,
-  type Operation,
-  type UploadToFileSearchStoreResponse,
-} from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
 
 import { isAdminRequest } from "@/lib/auth/admin";
 import { isSameOrigin } from "@/lib/auth/same-origin";
 import { config } from "@/lib/config";
-import { mimeTypeForPath, resolveGeminiApiKey } from "@/lib/rag/types";
+import { hasOpenRouter } from "@/lib/ai/openrouter";
+import { resolveGeminiApiKey } from "@/lib/rag/types";
+import { getOrCreateStore, uploadFilesToStore, walkCorpus } from "@/lib/rag/file-search-index";
 import { buildLocalIndex } from "@/lib/rag/local-index";
 import { canWriteVectors } from "@/lib/rag/vectors-file";
 import { writeCorpusFile } from "@/lib/rag/corpus-store";
@@ -20,49 +18,6 @@ import { canWriteEnv, setEnvLocalKeys } from "@/lib/keys/env-file";
 // Creates a File Search store + uploads files — server-only, can run long.
 export const runtime = "nodejs";
 export const maxDuration = 300;
-
-type UploadOperation = Operation<UploadToFileSearchStoreResponse>;
-
-const SUPPORTED_EXT = new Set([".md", ".mdx", ".txt", ".pdf"]);
-const POLL_INTERVAL_MS = 2000;
-const POLL_TIMEOUT_MS = 5 * 60 * 1000;
-
-/** Recursively collect supported corpus files under `dir`. */
-function walk(dir: string): string[] {
-  const out: string[] = [];
-  if (!existsSync(dir)) return out;
-  for (const entry of readdirSync(dir)) {
-    if (entry.startsWith(".")) continue;
-    const full = join(dir, entry);
-    const st = statSync(full);
-    if (st.isDirectory()) {
-      out.push(...walk(full));
-    } else if (SUPPORTED_EXT.has(extname(entry).toLowerCase())) {
-      out.push(full);
-    }
-  }
-  return out;
-}
-
-function sleep(ms: number): Promise<void> {
-  return new Promise((r) => setTimeout(r, ms));
-}
-
-/** Poll a long-running upload operation until it's done (or times out). */
-async function waitForOperation(ai: GoogleGenAI, operation: UploadOperation): Promise<void> {
-  let op: UploadOperation = operation;
-  const deadline = Date.now() + POLL_TIMEOUT_MS;
-  while (!op.done) {
-    if (Date.now() > deadline) {
-      throw new Error("Timed out waiting for the upload operation to finish.");
-    }
-    await sleep(POLL_INTERVAL_MS);
-    op = await ai.operations.get({ operation: op });
-  }
-  if (op.error) {
-    throw new Error(`Upload operation failed: ${JSON.stringify(op.error)}`);
-  }
-}
 
 /**
  * POST /api/corpus/provision — create a Gemini File Search store and index
@@ -81,17 +36,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "bad_origin" }, { status: 403 });
   }
 
-  const apiKey = resolveGeminiApiKey();
-  if (!apiKey) {
-    return NextResponse.json(
-      {
-        error:
-          "No Gemini API key found. Set GEMINI_API_KEY in .env.local (dev) or your host's environment (prod) first.",
-      },
-      { status: 400 },
-    );
-  }
-
   const contentDir = resolve(process.cwd(), config.rag.contentDir);
 
   // The pasted "your story" from onboarding (not yet persisted to config).
@@ -101,7 +45,19 @@ export async function POST(req: Request) {
   // ── Local backend: write the seed to the corpus store, rebuild the embeddings
   //    index, and return. Persists to Vercel Blob in prod (updatable with NO
   //    redeploy) or the content dir in dev — never the File Search store.
+  //    Embeddings run through OpenRouter, so this branch needs an OpenRouter key
+  //    (the same one that powers chat) — NOT a Gemini key.
   if (config.rag.backend === "local") {
+    if (!hasOpenRouter()) {
+      return NextResponse.json(
+        {
+          error: "no_key",
+          message:
+            "Local embeddings need an OpenRouter API key. Set OPENROUTER_API_KEY in .env.local (dev) or your host's environment (prod) first.",
+        },
+        { status: 400 },
+      );
+    }
     if (!canWriteVectors()) {
       return NextResponse.json(
         {
@@ -133,8 +89,21 @@ export async function POST(req: Request) {
     }
   }
 
-  // ── File Search backend: stage the seed (content/ in dev, tmp in prod), then
-  //    upload everything to the managed store.
+  // ── File Search backend: the managed store is a Gemini feature, so THIS branch
+  //    (unlike local) needs a Gemini key.
+  const apiKey = resolveGeminiApiKey();
+  if (!apiKey) {
+    return NextResponse.json(
+      {
+        error:
+          "No Gemini API key found. File Search is a Gemini feature — set GEMINI_API_KEY in .env.local (dev) or your host's environment (prod), or switch the retrieval backend to Local vectors.",
+      },
+      { status: 400 },
+    );
+  }
+
+  // Stage the seed (content/ in dev, tmp in prod), then upload everything to the
+  // managed store.
   const extraFiles: string[] = [];
   if (seed) {
     try {
@@ -151,11 +120,11 @@ export async function POST(req: Request) {
     }
   }
 
-  const files = [...walk(contentDir), ...extraFiles];
+  const files = [...walkCorpus(contentDir), ...extraFiles];
   if (files.length === 0) {
     return NextResponse.json(
       {
-        error: `No corpus files found in "${config.rag.contentDir}". Add .md / .mdx / .txt / .pdf files there, then try again.`,
+        error: `No corpus files found in "${config.rag.contentDir}". Add documents (.md / .txt / .pdf / .docx / images …) there, then try again.`,
       },
       { status: 400 },
     );
@@ -166,32 +135,22 @@ export async function POST(req: Request) {
 
     // Reuse an already-provisioned store (mirrors scripts/provision-store.ts) so
     // re-running — a double-click, a retry, a re-opened wizard — re-indexes into
-    // the existing store instead of leaking a fresh, orphaned, billable one.
-    const existing = config.rag.storeName.trim();
-    let storeName = existing;
-    const reused = existing.length > 0;
+    // the existing store instead of leaking a fresh, orphaned, billable one. A
+    // fresh store is created with a multimodal embedding model (images ground).
+    const { storeName, created } = await getOrCreateStore(
+      ai,
+      `${config.site.name}-corpus`,
+      config.rag.storeName,
+    );
     if (!storeName) {
-      const displayName = `${config.site.name}-corpus`;
-      const store = await ai.fileSearchStores.create({ config: { displayName } });
-      storeName = store.name ?? "";
-      if (!storeName) {
-        return NextResponse.json(
-          { error: "The File Search store was created but returned no name." },
-          { status: 502 },
-        );
-      }
+      return NextResponse.json(
+        { error: "The File Search store was created but returned no name." },
+        { status: 502 },
+      );
     }
+    const reused = !created;
 
-    let indexed = 0;
-    for (const file of files) {
-      const op = await ai.fileSearchStores.uploadToFileSearchStore({
-        fileSearchStoreName: storeName,
-        file,
-        config: { displayName: relative(process.cwd(), file), mimeType: mimeTypeForPath(file) },
-      });
-      await waitForOperation(ai, op);
-      indexed += 1;
-    }
+    const indexed = await uploadFilesToStore(ai, storeName, files);
 
     // Dev: persist so the store is wired up with no restart. Prod: read-only fs,
     // so return the name with a note to set the env var on the host.

@@ -14,6 +14,7 @@ import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { config } from "@/lib/config";
+import { EMBED_DIM } from "@/lib/rag/embeddings";
 
 export const VECTORS_FILENAME = ".vectors.json";
 /** Stable Blob key so reads + writes hit the same object. */
@@ -54,7 +55,19 @@ let cache: Cache | null = null;
 function parse(raw: string): VectorsFile | null {
   try {
     const d = JSON.parse(raw) as VectorsFile;
-    return d && Array.isArray(d.chunks) ? d : null;
+    if (!d || !Array.isArray(d.chunks)) return null;
+    // Dimension guard: an index built with a different embedding model (e.g. a
+    // committed 768-dim Gemini file after the OpenRouter swap) lives in a
+    // different vector space — cosine against it is meaningless and `dot()` would
+    // silently compare only the min-length prefix. Treat a mismatch as stale
+    // (→ retrieve() returns [] → persona-only) until a re-index rebuilds it.
+    if (typeof d.dim === "number" && d.dim !== EMBED_DIM) {
+      console.warn(
+        `[rag/vectors] index dim ${d.dim} ≠ expected ${EMBED_DIM} — stale (re-index needed); ignoring.`,
+      );
+      return null;
+    }
+    return d;
   } catch {
     return null;
   }

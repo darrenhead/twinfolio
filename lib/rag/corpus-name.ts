@@ -8,11 +8,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { basename, extname } from "node:path";
 
-/** Extensions the editor can read + write (text only — PDFs aren't UTF-8). */
-export const TEXT_EXT = new Set([".md", ".mdx", ".txt"]);
+import { CORPUS_EXTS, TEXT_EXTS } from "@/lib/rag/corpus-formats";
 
-/** Extensions that may be deleted (text + binary PDFs both removable). */
-export const DELETABLE_EXT = new Set([".md", ".mdx", ".txt", ".pdf"]);
+/** Extensions the editor can read + write (text only — binaries aren't UTF-8). */
+export const TEXT_EXT = new Set<string>(TEXT_EXTS);
+
+/** Extensions that may be opened/deleted — every accepted corpus format (text +
+ *  the File-Search-only rich formats: PDFs, Office docs, images). */
+export const DELETABLE_EXT = new Set<string>(CORPUS_EXTS);
 
 /**
  * Reduce a client-supplied name to a safe EXISTING filename, or null if it

@@ -3,10 +3,11 @@
  *
  * Run with: `npm run embed`
  *
- * Reads content/*.{md,mdx,txt}, chunks + embeds them with gemini-embedding-001,
- * and writes a single committable vectors file. That file is what the "local"
- * RAG backend searches at chat time (sub-1s, no database). Re-run whenever the
- * corpus changes, and commit content/.vectors.json so it ships with the deploy.
+ * Reads content/*.{md,mdx,txt}, chunks + embeds them via OpenRouter
+ * (openai/text-embedding-3-small), and writes a single committable vectors file.
+ * That file is what the "local" RAG backend searches at chat time (sub-1s, no
+ * database). Re-run whenever the corpus changes, and commit content/.vectors.json
+ * so it ships with the deploy.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -26,28 +27,31 @@ try {
 
 // Import after env is loaded so the config + key resolve correctly.
 const { buildLocalIndex } = await import("@/lib/rag/local-index");
-const { resolveGeminiApiKey } = await import("@/lib/rag/types");
+const { hasOpenRouter } = await import("@/lib/ai/openrouter");
+const { config } = await import("@/lib/config");
 
 // Build-safe: never fail a deploy build. Missing key / errors warn + exit 0
 // (the app falls back to the committed file or persona-only retrieval).
-if (!resolveGeminiApiKey()) {
+if (!hasOpenRouter()) {
   console.warn(
-    "\n[embed] No Gemini API key — skipping the local index build.\n" +
-      "  Set GEMINI_API_KEY (or GOOGLE_API_KEY / GOOGLE_GENERATIVE_AI_API_KEY) to enable it.\n",
+    "\n[embed] No OpenRouter API key — skipping the local index build.\n" +
+      "  Set OPENROUTER_API_KEY to enable it (the same key powers chat).\n",
   );
   process.exit(0);
 }
 
 try {
   const r = await buildLocalIndex();
-  const where = r.where === "blob" ? "Vercel Blob" : "content/.vectors.json";
+  const fsPath = `${config.rag.contentDir}/.vectors.json`;
+  const where = r.where === "blob" ? "Vercel Blob" : fsPath;
+  const imgNote = r.imageCount > 0 ? ` (incl. ${r.imageCount} image${r.imageCount === 1 ? "" : "s"})` : "";
   console.log(
     `[embed] Embedded ${r.chunkCount} chunk${r.chunkCount === 1 ? "" : "s"} from ${r.fileCount} file${
       r.fileCount === 1 ? "" : "s"
-    } → ${where} (${(r.bytes / 1024).toFixed(0)} KB)`,
+    }${imgNote} → ${where} (${(r.bytes / 1024).toFixed(0)} KB)`,
   );
   if (r.where === "fs") {
-    console.log("[embed] Commit content/.vectors.json so it ships with your deploy.");
+    console.log(`[embed] Commit ${fsPath} so it ships with your deploy.`);
   }
 } catch (err) {
   console.warn(

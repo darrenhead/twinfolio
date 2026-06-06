@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { fieldControlClass } from "@/components/onboarding/fields";
+import { isImageExt } from "@/lib/rag/corpus-formats";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -21,7 +22,8 @@ type Props = {
   /** Existing filename, or "" when creating. */
   name: string;
   initialText: string;
-  /** "binary" = a PDF (indexed via File Search, not text-editable here). */
+  /** "binary" = a rich file — PDF, Office doc, or image (indexed via File Search,
+   *  not text-editable here). */
   mode: "text" | "binary";
   canWrite: boolean;
   hasGemini: boolean;
@@ -176,10 +178,14 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
       {mode === "binary" ? (
         <div className="bg-muted/20 flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-border px-6 py-16 text-center">
           <FileText className="text-muted-foreground/60 size-8" aria-hidden />
-          <p className="text-foreground mt-3 text-sm font-medium">This is a PDF</p>
+          <p className="text-foreground mt-3 text-sm font-medium">
+            {isImageExt(name) ? "This is an image" : "This is a binary document"}
+          </p>
           <p className="text-muted-foreground mt-1 max-w-md text-sm">
-            PDFs are indexed via Gemini File Search but can&rsquo;t be previewed or edited as text
-            here. Delete and re-upload to replace it.
+            {isImageExt(name)
+              ? "Images are indexed via Gemini File Search (multimodal) but can’t be previewed or edited here."
+              : "This file is indexed via Gemini File Search but can’t be previewed or edited as text here."}{" "}
+            Delete and re-upload to replace it.
           </p>
         </div>
       ) : (

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { config } from "@/lib/config";
 import { canWriteEnv } from "@/lib/keys/env-file";
+import { uploadAccept } from "@/lib/rag/corpus-formats";
 import { listCorpus, canWriteCorpus } from "@/lib/rag/corpus-store";
 import { CorpusTable } from "@/components/admin/corpus-table";
 
@@ -17,16 +18,16 @@ export default async function KnowledgeDocumentsPage() {
   const files = await listCorpus();
   const canWrite = canWriteCorpus();
   const backend = config.rag.backend;
-  // PDFs only ground answers under File Search, and only upload to the dev
-  // filesystem (the Blob path skips them). Advertise PDF uploads only where
-  // they actually work, so we never promise indexing that won't happen.
-  const allowPdf = backend === "filesearch" && canWriteEnv();
+  // The picker offers every format we can store; index status (badges + toast)
+  // tells the user honestly what actually grounds. See uploadAccept.
+  const upload = uploadAccept(canWriteEnv());
 
   return (
     <section className="space-y-3">
-      <CorpusTable files={files} canWrite={canWrite} backend={backend} allowPdf={allowPdf} showAdd={false} />
+      <CorpusTable files={files} canWrite={canWrite} backend={backend} upload={upload} showAdd={false} />
       <p className="text-muted-foreground/80 px-1 text-xs">
-        Changed your data?{" "}
+        Uploads and edits re-index automatically. Bulk-changed files outside the
+        Studio?{" "}
         <Link
           href="/admin/settings/keys"
           className="text-foreground inline-flex items-center gap-1 underline-offset-2 hover:underline"
@@ -34,7 +35,7 @@ export default async function KnowledgeDocumentsPage() {
           Re-index in Settings
           <ArrowRight className="size-3" aria-hidden />
         </Link>{" "}
-        to refresh your twin&rsquo;s memory. (The editor can also re-index for you on save.)
+        to refresh your twin&rsquo;s memory.
       </p>
     </section>
   );

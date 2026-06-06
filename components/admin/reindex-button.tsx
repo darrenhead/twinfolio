@@ -9,11 +9,19 @@ import { Button } from "@/components/ui/button";
 
 /**
  * Rebuilds the retrieval index from the current corpus — builds content/.vectors
- * for the local backend, or (re)populates the Gemini File Search store. Needs a
- * Gemini key (embeddings + File Search are Gemini features), so it's disabled
- * without one.
+ * for the local backend (OpenRouter embeddings), or (re)populates the Gemini File
+ * Search store. The required key differs by backend, so the caller passes
+ * `canIndex` (key present?) + a `missingKeyHint` for the disabled state.
  */
-export function ReindexButton({ provisioned, hasGemini }: { provisioned: boolean; hasGemini: boolean }) {
+export function ReindexButton({
+  provisioned,
+  canIndex,
+  missingKeyHint,
+}: {
+  provisioned: boolean;
+  canIndex: boolean;
+  missingKeyHint: string;
+}) {
   const router = useRouter();
   const [busy, setBusy] = React.useState(false);
 
@@ -43,12 +51,8 @@ export function ReindexButton({ provisioned, hasGemini }: { provisioned: boolean
     }
   }, [router]);
 
-  if (!hasGemini) {
-    return (
-      <p className="text-muted-foreground text-xs">
-        Add a Gemini key (in Connections above) to build the retrieval index.
-      </p>
-    );
+  if (!canIndex) {
+    return <p className="text-muted-foreground text-xs">{missingKeyHint}</p>;
   }
 
   return (

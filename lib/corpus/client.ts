@@ -22,14 +22,40 @@ export async function uploadCorpusFiles(
   try {
     const res = await fetch(url, { method: "POST", body: form });
     const data = (await res.json().catch(() => null)) as
-      | { count?: number; skipped?: string[]; message?: string; error?: string }
+      | {
+          count?: number;
+          skipped?: string[];
+          indexed?: boolean;
+          unindexable?: string[];
+          unindexableNote?: string;
+          message?: string;
+          error?: string;
+        }
       | null;
     if (!res.ok) {
       toast.error(data?.message ?? data?.error ?? "Couldn't add those files.");
       return false;
     }
-    toast.success(`Added ${data?.count ?? 0} file${data?.count === 1 ? "" : "s"}.`, {
-      description: data?.skipped?.length ? `Skipped ${data.skipped.length} unsupported.` : undefined,
+    const count = data?.count ?? 0;
+    const added = `Added ${count} file${count === 1 ? "" : "s"}.`;
+    const unindexable = data?.unindexable ?? [];
+    if (unindexable.length > 0) {
+      // Saved, but some files won't ground on the current backend — say so honestly
+      // and offer a one-click trip to switch backends (never a forced key dialog).
+      toast.warning(`${added} ${unindexable.length} not indexed here.`, {
+        description: data?.unindexableNote,
+        action: {
+          label: "Open Settings",
+          onClick: () => window.location.assign("/admin/settings/keys"),
+        },
+      });
+      return true;
+    }
+    const skippedNote = data?.skipped?.length ? `Skipped ${data.skipped.length} unsupported.` : undefined;
+    toast.success(added, {
+      description: data?.indexed
+        ? ["Re-indexed into your twin's memory.", skippedNote].filter(Boolean).join(" ")
+        : skippedNote,
     });
     return true;
   } catch {
