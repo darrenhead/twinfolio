@@ -179,28 +179,38 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
     // ── Pre-connect splash ─────────────────────────────────────────────────────
     if (idle) {
       return (
-        <div className="flex flex-1 flex-col items-center justify-center gap-8 px-6 text-center">
-          <VoiceOrb state="closed" />
-          <div className="max-w-md space-y-2">
-            <h2 className="text-xl font-semibold tracking-tight">Talk it through with {twinName}</h2>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              {`A real voice conversation — ${twinName} asks about your work and listens. Answer out loud, and it becomes your twin’s memory. Your mic is needed; nothing is recorded beyond the transcript you’ll see.`}
-            </p>
-          </div>
-          <div className="flex flex-col items-center gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-muted-foreground text-xs">Language</span>
+        <div className="flex flex-1 flex-col px-6 text-center">
+          {/* Main: orb + pitch + start, vertically centered in the space. */}
+          <div className="flex flex-1 flex-col items-center justify-center gap-6">
+            <VoiceOrb state="closed" />
+            <div className="max-w-sm space-y-2">
+              <h2 className="text-2xl font-semibold tracking-tight">
+                Talk it through with {twinName}
+              </h2>
+              <p className="text-muted-foreground text-[15px] leading-relaxed text-balance">
+                Answer out loud and your words become your twin&rsquo;s memory — just your mic, and
+                only the transcript is kept.
+              </p>
+            </div>
+            <div className="flex flex-col items-center gap-3">
+              <Button
+                type="button"
+                onClick={start}
+                className="h-14 rounded-full px-9 text-base shadow-md transition-shadow hover:shadow-lg"
+              >
+                <Mic className="size-5" aria-hidden />
+                Start voice interview
+              </Button>
               <LanguageSelect
                 value={language}
                 onValueChange={setLanguage}
                 size="sm"
-                triggerClassName="w-auto min-w-[8.5rem]"
+                triggerClassName="text-muted-foreground hover:text-foreground h-8 w-auto min-w-[7rem] border-0 bg-transparent shadow-none"
               />
             </div>
-            <Button type="button" size="lg" onClick={start}>
-              <Mic className="size-4" aria-hidden />
-              Start voice interview
-            </Button>
+          </div>
+          {/* Footer: the quiet escape hatch, set well apart from the primary CTA. */}
+          <div className="shrink-0 pb-[max(2rem,env(safe-area-inset-bottom))]">
             <button
               type="button"
               onClick={onExit}

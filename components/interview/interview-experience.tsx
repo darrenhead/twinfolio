@@ -2,10 +2,11 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeft, Mic, MessageSquareText, PhoneOff, Sparkles, X } from "lucide-react";
+import { ArrowLeft, Mic, MessageSquareText, PhoneOff, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/site/theme-toggle";
 import { VoicePanel } from "@/components/interview/voice-panel";
 import { TextPanel } from "@/components/interview/text-panel";
 import { CostSummary } from "@/components/interview/cost-summary";
@@ -84,7 +85,9 @@ export function InterviewExperience({
 
   const leave = React.useCallback(() => {
     if (variant === "embedded" && onClose) onClose();
-    else if (typeof window !== "undefined") window.location.assign("/");
+    // Standalone: the interview is launched from /admin, so close returns there
+    // (not the public home page).
+    else if (typeof window !== "undefined") window.location.assign("/admin");
   }, [variant, onClose]);
 
   // Voice carries its own "End & review" beside the mic; only text leans on the
@@ -108,7 +111,6 @@ export function InterviewExperience({
     <>
       {phase.kind === "choose" ? (
         <ModeChooser
-          name={name}
           voiceAvailable={voiceAvailable}
           voiceEnabled={voiceEnabled}
           hasGemini={hasGemini}
@@ -179,7 +181,10 @@ export function InterviewExperience({
               <ArrowLeft className="size-4" aria-hidden />
               Back to setup
             </button>
-            {endButton}
+            <div className="flex items-center gap-2">
+              {endButton}
+              <ThemeToggle />
+            </div>
           </div>
         </header>
         <main className="flex min-h-0 flex-1 flex-col">{body}</main>
@@ -190,16 +195,13 @@ export function InterviewExperience({
   // ── Standalone: title + close, with End & review when active. ────────────────
   return (
     <div className="bg-background flex h-dvh flex-col">
-      <header className="border-border flex h-14 shrink-0 items-center justify-between border-b px-4">
-        <div className="flex items-center gap-2 text-sm font-medium">
-          <Sparkles className="text-primary size-4" aria-hidden />
-          Interview
-          <span className="text-muted-foreground font-normal">· with {name}</span>
-        </div>
+      <header className="flex h-14 shrink-0 items-center justify-between px-4">
+        <div className="text-sm font-medium">Interview</div>
         <div className="flex items-center gap-2">
           {endButton}
+          <ThemeToggle />
           <Link
-            href="/"
+            href="/admin"
             className="text-muted-foreground hover:bg-muted hover:text-foreground flex size-9 items-center justify-center rounded-full transition-colors"
             aria-label="Close interview"
           >
@@ -213,7 +215,6 @@ export function InterviewExperience({
 }
 
 function ModeChooser({
-  name,
   voiceAvailable,
   voiceEnabled,
   hasGemini,
@@ -221,7 +222,6 @@ function ModeChooser({
   projectScope,
   onPick,
 }: {
-  name: string;
   voiceAvailable: boolean;
   voiceEnabled: boolean;
   hasGemini: boolean;
@@ -244,14 +244,12 @@ function ModeChooser({
           </p>
         ) : null}
         <h1 className="text-2xl font-semibold tracking-tight">
-          {projectScope
-            ? `Let ${name} interview you about ${projectScope.name}`
-            : `Let ${name} interview you`}
+          {projectScope ? `Tell your twin about ${projectScope.name}` : "Tell your twin your story"}
         </h1>
         <p className="text-muted-foreground text-sm leading-relaxed">
           {projectScope
-            ? `Answer a few questions about ${projectScope.name} — the problem, how you built it, the outcome — and your answers are distilled into the project’s notes. Choose how you’d like to talk.`
-            : "The fastest way to fill your twin’s memory: answer a few questions about your work, and your answers are distilled into corpus notes. Choose how you’d like to talk."}
+            ? `A few quick questions about ${projectScope.name} — the problem, how you built it, how it went. Your answers become notes your twin can draw on when visitors ask about it. Talk it through, or type — whichever's easier.`
+            : "Your twin answers as you, so it helps to know your story. Walk through a few questions and your answers become notes it can recall when visitors chat. Talk it through out loud, or type at your own pace."}
         </p>
       </div>
 
@@ -263,13 +261,15 @@ function ModeChooser({
           description="A realtime spoken conversation with Gemini Live. Just talk — it asks and listens."
           disabled={!voiceAvailable}
           reason={voiceReason}
+          reasonHref={voiceEnabled && !hasGemini ? "/admin/settings/keys" : undefined}
           onClick={() => onPick("voice")}
         />
         <ModeCard
           icon={<MessageSquareText className="size-5" aria-hidden />}
           title="Text"
           description="Type your answers at your own pace. Works anywhere — no mic needed."
-          reason={hasOpenRouter ? null : "Demo mode — connect OpenRouter for a real interview."}
+          reason={hasOpenRouter ? null : "Connect OpenRouter for a real interview"}
+          reasonHref={hasOpenRouter ? undefined : "/admin/settings/keys"}
           onClick={() => onPick("text")}
         />
       </div>
@@ -284,6 +284,7 @@ function ModeCard({
   description,
   disabled = false,
   reason,
+  reasonHref,
   onClick,
 }: {
   icon: React.ReactNode;
@@ -292,41 +293,57 @@ function ModeCard({
   description: string;
   disabled?: boolean;
   reason?: string | null;
+  /** When set, the reason renders as a link (e.g. "add a key here") instead of
+   *  plain text — it lives OUTSIDE the (possibly disabled) card button. */
+  reasonHref?: string;
   onClick: () => void;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className={cn(
-        "group border-border flex flex-col gap-3 rounded-xl border p-5 text-left transition-all",
-        "focus-visible:ring-ring/40 outline-none focus-visible:ring-3",
-        disabled
-          ? "cursor-not-allowed opacity-60"
-          : "hover:border-primary/50 hover:bg-primary/[0.03] hover:shadow-sm",
-      )}
-    >
-      <div className="flex items-center justify-between">
-        <span
-          className={cn(
-            "bg-primary/10 text-primary flex size-10 items-center justify-center rounded-lg",
-            !disabled && "group-hover:bg-primary/15",
-          )}
-        >
-          {icon}
-        </span>
-        {badge ? (
-          <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-[11px] font-medium">
-            {badge}
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        onClick={onClick}
+        disabled={disabled}
+        className={cn(
+          "group border-border flex flex-1 flex-col gap-3 rounded-xl border p-5 text-left transition-all",
+          "focus-visible:ring-ring/40 outline-none focus-visible:ring-3",
+          disabled
+            ? "cursor-not-allowed opacity-60"
+            : "hover:border-primary/50 hover:bg-primary/[0.03] hover:shadow-sm",
+        )}
+      >
+        <div className="flex items-center justify-between">
+          <span
+            className={cn(
+              "bg-primary/10 text-primary flex size-10 items-center justify-center rounded-lg",
+              !disabled && "group-hover:bg-primary/15",
+            )}
+          >
+            {icon}
           </span>
-        ) : null}
-      </div>
-      <div className="space-y-1">
-        <h3 className="font-semibold">{title}</h3>
-        <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
-      </div>
-      {reason ? <p className="text-muted-foreground/70 mt-auto text-xs">{reason}</p> : null}
-    </button>
+          {badge ? (
+            <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-[11px] font-medium">
+              {badge}
+            </span>
+          ) : null}
+        </div>
+        <div className="space-y-1">
+          <h3 className="font-semibold">{title}</h3>
+          <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
+        </div>
+      </button>
+      {reason ? (
+        reasonHref ? (
+          <Link
+            href={reasonHref}
+            className="text-primary/90 hover:text-primary px-1 text-xs underline-offset-2 hover:underline"
+          >
+            {reason} →
+          </Link>
+        ) : (
+          <p className="text-muted-foreground/70 px-1 text-xs">{reason}</p>
+        )
+      ) : null}
+    </div>
   );
 }
