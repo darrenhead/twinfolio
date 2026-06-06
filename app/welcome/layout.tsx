@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
+import { getTranslations } from "next-intl/server";
 import { Lock } from "lucide-react";
 
 import {
@@ -24,6 +25,7 @@ export default async function WelcomeLayout({
 }) {
   const cookieStore = await cookies();
   const unlocked = isAdminCookie(cookieStore.get(ADMIN_COOKIE_NAME)?.value);
+  const t = await getTranslations("adminChrome");
 
   if (!unlocked) {
     return (
@@ -31,7 +33,7 @@ export default async function WelcomeLayout({
         <div className="bg-muted flex h-14 w-14 items-center justify-center rounded-full">
           <Lock className="text-muted-foreground h-6 w-6" />
         </div>
-        <h1 className="text-xl font-semibold">Onboarding is locked</h1>
+        <h1 className="text-xl font-semibold">{t("welcomeGate.title")}</h1>
         <p className="text-muted-foreground text-sm leading-relaxed">
           {adminGateMessage}
         </p>
@@ -39,7 +41,7 @@ export default async function WelcomeLayout({
           href="/"
           className="text-primary mt-2 text-sm font-medium underline-offset-4 hover:underline"
         >
-          ← Back to site
+          {t("welcomeGate.backToSite")}
         </Link>
       </div>
     );

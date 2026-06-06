@@ -51,7 +51,7 @@ export function A11yPanel() {
       toast.info(t("toastAlreadyAA"));
       return;
     }
-    dispatch({ type: "set-payload", payload: fixed, presetName: "Custom (AA-fixed)" });
+    dispatch({ type: "set-payload", payload: fixed, presetName: t("presetCustomAaFixed") });
     toast.success(t("toastFixedToAA", { count: changes.length }), {
       description: t("toastFixedToAADescription"),
     });

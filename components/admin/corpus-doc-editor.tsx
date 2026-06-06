@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -37,6 +38,7 @@ type Props = {
  */
 export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, hasGemini }: Props) {
   const router = useRouter();
+  const t = useTranslations("adminKnowledge");
   const readOnly = !canWrite;
 
   const [filename, setFilename] = React.useState(creating ? "" : name);
@@ -49,7 +51,7 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
   const save = React.useCallback(async () => {
     const payloadName = creating ? filename.trim() : name;
     if (creating && !payloadName) {
-      toast.error("Give the note a name (e.g. notes.md).");
+      toast.error(t("docEditor.toast.nameRequired"));
       return;
     }
     setSaving(true);
@@ -63,7 +65,7 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
         | { name?: string; message?: string; error?: string }
         | null;
       if (!res.ok) {
-        toast.error(data?.message ?? data?.error ?? "Couldn't save.");
+        toast.error(data?.message ?? data?.error ?? t("docEditor.toast.saveFailed"));
         return;
       }
       const savedName = data?.name ?? payloadName;
@@ -77,17 +79,17 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
             body: JSON.stringify({}),
           });
           reindexed = r.ok;
-          if (!r.ok) toast.warning("Saved, but re-indexing failed — try again from Settings.");
+          if (!r.ok) toast.warning(t("docEditor.toast.reindexFailed"));
         } catch {
-          toast.warning("Saved, but re-indexing failed — try again from Settings.");
+          toast.warning(t("docEditor.toast.reindexFailed"));
         }
       }
 
-      toast.success(creating ? `Created ${savedName}` : `Saved ${savedName}`, {
+      toast.success(creating ? t("docEditor.toast.created", { name: savedName }) : t("docEditor.toast.saved", { name: savedName }), {
         description: reindexed
-          ? "Re-indexed into your twin's memory."
+          ? t("docEditor.toast.reindexedDescription")
           : hasGemini
-            ? "Re-index in Settings to update your twin's memory."
+            ? t("docEditor.toast.reindexHintDescription")
             : undefined,
       });
 
@@ -98,11 +100,11 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
         router.refresh();
       }
     } catch {
-      toast.error("Network error — couldn't save.");
+      toast.error(t("docEditor.toast.saveNetworkError"));
     } finally {
       setSaving(false);
     }
-  }, [creating, filename, name, text, reindex, hasGemini, router]);
+  }, [creating, filename, name, text, reindex, hasGemini, router, t]);
 
   const remove = React.useCallback(async () => {
     setDeleting(true);
@@ -114,20 +116,20 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
       });
       const data = (await res.json().catch(() => null)) as { message?: string; error?: string } | null;
       if (!res.ok) {
-        toast.error(data?.message ?? data?.error ?? "Couldn't delete.");
+        toast.error(data?.message ?? data?.error ?? t("docEditor.toast.deleteFailed"));
         return;
       }
-      toast.success(`Removed ${name}`);
+      toast.success(t("docEditor.toast.removed", { name }));
       router.push("/admin/knowledge");
       router.refresh(); // drop the deleted row from the cached list/map
     } catch {
-      toast.error("Network error — couldn't delete.");
+      toast.error(t("docEditor.toast.deleteNetworkError"));
     } finally {
       setDeleting(false);
     }
-  }, [name, router]);
+  }, [name, router, t]);
 
-  const title = creating ? "New note" : name;
+  const title = creating ? t("docEditor.newNoteTitle") : name;
 
   return (
     <div className="flex flex-1 flex-col gap-4">
@@ -136,7 +138,7 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
         <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/admin/knowledge"
-            aria-label="Back to Knowledge"
+            aria-label={t("docEditor.backToKnowledge")}
             className="text-muted-foreground hover:text-foreground hover:bg-accent inline-flex size-8 shrink-0 items-center justify-center rounded-md transition-colors"
           >
             <ArrowLeft className="size-4" aria-hidden />
@@ -150,7 +152,7 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
               type="button"
               variant={confirmDelete ? "destructive" : "outline"}
               size="sm"
-              aria-label={confirmDelete ? `Confirm delete ${name} — permanent` : `Delete ${name}`}
+              aria-label={confirmDelete ? t("docEditor.confirmDeleteAria", { name }) : t("docEditor.deleteAria", { name })}
               onClick={() => {
                 if (confirmDelete) void remove();
                 else {
@@ -165,10 +167,10 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
               ) : (
                 <Trash2 className="size-4" aria-hidden />
               )}
-              {confirmDelete ? "Confirm delete" : "Delete"}
+              {confirmDelete ? t("docEditor.confirmDelete") : t("docEditor.delete")}
             </Button>
             <span className="sr-only" role="status" aria-live="polite">
-              {confirmDelete ? "Press confirm delete again to permanently remove this document." : ""}
+              {confirmDelete ? t("docEditor.confirmDeleteStatus") : ""}
             </span>
           </>
         ) : null}
@@ -179,20 +181,20 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
         <div className="bg-muted/20 flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-border px-6 py-16 text-center">
           <FileText className="text-muted-foreground/60 size-8" aria-hidden />
           <p className="text-foreground mt-3 text-sm font-medium">
-            {isImageExt(name) ? "This is an image" : "This is a binary document"}
+            {isImageExt(name) ? t("docEditor.binary.imageTitle") : t("docEditor.binary.binaryTitle")}
           </p>
           <p className="text-muted-foreground mt-1 max-w-md text-sm">
             {isImageExt(name)
-              ? "Images are indexed via Gemini File Search (multimodal) but can’t be previewed or edited here."
-              : "This file is indexed via Gemini File Search but can’t be previewed or edited as text here."}{" "}
-            Delete and re-upload to replace it.
+              ? t("docEditor.binary.imageBody")
+              : t("docEditor.binary.binaryBody")}{" "}
+            {t("docEditor.binary.replaceHint")}
           </p>
         </div>
       ) : (
         <>
           {creating ? (
             <div className="space-y-1.5">
-              <Label htmlFor="doc-name">File name</Label>
+              <Label htmlFor="doc-name">{t("docEditor.fileNameLabel")}</Label>
               <Input
                 id="doc-name"
                 value={filename}
@@ -203,15 +205,15 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
                 className="max-w-sm font-mono text-sm"
               />
               <p className="text-muted-foreground/80 text-xs">
-                .md, .mdx, or .txt — defaults to .md if you omit the extension.
+                {t("docEditor.fileNameHint")}
               </p>
             </div>
           ) : null}
 
           <Tabs defaultValue="edit" className="flex flex-1 flex-col">
             <TabsList>
-              <TabsTrigger value="edit">{readOnly ? "Source" : "Edit"}</TabsTrigger>
-              <TabsTrigger value="preview">Preview</TabsTrigger>
+              <TabsTrigger value="edit">{readOnly ? t("docEditor.tabSource") : t("docEditor.tabEdit")}</TabsTrigger>
+              <TabsTrigger value="preview">{t("docEditor.tabPreview")}</TabsTrigger>
             </TabsList>
 
             <TabsContent value="edit" className="flex flex-1 flex-col">
@@ -220,8 +222,8 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
                 onChange={(e) => setText(e.target.value)}
                 readOnly={readOnly}
                 spellCheck={false}
-                aria-label={readOnly ? "Document source" : "Document content (markdown)"}
-                placeholder={"# Title\n\nWrite in markdown — facts, stories, projects, opinions…"}
+                aria-label={readOnly ? t("docEditor.textareaSourceAria") : t("docEditor.textareaContentAria")}
+                placeholder={t("docEditor.textareaPlaceholder")}
                 className={cn(
                   fieldControlClass,
                   "min-h-[50vh] flex-1 resize-none px-3.5 py-2.5 font-mono text-[13px] leading-relaxed",
@@ -235,7 +237,7 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
                 {text.trim() ? (
                   <DocMarkdown text={text} />
                 ) : (
-                  <p className="text-muted-foreground text-sm">Nothing to preview yet.</p>
+                  <p className="text-muted-foreground text-sm">{t("docEditor.nothingToPreview")}</p>
                 )}
               </div>
             </TabsContent>
@@ -251,13 +253,13 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
               checked={reindex && hasGemini}
               onCheckedChange={setReindex}
               disabled={!hasGemini}
-              aria-label="Re-index after saving"
+              aria-label={t("docEditor.reindexAfterSaving")}
             />
-            {hasGemini ? "Re-index after saving" : "Add a Gemini key to re-index"}
+            {hasGemini ? t("docEditor.reindexAfterSaving") : t("docEditor.reindexNeedsKey")}
           </label>
           <Button type="button" onClick={() => void save()} disabled={saving}>
             {saving ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Save className="size-4" aria-hidden />}
-            {creating ? "Create note" : "Save"}
+            {creating ? t("docEditor.createNote") : t("docEditor.save")}
           </Button>
         </div>
       ) : null}

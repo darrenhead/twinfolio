@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Database, Loader2 } from "lucide-react";
 
@@ -23,6 +24,7 @@ export function ReindexButton({
   missingKeyHint: string;
 }) {
   const router = useRouter();
+  const t = useTranslations("adminKnowledge");
   const [busy, setBusy] = React.useState(false);
 
   const reindex = React.useCallback(async () => {
@@ -37,19 +39,19 @@ export function ReindexButton({
         | { indexed?: number; reused?: boolean; message?: string; error?: string }
         | null;
       if (!res.ok) {
-        toast.error(data?.message ?? data?.error ?? "Couldn't index.");
+        toast.error(data?.message ?? data?.error ?? t("reindex.toast.indexFailed"));
         return;
       }
-      toast.success(data?.reused ? "Re-indexed your corpus" : "Built a fresh index", {
-        description: data?.indexed != null ? `${data.indexed} item${data.indexed === 1 ? "" : "s"}.` : undefined,
+      toast.success(data?.reused ? t("reindex.toast.reindexed") : t("reindex.toast.freshIndex"), {
+        description: data?.indexed != null ? t("reindex.toast.itemCount", { count: data.indexed }) : undefined,
       });
       router.refresh();
     } catch {
-      toast.error("Network error — couldn't index.");
+      toast.error(t("reindex.toast.networkError"));
     } finally {
       setBusy(false);
     }
-  }, [router]);
+  }, [router, t]);
 
   if (!canIndex) {
     return <p className="text-muted-foreground text-xs">{missingKeyHint}</p>;
@@ -59,10 +61,10 @@ export function ReindexButton({
     <div className="flex flex-wrap items-center gap-3">
       <Button type="button" size="sm" onClick={() => void reindex()} disabled={busy}>
         {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Database className="size-4" aria-hidden />}
-        {busy ? "Indexing…" : provisioned ? "Re-index" : "Index now"}
+        {busy ? t("reindex.indexing") : provisioned ? t("reindex.reindex") : t("reindex.indexNow")}
       </Button>
       <p className="text-muted-foreground text-xs">
-        {provisioned ? "Rebuilds the index from your current corpus." : "Builds the index for the first time."}
+        {provisioned ? t("reindex.rebuildHint") : t("reindex.firstTimeHint")}
       </p>
     </div>
   );

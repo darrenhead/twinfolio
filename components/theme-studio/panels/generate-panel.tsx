@@ -82,10 +82,10 @@ export function GeneratePanel({ hasOpenRouter = true }: { hasOpenRouter?: boolea
     setNeedsKey(false);
 
     const presetName = input.imageDataUrl
-      ? "From screenshot"
+      ? t("presetFromScreenshot")
       : input.url
-        ? `From ${input.url.replace(/^https?:\/\//, "").slice(0, 32)}`
-        : `Vibe: ${input.vibe}`;
+        ? t("presetFromUrl", { host: input.url.replace(/^https?:\/\//, "").slice(0, 32) })
+        : t("presetFromVibe", { vibe: input.vibe ?? "" });
 
     const reqBody = input.imageDataUrl
       ? { mode: "image", image: input.imageDataUrl, vibe: input.vibe || undefined }

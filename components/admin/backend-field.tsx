@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Check, CircleSlash, HardDrive, Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { useConfigEditor } from "@/app/admin/_lib";
 import { Button } from "@/components/ui/button";
@@ -36,22 +37,10 @@ function BackendIcon({ id, className }: { id: Backend; className?: string }) {
   return <Icon className={cn("text-muted-foreground size-4 shrink-0", className)} aria-hidden />;
 }
 
-const BACKENDS: { id: Backend; label: string; hint: string }[] = [
-  {
-    id: "local",
-    label: "Local vectors (fast)",
-    hint: "Sub-1s · embeddings in content/.vectors.json · no database. Best for a portfolio-sized corpus.",
-  },
-  {
-    id: "filesearch",
-    label: "Gemini File Search (managed)",
-    hint: "Zero-infra · handles PDFs + large corpora · slower (runs an LLM generation per lookup).",
-  },
-  {
-    id: "none",
-    label: "Off (persona only)",
-    hint: "No retrieval — the twin answers from its persona alone.",
-  },
+const BACKENDS: { id: Backend; key: string }[] = [
+  { id: "local", key: "local" },
+  { id: "filesearch", key: "filesearch" },
+  { id: "none", key: "none" },
 ];
 
 /**
@@ -61,18 +50,20 @@ const BACKENDS: { id: Backend; label: string; hint: string }[] = [
  */
 export function BackendField() {
   const { config, setConfig, state, save } = useConfigEditor();
+  const t = useTranslations("adminSettings");
   const [dirty, setDirty] = React.useState(false);
 
   if (!config) {
-    return <p className="text-muted-foreground text-sm">Loading…</p>;
+    return <p className="text-muted-foreground text-sm">{t("backend.loading")}</p>;
   }
 
   const current = config.rag.backend as Backend;
-  const hint = BACKENDS.find((b) => b.id === current)?.hint;
+  const currentBackend = BACKENDS.find((b) => b.id === current);
+  const hint = currentBackend ? t(`backend.hints.${currentBackend.key}`) : undefined;
 
   return (
     <div className="space-y-2">
-      <Label htmlFor="rag-backend">Retrieval backend</Label>
+      <Label htmlFor="rag-backend">{t("backend.label")}</Label>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <Select
           value={current}
@@ -91,7 +82,7 @@ export function BackendField() {
               <SelectItem key={b.id} value={b.id}>
                 <span className="flex items-center gap-2">
                   <BackendIcon id={b.id} />
-                  {b.label}
+                  {t(`backend.labels.${b.key}`)}
                 </span>
               </SelectItem>
             ))}
@@ -109,22 +100,22 @@ export function BackendField() {
           {state === "saving" ? (
             <>
               <Loader2 className="size-4 animate-spin" aria-hidden />
-              Saving
+              {t("backend.saving")}
             </>
           ) : state === "saved" && !dirty ? (
             <>
               <Check className="size-4" aria-hidden />
-              Saved
+              {t("backend.saved")}
             </>
           ) : (
-            "Save"
+            t("backend.save")
           )}
         </Button>
       </div>
       {hint ? <p className="text-muted-foreground/80 text-xs">{hint}</p> : null}
       {dirty ? (
         <p className="text-muted-foreground/70 text-[11px]">
-          Save, then Re-index below so the new backend has data.
+          {t("backend.saveThenReindex")}
         </p>
       ) : null}
     </div>

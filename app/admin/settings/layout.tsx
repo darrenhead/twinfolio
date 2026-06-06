@@ -2,14 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
-
-const TABS = [
-  { href: "/admin/settings", label: "Models" },
-  { href: "/admin/settings/usage", label: "Usage" },
-  { href: "/admin/settings/keys", label: "Keys & retrieval" },
-] as const;
 
 /**
  * Settings shell — one nav item ("Settings") fronting three tabs: Models (the
@@ -19,17 +14,24 @@ const TABS = [
  */
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const t = useTranslations("adminSettings");
+
+  const TABS = [
+    { href: "/admin/settings", label: t("tabs.models") },
+    { href: "/admin/settings/usage", label: t("tabs.usage") },
+    { href: "/admin/settings/keys", label: t("tabs.keysAndRetrieval") },
+  ] as const;
 
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("heading")}</h1>
         <p className="text-muted-foreground mt-1 text-sm">
-          The brain your twin runs on, your spend limits, and the keys + retrieval engine behind it.
+          {t("subheading")}
         </p>
       </header>
 
-      <nav className="border-border flex gap-1 border-b" aria-label="Settings sections">
+      <nav className="border-border flex gap-1 border-b" aria-label={t("sectionsNavLabel")}>
         {TABS.map((t) => {
           const active = pathname === t.href;
           return (

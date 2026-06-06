@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Link2, Loader2, Pencil, Plus, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,7 @@ import { uploadCorpusFiles, importCorpusUrl } from "@/lib/corpus/client";
  */
 export function CorpusAddMenu({ upload }: { upload: UploadAccept }) {
   const router = useRouter();
+  const t = useTranslations("adminKnowledge");
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const [busy, setBusy] = React.useState(false);
   const [showUrl, setShowUrl] = React.useState(false);
@@ -59,25 +61,25 @@ export function CorpusAddMenu({ upload }: { upload: UploadAccept }) {
             ) : (
               <Plus className="size-4" aria-hidden />
             )}
-            Add
+            {t("addMenu.add")}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">
           <DropdownMenuItem onSelect={() => setTimeout(() => fileInputRef.current?.click(), 0)}>
             <Upload className="size-4" aria-hidden />
-            Upload files
+            {t("addMenu.uploadFiles")}
             <span className="text-muted-foreground/70 ml-auto text-[11px]">
               {upload.hint}
             </span>
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => setShowUrl(true)}>
             <Link2 className="size-4" aria-hidden />
-            Import from URL
+            {t("addMenu.importFromUrl")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => router.push("/admin/knowledge/new")}>
             <Pencil className="size-4" aria-hidden />
-            Write a note
+            {t("addMenu.writeNote")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -106,11 +108,11 @@ export function CorpusAddMenu({ upload }: { upload: UploadAccept }) {
                   setUrl("");
                 }}
               >
-                Cancel
+                {t("addMenu.cancel")}
               </Button>
               <Button type="button" size="sm" onClick={() => void doImport()} disabled={busy || !url.trim()}>
                 {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-                Fetch &amp; save
+                {t("addMenu.fetchAndSave")}
               </Button>
             </div>
           </div>

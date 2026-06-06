@@ -100,7 +100,17 @@
     "chatActions": "Chat actions",
     "rename": "Rename",
     "delete": "Delete",
-    "toggleTheme": "Toggle theme"
+    "toggleTheme": "Toggle theme",
+    "brandMark": {
+      "openSidebar": "Open sidebar",
+      "home": "Home",
+      "portfolio": "Portfolio"
+    },
+    "themeToggle": {
+      "toggleTheme": "Toggle theme",
+      "darkMode": "Dark mode",
+      "lightMode": "Light mode"
+    }
   },
   "adminNav": {
     "dashboard": "Dashboard",
@@ -127,7 +137,13 @@
     "urlPlaceholder": "https://example.com/article",
     "back": "Back",
     "fetchAndSave": "Fetch & save",
-    "drawerDescription": "Quick actions to grow your twin"
+    "drawerDescription": "Quick actions to grow your twin",
+    "savingTo": "Saving to",
+    "backToSite": "Back to site",
+    "adminDashboardAria": "Admin dashboard",
+    "studioBrand": "Studio",
+    "adminBrand": "Admin",
+    "openSidebar": "Open sidebar"
   },
   "adminChrome": {
     "ownerMenu": "Owner menu",
@@ -152,7 +168,12 @@
     "setupIs": "is",
     "setupSuffix": "the password — no database required.",
     "backToSite": "← Back to site",
-    "usage": "Usage"
+    "usage": "Usage",
+    "welcomeGate": {
+      "title": "Onboarding is locked",
+      "backToSite": "← Back to site"
+    },
+    "setupTokenPlaceholder": "a long random string"
   },
   "home": {},
   "projects": {
@@ -191,7 +212,13 @@
       "minutesAgo": "{count}m ago",
       "hoursAgo": "{count}h ago",
       "daysAgo": "{count}d ago"
-    }
+    },
+    "statusLive": "Live",
+    "statusWip": "In progress",
+    "statusArchived": "Archived",
+    "heroVisitSite": "Visit site",
+    "heroCode": "Code",
+    "heroBuiltWith": "Built with"
   },
   "contact": {
     "heading": "Get in touch",
@@ -443,6 +470,140 @@
       "description": "The default language your twin speaks when it interviews you by voice. You can still switch it per session on the start screen.",
       "languageLabel": "Default language",
       "languageHelp": "Some languages (e.g. Japanese) are also written into the interviewer prompt — not just the speech engine — so the whole conversation stays in that language. Save below to apply."
+    },
+    "tabs": {
+      "models": "Models",
+      "usage": "Usage",
+      "keysAndRetrieval": "Keys & retrieval"
+    },
+    "heading": "Settings",
+    "subheading": "The brain your twin runs on, your spend limits, and the keys + retrieval engine behind it.",
+    "sectionsNavLabel": "Settings sections",
+    "keys": {
+      "connectionsTitle": "Connections",
+      "connectionsDescription": "The API keys your twin runs on.",
+      "retrievalTitle": "Retrieval",
+      "retrievalDescription": "How your twin recalls your knowledge at chat time.",
+      "indexed": "Indexed",
+      "notIndexed": "Not indexed",
+      "localVectorIndexTitle": "Local vector index",
+      "localVectorIndexDetail": "{chunks} chunks · {kb} KB · {source}{built}",
+      "builtSuffix": " · built {date}",
+      "localVectorIndexEmpty": "Add files under Knowledge, then index to build the vectors file.",
+      "missingOpenRouterKeyHint": "Add an OpenRouter key (in Connections above) to build the retrieval index.",
+      "imageCaptionNote": "Images index by AI caption here — an approximation. For true image embeddings, switch the backend above to File Search.",
+      "set": "Set",
+      "notProvisioned": "Not provisioned",
+      "fileSearchStoreTitle": "File Search store",
+      "fileSearchStoreEmpty": "Index below (or run provision-store) to create + populate the store.",
+      "missingGeminiKeyHint": "Add a Gemini key (in Connections above) to build the File Search store.",
+      "retrievalOff": "Retrieval is off — the twin answers from its persona only.",
+      "howKeysStoredLabel": "How keys are stored",
+      "howKeysStoredTooltip": "Saved to <code>.env.local</code> in dev (host env vars in production). Disconnect revokes a key. With no keys, the twin still runs — a demo reply plus persona-only answers.",
+      "openRouterKeyLabel": "OpenRouter API key",
+      "geminiKeyLabel": "Gemini API key",
+      "required": "Required",
+      "optional": "Optional",
+      "powers": "powers",
+      "capabilities": {
+        "chat": "Chat",
+        "interview": "Interview",
+        "memory": "Memory",
+        "fileSearch": "File Search",
+        "voiceInterview": "Voice interview"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Daily caps",
+      "dailyCapsDescription": "Reset every day. Set generously, then tighten if needed.",
+      "siteTokensPerDayLabel": "Site tokens / day",
+      "siteTokensPerDayHint": "Total tokens across all visitors.",
+      "siteTurnsPerDayLabel": "Site turns / day",
+      "siteTurnsPerDayHint": "Total chat messages site-wide.",
+      "perVisitorTurnsPerDayLabel": "Per-visitor turns / day",
+      "perVisitorTurnsPerDayHint": "Per-IP message budget.",
+      "perTurnEstimateTitle": "Per-turn estimate",
+      "perTurnEstimateDescription": "Used to pre-charge the token budget before a model replies.",
+      "simpleTurnLabel": "Simple turn (tokens)",
+      "complexTurnLabel": "Complex turn (tokens)",
+      "limitMessageTitle": "Limit message",
+      "limitMessageDescription": "Shown to visitors once a cap is reached.",
+      "spendTitle": "Spend (live from OpenRouter)",
+      "spendDescription": "Your real AI bill, straight from OpenRouter — the source of truth for money.",
+      "loadingSpend": "Loading spend…",
+      "spendLoadFailed": "Couldn’t load spend right now.",
+      "spendToday": "Today",
+      "spendWeek": "This week",
+      "spendMonth": "This month",
+      "spendTotal": "Total",
+      "noSpendLimit": "<strong>No spend limit set — your bill is uncapped.</strong> Set one to hard-cap it →",
+      "spendOfLimit": "{used} of {limit} limit",
+      "spendRemaining": "{remaining} remaining",
+      "openRouterActivity": "OpenRouter Activity",
+      "requestLogs": "Request logs",
+      "perModelBreakdownNote": "per-model breakdown & logs live on OpenRouter.",
+      "connectKeyForSpend": "Connect an OpenRouter key to see real spend.",
+      "inAppCounters": "In-app counters",
+      "limitsOff": "limits off",
+      "siteWideToday": "Site-wide today: {turns} of {turnsCap} turns · {tokens} of {tokensCap} tokens",
+      "perInstanceNote": "Approximate across instances in production — counted per serverless instance, so the real-money truth above is OpenRouter.",
+      "protectionTitle": "Protection",
+      "protectionDescription": "The master switch for every cap above. Disabling it removes your cost brakes.",
+      "capHitNote": "When a cap is hit, visitors see your friendly limit message instead of a real model call. Nothing is billed past the cap.",
+      "enforceUsageLimits": "Enforce usage limits",
+      "protectionOnHint": "On — caps protect your AI budget.",
+      "protectionOffHint": "Off — no in-app cap. Only your OpenRouter credit limit can stop a runaway bill.",
+      "turnOffProtectionConfirm": "Turn off usage protection?",
+      "turnOffProtectionBody": "Every visitor will be able to chat with <strong>no per-visitor or site-wide cap</strong>. A traffic spike or abuse could run up your OpenRouter bill — the only thing left to stop it is your OpenRouter credit limit. Make sure you’ve set one.",
+      "yesDisableProtection": "Yes, disable protection",
+      "cancel": "Cancel",
+      "setCreditLimit": "Set a credit limit →"
+    },
+    "retrievalModel": {
+      "loading": "Loading…",
+      "label": "Memory retrieval model · Gemini",
+      "separateModelLabel": "Why this is a separate Gemini model",
+      "separateModelTooltip": "File Search is Gemini-only, so this stays Gemini even though your chat runs on OpenRouter. It finds the matching passages; your chat model answers using them.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (latest)",
+        "flash": "Gemini Flash (latest)",
+        "pro": "Gemini Pro (latest)"
+      },
+      "modelHints": {
+        "flashLite": "Recommended for retrieval — fastest + cheapest (we only need the matched passages, not a polished answer)",
+        "flash": "Higher quality, but can be slower under load",
+        "pro": "Highest quality, slowest"
+      },
+      "custom": "Custom…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Saving",
+      "saved": "Saved",
+      "save": "Save",
+      "latestAliasLabel": "Why the -latest aliases",
+      "latestAliasTooltip": "The <code>-latest</code> aliases auto-track Google’s current model, so they won’t break when a dated id (like <code>gemini-2.5-flash</code>) is retired."
+    },
+    "backend": {
+      "loading": "Loading…",
+      "label": "Retrieval backend",
+      "labels": {
+        "local": "Local vectors (fast)",
+        "filesearch": "Gemini File Search (managed)",
+        "none": "Off (persona only)"
+      },
+      "hints": {
+        "local": "Sub-1s · embeddings in content/.vectors.json · no database. Best for a portfolio-sized corpus.",
+        "filesearch": "Zero-infra · handles PDFs + large corpora · slower (runs an LLM generation per lookup).",
+        "none": "No retrieval — the twin answers from its persona alone."
+      },
+      "saving": "Saving",
+      "saved": "Saved",
+      "save": "Save",
+      "saveThenReindex": "Save, then Re-index below so the new backend has data."
+    },
+    "showSources": {
+      "loading": "Loading…",
+      "label": "Show sources in chat",
+      "description": "Let visitors see the numbered source receipts each answer is grounded in (click a number to open the matched passages). Turn off for privacy — your twin still uses your corpus, it just won’t reveal what it pulled from."
     }
   },
   "adminDeploy": {
@@ -540,7 +701,10 @@
     "addMenu": {
       "uploadFiles": "Upload files",
       "importFromUrl": "Import from URL",
-      "writeNote": "Write a note"
+      "writeNote": "Write a note",
+      "add": "Add",
+      "cancel": "Cancel",
+      "fetchAndSave": "Fetch & save"
     },
     "urlImporter": {
       "placeholder": "https://example.com/article",
@@ -638,132 +802,287 @@
       "uploadFiles": "Upload files",
       "savedAs": "Saved as <pattern></pattern> and indexed with your corpus.",
       "noFiles": "No files uploaded for this project yet."
-    }
+    },
+    "docEditor": {
+      "newNoteTitle": "New note",
+      "backToKnowledge": "Back to Knowledge",
+      "deleteAria": "Delete {name}",
+      "confirmDeleteAria": "Confirm delete {name} — permanent",
+      "delete": "Delete",
+      "confirmDelete": "Confirm delete",
+      "confirmDeleteStatus": "Press confirm delete again to permanently remove this document.",
+      "fileNameLabel": "File name",
+      "fileNameHint": ".md, .mdx, or .txt — defaults to .md if you omit the extension.",
+      "tabSource": "Source",
+      "tabEdit": "Edit",
+      "tabPreview": "Preview",
+      "textareaSourceAria": "Document source",
+      "textareaContentAria": "Document content (markdown)",
+      "textareaPlaceholder": "# Title\n\nWrite in markdown — facts, stories, projects, opinions…",
+      "nothingToPreview": "Nothing to preview yet.",
+      "reindexAfterSaving": "Re-index after saving",
+      "reindexNeedsKey": "Add a Gemini key to re-index",
+      "createNote": "Create note",
+      "save": "Save",
+      "binary": {
+        "imageTitle": "This is an image",
+        "binaryTitle": "This is a binary document",
+        "imageBody": "Images are indexed via Gemini File Search (multimodal) but can’t be previewed or edited here.",
+        "binaryBody": "This file is indexed via Gemini File Search but can’t be previewed or edited as text here.",
+        "replaceHint": "Delete and re-upload to replace it."
+      },
+      "toast": {
+        "nameRequired": "Give the note a name (e.g. notes.md).",
+        "saveFailed": "Couldn't save.",
+        "reindexFailed": "Saved, but re-indexing failed — try again from Settings.",
+        "created": "Created {name}",
+        "saved": "Saved {name}",
+        "reindexedDescription": "Re-indexed into your twin's memory.",
+        "reindexHintDescription": "Re-index in Settings to update your twin's memory.",
+        "saveNetworkError": "Network error — couldn't save.",
+        "deleteFailed": "Couldn't delete.",
+        "removed": "Removed {name}",
+        "deleteNetworkError": "Network error — couldn't delete."
+      }
+    },
+    "reindex": {
+      "indexing": "Indexing…",
+      "reindex": "Re-index",
+      "indexNow": "Index now",
+      "rebuildHint": "Rebuilds the index from your current corpus.",
+      "firstTimeHint": "Builds the index for the first time.",
+      "toast": {
+        "indexFailed": "Couldn't index.",
+        "reindexed": "Re-indexed your corpus",
+        "freshIndex": "Built a fresh index",
+        "itemCount": "{count, plural, one {# item.} other {# items.}}",
+        "networkError": "Network error — couldn't index."
+      }
+    },
+    "graph": {
+      "canvasAria": "Knowledge graph: {nodeCount} connected nodes across {docCount, plural, one {# document} other {# documents}}, projects, topics and tags. Use arrow keys to pan, plus and minus to zoom.",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "resetView": "Reset view",
+      "closeDetails": "Close details",
+      "detailsAria": "{kind} details: {label}",
+      "openDocument": "Open document",
+      "open": "Open",
+      "linkedTo": "Linked to {list}.",
+      "standalone": "Not yet linked to other topics or projects — a standalone source.",
+      "kind": {
+        "self": {
+          "label": "You",
+          "blurb": "The centre of your twin — everything connects back here."
+        },
+        "document": {
+          "label": "Document",
+          "blurb": "A source file your twin retrieves from."
+        },
+        "topic": {
+          "label": "Topic",
+          "blurb": "A section heading shared across your documents."
+        },
+        "project": {
+          "label": "Project",
+          "blurb": "Something you've built."
+        },
+        "tag": {
+          "label": "Tag",
+          "blurb": "A theme shared across projects."
+        }
+      },
+      "legend": {
+        "self": "You",
+        "documents": "Documents",
+        "topics": "Topics",
+        "projects": "Projects",
+        "tags": "Tags"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# document} other {# documents}}",
+        "topic": "{count, plural, one {# topic} other {# topics}}",
+        "project": "{count, plural, one {# project} other {# projects}}",
+        "tag": "{count, plural, one {# tag} other {# tags}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {Document} other {Documents}}",
+        "topic": "{count, plural, one {Topic} other {Topics}}",
+        "project": "{count, plural, one {Project} other {Projects}}",
+        "tag": "{count, plural, one {Tag} other {Tags}}"
+      }
+    },
+    "map": {
+      "closeMap": "Close map",
+      "close": "Close",
+      "emptyTitle": "Your map grows as you add memories",
+      "emptyBody": "Add a document or interview your twin, and the connections we learn about you will be drawn here."
+    },
+    "projectIcon": {
+      "uploadAria": "Upload a project icon",
+      "remove": "Remove",
+      "hint": "Square PNG/SVG. Falls back to initials.",
+      "toast": {
+        "notImage": "Please choose an image file.",
+        "tooLarge": "That image is too large (max 8MB).",
+        "readFailed": "Couldn't read that image — try another."
+      }
+    },
+    "interviewAbout": "Interview about {name}",
+    "interviewAboutThis": "Interview about this"
   },
   "themeStudio": {
-    "toastRandomized": "Randomized · {label}",
-    "toastCopied": "Copied globals.css to clipboard",
-    "toastClipboardBlocked": "Clipboard blocked — couldn't copy.",
-    "toastSaved": "Saved to app/theme.css — reload to see it across the site",
-    "toastSaveFailed": "Couldn't save the theme.",
-    "toastSaveNetworkError": "Network error — couldn't save.",
-    "randomizeAriaLabel": "Randomize theme",
-    "randomizeTitle": "Randomize",
-    "copied": "Copied",
-    "copyCss": "Copy CSS",
-    "saving": "Saving…",
-    "applyAndSave": "Apply & Save",
-    "save": "Save",
-    "presets": "Presets",
     "a11yBadgeAriaLabel": "Accessibility score {score} out of 100",
     "a11yBadgeTitle": "WCAG AA score {score}/100 (worst of light/dark)",
-    "brandLoading": "Loading brand…",
+    "add": "Add",
+    "appIconsNote": "App icons use your logo automatically.",
+    "applyAndSave": "Apply & Save",
+    "attachScreenshot": "Attach a screenshot",
+    "autoFixToAA": "Auto-fix to AA",
+    "borderRadius": "Border radius",
     "brandBasics": "Brand basics",
     "brandBasicsDescription": "Your logo and the footer credit badge. Name & tagline live in Identity.",
-    "logoStyle": "Logo style",
-    "logoStyleWordmark": "Site name (text)",
-    "logoStyleUpload": "Upload a logo",
-    "logoStylePhoto": "Reuse my personal photo",
-    "logoStyleMonogram": "Monogram (my initials)",
-    "photoHint": "Uses your personal photo from Identity.",
-    "photoHintNoAvatar": "Uses your personal photo from Identity — add one in Identity first.",
-    "appIconsNote": "App icons use your logo automatically.",
-    "poweredByLabel": "Show \"Powered by\" badge",
+    "brandLoading": "Loading brand…",
     "brandSaved": "Saved ✓",
-    "saveBrand": "Save brand",
-    "tabControls": "Controls",
-    "tabPreview": "Preview",
-    "tabGenerate": "Generate",
-    "tabBrand": "Brand",
-    "tabColors": "Colors",
-    "tabType": "Type",
-    "tabOther": "Other",
-    "tabA11y": "A11y",
-    "previewSite": "Site",
-    "previewPalette": "Palette",
-    "previewCards": "Cards",
-    "previewDashboard": "Dashboard",
-    "previewTypography": "Typography",
     "colorsEditingPrefix": "Editing the",
     "colorsEditingSuffix": "mode palette. Switch modes from the top bar to edit the other side.",
-    "modeLight": "light",
-    "modeDark": "dark",
-    "trackingTighter": "Tighter",
-    "trackingTight": "Tight",
-    "trackingNormal": "Normal",
-    "trackingWide": "Wide",
-    "trackingWider": "Wider",
-    "trackingWidest": "Widest",
-    "fontFamily": "Font family",
-    "fontSans": "Sans-serif",
-    "fontSerif": "Serif",
-    "fontMono": "Mono",
-    "fontSansPlaceholder": "Pick a sans-serif…",
-    "fontSerifPlaceholder": "Pick a serif…",
-    "fontMonoPlaceholder": "Pick a monospace…",
+    "copied": "Copied",
+    "copyCss": "Copy CSS",
+    "describeTheVibe": "Describe the vibe",
+    "failingPairs": "Failing pairs · {count}",
+    "fontCustomCurrent": "current",
+    "fontCustomOption": "Custom — {family}",
     "fontFallbackNote": "Stacks fall back to a system family, so the preview always renders even if a web font isn't installed locally.",
+    "fontFamily": "Font family",
+    "fontMono": "Mono",
+    "fontMonoPlaceholder": "Pick a monospace…",
+    "fontPickPlaceholder": "Pick a font…",
+    "fontSans": "Sans-serif",
+    "fontSansPlaceholder": "Pick a sans-serif…",
+    "fontSerif": "Serif",
+    "fontSerifPlaceholder": "Pick a serif…",
+    "footNote": "WCAG 2.1 · text 4.5:1 (AA) / 7:1 (AAA), UI elements 3:1 (1.4.11). Decorative borders are advisory — they don't count against the score. Translucent values are composited over their background.",
+    "generate": "Generate",
+    "generateSubtitle": "Describe a vibe, drop a screenshot, or paste a URL.",
+    "generateTitle": "Generate a theme",
+    "groupDecorative": "Decorative",
+    "groupText": "Text",
+    "groupUiElements": "UI elements",
+    "keyGateAddOneIn": "Add one in",
+    "keyGatePrefix": "AI generation needs an",
+    "keyGateSettingsLink": "Settings → Keys",
+    "keyGateSuffix": "— or use Surprise me, pick a preset, or edit tokens directly.",
     "letterSpacing": "Letter spacing",
     "letterSpacingNotePrefix": "Default tracking for the preview surface. Override per component with the",
     "letterSpacingNoteSuffix": "utilities.",
-    "toastAlreadyAA": "Already AA — nothing to fix.",
-    "toastFixedToAA": "Fixed {count, plural, one {# pair} other {# pairs}} to AA",
-    "toastFixedToAADescription": "Hue + chroma preserved.",
-    "modeLightLabel": "Light",
-    "modeDarkLabel": "Dark",
-    "subtitleAllPairsAA": "All pairs hit AA.",
-    "subtitleNoHardFailures": "No hard failures.",
-    "subtitleFailingAA": "{count, plural, one {# pair} other {# pairs}} failing AA.",
-    "outOf100": "/100",
-    "autoFixToAA": "Auto-fix to AA",
-    "failingPairs": "Failing pairs · {count}",
-    "groupText": "Text",
-    "groupUiElements": "UI elements",
-    "groupDecorative": "Decorative",
-    "requirementAdvisory": "advisory",
-    "tokenOnToken": "{fg} on {bg}",
     "levelLarge": "Large",
     "levelSubtle": "Subtle",
-    "footNote": "WCAG 2.1 · text 4.5:1 (AA) / 7:1 (AAA), UI elements 3:1 (1.4.11). Decorative borders are advisory — they don't count against the score. Translucent values are composited over their background.",
-    "toastGenerateFailed": "Couldn't generate a theme — try again.",
-    "toastThemeGenerated": "Theme generated",
-    "toastAutoFixedToAA": "Auto-fixed to AA.",
-    "toastGenerateNetworkError": "Network error — couldn't generate.",
-    "toastSurprise": "Surprise · {label}",
-    "toastChooseImage": "Please choose an image file.",
-    "toastImageTooLarge": "That image is too large (max 8MB).",
-    "toastImageReadFailed": "Couldn't read that image — try another.",
-    "generateTitle": "Generate a theme",
-    "generateSubtitle": "Describe a vibe, drop a screenshot, or paste a URL.",
-    "surpriseMe": "Surprise me",
-    "themeSuggestionsAriaLabel": "Theme suggestions",
-    "typeYourOwnVibePrefix": "Or type your own vibe below. · press",
-    "typeYourOwnVibeSuffix": "to shuffle",
+    "logoStyle": "Logo style",
+    "logoStyleMonogram": "Monogram (my initials)",
+    "logoStylePhoto": "Reuse my personal photo",
+    "logoStyleUpload": "Upload a logo",
+    "logoStyleWordmark": "Site name (text)",
+    "logoUpload": {
+      "errorNotImage": "Please choose an image file.",
+      "errorTooLarge": "That image is too large (max 8MB).",
+      "errorReadFailed": "Couldn't read that image — try another.",
+      "uploadAriaLabel": "Upload a logo",
+      "description": "PNG or SVG with a transparent background works best. When set, it replaces your site name in the header.",
+      "remove": "Remove logo"
+    },
+    "modeDark": "dark",
+    "modeDarkLabel": "Dark",
+    "modeLight": "light",
+    "modeLightLabel": "Light",
+    "modeSwitch": {
+      "switchToDark": "Switch to dark mode",
+      "switchToLight": "Switch to light mode",
+      "colorMode": "Color mode",
+      "lightMode": "Light mode",
+      "darkMode": "Dark mode"
+    },
+    "openColorPicker": "Open color picker for {token}",
+    "outOf100": "/100",
+    "pasteUrl": "Paste a URL",
+    "photoHint": "Uses your personal photo from Identity.",
+    "photoHintNoAvatar": "Uses your personal photo from Identity — add one in Identity first.",
+    "poweredByLabel": "Show \"Powered by\" badge",
+    "presetCurrentTheme": "Current theme",
+    "presetCustom": "Custom",
+    "presetCustomAaFixed": "Custom (AA-fixed)",
+    "presetFromScreenshot": "From screenshot",
+    "presetFromUrl": "From {host}",
+    "presetFromVibe": "Vibe: {vibe}",
+    "presets": "Presets",
+    "previewCards": "Cards",
+    "previewDashboard": "Dashboard",
+    "previewPalette": "Palette",
+    "previewSite": "Site",
+    "previewTypography": "Typography",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "None",
+    "radiusNote": "Single source — sm/md/lg/xl derive on export.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "Randomize theme",
+    "randomizeTitle": "Randomize",
     "removeImage": "Remove image",
     "removeUrl": "Remove URL",
-    "urlPlaceholder": "Paste a URL — e.g. linear.app",
-    "add": "Add",
-    "describeTheVibe": "Describe the vibe",
-    "attachScreenshot": "Attach a screenshot",
-    "pasteUrl": "Paste a URL",
-    "generate": "Generate",
-    "keyGatePrefix": "AI generation needs an",
-    "keyGateAddOneIn": "Add one in",
-    "keyGateSettingsLink": "Settings → Keys",
-    "keyGateSuffix": "— or use Surprise me, pick a preset, or edit tokens directly.",
-    "borderRadius": "Border radius",
-    "radiusNone": "None",
-    "radiusSm": "Sm",
-    "radiusMd": "Md",
-    "radiusLg": "Lg",
-    "radiusXl": "Xl",
-    "radius2xl": "2xl",
-    "radiusNote": "Single source — sm/md/lg/xl derive on export.",
+    "requirementAdvisory": "advisory",
+    "save": "Save",
+    "saveBrand": "Save brand",
+    "saving": "Saving…",
     "shadow": "Shadow",
+    "shadowBold": "Stronger lift, ~2× default opacity.",
+    "shadowBrutal": "Hard offsets, no blur — for brutalism / neobrutalism.",
+    "shadowDefault": "shadcn defaults — gentle elevation.",
     "shadowNone": "Flat — no shadows anywhere.",
     "shadowSoft": "Subtle ambient depth, low contrast.",
-    "shadowDefault": "shadcn defaults — gentle elevation.",
-    "shadowBold": "Stronger lift, ~2× default opacity.",
-    "shadowBrutal": "Hard offsets, no blur — for brutalism / neobrutalism."
+    "subtitleAllPairsAA": "All pairs hit AA.",
+    "subtitleFailingAA": "{count, plural, one {# pair} other {# pairs}} failing AA.",
+    "subtitleNoHardFailures": "No hard failures.",
+    "surpriseMe": "Surprise me",
+    "tabA11y": "A11y",
+    "tabBrand": "Brand",
+    "tabColors": "Colors",
+    "tabControls": "Controls",
+    "tabGenerate": "Generate",
+    "tabOther": "Other",
+    "tabPreview": "Preview",
+    "tabType": "Type",
+    "themeSuggestionsAriaLabel": "Theme suggestions",
+    "themeToggle": {
+      "toggleDarkMode": "Toggle dark mode"
+    },
+    "toastAlreadyAA": "Already AA — nothing to fix.",
+    "toastAutoFixedToAA": "Auto-fixed to AA.",
+    "toastChooseImage": "Please choose an image file.",
+    "toastClipboardBlocked": "Clipboard blocked — couldn't copy.",
+    "toastCopied": "Copied globals.css to clipboard",
+    "toastFixedToAA": "Fixed {count, plural, one {# pair} other {# pairs}} to AA",
+    "toastFixedToAADescription": "Hue + chroma preserved.",
+    "toastGenerateFailed": "Couldn't generate a theme — try again.",
+    "toastGenerateNetworkError": "Network error — couldn't generate.",
+    "toastImageReadFailed": "Couldn't read that image — try another.",
+    "toastImageTooLarge": "That image is too large (max 8MB).",
+    "toastRandomized": "Randomized · {label}",
+    "toastSaveFailed": "Couldn't save the theme.",
+    "toastSaveNetworkError": "Network error — couldn't save.",
+    "toastSaved": "Saved to app/theme.css — reload to see it across the site",
+    "toastSurprise": "Surprise · {label}",
+    "toastThemeGenerated": "Theme generated",
+    "tokenOnToken": "{fg} on {bg}",
+    "trackingNormal": "Normal",
+    "trackingTight": "Tight",
+    "trackingTighter": "Tighter",
+    "trackingWide": "Wide",
+    "trackingWider": "Wider",
+    "trackingWidest": "Widest",
+    "typeYourOwnVibePrefix": "Or type your own vibe below. · press",
+    "typeYourOwnVibeSuffix": "to shuffle",
+    "urlPlaceholder": "Paste a URL — e.g. linear.app"
   },
   "onboarding": {
     "header": {
@@ -779,7 +1098,19 @@
     "preview": {
       "show": "Preview your site",
       "hide": "Hide preview",
-      "liveLabel": "Live preview"
+      "liveLabel": "Live preview",
+      "defaultName": "Your Name",
+      "defaultRole": "Your Role",
+      "defaultHeroSubtitle": "Ask me about my work, my taste, or what I'm building.",
+      "defaultCtaLabel": "Get in touch",
+      "defaultComposerPlaceholder": "Ask me anything…",
+      "portfolio": "Portfolio",
+      "newChat": "New chat",
+      "searchChats": "Search chats",
+      "projects": "Projects",
+      "recent": "Recent",
+      "recentChatExample": "What have you built recently?",
+      "heroGreeting": "Hey, I'm {firstName}."
     },
     "previewMode": {
       "light": "Light",
@@ -793,7 +1124,9 @@
     "save": {
       "configFailed": "Saving config failed ({status})",
       "themeFailed": "Saving theme failed ({status})",
-      "genericError": "Something went wrong while saving."
+      "genericError": "Something went wrong while saving.",
+      "defaultHeroSubtitle": "Ask me about my work, my taste, or what I'm building.",
+      "defaultComposerPlaceholder": "What would you like to know?"
     },
     "steps": {
       "identity": {
@@ -875,6 +1208,14 @@
       },
       "email": {
         "label": "Email"
+      },
+      "derived": {
+        "whoNamed": "{first}'s AI twin",
+        "whoUnnamed": "an AI twin",
+        "greeting": "Hi — I'm {who}. Ask me about my work, how I think, or what I'm building.",
+        "shortBio": "{role}. Ask me about my work, how I think, and what I'm building.",
+        "positioningWithRole": "Answer in the first person, warmly and concisely, like a thoughtful, experienced {role}. Stay grounded in the retrieved context — never invent facts, titles, dates, or numbers. Lead with the outcome, then the how. If you don't know, say so and offer to connect.",
+        "positioning": "Answer in the first person, warmly and concisely. Stay grounded in the retrieved context — never invent facts, titles, dates, or numbers. Lead with the outcome, then the how. If you don't know, say so and offer to connect."
       }
     },
     "brand": {
@@ -1016,6 +1357,48 @@
         "withTheme": "Saving writes your config and applies the chosen theme, then takes you to your live site. Nothing is published until you save, and you can re-run this setup or tweak anything later from the admin area.",
         "noTheme": "Saving writes your config and takes you to your live site. Nothing is published until you save, and you can re-run this setup or tweak anything later from the admin area."
       }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Please choose an image file.",
+      "errorTooLarge": "That image is too large (max 8MB).",
+      "errorReadFailed": "Couldn't read that image — try another.",
+      "uploadAriaLabel": "Upload an avatar",
+      "label": "Avatar",
+      "hint": "Drag & drop or click to upload. We'll use your initials until then.",
+      "remove": "Remove"
+    },
+    "stepSwitcher": {
+      "stepCount": "Step {current} of {total}",
+      "title": "Jump to a step",
+      "description": "Navigate between the setup steps."
+    },
+    "themePicker": {
+      "surpriseToast": "Surprise — {label}",
+      "surpriseMe": "Surprise me",
+      "fullControl": "Want full control of colors, fonts, radius, and shadows? <studioLink>Open the Theme Studio</studioLink> after setup."
+    },
+    "keyField": {
+      "connected": "Connected",
+      "disconnect": "Disconnect",
+      "removing": "Removing…",
+      "replace": "Replace",
+      "replacePlaceholder": "Paste the replacement key",
+      "showKey": "Show key",
+      "hideKey": "Hide key",
+      "cancel": "Cancel",
+      "test": "Test",
+      "testing": "Testing",
+      "save": "Save",
+      "saving": "Saving",
+      "valid": "Valid",
+      "keySaved": "A key is saved.",
+      "saved": "{label} saved.",
+      "removed": "{label} removed.",
+      "validationFailed": "Validation failed.",
+      "validatorUnreachable": "Couldn't reach the validator. Try again.",
+      "saveFailed": "Save failed.",
+      "removeFailed": "Couldn't remove the key.",
+      "serverUnreachable": "Couldn't reach the server. Try again."
     }
   },
   "interview": {
@@ -1090,6 +1473,10 @@
       "indexedNote": "Your twin will draw on this in future conversations.",
       "downloadDistilled": "Download the distilled notes"
     },
+    "download": {
+      "transcriptHeading": "Interview transcript",
+      "youLabel": "You"
+    },
     "save": {
       "addThisTo": "Add this to",
       "projectPrefix": "Project ·",
@@ -1121,9 +1508,22 @@
       "savedNoGemini": "Saved — add a Gemini key so your twin can use it.",
       "networkError": "Network error — couldn't save."
     },
-    "noGeminiNote": "Saving turns this conversation into notes for your twin. Add a Gemini key so it can recall them in chat too."
+    "noGeminiNote": "Saving turns this conversation into notes for your twin. Add a Gemini key so it can recall them in chat too.",
+    "languageSelect": {
+      "label": "Interview language",
+      "placeholder": "English"
+    },
+    "disabled": {
+      "heading": "The interview is turned off",
+      "description": "Enable it in your config (<code>interview.enabled</code>) to let your twin interview you.",
+      "backToSite": "Back to site"
+    }
   },
   "usage": {
+    "page": {
+      "heading": "Usage",
+      "intro": "This chat runs on the owner's own AI budget. To keep it free and fast for everyone, there are gentle daily limits — here's how they work and what you've used on this device."
+    },
     "midnight": "midnight",
     "usedOfCap": "{used} of {cap}",
     "tabs": {

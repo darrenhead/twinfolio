@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { KeyField } from "@/components/onboarding/key-field";
 import { Badge } from "@/components/ui/badge";
@@ -23,22 +24,31 @@ export function AdminKeys({
   hasGemini: boolean;
 }) {
   const router = useRouter();
+  const t = useTranslations("adminSettings");
   const refresh = () => router.refresh();
   return (
     <div className="space-y-6">
       <div className="space-y-2">
         <KeyField
           provider="openrouter"
-          label="OpenRouter API key"
+          label={t("keys.openRouterKeyLabel")}
           present={hasOpenRouter}
           onSaved={refresh}
         />
-        <Powers tone="required" label="Required" items={["Chat", "Interview", "Memory"]} />
+        <Powers
+          tone="required"
+          label={t("keys.required")}
+          items={[t("keys.capabilities.chat"), t("keys.capabilities.interview"), t("keys.capabilities.memory")]}
+        />
       </div>
 
       <div className="space-y-2">
-        <KeyField provider="gemini" label="Gemini API key" present={hasGemini} onSaved={refresh} />
-        <Powers tone="optional" label="Optional" items={["File Search", "Voice interview"]} />
+        <KeyField provider="gemini" label={t("keys.geminiKeyLabel")} present={hasGemini} onSaved={refresh} />
+        <Powers
+          tone="optional"
+          label={t("keys.optional")}
+          items={[t("keys.capabilities.fileSearch"), t("keys.capabilities.voiceInterview")]}
+        />
       </div>
     </div>
   );
@@ -54,6 +64,7 @@ function Powers({
   label: string;
   items: string[];
 }) {
+  const t = useTranslations("adminSettings");
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       <Badge
@@ -67,7 +78,7 @@ function Powers({
       >
         {label}
       </Badge>
-      <span className="text-muted-foreground text-xs">powers</span>
+      <span className="text-muted-foreground text-xs">{t("keys.powers")}</span>
       {items.map((item) => (
         <Badge key={item} variant="secondary" className="font-normal">
           {item}

@@ -100,7 +100,17 @@
     "chatActions": "चैट क्रियाएँ",
     "rename": "नाम बदलें",
     "delete": "हटाएँ",
-    "toggleTheme": "थीम बदलें"
+    "toggleTheme": "थीम बदलें",
+    "brandMark": {
+      "openSidebar": "साइडबार खोलें",
+      "home": "होम",
+      "portfolio": "पोर्टफोलियो"
+    },
+    "themeToggle": {
+      "toggleTheme": "थीम टॉगल करें",
+      "darkMode": "डार्क मोड",
+      "lightMode": "लाइट मोड"
+    }
   },
   "adminNav": {
     "dashboard": "डैशबोर्ड",
@@ -127,7 +137,13 @@
     "urlPlaceholder": "https://example.com/article",
     "back": "वापस",
     "fetchAndSave": "लाएँ और सहेजें",
-    "drawerDescription": "अपने ट्विन को बढ़ाने के लिए त्वरित क्रियाएँ"
+    "drawerDescription": "अपने ट्विन को बढ़ाने के लिए त्वरित क्रियाएँ",
+    "savingTo": "यहाँ सहेज रहे हैं",
+    "backToSite": "साइट पर वापस",
+    "adminDashboardAria": "एडमिन डैशबोर्ड",
+    "studioBrand": "Studio",
+    "adminBrand": "Admin",
+    "openSidebar": "साइडबार खोलें"
   },
   "adminChrome": {
     "ownerMenu": "स्वामी मेनू",
@@ -152,7 +168,12 @@
     "setupIs": "है",
     "setupSuffix": "पासवर्ड — किसी डेटाबेस की आवश्यकता नहीं।",
     "backToSite": "← साइट पर वापस",
-    "usage": "उपयोग"
+    "usage": "उपयोग",
+    "welcomeGate": {
+      "title": "ऑनबोर्डिंग लॉक है",
+      "backToSite": "← साइट पर वापस"
+    },
+    "setupTokenPlaceholder": "एक लंबी यादृच्छिक स्ट्रिंग"
   },
   "home": {},
   "projects": {
@@ -191,7 +212,13 @@
       "minutesAgo": "{count} मिनट पहले",
       "hoursAgo": "{count} घंटे पहले",
       "daysAgo": "{count} दिन पहले"
-    }
+    },
+    "statusLive": "लाइव",
+    "statusWip": "प्रगति पर",
+    "statusArchived": "संग्रहीत",
+    "heroVisitSite": "साइट देखें",
+    "heroCode": "कोड",
+    "heroBuiltWith": "इससे बनाया गया"
   },
   "contact": {
     "heading": "संपर्क करें",
@@ -443,6 +470,140 @@
       "description": "वह डिफ़ॉल्ट भाषा जिसमें आपका ट्विन आपका वॉइस से साक्षात्कार करते समय बोलता है। आप अभी भी इसे शुरुआती स्क्रीन पर प्रति सत्र बदल सकते हैं।",
       "languageLabel": "डिफ़ॉल्ट भाषा",
       "languageHelp": "कुछ भाषाएँ (जैसे जापानी) केवल स्पीच इंजन में ही नहीं, बल्कि साक्षात्कारकर्ता प्रॉम्प्ट में भी लिखी जाती हैं — ताकि पूरी बातचीत उसी भाषा में रहे। लागू करने के लिए नीचे सहेजें।"
+    },
+    "tabs": {
+      "models": "मॉडल",
+      "usage": "उपयोग",
+      "keysAndRetrieval": "कुंजियाँ और रिट्रीवल"
+    },
+    "heading": "सेटिंग्स",
+    "subheading": "वह ब्रेन जिस पर आपका ट्विन चलता है, आपकी खर्च सीमाएँ, और इसके पीछे की कुंजियाँ + रिट्रीवल इंजन।",
+    "sectionsNavLabel": "सेटिंग्स अनुभाग",
+    "keys": {
+      "connectionsTitle": "कनेक्शन",
+      "connectionsDescription": "वे API कुंजियाँ जिन पर आपका ट्विन चलता है।",
+      "retrievalTitle": "रिट्रीवल",
+      "retrievalDescription": "चैट के समय आपका ट्विन आपके ज्ञान को कैसे याद करता है।",
+      "indexed": "इंडेक्स किया गया",
+      "notIndexed": "इंडेक्स नहीं किया गया",
+      "localVectorIndexTitle": "लोकल वेक्टर इंडेक्स",
+      "localVectorIndexDetail": "{chunks} चंक्स · {kb} KB · {source}{built}",
+      "builtSuffix": " · {date} को बनाया गया",
+      "localVectorIndexEmpty": "Knowledge के अंतर्गत फ़ाइलें जोड़ें, फिर वेक्टर फ़ाइल बनाने के लिए इंडेक्स करें।",
+      "missingOpenRouterKeyHint": "रिट्रीवल इंडेक्स बनाने के लिए एक OpenRouter कुंजी जोड़ें (ऊपर Connections में)।",
+      "imageCaptionNote": "यहाँ छवियाँ AI कैप्शन द्वारा इंडेक्स होती हैं — एक अनुमान। वास्तविक छवि एम्बेडिंग के लिए, ऊपर बैकएंड को File Search पर बदलें।",
+      "set": "सेट",
+      "notProvisioned": "प्रोविज़न नहीं किया गया",
+      "fileSearchStoreTitle": "File Search स्टोर",
+      "fileSearchStoreEmpty": "स्टोर बनाने + भरने के लिए नीचे इंडेक्स करें (या provision-store चलाएँ)।",
+      "missingGeminiKeyHint": "File Search स्टोर बनाने के लिए एक Gemini कुंजी जोड़ें (ऊपर Connections में)।",
+      "retrievalOff": "रिट्रीवल बंद है — ट्विन केवल अपने व्यक्तित्व से उत्तर देता है।",
+      "howKeysStoredLabel": "कुंजियाँ कैसे संग्रहीत होती हैं",
+      "howKeysStoredTooltip": "डेव में <code>.env.local</code> में सहेजी जाती हैं (प्रोडक्शन में होस्ट env वेरिएबल)। डिस्कनेक्ट करने से कुंजी रद्द हो जाती है। बिना कुंजियों के भी, ट्विन चलता रहता है — एक डेमो उत्तर के साथ केवल-व्यक्तित्व आधारित जवाब।",
+      "openRouterKeyLabel": "OpenRouter API कुंजी",
+      "geminiKeyLabel": "Gemini API कुंजी",
+      "required": "आवश्यक",
+      "optional": "वैकल्पिक",
+      "powers": "संचालित करती है",
+      "capabilities": {
+        "chat": "चैट",
+        "interview": "साक्षात्कार",
+        "memory": "मेमोरी",
+        "fileSearch": "File Search",
+        "voiceInterview": "वॉइस साक्षात्कार"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "दैनिक सीमाएँ",
+      "dailyCapsDescription": "हर दिन रीसेट होती हैं। उदारता से सेट करें, फिर ज़रूरत होने पर कसें।",
+      "siteTokensPerDayLabel": "साइट टोकन / दिन",
+      "siteTokensPerDayHint": "सभी आगंतुकों में कुल टोकन।",
+      "siteTurnsPerDayLabel": "साइट टर्न / दिन",
+      "siteTurnsPerDayHint": "पूरी साइट पर कुल चैट संदेश।",
+      "perVisitorTurnsPerDayLabel": "प्रति-आगंतुक टर्न / दिन",
+      "perVisitorTurnsPerDayHint": "प्रति-IP संदेश बजट।",
+      "perTurnEstimateTitle": "प्रति-टर्न अनुमान",
+      "perTurnEstimateDescription": "मॉडल के उत्तर देने से पहले टोकन बजट को पूर्व-चार्ज करने के लिए उपयोग किया जाता है।",
+      "simpleTurnLabel": "सरल टर्न (टोकन)",
+      "complexTurnLabel": "जटिल टर्न (टोकन)",
+      "limitMessageTitle": "सीमा संदेश",
+      "limitMessageDescription": "सीमा तक पहुँचने पर आगंतुकों को दिखाया जाता है।",
+      "spendTitle": "खर्च (OpenRouter से लाइव)",
+      "spendDescription": "आपका वास्तविक AI बिल, सीधे OpenRouter से — पैसे के लिए सत्य का स्रोत।",
+      "loadingSpend": "खर्च लोड हो रहा है…",
+      "spendLoadFailed": "अभी खर्च लोड नहीं हो सका।",
+      "spendToday": "आज",
+      "spendWeek": "इस सप्ताह",
+      "spendMonth": "इस महीने",
+      "spendTotal": "कुल",
+      "noSpendLimit": "<strong>कोई खर्च सीमा सेट नहीं है — आपका बिल असीमित है।</strong> इसे सख्ती से सीमित करने के लिए एक सेट करें →",
+      "spendOfLimit": "{limit} सीमा में से {used}",
+      "spendRemaining": "{remaining} शेष",
+      "openRouterActivity": "OpenRouter गतिविधि",
+      "requestLogs": "अनुरोध लॉग",
+      "perModelBreakdownNote": "प्रति-मॉडल विवरण और लॉग OpenRouter पर रहते हैं।",
+      "connectKeyForSpend": "वास्तविक खर्च देखने के लिए एक OpenRouter कुंजी कनेक्ट करें।",
+      "inAppCounters": "इन-ऐप काउंटर",
+      "limitsOff": "सीमाएँ बंद",
+      "siteWideToday": "आज पूरी साइट पर: {turnsCap} में से {turns} टर्न · {tokensCap} में से {tokens} टोकन",
+      "perInstanceNote": "प्रोडक्शन में इंस्टेंस के बीच अनुमानित — प्रति सर्वरलेस इंस्टेंस गिना जाता है, इसलिए ऊपर का असली-पैसा सत्य OpenRouter है।",
+      "protectionTitle": "सुरक्षा",
+      "protectionDescription": "ऊपर की हर सीमा के लिए मास्टर स्विच। इसे अक्षम करने से आपके लागत ब्रेक हट जाते हैं।",
+      "capHitNote": "जब कोई सीमा पूरी हो जाती है, तो आगंतुकों को वास्तविक मॉडल कॉल के बजाय आपका सहज सीमा संदेश दिखता है। सीमा के बाद कुछ भी बिल नहीं किया जाता।",
+      "enforceUsageLimits": "उपयोग सीमाएँ लागू करें",
+      "protectionOnHint": "चालू — सीमाएँ आपके AI बजट की रक्षा करती हैं।",
+      "protectionOffHint": "बंद — कोई इन-ऐप सीमा नहीं। केवल आपकी OpenRouter क्रेडिट सीमा ही बेकाबू बिल को रोक सकती है।",
+      "turnOffProtectionConfirm": "उपयोग सुरक्षा बंद करें?",
+      "turnOffProtectionBody": "हर आगंतुक <strong>बिना किसी प्रति-आगंतुक या पूरी-साइट सीमा</strong> के चैट कर सकेगा। ट्रैफ़िक में उछाल या दुरुपयोग आपके OpenRouter बिल को बढ़ा सकता है — इसे रोकने के लिए बस आपकी OpenRouter क्रेडिट सीमा ही बची है। सुनिश्चित करें कि आपने एक सेट की है।",
+      "yesDisableProtection": "हाँ, सुरक्षा अक्षम करें",
+      "cancel": "रद्द करें",
+      "setCreditLimit": "एक क्रेडिट सीमा सेट करें →"
+    },
+    "retrievalModel": {
+      "loading": "लोड हो रहा है…",
+      "label": "मेमोरी रिट्रीवल मॉडल · Gemini",
+      "separateModelLabel": "यह एक अलग Gemini मॉडल क्यों है",
+      "separateModelTooltip": "File Search केवल Gemini के लिए है, इसलिए यह Gemini ही रहता है भले ही आपकी चैट OpenRouter पर चलती हो। यह मेल खाते अंशों को ढूँढता है; आपका चैट मॉडल उनका उपयोग करके उत्तर देता है।",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (नवीनतम)",
+        "flash": "Gemini Flash (नवीनतम)",
+        "pro": "Gemini Pro (नवीनतम)"
+      },
+      "modelHints": {
+        "flashLite": "रिट्रीवल के लिए अनुशंसित — सबसे तेज़ + सबसे सस्ता (हमें केवल मेल खाते अंश चाहिए, परिष्कृत उत्तर नहीं)",
+        "flash": "उच्च गुणवत्ता, लेकिन भार के तहत धीमा हो सकता है",
+        "pro": "सर्वोच्च गुणवत्ता, सबसे धीमा"
+      },
+      "custom": "कस्टम…",
+      "customPlaceholder": "gemini-…",
+      "saving": "सहेजा जा रहा है",
+      "saved": "सहेजा गया",
+      "save": "सहेजें",
+      "latestAliasLabel": "-latest उपनाम क्यों",
+      "latestAliasTooltip": "<code>-latest</code> उपनाम Google के वर्तमान मॉडल को स्वतः ट्रैक करते हैं, इसलिए जब कोई दिनांकित id (जैसे <code>gemini-2.5-flash</code>) हटाई जाए तो वे टूटेंगे नहीं।"
+    },
+    "backend": {
+      "loading": "लोड हो रहा है…",
+      "label": "रिट्रीवल बैकएंड",
+      "labels": {
+        "local": "लोकल वेक्टर (तेज़)",
+        "filesearch": "Gemini File Search (प्रबंधित)",
+        "none": "बंद (केवल व्यक्तित्व)"
+      },
+      "hints": {
+        "local": "1 सेकंड से कम · content/.vectors.json में एम्बेडिंग · कोई डेटाबेस नहीं। पोर्टफोलियो-आकार के कॉर्पस के लिए सर्वोत्तम।",
+        "filesearch": "शून्य-इन्फ्रा · PDF + बड़े कॉर्पस संभालता है · धीमा (प्रति लुकअप एक LLM जेनरेशन चलाता है)।",
+        "none": "कोई रिट्रीवल नहीं — ट्विन केवल अपने व्यक्तित्व से उत्तर देता है।"
+      },
+      "saving": "सहेजा जा रहा है",
+      "saved": "सहेजा गया",
+      "save": "सहेजें",
+      "saveThenReindex": "सहेजें, फिर नीचे री-इंडेक्स करें ताकि नए बैकएंड के पास डेटा हो।"
+    },
+    "showSources": {
+      "loading": "लोड हो रहा है…",
+      "label": "चैट में स्रोत दिखाएँ",
+      "description": "विज़िटर्स को वे क्रमांकित स्रोत रसीदें देखने दें जिन पर हर उत्तर आधारित है (मिलान किए गए अंश खोलने के लिए किसी संख्या पर क्लिक करें)। गोपनीयता के लिए इसे बंद करें — आपका ट्विन तब भी आपके कॉर्पस का उपयोग करता है, बस यह नहीं बताएगा कि उसने किससे जानकारी ली।"
     }
   },
   "adminDeploy": {
@@ -540,7 +701,10 @@
     "addMenu": {
       "uploadFiles": "फ़ाइलें अपलोड करें",
       "importFromUrl": "URL से आयात करें",
-      "writeNote": "एक नोट लिखें"
+      "writeNote": "एक नोट लिखें",
+      "add": "जोड़ें",
+      "cancel": "रद्द करें",
+      "fetchAndSave": "लाएँ और सहेजें"
     },
     "urlImporter": {
       "placeholder": "https://example.com/article",
@@ -638,7 +802,134 @@
       "uploadFiles": "फ़ाइलें अपलोड करें",
       "savedAs": "<pattern></pattern> के रूप में सहेजा गया और आपके कॉर्पस के साथ अनुक्रमित किया गया।",
       "noFiles": "इस प्रोजेक्ट के लिए अभी तक कोई फ़ाइल अपलोड नहीं की गई।"
-    }
+    },
+    "docEditor": {
+      "newNoteTitle": "नया नोट",
+      "backToKnowledge": "Knowledge पर वापस",
+      "deleteAria": "{name} हटाएँ",
+      "confirmDeleteAria": "{name} हटाने की पुष्टि करें — स्थायी",
+      "delete": "हटाएँ",
+      "confirmDelete": "हटाने की पुष्टि करें",
+      "confirmDeleteStatus": "इस दस्तावेज़ को स्थायी रूप से हटाने के लिए फिर से हटाने की पुष्टि दबाएँ।",
+      "fileNameLabel": "फ़ाइल नाम",
+      "fileNameHint": ".md, .mdx, या .txt — यदि आप एक्सटेंशन छोड़ देते हैं तो डिफ़ॉल्ट रूप से .md।",
+      "tabSource": "स्रोत",
+      "tabEdit": "संपादित करें",
+      "tabPreview": "पूर्वावलोकन",
+      "textareaSourceAria": "दस्तावेज़ स्रोत",
+      "textareaContentAria": "दस्तावेज़ सामग्री (मार्कडाउन)",
+      "textareaPlaceholder": "# शीर्षक\n\nमार्कडाउन में लिखें — तथ्य, कहानियाँ, प्रोजेक्ट, राय…",
+      "nothingToPreview": "अभी पूर्वावलोकन के लिए कुछ नहीं है।",
+      "reindexAfterSaving": "सहेजने के बाद री-इंडेक्स करें",
+      "reindexNeedsKey": "री-इंडेक्स करने के लिए एक Gemini कुंजी जोड़ें",
+      "createNote": "नोट बनाएँ",
+      "save": "सहेजें",
+      "binary": {
+        "imageTitle": "यह एक छवि है",
+        "binaryTitle": "यह एक बाइनरी दस्तावेज़ है",
+        "imageBody": "छवियाँ Gemini File Search (मल्टीमॉडल) के माध्यम से इंडेक्स होती हैं लेकिन यहाँ इनका पूर्वावलोकन या संपादन नहीं किया जा सकता।",
+        "binaryBody": "यह फ़ाइल Gemini File Search के माध्यम से इंडेक्स होती है लेकिन यहाँ इसका पाठ के रूप में पूर्वावलोकन या संपादन नहीं किया जा सकता।",
+        "replaceHint": "इसे बदलने के लिए हटाएँ और फिर से अपलोड करें।"
+      },
+      "toast": {
+        "nameRequired": "नोट को एक नाम दें (जैसे notes.md)।",
+        "saveFailed": "सहेजा नहीं जा सका।",
+        "reindexFailed": "सहेजा गया, लेकिन री-इंडेक्सिंग विफल रही — Settings से फिर से प्रयास करें।",
+        "created": "{name} बनाया गया",
+        "saved": "{name} सहेजा गया",
+        "reindexedDescription": "आपके ट्विन की मेमोरी में री-इंडेक्स किया गया।",
+        "reindexHintDescription": "आपके ट्विन की मेमोरी अपडेट करने के लिए Settings में री-इंडेक्स करें।",
+        "saveNetworkError": "नेटवर्क त्रुटि — सहेजा नहीं जा सका।",
+        "deleteFailed": "हटाया नहीं जा सका।",
+        "removed": "{name} हटाया गया",
+        "deleteNetworkError": "नेटवर्क त्रुटि — हटाया नहीं जा सका।"
+      }
+    },
+    "reindex": {
+      "indexing": "इंडेक्स हो रहा है…",
+      "reindex": "री-इंडेक्स",
+      "indexNow": "अभी इंडेक्स करें",
+      "rebuildHint": "आपके वर्तमान कॉर्पस से इंडेक्स फिर से बनाता है।",
+      "firstTimeHint": "पहली बार इंडेक्स बनाता है।",
+      "toast": {
+        "indexFailed": "इंडेक्स नहीं किया जा सका।",
+        "reindexed": "आपके कॉर्पस को री-इंडेक्स किया",
+        "freshIndex": "एक नया इंडेक्स बनाया",
+        "itemCount": "{count, plural, one {# आइटम।} other {# आइटम।}}",
+        "networkError": "नेटवर्क त्रुटि — इंडेक्स नहीं किया जा सका।"
+      }
+    },
+    "graph": {
+      "canvasAria": "ज्ञान ग्राफ़: {docCount, plural, one {# दस्तावेज़} other {# दस्तावेज़ों}}, प्रोजेक्ट, विषयों और टैग में {nodeCount} जुड़े नोड्स। पैन करने के लिए तीर कुंजियों का, ज़ूम के लिए प्लस और माइनस का उपयोग करें।",
+      "zoomIn": "ज़ूम इन",
+      "zoomOut": "ज़ूम आउट",
+      "resetView": "व्यू रीसेट करें",
+      "closeDetails": "विवरण बंद करें",
+      "detailsAria": "{kind} विवरण: {label}",
+      "openDocument": "दस्तावेज़ खोलें",
+      "open": "खोलें",
+      "linkedTo": "{list} से जुड़ा है।",
+      "standalone": "अभी तक अन्य विषयों या प्रोजेक्ट से नहीं जुड़ा — एक स्वतंत्र स्रोत।",
+      "kind": {
+        "self": {
+          "label": "आप",
+          "blurb": "आपके ट्विन का केंद्र — सब कुछ यहीं वापस जुड़ता है।"
+        },
+        "document": {
+          "label": "दस्तावेज़",
+          "blurb": "एक स्रोत फ़ाइल जिससे आपका ट्विन रिट्रीव करता है।"
+        },
+        "topic": {
+          "label": "विषय",
+          "blurb": "आपके दस्तावेज़ों में साझा एक अनुभाग शीर्षक।"
+        },
+        "project": {
+          "label": "प्रोजेक्ट",
+          "blurb": "कुछ जो आपने बनाया है।"
+        },
+        "tag": {
+          "label": "टैग",
+          "blurb": "प्रोजेक्ट में साझा एक थीम।"
+        }
+      },
+      "legend": {
+        "self": "आप",
+        "documents": "दस्तावेज़",
+        "topics": "विषय",
+        "projects": "प्रोजेक्ट",
+        "tags": "टैग"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# दस्तावेज़} other {# दस्तावेज़}}",
+        "topic": "{count, plural, one {# विषय} other {# विषय}}",
+        "project": "{count, plural, one {# प्रोजेक्ट} other {# प्रोजेक्ट}}",
+        "tag": "{count, plural, one {# टैग} other {# टैग}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {दस्तावेज़} other {दस्तावेज़}}",
+        "topic": "{count, plural, one {विषय} other {विषय}}",
+        "project": "{count, plural, one {प्रोजेक्ट} other {प्रोजेक्ट}}",
+        "tag": "{count, plural, one {टैग} other {टैग}}"
+      }
+    },
+    "map": {
+      "closeMap": "मानचित्र बंद करें",
+      "close": "बंद करें",
+      "emptyTitle": "जैसे-जैसे आप यादें जोड़ते हैं, आपका मानचित्र बढ़ता है",
+      "emptyBody": "एक दस्तावेज़ जोड़ें या अपने ट्विन का साक्षात्कार लें, और आपके बारे में हमने जो कनेक्शन सीखे हैं वे यहाँ खींचे जाएँगे।"
+    },
+    "projectIcon": {
+      "uploadAria": "एक प्रोजेक्ट आइकन अपलोड करें",
+      "remove": "हटाएँ",
+      "hint": "वर्गाकार PNG/SVG। आद्याक्षरों पर वापस आता है।",
+      "toast": {
+        "notImage": "कृपया एक छवि फ़ाइल चुनें।",
+        "tooLarge": "वह छवि बहुत बड़ी है (अधिकतम 8MB)।",
+        "readFailed": "वह छवि पढ़ी नहीं जा सकी — कोई दूसरी आज़माएँ।"
+      }
+    },
+    "interviewAbout": "{name} के बारे में साक्षात्कार",
+    "interviewAboutThis": "इसके बारे में साक्षात्कार"
   },
   "themeStudio": {
     "toastRandomized": "यादृच्छिक · {label}",
@@ -763,7 +1054,35 @@
     "shadowSoft": "सूक्ष्म परिवेशी गहराई, कम कंट्रास्ट।",
     "shadowDefault": "shadcn डिफ़ॉल्ट — हल्की उन्नति।",
     "shadowBold": "मजबूत उठान, ~2× डिफ़ॉल्ट अपारदर्शिता।",
-    "shadowBrutal": "कठोर ऑफ़सेट, कोई ब्लर नहीं — ब्रूटलिज़्म / नियोब्रूटलिज़्म के लिए।"
+    "shadowBrutal": "कठोर ऑफ़सेट, कोई ब्लर नहीं — ब्रूटलिज़्म / नियोब्रूटलिज़्म के लिए।",
+    "logoUpload": {
+      "errorNotImage": "कृपया एक छवि फ़ाइल चुनें।",
+      "errorTooLarge": "वह छवि बहुत बड़ी है (अधिकतम 8MB)।",
+      "errorReadFailed": "वह छवि पढ़ी नहीं जा सकी — कोई दूसरी आज़माएँ।",
+      "uploadAriaLabel": "एक लोगो अपलोड करें",
+      "description": "पारदर्शी पृष्ठभूमि वाला PNG या SVG सबसे अच्छा काम करता है। सेट होने पर, यह हेडर में आपकी साइट का नाम बदल देता है।",
+      "remove": "लोगो हटाएँ"
+    },
+    "modeSwitch": {
+      "switchToDark": "डार्क मोड पर स्विच करें",
+      "switchToLight": "लाइट मोड पर स्विच करें",
+      "colorMode": "रंग मोड",
+      "lightMode": "लाइट मोड",
+      "darkMode": "डार्क मोड"
+    },
+    "themeToggle": {
+      "toggleDarkMode": "डार्क मोड टॉगल करें"
+    },
+    "openColorPicker": "{token} के लिए कलर पिकर खोलें",
+    "fontPickPlaceholder": "एक फ़ॉन्ट चुनें…",
+    "fontCustomOption": "कस्टम — {family}",
+    "fontCustomCurrent": "वर्तमान",
+    "presetCustom": "कस्टम",
+    "presetCustomAaFixed": "कस्टम (AA-निर्धारित)",
+    "presetCurrentTheme": "वर्तमान थीम",
+    "presetFromScreenshot": "स्क्रीनशॉट से",
+    "presetFromUrl": "{host} से",
+    "presetFromVibe": "वाइब: {vibe}"
   },
   "onboarding": {
     "header": {
@@ -779,7 +1098,19 @@
     "preview": {
       "show": "अपनी साइट का पूर्वावलोकन करें",
       "hide": "पूर्वावलोकन छिपाएँ",
-      "liveLabel": "लाइव पूर्वावलोकन"
+      "liveLabel": "लाइव पूर्वावलोकन",
+      "defaultName": "आपका नाम",
+      "defaultRole": "आपकी भूमिका",
+      "defaultHeroSubtitle": "मुझसे मेरे काम, मेरी पसंद, या मैं क्या बना रहा हूँ, इसके बारे में पूछें।",
+      "defaultCtaLabel": "संपर्क करें",
+      "defaultComposerPlaceholder": "मुझसे कुछ भी पूछें…",
+      "portfolio": "पोर्टफोलियो",
+      "newChat": "नई चैट",
+      "searchChats": "चैट खोजें",
+      "projects": "प्रोजेक्ट",
+      "recent": "हाल के",
+      "recentChatExample": "आपने हाल ही में क्या बनाया है?",
+      "heroGreeting": "नमस्ते, मैं {firstName} हूँ।"
     },
     "previewMode": {
       "light": "लाइट",
@@ -793,7 +1124,9 @@
     "save": {
       "configFailed": "कॉन्फ़िग सहेजना विफल ({status})",
       "themeFailed": "थीम सहेजना विफल ({status})",
-      "genericError": "सहेजते समय कुछ गड़बड़ हो गई।"
+      "genericError": "सहेजते समय कुछ गड़बड़ हो गई।",
+      "defaultHeroSubtitle": "मुझसे मेरे काम, मेरी पसंद, या मैं जो बना रहा हूँ उसके बारे में पूछें।",
+      "defaultComposerPlaceholder": "आप क्या जानना चाहेंगे?"
     },
     "steps": {
       "identity": {
@@ -875,6 +1208,14 @@
       },
       "email": {
         "label": "ईमेल"
+      },
+      "derived": {
+        "whoNamed": "{first} का AI ट्विन",
+        "whoUnnamed": "एक AI ट्विन",
+        "greeting": "नमस्ते — मैं {who} हूँ। मुझसे मेरे काम, मैं कैसे सोचता हूँ, या मैं क्या बना रहा हूँ उसके बारे में पूछें।",
+        "shortBio": "{role}. मुझसे मेरे काम, मैं कैसे सोचता हूँ, और मैं क्या बना रहा हूँ उसके बारे में पूछें।",
+        "positioningWithRole": "पहले पुरुष में, गर्मजोशी से और संक्षेप में उत्तर दें, एक विचारशील, अनुभवी {role} की तरह। प्राप्त संदर्भ पर आधारित रहें — कभी भी तथ्य, पदवियाँ, तिथियाँ या संख्याएँ न गढ़ें। पहले परिणाम बताएँ, फिर कैसे। यदि आपको नहीं पता, तो ऐसा कहें और जोड़ने की पेशकश करें।",
+        "positioning": "पहले पुरुष में, गर्मजोशी से और संक्षेप में उत्तर दें। प्राप्त संदर्भ पर आधारित रहें — कभी भी तथ्य, पदवियाँ, तिथियाँ या संख्याएँ न गढ़ें। पहले परिणाम बताएँ, फिर कैसे। यदि आपको नहीं पता, तो ऐसा कहें और जोड़ने की पेशकश करें।"
       }
     },
     "brand": {
@@ -1016,6 +1357,48 @@
         "withTheme": "सहेजना आपका कॉन्फ़िग लिखता है और चुनी गई थीम लागू करता है, फिर आपको आपकी लाइव साइट पर ले जाता है। जब तक आप सहेजते नहीं, कुछ भी प्रकाशित नहीं होता, और आप बाद में एडमिन क्षेत्र से इस सेटअप को फिर से चला सकते हैं या कुछ भी बदल सकते हैं।",
         "noTheme": "सहेजना आपका कॉन्फ़िग लिखता है और आपको आपकी लाइव साइट पर ले जाता है। जब तक आप सहेजते नहीं, कुछ भी प्रकाशित नहीं होता, और आप बाद में एडमिन क्षेत्र से इस सेटअप को फिर से चला सकते हैं या कुछ भी बदल सकते हैं।"
       }
+    },
+    "avatarUpload": {
+      "errorNotImage": "कृपया एक छवि फ़ाइल चुनें।",
+      "errorTooLarge": "वह छवि बहुत बड़ी है (अधिकतम 8MB)।",
+      "errorReadFailed": "वह छवि पढ़ी नहीं जा सकी — कोई दूसरी आज़माएँ।",
+      "uploadAriaLabel": "एक अवतार अपलोड करें",
+      "label": "अवतार",
+      "hint": "खींचें और छोड़ें या अपलोड करने के लिए क्लिक करें। तब तक हम आपके आद्याक्षरों का उपयोग करेंगे।",
+      "remove": "हटाएँ"
+    },
+    "stepSwitcher": {
+      "stepCount": "{total} में से चरण {current}",
+      "title": "किसी चरण पर जाएँ",
+      "description": "सेटअप चरणों के बीच नेविगेट करें।"
+    },
+    "themePicker": {
+      "surpriseToast": "आश्चर्य — {label}",
+      "surpriseMe": "मुझे चौंकाएँ",
+      "fullControl": "रंग, फ़ॉन्ट, रेडियस और शैडो पर पूरा नियंत्रण चाहते हैं? सेटअप के बाद <studioLink>Theme Studio खोलें</studioLink>।"
+    },
+    "keyField": {
+      "connected": "कनेक्ट किया गया",
+      "disconnect": "डिस्कनेक्ट करें",
+      "removing": "हटाया जा रहा है…",
+      "replace": "बदलें",
+      "replacePlaceholder": "प्रतिस्थापन कुंजी पेस्ट करें",
+      "showKey": "कुंजी दिखाएँ",
+      "hideKey": "कुंजी छिपाएँ",
+      "cancel": "रद्द करें",
+      "test": "जाँचें",
+      "testing": "जाँच हो रही है",
+      "save": "सहेजें",
+      "saving": "सहेजा जा रहा है",
+      "valid": "मान्य",
+      "keySaved": "एक कुंजी सहेजी गई है।",
+      "saved": "{label} सहेजी गई।",
+      "removed": "{label} हटाई गई।",
+      "validationFailed": "सत्यापन विफल रहा।",
+      "validatorUnreachable": "सत्यापनकर्ता तक नहीं पहुँच सके। फिर से प्रयास करें।",
+      "saveFailed": "सहेजना विफल रहा।",
+      "removeFailed": "कुंजी हटाई नहीं जा सकी।",
+      "serverUnreachable": "सर्वर तक नहीं पहुँच सके। फिर से प्रयास करें।"
     }
   },
   "interview": {
@@ -1121,7 +1504,20 @@
       "savedNoGemini": "सहेजा गया — एक Gemini कुंजी जोड़ें ताकि आपका ट्विन इसका उपयोग कर सके।",
       "networkError": "नेटवर्क त्रुटि — नहीं सहेज सके।"
     },
-    "noGeminiNote": "सहेजना इस बातचीत को आपके ट्विन के लिए नोट्स में बदल देता है। एक Gemini कुंजी जोड़ें ताकि यह उन्हें चैट में भी याद कर सके।"
+    "noGeminiNote": "सहेजना इस बातचीत को आपके ट्विन के लिए नोट्स में बदल देता है। एक Gemini कुंजी जोड़ें ताकि यह उन्हें चैट में भी याद कर सके।",
+    "languageSelect": {
+      "label": "साक्षात्कार भाषा",
+      "placeholder": "English"
+    },
+    "disabled": {
+      "heading": "साक्षात्कार बंद है",
+      "description": "अपने ट्विन को आपका साक्षात्कार लेने देने के लिए इसे अपने कॉन्फ़िग में सक्षम करें (<code>interview.enabled</code>)।",
+      "backToSite": "साइट पर वापस"
+    },
+    "download": {
+      "transcriptHeading": "साक्षात्कार प्रतिलेख",
+      "youLabel": "आप"
+    }
   },
   "usage": {
     "midnight": "मध्यरात्रि",
@@ -1178,6 +1574,10 @@
       "ofCap": "{cap} में से",
       "messagesLeft": "आज <value>{count}</value> {count, plural, one {संदेश} other {संदेश}} शेष",
       "noCap": "कोई दैनिक सीमा सेट नहीं"
+    },
+    "page": {
+      "heading": "उपयोग",
+      "intro": "यह चैट मालिक के अपने AI बजट पर चलती है। इसे सभी के लिए मुफ़्त और तेज़ बनाए रखने के लिए, कुछ हल्की दैनिक सीमाएँ हैं — यहाँ बताया गया है कि वे कैसे काम करती हैं और आपने इस डिवाइस पर कितना उपयोग किया है।"
     }
   },
   "models": {

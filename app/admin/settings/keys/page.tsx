@@ -1,4 +1,6 @@
 import { AlertCircle, CheckCircle2, FileText, Info } from "lucide-react";
+import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 
 import { config } from "@/lib/config";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
@@ -20,6 +22,7 @@ export const runtime = "nodejs";
 
 /** Settings → Keys & retrieval tab: the API keys + retrieval engine the twin runs on. */
 export default async function SettingsKeysPage() {
+  const t = await getTranslations("adminSettings");
   const hasGemini = Boolean(resolveGeminiApiKey());
   const hasOpenRouter = Boolean(process.env.OPENROUTER_API_KEY);
   const backend = config.rag.backend;
@@ -34,8 +37,8 @@ export default async function SettingsKeysPage() {
   return (
     <div className="space-y-6">
       <CollapsibleSection
-        title="Connections"
-        description="The API keys your twin runs on."
+        title={t("keys.connectionsTitle")}
+        description={t("keys.connectionsDescription")}
         defaultOpen
         action={<KeysInfo />}
       >
@@ -43,8 +46,8 @@ export default async function SettingsKeysPage() {
       </CollapsibleSection>
 
       <CollapsibleSection
-        title="Retrieval"
-        description="How your twin recalls your knowledge at chat time."
+        title={t("keys.retrievalTitle")}
+        description={t("keys.retrievalDescription")}
         defaultOpen
       >
         <div className="space-y-4">
@@ -54,46 +57,53 @@ export default async function SettingsKeysPage() {
             <div className="space-y-3 border-t border-border pt-4">
               <StatusRow
                 ok={local.chunks > 0}
-                okLabel="Indexed"
-                badLabel="Not indexed"
-                title="Local vector index"
+                okLabel={t("keys.indexed")}
+                badLabel={t("keys.notIndexed")}
+                title={t("keys.localVectorIndexTitle")}
                 detail={
                   local.chunks > 0
-                    ? `${local.chunks} chunks · ${(local.bytes / 1024).toFixed(0)} KB · ${
-                        local.where === "blob" ? "Vercel Blob" : `${config.rag.contentDir}/.vectors.json`
-                      }${local.builtAt ? ` · built ${local.builtAt.slice(0, 10)}` : ""}`
-                    : "Add files under Knowledge, then index to build the vectors file."
+                    ? t("keys.localVectorIndexDetail", {
+                        chunks: local.chunks,
+                        kb: (local.bytes / 1024).toFixed(0),
+                        source:
+                          local.where === "blob"
+                            ? "Vercel Blob"
+                            : `${config.rag.contentDir}/.vectors.json`,
+                        built: local.builtAt
+                          ? t("keys.builtSuffix", { date: local.builtAt.slice(0, 10) })
+                          : "",
+                      })
+                    : t("keys.localVectorIndexEmpty")
                 }
               />
               <ReindexButton
                 provisioned={provisioned}
                 canIndex={hasOpenRouter}
-                missingKeyHint="Add an OpenRouter key (in Connections above) to build the retrieval index."
+                missingKeyHint={t("keys.missingOpenRouterKeyHint")}
               />
               <p className="text-muted-foreground/80 text-xs">
-                Images index by AI caption here — an approximation. For true image embeddings, switch
-                the backend above to File Search.
+                {t("keys.imageCaptionNote")}
               </p>
             </div>
           ) : backend === "filesearch" ? (
             <div className="space-y-3 border-t border-border pt-4">
               <StatusRow
                 ok={storeSet}
-                okLabel="Set"
-                badLabel="Not provisioned"
-                title="File Search store"
-                detail={storeSet ? storeName : "Index below (or run provision-store) to create + populate the store."}
+                okLabel={t("keys.set")}
+                badLabel={t("keys.notProvisioned")}
+                title={t("keys.fileSearchStoreTitle")}
+                detail={storeSet ? storeName : t("keys.fileSearchStoreEmpty")}
               />
               <ReindexButton
                 provisioned={provisioned}
                 canIndex={hasGemini}
-                missingKeyHint="Add a Gemini key (in Connections above) to build the File Search store."
+                missingKeyHint={t("keys.missingGeminiKeyHint")}
               />
               <RetrievalModelField />
             </div>
           ) : (
             <p className="text-muted-foreground border-t border-border pt-4 text-xs">
-              Retrieval is off — the twin answers from its persona only.
+              {t("keys.retrievalOff")}
             </p>
           )}
 
@@ -106,19 +116,20 @@ export default async function SettingsKeysPage() {
 
 /** Terse degrade-mode + storage note, tucked behind an info affordance. */
 function KeysInfo() {
+  const t = useTranslations("adminSettings");
   return (
     <Tooltip>
       <TooltipTrigger
         type="button"
-        aria-label="How keys are stored"
+        aria-label={t("keys.howKeysStoredLabel")}
         className="text-muted-foreground hover:text-foreground -m-1 rounded-md p-1 transition-colors"
       >
         <Info className="size-4" aria-hidden />
       </TooltipTrigger>
       <TooltipContent side="bottom" className="max-w-xs leading-relaxed">
-        Saved to <code className="font-mono">.env.local</code> in dev (host env vars in
-        production). Disconnect revokes a key. With no keys, the twin still runs — a demo reply
-        plus persona-only answers.
+        {t.rich("keys.howKeysStoredTooltip", {
+          code: (chunks) => <code className="font-mono">{chunks}</code>,
+        })}
       </TooltipContent>
     </Tooltip>
   );

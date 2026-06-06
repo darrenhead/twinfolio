@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
+import { getTranslations } from "next-intl/server";
 
 import { config } from "@/lib/config";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
@@ -40,15 +41,17 @@ export default async function InterviewPage({
   }
 
   if (!config.interview.enabled) {
+    const t = await getTranslations("interview");
     return (
       <div className="bg-background flex h-dvh flex-col items-center justify-center gap-3 px-6 text-center">
-        <h1 className="text-lg font-semibold">The interview is turned off</h1>
+        <h1 className="text-lg font-semibold">{t("disabled.heading")}</h1>
         <p className="text-muted-foreground max-w-sm text-sm">
-          Enable it in your config (<code className="font-mono">interview.enabled</code>) to let your
-          twin interview you.
+          {t.rich("disabled.description", {
+            code: (chunks) => <code className="font-mono">{chunks}</code>,
+          })}
         </p>
         <Link href="/" className="text-primary text-sm hover:underline">
-          Back to site
+          {t("disabled.backToSite")}
         </Link>
       </div>
     );

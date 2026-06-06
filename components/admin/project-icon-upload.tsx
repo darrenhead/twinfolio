@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { ImagePlus, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 
@@ -26,6 +27,7 @@ export function ProjectIconUpload({
   /** Stores the new icon as a data URL, or "" when removed. */
   onChange: (path: string) => void;
 }) {
+  const t = useTranslations("adminKnowledge");
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
@@ -34,23 +36,23 @@ export function ProjectIconUpload({
     async (file: File | undefined) => {
       if (!file) return;
       if (!file.type.startsWith("image/")) {
-        toast.error("Please choose an image file.");
+        toast.error(t("projectIcon.toast.notImage"));
         return;
       }
       if (file.size > 8 * 1024 * 1024) {
-        toast.error("That image is too large (max 8MB).");
+        toast.error(t("projectIcon.toast.tooLarge"));
         return;
       }
       setBusy(true);
       try {
         onChange(await fileToAvatarDataUrl(file));
       } catch {
-        toast.error("Couldn't read that image — try another.");
+        toast.error(t("projectIcon.toast.readFailed"));
       } finally {
         setBusy(false);
       }
     },
-    [onChange],
+    [onChange, t],
   );
 
   return (
@@ -68,7 +70,7 @@ export function ProjectIconUpload({
           setDragging(false);
           void handleFile(e.dataTransfer.files?.[0]);
         }}
-        aria-label="Upload a project icon"
+        aria-label={t("projectIcon.uploadAria")}
         className={cn(
           "group focus-visible:ring-ring/30 relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg p-1 outline-none transition-colors focus-visible:ring-3",
           value
@@ -96,10 +98,10 @@ export function ProjectIconUpload({
       />
       {value ? (
         <Button type="button" variant="ghost" size="sm" onClick={() => onChange("")}>
-          <X className="size-4" /> Remove
+          <X className="size-4" /> {t("projectIcon.remove")}
         </Button>
       ) : (
-        <p className="text-muted-foreground text-xs">Square PNG/SVG. Falls back to initials.</p>
+        <p className="text-muted-foreground text-xs">{t("projectIcon.hint")}</p>
       )}
     </div>
   );

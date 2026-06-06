@@ -100,7 +100,17 @@
     "chatActions": "Azioni chat",
     "rename": "Rinomina",
     "delete": "Elimina",
-    "toggleTheme": "Cambia tema"
+    "toggleTheme": "Cambia tema",
+    "brandMark": {
+      "openSidebar": "Apri barra laterale",
+      "home": "Home",
+      "portfolio": "Portfolio"
+    },
+    "themeToggle": {
+      "toggleTheme": "Attiva/disattiva tema",
+      "darkMode": "Modalità scura",
+      "lightMode": "Modalità chiara"
+    }
   },
   "adminNav": {
     "dashboard": "Dashboard",
@@ -127,7 +137,13 @@
     "urlPlaceholder": "https://example.com/article",
     "back": "Indietro",
     "fetchAndSave": "Recupera e salva",
-    "drawerDescription": "Azioni rapide per far crescere il tuo twin"
+    "drawerDescription": "Azioni rapide per far crescere il tuo twin",
+    "savingTo": "Salvataggio in",
+    "backToSite": "Torna al sito",
+    "adminDashboardAria": "Dashboard di amministrazione",
+    "studioBrand": "Studio",
+    "adminBrand": "Admin",
+    "openSidebar": "Apri la barra laterale"
   },
   "adminChrome": {
     "ownerMenu": "Menu proprietario",
@@ -152,7 +168,12 @@
     "setupIs": "è",
     "setupSuffix": "la password — nessun database richiesto.",
     "backToSite": "← Torna al sito",
-    "usage": "Utilizzo"
+    "usage": "Utilizzo",
+    "welcomeGate": {
+      "title": "L’onboarding è bloccato",
+      "backToSite": "← Torna al sito"
+    },
+    "setupTokenPlaceholder": "una lunga stringa casuale"
   },
   "home": {},
   "projects": {
@@ -191,7 +212,13 @@
       "minutesAgo": "{count} min fa",
       "hoursAgo": "{count} h fa",
       "daysAgo": "{count} g fa"
-    }
+    },
+    "statusLive": "Online",
+    "statusWip": "In corso",
+    "statusArchived": "Archiviato",
+    "heroVisitSite": "Visita il sito",
+    "heroCode": "Codice",
+    "heroBuiltWith": "Costruito con"
   },
   "contact": {
     "heading": "Mettiti in contatto",
@@ -443,6 +470,140 @@
       "description": "La lingua predefinita in cui parla il tuo twin quando ti intervista a voce. Puoi comunque cambiarla per ogni sessione nella schermata iniziale.",
       "languageLabel": "Lingua predefinita",
       "languageHelp": "Alcune lingue (ad es. il giapponese) vengono anche scritte nel prompt dell'intervistatore — non solo nel motore vocale — così l'intera conversazione resta in quella lingua. Salva qui sotto per applicare."
+    },
+    "tabs": {
+      "models": "Modelli",
+      "usage": "Utilizzo",
+      "keysAndRetrieval": "Chiavi e recupero"
+    },
+    "heading": "Impostazioni",
+    "subheading": "Il cervello su cui gira il tuo gemello, i tuoi limiti di spesa e le chiavi + il motore di recupero che ci sono dietro.",
+    "sectionsNavLabel": "Sezioni impostazioni",
+    "keys": {
+      "connectionsTitle": "Connessioni",
+      "connectionsDescription": "Le chiavi API su cui gira il tuo gemello.",
+      "retrievalTitle": "Recupero",
+      "retrievalDescription": "Come il tuo gemello richiama le tue conoscenze durante la chat.",
+      "indexed": "Indicizzato",
+      "notIndexed": "Non indicizzato",
+      "localVectorIndexTitle": "Indice vettoriale locale",
+      "localVectorIndexDetail": "{chunks} blocchi · {kb} KB · {source}{built}",
+      "builtSuffix": " · creato il {date}",
+      "localVectorIndexEmpty": "Aggiungi file in Conoscenze, poi indicizza per creare il file dei vettori.",
+      "missingOpenRouterKeyHint": "Aggiungi una chiave OpenRouter (in Connessioni qui sopra) per creare l’indice di recupero.",
+      "imageCaptionNote": "Qui le immagini vengono indicizzate tramite didascalia AI, un’approssimazione. Per veri embedding delle immagini, cambia il backend qui sopra in File Search.",
+      "set": "Impostata",
+      "notProvisioned": "Non provvista",
+      "fileSearchStoreTitle": "Store di File Search",
+      "fileSearchStoreEmpty": "Indicizza qui sotto (o esegui provision-store) per creare e popolare lo store.",
+      "missingGeminiKeyHint": "Aggiungi una chiave Gemini (in Connessioni qui sopra) per creare lo store di File Search.",
+      "retrievalOff": "Il recupero è disattivato: il gemello risponde solo in base alla sua persona.",
+      "howKeysStoredLabel": "Come vengono memorizzate le chiavi",
+      "howKeysStoredTooltip": "Salvate in <code>.env.local</code> in sviluppo (variabili d’ambiente dell’host in produzione). Disconnetti revoca una chiave. Senza chiavi, il gemello funziona comunque: una risposta demo più risposte basate solo sulla persona.",
+      "openRouterKeyLabel": "Chiave API OpenRouter",
+      "geminiKeyLabel": "Chiave API Gemini",
+      "required": "Obbligatoria",
+      "optional": "Facoltativa",
+      "powers": "alimenta",
+      "capabilities": {
+        "chat": "Chat",
+        "interview": "Intervista",
+        "memory": "Memoria",
+        "fileSearch": "File Search",
+        "voiceInterview": "Intervista vocale"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Limiti giornalieri",
+      "dailyCapsDescription": "Si azzerano ogni giorno. Imposta valori generosi, poi restringi se serve.",
+      "siteTokensPerDayLabel": "Token del sito / giorno",
+      "siteTokensPerDayHint": "Token totali tra tutti i visitatori.",
+      "siteTurnsPerDayLabel": "Turni del sito / giorno",
+      "siteTurnsPerDayHint": "Messaggi di chat totali in tutto il sito.",
+      "perVisitorTurnsPerDayLabel": "Turni per visitatore / giorno",
+      "perVisitorTurnsPerDayHint": "Budget di messaggi per IP.",
+      "perTurnEstimateTitle": "Stima per turno",
+      "perTurnEstimateDescription": "Usata per addebitare in anticipo il budget di token prima che un modello risponda.",
+      "simpleTurnLabel": "Turno semplice (token)",
+      "complexTurnLabel": "Turno complesso (token)",
+      "limitMessageTitle": "Messaggio di limite",
+      "limitMessageDescription": "Mostrato ai visitatori quando viene raggiunto un limite.",
+      "spendTitle": "Spesa (in tempo reale da OpenRouter)",
+      "spendDescription": "Il tuo conto AI reale, direttamente da OpenRouter: la fonte di verità per i costi.",
+      "loadingSpend": "Caricamento spesa…",
+      "spendLoadFailed": "Impossibile caricare la spesa al momento.",
+      "spendToday": "Oggi",
+      "spendWeek": "Questa settimana",
+      "spendMonth": "Questo mese",
+      "spendTotal": "Totale",
+      "noSpendLimit": "<strong>Nessun limite di spesa impostato: il tuo conto è senza tetto massimo.</strong> Impostane uno per limitarlo rigidamente →",
+      "spendOfLimit": "{used} su {limit} di limite",
+      "spendRemaining": "{remaining} rimanenti",
+      "openRouterActivity": "Attività OpenRouter",
+      "requestLogs": "Log delle richieste",
+      "perModelBreakdownNote": "il dettaglio per modello e i log si trovano su OpenRouter.",
+      "connectKeyForSpend": "Collega una chiave OpenRouter per vedere la spesa reale.",
+      "inAppCounters": "Contatori in-app",
+      "limitsOff": "limiti disattivati",
+      "siteWideToday": "In tutto il sito oggi: {turns} su {turnsCap} turni · {tokens} su {tokensCap} token",
+      "perInstanceNote": "Approssimativo tra le istanze in produzione: conteggiato per istanza serverless, quindi la verità sui costi reali qui sopra è OpenRouter.",
+      "protectionTitle": "Protezione",
+      "protectionDescription": "L’interruttore principale per ogni limite qui sopra. Disattivarlo rimuove i tuoi freni ai costi.",
+      "capHitNote": "Quando viene raggiunto un limite, i visitatori vedono il tuo messaggio di limite cordiale invece di una vera chiamata al modello. Niente viene addebitato oltre il limite.",
+      "enforceUsageLimits": "Applica i limiti di utilizzo",
+      "protectionOnHint": "Attiva: i limiti proteggono il tuo budget AI.",
+      "protectionOffHint": "Disattiva: nessun limite in-app. Solo il limite di credito di OpenRouter può fermare un conto fuori controllo.",
+      "turnOffProtectionConfirm": "Disattivare la protezione utilizzo?",
+      "turnOffProtectionBody": "Ogni visitatore potrà chattare con <strong>nessun limite per visitatore o per l’intero sito</strong>. Un picco di traffico o un abuso potrebbe far lievitare il tuo conto OpenRouter: l’unica cosa rimasta a fermarlo è il limite di credito di OpenRouter. Assicurati di averne impostato uno.",
+      "yesDisableProtection": "Sì, disattiva la protezione",
+      "cancel": "Annulla",
+      "setCreditLimit": "Imposta un limite di credito →"
+    },
+    "retrievalModel": {
+      "loading": "Caricamento…",
+      "label": "Modello di recupero della memoria · Gemini",
+      "separateModelLabel": "Perché questo è un modello Gemini separato",
+      "separateModelTooltip": "File Search è solo per Gemini, quindi questo resta Gemini anche se la tua chat gira su OpenRouter. Trova i passaggi corrispondenti; il tuo modello di chat risponde usandoli.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (ultima versione)",
+        "flash": "Gemini Flash (ultima versione)",
+        "pro": "Gemini Pro (ultima versione)"
+      },
+      "modelHints": {
+        "flashLite": "Consigliato per il recupero: il più veloce e il più economico (ci servono solo i passaggi corrispondenti, non una risposta rifinita)",
+        "flash": "Qualità superiore, ma può essere più lento sotto carico",
+        "pro": "Qualità massima, il più lento"
+      },
+      "custom": "Personalizzato…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Salvataggio",
+      "saved": "Salvato",
+      "save": "Salva",
+      "latestAliasLabel": "Perché gli alias -latest",
+      "latestAliasTooltip": "Gli alias <code>-latest</code> seguono automaticamente il modello attuale di Google, così non si interrompono quando un id datato (come <code>gemini-2.5-flash</code>) viene ritirato."
+    },
+    "backend": {
+      "loading": "Caricamento…",
+      "label": "Backend di recupero",
+      "labels": {
+        "local": "Vettori locali (veloce)",
+        "filesearch": "Gemini File Search (gestito)",
+        "none": "Disattivato (solo persona)"
+      },
+      "hints": {
+        "local": "Sotto 1s · embedding in content/.vectors.json · nessun database. Ideale per un corpus delle dimensioni di un portfolio.",
+        "filesearch": "Zero infrastruttura · gestisce PDF + corpus di grandi dimensioni · più lento (esegue una generazione LLM per ogni ricerca).",
+        "none": "Nessun recupero: il gemello risponde solo in base alla sua persona."
+      },
+      "saving": "Salvataggio",
+      "saved": "Salvato",
+      "save": "Salva",
+      "saveThenReindex": "Salva, poi Reindicizza qui sotto così il nuovo backend ha dei dati."
+    },
+    "showSources": {
+      "loading": "Caricamento…",
+      "label": "Mostra le fonti nella chat",
+      "description": "Permetti ai visitatori di vedere le ricevute delle fonti numerate su cui si basa ogni risposta (clicca un numero per aprire i passaggi corrispondenti). Disattiva per la privacy: il tuo twin usa comunque il tuo corpus, semplicemente non rivelerà da dove ha attinto."
     }
   },
   "adminDeploy": {
@@ -540,7 +701,10 @@
     "addMenu": {
       "uploadFiles": "Carica file",
       "importFromUrl": "Importa da URL",
-      "writeNote": "Scrivi una nota"
+      "writeNote": "Scrivi una nota",
+      "add": "Aggiungi",
+      "cancel": "Annulla",
+      "fetchAndSave": "Recupera e salva"
     },
     "urlImporter": {
       "placeholder": "https://example.com/article",
@@ -638,7 +802,134 @@
       "uploadFiles": "Carica file",
       "savedAs": "Salvato come <pattern></pattern> e indicizzato con il tuo corpus.",
       "noFiles": "Ancora nessun file caricato per questo progetto."
-    }
+    },
+    "docEditor": {
+      "newNoteTitle": "Nuova nota",
+      "backToKnowledge": "Torna a Conoscenze",
+      "deleteAria": "Elimina {name}",
+      "confirmDeleteAria": "Conferma eliminazione di {name} — permanente",
+      "delete": "Elimina",
+      "confirmDelete": "Conferma eliminazione",
+      "confirmDeleteStatus": "Premi di nuovo conferma eliminazione per rimuovere definitivamente questo documento.",
+      "fileNameLabel": "Nome del file",
+      "fileNameHint": ".md, .mdx o .txt — predefinito .md se ometti l’estensione.",
+      "tabSource": "Sorgente",
+      "tabEdit": "Modifica",
+      "tabPreview": "Anteprima",
+      "textareaSourceAria": "Sorgente del documento",
+      "textareaContentAria": "Contenuto del documento (markdown)",
+      "textareaPlaceholder": "# Titolo\n\nScrivi in markdown — fatti, storie, progetti, opinioni…",
+      "nothingToPreview": "Niente da visualizzare in anteprima per ora.",
+      "reindexAfterSaving": "Reindicizza dopo il salvataggio",
+      "reindexNeedsKey": "Aggiungi una chiave Gemini per reindicizzare",
+      "createNote": "Crea nota",
+      "save": "Salva",
+      "binary": {
+        "imageTitle": "Questa è un’immagine",
+        "binaryTitle": "Questo è un documento binario",
+        "imageBody": "Le immagini vengono indicizzate tramite Gemini File Search (multimodale) ma non possono essere visualizzate in anteprima o modificate qui.",
+        "binaryBody": "Questo file viene indicizzato tramite Gemini File Search ma non può essere visualizzato in anteprima o modificato come testo qui.",
+        "replaceHint": "Elimina e ricarica per sostituirlo."
+      },
+      "toast": {
+        "nameRequired": "Dai un nome alla nota (es. notes.md).",
+        "saveFailed": "Impossibile salvare.",
+        "reindexFailed": "Salvato, ma la reindicizzazione è fallita: riprova dalle Impostazioni.",
+        "created": "Creato {name}",
+        "saved": "Salvato {name}",
+        "reindexedDescription": "Reindicizzato nella memoria del tuo gemello.",
+        "reindexHintDescription": "Reindicizza nelle Impostazioni per aggiornare la memoria del tuo gemello.",
+        "saveNetworkError": "Errore di rete: impossibile salvare.",
+        "deleteFailed": "Impossibile eliminare.",
+        "removed": "Rimosso {name}",
+        "deleteNetworkError": "Errore di rete: impossibile eliminare."
+      }
+    },
+    "reindex": {
+      "indexing": "Indicizzazione…",
+      "reindex": "Reindicizza",
+      "indexNow": "Indicizza ora",
+      "rebuildHint": "Ricostruisce l’indice dal tuo corpus attuale.",
+      "firstTimeHint": "Crea l’indice per la prima volta.",
+      "toast": {
+        "indexFailed": "Impossibile indicizzare.",
+        "reindexed": "Corpus reindicizzato",
+        "freshIndex": "Creato un nuovo indice",
+        "itemCount": "{count, plural, one {# elemento.} other {# elementi.}}",
+        "networkError": "Errore di rete: impossibile indicizzare."
+      }
+    },
+    "graph": {
+      "canvasAria": "Grafo delle conoscenze: {nodeCount} nodi connessi tra {docCount, plural, one {# documento} other {# documenti}}, progetti, argomenti e tag. Usa i tasti freccia per spostarti, più e meno per lo zoom.",
+      "zoomIn": "Ingrandisci",
+      "zoomOut": "Riduci",
+      "resetView": "Reimposta vista",
+      "closeDetails": "Chiudi dettagli",
+      "detailsAria": "{kind} dettagli: {label}",
+      "openDocument": "Apri documento",
+      "open": "Apri",
+      "linkedTo": "Collegato a {list}.",
+      "standalone": "Non ancora collegato ad altri argomenti o progetti: una sorgente autonoma.",
+      "kind": {
+        "self": {
+          "label": "Tu",
+          "blurb": "Il centro del tuo gemello: tutto riconduce qui."
+        },
+        "document": {
+          "label": "Documento",
+          "blurb": "Un file sorgente da cui il tuo gemello recupera informazioni."
+        },
+        "topic": {
+          "label": "Argomento",
+          "blurb": "Un titolo di sezione condiviso tra i tuoi documenti."
+        },
+        "project": {
+          "label": "Progetto",
+          "blurb": "Qualcosa che hai costruito."
+        },
+        "tag": {
+          "label": "Tag",
+          "blurb": "Un tema condiviso tra i progetti."
+        }
+      },
+      "legend": {
+        "self": "Tu",
+        "documents": "Documenti",
+        "topics": "Argomenti",
+        "projects": "Progetti",
+        "tags": "Tag"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# documento} other {# documenti}}",
+        "topic": "{count, plural, one {# argomento} other {# argomenti}}",
+        "project": "{count, plural, one {# progetto} other {# progetti}}",
+        "tag": "{count, plural, one {# tag} other {# tag}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {Documento} other {Documenti}}",
+        "topic": "{count, plural, one {Argomento} other {Argomenti}}",
+        "project": "{count, plural, one {Progetto} other {Progetti}}",
+        "tag": "{count, plural, one {Tag} other {Tag}}"
+      }
+    },
+    "map": {
+      "closeMap": "Chiudi mappa",
+      "close": "Chiudi",
+      "emptyTitle": "La tua mappa cresce man mano che aggiungi ricordi",
+      "emptyBody": "Aggiungi un documento o fatti intervistare dal tuo gemello, e le connessioni che impariamo su di te verranno disegnate qui."
+    },
+    "projectIcon": {
+      "uploadAria": "Carica un’icona del progetto",
+      "remove": "Rimuovi",
+      "hint": "PNG/SVG quadrato. In mancanza, usa le iniziali.",
+      "toast": {
+        "notImage": "Scegli un file immagine.",
+        "tooLarge": "Quell’immagine è troppo grande (max 8MB).",
+        "readFailed": "Impossibile leggere quell’immagine: provane un’altra."
+      }
+    },
+    "interviewAbout": "Intervista su {name}",
+    "interviewAboutThis": "Intervista su questo"
   },
   "themeStudio": {
     "toastRandomized": "Generato casualmente · {label}",
@@ -763,7 +1054,35 @@
     "shadowSoft": "Profondità ambientale sottile, basso contrasto.",
     "shadowDefault": "Impostazioni predefinite di shadcn — elevazione delicata.",
     "shadowBold": "Sollevamento più marcato, opacità ~2× rispetto al predefinito.",
-    "shadowBrutal": "Offset netti, nessuna sfocatura — per brutalismo / neobrutalismo."
+    "shadowBrutal": "Offset netti, nessuna sfocatura — per brutalismo / neobrutalismo.",
+    "logoUpload": {
+      "errorNotImage": "Scegli un file immagine.",
+      "errorTooLarge": "Quell’immagine è troppo grande (max 8MB).",
+      "errorReadFailed": "Impossibile leggere quell’immagine: provane un’altra.",
+      "uploadAriaLabel": "Carica un logo",
+      "description": "Funziona meglio un PNG o SVG con sfondo trasparente. Una volta impostato, sostituisce il nome del sito nell’intestazione.",
+      "remove": "Rimuovi logo"
+    },
+    "modeSwitch": {
+      "switchToDark": "Passa alla modalità scura",
+      "switchToLight": "Passa alla modalità chiara",
+      "colorMode": "Modalità colore",
+      "lightMode": "Modalità chiara",
+      "darkMode": "Modalità scura"
+    },
+    "themeToggle": {
+      "toggleDarkMode": "Attiva/disattiva modalità scura"
+    },
+    "openColorPicker": "Apri il selettore di colore per {token}",
+    "fontPickPlaceholder": "Scegli un font…",
+    "fontCustomOption": "Personalizzato — {family}",
+    "fontCustomCurrent": "attuale",
+    "presetCustom": "Personalizzato",
+    "presetCustomAaFixed": "Personalizzato (corretto AA)",
+    "presetCurrentTheme": "Tema attuale",
+    "presetFromScreenshot": "Da screenshot",
+    "presetFromUrl": "Da {host}",
+    "presetFromVibe": "Vibe: {vibe}"
   },
   "onboarding": {
     "header": {
@@ -779,7 +1098,19 @@
     "preview": {
       "show": "Anteprima del tuo sito",
       "hide": "Nascondi anteprima",
-      "liveLabel": "Anteprima dal vivo"
+      "liveLabel": "Anteprima dal vivo",
+      "defaultName": "Il tuo nome",
+      "defaultRole": "Il tuo ruolo",
+      "defaultHeroSubtitle": "Chiedimi del mio lavoro, dei miei gusti o di cosa sto costruendo.",
+      "defaultCtaLabel": "Mettiti in contatto",
+      "defaultComposerPlaceholder": "Chiedimi qualsiasi cosa…",
+      "portfolio": "Portfolio",
+      "newChat": "Nuova chat",
+      "searchChats": "Cerca nelle chat",
+      "projects": "Progetti",
+      "recent": "Recenti",
+      "recentChatExample": "Cosa hai costruito di recente?",
+      "heroGreeting": "Ciao, sono {firstName}."
     },
     "previewMode": {
       "light": "Chiaro",
@@ -793,7 +1124,9 @@
     "save": {
       "configFailed": "Salvataggio della config fallito ({status})",
       "themeFailed": "Salvataggio del tema fallito ({status})",
-      "genericError": "Qualcosa è andato storto durante il salvataggio."
+      "genericError": "Qualcosa è andato storto durante il salvataggio.",
+      "defaultHeroSubtitle": "Chiedimi del mio lavoro, dei miei gusti o di cosa sto costruendo.",
+      "defaultComposerPlaceholder": "Cosa vuoi sapere?"
     },
     "steps": {
       "identity": {
@@ -875,6 +1208,14 @@
       },
       "email": {
         "label": "Email"
+      },
+      "derived": {
+        "whoNamed": "Il twin AI di {first}",
+        "whoUnnamed": "un twin AI",
+        "greeting": "Ciao — sono {who}. Chiedimi del mio lavoro, di come ragiono o di cosa sto costruendo.",
+        "shortBio": "{role}. Chiedimi del mio lavoro, di come ragiono e di cosa sto costruendo.",
+        "positioningWithRole": "Rispondi in prima persona, in modo caloroso e conciso, come un {role} riflessivo ed esperto. Resta ancorato al contesto recuperato: non inventare mai fatti, titoli, date o numeri. Parti dal risultato, poi spiega il come. Se non sai qualcosa, dillo e offriti di metterti in contatto.",
+        "positioning": "Rispondi in prima persona, in modo caloroso e conciso. Resta ancorato al contesto recuperato: non inventare mai fatti, titoli, date o numeri. Parti dal risultato, poi spiega il come. Se non sai qualcosa, dillo e offriti di metterti in contatto."
       }
     },
     "brand": {
@@ -1016,6 +1357,48 @@
         "withTheme": "Il salvataggio scrive la tua config e applica il tema scelto, poi ti porta al tuo sito live. Nulla viene pubblicato finché non salvi, e puoi rieseguire questa configurazione o modificare qualsiasi cosa più tardi dall'area admin.",
         "noTheme": "Il salvataggio scrive la tua config e ti porta al tuo sito live. Nulla viene pubblicato finché non salvi, e puoi rieseguire questa configurazione o modificare qualsiasi cosa più tardi dall'area admin."
       }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Scegli un file immagine.",
+      "errorTooLarge": "Quell’immagine è troppo grande (max 8MB).",
+      "errorReadFailed": "Impossibile leggere quell’immagine: provane un’altra.",
+      "uploadAriaLabel": "Carica un avatar",
+      "label": "Avatar",
+      "hint": "Trascina e rilascia o clicca per caricare. Fino ad allora useremo le tue iniziali.",
+      "remove": "Rimuovi"
+    },
+    "stepSwitcher": {
+      "stepCount": "Passaggio {current} di {total}",
+      "title": "Vai a un passaggio",
+      "description": "Naviga tra i passaggi di configurazione."
+    },
+    "themePicker": {
+      "surpriseToast": "Sorpresa — {label}",
+      "surpriseMe": "Sorprendimi",
+      "fullControl": "Vuoi il pieno controllo di colori, font, raggio e ombre? <studioLink>Apri il Theme Studio</studioLink> dopo la configurazione."
+    },
+    "keyField": {
+      "connected": "Collegata",
+      "disconnect": "Scollega",
+      "removing": "Rimozione…",
+      "replace": "Sostituisci",
+      "replacePlaceholder": "Incolla la chiave sostitutiva",
+      "showKey": "Mostra chiave",
+      "hideKey": "Nascondi chiave",
+      "cancel": "Annulla",
+      "test": "Prova",
+      "testing": "Prova in corso",
+      "save": "Salva",
+      "saving": "Salvataggio",
+      "valid": "Valida",
+      "keySaved": "Una chiave è salvata.",
+      "saved": "{label} salvata.",
+      "removed": "{label} rimossa.",
+      "validationFailed": "Convalida non riuscita.",
+      "validatorUnreachable": "Impossibile raggiungere il validatore. Riprova.",
+      "saveFailed": "Salvataggio non riuscito.",
+      "removeFailed": "Impossibile rimuovere la chiave.",
+      "serverUnreachable": "Impossibile raggiungere il server. Riprova."
     }
   },
   "interview": {
@@ -1121,7 +1504,20 @@
       "savedNoGemini": "Salvato — aggiungi una chiave Gemini così il tuo twin può usarlo.",
       "networkError": "Errore di rete — impossibile salvare."
     },
-    "noGeminiNote": "Il salvataggio trasforma questa conversazione in note per il tuo twin. Aggiungi una chiave Gemini così può richiamarle anche in chat."
+    "noGeminiNote": "Il salvataggio trasforma questa conversazione in note per il tuo twin. Aggiungi una chiave Gemini così può richiamarle anche in chat.",
+    "languageSelect": {
+      "label": "Lingua dell’intervista",
+      "placeholder": "Inglese"
+    },
+    "disabled": {
+      "heading": "L’intervista è disattivata",
+      "description": "Abilitala nella tua configurazione (<code>interview.enabled</code>) per lasciare che il tuo gemello ti intervisti.",
+      "backToSite": "Torna al sito"
+    },
+    "download": {
+      "transcriptHeading": "Trascrizione dell'intervista",
+      "youLabel": "Tu"
+    }
   },
   "usage": {
     "midnight": "mezzanotte",
@@ -1178,6 +1574,10 @@
       "ofCap": "di {cap}",
       "messagesLeft": "<value>{count}</value> {count, plural, one {messaggio rimasto} other {messaggi rimasti}} oggi",
       "noCap": "Nessun tetto giornaliero impostato"
+    },
+    "page": {
+      "heading": "Utilizzo",
+      "intro": "Questa chat funziona con il budget AI del proprietario. Per mantenerla gratuita e veloce per tutti, ci sono limiti giornalieri leggeri: ecco come funzionano e cosa hai usato su questo dispositivo."
     }
   },
   "models": {

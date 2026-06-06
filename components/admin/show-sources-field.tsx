@@ -1,6 +1,7 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { useConfigEditor } from "@/app/admin/_lib";
 import { Label } from "@/components/ui/label";
@@ -14,9 +15,10 @@ import { Switch } from "@/components/ui/switch";
  */
 export function ShowSourcesField() {
   const { config, setConfig, state, save } = useConfigEditor();
+  const t = useTranslations("adminSettings");
 
   if (!config) {
-    return <p className="text-muted-foreground text-sm">Loading…</p>;
+    return <p className="text-muted-foreground text-sm">{t("showSources.loading")}</p>;
   }
 
   const toggle = (v: boolean) => {
@@ -29,12 +31,10 @@ export function ShowSourcesField() {
     <div className="border-border flex items-start justify-between gap-4 border-t pt-4">
       <div className="space-y-1">
         <Label htmlFor="show-sources" className="cursor-pointer">
-          Show sources in chat
+          {t("showSources.label")}
         </Label>
         <p className="text-muted-foreground text-xs leading-relaxed">
-          Let visitors see the numbered source receipts each answer is grounded in (click a number
-          to open the matched passages). Turn off for privacy — your twin still uses your corpus, it
-          just won&rsquo;t reveal what it pulled from.
+          {t("showSources.description")}
         </p>
       </div>
       <div className="flex items-center gap-2 pt-0.5">

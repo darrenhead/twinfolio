@@ -100,7 +100,17 @@
     "chatActions": "채팅 작업",
     "rename": "이름 변경",
     "delete": "삭제",
-    "toggleTheme": "테마 전환"
+    "toggleTheme": "테마 전환",
+    "brandMark": {
+      "openSidebar": "사이드바 열기",
+      "home": "홈",
+      "portfolio": "포트폴리오"
+    },
+    "themeToggle": {
+      "toggleTheme": "테마 전환",
+      "darkMode": "다크 모드",
+      "lightMode": "라이트 모드"
+    }
   },
   "adminNav": {
     "dashboard": "대시보드",
@@ -127,7 +137,13 @@
     "urlPlaceholder": "https://example.com/article",
     "back": "뒤로",
     "fetchAndSave": "가져와 저장",
-    "drawerDescription": "트윈을 키우는 빠른 작업"
+    "drawerDescription": "트윈을 키우는 빠른 작업",
+    "savingTo": "저장 위치",
+    "backToSite": "사이트로 돌아가기",
+    "adminDashboardAria": "관리자 대시보드",
+    "studioBrand": "Studio",
+    "adminBrand": "Admin",
+    "openSidebar": "사이드바 열기"
   },
   "adminChrome": {
     "ownerMenu": "소유자 메뉴",
@@ -152,7 +168,12 @@
     "setupIs": "곧",
     "setupSuffix": "비밀번호입니다 — 데이터베이스가 필요 없습니다.",
     "backToSite": "← 사이트로 돌아가기",
-    "usage": "사용량"
+    "usage": "사용량",
+    "welcomeGate": {
+      "title": "온보딩이 잠겨 있습니다",
+      "backToSite": "← 사이트로 돌아가기"
+    },
+    "setupTokenPlaceholder": "길고 무작위한 문자열"
   },
   "home": {},
   "projects": {
@@ -191,7 +212,13 @@
       "minutesAgo": "{count}분 전",
       "hoursAgo": "{count}시간 전",
       "daysAgo": "{count}일 전"
-    }
+    },
+    "statusLive": "라이브",
+    "statusWip": "진행 중",
+    "statusArchived": "보관됨",
+    "heroVisitSite": "사이트 방문",
+    "heroCode": "코드",
+    "heroBuiltWith": "사용 기술"
   },
   "contact": {
     "heading": "연락하기",
@@ -443,6 +470,140 @@
       "description": "트윈이 음성으로 인터뷰할 때 사용하는 기본 언어입니다. 시작 화면에서 세션마다 변경할 수 있습니다.",
       "languageLabel": "기본 언어",
       "languageHelp": "일부 언어(예: 일본어)는 음성 엔진뿐만 아니라 인터뷰어 프롬프트에도 작성되어, 전체 대화가 해당 언어로 유지됩니다. 적용하려면 아래에서 저장하세요."
+    },
+    "tabs": {
+      "models": "모델",
+      "usage": "사용량",
+      "keysAndRetrieval": "키 및 검색"
+    },
+    "heading": "설정",
+    "subheading": "트윈이 구동되는 두뇌, 지출 한도, 그리고 그 뒤의 키 + 검색 엔진입니다.",
+    "sectionsNavLabel": "설정 섹션",
+    "keys": {
+      "connectionsTitle": "연결",
+      "connectionsDescription": "트윈이 구동되는 API 키입니다.",
+      "retrievalTitle": "검색",
+      "retrievalDescription": "트윈이 채팅 시점에 당신의 지식을 불러오는 방식입니다.",
+      "indexed": "색인됨",
+      "notIndexed": "색인 안 됨",
+      "localVectorIndexTitle": "로컬 벡터 색인",
+      "localVectorIndexDetail": "청크 {chunks}개 · {kb} KB · {source}{built}",
+      "builtSuffix": " · {date}에 생성됨",
+      "localVectorIndexEmpty": "지식에서 파일을 추가한 다음 색인하여 벡터 파일을 생성하세요.",
+      "missingOpenRouterKeyHint": "검색 색인을 생성하려면 (위 연결에서) OpenRouter 키를 추가하세요.",
+      "imageCaptionNote": "여기서는 이미지가 AI 캡션으로 색인됩니다 — 근사치입니다. 진정한 이미지 임베딩을 원하면 위에서 백엔드를 File Search로 전환하세요.",
+      "set": "설정됨",
+      "notProvisioned": "프로비저닝 안 됨",
+      "fileSearchStoreTitle": "File Search 스토어",
+      "fileSearchStoreEmpty": "아래에서 색인하거나 provision-store를 실행하여 스토어를 생성하고 채우세요.",
+      "missingGeminiKeyHint": "File Search 스토어를 생성하려면 (위 연결에서) Gemini 키를 추가하세요.",
+      "retrievalOff": "검색이 꺼져 있습니다 — 트윈이 페르소나만으로 답변합니다.",
+      "howKeysStoredLabel": "키 저장 방식",
+      "howKeysStoredTooltip": "개발 환경에서는 <code>.env.local</code>에 저장됩니다(프로덕션에서는 호스트 환경 변수). 연결 해제하면 키가 폐기됩니다. 키가 없어도 트윈은 계속 동작합니다 — 데모 응답과 페르소나 기반 답변을 제공합니다.",
+      "openRouterKeyLabel": "OpenRouter API 키",
+      "geminiKeyLabel": "Gemini API 키",
+      "required": "필수",
+      "optional": "선택",
+      "powers": "지원 기능",
+      "capabilities": {
+        "chat": "채팅",
+        "interview": "인터뷰",
+        "memory": "메모리",
+        "fileSearch": "File Search",
+        "voiceInterview": "음성 인터뷰"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "일일 한도",
+      "dailyCapsDescription": "매일 초기화됩니다. 넉넉하게 설정한 뒤 필요하면 조이세요.",
+      "siteTokensPerDayLabel": "사이트 토큰 / 일",
+      "siteTokensPerDayHint": "모든 방문자에 걸친 총 토큰 수입니다.",
+      "siteTurnsPerDayLabel": "사이트 턴 / 일",
+      "siteTurnsPerDayHint": "사이트 전체의 총 채팅 메시지 수입니다.",
+      "perVisitorTurnsPerDayLabel": "방문자당 턴 / 일",
+      "perVisitorTurnsPerDayHint": "IP별 메시지 예산입니다.",
+      "perTurnEstimateTitle": "턴당 추정치",
+      "perTurnEstimateDescription": "모델이 응답하기 전에 토큰 예산을 선차감하는 데 사용됩니다.",
+      "simpleTurnLabel": "단순 턴(토큰)",
+      "complexTurnLabel": "복잡한 턴(토큰)",
+      "limitMessageTitle": "한도 메시지",
+      "limitMessageDescription": "한도에 도달하면 방문자에게 표시됩니다.",
+      "spendTitle": "지출(OpenRouter 실시간)",
+      "spendDescription": "실제 AI 청구액으로, OpenRouter에서 직접 가져옵니다 — 비용의 진실 기준입니다.",
+      "loadingSpend": "지출 불러오는 중…",
+      "spendLoadFailed": "지금 지출을 불러올 수 없습니다.",
+      "spendToday": "오늘",
+      "spendWeek": "이번 주",
+      "spendMonth": "이번 달",
+      "spendTotal": "합계",
+      "noSpendLimit": "<strong>지출 한도가 설정되지 않았습니다 — 청구액에 상한이 없습니다.</strong> 하나 설정해 하드 캡을 거세요 →",
+      "spendOfLimit": "한도 {limit} 중 {used}",
+      "spendRemaining": "{remaining} 남음",
+      "openRouterActivity": "OpenRouter 활동",
+      "requestLogs": "요청 로그",
+      "perModelBreakdownNote": "모델별 분석과 로그는 OpenRouter에 있습니다.",
+      "connectKeyForSpend": "실제 지출을 보려면 OpenRouter 키를 연결하세요.",
+      "inAppCounters": "앱 내 카운터",
+      "limitsOff": "한도 꺼짐",
+      "siteWideToday": "오늘 사이트 전체: 턴 {turnsCap} 중 {turns} · 토큰 {tokensCap} 중 {tokens}",
+      "perInstanceNote": "프로덕션에서는 인스턴스 전반의 근사치입니다 — 서버리스 인스턴스별로 집계되므로 위의 실제 비용 진실은 OpenRouter입니다.",
+      "protectionTitle": "보호",
+      "protectionDescription": "위의 모든 한도에 대한 마스터 스위치입니다. 비활성화하면 비용 제동 장치가 제거됩니다.",
+      "capHitNote": "한도에 도달하면 방문자에게는 실제 모델 호출 대신 친절한 한도 메시지가 표시됩니다. 한도를 넘어 청구되는 것은 없습니다.",
+      "enforceUsageLimits": "사용량 한도 적용",
+      "protectionOnHint": "켜짐 — 한도가 AI 예산을 보호합니다.",
+      "protectionOffHint": "꺼짐 — 앱 내 한도가 없습니다. 폭주하는 청구를 막을 수 있는 것은 OpenRouter 크레딧 한도뿐입니다.",
+      "turnOffProtectionConfirm": "사용량 보호를 끌까요?",
+      "turnOffProtectionBody": "모든 방문자가 <strong>방문자당 또는 사이트 전체 한도 없이</strong> 채팅할 수 있게 됩니다. 트래픽 급증이나 남용으로 OpenRouter 청구액이 치솟을 수 있으며, 이를 막을 수 있는 것은 OpenRouter 크레딧 한도뿐입니다. 반드시 한도를 설정해 두세요.",
+      "yesDisableProtection": "예, 보호 비활성화",
+      "cancel": "취소",
+      "setCreditLimit": "크레딧 한도 설정 →"
+    },
+    "retrievalModel": {
+      "loading": "불러오는 중…",
+      "label": "메모리 검색 모델 · Gemini",
+      "separateModelLabel": "이것이 별도의 Gemini 모델인 이유",
+      "separateModelTooltip": "File Search는 Gemini 전용이므로, 채팅이 OpenRouter에서 구동되더라도 이 부분은 Gemini로 유지됩니다. 이 모델이 일치하는 구절을 찾고, 채팅 모델이 그것을 사용해 답변합니다.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (최신)",
+        "flash": "Gemini Flash (최신)",
+        "pro": "Gemini Pro (최신)"
+      },
+      "modelHints": {
+        "flashLite": "검색에 권장 — 가장 빠르고 가장 저렴합니다(다듬어진 답변이 아니라 일치한 구절만 필요합니다)",
+        "flash": "품질이 더 높지만 부하가 걸리면 느려질 수 있습니다",
+        "pro": "최고 품질, 가장 느림"
+      },
+      "custom": "사용자 지정…",
+      "customPlaceholder": "gemini-…",
+      "saving": "저장 중",
+      "saved": "저장됨",
+      "save": "저장",
+      "latestAliasLabel": "-latest 별칭을 쓰는 이유",
+      "latestAliasTooltip": "<code>-latest</code> 별칭은 Google의 현재 모델을 자동 추적하므로, 날짜가 박힌 id(예: <code>gemini-2.5-flash</code>)가 폐기되어도 깨지지 않습니다."
+    },
+    "backend": {
+      "loading": "불러오는 중…",
+      "label": "검색 백엔드",
+      "labels": {
+        "local": "로컬 벡터(빠름)",
+        "filesearch": "Gemini File Search(관리형)",
+        "none": "끔(페르소나만)"
+      },
+      "hints": {
+        "local": "1초 미만 · content/.vectors.json의 임베딩 · 데이터베이스 없음. 포트폴리오 규모의 코퍼스에 가장 적합합니다.",
+        "filesearch": "인프라 불필요 · PDF + 대규모 코퍼스 처리 · 느림(조회마다 LLM 생성을 실행).",
+        "none": "검색 없음 — 트윈이 페르소나만으로 답변합니다."
+      },
+      "saving": "저장 중",
+      "saved": "저장됨",
+      "save": "저장",
+      "saveThenReindex": "저장한 다음, 새 백엔드에 데이터가 들어가도록 아래에서 재색인하세요."
+    },
+    "showSources": {
+      "loading": "로딩 중…",
+      "label": "채팅에 출처 표시",
+      "description": "각 답변의 근거가 된 번호 매겨진 출처 표시를 방문자가 볼 수 있게 합니다(번호를 클릭하면 일치하는 구절이 열립니다). 개인정보 보호를 위해 끄세요 — 트윈은 여전히 코퍼스를 사용하지만, 무엇을 참고했는지는 드러내지 않습니다."
     }
   },
   "adminDeploy": {
@@ -540,7 +701,10 @@
     "addMenu": {
       "uploadFiles": "파일 업로드",
       "importFromUrl": "URL에서 가져오기",
-      "writeNote": "메모 작성"
+      "writeNote": "노트 작성",
+      "add": "추가",
+      "cancel": "취소",
+      "fetchAndSave": "가져와 저장"
     },
     "urlImporter": {
       "placeholder": "https://example.com/article",
@@ -638,7 +802,134 @@
       "uploadFiles": "파일 업로드",
       "savedAs": "<pattern></pattern>(으)로 저장되고 코퍼스와 함께 색인되었습니다.",
       "noFiles": "아직 이 프로젝트에 업로드된 파일이 없습니다."
-    }
+    },
+    "docEditor": {
+      "newNoteTitle": "새 노트",
+      "backToKnowledge": "지식으로 돌아가기",
+      "deleteAria": "{name} 삭제",
+      "confirmDeleteAria": "{name} 삭제 확인 — 영구적",
+      "delete": "삭제",
+      "confirmDelete": "삭제 확인",
+      "confirmDeleteStatus": "이 문서를 영구적으로 제거하려면 삭제 확인을 다시 누르세요.",
+      "fileNameLabel": "파일 이름",
+      "fileNameHint": ".md, .mdx 또는 .txt — 확장자를 생략하면 .md가 기본값입니다.",
+      "tabSource": "소스",
+      "tabEdit": "편집",
+      "tabPreview": "미리보기",
+      "textareaSourceAria": "문서 소스",
+      "textareaContentAria": "문서 내용(마크다운)",
+      "textareaPlaceholder": "# 제목\n\n마크다운으로 작성하세요 — 사실, 이야기, 프로젝트, 의견…",
+      "nothingToPreview": "아직 미리볼 내용이 없습니다.",
+      "reindexAfterSaving": "저장 후 재색인",
+      "reindexNeedsKey": "재색인하려면 Gemini 키를 추가하세요",
+      "createNote": "노트 만들기",
+      "save": "저장",
+      "binary": {
+        "imageTitle": "이것은 이미지입니다",
+        "binaryTitle": "이것은 바이너리 문서입니다",
+        "imageBody": "이미지는 Gemini File Search(멀티모달)로 색인되지만 여기서는 미리보거나 편집할 수 없습니다.",
+        "binaryBody": "이 파일은 Gemini File Search로 색인되지만 여기서는 텍스트로 미리보거나 편집할 수 없습니다.",
+        "replaceHint": "교체하려면 삭제 후 다시 업로드하세요."
+      },
+      "toast": {
+        "nameRequired": "노트에 이름을 지정하세요(예: notes.md).",
+        "saveFailed": "저장할 수 없습니다.",
+        "reindexFailed": "저장되었지만 재색인에 실패했습니다 — 설정에서 다시 시도하세요.",
+        "created": "{name} 생성됨",
+        "saved": "{name} 저장됨",
+        "reindexedDescription": "트윈의 메모리에 재색인되었습니다.",
+        "reindexHintDescription": "트윈의 메모리를 업데이트하려면 설정에서 재색인하세요.",
+        "saveNetworkError": "네트워크 오류 — 저장할 수 없습니다.",
+        "deleteFailed": "삭제할 수 없습니다.",
+        "removed": "{name} 제거됨",
+        "deleteNetworkError": "네트워크 오류 — 삭제할 수 없습니다."
+      }
+    },
+    "reindex": {
+      "indexing": "색인 중…",
+      "reindex": "재색인",
+      "indexNow": "지금 색인",
+      "rebuildHint": "현재 코퍼스로 색인을 다시 빌드합니다.",
+      "firstTimeHint": "처음으로 색인을 빌드합니다.",
+      "toast": {
+        "indexFailed": "색인할 수 없습니다.",
+        "reindexed": "코퍼스를 재색인했습니다",
+        "freshIndex": "새 색인을 빌드했습니다",
+        "itemCount": "{count, plural, other {항목 #개.}}",
+        "networkError": "네트워크 오류 — 색인할 수 없습니다."
+      }
+    },
+    "graph": {
+      "canvasAria": "지식 그래프: {docCount, plural, other {문서 #개}}, 프로젝트, 주제, 태그에 걸친 연결된 노드 {nodeCount}개. 화살표 키로 이동하고, 플러스와 마이너스로 확대/축소하세요.",
+      "zoomIn": "확대",
+      "zoomOut": "축소",
+      "resetView": "보기 초기화",
+      "closeDetails": "세부 정보 닫기",
+      "detailsAria": "{kind} 세부 정보: {label}",
+      "openDocument": "문서 열기",
+      "open": "열기",
+      "linkedTo": "{list}에 연결됨.",
+      "standalone": "아직 다른 주제나 프로젝트에 연결되지 않음 — 독립 소스입니다.",
+      "kind": {
+        "self": {
+          "label": "당신",
+          "blurb": "당신 트윈의 중심 — 모든 것이 여기로 다시 연결됩니다."
+        },
+        "document": {
+          "label": "문서",
+          "blurb": "트윈이 검색하는 소스 파일입니다."
+        },
+        "topic": {
+          "label": "주제",
+          "blurb": "여러 문서에 공유되는 섹션 제목입니다."
+        },
+        "project": {
+          "label": "프로젝트",
+          "blurb": "당신이 만든 무언가입니다."
+        },
+        "tag": {
+          "label": "태그",
+          "blurb": "여러 프로젝트에 공유되는 테마입니다."
+        }
+      },
+      "legend": {
+        "self": "당신",
+        "documents": "문서",
+        "topics": "주제",
+        "projects": "프로젝트",
+        "tags": "태그"
+      },
+      "countLabel": {
+        "document": "{count, plural, other {문서 #개}}",
+        "topic": "{count, plural, other {주제 #개}}",
+        "project": "{count, plural, other {프로젝트 #개}}",
+        "tag": "{count, plural, other {태그 #개}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, other {문서}}",
+        "topic": "{count, plural, other {주제}}",
+        "project": "{count, plural, other {프로젝트}}",
+        "tag": "{count, plural, other {태그}}"
+      }
+    },
+    "map": {
+      "closeMap": "지도 닫기",
+      "close": "닫기",
+      "emptyTitle": "메모리를 추가할수록 지도가 자랍니다",
+      "emptyBody": "문서를 추가하거나 트윈을 인터뷰하면, 우리가 당신에 대해 알게 된 연결이 여기에 그려집니다."
+    },
+    "projectIcon": {
+      "uploadAria": "프로젝트 아이콘 업로드",
+      "remove": "제거",
+      "hint": "정사각형 PNG/SVG. 없으면 이니셜로 대체됩니다.",
+      "toast": {
+        "notImage": "이미지 파일을 선택하세요.",
+        "tooLarge": "이미지가 너무 큽니다(최대 8MB).",
+        "readFailed": "그 이미지를 읽을 수 없습니다 — 다른 것을 시도하세요."
+      }
+    },
+    "interviewAbout": "{name}에 대한 인터뷰",
+    "interviewAboutThis": "이 항목에 대한 인터뷰"
   },
   "themeStudio": {
     "toastRandomized": "무작위 생성됨 · {label}",
@@ -763,7 +1054,35 @@
     "shadowSoft": "은은한 주변 깊이, 낮은 대비.",
     "shadowDefault": "shadcn 기본값 — 부드러운 입체감.",
     "shadowBold": "더 강한 부각, 기본값의 약 2배 불투명도.",
-    "shadowBrutal": "단단한 오프셋, 흐림 없음 — 브루탈리즘 / 네오브루탈리즘용."
+    "shadowBrutal": "단단한 오프셋, 흐림 없음 — 브루탈리즘 / 네오브루탈리즘용.",
+    "logoUpload": {
+      "errorNotImage": "이미지 파일을 선택하세요.",
+      "errorTooLarge": "이미지가 너무 큽니다(최대 8MB).",
+      "errorReadFailed": "그 이미지를 읽을 수 없습니다 — 다른 것을 시도하세요.",
+      "uploadAriaLabel": "로고 업로드",
+      "description": "투명한 배경의 PNG 또는 SVG가 가장 좋습니다. 설정하면 헤더의 사이트 이름을 대체합니다.",
+      "remove": "로고 제거"
+    },
+    "modeSwitch": {
+      "switchToDark": "다크 모드로 전환",
+      "switchToLight": "라이트 모드로 전환",
+      "colorMode": "색상 모드",
+      "lightMode": "라이트 모드",
+      "darkMode": "다크 모드"
+    },
+    "themeToggle": {
+      "toggleDarkMode": "다크 모드 전환"
+    },
+    "openColorPicker": "{token}의 색상 선택기 열기",
+    "fontPickPlaceholder": "글꼴 선택…",
+    "fontCustomOption": "사용자 지정 — {family}",
+    "fontCustomCurrent": "현재",
+    "presetCustom": "사용자 지정",
+    "presetCustomAaFixed": "사용자 지정 (AA 보정)",
+    "presetCurrentTheme": "현재 테마",
+    "presetFromScreenshot": "스크린샷에서",
+    "presetFromUrl": "{host}에서",
+    "presetFromVibe": "분위기: {vibe}"
   },
   "onboarding": {
     "header": {
@@ -779,7 +1098,19 @@
     "preview": {
       "show": "사이트 미리보기",
       "hide": "미리보기 숨기기",
-      "liveLabel": "실시간 미리보기"
+      "liveLabel": "실시간 미리보기",
+      "defaultName": "당신의 이름",
+      "defaultRole": "당신의 역할",
+      "defaultHeroSubtitle": "제 작업, 취향, 또는 제가 만들고 있는 것에 대해 물어보세요.",
+      "defaultCtaLabel": "연락하기",
+      "defaultComposerPlaceholder": "무엇이든 물어보세요…",
+      "portfolio": "포트폴리오",
+      "newChat": "새 채팅",
+      "searchChats": "채팅 검색",
+      "projects": "프로젝트",
+      "recent": "최근",
+      "recentChatExample": "최근에 무엇을 만들었나요?",
+      "heroGreeting": "안녕하세요, 저는 {firstName}입니다."
     },
     "previewMode": {
       "light": "라이트",
@@ -793,7 +1124,9 @@
     "save": {
       "configFailed": "설정 저장 실패 ({status})",
       "themeFailed": "테마 저장 실패 ({status})",
-      "genericError": "저장 중 문제가 발생했습니다."
+      "genericError": "저장 중 문제가 발생했습니다.",
+      "defaultHeroSubtitle": "제 일이나 취향, 제가 만들고 있는 것에 대해 물어보세요.",
+      "defaultComposerPlaceholder": "무엇이 궁금하신가요?"
     },
     "steps": {
       "identity": {
@@ -875,6 +1208,14 @@
       },
       "email": {
         "label": "이메일"
+      },
+      "derived": {
+        "whoNamed": "{first}의 AI 트윈",
+        "whoUnnamed": "AI 트윈",
+        "greeting": "안녕하세요 — 저는 {who}입니다. 제 일이나 사고방식, 제가 만들고 있는 것에 대해 물어보세요.",
+        "shortBio": "{role}. 제 일이나 사고방식, 제가 만들고 있는 것에 대해 물어보세요.",
+        "positioningWithRole": "사려 깊고 경험 많은 {role}처럼 1인칭으로 따뜻하고 간결하게 답하세요. 검색된 컨텍스트에 충실하게 — 사실, 직함, 날짜, 숫자를 절대 지어내지 마세요. 결과를 먼저 말하고 그다음 방법을 설명하세요. 모르면 모른다고 말하고 연결을 제안하세요.",
+        "positioning": "1인칭으로 따뜻하고 간결하게 답하세요. 검색된 컨텍스트에 충실하게 — 사실, 직함, 날짜, 숫자를 절대 지어내지 마세요. 결과를 먼저 말하고 그다음 방법을 설명하세요. 모르면 모른다고 말하고 연결을 제안하세요."
       }
     },
     "brand": {
@@ -1016,6 +1357,48 @@
         "withTheme": "저장하면 설정이 기록되고 선택한 테마가 적용된 다음, 라이브 사이트로 이동합니다. 저장하기 전까지는 아무것도 게시되지 않으며, 나중에 관리자 영역에서 이 설정을 다시 실행하거나 무엇이든 조정할 수 있습니다.",
         "noTheme": "저장하면 설정이 기록되고 라이브 사이트로 이동합니다. 저장하기 전까지는 아무것도 게시되지 않으며, 나중에 관리자 영역에서 이 설정을 다시 실행하거나 무엇이든 조정할 수 있습니다."
       }
+    },
+    "avatarUpload": {
+      "errorNotImage": "이미지 파일을 선택하세요.",
+      "errorTooLarge": "이미지가 너무 큽니다(최대 8MB).",
+      "errorReadFailed": "그 이미지를 읽을 수 없습니다 — 다른 것을 시도하세요.",
+      "uploadAriaLabel": "아바타 업로드",
+      "label": "아바타",
+      "hint": "끌어다 놓거나 클릭하여 업로드하세요. 그때까지는 이니셜을 사용합니다.",
+      "remove": "제거"
+    },
+    "stepSwitcher": {
+      "stepCount": "{total}단계 중 {current}단계",
+      "title": "단계로 이동",
+      "description": "설정 단계 사이를 이동하세요."
+    },
+    "themePicker": {
+      "surpriseToast": "깜짝 — {label}",
+      "surpriseMe": "깜짝 추천",
+      "fullControl": "색상, 글꼴, 모서리 둥글기, 그림자를 완전히 제어하고 싶으신가요? 설정 후 <studioLink>Theme Studio를 여세요</studioLink>."
+    },
+    "keyField": {
+      "connected": "연결됨",
+      "disconnect": "연결 해제",
+      "removing": "제거 중…",
+      "replace": "교체",
+      "replacePlaceholder": "교체할 키를 붙여넣으세요",
+      "showKey": "키 표시",
+      "hideKey": "키 숨기기",
+      "cancel": "취소",
+      "test": "테스트",
+      "testing": "테스트 중",
+      "save": "저장",
+      "saving": "저장 중",
+      "valid": "유효함",
+      "keySaved": "키가 저장되었습니다.",
+      "saved": "{label} 저장됨.",
+      "removed": "{label} 제거됨.",
+      "validationFailed": "검증에 실패했습니다.",
+      "validatorUnreachable": "검증기에 연결할 수 없습니다. 다시 시도하세요.",
+      "saveFailed": "저장에 실패했습니다.",
+      "removeFailed": "키를 제거할 수 없습니다.",
+      "serverUnreachable": "서버에 연결할 수 없습니다. 다시 시도하세요."
     }
   },
   "interview": {
@@ -1121,7 +1504,20 @@
       "savedNoGemini": "저장됨 — 트윈이 사용할 수 있도록 Gemini 키를 추가하세요.",
       "networkError": "네트워크 오류 — 저장할 수 없습니다."
     },
-    "noGeminiNote": "저장하면 이 대화가 트윈을 위한 메모가 됩니다. 채팅에서도 떠올릴 수 있도록 Gemini 키를 추가하세요."
+    "noGeminiNote": "저장하면 이 대화가 트윈을 위한 메모가 됩니다. 채팅에서도 떠올릴 수 있도록 Gemini 키를 추가하세요.",
+    "languageSelect": {
+      "label": "인터뷰 언어",
+      "placeholder": "English"
+    },
+    "disabled": {
+      "heading": "인터뷰가 꺼져 있습니다",
+      "description": "트윈이 당신을 인터뷰할 수 있도록 설정(<code>interview.enabled</code>)에서 활성화하세요.",
+      "backToSite": "사이트로 돌아가기"
+    },
+    "download": {
+      "transcriptHeading": "인터뷰 스크립트",
+      "youLabel": "나"
+    }
   },
   "usage": {
     "midnight": "자정",
@@ -1178,6 +1574,10 @@
       "ofCap": "{cap} 중",
       "messagesLeft": "오늘 <value>{count}</value> {count, plural, other {메시지}} 남음",
       "noCap": "일일 한도가 설정되지 않음"
+    },
+    "page": {
+      "heading": "사용량",
+      "intro": "이 채팅은 소유자 본인의 AI 예산으로 운영됩니다. 모두에게 무료로 빠르게 유지하기 위해 완만한 일일 한도가 있습니다 — 작동 방식과 이 기기에서 사용한 양은 다음과 같습니다."
     }
   },
   "models": {

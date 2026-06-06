@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { ArrowUpRight, Maximize2, Minus, Plus, X } from "lucide-react";
 
 import type { CorpusGraph, GraphNode, GraphNodeKind } from "@/lib/corpus/graph";
@@ -58,28 +59,24 @@ const NODE_CLASS: Record<GraphNodeKind, string> = {
   tag: "fill-background stroke-muted-foreground/55",
 };
 
-const KIND_LABEL: Record<GraphNodeKind, string> = {
-  self: "You",
-  document: "Document",
-  topic: "Topic",
-  project: "Project",
-  tag: "Tag",
-};
+type GraphTranslate = ReturnType<typeof useTranslations>;
 
-const KIND_BLURB: Record<GraphNodeKind, string> = {
-  self: "The centre of your twin — everything connects back here.",
-  document: "A source file your twin retrieves from.",
-  topic: "A section heading shared across your documents.",
-  project: "Something you've built.",
-  tag: "A theme shared across projects.",
-};
+/** Singular kind label ("You", "Document", …) for the active locale. */
+function kindLabel(t: GraphTranslate, kind: GraphNodeKind): string {
+  return t(`graph.kind.${kind}.label`);
+}
 
-const LEGEND: { kind: GraphNodeKind; label: string }[] = [
-  { kind: "self", label: "You" },
-  { kind: "document", label: "Documents" },
-  { kind: "topic", label: "Topics" },
-  { kind: "project", label: "Projects" },
-  { kind: "tag", label: "Tags" },
+/** One-line explanation of a node kind for the detail panel. */
+function kindBlurb(t: GraphTranslate, kind: GraphNodeKind): string {
+  return t(`graph.kind.${kind}.blurb`);
+}
+
+const LEGEND: { kind: GraphNodeKind; labelKey: string }[] = [
+  { kind: "self", labelKey: "graph.legend.self" },
+  { kind: "document", labelKey: "graph.legend.documents" },
+  { kind: "topic", labelKey: "graph.legend.topics" },
+  { kind: "project", labelKey: "graph.legend.projects" },
+  { kind: "tag", labelKey: "graph.legend.tags" },
 ];
 
 // Order connection groups read top-to-bottom in the detail panel.
@@ -201,6 +198,7 @@ function settle(nodes: GraphNode[], links: [number, number][]): Snapshot {
 
 export function CorpusGraph({ graph, className }: { graph: CorpusGraph; className?: string }) {
   const router = useRouter();
+  const t = useTranslations("adminKnowledge");
   const containerRef = React.useRef<HTMLDivElement>(null);
 
   const { nodes, links, neighbors, nodeById } = React.useMemo(() => {
@@ -372,7 +370,7 @@ export function CorpusGraph({ graph, className }: { graph: CorpusGraph; classNam
         preserveAspectRatio="xMidYMid meet"
         role="group"
         tabIndex={0}
-        aria-label={`Knowledge graph: ${nodes.length} connected nodes across ${docCount} document${docCount === 1 ? "" : "s"}, projects, topics and tags. Use arrow keys to pan, plus and minus to zoom.`}
+        aria-label={t("graph.canvasAria", { nodeCount: nodes.length, docCount })}
         className="focus-visible:ring-ring/40 block cursor-grab select-none outline-none focus-visible:ring-2 focus-visible:ring-inset active:cursor-grabbing"
         onPointerDown={onBackgroundPointerDown}
         onPointerMove={onPointerMove}
@@ -439,7 +437,7 @@ export function CorpusGraph({ graph, className }: { graph: CorpusGraph; classNam
                     }}
                     tabIndex={0}
                     role="button"
-                    aria-label={`${KIND_LABEL[node.kind]}: ${node.label}`}
+                    aria-label={`${kindLabel(t, node.kind)}: ${node.label}`}
                     style={{ cursor: "pointer" }}
                   >
                     {node.image ? (
@@ -532,20 +530,20 @@ export function CorpusGraph({ graph, className }: { graph: CorpusGraph; classNam
         {LEGEND.map((l) => (
           <span key={l.kind} className="text-muted-foreground flex items-center gap-1.5">
             <span className={cn("inline-block size-2.5 rounded-full border", swatch(l.kind))} />
-            {l.label}
+            {t(l.labelKey)}
           </span>
         ))}
       </div>
 
       {/* Zoom controls */}
       <div className="absolute top-3 right-3 flex flex-col gap-1">
-        <ControlButton label="Zoom in" onClick={() => zoomBy(1.2)}>
+        <ControlButton label={t("graph.zoomIn")} onClick={() => zoomBy(1.2)}>
           <Plus className="size-4" aria-hidden />
         </ControlButton>
-        <ControlButton label="Zoom out" onClick={() => zoomBy(1 / 1.2)}>
+        <ControlButton label={t("graph.zoomOut")} onClick={() => zoomBy(1 / 1.2)}>
           <Minus className="size-4" aria-hidden />
         </ControlButton>
-        <ControlButton label="Reset view" onClick={resetView}>
+        <ControlButton label={t("graph.resetView")} onClick={resetView}>
           <Maximize2 className="size-4" aria-hidden />
         </ControlButton>
       </div>
@@ -579,6 +577,7 @@ function DetailPanel({
   onClose: () => void;
   onOpen: (href: string) => void;
 }) {
+  const t = useTranslations("adminKnowledge");
   // Show real links only — exclude "self" (everything connects to you, so the
   // chip is noise). The summary sentence states the node's reach at a glance.
   const linked = neighbors.filter((n) => n.kind !== "self");
@@ -587,25 +586,25 @@ function DetailPanel({
     .filter((g) => g.items.length > 0);
   const connectionSummary =
     groups.length > 0
-      ? `Linked to ${groups
-          .map(
-            (g) => `${g.items.length} ${KIND_LABEL[g.kind].toLowerCase()}${g.items.length > 1 ? "s" : ""}`,
-          )
-          .join(" · ")}.`
+      ? t("graph.linkedTo", {
+          list: groups
+            .map((g) => t(`graph.countLabel.${g.kind}`, { count: g.items.length }))
+            .join(" · "),
+        })
       : node.kind === "self"
         ? null
-        : "Not yet linked to other topics or projects — a standalone source.";
+        : t("graph.standalone");
 
   return (
     <aside
       role="dialog"
-      aria-label={`${KIND_LABEL[node.kind]} details: ${node.label}`}
+      aria-label={t("graph.detailsAria", { kind: kindLabel(t, node.kind), label: node.label })}
       className="bg-background/95 motion-safe:animate-in motion-safe:slide-in-from-right-3 motion-safe:fade-in-0 motion-safe:duration-200 absolute inset-y-0 right-0 flex w-[280px] max-w-[85%] flex-col border-l border-border backdrop-blur-sm"
     >
       <div className="flex items-start justify-between gap-2 border-b border-border p-4">
         <div className="min-w-0">
           <Badge variant="secondary" className="mb-1.5 text-[10px] uppercase">
-            {KIND_LABEL[node.kind]}
+            {kindLabel(t, node.kind)}
           </Badge>
           <h3 className="text-foreground truncate text-sm font-semibold" title={node.label}>
             {node.label}
@@ -619,7 +618,7 @@ function DetailPanel({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close details"
+          aria-label={t("graph.closeDetails")}
           className="text-muted-foreground hover:text-foreground hover:bg-accent -mr-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md transition-colors"
         >
           <X className="size-4" aria-hidden />
@@ -627,7 +626,7 @@ function DetailPanel({
       </div>
 
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
-        <p className="text-muted-foreground text-xs leading-relaxed">{KIND_BLURB[node.kind]}</p>
+        <p className="text-muted-foreground text-xs leading-relaxed">{kindBlurb(t, node.kind)}</p>
 
         {connectionSummary ? (
           <p className="text-foreground/80 text-xs font-medium leading-relaxed">{connectionSummary}</p>
@@ -640,8 +639,7 @@ function DetailPanel({
         {groups.map((g) => (
           <div key={g.kind} className="space-y-1.5">
             <p className="text-muted-foreground text-[11px] font-medium uppercase tracking-wide">
-              {KIND_LABEL[g.kind]}
-              {g.items.length > 1 ? "s" : ""} · {g.items.length}
+              {t(`graph.groupHeading.${g.kind}`, { count: g.items.length })} · {g.items.length}
             </p>
             <div className="flex flex-wrap gap-1.5">
               {g.items.map((it) => (
@@ -664,7 +662,7 @@ function DetailPanel({
         <div className="border-t border-border p-4">
           <Button type="button" size="sm" className="w-full" onClick={() => onOpen(node.href!)}>
             <ArrowUpRight className="size-4" aria-hidden />
-            {node.kind === "document" ? "Open document" : "Open"}
+            {node.kind === "document" ? t("graph.openDocument") : t("graph.open")}
           </Button>
         </div>
       ) : null}

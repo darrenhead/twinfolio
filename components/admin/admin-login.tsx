@@ -101,7 +101,7 @@ export function AdminLogin({ hasToken }: { hasToken: boolean }) {
             {t("setupMiddle")} <em>{t("setupIs")}</em> {t("setupSuffix")}
           </p>
           <p className="font-mono break-all">
-            ADMIN_TOKEN={"{"}a long random string{"}"}
+            ADMIN_TOKEN={"{"}{t("setupTokenPlaceholder")}{"}"}
           </p>
         </div>
       )}

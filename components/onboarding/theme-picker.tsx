@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { Check, Dices } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 import { PRESETS, presetSwatches } from "@/lib/theme/presets";
 import { randomizeTheme } from "@/lib/theme/randomize";
@@ -35,12 +36,13 @@ export function OnboardingThemePicker({
   themePayload: ThemePayload | null;
   setThemePayload: (payload: ThemePayload) => void;
 }) {
+  const t = useTranslations("onboarding");
   // Math.random lives in the click handler (never render) → no purity issue.
   const surprise = React.useCallback(() => {
     const { payload, label } = randomizeTheme(themePayload ?? PRESETS[0].payload);
     setThemePayload(payload);
-    toast.success(`Surprise — ${label}`);
-  }, [themePayload, setThemePayload]);
+    toast.success(t("themePicker.surpriseToast", { label }));
+  }, [themePayload, setThemePayload, t]);
 
   return (
     <div className="space-y-4">
@@ -55,7 +57,7 @@ export function OnboardingThemePicker({
           )}
         >
           <span className="flex items-center justify-between">
-            <span className="text-xs font-medium">Surprise me</span>
+            <span className="text-xs font-medium">{t("themePicker.surpriseMe")}</span>
             <Dices className="text-muted-foreground size-3.5" aria-hidden />
           </span>
           <span className="flex gap-1" aria-hidden>
@@ -108,14 +110,16 @@ export function OnboardingThemePicker({
       </div>
 
       <p className="text-xs text-muted-foreground">
-        Want full control of colors, fonts, radius, and shadows?{" "}
-        <Link
-          href="/admin/appearance/theme"
-          className="font-medium text-primary underline-offset-4 hover:underline"
-        >
-          Open the Theme Studio
-        </Link>{" "}
-        after setup.
+        {t.rich("themePicker.fullControl", {
+          studioLink: (chunks) => (
+            <Link
+              href="/admin/appearance/theme"
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              {chunks}
+            </Link>
+          ),
+        })}
       </p>
     </div>
   );

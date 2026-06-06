@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Check, ChevronDown, Languages } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import {
@@ -56,10 +57,12 @@ export function LanguageSelect({
   id,
   size = "default",
   triggerClassName,
-  label = "Interview language",
+  label,
   disabled,
 }: LanguageSelectProps) {
+  const t = useTranslations("interview");
   const [open, setOpen] = React.useState(false);
+  const resolvedLabel = label ?? t("languageSelect.label");
   const current = labelForCode(value);
 
   return (
@@ -74,10 +77,10 @@ export function LanguageSelect({
           <SelectTrigger
             id={id}
             size={size}
-            aria-label={label}
+            aria-label={resolvedLabel}
             className={triggerClassName}
           >
-            <SelectValue placeholder="English" />
+            <SelectValue placeholder={t("languageSelect.placeholder")} />
           </SelectTrigger>
           <SelectContent>
             {INTERVIEW_LANGUAGES.map((l) => (
@@ -95,7 +98,7 @@ export function LanguageSelect({
           <DrawerTrigger
             id={id}
             disabled={disabled}
-            aria-label={label}
+            aria-label={resolvedLabel}
             className={cn(
               "border-input text-foreground flex items-center justify-between gap-2 rounded-lg border bg-background px-3.5 text-sm shadow-xs outline-none transition-[color,box-shadow,border-color] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-50",
               size === "sm" ? "h-9" : "h-11",
@@ -110,7 +113,7 @@ export function LanguageSelect({
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
-              <DrawerTitle>{label}</DrawerTitle>
+              <DrawerTitle>{resolvedLabel}</DrawerTitle>
             </DrawerHeader>
             <ul className="max-h-[60vh] overflow-y-auto px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
               {INTERVIEW_LANGUAGES.map((l) => {

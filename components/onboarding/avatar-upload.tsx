@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Camera, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 
@@ -91,6 +92,7 @@ export function AvatarUpload({
   value: string;
   onChange: (dataUrl: string) => void;
 }) {
+  const t = useTranslations("onboarding");
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
@@ -100,23 +102,23 @@ export function AvatarUpload({
     async (file: File | undefined) => {
       if (!file) return;
       if (!file.type.startsWith("image/")) {
-        toast.error("Please choose an image file.");
+        toast.error(t("avatarUpload.errorNotImage"));
         return;
       }
       if (file.size > 8 * 1024 * 1024) {
-        toast.error("That image is too large (max 8MB).");
+        toast.error(t("avatarUpload.errorTooLarge"));
         return;
       }
       setBusy(true);
       try {
         onChange(await fileToAvatarDataUrl(file));
       } catch {
-        toast.error("Couldn't read that image — try another.");
+        toast.error(t("avatarUpload.errorReadFailed"));
       } finally {
         setBusy(false);
       }
     },
-    [onChange],
+    [onChange, t],
   );
 
   return (
@@ -134,7 +136,7 @@ export function AvatarUpload({
           setDragging(false);
           void handleFile(e.dataTransfer.files?.[0]);
         }}
-        aria-label="Upload an avatar"
+        aria-label={t("avatarUpload.uploadAriaLabel")}
         className={cn(
           "group focus-visible:ring-ring/30 relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full text-base font-semibold outline-none transition-colors focus-visible:ring-3",
           value
@@ -171,9 +173,9 @@ export function AvatarUpload({
       />
 
       <div className="space-y-0.5">
-        <p className="text-sm font-medium">Avatar</p>
+        <p className="text-sm font-medium">{t("avatarUpload.label")}</p>
         <p className="text-xs text-muted-foreground">
-          Drag &amp; drop or click to upload. We&rsquo;ll use your initials until then.
+          {t("avatarUpload.hint")}
         </p>
         {value ? (
           <button
@@ -181,7 +183,7 @@ export function AvatarUpload({
             onClick={() => onChange("")}
             className="text-muted-foreground hover:text-foreground text-xs font-medium underline-offset-4 hover:underline"
           >
-            Remove
+            {t("avatarUpload.remove")}
           </button>
         ) : null}
       </div>

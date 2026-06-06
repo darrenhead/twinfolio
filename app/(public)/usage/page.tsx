@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { useTranslations } from "next-intl";
 
 import { config } from "@/lib/config";
 import { UsagePanel } from "@/components/usage/usage-panel";
@@ -18,18 +19,17 @@ export const metadata: Metadata = {
  * client panel as props (config must never be imported client-side).
  */
 export default function UsagePage() {
+  const t = useTranslations("usage");
   const { caps, enabled, limitMessage } = config.usage;
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-10 sm:px-6 sm:py-16">
       <header className="space-y-3">
         <h1 className="font-heading text-foreground text-3xl font-medium tracking-tight sm:text-4xl">
-          Usage
+          {t("page.heading")}
         </h1>
         <p className="text-muted-foreground max-w-prose text-sm sm:text-base">
-          This chat runs on the owner&apos;s own AI budget. To keep it free and
-          fast for everyone, there are gentle daily limits — here&apos;s how they
-          work and what you&apos;ve used on this device.
+          {t("page.intro")}
         </p>
       </header>
 

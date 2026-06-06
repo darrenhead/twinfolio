@@ -1,21 +1,22 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon, GithubIcon } from "@hugeicons/core-free-icons";
+import { useTranslations } from "next-intl";
 
 import type { Project, ProjectStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-/** Status pill copy + tone, keyed by the project lifecycle. */
-const STATUS: Record<ProjectStatus, { label: string; className: string }> = {
+/** Status pill tone + i18n label key, keyed by the project lifecycle. */
+const STATUS: Record<ProjectStatus, { labelKey: string; className: string }> = {
   live: {
-    label: "Live",
+    labelKey: "statusLive",
     className: "bg-emerald-500/10 text-emerald-700 ring-emerald-500/20 dark:text-emerald-400",
   },
   wip: {
-    label: "In progress",
+    labelKey: "statusWip",
     className: "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400",
   },
   archived: {
-    label: "Archived",
+    labelKey: "statusArchived",
     className: "bg-muted text-muted-foreground ring-border",
   },
 };
@@ -35,6 +36,7 @@ function initials(name: string): string {
  * renders cleanly (no empty CTAs / chips).
  */
 export function ProjectHero({ project }: { project: Project }) {
+  const t = useTranslations("projects");
   const { name, description, tags, links, year, status, iconPath } = project;
   const badge = status ? STATUS[status] : undefined;
 
@@ -73,7 +75,7 @@ export function ProjectHero({ project }: { project: Project }) {
                 badge.className,
               )}
             >
-              {badge.label}
+              {t(badge.labelKey)}
             </span>
           ) : null}
         </div>
@@ -94,7 +96,7 @@ export function ProjectHero({ project }: { project: Project }) {
               rel="noopener noreferrer"
               className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors"
             >
-              Visit site
+              {t("heroVisitSite")}
               <HugeiconsIcon icon={ArrowUpRight01Icon} strokeWidth={1.75} className="size-4" />
             </a>
           ) : null}
@@ -106,7 +108,7 @@ export function ProjectHero({ project }: { project: Project }) {
               className="border-border hover:bg-muted inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-colors"
             >
               <HugeiconsIcon icon={GithubIcon} strokeWidth={1.75} className="size-4" />
-              Code
+              {t("heroCode")}
             </a>
           ) : null}
         </div>
@@ -115,9 +117,9 @@ export function ProjectHero({ project }: { project: Project }) {
       {tags.length > 0 ? (
         <div className="flex flex-col gap-2">
           <span className="text-muted-foreground/70 text-xs font-medium tracking-wide uppercase">
-            Built with
+            {t("heroBuiltWith")}
           </span>
-          <ul className="flex flex-wrap gap-1.5" aria-label="Built with">
+          <ul className="flex flex-wrap gap-1.5" aria-label={t("heroBuiltWith")}>
             {tags.map((tag) => (
               <li
                 key={tag}

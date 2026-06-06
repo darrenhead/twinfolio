@@ -227,10 +227,9 @@ export function OnboardingWizard({
       persona: {
         ...draft.persona,
         heroSubtitle:
-          draft.persona.heroSubtitle?.trim() ||
-          "Ask me about my work, my taste, or what I'm building.",
+          draft.persona.heroSubtitle?.trim() || t("save.defaultHeroSubtitle"),
         composerPlaceholder:
-          draft.persona.composerPlaceholder?.trim() || "What would you like to know?",
+          draft.persona.composerPlaceholder?.trim() || t("save.defaultComposerPlaceholder"),
       },
     };
     try {

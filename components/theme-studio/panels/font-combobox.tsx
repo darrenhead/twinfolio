@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 
@@ -58,13 +59,15 @@ export function FontCombobox({
   fonts,
   currentStack,
   onPick,
-  placeholder = "Pick a font…",
+  placeholder,
 }: {
   fonts: ReadonlyArray<FontPreset>;
   currentStack: string;
   onPick: (preset: FontPreset) => void;
   placeholder?: string;
 }) {
+  const t = useTranslations("themeStudio");
+  const resolvedPlaceholder = placeholder ?? t("fontPickPlaceholder");
   const match = fonts.find((f) => f.stack === currentStack);
   const isCustom = !match && Boolean(currentStack);
 
@@ -76,7 +79,7 @@ export function FontCombobox({
           const next = fonts.find((f) => f.stack === event.target.value);
           if (next) onPick(next);
         }}
-        aria-label={placeholder}
+        aria-label={resolvedPlaceholder}
         className={cn(
           "h-9 w-full appearance-none truncate rounded-md border border-input bg-background pl-3 pr-8 text-sm text-foreground transition-colors hover:bg-muted/50 focus:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30",
         )}
@@ -84,12 +87,14 @@ export function FontCombobox({
       >
         {!match && !isCustom ? (
           <option value="" disabled>
-            {placeholder}
+            {resolvedPlaceholder}
           </option>
         ) : null}
         {isCustom ? (
           <option value="__custom__" disabled>
-            Custom — {extractFirstFamily(currentStack) ?? "current"}
+            {t("fontCustomOption", {
+              family: extractFirstFamily(currentStack) ?? t("fontCustomCurrent"),
+            })}
           </option>
         ) : null}
         {fonts.map((preset) => (
@@ -109,6 +114,8 @@ function extractFirstFamily(stack: string | undefined): string | null {
   if (!match) return null;
   const family = match[1].trim();
   if (!family) return null;
-  if (family.startsWith("var(")) return "Custom";
+  // A CSS var() font has no human family name; let the caller fall back to its
+  // translated "current" label rather than a hardcoded one.
+  if (family.startsWith("var(")) return null;
   return family;
 }

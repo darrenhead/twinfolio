@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AlertTriangle, ExternalLink, ShieldAlert, ShieldCheck } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useConfigEditor, SaveBar, EditorStatus } from "../../_lib";
 import type { TwinfolioConfig } from "@/lib/config/schema";
 import type { UsageResponse } from "@/app/api/usage/route";
@@ -16,6 +17,7 @@ import { Progress } from "@/components/ui/progress";
 
 export default function SettingsUsagePage() {
   const { config, setConfig, state, error, save } = useConfigEditor();
+  const t = useTranslations("adminSettings");
 
   if (!config) {
     return <EditorStatus state={state} error={error} />;
@@ -32,38 +34,38 @@ export default function SettingsUsagePage() {
         <SpendSection />
 
         <CollapsibleSection
-          title="Daily caps"
-          description="Reset every day. Set generously, then tighten if needed."
+          title={t("usage.dailyCapsTitle")}
+          description={t("usage.dailyCapsDescription")}
         >
           <div className="grid gap-4 sm:grid-cols-3">
             <NumberField
-              label="Site tokens / day"
+              label={t("usage.siteTokensPerDayLabel")}
               value={config.usage.caps.siteDailyTokens}
               onChange={(n) => patchCaps({ siteDailyTokens: n })}
-              hint="Total tokens across all visitors."
+              hint={t("usage.siteTokensPerDayHint")}
             />
             <NumberField
-              label="Site turns / day"
+              label={t("usage.siteTurnsPerDayLabel")}
               value={config.usage.caps.siteDailyTurns}
               onChange={(n) => patchCaps({ siteDailyTurns: n })}
-              hint="Total chat messages site-wide."
+              hint={t("usage.siteTurnsPerDayHint")}
             />
             <NumberField
-              label="Per-visitor turns / day"
+              label={t("usage.perVisitorTurnsPerDayLabel")}
               value={config.usage.caps.perVisitorDailyTurns}
               onChange={(n) => patchCaps({ perVisitorDailyTurns: n })}
-              hint="Per-IP message budget."
+              hint={t("usage.perVisitorTurnsPerDayHint")}
             />
           </div>
         </CollapsibleSection>
 
         <CollapsibleSection
-          title="Per-turn estimate"
-          description="Used to pre-charge the token budget before a model replies."
+          title={t("usage.perTurnEstimateTitle")}
+          description={t("usage.perTurnEstimateDescription")}
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <NumberField
-              label="Simple turn (tokens)"
+              label={t("usage.simpleTurnLabel")}
               value={config.usage.estimate.simple}
               onChange={(n) =>
                 setConfig({
@@ -73,7 +75,7 @@ export default function SettingsUsagePage() {
               }
             />
             <NumberField
-              label="Complex turn (tokens)"
+              label={t("usage.complexTurnLabel")}
               value={config.usage.estimate.complex}
               onChange={(n) =>
                 setConfig({
@@ -86,8 +88,8 @@ export default function SettingsUsagePage() {
         </CollapsibleSection>
 
         <CollapsibleSection
-          title="Limit message"
-          description="Shown to visitors once a cap is reached."
+          title={t("usage.limitMessageTitle")}
+          description={t("usage.limitMessageDescription")}
         >
           <Textarea
             value={config.usage.limitMessage}
@@ -118,6 +120,7 @@ function usd(n: number): string {
  * site counters below are approximate across serverless instances — we say so.
  */
 function SpendSection() {
+  const t = useTranslations("adminSettings");
   const [data, setData] = useState<UsageResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -146,22 +149,22 @@ function SpendSection() {
 
   return (
     <CollapsibleSection
-      title="Spend (live from OpenRouter)"
-      description="Your real AI bill, straight from OpenRouter — the source of truth for money."
+      title={t("usage.spendTitle")}
+      description={t("usage.spendDescription")}
       defaultOpen
     >
       <div className="space-y-5">
         {loading ? (
-          <p className="text-sm text-muted-foreground">Loading spend…</p>
+          <p className="text-sm text-muted-foreground">{t("usage.loadingSpend")}</p>
         ) : failed ? (
-          <p className="text-sm text-destructive">Couldn’t load spend right now.</p>
+          <p className="text-sm text-destructive">{t("usage.spendLoadFailed")}</p>
         ) : or ? (
           <>
             <div className="grid gap-3 sm:grid-cols-4">
-              <SpendStat label="Today" value={usd(or.usageToday)} />
-              <SpendStat label="This week" value={usd(or.usageWeek)} />
-              <SpendStat label="This month" value={usd(or.usageMonth)} />
-              <SpendStat label="Total" value={usd(or.usageTotal)} />
+              <SpendStat label={t("usage.spendToday")} value={usd(or.usageToday)} />
+              <SpendStat label={t("usage.spendWeek")} value={usd(or.usageWeek)} />
+              <SpendStat label={t("usage.spendMonth")} value={usd(or.usageMonth)} />
+              <SpendStat label={t("usage.spendTotal")} value={usd(or.usageTotal)} />
             </div>
 
             {or.limit == null ? (
@@ -173,18 +176,21 @@ function SpendSection() {
               >
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-500" />
                 <span className="text-amber-700 dark:text-amber-400">
-                  <strong className="font-medium">No spend limit set — your bill is uncapped.</strong>{" "}
-                  Set one to hard-cap it →
+                  {t.rich("usage.noSpendLimit", {
+                    strong: (chunks) => <strong className="font-medium">{chunks}</strong>,
+                  })}
                 </span>
               </a>
             ) : (
               <div className="space-y-2 rounded-md border border-border bg-muted/30 px-4 py-3">
                 <div className="flex items-center justify-between gap-3 text-sm">
                   <span className="text-foreground">
-                    {usd(or.usageTotal)} of {usd(or.limit)} limit
+                    {t("usage.spendOfLimit", { used: usd(or.usageTotal), limit: usd(or.limit) })}
                   </span>
                   <span className="text-muted-foreground">
-                    {usd(or.remaining ?? Math.max(0, or.limit - or.usageTotal))} remaining
+                    {t("usage.spendRemaining", {
+                      remaining: usd(or.remaining ?? Math.max(0, or.limit - or.usageTotal)),
+                    })}
                   </span>
                 </div>
                 <Progress value={or.limit > 0 ? (or.usageTotal / or.limit) * 100 : 0} />
@@ -194,25 +200,25 @@ function SpendSection() {
             <div className="flex flex-wrap items-center gap-2">
               <Button variant="outline" size="sm" asChild>
                 <a href="https://openrouter.ai/activity" target="_blank" rel="noreferrer">
-                  OpenRouter Activity
+                  {t("usage.openRouterActivity")}
                   <ExternalLink className="h-4 w-4" />
                 </a>
               </Button>
               <Button variant="link" size="sm" asChild>
                 <a href="https://openrouter.ai/activity" target="_blank" rel="noreferrer">
-                  Request logs
+                  {t("usage.requestLogs")}
                   <ExternalLink className="h-4 w-4" />
                 </a>
               </Button>
               <span className="text-xs text-muted-foreground">
-                per-model breakdown &amp; logs live on OpenRouter.
+                {t("usage.perModelBreakdownNote")}
               </span>
             </div>
           </>
         ) : (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <ShieldCheck className="h-4 w-4 shrink-0 text-muted-foreground" />
-            Connect an OpenRouter key to see real spend.
+            {t("usage.connectKeyForSpend")}
           </p>
         )}
 
@@ -233,25 +239,29 @@ function SpendStat({ label, value }: { label: string; value: string }) {
 
 /** Read-only mirror of the in-app meter counts (approximate across instances in prod). */
 function InAppCounters({ data }: { data: UsageResponse }) {
+  const t = useTranslations("adminSettings");
   const { site, caps, perInstance } = data;
   return (
     <div className="space-y-1.5 border-t border-border pt-4">
       <div className="flex items-center gap-2">
-        <Label className="text-xs">In-app counters</Label>
+        <Label className="text-xs">{t("usage.inAppCounters")}</Label>
         {!data.enabled ? (
           <Badge variant="outline" className="text-[10px]">
-            limits off
+            {t("usage.limitsOff")}
           </Badge>
         ) : null}
       </div>
       <p className="text-sm text-muted-foreground tabular-nums">
-        Site-wide today: {site.turns} of {caps.siteDailyTurns} turns · {site.tokens} of{" "}
-        {caps.siteDailyTokens} tokens
+        {t("usage.siteWideToday", {
+          turns: site.turns,
+          turnsCap: caps.siteDailyTurns,
+          tokens: site.tokens,
+          tokensCap: caps.siteDailyTokens,
+        })}
       </p>
       {perInstance ? (
         <p className="text-xs text-muted-foreground">
-          Approximate across instances in production — counted per serverless instance, so the
-          real-money truth above is OpenRouter.
+          {t("usage.perInstanceNote")}
         </p>
       ) : null}
     </div>
@@ -273,6 +283,7 @@ function ProtectionSection({
   enabled: boolean;
   onChange: (v: boolean) => void;
 }) {
+  const t = useTranslations("adminSettings");
   const [confirming, setConfirming] = useState(false);
 
   const handleToggle = (next: boolean) => {
@@ -286,26 +297,25 @@ function ProtectionSection({
 
   return (
     <CollapsibleSection
-      title="Protection"
-      description="The master switch for every cap above. Disabling it removes your cost brakes."
+      title={t("usage.protectionTitle")}
+      description={t("usage.protectionDescription")}
       defaultOpen
     >
       <div className="space-y-4">
         <div className="flex items-start gap-3 rounded-md border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
           <span>
-            When a cap is hit, visitors see your friendly limit message instead of a real model
-            call. Nothing is billed past the cap.
+            {t("usage.capHitNote")}
           </span>
         </div>
 
         <div className="flex items-center justify-between gap-4">
           <div>
-            <Label htmlFor="enabled">Enforce usage limits</Label>
+            <Label htmlFor="enabled">{t("usage.enforceUsageLimits")}</Label>
             <p className="text-xs text-muted-foreground">
               {enabled
-                ? "On — caps protect your AI budget."
-                : "Off — no in-app cap. Only your OpenRouter credit limit can stop a runaway bill."}
+                ? t("usage.protectionOnHint")
+                : t("usage.protectionOffHint")}
             </p>
           </div>
           <Switch id="enabled" checked={enabled} onCheckedChange={handleToggle} />
@@ -316,12 +326,11 @@ function ProtectionSection({
             <div className="flex items-start gap-3">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
               <div className="space-y-1 text-sm">
-                <p className="font-medium text-destructive">Turn off usage protection?</p>
+                <p className="font-medium text-destructive">{t("usage.turnOffProtectionConfirm")}</p>
                 <p className="text-muted-foreground">
-                  Every visitor will be able to chat with{" "}
-                  <strong className="text-foreground">no per-visitor or site-wide cap</strong>. A
-                  traffic spike or abuse could run up your OpenRouter bill — the only thing left to
-                  stop it is your OpenRouter credit limit. Make sure you&apos;ve set one.
+                  {t.rich("usage.turnOffProtectionBody", {
+                    strong: (chunks) => <strong className="text-foreground">{chunks}</strong>,
+                  })}
                 </p>
               </div>
             </div>
@@ -335,10 +344,10 @@ function ProtectionSection({
                   setConfirming(false);
                 }}
               >
-                Yes, disable protection
+                {t("usage.yesDisableProtection")}
               </Button>
               <Button type="button" variant="outline" size="sm" onClick={() => setConfirming(false)}>
-                Cancel
+                {t("usage.cancel")}
               </Button>
               <a
                 href="https://openrouter.ai/settings/credits"
@@ -346,7 +355,7 @@ function ProtectionSection({
                 rel="noreferrer"
                 className="ml-auto text-xs text-muted-foreground underline-offset-2 hover:underline"
               >
-                Set a credit limit →
+                {t("usage.setCreditLimit")}
               </a>
             </div>
           </div>

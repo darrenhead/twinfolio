@@ -11,6 +11,7 @@ import {
   type Dispatch,
   type ReactNode,
 } from "react";
+import { useTranslations } from "next-intl";
 
 import { applyThemeToDocument } from "@/lib/theme/apply-theme";
 import { DEFAULT_PRESET } from "@/lib/theme/presets";
@@ -46,9 +47,9 @@ export type MetaKey =
   | "shadow";
 
 type Action =
-  | { type: "set-payload"; payload: ThemePayload; presetName?: string }
-  | { type: "set-color"; mode: ThemeMode; token: ColorToken; value: string }
-  | { type: "set-meta"; key: MetaKey; value: string }
+  | { type: "set-payload"; payload: ThemePayload; presetName: string }
+  | { type: "set-color"; mode: ThemeMode; token: ColorToken; value: string; customLabel: string }
+  | { type: "set-meta"; key: MetaKey; value: string; customLabel: string }
   | { type: "apply-preset"; name: string; payload: ThemePayload }
   | { type: "set-mode"; mode: ThemeMode }
   | { type: "set-preview-block"; block: PreviewBlock };
@@ -73,12 +74,12 @@ function reducer(state: State, action: Action): State {
       return {
         ...state,
         payload: action.payload,
-        presetName: action.presetName ?? "Custom",
+        presetName: action.presetName,
       };
     case "set-color":
       return {
         ...state,
-        presetName: "Custom",
+        presetName: action.customLabel,
         payload: {
           ...state.payload,
           [action.mode]: {
@@ -95,7 +96,7 @@ function reducer(state: State, action: Action): State {
         action.key === "shadow" ? (action.value as ShadowPreset) : action.value;
       return {
         ...state,
-        presetName: "Custom",
+        presetName: action.customLabel,
         payload: {
           ...state.payload,
           theme: { ...state.payload.theme, [action.key]: value },
@@ -128,6 +129,7 @@ type ThemeStudioContextValue = State & {
 const ThemeStudioContext = createContext<ThemeStudioContextValue | null>(null);
 
 export function ThemeStudioProvider({ children }: { children: ReactNode }) {
+  const t = useTranslations("themeStudio");
   const [state, dispatch] = useReducer(reducer, INITIAL);
   const [hydrated, setHydrated] = useState(false);
 
@@ -146,7 +148,7 @@ export function ThemeStudioProvider({ children }: { children: ReactNode }) {
           dispatch({
             type: "set-payload",
             payload: data.payload,
-            presetName: "Current theme",
+            presetName: t("presetCurrentTheme"),
           });
         }
         setHydrated(true);
@@ -157,6 +159,7 @@ export function ThemeStudioProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // LIVE WHOLE-APP PREVIEW: while the studio is mounted, apply the draft theme
@@ -168,12 +171,13 @@ export function ThemeStudioProvider({ children }: { children: ReactNode }) {
 
   const setColor = useCallback(
     (mode: ThemeMode, token: ColorToken, value: string) =>
-      dispatch({ type: "set-color", mode, token, value }),
-    [],
+      dispatch({ type: "set-color", mode, token, value, customLabel: t("presetCustom") }),
+    [t],
   );
   const setMeta = useCallback(
-    (key: MetaKey, value: string) => dispatch({ type: "set-meta", key, value }),
-    [],
+    (key: MetaKey, value: string) =>
+      dispatch({ type: "set-meta", key, value, customLabel: t("presetCustom") }),
+    [t],
   );
   const applyPreset = useCallback(
     (name: string, payload: ThemePayload) =>

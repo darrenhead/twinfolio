@@ -39,20 +39,24 @@ type DerivedKey = (typeof DERIVED_KEYS)[number];
  * copy comes later from AI (once a key exists) or the interview. Anything the
  * owner edits in the advanced section is 'touched' and never overwritten.
  */
-function derivedValues(name: string, role: string): Record<DerivedKey, string> {
+function derivedValues(
+  t: ReturnType<typeof useTranslations>,
+  name: string,
+  role: string,
+): Record<DerivedKey, string> {
   const first = firstNameOf(name);
-  const who = first ? `${first}'s AI twin` : "an AI twin";
+  const who = first ? t("identity.derived.whoNamed", { first }) : t("identity.derived.whoUnnamed");
   const r = role.trim();
   return {
     headline: r,
-    greeting: `Hi — I'm ${who}. Ask me about my work, how I think, or what I'm building.`,
-    shortBio: r ? `${r}. Ask me about my work, how I think, and what I'm building.` : "",
+    greeting: t("identity.derived.greeting", { who }),
+    shortBio: r ? t("identity.derived.shortBio", { role: r }) : "",
     // A skills tagline can't be honestly inferred from a role — leave it for the
     // owner (the demo's "Full-stack · Design Systems · AI" would be wrong here).
     subheadline: "",
     positioning: r
-      ? `Answer in the first person, warmly and concisely, like a thoughtful, experienced ${r}. Stay grounded in the retrieved context — never invent facts, titles, dates, or numbers. Lead with the outcome, then the how. If you don't know, say so and offer to connect.`
-      : `Answer in the first person, warmly and concisely. Stay grounded in the retrieved context — never invent facts, titles, dates, or numbers. Lead with the outcome, then the how. If you don't know, say so and offer to connect.`,
+      ? t("identity.derived.positioningWithRole", { role: r })
+      : t("identity.derived.positioning"),
   };
 }
 
@@ -71,14 +75,14 @@ export function IdentityStep({ draft, update, touched, markTouched }: StepProps)
   /** Update name or role and re-derive any untouched dependent fields. */
   const applyDerived = React.useCallback(
     (base: Partial<typeof persona>, name: string, role: string) => {
-      const derived = derivedValues(name, role);
+      const derived = derivedValues(t, name, role);
       const patch: Partial<typeof persona> = { ...base };
       for (const key of DERIVED_KEYS) {
         if (!touched.has(key)) (patch as Record<DerivedKey, string>)[key] = derived[key];
       }
       update("persona", patch);
     },
-    [touched, update],
+    [t, touched, update],
   );
 
   /** Mark a field touched and write it — used by the advanced controls. */

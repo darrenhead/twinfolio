@@ -4,6 +4,7 @@ import * as React from "react";
 import { Popover } from "radix-ui";
 import { Drawer } from "vaul";
 import { Check, ChevronDown, type LucideIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,7 @@ export function StepSwitcher({
   currentIndex: number;
   onJump: (id: string) => void;
 }) {
+  const t = useTranslations("onboarding");
   const isMobile = useIsMobile();
   const [open, setOpen] = React.useState(false);
   const current = steps[currentIndex] ?? steps[0];
@@ -47,7 +49,7 @@ export function StepSwitcher({
       className="focus-visible:ring-ring/30 inline-flex items-center gap-2.5 rounded-full border border-border/70 bg-background px-3.5 py-1.5 outline-none transition-colors hover:bg-muted focus-visible:ring-3"
     >
       <span className="text-muted-foreground text-xs font-medium tabular-nums">
-        Step {currentIndex + 1} of {steps.length}
+        {t("stepSwitcher.stepCount", { current: currentIndex + 1, total: steps.length })}
       </span>
       <span aria-hidden className="h-3.5 w-px bg-border" />
       <span className="text-sm font-medium">{current.label}</span>
@@ -108,9 +110,9 @@ export function StepSwitcher({
           <Drawer.Overlay className="fixed inset-0 z-50 bg-black/40" />
           <Drawer.Content className="bg-popover text-popover-foreground fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-3xl pb-[env(safe-area-inset-bottom)] shadow-xl outline-none">
             <div className="bg-muted-foreground/30 mx-auto mt-3 mb-1 h-1.5 w-10 shrink-0 rounded-full" />
-            <Drawer.Title className="px-4 pt-1 pb-2 text-sm font-medium">Jump to a step</Drawer.Title>
+            <Drawer.Title className="px-4 pt-1 pb-2 text-sm font-medium">{t("stepSwitcher.title")}</Drawer.Title>
             <Drawer.Description className="sr-only">
-              Navigate between the setup steps.
+              {t("stepSwitcher.description")}
             </Drawer.Description>
             <div className="p-2">{list}</div>
           </Drawer.Content>

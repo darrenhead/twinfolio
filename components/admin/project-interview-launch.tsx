@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { Mic } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 
@@ -24,17 +27,18 @@ export function ProjectInterviewLaunch({
   /** Project name — for the accessible label/tooltip. */
   name: string;
 }) {
+  const t = useTranslations("adminKnowledge");
   return (
     <Button
       asChild
       type="button"
       variant="outline"
       size="sm"
-      title={`Interview about ${name}`}
+      title={t("interviewAbout", { name })}
     >
       <Link href={`/interview?project=${encodeURIComponent(slug)}`}>
         <Mic className="size-3.5" aria-hidden />
-        Interview about this
+        {t("interviewAboutThis")}
       </Link>
     </Button>
   );

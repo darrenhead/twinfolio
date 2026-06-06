@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { ArrowLeft, PanelLeftOpen, Sparkles } from "lucide-react"
 
 import {
@@ -161,6 +162,7 @@ function AdminSidebar({
   canWrite: boolean
   upload: UploadAccept
 }) {
+  const t = useTranslations("adminNav")
   return (
     <Sidebar collapsible="icon" className="border-r-0">
       <SidebarHeader>
@@ -169,7 +171,7 @@ function AdminSidebar({
         <div className="flex items-center justify-between gap-2 px-2 pt-1 group-data-[collapsible=icon]:hidden">
           <Link
             href="/admin"
-            aria-label="Admin dashboard"
+            aria-label={t("adminDashboardAria")}
             className="ring-offset-background focus-visible:ring-ring inline-flex min-w-0 items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
           >
             {brand?.kind === "image" ? (
@@ -181,9 +183,9 @@ function AdminSidebar({
                   <Sparkles className="size-4" aria-hidden />
                 </span>
                 <span className="flex min-w-0 flex-col leading-tight">
-                  <span className="text-foreground text-sm font-medium">Studio</span>
+                  <span className="text-foreground text-sm font-medium">{t("studioBrand")}</span>
                   <span className="text-muted-foreground text-[10px] font-medium tracking-wide uppercase">
-                    Admin
+                    {t("adminBrand")}
                   </span>
                 </span>
               </>
@@ -216,7 +218,7 @@ function AdminSidebar({
         {/* Store target — the "Saving to" pill from the old shell, kept so the
             operator always knows where edits land. Hidden when collapsed. */}
         <div className="border-border bg-card text-muted-foreground mx-2 rounded-md border px-3 py-2 text-xs group-data-[collapsible=icon]:hidden">
-          <div className="text-foreground font-medium">Saving to</div>
+          <div className="text-foreground font-medium">{t("savingTo")}</div>
           <div className="mt-0.5 break-all">{storeLabel}</div>
         </div>
 
@@ -224,12 +226,12 @@ function AdminSidebar({
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
-              tooltip="Back to site"
+              tooltip={t("backToSite")}
               className={MENU_BUTTON_BASE}
             >
               <Link href="/">
                 <ArrowLeft className="size-[22px]" strokeWidth={1.5} />
-                <span className={COLLAPSED_HIDE}>Back to site</span>
+                <span className={COLLAPSED_HIDE}>{t("backToSite")}</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -285,13 +287,14 @@ function AdminHeader({
  */
 function AdminBrandToggle({ brand }: { brand?: BrandMarkResolved }) {
   const { toggleSidebar } = useSidebar()
+  const t = useTranslations("adminNav")
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <button
           type="button"
           onClick={toggleSidebar}
-          aria-label="Open sidebar"
+          aria-label={t("openSidebar")}
           className={cn(
             "group/admin-brand-toggle hover:bg-accent/60 relative flex size-10 shrink-0 items-center justify-center rounded-full transition-colors",
           )}
@@ -315,7 +318,7 @@ function AdminBrandToggle({ brand }: { brand?: BrandMarkResolved }) {
           />
         </button>
       </TooltipTrigger>
-      <TooltipContent side="right">Open sidebar</TooltipContent>
+      <TooltipContent side="right">{t("openSidebar")}</TooltipContent>
     </Tooltip>
   )
 }

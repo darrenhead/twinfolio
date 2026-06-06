@@ -100,7 +100,17 @@
     "chatActions": "对话操作",
     "rename": "重命名",
     "delete": "删除",
-    "toggleTheme": "切换主题"
+    "toggleTheme": "切换主题",
+    "brandMark": {
+      "openSidebar": "打开侧边栏",
+      "home": "主页",
+      "portfolio": "作品集"
+    },
+    "themeToggle": {
+      "toggleTheme": "切换主题",
+      "darkMode": "深色模式",
+      "lightMode": "浅色模式"
+    }
   },
   "adminNav": {
     "dashboard": "仪表盘",
@@ -127,7 +137,13 @@
     "urlPlaceholder": "https://example.com/article",
     "back": "返回",
     "fetchAndSave": "抓取并保存",
-    "drawerDescription": "快速操作，丰富你的数字分身"
+    "drawerDescription": "快速操作，丰富你的数字分身",
+    "savingTo": "保存到",
+    "backToSite": "返回站点",
+    "adminDashboardAria": "管理后台",
+    "studioBrand": "工作室",
+    "adminBrand": "管理",
+    "openSidebar": "打开侧边栏"
   },
   "adminChrome": {
     "ownerMenu": "所有者菜单",
@@ -152,7 +168,12 @@
     "setupIs": "就是",
     "setupSuffix": "密码——无需数据库。",
     "backToSite": "← 返回网站",
-    "usage": "用量"
+    "usage": "用量",
+    "welcomeGate": {
+      "title": "新手引导已锁定",
+      "backToSite": "← 返回站点"
+    },
+    "setupTokenPlaceholder": "一串很长的随机字符"
   },
   "home": {},
   "projects": {
@@ -191,7 +212,13 @@
       "minutesAgo": "{count} 分钟前",
       "hoursAgo": "{count} 小时前",
       "daysAgo": "{count} 天前"
-    }
+    },
+    "statusLive": "已上线",
+    "statusWip": "进行中",
+    "statusArchived": "已归档",
+    "heroVisitSite": "访问站点",
+    "heroCode": "代码",
+    "heroBuiltWith": "技术栈"
   },
   "contact": {
     "heading": "取得联系",
@@ -443,6 +470,140 @@
       "description": "你的数字分身通过语音访谈你时默认使用的语言。你仍可在开始界面为每次会话单独切换。",
       "languageLabel": "默认语言",
       "languageHelp": "某些语言（例如日语）也会被写入访谈者提示词——而不仅仅是语音引擎——以便整段对话都保持该语言。在下方保存以应用。"
+    },
+    "tabs": {
+      "models": "模型",
+      "usage": "用量",
+      "keysAndRetrieval": "密钥与检索"
+    },
+    "heading": "设置",
+    "subheading": "你的分身所运行的大脑、你的支出上限，以及支撑它的密钥与检索引擎。",
+    "sectionsNavLabel": "设置分区",
+    "keys": {
+      "connectionsTitle": "连接",
+      "connectionsDescription": "你的分身所运行的 API 密钥。",
+      "retrievalTitle": "检索",
+      "retrievalDescription": "你的分身在对话时如何调取你的知识。",
+      "indexed": "已建立索引",
+      "notIndexed": "未建立索引",
+      "localVectorIndexTitle": "本地向量索引",
+      "localVectorIndexDetail": "{chunks} 个片段 · {kb} KB · {source}{built}",
+      "builtSuffix": " · 构建于 {date}",
+      "localVectorIndexEmpty": "先在「知识」下添加文件，然后建立索引以生成向量文件。",
+      "missingOpenRouterKeyHint": "添加一个 OpenRouter 密钥（在上方「连接」中）以构建检索索引。",
+      "imageCaptionNote": "图片在此通过 AI 字幕建立索引——这只是近似处理。若需真正的图像嵌入，请将上方的后端切换为 File Search。",
+      "set": "已设置",
+      "notProvisioned": "未配置",
+      "fileSearchStoreTitle": "File Search 存储",
+      "fileSearchStoreEmpty": "在下方建立索引（或运行 provision-store）以创建并填充存储。",
+      "missingGeminiKeyHint": "添加一个 Gemini 密钥（在上方「连接」中）以构建 File Search 存储。",
+      "retrievalOff": "检索已关闭——分身仅根据其人设作答。",
+      "howKeysStoredLabel": "密钥如何存储",
+      "howKeysStoredTooltip": "开发环境中保存到 <code>.env.local</code>（生产环境中为主机环境变量）。断开连接即吊销密钥。即使没有密钥，分身仍可运行——会给出演示回复以及仅基于人设的回答。",
+      "openRouterKeyLabel": "OpenRouter API 密钥",
+      "geminiKeyLabel": "Gemini API 密钥",
+      "required": "必填",
+      "optional": "可选",
+      "powers": "支持",
+      "capabilities": {
+        "chat": "聊天",
+        "interview": "访谈",
+        "memory": "记忆",
+        "fileSearch": "File Search",
+        "voiceInterview": "语音访谈"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "每日上限",
+      "dailyCapsDescription": "每天重置。先设宽松一些，必要时再收紧。",
+      "siteTokensPerDayLabel": "站点令牌 / 天",
+      "siteTokensPerDayHint": "所有访客的令牌总量。",
+      "siteTurnsPerDayLabel": "站点对话轮次 / 天",
+      "siteTurnsPerDayHint": "全站聊天消息总数。",
+      "perVisitorTurnsPerDayLabel": "每位访客对话轮次 / 天",
+      "perVisitorTurnsPerDayHint": "按 IP 计的消息预算。",
+      "perTurnEstimateTitle": "每轮预估",
+      "perTurnEstimateDescription": "用于在模型回复前预先扣除令牌预算。",
+      "simpleTurnLabel": "简单轮次（令牌）",
+      "complexTurnLabel": "复杂轮次（令牌）",
+      "limitMessageTitle": "限额提示语",
+      "limitMessageDescription": "达到上限后向访客显示。",
+      "spendTitle": "支出（来自 OpenRouter 的实时数据）",
+      "spendDescription": "你真实的 AI 账单，直接来自 OpenRouter——金额方面的权威依据。",
+      "loadingSpend": "正在加载支出…",
+      "spendLoadFailed": "暂时无法加载支出。",
+      "spendToday": "今天",
+      "spendWeek": "本周",
+      "spendMonth": "本月",
+      "spendTotal": "总计",
+      "noSpendLimit": "<strong>未设置支出上限——你的账单没有封顶。</strong> 设置一个以硬性封顶 →",
+      "spendOfLimit": "已用 {used}，上限 {limit}",
+      "spendRemaining": "剩余 {remaining}",
+      "openRouterActivity": "OpenRouter 活动",
+      "requestLogs": "请求日志",
+      "perModelBreakdownNote": "按模型的明细与日志见 OpenRouter。",
+      "connectKeyForSpend": "连接一个 OpenRouter 密钥以查看真实支出。",
+      "inAppCounters": "应用内计数器",
+      "limitsOff": "上限已关闭",
+      "siteWideToday": "全站今日：已用 {turns}/{turnsCap} 轮 · 已用 {tokens}/{tokensCap} 令牌",
+      "perInstanceNote": "在生产环境中跨实例为近似值——按每个无服务器实例计数，因此上方真实金额以 OpenRouter 为准。",
+      "protectionTitle": "保护",
+      "protectionDescription": "上方所有上限的总开关。关闭它将移除你的成本制动。",
+      "capHitNote": "达到上限时，访客会看到你设置的友好限额提示语，而不会真正调用模型。超出上限后不会产生任何计费。",
+      "enforceUsageLimits": "强制执行用量上限",
+      "protectionOnHint": "已开启——上限保护你的 AI 预算。",
+      "protectionOffHint": "已关闭——应用内无上限。只有你的 OpenRouter 额度上限才能阻止账单失控。",
+      "turnOffProtectionConfirm": "关闭用量保护？",
+      "turnOffProtectionBody": "每位访客都将能够在<strong>没有任何按访客或全站上限</strong>的情况下与分身聊天。流量激增或滥用可能会推高你的 OpenRouter 账单——届时唯一能阻止它的就是你的 OpenRouter 额度上限。请确保你已设置一个。",
+      "yesDisableProtection": "是的，禁用保护",
+      "cancel": "取消",
+      "setCreditLimit": "设置额度上限 →"
+    },
+    "retrievalModel": {
+      "loading": "正在加载…",
+      "label": "记忆检索模型 · Gemini",
+      "separateModelLabel": "为什么这是一个独立的 Gemini 模型",
+      "separateModelTooltip": "File Search 仅支持 Gemini，因此即使你的聊天运行在 OpenRouter 上，这里仍保持使用 Gemini。它负责找出匹配的段落；你的聊天模型则据此作答。",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite（最新）",
+        "flash": "Gemini Flash（最新）",
+        "pro": "Gemini Pro（最新）"
+      },
+      "modelHints": {
+        "flashLite": "推荐用于检索——最快且最省（我们只需要匹配的段落，而非打磨好的回答）",
+        "flash": "质量更高，但在高负载下可能更慢",
+        "pro": "质量最高，速度最慢"
+      },
+      "custom": "自定义…",
+      "customPlaceholder": "gemini-…",
+      "saving": "正在保存",
+      "saved": "已保存",
+      "save": "保存",
+      "latestAliasLabel": "为什么使用 -latest 别名",
+      "latestAliasTooltip": "<code>-latest</code> 别名会自动跟踪 Google 当前的模型，因此当某个带日期的 id（如 <code>gemini-2.5-flash</code>）被弃用时也不会失效。"
+    },
+    "backend": {
+      "loading": "正在加载…",
+      "label": "检索后端",
+      "labels": {
+        "local": "本地向量（快速）",
+        "filesearch": "Gemini File Search（托管）",
+        "none": "关闭（仅人设）"
+      },
+      "hints": {
+        "local": "亚秒级 · 嵌入存于 content/.vectors.json · 无需数据库。最适合作品集规模的语料库。",
+        "filesearch": "零基础设施 · 可处理 PDF 与大型语料库 · 较慢（每次查询都会运行一次 LLM 生成）。",
+        "none": "不检索——分身仅根据其人设作答。"
+      },
+      "saving": "正在保存",
+      "saved": "已保存",
+      "save": "保存",
+      "saveThenReindex": "保存后，在下方重新建立索引，使新后端拥有数据。"
+    },
+    "showSources": {
+      "loading": "加载中…",
+      "label": "在聊天中显示来源",
+      "description": "让访客看到每条回答所依据的带编号来源凭据（点击编号即可打开匹配的段落）。出于隐私考虑可关闭——你的分身仍会使用你的语料库，只是不会透露它引用了哪些内容。"
     }
   },
   "adminDeploy": {
@@ -539,8 +700,11 @@
     },
     "addMenu": {
       "uploadFiles": "上传文件",
-      "importFromUrl": "从网址导入",
-      "writeNote": "撰写笔记"
+      "importFromUrl": "从 URL 导入",
+      "writeNote": "撰写笔记",
+      "add": "添加",
+      "cancel": "取消",
+      "fetchAndSave": "抓取并保存"
     },
     "urlImporter": {
       "placeholder": "https://example.com/article",
@@ -638,7 +802,134 @@
       "uploadFiles": "上传文件",
       "savedAs": "已保存为 <pattern></pattern> 并随你的语料库一同索引。",
       "noFiles": "此项目尚未上传任何文件。"
-    }
+    },
+    "docEditor": {
+      "newNoteTitle": "新建笔记",
+      "backToKnowledge": "返回知识",
+      "deleteAria": "删除 {name}",
+      "confirmDeleteAria": "确认删除 {name}——不可恢复",
+      "delete": "删除",
+      "confirmDelete": "确认删除",
+      "confirmDeleteStatus": "再次按下确认删除以永久移除此文档。",
+      "fileNameLabel": "文件名",
+      "fileNameHint": ".md、.mdx 或 .txt——若省略扩展名则默认为 .md。",
+      "tabSource": "源码",
+      "tabEdit": "编辑",
+      "tabPreview": "预览",
+      "textareaSourceAria": "文档源码",
+      "textareaContentAria": "文档内容（markdown）",
+      "textareaPlaceholder": "# 标题\n\n用 markdown 书写——事实、故事、项目、观点…",
+      "nothingToPreview": "暂无可预览的内容。",
+      "reindexAfterSaving": "保存后重新建立索引",
+      "reindexNeedsKey": "添加一个 Gemini 密钥以重新建立索引",
+      "createNote": "创建笔记",
+      "save": "保存",
+      "binary": {
+        "imageTitle": "这是一张图片",
+        "binaryTitle": "这是一个二进制文档",
+        "imageBody": "图片通过 Gemini File Search（多模态）建立索引，但无法在此预览或编辑。",
+        "binaryBody": "此文件通过 Gemini File Search 建立索引，但无法在此以文本形式预览或编辑。",
+        "replaceHint": "删除后重新上传以替换它。"
+      },
+      "toast": {
+        "nameRequired": "请为笔记命名（如 notes.md）。",
+        "saveFailed": "无法保存。",
+        "reindexFailed": "已保存，但重新建立索引失败——请在「设置」中重试。",
+        "created": "已创建 {name}",
+        "saved": "已保存 {name}",
+        "reindexedDescription": "已重新索引到你分身的记忆中。",
+        "reindexHintDescription": "在「设置」中重新建立索引以更新你分身的记忆。",
+        "saveNetworkError": "网络错误——无法保存。",
+        "deleteFailed": "无法删除。",
+        "removed": "已移除 {name}",
+        "deleteNetworkError": "网络错误——无法删除。"
+      }
+    },
+    "reindex": {
+      "indexing": "正在建立索引…",
+      "reindex": "重新建立索引",
+      "indexNow": "立即建立索引",
+      "rebuildHint": "从你当前的语料库重建索引。",
+      "firstTimeHint": "首次构建索引。",
+      "toast": {
+        "indexFailed": "无法建立索引。",
+        "reindexed": "已重新索引你的语料库",
+        "freshIndex": "已构建全新的索引",
+        "itemCount": "{count, plural, other {# 项。}}",
+        "networkError": "网络错误——无法建立索引。"
+      }
+    },
+    "graph": {
+      "canvasAria": "知识图谱：{nodeCount} 个相互连接的节点，跨越 {docCount, plural, other {# 个文档}}、项目、主题与标签。使用方向键平移，加号和减号缩放。",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "resetView": "重置视图",
+      "closeDetails": "关闭详情",
+      "detailsAria": "{kind} 详情：{label}",
+      "openDocument": "打开文档",
+      "open": "打开",
+      "linkedTo": "已链接到 {list}。",
+      "standalone": "尚未与其他主题或项目链接——一个独立的来源。",
+      "kind": {
+        "self": {
+          "label": "你",
+          "blurb": "你分身的中心——一切都回连到这里。"
+        },
+        "document": {
+          "label": "文档",
+          "blurb": "你分身从中检索的源文件。"
+        },
+        "topic": {
+          "label": "主题",
+          "blurb": "在你的多个文档间共享的章节标题。"
+        },
+        "project": {
+          "label": "项目",
+          "blurb": "你构建过的东西。"
+        },
+        "tag": {
+          "label": "标签",
+          "blurb": "在多个项目间共享的主题。"
+        }
+      },
+      "legend": {
+        "self": "你",
+        "documents": "文档",
+        "topics": "主题",
+        "projects": "项目",
+        "tags": "标签"
+      },
+      "countLabel": {
+        "document": "{count, plural, other {# 个文档}}",
+        "topic": "{count, plural, other {# 个主题}}",
+        "project": "{count, plural, other {# 个项目}}",
+        "tag": "{count, plural, other {# 个标签}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, other {文档}}",
+        "topic": "{count, plural, other {主题}}",
+        "project": "{count, plural, other {项目}}",
+        "tag": "{count, plural, other {标签}}"
+      }
+    },
+    "map": {
+      "closeMap": "关闭地图",
+      "close": "关闭",
+      "emptyTitle": "随着你添加记忆，地图会不断生长",
+      "emptyBody": "添加一个文档或让你的分身采访你，我们对你的了解所形成的连接就会绘制在这里。"
+    },
+    "projectIcon": {
+      "uploadAria": "上传一个项目图标",
+      "remove": "移除",
+      "hint": "正方形 PNG/SVG。否则回退为首字母缩写。",
+      "toast": {
+        "notImage": "请选择一个图片文件。",
+        "tooLarge": "该图片过大（最大 8MB）。",
+        "readFailed": "无法读取该图片——请换一张。"
+      }
+    },
+    "interviewAbout": "访谈关于 {name}",
+    "interviewAboutThis": "访谈关于此内容"
   },
   "themeStudio": {
     "toastRandomized": "已随机生成 · {label}",
@@ -763,7 +1054,35 @@
     "shadowSoft": "细微的环境景深，低对比度。",
     "shadowDefault": "shadcn 默认——柔和的层次感。",
     "shadowBold": "更强的浮起感，约为默认不透明度的 2 倍。",
-    "shadowBrutal": "硬偏移、无模糊——适合粗野主义 / 新粗野主义。"
+    "shadowBrutal": "硬偏移、无模糊——适合粗野主义 / 新粗野主义。",
+    "logoUpload": {
+      "errorNotImage": "请选择一个图片文件。",
+      "errorTooLarge": "该图片过大（最大 8MB）。",
+      "errorReadFailed": "无法读取该图片——请换一张。",
+      "uploadAriaLabel": "上传一个标志",
+      "description": "透明背景的 PNG 或 SVG 效果最佳。设置后，它会替换页眉中的站点名称。",
+      "remove": "移除标志"
+    },
+    "modeSwitch": {
+      "switchToDark": "切换到深色模式",
+      "switchToLight": "切换到浅色模式",
+      "colorMode": "颜色模式",
+      "lightMode": "浅色模式",
+      "darkMode": "深色模式"
+    },
+    "themeToggle": {
+      "toggleDarkMode": "切换深色模式"
+    },
+    "openColorPicker": "打开 {token} 的取色器",
+    "fontPickPlaceholder": "选择字体…",
+    "fontCustomOption": "自定义 — {family}",
+    "fontCustomCurrent": "当前",
+    "presetCustom": "自定义",
+    "presetCustomAaFixed": "自定义（已修正 AA）",
+    "presetCurrentTheme": "当前主题",
+    "presetFromScreenshot": "来自截图",
+    "presetFromUrl": "来自 {host}",
+    "presetFromVibe": "氛围：{vibe}"
   },
   "onboarding": {
     "header": {
@@ -779,7 +1098,19 @@
     "preview": {
       "show": "预览你的网站",
       "hide": "隐藏预览",
-      "liveLabel": "实时预览"
+      "liveLabel": "实时预览",
+      "defaultName": "你的姓名",
+      "defaultRole": "你的角色",
+      "defaultHeroSubtitle": "向我了解我的工作、我的品味，或我正在打造的东西。",
+      "defaultCtaLabel": "取得联系",
+      "defaultComposerPlaceholder": "随便问我什么…",
+      "portfolio": "作品集",
+      "newChat": "新对话",
+      "searchChats": "搜索对话",
+      "projects": "项目",
+      "recent": "最近",
+      "recentChatExample": "你最近做了什么？",
+      "heroGreeting": "嘿，我是 {firstName}。"
     },
     "previewMode": {
       "light": "浅色",
@@ -793,7 +1124,9 @@
     "save": {
       "configFailed": "保存配置失败（{status}）",
       "themeFailed": "保存主题失败（{status}）",
-      "genericError": "保存时出了点问题。"
+      "genericError": "保存时出了点问题。",
+      "defaultHeroSubtitle": "问我关于我的工作、我的品味，或我正在打造的东西。",
+      "defaultComposerPlaceholder": "你想了解什么？"
     },
     "steps": {
       "identity": {
@@ -875,6 +1208,14 @@
       },
       "email": {
         "label": "邮箱"
+      },
+      "derived": {
+        "whoNamed": "{first} 的 AI 分身",
+        "whoUnnamed": "一个 AI 分身",
+        "greeting": "你好——我是 {who}。问我关于我的工作、我的思考方式，或我正在打造的东西。",
+        "shortBio": "{role}。问我关于我的工作、我的思考方式，以及我正在打造的东西。",
+        "positioningWithRole": "以第一人称回答，亲切而简洁，像一位深思熟虑、经验丰富的 {role}。始终基于检索到的上下文——切勿编造事实、头衔、日期或数字。先讲结果，再讲方法。如果你不知道，就如实说明并主动提出帮忙牵线。",
+        "positioning": "以第一人称回答，亲切而简洁。始终基于检索到的上下文——切勿编造事实、头衔、日期或数字。先讲结果，再讲方法。如果你不知道，就如实说明并主动提出帮忙牵线。"
       }
     },
     "brand": {
@@ -1016,6 +1357,48 @@
         "withTheme": "保存会写入你的配置并应用所选主题，然后带你前往在线网站。在保存之前不会发布任何内容，你之后随时可以重新运行此设置，或在管理区域调整任何内容。",
         "noTheme": "保存会写入你的配置，并带你前往在线网站。在保存之前不会发布任何内容，你之后随时可以重新运行此设置，或在管理区域调整任何内容。"
       }
+    },
+    "avatarUpload": {
+      "errorNotImage": "请选择一个图片文件。",
+      "errorTooLarge": "该图片过大（最大 8MB）。",
+      "errorReadFailed": "无法读取该图片——请换一张。",
+      "uploadAriaLabel": "上传头像",
+      "label": "头像",
+      "hint": "拖放或点击以上传。在此之前我们会使用你的首字母缩写。",
+      "remove": "移除"
+    },
+    "stepSwitcher": {
+      "stepCount": "第 {current} / {total} 步",
+      "title": "跳转到某一步",
+      "description": "在各设置步骤间切换。"
+    },
+    "themePicker": {
+      "surpriseToast": "惊喜——{label}",
+      "surpriseMe": "给我个惊喜",
+      "fullControl": "想要完全掌控颜色、字体、圆角和阴影？设置完成后 <studioLink>打开 Theme Studio</studioLink>。"
+    },
+    "keyField": {
+      "connected": "已连接",
+      "disconnect": "断开连接",
+      "removing": "移除中…",
+      "replace": "替换",
+      "replacePlaceholder": "粘贴用于替换的密钥",
+      "showKey": "显示密钥",
+      "hideKey": "隐藏密钥",
+      "cancel": "取消",
+      "test": "测试",
+      "testing": "测试中",
+      "save": "保存",
+      "saving": "保存中",
+      "valid": "有效",
+      "keySaved": "已保存一个密钥。",
+      "saved": "{label} 已保存。",
+      "removed": "{label} 已移除。",
+      "validationFailed": "验证失败。",
+      "validatorUnreachable": "无法连接到验证服务。请重试。",
+      "saveFailed": "保存失败。",
+      "removeFailed": "无法移除该密钥。",
+      "serverUnreachable": "无法连接到服务器。请重试。"
     }
   },
   "interview": {
@@ -1121,7 +1504,20 @@
       "savedNoGemini": "已保存——添加 Gemini 密钥，让你的数字分身能够使用它。",
       "networkError": "网络错误——无法保存。"
     },
-    "noGeminiNote": "保存会把这段对话化为你数字分身的笔记。添加 Gemini 密钥，让它也能在聊天中调取这些内容。"
+    "noGeminiNote": "保存会把这段对话化为你数字分身的笔记。添加 Gemini 密钥，让它也能在聊天中调取这些内容。",
+    "languageSelect": {
+      "label": "采访语言",
+      "placeholder": "English"
+    },
+    "disabled": {
+      "heading": "采访已关闭",
+      "description": "在你的配置中启用它（<code>interview.enabled</code>），让你的分身来采访你。",
+      "backToSite": "返回站点"
+    },
+    "download": {
+      "transcriptHeading": "访谈记录",
+      "youLabel": "你"
+    }
   },
   "usage": {
     "midnight": "午夜",
@@ -1178,6 +1574,10 @@
       "ofCap": "共 {cap}",
       "messagesLeft": "今日还剩 <value>{count}</value> {count, plural, other {条消息}}",
       "noCap": "未设置每日上限"
+    },
+    "page": {
+      "heading": "用量",
+      "intro": "本聊天使用站点所有者自己的 AI 预算运行。为了让大家都能免费且快速地使用，设有温和的每日限额——下面说明它们如何运作，以及你在本设备上已用了多少。"
     }
   },
   "models": {

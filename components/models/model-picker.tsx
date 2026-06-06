@@ -69,9 +69,9 @@ function providerLabel(slug: string): string {
   return slug.charAt(0).toUpperCase() + slug.slice(1);
 }
 
-function formatPrice(perM: number | null): string {
+function formatPrice(perM: number | null, freeLabel: string): string {
   if (perM == null) return "—";
-  if (perM === 0) return "Free";
+  if (perM === 0) return freeLabel;
   return `$${perM >= 1 ? perM.toFixed(2) : perM.toFixed(3)}/1M`;
 }
 
@@ -186,7 +186,7 @@ function ModelList({
                         <FreeBadge />
                       ) : (
                         <span className="font-mono text-xs text-muted-foreground">
-                          {formatPrice(m.promptPerM)}
+                          {formatPrice(m.promptPerM, t("free"))}
                         </span>
                       )}
                       <Check

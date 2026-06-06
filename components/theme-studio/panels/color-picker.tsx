@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 
 import {
   formatOklch,
@@ -31,6 +32,7 @@ export function ColorPicker({
   value: string;
   onChange: (next: string) => void;
 }) {
+  const t = useTranslations("themeStudio");
   const [draft, setDraft] = useState(value);
   const [hexDraft, setHexDraft] = useState(() => toHex(value) ?? "");
   const [lastSyncedValue, setLastSyncedValue] = useState(value);
@@ -53,7 +55,7 @@ export function ColorPicker({
         onClick={() => nativeRef.current?.click()}
         className="size-9 shrink-0 rounded-md border border-border bg-clip-padding shadow-inner"
         style={{ backgroundColor: swatchBg }}
-        aria-label={`Open color picker for ${token}`}
+        aria-label={t("openColorPicker", { token })}
       />
       <input
         ref={nativeRef}

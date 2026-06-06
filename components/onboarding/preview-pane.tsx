@@ -8,6 +8,7 @@ import {
   FolderLibraryIcon,
   Search01Icon,
 } from "@hugeicons/core-free-icons";
+import { useTranslations } from "next-intl";
 
 import type { TwinfolioConfig } from "@/lib/config/schema";
 import { cn } from "@/lib/utils";
@@ -76,17 +77,18 @@ function Avatar({
  * than a framed mock.
  */
 export function PreviewPane({ draft }: PreviewPaneProps) {
+  const t = useTranslations("onboarding");
   const persona = draft.persona;
-  const name = persona.name?.trim() || "Your Name";
+  const name = persona.name?.trim() || t("preview.defaultName");
   const monogram = initialsOf(name);
   const firstName = firstNameOf(name);
   const avatar = persona.avatar?.trim() || "";
-  const identityTitle = persona.headline?.trim() || persona.role?.trim() || "Your Role";
+  const identityTitle = persona.headline?.trim() || persona.role?.trim() || t("preview.defaultRole");
   const subheadline = persona.subheadline?.trim();
   const heroSubtitle =
-    persona.heroSubtitle?.trim() || "Ask me about my work, my taste, or what I'm building.";
-  const ctaLabel = draft.cta?.label?.trim() || "Get in touch";
-  const composerPlaceholder = persona.composerPlaceholder?.trim() || "Ask me anything…";
+    persona.heroSubtitle?.trim() || t("preview.defaultHeroSubtitle");
+  const ctaLabel = draft.cta?.label?.trim() || t("preview.defaultCtaLabel");
+  const composerPlaceholder = persona.composerPlaceholder?.trim() || t("preview.defaultComposerPlaceholder");
 
   return (
     <div
@@ -103,20 +105,20 @@ export function PreviewPane({ draft }: PreviewPaneProps) {
           <Avatar avatar={avatar} monogram={monogram} className="size-7 text-[11px]" />
           <div className="min-w-0 leading-tight">
             <p className="truncate text-sm font-semibold">{name}</p>
-            <p className="text-muted-foreground text-[11px]">Portfolio</p>
+            <p className="text-muted-foreground text-[11px]">{t("preview.portfolio")}</p>
           </div>
         </div>
 
-        <SideRow icon={Edit02Icon} label="New chat" active />
-        <SideRow icon={Search01Icon} label="Search chats" />
+        <SideRow icon={Edit02Icon} label={t("preview.newChat")} active />
+        <SideRow icon={Search01Icon} label={t("preview.searchChats")} />
         <div className="h-2" />
-        <SideRow icon={FolderLibraryIcon} label="Projects" />
+        <SideRow icon={FolderLibraryIcon} label={t("preview.projects")} />
 
         <div className="text-muted-foreground/70 mt-3 px-2 text-[10px] font-semibold tracking-wide uppercase">
-          Recent
+          {t("preview.recent")}
         </div>
         <div className="text-sidebar-foreground/90 truncate rounded-lg px-3 py-1.5 text-[13px]">
-          What have you built recently?
+          {t("preview.recentChatExample")}
         </div>
       </aside>
 
@@ -148,7 +150,7 @@ export function PreviewPane({ draft }: PreviewPaneProps) {
           />
           <div className="space-y-2">
             <h1 className="text-foreground text-2xl font-medium tracking-tight text-balance sm:text-3xl">
-              Hey, I&apos;m {firstName}.
+              {t("preview.heroGreeting", { firstName })}
             </h1>
             <p className="text-muted-foreground max-w-sm text-sm text-balance">{heroSubtitle}</p>
           </div>

@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
+import { useTranslations } from "next-intl"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { PanelLeftCloseIcon } from "@hugeicons/core-free-icons"
 
@@ -86,6 +87,7 @@ function Glyph({
  * and acts as the expand toggle). Adapted from darrenhead's BrandMark.
  */
 export function BrandMark({ name, avatar, brand, className, size = 32 }: BrandMarkProps) {
+  const t = useTranslations("nav")
   const kind = brand?.kind ?? "wordmark"
   const { toggleSidebar, state, isMobile } = useSidebar()
   const isCollapsedIcon = !isMobile && state === "collapsed"
@@ -97,7 +99,7 @@ export function BrandMark({ name, avatar, brand, className, size = 32 }: BrandMa
           <button
             type="button"
             onClick={toggleSidebar}
-            aria-label="Open sidebar"
+            aria-label={t("brandMark.openSidebar")}
             className="group/brand-toggle hover:bg-accent/60 relative flex size-10 shrink-0 items-center justify-center rounded-full transition-colors"
           >
             {brand?.kind === "image" ? (
@@ -122,7 +124,7 @@ export function BrandMark({ name, avatar, brand, className, size = 32 }: BrandMa
             />
           </button>
         </TooltipTrigger>
-        <TooltipContent side="right">Open sidebar</TooltipContent>
+        <TooltipContent side="right">{t("brandMark.openSidebar")}</TooltipContent>
       </Tooltip>
     )
   }
@@ -130,7 +132,7 @@ export function BrandMark({ name, avatar, brand, className, size = 32 }: BrandMa
   return (
     <Link
       href="/"
-      aria-label="Home"
+      aria-label={t("brandMark.home")}
       className={cn(
         "group/brand inline-flex min-w-0 items-center gap-2.5 transition-opacity hover:opacity-80",
         className,
@@ -151,7 +153,7 @@ export function BrandMark({ name, avatar, brand, className, size = 32 }: BrandMa
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="text-foreground truncate text-sm font-semibold">{name}</span>
             <span className="text-muted-foreground truncate text-[11px] tracking-wide">
-              Portfolio
+              {t("brandMark.portfolio")}
             </span>
           </span>
         </>

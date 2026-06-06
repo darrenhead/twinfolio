@@ -1,6 +1,7 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,7 @@ export function ModeSwitch({
   mode: "light" | "dark";
   onChange: (next: "light" | "dark") => void;
 }) {
+  const t = useTranslations("themeStudio");
   const isMobile = useIsMobile();
   const isDark = mode === "dark";
 
@@ -28,7 +30,9 @@ export function ModeSwitch({
       <button
         type="button"
         onClick={() => onChange(next)}
-        aria-label={`Switch to ${next} mode`}
+        aria-label={
+          next === "dark" ? t("modeSwitch.switchToDark") : t("modeSwitch.switchToLight")
+        }
         className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
       >
         {isDark ? <Moon className="size-4" /> : <Sun className="size-4" />}
@@ -39,7 +43,7 @@ export function ModeSwitch({
   return (
     <div
       role="radiogroup"
-      aria-label="Color mode"
+      aria-label={t("modeSwitch.colorMode")}
       className="relative inline-flex h-9 w-[68px] shrink-0 items-center rounded-full bg-muted/60 p-0.5"
     >
       <span
@@ -51,7 +55,7 @@ export function ModeSwitch({
         type="button"
         role="radio"
         aria-checked={!isDark}
-        aria-label="Light mode"
+        aria-label={t("modeSwitch.lightMode")}
         onClick={() => onChange("light")}
         className={cn(
           "relative z-10 flex size-8 items-center justify-center rounded-full transition-colors",
@@ -64,7 +68,7 @@ export function ModeSwitch({
         type="button"
         role="radio"
         aria-checked={isDark}
-        aria-label="Dark mode"
+        aria-label={t("modeSwitch.darkMode")}
         onClick={() => onChange("dark")}
         className={cn(
           "relative z-10 flex size-8 items-center justify-center rounded-full transition-colors",

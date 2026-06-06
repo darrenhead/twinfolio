@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Check, Eye, EyeOff, KeyRound, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -45,6 +46,7 @@ type SaveResponse = { ok?: boolean; error?: string; note?: string };
  * from the server — the field starts empty even when `present` is true.
  */
 export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldProps) {
+  const t = useTranslations("onboarding");
   const [value, setValue] = React.useState("");
   const [show, setShow] = React.useState(false);
   const [test, setTest] = React.useState<TestState>({ kind: "idle" });
@@ -85,10 +87,10 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
       if (json.ok) {
         setTest({ kind: "valid" });
       } else {
-        setTest({ kind: "error", message: json.error || "Validation failed." });
+        setTest({ kind: "error", message: json.error || t("keyField.validationFailed") });
       }
     } catch {
-      setTest({ kind: "error", message: "Couldn't reach the validator. Try again." });
+      setTest({ kind: "error", message: t("keyField.validatorUnreachable") });
     }
   }
 
@@ -104,17 +106,17 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
       });
       const json = (await res.json()) as SaveResponse;
       if (res.ok && json.ok) {
-        toast(json.note || `${label} saved.`);
+        toast(json.note || t("keyField.saved", { label }));
         setValue("");
         setTest({ kind: "idle" });
         setReplacing(false);
         onSaved?.();
       } else {
         // Includes the production-refusal message — surfaced inline.
-        setSaveError(json.error || "Save failed.");
+        setSaveError(json.error || t("keyField.saveFailed"));
       }
     } catch {
-      setSaveError("Couldn't reach the server. Try again.");
+      setSaveError(t("keyField.serverUnreachable"));
     } finally {
       setSaving(false);
     }
@@ -132,13 +134,13 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
       });
       const json = (await res.json().catch(() => ({}))) as { note?: string; error?: string };
       if (res.ok) {
-        toast(json.note || `${label} removed.`);
+        toast(json.note || t("keyField.removed", { label }));
         onSaved?.();
       } else {
-        setSaveError(json.error || "Couldn't remove the key.");
+        setSaveError(json.error || t("keyField.removeFailed"));
       }
     } catch {
-      setSaveError("Couldn't reach the server. Try again.");
+      setSaveError(t("keyField.serverUnreachable"));
     } finally {
       setRemoving(false);
     }
@@ -157,7 +159,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
           <span className="flex items-center gap-2.5">
             <span className="flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
               <Check className="size-3.5" aria-hidden />
-              Connected
+              {t("keyField.connected")}
             </span>
             <button
               type="button"
@@ -165,7 +167,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
               disabled={removing}
               className="text-muted-foreground hover:text-destructive text-xs font-medium underline-offset-4 transition-colors hover:underline disabled:opacity-50"
             >
-              {removing ? "Removing…" : "Disconnect"}
+              {removing ? t("keyField.removing") : t("keyField.disconnect")}
             </button>
           </span>
         ) : null}
@@ -180,7 +182,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
                 type={show ? "text" : "password"}
                 value={value}
                 onChange={(e) => handleChange(e.target.value)}
-                placeholder={present ? "Paste the replacement key" : PLACEHOLDER[provider]}
+                placeholder={present ? t("keyField.replacePlaceholder") : PLACEHOLDER[provider]}
                 autoComplete="off"
                 spellCheck={false}
                 autoFocus={replacing}
@@ -190,7 +192,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
                 type="button"
                 onClick={() => setShow((s) => !s)}
                 className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                aria-label={show ? "Hide key" : "Show key"}
+                aria-label={show ? t("keyField.hideKey") : t("keyField.showKey")}
               >
                 {show ? (
                   <EyeOff className="size-4" aria-hidden />
@@ -203,7 +205,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
             <div className="flex shrink-0 items-center gap-2">
               {replacing ? (
                 <Button type="button" variant="ghost" onClick={cancelReplace}>
-                  Cancel
+                  {t("keyField.cancel")}
                 </Button>
               ) : null}
               <Button
@@ -215,20 +217,20 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
                 {test.kind === "testing" ? (
                   <>
                     <Loader2 className="animate-spin" aria-hidden />
-                    Testing
+                    {t("keyField.testing")}
                   </>
                 ) : (
-                  "Test"
+                  t("keyField.test")
                 )}
               </Button>
               <Button type="button" onClick={handleSave} disabled={!hasValue || saving}>
                 {saving ? (
                   <>
                     <Loader2 className="animate-spin" aria-hidden />
-                    Saving
+                    {t("keyField.saving")}
                   </>
                 ) : (
-                  "Save"
+                  t("keyField.save")
                 )}
               </Button>
             </div>
@@ -238,7 +240,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
           {test.kind === "valid" ? (
             <p className="text-primary flex items-center gap-1.5 text-xs font-medium">
               <Check className="size-3.5" aria-hidden />
-              Valid
+              {t("keyField.valid")}
             </p>
           ) : null}
           {test.kind === "error" ? (
@@ -261,10 +263,10 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
             <span className="font-mono text-base leading-none tracking-[0.25em] select-none">
               ••••••••
             </span>
-            <span className="sr-only">A key is saved.</span>
+            <span className="sr-only">{t("keyField.keySaved")}</span>
           </span>
           <Button type="button" variant="outline" size="sm" onClick={() => setReplacing(true)}>
-            Replace
+            {t("keyField.replace")}
           </Button>
         </div>
       )}

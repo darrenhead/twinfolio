@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Check, Info, Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { useConfigEditor } from "@/app/admin/_lib";
 import { Button } from "@/components/ui/button";
@@ -16,9 +17,9 @@ import { cn } from "@/lib/utils";
  * pinned id (e.g. gemini-2.5-flash) does when it's retired.
  */
 const RETRIEVAL_MODELS = [
-  { id: "gemini-flash-lite-latest", label: "Gemini Flash-Lite (latest)", hint: "Recommended for retrieval — fastest + cheapest (we only need the matched passages, not a polished answer)" },
-  { id: "gemini-flash-latest", label: "Gemini Flash (latest)", hint: "Higher quality, but can be slower under load" },
-  { id: "gemini-pro-latest", label: "Gemini Pro (latest)", hint: "Highest quality, slowest" },
+  { id: "gemini-flash-lite-latest", key: "flashLite" },
+  { id: "gemini-flash-latest", key: "flash" },
+  { id: "gemini-pro-latest", key: "pro" },
 ] as const;
 
 const CUSTOM = "__custom__";
@@ -32,18 +33,20 @@ const CUSTOM = "__custom__";
  */
 export function RetrievalModelField() {
   const { config, setConfig, state, error, save } = useConfigEditor();
+  const t = useTranslations("adminSettings");
   const [forceCustom, setForceCustom] = React.useState(false);
   const [dirty, setDirty] = React.useState(false);
 
   if (!config) {
-    return <p className="text-muted-foreground text-sm">Loading…</p>;
+    return <p className="text-muted-foreground text-sm">{t("retrievalModel.loading")}</p>;
   }
 
   const current = config.rag.retrievalModel ?? "";
   const isPreset = RETRIEVAL_MODELS.some((m) => m.id === current);
   const showCustom = forceCustom || (current !== "" && !isPreset);
   const selectValue = showCustom ? CUSTOM : isPreset ? current : "gemini-flash-lite-latest";
-  const activeHint = RETRIEVAL_MODELS.find((m) => m.id === current)?.hint;
+  const activeModel = RETRIEVAL_MODELS.find((m) => m.id === current);
+  const activeHint = activeModel ? t(`retrievalModel.modelHints.${activeModel.key}`) : undefined;
 
   const setModel = (next: string) => {
     setConfig({ ...config, rag: { ...config.rag, retrievalModel: next } });
@@ -53,18 +56,17 @@ export function RetrievalModelField() {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-1.5">
-        <Label htmlFor="retrieval-model">Memory retrieval model · Gemini</Label>
+        <Label htmlFor="retrieval-model">{t("retrievalModel.label")}</Label>
         <Tooltip>
           <TooltipTrigger
             type="button"
-            aria-label="Why this is a separate Gemini model"
+            aria-label={t("retrievalModel.separateModelLabel")}
             className="text-muted-foreground hover:text-foreground -m-1 rounded-md p-1 transition-colors"
           >
             <Info className="size-3.5" aria-hidden />
           </TooltipTrigger>
           <TooltipContent side="top" className="max-w-xs leading-relaxed">
-            File Search is Gemini-only, so this stays Gemini even though your chat runs on
-            OpenRouter. It finds the matching passages; your chat model answers using them.
+            {t("retrievalModel.separateModelTooltip")}
           </TooltipContent>
         </Tooltip>
       </div>
@@ -86,10 +88,10 @@ export function RetrievalModelField() {
         >
           {RETRIEVAL_MODELS.map((m) => (
             <option key={m.id} value={m.id}>
-              {m.label}
+              {t(`retrievalModel.modelLabels.${m.key}`)}
             </option>
           ))}
-          <option value={CUSTOM}>Custom…</option>
+          <option value={CUSTOM}>{t("retrievalModel.custom")}</option>
         </select>
 
         {showCustom ? (
@@ -97,7 +99,7 @@ export function RetrievalModelField() {
             type="text"
             value={current}
             onChange={(e) => setModel(e.target.value)}
-            placeholder="gemini-…"
+            placeholder={t("retrievalModel.customPlaceholder")}
             spellCheck={false}
             className={cn(fieldControlClass, "h-11 font-mono text-xs sm:flex-1")}
           />
@@ -115,15 +117,15 @@ export function RetrievalModelField() {
           {state === "saving" ? (
             <>
               <Loader2 className="size-4 animate-spin" aria-hidden />
-              Saving
+              {t("retrievalModel.saving")}
             </>
           ) : state === "saved" && !dirty ? (
             <>
               <Check className="size-4" aria-hidden />
-              Saved
+              {t("retrievalModel.saved")}
             </>
           ) : (
-            "Save"
+            t("retrievalModel.save")
           )}
         </Button>
       </div>
@@ -134,15 +136,15 @@ export function RetrievalModelField() {
           <Tooltip>
             <TooltipTrigger
               type="button"
-              aria-label="Why the -latest aliases"
+              aria-label={t("retrievalModel.latestAliasLabel")}
               className="hover:text-foreground -m-1 rounded-md p-1 transition-colors"
             >
               <Info className="size-3.5" aria-hidden />
             </TooltipTrigger>
             <TooltipContent side="top" className="max-w-xs leading-relaxed">
-              The <code className="font-mono">-latest</code> aliases auto-track Google&rsquo;s
-              current model, so they won&rsquo;t break when a dated id (like{" "}
-              <code className="font-mono">gemini-2.5-flash</code>) is retired.
+              {t.rich("retrievalModel.latestAliasTooltip", {
+                code: (chunks) => <code className="font-mono">{chunks}</code>,
+              })}
             </TooltipContent>
           </Tooltip>
         </p>

@@ -184,9 +184,12 @@ export function CostSummary({
   }, [transcript, mode, language, selectedTarget, plan, approved, projectScope, t]);
 
   const downloadTranscript = React.useCallback(() => {
-    const md = transcriptToMarkdown(transcript, twinName);
+    const md = transcriptToMarkdown(transcript, twinName, {
+      heading: t("download.transcriptHeading"),
+      youLabel: t("download.youLabel"),
+    });
     triggerDownload(md, "interview-transcript.md");
-  }, [transcript, twinName]);
+  }, [transcript, twinName, t]);
 
   const downloadDistilled = React.useCallback(() => {
     if (!result?.markdown) return;
@@ -248,7 +251,7 @@ export function CostSummary({
               detail: t("cost.tokensOneTime", { count: enrichTokens }),
               usd: enrichUsd,
             },
-            { label: t("cost.storageLabel"), detail: "free", usd: 0 },
+            { label: t("cost.storageLabel"), detail: t("cost.free"), usd: 0, keep: true },
           ]}
         />
 
@@ -467,12 +470,12 @@ function CostBlock({
 }: {
   title: string;
   total: number;
-  lines: { label: string; detail: string; usd: number }[];
+  lines: { label: string; detail: string; usd: number; keep?: boolean }[];
   note?: string;
   empty?: string;
 }) {
   const t = useTranslations("interview");
-  const visible = lines.filter((l) => l.usd > 0 || l.detail === "free");
+  const visible = lines.filter((l) => l.usd > 0 || l.keep);
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
@@ -504,12 +507,16 @@ function CostBlock({
 
 /** Client-side transcript → markdown (kept here so we don't import the
  *  server-only prompts module into a client component). */
-function transcriptToMarkdown(transcript: TranscriptEntry[], twinName: string): string {
+function transcriptToMarkdown(
+  transcript: TranscriptEntry[],
+  twinName: string,
+  labels: { heading: string; youLabel: string },
+): string {
   const body = transcript
     .filter((e) => e.text.trim().length > 0)
-    .map((e) => `**${e.role === "twin" ? twinName : "You"}:** ${e.text.trim()}`)
+    .map((e) => `**${e.role === "twin" ? twinName : labels.youLabel}:** ${e.text.trim()}`)
     .join("\n\n");
-  return `# Interview transcript\n\n${body}\n`;
+  return `# ${labels.heading}\n\n${body}\n`;
 }
 
 function triggerDownload(text: string, filename: string) {
