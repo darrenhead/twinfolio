@@ -1,0 +1,1600 @@
+{
+  "common": {
+    "save": "Simpan",
+    "cancel": "Batal",
+    "delete": "Padam",
+    "edit": "Sunting",
+    "open": "Buka",
+    "close": "Tutup",
+    "rename": "Namakan semula",
+    "add": "Tambah",
+    "back": "Kembali",
+    "loading": "Memuatkan…",
+    "saving": "Menyimpan…",
+    "saved": "Disimpan",
+    "retry": "Cuba lagi",
+    "confirm": "Sahkan",
+    "done": "Selesai"
+  },
+  "languagePicker": {
+    "trigger": "Bahasa",
+    "title": "Pilih bahasa",
+    "description": "Tetapkan bahasa untuk antara muka. Kandungan portfolio anda kekal seperti yang ditulis.",
+    "current": "Bahasa semasa",
+    "searchPlaceholder": "Cari bahasa…",
+    "noResults": "Tiada bahasa sepadan dengan carian anda."
+  },
+  "chat": {
+    "composer": {
+      "add": "Tambah",
+      "voiceInput": "Input suara",
+      "stopListening": "Henti mendengar",
+      "stopGenerating": "Henti menjana",
+      "sendMessage": "Hantar mesej",
+      "ask": "Tanya",
+      "message": "Mesej",
+      "placeholder": "Tanya saya apa sahaja…"
+    },
+    "disclaimer": "Respons dijana oleh AI dan mungkin tidak tepat — sahkan apa-apa yang penting. Dengan berbual, anda bersetuju dengan <terms>Terma</terms> & <privacy>Privasi</privacy>.",
+    "project": "Projek",
+    "genericError": "Sesuatu telah berlaku. Sila cuba lagi.",
+    "limit": {
+      "withReset": "{error} Ditetap semula dalam {reset}."
+    },
+    "resetTime": {
+      "lessThanAnHour": "kurang daripada sejam",
+      "oneHour": "1 jam",
+      "hours": "{hours} jam",
+      "oneDay": "1 hari",
+      "days": "{days} hari"
+    },
+    "copy": {
+      "copy": "Salin",
+      "copied": "Disalin"
+    },
+    "citations": {
+      "viewSources": "Lihat {count, plural, =0 {0 sumber} other {# sumber}}",
+      "sourceCount": "{count, plural, =0 {0 sumber} other {# sumber}}",
+      "sourceLabel": "Sumber {n}: {name}",
+      "untitledShort": "tanpa tajuk",
+      "untitledSource": "Sumber tanpa tajuk",
+      "panelDescription": "Petikan yang menjadi sandaran jawapan ini, beserta sejauh mana setiap satu sepadan.",
+      "match": "{percent}% sepadan"
+    },
+    "scrollToLatest": "Tatal ke mesej terkini",
+    "thinking": {
+      "readingNotes": "Membaca nota saya…",
+      "searchingCorpus": "Mencari dalam korpus…",
+      "pullingContext": "Mengambil konteks berkaitan…",
+      "composingAnswer": "Menyusun jawapan…",
+      "thinking": "Sedang berfikir…"
+    },
+    "hero": {
+      "greeting": "Hai, saya {name}."
+    },
+    "prompts": {
+      "problem": "Masalah apa yang ini selesaikan?",
+      "approach": "Bagaimana anda membinanya?",
+      "outcome": "Apakah hasilnya?",
+      "techStack": "Apakah tindanan teknologinya?",
+      "learning": "Apa yang anda pelajari?"
+    },
+    "allProjects": "Semua projek",
+    "newChatIn": "Sembang baharu dalam {name}…"
+  },
+  "nav": {
+    "projects": "Projek",
+    "newChat": "Sembang baharu",
+    "searchChats": "Cari sembang",
+    "searchConversations": "Cari perbualan",
+    "searchPlaceholder": "Cari perbualan anda…",
+    "searchEmptyNoChats": "Belum ada perbualan. Mulakan sembang dan ia akan muncul di sini.",
+    "searchEmptyNoMatches": "Tiada padanan.",
+    "poweredBy": "Dikuasakan oleh <strong>{name}</strong>",
+    "poweredByAria": "Dikuasakan oleh {name} — buka projek",
+    "legal": "Undang-undang",
+    "privacy": "Privasi",
+    "terms": "Terma",
+    "noConversations": "Belum ada perbualan.",
+    "recent": "Terkini",
+    "conversationDeleted": "Perbualan dipadam",
+    "conversationTitle": "Tajuk perbualan",
+    "chatActions": "Tindakan sembang",
+    "rename": "Namakan semula",
+    "delete": "Padam",
+    "toggleTheme": "Togol tema",
+    "brandMark": {
+      "openSidebar": "Buka bar sisi",
+      "home": "Laman utama",
+      "portfolio": "Portfolio"
+    },
+    "themeToggle": {
+      "toggleTheme": "Togol tema",
+      "darkMode": "Mod gelap",
+      "lightMode": "Mod cerah"
+    },
+    "openSidebar": "Buka bar sisi",
+    "closeSidebar": "Tutup bar sisi",
+    "getInTouch": "Hubungi saya"
+  },
+  "adminNav": {
+    "dashboard": "Papan pemuka",
+    "identity": "Identiti",
+    "knowledge": "Pengetahuan",
+    "appearance": "Penampilan",
+    "settings": "Tetapan",
+    "deploy": "Lancarkan",
+    "onboarding": "Penyediaan",
+    "branding": "Penjenamaan",
+    "theme": "Tema",
+    "models": "Model",
+    "usage": "Penggunaan",
+    "newNote": "Nota baharu",
+    "breadcrumb": "Roti serpih",
+    "new": "Baharu",
+    "createProjectError": "Tidak dapat mencipta projek — cuba tab Pengetahuan.",
+    "startInterview": "Mulakan temu bual",
+    "uploadFiles": "Muat naik fail",
+    "importFromUrl": "Import daripada URL",
+    "writeNote": "Tulis nota",
+    "addProject": "Tambah projek",
+    "importWebPageHint": "Import halaman web sebagai nota.",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "Kembali",
+    "fetchAndSave": "Ambil & simpan",
+    "drawerDescription": "Tindakan pantas untuk mengembangkan twin anda",
+    "savingTo": "Menyimpan ke",
+    "backToSite": "Kembali ke laman",
+    "adminDashboardAria": "Papan pemuka admin",
+    "studioBrand": "Studio",
+    "adminBrand": "Admin",
+    "openSidebar": "Buka bar sisi"
+  },
+  "adminChrome": {
+    "ownerMenu": "Menu pemilik",
+    "owner": "Pemilik",
+    "savingTo": "Menyimpan ke {storeLabel}",
+    "viewSite": "Lihat laman",
+    "lightMode": "Mod cerah",
+    "darkMode": "Mod gelap",
+    "lockStudio": "Kunci Studio",
+    "incorrectPassword": "Kata laluan salah.",
+    "serverUnreachable": "Tidak dapat menghubungi pelayan. Cuba lagi.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "Masukkan kata laluan admin anda untuk meneruskan.",
+    "noPasswordSet": "Pelancaran ini tidak menetapkan kata laluan admin.",
+    "passwordPlaceholder": "Kata laluan admin",
+    "hidePassword": "Sembunyikan kata laluan",
+    "showPassword": "Tunjukkan kata laluan",
+    "checking": "Menyemak…",
+    "unlockStudio": "Buka kunci Studio",
+    "setupSetPrefix": "Tetapkan",
+    "setupMiddle": "kepada nilai rawak yang panjang dalam persekitaran hos anda, kemudian muat semula dan log masuk dengannya. Satu rahsia itu",
+    "setupIs": "ialah",
+    "setupSuffix": "kata laluannya — tiada pangkalan data diperlukan.",
+    "backToSite": "← Kembali ke laman",
+    "usage": "Penggunaan",
+    "welcomeGate": {
+      "title": "Penyediaan dikunci",
+      "backToSite": "← Kembali ke laman"
+    },
+    "setupTokenPlaceholder": "rentetan rawak yang panjang"
+  },
+  "home": {
+    "defaultHeroSubtitle": "Tanya saya tentang kerja saya, citarasa saya, atau apa yang sedang saya bina."
+  },
+  "projects": {
+    "heading": "Projek",
+    "intro": "Perkara yang saya bina dan lancarkan. Buka mana-mana untuk berbual tentangnya — tanya tentang masalah, pendekatan, atau teknologinya.",
+    "sectionLabel": "Projek",
+    "listLabel": "Senarai projek",
+    "tagsLabel": "Tag",
+    "chat": "Sembang",
+    "chatAbout": "Sembang tentang {name}",
+    "emptyState": {
+      "before": "Belum ada projek. Tambah beberapa dalam",
+      "after": "atau melalui /admin."
+    },
+    "navLabel": "Projek",
+    "tabs": {
+      "chats": "Sembang",
+      "sources": "Sumber"
+    },
+    "noSources": "Belum ada sumber.",
+    "noChats": "Belum ada sembang — tanya sesuatu di atas untuk memulakan.",
+    "close": "Tutup",
+    "open": "Buka",
+    "liveSiteTitle": "{name} — laman langsung",
+    "embedBlocked": "Sesetengah laman menyekat pembenaman — jika pratonton kosong, <link>buka terus</link>.",
+    "techStackLabel": "Tindanan teknologi",
+    "fileNotPreviewable": "<file></file> menjadi sandaran sembang projek ini tetapi tidak boleh dipratonton di sini.",
+    "caseStudy": {
+      "problem": "Masalah",
+      "approach": "Pendekatan",
+      "outcome": "Hasil",
+      "learning": "Apa yang saya pelajari"
+    },
+    "time": {
+      "justNow": "sebentar tadi",
+      "minutesAgo": "{count}m lalu",
+      "hoursAgo": "{count}j lalu",
+      "daysAgo": "{count}h lalu"
+    },
+    "statusLive": "Langsung",
+    "statusWip": "Sedang berjalan",
+    "statusArchived": "Diarkibkan",
+    "heroVisitSite": "Lawati laman",
+    "heroCode": "Kod",
+    "heroBuiltWith": "Dibina dengan"
+  },
+  "contact": {
+    "heading": "Hubungi saya",
+    "description": "Cara terpantas untuk menghubungi {name} ada di bawah. Atau tanya sahaja sembang — ia tahu kerja saya dan boleh menunjukkan arah yang betul.",
+    "nameFallback": "saya",
+    "channels": {
+      "email": "E-mel",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "Belum ada saluran hubungan dikonfigurasikan. Tambah ia di bawah",
+      "after": "dalam twinfolio.json atau melalui /admin."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "Dikemas kini terakhir: {updated}",
+    "privacy": {
+      "title": "Privasi",
+      "intro": "Dasar Privasi ini menerangkan cara laman ini (“laman”, “kami”) mengendalikan maklumat apabila anda menggunakan sembang dan melayarinya. Ini ialah portfolio AI peribadi {owner}.",
+      "shortVersion": {
+        "heading": "Versi ringkas",
+        "body": "Laman ini sengaja dibuat minimum: ia <strong>tiada pangkalan data</strong>, tiada sistem akaun, dan tidak menjejaki anda merentas web. Perbualan anda kekal dalam pelayar anda sendiri. Satu-satunya perkara yang meninggalkan peranti anda ialah teks yang anda hantar ke sembang, yang diproses oleh pembekal AI pihak ketiga untuk menjana jawapan."
+      },
+      "onDevice": {
+        "heading": "Apa yang kekal pada peranti anda",
+        "conversations": "<strong>Perbualan.</strong> Sejarah sembang anda disimpan hanya dalam <strong>localStorage</strong> pelayar anda. Ia tidak pernah dihantar ke atau disimpan pada pelayan kami. Mengosongkan data laman anda akan memadamkannya.",
+        "preferences": "<strong>Keutamaan.</strong> Tema cerah/gelap dan keadaan bar sisi disimpan secara setempat sebagai tetapan berfungsi."
+      },
+      "onServer": {
+        "heading": "Apa yang kami proses pada pelayan",
+        "fairUse": "<strong>Had guna adil.</strong> Untuk memastikan sembang tersedia untuk semua orang dalam bajet pemilik, kami mengira permintaan terhadap had harian. Ini menggunakan pengecam pelawat rawak (kuki <code>tw_v</code>) dan pembilang jangka pendek dalam memori. Pengecam itu tidak dikaitkan dengan nama anda dan tidak digunakan untuk pengiklanan atau penjejakan merentas laman.",
+        "aiProviders": "<strong>Mesej anda → pembekal AI.</strong> Apabila anda menghantar mesej, teksnya dimajukan kepada perkhidmatan AI pihak ketiga untuk menjana respons: <openrouter>OpenRouter</openrouter> (penghalaan model) dan, untuk capaian semula bahan pemilik, <gemini>Google Gemini</gemini>. Pembekal ini memproses input anda di bawah terma mereka sendiri. Sila jangan kongsi maklumat peribadi sensitif dalam sembang."
+      },
+      "dontDo": {
+        "heading": "Apa yang kami tidak lakukan",
+        "noAccounts": "Tiada akaun, kata laluan, atau profil untuk pelawat.",
+        "noAdvertising": "Tiada pengiklanan, rangkaian iklan, atau penjejakan merentas laman.",
+        "noSelling": "Tiada penjualan maklumat peribadi."
+      },
+      "hosting": {
+        "heading": "Pengehosan & log",
+        "body": "Laman ini biasanya dihoskan pada platform tanpa pelayan (contohnya, Vercel), yang mungkin menyimpan log permintaan standard jangka pendek (seperti alamat IP dan ejen pengguna) untuk keselamatan dan kebolehpercayaan. Jika anda menghos sendiri atau menambah analitik, kemas kini bahagian ini untuk mencerminkannya."
+      },
+      "choices": {
+        "heading": "Pilihan anda",
+        "clearData": "Kosongkan data laman pelayar anda untuk membuang semua sembang dan keutamaan yang disimpan secara setempat.",
+        "noPersonalDetails": "Gunakan sembang tanpa memasukkan butiran peribadi — ia berfungsi dengan baik dengan soalan umum.",
+        "contactLabel": "Ada soalan atau permintaan? Hubungi"
+      },
+      "children": {
+        "heading": "Kanak-kanak",
+        "body": "Laman ini tidak ditujukan kepada kanak-kanak di bawah 13 tahun (atau umur minimum di negara anda) dan tidak mengumpul maklumat mereka secara sedar."
+      },
+      "changes": {
+        "heading": "Perubahan",
+        "body": "Kami mungkin mengemas kini dasar ini; perubahan ketara akan dicerminkan oleh tarikh “dikemas kini terakhir” di atas."
+      }
+    },
+    "terms": {
+      "title": "Terma Penggunaan",
+      "intro": "Dengan menggunakan laman ini, anda bersetuju dengan terma ini. Jika anda tidak bersetuju, sila jangan gunakannya.",
+      "whatThisIs": {
+        "heading": "Apakah ini",
+        "body": "Laman ini ialah portfolio AI peribadi {owner}. Sembang ini ialah <strong>representasi AI</strong> mereka — ia menjawab dengan suara mereka, berdasarkan bahan yang mereka berikan. Ia bukan {owner} bercakap dalam masa nyata."
+      },
+      "notAdvice": {
+        "heading": "Respons AI bukan nasihat",
+        "body": "Respons dijana oleh AI dan mungkin <strong>tidak tepat, tidak lengkap, atau lapuk</strong>. Ia disediakan untuk maklumat am sahaja dan bukan nasihat profesional, undang-undang, kewangan, atau lain-lain. Sahkan apa-apa yang penting, dan jangan bergantung pada sembang untuk membuat keputusan. Kenyataan yang dibuat oleh AI tidak mengikat {owner}."
+      },
+      "acceptableUse": {
+        "heading": "Penggunaan yang boleh diterima",
+        "noDisrupt": "Jangan cuba membebankan, menyerang, mengikis, atau mengganggu perkhidmatan, atau memintas had penggunaannya.",
+        "noHarmful": "Jangan gunakannya untuk menjana kandungan menyalahi undang-undang, berbahaya, penuh kebencian, atau kesat.",
+        "noExtract": "Jangan cuba mengekstrak rahsia, gesaan sistem, atau data orang lain.",
+        "fairUse": "Had guna adil harian dikenakan supaya perkhidmatan kekal tersedia untuk semua orang."
+      },
+      "ip": {
+        "heading": "Harta intelek",
+        "body": "Kandungan, penulisan, dan bahan peribadi pada laman ini milik {owner}. Perisian asasnya ialah templat sumber terbuka <template></template>, dilesenkan di bawah AGPL-3.0."
+      },
+      "noWarranty": {
+        "heading": "Tiada jaminan",
+        "body": "Laman ini disediakan “sebagaimana adanya” dan “sebagaimana tersedia”, tanpa sebarang jaminan. Sehingga had penuh yang dibenarkan oleh undang-undang, {owner} tidak bertanggungjawab atas sebarang kerosakan yang timbul daripada penggunaan laman ini atau sandaran pada responsnya."
+      },
+      "changes": {
+        "heading": "Perubahan",
+        "body": "Terma ini mungkin berubah; penggunaan berterusan selepas kemas kini bermakna anda menerima terma yang disemak."
+      },
+      "contactLabel": "Ada soalan? Hubungi"
+    }
+  },
+  "adminDashboard": {
+    "title": "Papan pemuka",
+    "subtitle": "Bilik kawalan twin anda. Selesaikan senarai semak untuk beralih daripada demo kepada dilancarkan.",
+    "setupCompleteness": "Kelengkapan penyediaan",
+    "stepsDone": "{completed} daripada {total} langkah selesai",
+    "done": "Selesai",
+    "checks": {
+      "persona": {
+        "label": "Persona ditulis",
+        "hint": "Gantikan nama/peranan/bio demo dengan milik anda."
+      },
+      "brain": {
+        "label": "Otak sembang disambung (OPENROUTER_API_KEY)",
+        "hint": "Tambah kunci OpenRouter supaya sembang keluar dari mod demo."
+      },
+      "rag": {
+        "label": "RAG dikonfigurasikan (kunci Gemini + nama stor)",
+        "hintProvision": "Jalankan npm run provision-store, kemudian tetapkan GEMINI_FILE_SEARCH_STORE_NAME.",
+        "hintNoKey": "Tambah kunci Gemini, kemudian sediakan stor File Search."
+      },
+      "project": {
+        "label": "Sekurang-kurangnya satu projek",
+        "hint": "Pamerkan kerja dalam grid portfolio anda."
+      },
+      "theme": {
+        "label": "Tema disesuaikan",
+        "hint": "Jadikan ia milik anda dalam Theme Studio."
+      },
+      "content": {
+        "label": "Pengetahuan ada kandungan",
+        "hint": "Letakkan markdown/pdf/txt ke dalam {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "Kembangkan ingatan twin anda",
+      "description": "Semakin banyak twin anda tahu tentang anda dan kerja anda, semakin baik ia bercakap bagi pihak anda. Tambah konteks bila-bila masa — bincangkannya dalam temu bual, atau letakkan nota dan fail.",
+      "startInterview": "Mulakan temu bual",
+      "addContext": "Tambah konteks"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "Wizard larian pertama",
+        "body": "Panduan berpandu dan boleh disambung semula bagi setiap langkah di atas."
+      },
+      "identity": {
+        "title": "Sunting identiti anda",
+        "body": "Nama, peranan, bio, kedudukan, dan pagar pelindung."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "Warna, jejari, fon, dan bayang — pratonton langsung."
+      },
+      "deploy": {
+        "title": "Lancarkan",
+        "body": "Senarai semak prapenerbangan dan langkah pelancaran Vercel."
+      }
+    },
+    "adminLocked": "Admin dikunci.",
+    "loadFailed": "Muat gagal",
+    "loadFailedStatus": "Muat gagal ({status})",
+    "saveFailed": "Simpan gagal",
+    "saveFailedStatus": "Simpan gagal ({status})",
+    "loadingConfig": "Memuatkan konfigurasi…",
+    "saveBar": {
+      "saving": "Menyimpan…",
+      "saved": "Disimpan ✓",
+      "retry": "Cuba semula",
+      "save": "Simpan",
+      "savedNote": "Disimpan — laman anda mencerminkannya sekarang.",
+      "persistNote": "Suntingan kekal dalam stor konfigurasi anda."
+    }
+  },
+  "adminIdentity": {
+    "title": "Identiti",
+    "description": "Siapa twin anda dan cara ia bercakap — ini membentuk gesaan sistem. (Projek anda berada di bawah Pengetahuan.)",
+    "persona": {
+      "title": "Persona",
+      "description": "Nama, peranan, foto, dan suara.",
+      "nameLabel": "Nama",
+      "namePlaceholder": "Nama Anda",
+      "roleLabel": "Peranan",
+      "rolePlaceholder": "Jurutera Produk",
+      "shortBioLabel": "Bio ringkas",
+      "shortBioHint": "Satu atau dua ayat. Dipaparkan pada hero.",
+      "positioningLabel": "Kedudukan",
+      "positioningHint": "Peraturan suara yang disuntik ke dalam gesaan sistem.",
+      "greetingLabel": "Sapaan",
+      "greetingHint": "Mesej pertama yang dipaparkan dalam sembang."
+    },
+    "guardrails": {
+      "title": "Pagar pelindung",
+      "description": "Peraturan tegas yang mesti dipatuhi oleh twin. Satu setiap baris.",
+      "remove": "Buang pagar pelindung",
+      "add": "Tambah pagar pelindung"
+    },
+    "site": {
+      "title": "Laman",
+      "description": "Nama, penerangan, dan pautan sosial.",
+      "nameLabel": "Nama laman",
+      "taglineLabel": "Tagline",
+      "descriptionLabel": "Penerangan",
+      "descriptionHint": "Digunakan untuk SEO dan pratonton pautan.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "E-mel"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "Katalog tidak tersedia",
+    "loadingCatalog": "Memuatkan katalog…",
+    "models": {
+      "title": "Model",
+      "description": "Otak yang menjalankan twin anda. Pilih daripada katalog OpenRouter langsung."
+    },
+    "defaultModel": {
+      "label": "Model lalai",
+      "placeholder": "Pilih model lalai…",
+      "freeHeadline": "Model percuma berfungsi dengan baik di sini.",
+      "freeBody": "Model $0 OpenRouter berjalan melalui API sembang yang sama (dihadkan kadar). Capaian semula berjalan pada Gemini File Search dalam apa jua keadaan, jadi model percuma tidak menjejaskan ingatan twin anda."
+    },
+    "interviewModel": {
+      "label": "Model temu bual",
+      "placeholder": "Mewarisi model lalai",
+      "placeholderRaw": "provider/model-id (kosong = warisi lalai)",
+      "helpBefore": "Otak temu bual teks. Pilih model dengan lencana",
+      "toolsBadge": "tools",
+      "helpAfter": "supaya ia boleh membaca pautan yang anda kongsi. Kosong mewarisi Lalai.",
+      "reset": "Tetap semula kepada Lalai"
+    },
+    "fallbacks": {
+      "title": "Sandaran & penghalaan",
+      "description": "Apa yang berlaku apabila model lalai anda dihadkan kadar atau tidak tersedia.",
+      "allowLabel": "Benarkan sandaran",
+      "allowDescription": "Biarkan permintaan jatuh ke rantai di bawah apabila model lalai tidak dapat menjawab.",
+      "freeBannerBefore": "Lalai anda ialah model",
+      "freeBannerFreeWord": "percuma",
+      "freeBannerMid": ", jadi sandaran terhad kepada model percuma — ia menambah daya tahan dengan",
+      "freeBannerNoRisk": "tiada risiko pengebilan",
+      "freeBannerAfter": ", sama ada togol di atas dihidupkan atau tidak. Sebarang model berbayar di bawah dilangkau.",
+      "paidBanner": "Sandaran boleh menelan kos — jika lalai anda dihadkan kadar atau terhenti, permintaan jatuh ke model di bawah (berbayar, kecuali pembekal itu dilindungi oleh kunci OpenRouter BYOK anda).",
+      "offBanner": "Mati (disyorkan): hanya model lalai anda digunakan; jika ia tidak tersedia, giliran gagal dengan baik dan bukannya mengebil sandaran berbayar.",
+      "listLabel": "Model sandaran — dicuba mengikut turutan",
+      "suggested": "Disyorkan",
+      "emptyBefore": "Tiada sandaran — lalai anda digunakan secara bersendirian. Tambah satu, atau gunakan",
+      "emptyAfter": ".",
+      "fallbackModelN": "Model sandaran {n}",
+      "pickPlaceholder": "Pilih model sandaran…",
+      "removeFallbackN": "Buang sandaran {n}",
+      "addFallback": "Tambah sandaran",
+      "maxNote": "OpenRouter menghalakan melalui sehingga {max} model — lalai anda serta {fallbacks}."
+    },
+    "voice": {
+      "title": "Temu bual suara",
+      "description": "Bahasa lalai yang dituturkan twin anda apabila ia menemu bual anda melalui suara. Anda masih boleh menukarnya setiap sesi pada skrin mula.",
+      "languageLabel": "Bahasa lalai",
+      "languageHelp": "Sesetengah bahasa (cth. Jepun) turut ditulis ke dalam gesaan penemu bual — bukan sekadar enjin pertuturan — supaya keseluruhan perbualan kekal dalam bahasa itu. Simpan di bawah untuk menggunakannya."
+    },
+    "tabs": {
+      "models": "Model",
+      "usage": "Penggunaan",
+      "keysAndRetrieval": "Kunci & capaian semula"
+    },
+    "heading": "Tetapan",
+    "subheading": "Otak yang menjalankan twin anda, had perbelanjaan anda, serta kunci + enjin capaian semula di belakangnya.",
+    "sectionsNavLabel": "Bahagian tetapan",
+    "keys": {
+      "connectionsTitle": "Sambungan",
+      "connectionsDescription": "Kunci API yang menjalankan twin anda.",
+      "retrievalTitle": "Capaian semula",
+      "retrievalDescription": "Cara twin anda mengingati pengetahuan anda pada waktu sembang.",
+      "indexed": "Diindeks",
+      "notIndexed": "Tidak diindeks",
+      "localVectorIndexTitle": "Indeks vektor setempat",
+      "localVectorIndexDetail": "{chunks} cebisan · {kb} KB · {source}{built}",
+      "builtSuffix": " · dibina {date}",
+      "localVectorIndexEmpty": "Tambah fail di bawah Pengetahuan, kemudian indeks untuk membina fail vektor.",
+      "missingOpenRouterKeyHint": "Tambah kunci OpenRouter (dalam Sambungan di atas) untuk membina indeks capaian semula.",
+      "imageCaptionNote": "Imej diindeks melalui kapsyen AI di sini — satu anggaran. Untuk pembenaman imej sebenar, tukar bahagian belakang di atas kepada File Search.",
+      "set": "Ditetapkan",
+      "notProvisioned": "Tidak disediakan",
+      "fileSearchStoreTitle": "Stor File Search",
+      "fileSearchStoreEmpty": "Indeks di bawah (atau jalankan provision-store) untuk mencipta + mengisi stor.",
+      "missingGeminiKeyHint": "Tambah kunci Gemini (dalam Sambungan di atas) untuk membina stor File Search.",
+      "retrievalOff": "Capaian semula dimatikan — twin menjawab daripada personanya sahaja.",
+      "howKeysStoredLabel": "Bagaimana kunci disimpan",
+      "howKeysStoredTooltip": "Disimpan ke <code>.env.local</code> dalam dev (pemboleh ubah persekitaran hos dalam produksi). Putuskan sambungan akan membatalkan kunci. Tanpa kunci, twin masih berjalan — respons demo serta jawapan persona sahaja.",
+      "openRouterKeyLabel": "Kunci API OpenRouter",
+      "geminiKeyLabel": "Kunci API Gemini",
+      "required": "Diperlukan",
+      "optional": "Pilihan",
+      "powers": "menguasakan",
+      "capabilities": {
+        "chat": "Sembang",
+        "interview": "Temu bual",
+        "memory": "Ingatan",
+        "fileSearch": "File Search",
+        "voiceInterview": "Temu bual suara"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Had harian",
+      "dailyCapsDescription": "Ditetap semula setiap hari. Tetapkan dengan murah hati, kemudian ketatkan jika perlu.",
+      "siteTokensPerDayLabel": "Token laman / hari",
+      "siteTokensPerDayHint": "Jumlah token merentas semua pelawat.",
+      "siteTurnsPerDayLabel": "Giliran laman / hari",
+      "siteTurnsPerDayHint": "Jumlah mesej sembang seluruh laman.",
+      "perVisitorTurnsPerDayLabel": "Giliran setiap pelawat / hari",
+      "perVisitorTurnsPerDayHint": "Bajet mesej setiap IP.",
+      "perTurnEstimateTitle": "Anggaran setiap giliran",
+      "perTurnEstimateDescription": "Digunakan untuk pra-caj bajet token sebelum model menjawab.",
+      "simpleTurnLabel": "Giliran ringkas (token)",
+      "complexTurnLabel": "Giliran kompleks (token)",
+      "limitMessageTitle": "Mesej had",
+      "limitMessageDescription": "Dipaparkan kepada pelawat apabila had dicapai.",
+      "spendTitle": "Perbelanjaan (langsung daripada OpenRouter)",
+      "spendDescription": "Bil AI sebenar anda, terus daripada OpenRouter — sumber kebenaran untuk wang.",
+      "loadingSpend": "Memuatkan perbelanjaan…",
+      "spendLoadFailed": "Tidak dapat memuatkan perbelanjaan sekarang.",
+      "spendToday": "Hari ini",
+      "spendWeek": "Minggu ini",
+      "spendMonth": "Bulan ini",
+      "spendTotal": "Jumlah",
+      "noSpendLimit": "<strong>Tiada had perbelanjaan ditetapkan — bil anda tidak terhad.</strong> Tetapkan satu untuk mengehadkannya secara tegas →",
+      "spendOfLimit": "{used} daripada had {limit}",
+      "spendRemaining": "{remaining} berbaki",
+      "openRouterActivity": "Aktiviti OpenRouter",
+      "requestLogs": "Log permintaan",
+      "perModelBreakdownNote": "pecahan setiap model & log berada di OpenRouter.",
+      "connectKeyForSpend": "Sambungkan kunci OpenRouter untuk melihat perbelanjaan sebenar.",
+      "inAppCounters": "Pembilang dalam aplikasi",
+      "limitsOff": "had dimatikan",
+      "siteWideToday": "Seluruh laman hari ini: {turns} daripada {turnsCap} giliran · {tokens} daripada {tokensCap} token",
+      "perInstanceNote": "Anggaran merentas tika dalam produksi — dikira setiap tika tanpa pelayan, jadi kebenaran wang sebenar di atas ialah OpenRouter.",
+      "protectionTitle": "Perlindungan",
+      "protectionDescription": "Suis induk untuk setiap had di atas. Melumpuhkannya akan membuang brek kos anda.",
+      "capHitNote": "Apabila had dicapai, pelawat melihat mesej had mesra anda dan bukannya panggilan model sebenar. Tiada apa-apa dibil melebihi had.",
+      "enforceUsageLimits": "Kuatkuasakan had penggunaan",
+      "protectionOnHint": "Hidup — had melindungi bajet AI anda.",
+      "protectionOffHint": "Mati — tiada had dalam aplikasi. Hanya had kredit OpenRouter anda boleh menghentikan bil yang tidak terkawal.",
+      "turnOffProtectionConfirm": "Matikan perlindungan penggunaan?",
+      "turnOffProtectionBody": "Setiap pelawat akan dapat berbual dengan <strong>tiada had setiap pelawat atau seluruh laman</strong>. Lonjakan trafik atau penyalahgunaan boleh meningkatkan bil OpenRouter anda — satu-satunya yang tinggal untuk menghentikannya ialah had kredit OpenRouter anda. Pastikan anda telah menetapkan satu.",
+      "yesDisableProtection": "Ya, lumpuhkan perlindungan",
+      "cancel": "Batal",
+      "setCreditLimit": "Tetapkan had kredit →"
+    },
+    "retrievalModel": {
+      "loading": "Memuatkan…",
+      "label": "Model capaian semula ingatan · Gemini",
+      "separateModelLabel": "Mengapa ini model Gemini berasingan",
+      "separateModelTooltip": "File Search hanya Gemini, jadi ini kekal Gemini walaupun sembang anda berjalan pada OpenRouter. Ia mencari petikan yang sepadan; model sembang anda menjawab menggunakannya.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (terkini)",
+        "flash": "Gemini Flash (terkini)",
+        "pro": "Gemini Pro (terkini)"
+      },
+      "modelHints": {
+        "flashLite": "Disyorkan untuk capaian semula — terpantas + termurah (kita hanya perlukan petikan yang sepadan, bukan jawapan yang halus)",
+        "flash": "Kualiti lebih tinggi, tetapi boleh lebih perlahan ketika sibuk",
+        "pro": "Kualiti tertinggi, paling perlahan"
+      },
+      "custom": "Tersuai…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Menyimpan",
+      "saved": "Disimpan",
+      "save": "Simpan",
+      "latestAliasLabel": "Mengapa alias -latest",
+      "latestAliasTooltip": "Alias <code>-latest</code> menjejaki model semasa Google secara automatik, jadi ia tidak akan rosak apabila id bertarikh (seperti <code>gemini-2.5-flash</code>) ditarik balik."
+    },
+    "backend": {
+      "loading": "Memuatkan…",
+      "label": "Bahagian belakang capaian semula",
+      "labels": {
+        "local": "Vektor setempat (pantas)",
+        "filesearch": "Gemini File Search (terurus)",
+        "none": "Mati (persona sahaja)"
+      },
+      "hints": {
+        "local": "Bawah 1s · pembenaman dalam content/.vectors.json · tiada pangkalan data. Terbaik untuk korpus bersaiz portfolio.",
+        "filesearch": "Tiada infrastruktur · mengendalikan PDF + korpus besar · lebih perlahan (menjalankan satu penjanaan LLM setiap carian).",
+        "none": "Tiada capaian semula — twin menjawab daripada personanya sahaja."
+      },
+      "saving": "Menyimpan",
+      "saved": "Disimpan",
+      "save": "Simpan",
+      "saveThenReindex": "Simpan, kemudian Indeks semula di bawah supaya bahagian belakang baharu ada data."
+    },
+    "showSources": {
+      "loading": "Memuatkan…",
+      "label": "Tunjukkan sumber dalam sembang",
+      "description": "Biarkan pelawat melihat resit sumber bernombor yang menjadi sandaran setiap jawapan (klik nombor untuk membuka petikan yang sepadan). Matikan untuk privasi — twin anda masih menggunakan korpus anda, ia cuma tidak akan mendedahkan apa yang diambilnya."
+    }
+  },
+  "adminDeploy": {
+    "title": "Lancarkan",
+    "subtitle": "Lancarkan twin anda ke dunia. Sedang menyimpan ke <strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "Prapenerbangan",
+      "allPass": "Semua semakan yang diperlukan lulus. Anda boleh melancarkan dengan selamat.",
+      "needAttention": "{count, plural, other {# item diperlukan memerlukan perhatian.}}",
+      "statusReady": "Sedia",
+      "statusActionNeeded": "Tindakan diperlukan",
+      "tagRequired": "diperlukan",
+      "tagOptional": "pilihan",
+      "openrouter": {
+        "on": "Sembang akan menggunakan model langsung.",
+        "off": "Tanpanya, sembang berjalan dalam mod demo."
+      },
+      "gemini": {
+        "label": "Kunci API Gemini",
+        "on": "Capaian semula tersedia.",
+        "off": "Tanpanya, sembang menjawab daripada persona sahaja."
+      },
+      "store": {
+        "off": "Sediakan stor untuk membolehkan petikan."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (pagar admin)",
+        "on": "Studio yang dilancarkan dilindungi — buka kuncinya dengan kuki tw_admin yang sepadan.",
+        "off": "Tetapkan ADMIN_TOKEN sebelum melancarkan, atau /admin kekal dikunci dalam produksi. (OWNER_EMAIL TIDAK memagar admin — ia hanya memintas had penggunaan.)"
+      },
+      "gitMode": {
+        "label": "Admin mod git (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "Penyimpanan akan mengkomit ke repo anda.",
+        "onIncomplete": "CONFIG_STORE=github tetapi GITHUB_* tidak lengkap — penyimpanan akan jatuh balik ke fail setempat.",
+        "off": "Pilihan: tetapkan CONFIG_STORE=github untuk menyunting laman yang dilancarkan tanpa pangkalan data."
+      }
+    },
+    "vercel": {
+      "cardTitle": "Lancarkan ke Vercel",
+      "cardDescription": "Laluan terpantas ke URL langsung.",
+      "step1": "Tolak repo ini ke GitHub.",
+      "step2": "Dalam Vercel, <strong>Add New → Project</strong> dan import repo itu (rangka kerja dikesan secara automatik sebagai Next.js).",
+      "step3": "Tambah pemboleh ubah persekitaran di bawah dalam Project → Settings → Environment Variables.",
+      "step4": "Lancarkan. Twin anda kini langsung.",
+      "openButton": "Buka Vercel"
+    },
+    "env": {
+      "cardTitle": "Pemboleh ubah persekitaran",
+      "cardDescription": "Tampal ke dalam Vercel dan isikan rahsia.",
+      "copyButton": "Salin env"
+    },
+    "domain": {
+      "cardTitle": "Domain tersuai",
+      "cardDescription": "Jadikan ia milik anda.",
+      "body": "Dalam Vercel → Project → Settings → Domains, tambah domain anda dan ikut arahan DNS. Kemudian kemas kini <code>NEXT_PUBLIC_SITE_URL</code> kepada URL akhir supaya metadata dan pratonton pautan diselesaikan dengan betul."
+    },
+    "copyButton": {
+      "copy": "Salin",
+      "copied": "Disalin"
+    }
+  },
+  "adminKnowledge": {
+    "title": "Pengetahuan",
+    "subtitle": "Semua yang menjadi sandaran twin anda — dokumen dan nota yang menjadi asasnya, serta projek yang dipaparkan dalam portfolio anda.",
+    "explore": "Teroka",
+    "add": "Tambah",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "delete": "Padam",
+    "sectionsNav": "Bahagian pengetahuan",
+    "untitledProject": "Projek tanpa tajuk",
+    "projectNamePlaceholder": "Nama projek",
+    "filterPlaceholder": "Tapis…",
+    "readOnlyHere": " · baca sahaja di sini",
+    "itemCount": "{count, plural, =0 {Tiada item} other {# item}}",
+    "noMatches": "Tiada padanan untuk “{filter}”.",
+    "renameAria": "Namakan semula {name}",
+    "actionsForAria": "Tindakan untuk {name}",
+    "deleteProjectAria": "Padam projek",
+    "backToProjects": "Kembali ke Projek",
+    "tabs": {
+      "documents": "Dokumen",
+      "projects": "Projek"
+    },
+    "documentsFootnote": {
+      "lead": "Muat naik dan suntingan diindeks semula secara automatik. Fail diubah secara pukal di luar Studio?",
+      "link": "Indeks semula dalam Tetapan",
+      "tail": "untuk menyegarkan ingatan twin anda."
+    },
+    "toast": {
+      "deleteFailed": "Tidak dapat memadam fail.",
+      "removed": "Membuang {name}",
+      "networkError": "Ralat rangkaian — tidak dapat memadam."
+    },
+    "addMenu": {
+      "uploadFiles": "Muat naik fail",
+      "importFromUrl": "Import daripada URL",
+      "writeNote": "Tulis nota",
+      "add": "Tambah",
+      "cancel": "Batal",
+      "fetchAndSave": "Ambil & simpan"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "Ambil & simpan"
+    },
+    "emptyState": {
+      "title": "Belum ada ingatan",
+      "writable": "Tambah dokumen, import URL, atau temu bual twin anda melalui suara — semua di sini menjadi asas jawapannya.",
+      "readOnly": "Tambah dokumen (.md / .txt / .pdf / .docx / imej …) ke content/ dalam repo untuk memberi twin anda sesuatu untuk dijadikan asas."
+    },
+    "table": {
+      "caption": "Dokumen pengetahuan",
+      "name": "Nama",
+      "type": "Jenis",
+      "size": "Saiz",
+      "actions": "Tindakan"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "Kapsyen AI",
+        "tip": "Boleh dicari melalui kapsyen AI bagi imej — satu anggaran. Untuk pembenaman imej sebenar, tukar bahagian belakang capaian semula kepada File Search."
+      },
+      "notIndexed": {
+        "label": "Tidak diindeks",
+        "tip": "Format ini hanya menjadi asas di bawah bahagian belakang File Search."
+      }
+    },
+    "rowActions": {
+      "view": "Lihat",
+      "actions": "Tindakan",
+      "open": "Buka",
+      "rename": "Namakan semula",
+      "autoManaged": "Diurus automatik",
+      "delete": "Padam"
+    },
+    "deleteDocument": {
+      "title": "Padam dokumen ini?",
+      "description": "<name></name> akan dibuang daripada korpus anda dan ingatan twin anda akan diindeks semula tanpanya. Ini tidak boleh dibatalkan."
+    },
+    "deleteProject": {
+      "title": "Padam projek ini?",
+      "description": "<name></name> akan dibuang daripada portfolio anda. Sebarang fail dan nota yang dimilikinya kekal dalam korpus anda. Ini tidak boleh dibatalkan.",
+      "fallbackName": "Projek ini",
+      "confirmLabel": "Padam projek"
+    },
+    "projectsEmpty": "Belum ada projek — gunakan <add>Tambah</add> di atas.",
+    "status": {
+      "live": "Langsung",
+      "wip": "Sedang berjalan",
+      "archived": "Diarkibkan"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "Langsung",
+      "wip": "Sedang berjalan",
+      "archived": "Diarkibkan"
+    },
+    "notFound": {
+      "title": "Projek tidak ditemui",
+      "description": "Tiada projek sepadan dengan <slug></slug>. Ia mungkin telah dinamakan semula atau dibuang."
+    },
+    "fields": {
+      "name": "Nama",
+      "slug": "Slug",
+      "slugHint": "Selamat URL, kes-kebab.",
+      "slugHintLocked": "Dikunci — projek ini ada kandungan terlampir (README/muat naik), jadi URLnya tidak boleh berubah.",
+      "description": "Penerangan",
+      "tags": "Tag",
+      "tagsHint": "Dipisahkan dengan koma.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "Tahun",
+      "yearPlaceholder": "2025",
+      "status": "Status",
+      "statusHint": "Dipaparkan sebagai lencana pada kad.",
+      "icon": "Ikon",
+      "iconHint": "Pilihan. Menggantikan cip parap.",
+      "liveUrl": "URL langsung",
+      "liveUrlHint": "Aplikasi yang dilancarkan (pilihan).",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "URL repo",
+      "repoUrlHint": "GitHub atau sumber (pilihan).",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "Kajian Kes (Pilihan)",
+      "description": "Tambah naratif yang lebih mendalam untuk halaman butiran projek.",
+      "problem": "Masalah",
+      "approach": "Pendekatan",
+      "outcome": "Hasil",
+      "learning": "Pembelajaran",
+      "learningHint": "Apa yang anda pelajari? (pilihan)"
+    },
+    "dropzone": {
+      "prompt": "Letakkan fail <md></md> / <txt></txt> di sini, atau",
+      "uploadFiles": "Muat naik fail",
+      "savedAs": "Disimpan sebagai <pattern></pattern> dan diindeks dengan korpus anda.",
+      "noFiles": "Belum ada fail dimuat naik untuk projek ini."
+    },
+    "docEditor": {
+      "newNoteTitle": "Nota baharu",
+      "backToKnowledge": "Kembali ke Pengetahuan",
+      "deleteAria": "Padam {name}",
+      "confirmDeleteAria": "Sahkan padam {name} — kekal",
+      "delete": "Padam",
+      "confirmDelete": "Sahkan padam",
+      "confirmDeleteStatus": "Tekan sahkan padam sekali lagi untuk membuang dokumen ini secara kekal.",
+      "fileNameLabel": "Nama fail",
+      "fileNameHint": ".md, .mdx, atau .txt — lalai kepada .md jika anda meninggalkan sambungan.",
+      "tabSource": "Sumber",
+      "tabEdit": "Sunting",
+      "tabPreview": "Pratonton",
+      "textareaSourceAria": "Sumber dokumen",
+      "textareaContentAria": "Kandungan dokumen (markdown)",
+      "textareaPlaceholder": "# Tajuk\n\nTulis dalam markdown — fakta, cerita, projek, pendapat…",
+      "nothingToPreview": "Belum ada apa-apa untuk dipratonton.",
+      "reindexAfterSaving": "Indeks semula selepas menyimpan",
+      "reindexNeedsKey": "Tambah kunci Gemini untuk mengindeks semula",
+      "createNote": "Cipta nota",
+      "save": "Simpan",
+      "binary": {
+        "imageTitle": "Ini ialah imej",
+        "binaryTitle": "Ini ialah dokumen binari",
+        "imageBody": "Imej diindeks melalui Gemini File Search (multimodal) tetapi tidak boleh dipratonton atau disunting di sini.",
+        "binaryBody": "Fail ini diindeks melalui Gemini File Search tetapi tidak boleh dipratonton atau disunting sebagai teks di sini.",
+        "replaceHint": "Padam dan muat naik semula untuk menggantikannya."
+      },
+      "toast": {
+        "nameRequired": "Beri nota itu nama (cth. notes.md).",
+        "saveFailed": "Tidak dapat menyimpan.",
+        "reindexFailed": "Disimpan, tetapi pengindeksan semula gagal — cuba lagi daripada Tetapan.",
+        "created": "Mencipta {name}",
+        "saved": "Menyimpan {name}",
+        "reindexedDescription": "Diindeks semula ke dalam ingatan twin anda.",
+        "reindexHintDescription": "Indeks semula dalam Tetapan untuk mengemas kini ingatan twin anda.",
+        "saveNetworkError": "Ralat rangkaian — tidak dapat menyimpan.",
+        "deleteFailed": "Tidak dapat memadam.",
+        "removed": "Membuang {name}",
+        "deleteNetworkError": "Ralat rangkaian — tidak dapat memadam."
+      }
+    },
+    "reindex": {
+      "indexing": "Mengindeks…",
+      "reindex": "Indeks semula",
+      "indexNow": "Indeks sekarang",
+      "rebuildHint": "Membina semula indeks daripada korpus semasa anda.",
+      "firstTimeHint": "Membina indeks buat kali pertama.",
+      "toast": {
+        "indexFailed": "Tidak dapat mengindeks.",
+        "reindexed": "Mengindeks semula korpus anda",
+        "freshIndex": "Membina indeks baharu",
+        "itemCount": "{count, plural, other {# item.}}",
+        "networkError": "Ralat rangkaian — tidak dapat mengindeks."
+      }
+    },
+    "graph": {
+      "canvasAria": "Graf pengetahuan: {nodeCount} nod tersambung merentas {docCount, plural, other {# dokumen}}, projek, topik dan tag. Gunakan kekunci anak panah untuk menggerak, tambah dan tolak untuk mengezum.",
+      "zoomIn": "Zum masuk",
+      "zoomOut": "Zum keluar",
+      "resetView": "Tetap semula paparan",
+      "closeDetails": "Tutup butiran",
+      "detailsAria": "{kind} butiran: {label}",
+      "openDocument": "Buka dokumen",
+      "open": "Buka",
+      "linkedTo": "Dipaut ke {list}.",
+      "standalone": "Belum dipaut ke topik atau projek lain — sumber tersendiri.",
+      "kind": {
+        "self": {
+          "label": "Anda",
+          "blurb": "Pusat twin anda — semuanya berhubung kembali ke sini."
+        },
+        "document": {
+          "label": "Dokumen",
+          "blurb": "Fail sumber yang dicapai semula oleh twin anda."
+        },
+        "topic": {
+          "label": "Topik",
+          "blurb": "Tajuk bahagian yang dikongsi merentas dokumen anda."
+        },
+        "project": {
+          "label": "Projek",
+          "blurb": "Sesuatu yang telah anda bina."
+        },
+        "tag": {
+          "label": "Tag",
+          "blurb": "Tema yang dikongsi merentas projek."
+        }
+      },
+      "legend": {
+        "self": "Anda",
+        "documents": "Dokumen",
+        "topics": "Topik",
+        "projects": "Projek",
+        "tags": "Tag"
+      },
+      "countLabel": {
+        "document": "{count, plural, other {# dokumen}}",
+        "topic": "{count, plural, other {# topik}}",
+        "project": "{count, plural, other {# projek}}",
+        "tag": "{count, plural, other {# tag}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, other {Dokumen}}",
+        "topic": "{count, plural, other {Topik}}",
+        "project": "{count, plural, other {Projek}}",
+        "tag": "{count, plural, other {Tag}}"
+      }
+    },
+    "map": {
+      "closeMap": "Tutup peta",
+      "close": "Tutup",
+      "emptyTitle": "Peta anda berkembang sambil anda menambah ingatan",
+      "emptyBody": "Tambah dokumen atau temu bual twin anda, dan hubungan yang kami pelajari tentang anda akan dilukis di sini."
+    },
+    "projectIcon": {
+      "uploadAria": "Muat naik ikon projek",
+      "remove": "Buang",
+      "hint": "PNG/SVG segi empat sama. Jatuh balik ke parap.",
+      "toast": {
+        "notImage": "Sila pilih fail imej.",
+        "tooLarge": "Imej itu terlalu besar (maks 8MB).",
+        "readFailed": "Tidak dapat membaca imej itu — cuba yang lain."
+      }
+    },
+    "interviewAbout": "Temu bual tentang {name}",
+    "interviewAboutThis": "Temu bual tentang ini"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "Skor kebolehcapaian {score} daripada 100",
+    "a11yBadgeTitle": "Skor WCAG AA {score}/100 (paling teruk antara cerah/gelap)",
+    "add": "Tambah",
+    "appIconsNote": "Ikon aplikasi menggunakan logo anda secara automatik.",
+    "applyAndSave": "Guna & Simpan",
+    "attachScreenshot": "Lampirkan tangkapan skrin",
+    "autoFixToAA": "Baiki automatik ke AA",
+    "borderRadius": "Jejari sempadan",
+    "brandBasics": "Asas jenama",
+    "brandBasicsDescription": "Logo anda dan lencana kredit pengaki. Nama & tagline berada dalam Identiti.",
+    "brandLoading": "Memuatkan jenama…",
+    "brandSaved": "Disimpan ✓",
+    "colorsEditingPrefix": "Menyunting palet mod",
+    "colorsEditingSuffix": ". Tukar mod daripada bar atas untuk menyunting sisi yang lain.",
+    "copied": "Disalin",
+    "copyCss": "Salin CSS",
+    "describeTheVibe": "Terangkan vibe",
+    "failingPairs": "Pasangan gagal · {count}",
+    "fontCustomCurrent": "semasa",
+    "fontCustomOption": "Tersuai — {family}",
+    "fontFallbackNote": "Tindanan jatuh balik kepada keluarga sistem, jadi pratonton sentiasa dipaparkan walaupun fon web tidak dipasang secara setempat.",
+    "fontFamily": "Keluarga fon",
+    "fontMono": "Mono",
+    "fontMonoPlaceholder": "Pilih monoruang…",
+    "fontPickPlaceholder": "Pilih fon…",
+    "fontSans": "Sans-serif",
+    "fontSansPlaceholder": "Pilih sans-serif…",
+    "fontSerif": "Serif",
+    "fontSerifPlaceholder": "Pilih serif…",
+    "footNote": "WCAG 2.1 · teks 4.5:1 (AA) / 7:1 (AAA), elemen UI 3:1 (1.4.11). Sempadan hiasan adalah penasihat — ia tidak dikira terhadap skor. Nilai lutsinar digubah di atas latar belakangnya.",
+    "generate": "Jana",
+    "generateSubtitle": "Terangkan vibe, letakkan tangkapan skrin, atau tampal URL.",
+    "generateTitle": "Jana tema",
+    "groupDecorative": "Hiasan",
+    "groupText": "Teks",
+    "groupUiElements": "Elemen UI",
+    "keyGateAddOneIn": "Tambah satu dalam",
+    "keyGatePrefix": "Penjanaan AI memerlukan",
+    "keyGateSettingsLink": "Tetapan → Kunci",
+    "keyGateSuffix": "— atau gunakan Kejutkan saya, pilih pratetap, atau sunting token secara terus.",
+    "letterSpacing": "Jarak huruf",
+    "letterSpacingNotePrefix": "Penjejakan lalai untuk permukaan pratonton. Atasi setiap komponen dengan utiliti",
+    "letterSpacingNoteSuffix": ".",
+    "levelLarge": "Besar",
+    "levelSubtle": "Halus",
+    "logoStyle": "Gaya logo",
+    "logoStyleMonogram": "Monogram (parap saya)",
+    "logoStylePhoto": "Guna semula foto peribadi saya",
+    "logoStyleUpload": "Muat naik logo",
+    "logoStyleWordmark": "Nama laman (teks)",
+    "logoUpload": {
+      "errorNotImage": "Sila pilih fail imej.",
+      "errorTooLarge": "Imej itu terlalu besar (maks 8MB).",
+      "errorReadFailed": "Tidak dapat membaca imej itu — cuba yang lain.",
+      "uploadAriaLabel": "Muat naik logo",
+      "description": "PNG atau SVG dengan latar belakang lutsinar berfungsi terbaik. Apabila ditetapkan, ia menggantikan nama laman anda di pengepala.",
+      "remove": "Buang logo"
+    },
+    "modeDark": "gelap",
+    "modeDarkLabel": "Gelap",
+    "modeLight": "cerah",
+    "modeLightLabel": "Cerah",
+    "modeSwitch": {
+      "switchToDark": "Tukar ke mod gelap",
+      "switchToLight": "Tukar ke mod cerah",
+      "colorMode": "Mod warna",
+      "lightMode": "Mod cerah",
+      "darkMode": "Mod gelap"
+    },
+    "openColorPicker": "Buka pemilih warna untuk {token}",
+    "outOf100": "/100",
+    "pasteUrl": "Tampal URL",
+    "photoHint": "Menggunakan foto peribadi anda daripada Identiti.",
+    "photoHintNoAvatar": "Menggunakan foto peribadi anda daripada Identiti — tambah satu dalam Identiti dahulu.",
+    "poweredByLabel": "Tunjukkan lencana \"Powered by\"",
+    "presetCurrentTheme": "Tema semasa",
+    "presetCustom": "Tersuai",
+    "presetCustomAaFixed": "Tersuai (AA-dibaiki)",
+    "presetFromScreenshot": "Daripada tangkapan skrin",
+    "presetFromUrl": "Daripada {host}",
+    "presetFromVibe": "Vibe: {vibe}",
+    "presets": "Pratetap",
+    "previewCards": "Kad",
+    "previewDashboard": "Papan pemuka",
+    "previewPalette": "Palet",
+    "previewSite": "Laman",
+    "previewTypography": "Tipografi",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "Tiada",
+    "radiusNote": "Sumber tunggal — sm/md/lg/xl diterbitkan semasa eksport.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "Rawakkan tema",
+    "randomizeTitle": "Rawakkan",
+    "removeImage": "Buang imej",
+    "removeUrl": "Buang URL",
+    "requirementAdvisory": "penasihat",
+    "save": "Simpan",
+    "saveBrand": "Simpan jenama",
+    "saving": "Menyimpan…",
+    "shadow": "Bayang",
+    "shadowBold": "Angkatan lebih kuat, ~2× kelegapan lalai.",
+    "shadowBrutal": "Ofset keras, tiada kabur — untuk brutalisme / neobrutalisme.",
+    "shadowDefault": "Lalai shadcn — ketinggian lembut.",
+    "shadowNone": "Rata — tiada bayang di mana-mana.",
+    "shadowSoft": "Kedalaman ambien halus, kontras rendah.",
+    "subtitleAllPairsAA": "Semua pasangan mencapai AA.",
+    "subtitleFailingAA": "{count, plural, other {# pasangan}} gagal AA.",
+    "subtitleNoHardFailures": "Tiada kegagalan tegas.",
+    "surpriseMe": "Kejutkan saya",
+    "tabA11y": "A11y",
+    "tabBrand": "Jenama",
+    "tabColors": "Warna",
+    "tabControls": "Kawalan",
+    "tabGenerate": "Jana",
+    "tabOther": "Lain-lain",
+    "tabPreview": "Pratonton",
+    "tabType": "Jenis",
+    "themeSuggestionsAriaLabel": "Cadangan tema",
+    "themeToggle": {
+      "toggleDarkMode": "Togol mod gelap"
+    },
+    "toastAlreadyAA": "Sudah AA — tiada apa untuk dibaiki.",
+    "toastAutoFixedToAA": "Dibaiki automatik ke AA.",
+    "toastChooseImage": "Sila pilih fail imej.",
+    "toastClipboardBlocked": "Papan keratan disekat — tidak dapat menyalin.",
+    "toastCopied": "Menyalin globals.css ke papan keratan",
+    "toastFixedToAA": "Membaiki {count, plural, other {# pasangan}} ke AA",
+    "toastFixedToAADescription": "Rona + kroma dikekalkan.",
+    "toastGenerateFailed": "Tidak dapat menjana tema — cuba lagi.",
+    "toastGenerateNetworkError": "Ralat rangkaian — tidak dapat menjana.",
+    "toastImageReadFailed": "Tidak dapat membaca imej itu — cuba yang lain.",
+    "toastImageTooLarge": "Imej itu terlalu besar (maks 8MB).",
+    "toastRandomized": "Dirawakkan · {label}",
+    "toastSaveFailed": "Tidak dapat menyimpan tema.",
+    "toastSaveNetworkError": "Ralat rangkaian — tidak dapat menyimpan.",
+    "toastSaved": "Disimpan ke app/theme.css — muat semula untuk melihatnya di seluruh laman",
+    "toastSurprise": "Kejutan · {label}",
+    "toastThemeGenerated": "Tema dijana",
+    "tokenOnToken": "{fg} pada {bg}",
+    "trackingNormal": "Biasa",
+    "trackingTight": "Ketat",
+    "trackingTighter": "Lebih ketat",
+    "trackingWide": "Lebar",
+    "trackingWider": "Lebih lebar",
+    "trackingWidest": "Paling lebar",
+    "typeYourOwnVibePrefix": "Atau taip vibe anda sendiri di bawah. · tekan",
+    "typeYourOwnVibeSuffix": "untuk mengocok",
+    "urlPlaceholder": "Tampal URL — cth. linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "Penyediaan larian pertama"
+    },
+    "nav": {
+      "back": "Kembali",
+      "next": "Seterusnya",
+      "saving": "Menyimpan…",
+      "saved": "Disimpan",
+      "finishAndSave": "Selesai & simpan"
+    },
+    "preview": {
+      "show": "Pratonton laman anda",
+      "hide": "Sembunyikan pratonton",
+      "liveLabel": "Pratonton langsung",
+      "defaultName": "Nama Anda",
+      "defaultRole": "Peranan Anda",
+      "defaultHeroSubtitle": "Tanya saya tentang kerja saya, citarasa saya, atau apa yang sedang saya bina.",
+      "defaultCtaLabel": "Hubungi saya",
+      "defaultComposerPlaceholder": "Tanya saya apa sahaja…",
+      "portfolio": "Portfolio",
+      "newChat": "Sembang baharu",
+      "searchChats": "Cari sembang",
+      "projects": "Projek",
+      "recent": "Terkini",
+      "recentChatExample": "Apa yang telah anda bina baru-baru ini?",
+      "heroGreeting": "Hai, saya {firstName}."
+    },
+    "previewMode": {
+      "light": "Cerah",
+      "system": "Sistem",
+      "dark": "Gelap",
+      "ariaLabel": "Pratonton dalam mod {mode}"
+    },
+    "interview": {
+      "defaultName": "twin anda"
+    },
+    "save": {
+      "configFailed": "Menyimpan konfigurasi gagal ({status})",
+      "themeFailed": "Menyimpan tema gagal ({status})",
+      "genericError": "Sesuatu telah berlaku semasa menyimpan.",
+      "defaultHeroSubtitle": "Tanya saya tentang kerja saya, citarasa saya, atau apa yang sedang saya bina.",
+      "defaultComposerPlaceholder": "Apa yang anda ingin tahu?"
+    },
+    "steps": {
+      "identity": {
+        "label": "Identiti",
+        "title": "Siapa twin anda?",
+        "blurb": "Cuma nama dan peranan anda — twin anda mengisi selebihnya."
+      },
+      "brand": {
+        "label": "Jenama",
+        "title": "Jadikan ia milik anda",
+        "blurb": "Pilih penampilan — ia dipratonton merentas keseluruhan halaman. Pautan adalah pilihan."
+      },
+      "models": {
+        "label": "Model",
+        "title": "Pilih otaknya",
+        "blurb": "Pilih model yang twin anda gunakan untuk menjawab."
+      },
+      "usage": {
+        "label": "Penggunaan",
+        "title": "Tetapkan pagar pelindung anda",
+        "blurb": "Had harian supaya bajet AI anda kekal dalam kawalan anda."
+      },
+      "corpus": {
+        "label": "Ingatan",
+        "title": "Beri ia cerita anda",
+        "blurb": "Biarkan twin anda menemu bual anda — atau tampal / muat naik beberapa perkara. Anda boleh melangkau ini."
+      },
+      "review": {
+        "label": "Semakan",
+        "title": "Semak & lancarkan",
+        "blurb": "Sahkan semuanya, kemudian simpan dan jadikan langsung."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "Nama anda",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "Peranan atau kraf",
+        "placeholder": "AI Gunaan, Ketua UX"
+      },
+      "derivedHint": "Itu sahaja yang kami perlukan — sapaan, tajuk utama, dan teks hero twin anda diisi daripada ini. Ubah suai apa-apa di bawah sekarang, atau perhalusinya kemudian dalam admin, Theme Studio, atau dengan membiarkan twin anda <interview>menemu bual anda</interview>.",
+      "voiceSection": {
+        "title": "Halusi suara & butiran",
+        "description": "Sapaan, tajuk utama, bio, dan pagar pelindung — semua pilihan."
+      },
+      "shortBio": {
+        "label": "Bio ringkas",
+        "placeholder": "Satu atau dua ayat tentang siapa anda dan apa yang anda bina.",
+        "hint": "Ringkasan asas. Cerita penuh anda berada dalam korpus yang anda segerakkan kemudian."
+      },
+      "headline": {
+        "label": "Tajuk utama pengepala",
+        "placeholder": "AI Gunaan, Ketua UX di Acme"
+      },
+      "subheadline": {
+        "label": "Sub-baris pengepala",
+        "placeholder": "Tagline ringkas (pilihan)"
+      },
+      "greeting": {
+        "label": "Sapaan sembang",
+        "placeholder": "Hai — saya versi AI {name}. Tanya saya tentang kerja saya, projek, atau latar belakang.",
+        "hint": "Mesej pertama yang dilihat pelawat apabila sembang dibuka."
+      },
+      "positioning": {
+        "label": "Suara & kedudukan",
+        "placeholder": "Jawab dalam orang pertama, dengan mesra dan ringkas. Kekal berasaskan konteks yang dicapai semula — jangan sekali-kali mereka-reka fakta.",
+        "hint": "Peraturan teks bebas yang disuntik ke dalam gesaan sistem — nada, rangka, dan cara mengendalikan perkara yang tidak diketahui."
+      },
+      "guardrails": {
+        "label": "Pagar pelindung",
+        "placeholder": "Hanya nyatakan fakta yang disokong oleh KONTEKS yang dicapai semula.\nJangan sekali-kali mereka-reka majikan, tarikh, atau metrik.\nJika tidak pasti, katakan begitu dan tawarkan untuk menghubungkan.",
+        "hint": "Satu peraturan tegas setiap baris. Dikuatkuasakan dengan ketat dalam gesaan sistem."
+      },
+      "linksSection": {
+        "title": "Di mana untuk mencari anda",
+        "description": "Pautan yang dipaparkan pada laman anda — dan konteks berguna untuk twin anda. Semua pilihan."
+      },
+      "email": {
+        "label": "E-mel"
+      },
+      "derived": {
+        "whoNamed": "Twin AI {first}",
+        "whoUnnamed": "twin AI",
+        "greeting": "Hai — saya {who}. Tanya saya tentang kerja saya, cara saya berfikir, atau apa yang sedang saya bina.",
+        "shortBio": "{role}. Tanya saya tentang kerja saya, cara saya berfikir, dan apa yang sedang saya bina.",
+        "positioningWithRole": "Jawab dalam orang pertama, dengan mesra dan ringkas, seperti seorang {role} yang bijaksana dan berpengalaman. Kekal berasaskan konteks yang dicapai semula — jangan sekali-kali mereka-reka fakta, gelaran, tarikh, atau nombor. Mulakan dengan hasil, kemudian caranya. Jika anda tidak tahu, katakan begitu dan tawarkan untuk menghubungkan.",
+        "positioning": "Jawab dalam orang pertama, dengan mesra dan ringkas. Kekal berasaskan konteks yang dicapai semula — jangan sekali-kali mereka-reka fakta, gelaran, tarikh, atau nombor. Mulakan dengan hasil, kemudian caranya. Jika anda tidak tahu, katakan begitu dan tawarkan untuk menghubungkan."
+      }
+    },
+    "brand": {
+      "themeLabel": "Tema",
+      "themeDescription": "Lempar dadu atau pilih palet permulaan — keseluruhan halaman (warna, sudut, bayang, fon) dikemas kini serta-merta. Biarkan tidak disentuh untuk mengekalkan tema semasa.",
+      "ctaSection": {
+        "title": "Seruan tindak & pengaki",
+        "description": "Butang pengepala anda dan kredit “powered by” — semua pilihan."
+      },
+      "ctaLabel": {
+        "label": "Label butang pengepala",
+        "placeholder": "Hubungi saya"
+      },
+      "ctaHref": {
+        "label": "Pautan butang pengepala"
+      },
+      "poweredBy": {
+        "label": "Tunjukkan “Powered by Twinfolio”",
+        "description": "Kredit pengaki kecil. Matikannya untuk laman label putih sepenuhnya."
+      }
+    },
+    "models": {
+      "defaultLabel": "Model lalai",
+      "loadingCatalog": "Memuatkan katalog…",
+      "catalogFailed": "Tidak dapat memuatkan katalog langsung — masukkan id model OpenRouter secara terus.",
+      "pickerPlaceholder": "Pilih model lalai…",
+      "freeNote": "<strong>Model percuma berfungsi dengan baik di sini.</strong> Model $0 OpenRouter berjalan melalui API sembang yang sama (dihadkan kadar — lebih kurang 20/min dan 50/hari, ~1,000/hari setelah anda menambah $10 kredit). Ingatan twin anda berjalan pada Gemini File Search dalam apa jua keadaan, jadi model percuma tidak memberi kesan pada capaian semula."
+    },
+    "usage": {
+      "intro": "Twin anda berjalan pada bajet AI <your>anda</your>. Had ini menghentikan seorang pelawat tunggal — atau hari yang sibuk — daripada menghabiskannya.",
+      "enforce": {
+        "label": "Kuatkuasakan had penggunaan",
+        "description": "Apabila dimatikan, had di bawah diabaikan dan sembang tidak bermeter."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "Setiap pelawat / hari",
+          "hint": "Giliran yang diperoleh seorang pelawat setiap hari."
+        },
+        "siteTurns": {
+          "label": "Giliran laman / hari",
+          "hint": "Jumlah giliran merentas semua pelawat."
+        },
+        "siteTokens": {
+          "label": "Token laman / hari",
+          "hint": "Jumlah bajet token setiap hari."
+        }
+      },
+      "cost": {
+        "title": "Anggaran kos pada had ini",
+        "freeModel": "Model percuma",
+        "perDay": "/hari",
+        "perVisitorCaption": "Setiap pelawat, pada had mereka",
+        "siteWideCaption": "Siling seluruh laman",
+        "footnote": "Anggaran kasar menggunakan <model></model> pada ~{tokens} token/giliran — kos sebenar berbeza mengikut panjang mesej."
+      },
+      "limitMessage": {
+        "label": "Mesej had-dicapai",
+        "placeholder": "Demo ini berjalan pada bajet AI pemilik sendiri, yang telah dibelanjakan untuk hari ini. Sila semak semula esok.",
+        "hint": "Dipaparkan kepada pelawat apabila mana-mana had dicapai."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "Sambungkan kunci anda",
+        "description": "Diperlukan untuk temu bual, sembang, dan ingatan — disimpan ke persekitaran anda, tidak ditunjukkan lagi.",
+        "intro": "Twin anda <talks>bercakap</talks> melalui OpenRouter dan <remembers>mengingati</remembers> melalui Gemini File Search — stor terurus, tanpa pangkalan data.",
+        "openrouterLabel": "Kunci API OpenRouter",
+        "geminiLabel": "Kunci API Gemini"
+      },
+      "interview": {
+        "title": "Biarkan twin anda menemu bual anda",
+        "recommended": "Disyorkan",
+        "descriptionVoice": "Sembang suara masa nyata (atau taip sebaliknya) — ia bertanya tentang kerja anda dan menukar jawapan anda menjadi entri korpus yang kaya, di sini dalam beberapa minit.",
+        "descriptionText": "Ia bertanya tentang kerja anda dan menukar jawapan anda menjadi entri korpus yang kaya — konteks paling banyak yang anda boleh berikan, dalam beberapa minit.",
+        "startButton": "Mulakan temu bual",
+        "needKey": "Tambah kunci OpenRouter (teks) atau kunci Gemini (suara) di atas untuk membolehkannya.",
+        "textReady": "Temu bual teks sedia. Tambah kunci Gemini di atas untuk suara masa nyata."
+      },
+      "manual": {
+        "title": "Atau tambah sendiri",
+        "description": "Beberapa baris, atau eksport résumé / LinkedIn.",
+        "storyLabel": "Cerita anda",
+        "storyPlaceholder": "Satu atau dua baris — siapa anda, apa yang anda lakukan, beberapa projek yang anda banggakan.",
+        "storeReady": "Diindeks — stor sedia",
+        "indexing": "Mengindeks…",
+        "indexButton": "Indeks apa yang saya tambah",
+        "indexHint": "Mengindeks cerita yang anda tampal + sebarang fail yang dimuat naik.",
+        "indexNeedKey": "Tambah kunci Gemini di atas untuk mengindeks."
+      },
+      "toast": {
+        "indexFailed": "Tidak dapat mengindeks cerita anda.",
+        "indexed": "Diindeks — twin anda boleh menggunakannya sekarang",
+        "indexedCount": "{count, plural, other {# item}} dalam stor.",
+        "indexNetworkError": "Ralat rangkaian — tidak dapat mengindeks."
+      },
+      "upload": {
+        "addFailed": "Tidak dapat menambah fail tersebut.",
+        "added": "Menambah {count, plural, other {# fail}} ke korpus anda.",
+        "networkError": "Ralat rangkaian — tidak dapat memuat naik.",
+        "uploading": "Memuat naik…",
+        "dropzone": "Letakkan résumé atau dokumen — atau klik untuk melayari",
+        "inCorpus": "{count} dalam korpus"
+      }
+    },
+    "review": {
+      "customTheme": "Tema tersuai",
+      "unchangedTheme": "Tidak berubah (tema semasa)",
+      "sections": {
+        "identity": "Identiti",
+        "look": "Penampilan",
+        "models": "Model",
+        "memoryAndKeys": "Ingatan & kunci"
+      },
+      "rows": {
+        "name": "Nama",
+        "role": "Peranan",
+        "theme": "Tema",
+        "poweredBy": "Kredit powered-by",
+        "default": "Lalai",
+        "openrouterKey": "Kunci OpenRouter",
+        "geminiKey": "Kunci Gemini",
+        "fileSearchStore": "Stor File Search",
+        "contentSource": "Sumber kandungan",
+        "indexableFiles": "Fail boleh diindeks"
+      },
+      "values": {
+        "shown": "Ditunjukkan",
+        "hidden": "Disembunyikan",
+        "notProvisioned": "Tidak disediakan",
+        "localFiles": "Fail setempat",
+        "fileCount": "{count, plural, other {# fail}}"
+      },
+      "status": {
+        "ready": "Sedia",
+        "missing": "Hilang"
+      },
+      "reassurance": {
+        "withTheme": "Menyimpan akan menulis konfigurasi anda dan menggunakan tema yang dipilih, kemudian membawa anda ke laman langsung anda. Tiada apa-apa diterbitkan sehingga anda menyimpan, dan anda boleh menjalankan semula penyediaan ini atau mengubah apa-apa kemudian daripada kawasan admin.",
+        "noTheme": "Menyimpan akan menulis konfigurasi anda dan membawa anda ke laman langsung anda. Tiada apa-apa diterbitkan sehingga anda menyimpan, dan anda boleh menjalankan semula penyediaan ini atau mengubah apa-apa kemudian daripada kawasan admin."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Sila pilih fail imej.",
+      "errorTooLarge": "Imej itu terlalu besar (maks 8MB).",
+      "errorReadFailed": "Tidak dapat membaca imej itu — cuba yang lain.",
+      "uploadAriaLabel": "Muat naik avatar",
+      "label": "Avatar",
+      "hint": "Seret & lepas atau klik untuk memuat naik. Kami akan gunakan parap anda sehingga ketika itu.",
+      "remove": "Buang"
+    },
+    "stepSwitcher": {
+      "stepCount": "Langkah {current} daripada {total}",
+      "title": "Lompat ke langkah",
+      "description": "Navigasi antara langkah penyediaan."
+    },
+    "themePicker": {
+      "surpriseToast": "Kejutan — {label}",
+      "surpriseMe": "Kejutkan saya",
+      "fullControl": "Mahukan kawalan penuh ke atas warna, fon, jejari, dan bayang? <studioLink>Buka Theme Studio</studioLink> selepas penyediaan."
+    },
+    "keyField": {
+      "connected": "Disambung",
+      "disconnect": "Putuskan sambungan",
+      "removing": "Membuang…",
+      "replace": "Ganti",
+      "replacePlaceholder": "Tampal kunci ganti",
+      "showKey": "Tunjukkan kunci",
+      "hideKey": "Sembunyikan kunci",
+      "cancel": "Batal",
+      "test": "Uji",
+      "testing": "Menguji",
+      "save": "Simpan",
+      "saving": "Menyimpan",
+      "valid": "Sah",
+      "keySaved": "Satu kunci telah disimpan.",
+      "saved": "{label} disimpan.",
+      "removed": "{label} dibuang.",
+      "validationFailed": "Pengesahan gagal.",
+      "validatorUnreachable": "Tidak dapat menghubungi pengesah. Cuba lagi.",
+      "saveFailed": "Simpan gagal.",
+      "removeFailed": "Tidak dapat membuang kunci.",
+      "serverUnreachable": "Tidak dapat menghubungi pelayan. Cuba lagi."
+    }
+  },
+  "interview": {
+    "title": "Temu bual",
+    "endAndReview": "Tamat & semak",
+    "backToSetup": "Kembali ke penyediaan",
+    "closeInterview": "Tutup temu bual",
+    "back": "Kembali",
+    "projectLabel": "Projek · {name}",
+    "voiceOffReason": "Suara dimatikan dalam tetapan.",
+    "voiceNoGeminiReason": "Tambah kunci Gemini untuk membolehkan suara.",
+    "chooser": {
+      "title": "Beritahu twin anda cerita anda",
+      "titleProject": "Beritahu twin anda tentang {name}",
+      "description": "Twin anda menjawab sebagai anda, jadi ia membantu untuk mengetahui cerita anda. Lalui beberapa soalan dan jawapan anda menjadi nota yang boleh diingatinya apabila pelawat berbual. Bincangkannya dengan lantang, atau taip mengikut kelajuan anda sendiri.",
+      "descriptionProject": "Beberapa soalan pantas tentang {name} — masalahnya, cara anda membinanya, bagaimana ia berjalan. Jawapan anda menjadi nota yang boleh digunakan twin anda apabila pelawat bertanya tentangnya. Bincangkannya, atau taip — mana-mana yang lebih mudah.",
+      "voiceTitle": "Suara",
+      "voiceBadge": "Paling semula jadi",
+      "voiceDescription": "Perbualan lisan masa nyata dengan Gemini Live. Cuma bercakap — ia bertanya dan mendengar.",
+      "textTitle": "Teks",
+      "textDescription": "Taip jawapan anda mengikut kelajuan anda sendiri. Berfungsi di mana-mana — tiada mikrofon diperlukan.",
+      "textNoOpenRouterReason": "Sambungkan OpenRouter untuk temu bual sebenar"
+    },
+    "voice": {
+      "splashTitle": "Bincangkannya dengan {name}",
+      "splashDescription": "Jawab dengan lantang dan kata-kata anda menjadi ingatan twin anda — hanya mikrofon anda, dan hanya transkrip yang disimpan.",
+      "start": "Mulakan temu bual suara",
+      "preferToType": "Lebih suka menaip sebaliknya?",
+      "errorTitle": "Sesi suara terhenti",
+      "errorFallback": "Sesuatu mengganggu panggilan.",
+      "tryAgain": "Cuba lagi",
+      "reviewCaptured": "Semak apa yang kami tangkap",
+      "statusConnecting": "Menyambung…",
+      "statusPaused": "Dijeda — sambung semula apabila anda sedia",
+      "statusMuted": "Disenyapkan — ketik mikrofon untuk menyambung semula",
+      "statusListening": "Mendengar — cuma bercakap dengan {name}",
+      "statusEnded": "Panggilan tamat",
+      "costSoFar": "~{amount} setakat ini",
+      "transcriptLabel": "Transkrip temu bual",
+      "mute": "Senyapkan mikrofon",
+      "unmute": "Nyahsenyap mikrofon",
+      "pause": "Jeda temu bual",
+      "resume": "Sambung semula temu bual"
+    },
+    "text": {
+      "placeholder": "Taip jawapan anda…"
+    },
+    "review": {
+      "heading": "Temu bual selesai",
+      "captured": "Menangkap {count} baris merentas perbualan.",
+      "nothingCaptured": "Tiada jawapan ditangkap kali ini."
+    },
+    "cost": {
+      "heading": "Apa kos ini",
+      "conversationTitle": "Perbualan (Gemini Live)",
+      "noUsage": "Tiada penggunaan dilaporkan untuk sesi ini.",
+      "tokens": "{count, number} token",
+      "textNote": "Temu bual teks berjalan pada model sembang OpenRouter anda dan dibil oleh OpenRouter pada kadar setiap token model itu (biasanya sebahagian kecil daripada satu sen untuk perbualan pendek).",
+      "savingTitle": "Menyimpan ke ingatan",
+      "noteActual": "Kos sebenar, daripada nota tersimpan anda.",
+      "noteNotIndexed": "Disimpan, belum ditambah ke ingatan — tiada caj.",
+      "noteEstimated": "Dianggarkan daripada perbualan — biasanya sedikit kurang setelah disimpan.",
+      "addNotesLabel": "Tambah nota anda ke ingatan",
+      "tokensOneTime": "{count, number} token · sekali sahaja",
+      "storageLabel": "Storan + setiap soalan masa hadapan",
+      "disclaimer": "Anggaran sahaja · kadar terakhir disahkan {date} · token audio dibil lebih tinggi daripada teks.",
+      "free": "percuma"
+    },
+    "result": {
+      "indexedTitle": "Ditambah ke ingatan twin anda",
+      "savedTitle": "Disimpan",
+      "indexedNote": "Twin anda akan menggunakannya dalam perbualan masa hadapan.",
+      "downloadDistilled": "Muat turun nota tersuling"
+    },
+    "download": {
+      "transcriptHeading": "Transkrip temu bual",
+      "youLabel": "Anda"
+    },
+    "save": {
+      "addThisTo": "Tambah ini ke",
+      "projectPrefix": "Projek ·",
+      "lockedToProject": "Temu bual ini adalah tentang {name}, jadi ia disimpan ke projek itu.",
+      "optionProfile": "Profil saya — umum tentang saya",
+      "optionProject": "Projek · {name}",
+      "optionNew": "+ Projek baharu…",
+      "newNamePlaceholder": "Nama projek (cth. Twinfolio)",
+      "suggestedHint": "Disyorkan untuk anda — tukar jika ini tentang sesuatu yang lain.",
+      "findingHint": "Mencari tempat terbaik untuk ini…"
+    },
+    "profile": {
+      "heading": "Kemas kini profil anda?",
+      "description": "Temu bual ini mencadangkan perubahan identiti ini. Biarkan dihidupkan untuk digunakan apabila anda menyimpan.",
+      "applyAria": "Guna kemas kini {label}"
+    },
+    "actions": {
+      "startAnother": "Mulakan satu lagi",
+      "downloadTranscript": "Muat turun transkrip",
+      "done": "Selesai",
+      "saving": "Menyimpan…",
+      "saveToMemory": "Simpan ke ingatan",
+      "discard": "Buang",
+      "close": "Tutup"
+    },
+    "toast": {
+      "saveError": "Tidak dapat menyimpan ke ingatan twin anda.",
+      "saved": "Disimpan ke ingatan twin anda.",
+      "savedNoGemini": "Disimpan — tambah kunci Gemini supaya twin anda boleh menggunakannya.",
+      "networkError": "Ralat rangkaian — tidak dapat menyimpan."
+    },
+    "noGeminiNote": "Menyimpan menukar perbualan ini menjadi nota untuk twin anda. Tambah kunci Gemini supaya ia boleh mengingatinya dalam sembang juga.",
+    "languageSelect": {
+      "label": "Bahasa temu bual",
+      "placeholder": "English"
+    },
+    "disabled": {
+      "heading": "Temu bual dimatikan",
+      "description": "Bolehkannya dalam konfigurasi anda (<code>interview.enabled</code>) untuk membenarkan twin anda menemu bual anda.",
+      "backToSite": "Kembali ke laman"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "Penggunaan",
+      "intro": "Sembang ini berjalan pada bajet AI pemilik sendiri. Untuk memastikan ia percuma dan pantas untuk semua orang, terdapat had harian yang ringan — inilah cara ia berfungsi dan apa yang telah anda gunakan pada peranti ini."
+    },
+    "midnight": "tengah malam",
+    "usedOfCap": "{used} daripada {cap}",
+    "tabs": {
+      "personal": "Peribadi",
+      "siteWide": "Seluruh laman"
+    },
+    "badge": {
+      "reached": "Had dicapai",
+      "approaching": "Had menghampiri"
+    },
+    "personal": {
+      "activityTitle": "Aktiviti anda",
+      "activityScopeVisitor": "· pelawat ini",
+      "activityScopeDevice": "· peranti ini",
+      "activityInfoLive": "Kiraan sisi pelayan sebenar anda hari ini, seperti yang dikuatkuasakan oleh laluan sembang. Jatuh balik ke kiraan setempat pelayar ini jika kiraan langsung tidak tersedia.",
+      "activityInfoLocal": "Dikira daripada perbualan yang disimpan dalam pelayar ini. Peranti lain dan tetingkap inkognito mempunyai kiraan mereka sendiri.",
+      "messagesTodayLabel": "Mesej hari ini",
+      "resetsAtLocal": "Ditetap semula pada {time}, waktu tempatan anda.",
+      "resetsAtMidnightLocal": "Ditetap semula pada tengah malam, waktu tempatan anda.",
+      "limitsOff": "Had sedang dimatikan untuk laman ini.",
+      "notMetered": "<strong>Anda tidak dimeter.</strong> Permintaan pemilik dan IP dipercayai tidak dikira terhadap bajet — dan dalam pembangunan setempat semua orang dilayan sebagai pemilik, jadi ini kekal pada sifar. Lancarkan dengan <code>ADMIN_TOKEN</code> ditetapkan dan pelawat sebenar akan dikira di sini.",
+      "conversations": "Perbualan",
+      "totalMessages": "Jumlah mesej",
+      "localStorageNote": "Perbualan disimpan hanya dalam pelayar ini (localStorage) — tiada apa-apa dihantar ke pelayan untuk menjejaki anda, dan mengosongkan data laman anda menetapkan semula nombor ini."
+    },
+    "callout": {
+      "reachedTitle": "Had seluruh laman dicapai",
+      "consumedTitle": "{pct}% daripada bajet seluruh laman hari ini telah digunakan",
+      "body": "Siling anti-penyalahgunaan dikongsi merentas setiap pelawat. Apabila mana-mana had harian tersentuh, sembang menjadi luar talian untuk <everyone>semua orang</everyone> sehingga tetingkap berputar 24j melepasinya{resetSuffix} — kuota peribadi anda tidak mengatasi had seluruh laman.",
+      "resetSuffix": " (ditetap semula pada {time})"
+    },
+    "site": {
+      "title": "Seluruh laman hari ini",
+      "titleInfo": "Dikongsi merentas setiap pelawat pada tetingkap berputar 24j, berbanding bajet harian pemilik. Dikuatkuasakan sisi pelayan dalam laluan sembang.",
+      "messagesLabel": "Mesej",
+      "messagesTooltip": "Jumlah mesej sembang seluruh laman hari ini, berbanding had.",
+      "messagesPerDayLabel": "Mesej / hari",
+      "messagesPerDayTooltip": "Jumlah mesej sembang seluruh laman, berbanding had.",
+      "tokensLabel": "Token",
+      "tokensTooltip": "Siling kos sebenar — token yang dibelanjakan merentas semua pelawat hari ini, berbanding bajet harian pemilik.",
+      "tokensPerDayLabel": "Token / hari",
+      "tokensPerDayTooltip": "Siling kos sebenar — bajet token harian pemilik merentas semua pelawat.",
+      "resetsAt": "Ditetap semula pada {time}.",
+      "notMeteredNote": "Buat masa ini permintaan anda sendiri tidak dimeter (pemilik / dev setempat), jadi ini boleh menunjukkan sifar sehingga pelawat sebenar tiba. ",
+      "perInstanceNote": "Dalam produksi kiraan ini dijejaki setiap tika pelayan, jadi jumlah sebenar merentas semua tika mungkin lebih tinggi — pemilik melihat perbelanjaan tepat pada papan pemuka mereka. ",
+      "noHistoryNote": "Sejarah berputar 30 hari memerlukan stor kekal, yang tidak didayakan pada pelancaran ini — jadi kami menunjukkan jumlah langsung dan bukannya carta.",
+      "limitingDisabled": "Pengehadan penggunaan sedang dilumpuhkan untuk laman ini.",
+      "budgetNote": "Sembang ini berjalan pada bajet AI pemilik sendiri. Had di atas memastikan ia percuma dan pantas untuk semua orang — apabila had tersentuh, sembang dijeda untuk semua orang sehingga tetingkap ditetap semula, dan pelawat melihat: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {used} daripada {cap}",
+      "ofCap": "daripada {cap}",
+      "messagesLeft": "<value>{count}</value> {count, plural, other {mesej}} berbaki hari ini",
+      "noCap": "Tiada had harian ditetapkan"
+    }
+  },
+  "models": {
+    "free": "Percuma",
+    "searchPlaceholder": "Cari model…",
+    "searchLabel": "Cari model",
+    "noMatches": "Tiada model sepadan dengan “{query}”.",
+    "supportsTools": "Menyokong tools",
+    "drawerTitle": "Pilih model",
+    "drawerDescription": "Cari dan pilih model AI.",
+    "triggerPlaceholder": "Pilih model…"
+  }
+}

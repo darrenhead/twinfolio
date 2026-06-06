@@ -1,0 +1,1600 @@
+{
+  "common": {
+    "save": "محفوظ کریں",
+    "cancel": "منسوخ کریں",
+    "delete": "حذف کریں",
+    "edit": "ترمیم کریں",
+    "open": "کھولیں",
+    "close": "بند کریں",
+    "rename": "نام بدلیں",
+    "add": "شامل کریں",
+    "back": "واپس",
+    "loading": "لوڈ ہو رہا ہے…",
+    "saving": "محفوظ ہو رہا ہے…",
+    "saved": "محفوظ ہو گیا",
+    "retry": "دوبارہ کوشش کریں",
+    "confirm": "تصدیق کریں",
+    "done": "ہو گیا"
+  },
+  "languagePicker": {
+    "trigger": "زبان",
+    "title": "ایک زبان منتخب کریں",
+    "description": "انٹرفیس کی زبان مقرر کریں۔ آپ کے پورٹ فولیو کا مواد جیسا لکھا ہے ویسا ہی رہے گا۔",
+    "current": "موجودہ زبان",
+    "searchPlaceholder": "زبانیں تلاش کریں…",
+    "noResults": "آپ کی تلاش سے کوئی زبان میل نہیں کھاتی۔"
+  },
+  "chat": {
+    "composer": {
+      "add": "شامل کریں",
+      "voiceInput": "آواز سے ان پٹ",
+      "stopListening": "سننا روکیں",
+      "stopGenerating": "تخلیق روکیں",
+      "sendMessage": "پیغام بھیجیں",
+      "ask": "پوچھیں",
+      "message": "پیغام",
+      "placeholder": "مجھ سے کچھ بھی پوچھیں…"
+    },
+    "disclaimer": "جوابات AI سے تیار شدہ ہیں اور غلط ہو سکتے ہیں — کوئی بھی اہم چیز ضرور تصدیق کریں۔ گفتگو کرنے سے آپ <terms>شرائط</terms> اور <privacy>پرائیویسی</privacy> سے اتفاق کرتے ہیں۔",
+    "project": "پروجیکٹ",
+    "genericError": "کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔",
+    "limit": {
+      "withReset": "{error} {reset} میں ری سیٹ ہوگا۔"
+    },
+    "resetTime": {
+      "lessThanAnHour": "ایک گھنٹے سے کم",
+      "oneHour": "1 گھنٹہ",
+      "hours": "{hours} گھنٹے",
+      "oneDay": "1 دن",
+      "days": "{days} دن"
+    },
+    "copy": {
+      "copy": "کاپی کریں",
+      "copied": "کاپی ہو گیا"
+    },
+    "citations": {
+      "viewSources": "{count, plural, =0 {0 ذرائع} one {# ذریعہ} other {# ذرائع}} دیکھیں",
+      "sourceCount": "{count, plural, =0 {0 ذرائع} one {# ذریعہ} other {# ذرائع}}",
+      "sourceLabel": "ذریعہ {n}: {name}",
+      "untitledShort": "بے عنوان",
+      "untitledSource": "بے عنوان ذریعہ",
+      "panelDescription": "وہ اقتباسات جن پر یہ جواب مبنی تھا، اور ہر ایک کتنی قریب سے میل کھایا۔",
+      "match": "{percent}% مطابقت"
+    },
+    "scrollToLatest": "تازہ ترین پیغام تک سکرول کریں",
+    "thinking": {
+      "readingNotes": "اپنے نوٹس پڑھ رہا ہوں…",
+      "searchingCorpus": "کارپس میں تلاش کر رہا ہوں…",
+      "pullingContext": "متعلقہ سیاق و سباق نکال رہا ہوں…",
+      "composingAnswer": "جواب ترتیب دے رہا ہوں…",
+      "thinking": "سوچ رہا ہوں…"
+    },
+    "hero": {
+      "greeting": "ہیلو، میں {name} ہوں۔"
+    },
+    "prompts": {
+      "problem": "اس نے کون سا مسئلہ حل کیا؟",
+      "approach": "آپ نے اسے کیسے بنایا؟",
+      "outcome": "اس کا نتیجہ کیا نکلا؟",
+      "techStack": "ٹیک اسٹیک کیا ہے؟",
+      "learning": "آپ نے کیا سیکھا؟"
+    },
+    "allProjects": "تمام پروجیکٹس",
+    "newChatIn": "{name} میں نئی گفتگو…"
+  },
+  "nav": {
+    "projects": "پروجیکٹس",
+    "newChat": "نئی گفتگو",
+    "searchChats": "گفتگوئیں تلاش کریں",
+    "searchConversations": "گفتگوئیں تلاش کریں",
+    "searchPlaceholder": "اپنی گفتگوئیں تلاش کریں…",
+    "searchEmptyNoChats": "ابھی کوئی گفتگو نہیں۔ کوئی گفتگو شروع کریں اور یہ یہاں ظاہر ہو جائے گی۔",
+    "searchEmptyNoMatches": "کوئی نتیجہ نہیں۔",
+    "poweredBy": "<strong>{name}</strong> کے ذریعے چلتا ہے",
+    "poweredByAria": "{name} کے ذریعے چلتا ہے — پروجیکٹ کھولیں",
+    "legal": "قانونی",
+    "privacy": "پرائیویسی",
+    "terms": "شرائط",
+    "noConversations": "ابھی کوئی گفتگو نہیں۔",
+    "recent": "حالیہ",
+    "conversationDeleted": "گفتگو حذف ہو گئی",
+    "conversationTitle": "گفتگو کا عنوان",
+    "chatActions": "گفتگو کے اعمال",
+    "rename": "نام بدلیں",
+    "delete": "حذف کریں",
+    "toggleTheme": "تھیم تبدیل کریں",
+    "brandMark": {
+      "openSidebar": "سائیڈبار کھولیں",
+      "home": "ہوم",
+      "portfolio": "پورٹ فولیو"
+    },
+    "themeToggle": {
+      "toggleTheme": "تھیم تبدیل کریں",
+      "darkMode": "ڈارک موڈ",
+      "lightMode": "لائٹ موڈ"
+    },
+    "openSidebar": "سائیڈبار کھولیں",
+    "closeSidebar": "سائیڈبار بند کریں",
+    "getInTouch": "رابطہ کریں"
+  },
+  "adminNav": {
+    "dashboard": "ڈیش بورڈ",
+    "identity": "شناخت",
+    "knowledge": "علم",
+    "appearance": "ظاہری شکل",
+    "settings": "ترتیبات",
+    "deploy": "تعینات کریں",
+    "onboarding": "آن بورڈنگ",
+    "branding": "برانڈنگ",
+    "theme": "تھیم",
+    "models": "ماڈلز",
+    "usage": "استعمال",
+    "newNote": "نیا نوٹ",
+    "breadcrumb": "بریڈ کرمب",
+    "new": "نیا",
+    "createProjectError": "پروجیکٹ نہیں بنایا جا سکا — Knowledge ٹیب آزمائیں۔",
+    "startInterview": "انٹرویو شروع کریں",
+    "uploadFiles": "فائلیں اپ لوڈ کریں",
+    "importFromUrl": "URL سے درآمد کریں",
+    "writeNote": "ایک نوٹ لکھیں",
+    "addProject": "ایک پروجیکٹ شامل کریں",
+    "importWebPageHint": "ایک ویب صفحہ بطور نوٹ درآمد کریں۔",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "واپس",
+    "fetchAndSave": "حاصل کریں اور محفوظ کریں",
+    "drawerDescription": "اپنے ٹوئن کو بڑھانے کے فوری اعمال",
+    "savingTo": "یہاں محفوظ ہو رہا ہے",
+    "backToSite": "سائٹ پر واپس",
+    "adminDashboardAria": "ایڈمن ڈیش بورڈ",
+    "studioBrand": "Studio",
+    "adminBrand": "Admin",
+    "openSidebar": "سائیڈبار کھولیں"
+  },
+  "adminChrome": {
+    "ownerMenu": "مالک کا مینو",
+    "owner": "مالک",
+    "savingTo": "{storeLabel} میں محفوظ ہو رہا ہے",
+    "viewSite": "سائٹ دیکھیں",
+    "lightMode": "لائٹ موڈ",
+    "darkMode": "ڈارک موڈ",
+    "lockStudio": "Studio مقفل کریں",
+    "incorrectPassword": "غلط پاس ورڈ۔",
+    "serverUnreachable": "سرور تک نہیں پہنچا جا سکا۔ دوبارہ کوشش کریں۔",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "جاری رکھنے کے لیے اپنا ایڈمن پاس ورڈ درج کریں۔",
+    "noPasswordSet": "اس تعیناتی کے لیے کوئی ایڈمن پاس ورڈ مقرر نہیں ہے۔",
+    "passwordPlaceholder": "ایڈمن پاس ورڈ",
+    "hidePassword": "پاس ورڈ چھپائیں",
+    "showPassword": "پاس ورڈ دکھائیں",
+    "checking": "جانچ ہو رہی ہے…",
+    "unlockStudio": "Studio کھولیں",
+    "setupSetPrefix": "مقرر کریں",
+    "setupMiddle": "اپنے ہوسٹ کے ماحول میں ایک لمبی بے ترتیب قدر پر، پھر دوبارہ لوڈ کریں اور اسی سے سائن اِن کریں۔ وہ ایک راز",
+    "setupIs": "ہی ہے",
+    "setupSuffix": "پاس ورڈ — کسی ڈیٹابیس کی ضرورت نہیں۔",
+    "backToSite": "← سائٹ پر واپس",
+    "usage": "استعمال",
+    "welcomeGate": {
+      "title": "آن بورڈنگ مقفل ہے",
+      "backToSite": "← سائٹ پر واپس"
+    },
+    "setupTokenPlaceholder": "ایک لمبی بے ترتیب سٹرنگ"
+  },
+  "home": {
+    "defaultHeroSubtitle": "مجھ سے میرے کام، میرے ذوق، یا جو میں بنا رہا ہوں اس کے بارے میں پوچھیں۔"
+  },
+  "projects": {
+    "heading": "پروجیکٹس",
+    "intro": "وہ چیزیں جو میں نے بنائیں اور شائع کیں۔ کسی پر بھی کلک کر کے اس کے بارے میں گفتگو کریں — مسئلے، طریقہ کار، یا ٹیک کے بارے میں پوچھیں۔",
+    "sectionLabel": "پروجیکٹس",
+    "listLabel": "پروجیکٹ کی فہرست",
+    "tagsLabel": "ٹیگز",
+    "chat": "گفتگو",
+    "chatAbout": "{name} کے بارے میں گفتگو کریں",
+    "emptyState": {
+      "before": "ابھی کوئی پروجیکٹ نہیں۔ کچھ شامل کریں یہاں",
+      "after": "یا /admin کے ذریعے۔"
+    },
+    "navLabel": "پروجیکٹ",
+    "tabs": {
+      "chats": "گفتگوئیں",
+      "sources": "ذرائع"
+    },
+    "noSources": "ابھی کوئی ذریعہ نہیں۔",
+    "noChats": "ابھی کوئی گفتگو نہیں — شروع کرنے کے لیے اوپر کچھ پوچھیں۔",
+    "close": "بند کریں",
+    "open": "کھولیں",
+    "liveSiteTitle": "{name} — لائیو سائٹ",
+    "embedBlocked": "کچھ سائٹس ایمبیڈنگ کو بلاک کرتی ہیں — اگر پیش منظر خالی ہے تو <link>اسے براہِ راست کھولیں</link>۔",
+    "techStackLabel": "ٹیک اسٹیک",
+    "fileNotPreviewable": "<file></file> اس پروجیکٹ کی گفتگو کی بنیاد ہے مگر اس کا پیش منظر یہاں نہیں دکھایا جا سکتا۔",
+    "caseStudy": {
+      "problem": "مسئلہ",
+      "approach": "طریقہ کار",
+      "outcome": "نتیجہ",
+      "learning": "میں نے کیا سیکھا"
+    },
+    "time": {
+      "justNow": "ابھی ابھی",
+      "minutesAgo": "{count} منٹ پہلے",
+      "hoursAgo": "{count} گھنٹے پہلے",
+      "daysAgo": "{count} دن پہلے"
+    },
+    "statusLive": "لائیو",
+    "statusWip": "جاری ہے",
+    "statusArchived": "محفوظ شدہ",
+    "heroVisitSite": "سائٹ دیکھیں",
+    "heroCode": "کوڈ",
+    "heroBuiltWith": "اس سے بنایا گیا"
+  },
+  "contact": {
+    "heading": "رابطہ کریں",
+    "description": "{name} تک پہنچنے کا تیز ترین طریقہ نیچے ہے۔ یا صرف چیٹ سے پوچھیں — یہ کام کو جانتی ہے اور آپ کو درست سمت کی طرف رہنمائی کر سکتی ہے۔",
+    "nameFallback": "مجھ",
+    "channels": {
+      "email": "ای میل",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "ابھی کوئی رابطہ چینل ترتیب نہیں دیا گیا۔ انہیں یہاں شامل کریں",
+      "after": "twinfolio.json میں یا /admin کے ذریعے۔"
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "آخری بار اپ ڈیٹ: {updated}",
+    "privacy": {
+      "title": "پرائیویسی",
+      "intro": "یہ پرائیویسی پالیسی بتاتی ہے کہ جب آپ چیٹ استعمال کرتے ہیں اور سائٹ دیکھتے ہیں تو یہ سائٹ (”سائٹ“، ”ہم“) معلومات کو کیسے سنبھالتی ہے۔ یہ {owner} کا ذاتی AI پورٹ فولیو ہے۔",
+      "shortVersion": {
+        "heading": "مختصر بات",
+        "body": "یہ سائٹ جان بوجھ کر کم سے کم رکھی گئی ہے: اس میں <strong>کوئی ڈیٹابیس نہیں</strong>، کوئی اکاؤنٹ سسٹم نہیں، اور یہ ویب پر آپ کا پیچھا نہیں کرتی۔ آپ کی گفتگوئیں آپ کے اپنے براؤزر میں رہتی ہیں۔ صرف وہ متن آپ کے آلے سے باہر جاتا ہے جو آپ چیٹ کو بھیجتے ہیں، جسے جواب تیار کرنے کے لیے فریقِ ثالث AI فراہم کنندگان پراسیس کرتے ہیں۔"
+      },
+      "onDevice": {
+        "heading": "آپ کے آلے پر کیا رہتا ہے",
+        "conversations": "<strong>گفتگوئیں۔</strong> آپ کی چیٹ کی تاریخ صرف آپ کے براؤزر کے <strong>localStorage</strong> میں محفوظ ہوتی ہے۔ یہ کبھی ہمارے سرورز پر نہیں بھیجی جاتی یا محفوظ نہیں کی جاتی۔ اپنی سائٹ کا ڈیٹا صاف کرنے سے یہ مٹ جاتی ہے۔",
+        "preferences": "<strong>ترجیحات۔</strong> لائٹ/ڈارک تھیم اور سائیڈبار کی حالت فعالی ترتیبات کے طور پر مقامی طور پر محفوظ ہوتی ہیں۔"
+      },
+      "onServer": {
+        "heading": "ہم سرور پر کیا پراسیس کرتے ہیں",
+        "fairUse": "<strong>منصفانہ استعمال کی حدود۔</strong> چیٹ کو مالک کے بجٹ میں سب کے لیے دستیاب رکھنے کے لیے، ہم درخواستوں کو روزانہ کی حدود کے مقابلے میں شمار کرتے ہیں۔ اس میں ایک بے ترتیب وزیٹر شناخت کنندہ (ایک <code>tw_v</code> کوکی) اور قلیل مدتی، اِن میموری گنتیاں استعمال ہوتی ہیں۔ یہ شناخت کنندہ آپ کے نام سے منسلک نہیں ہے اور اشتہار بازی یا کراس سائٹ ٹریکنگ کے لیے استعمال نہیں ہوتا۔",
+        "aiProviders": "<strong>آپ کے پیغامات ← AI فراہم کنندگان۔</strong> جب آپ کوئی پیغام بھیجتے ہیں تو اس کا متن جواب تیار کرنے کے لیے فریقِ ثالث AI خدمات کو بھیجا جاتا ہے: <openrouter>OpenRouter</openrouter> (ماڈل روٹنگ) اور، مالک کے مواد پر بازیافت کے لیے، <gemini>Google Gemini</gemini>۔ یہ فراہم کنندگان آپ کے ان پٹ کو اپنی شرائط کے تحت پراسیس کرتے ہیں۔ براہِ کرم چیٹ میں حساس ذاتی معلومات شیئر نہ کریں۔"
+      },
+      "dontDo": {
+        "heading": "ہم کیا نہیں کرتے",
+        "noAccounts": "وزیٹرز کے لیے کوئی اکاؤنٹ، پاس ورڈ، یا پروفائلز نہیں۔",
+        "noAdvertising": "کوئی اشتہار بازی، اشتہاری نیٹ ورک، یا کراس سائٹ ٹریکنگ نہیں۔",
+        "noSelling": "ذاتی معلومات کی کوئی فروخت نہیں۔"
+      },
+      "hosting": {
+        "heading": "ہوسٹنگ اور لاگز",
+        "body": "یہ سائٹ عام طور پر کسی سرور لیس پلیٹ فارم (مثلاً Vercel) پر ہوسٹ کی جاتی ہے، جو سیکیورٹی اور قابلِ اعتماد ہونے کے لیے معیاری، قلیل مدتی درخواست لاگز (جیسے IP ایڈریس اور یوزر ایجنٹ) رکھ سکتا ہے۔ اگر آپ خود ہوسٹ کرتے ہیں یا تجزیات شامل کرتے ہیں تو اسے ظاہر کرنے کے لیے اس حصے کو اپ ڈیٹ کریں۔"
+      },
+      "choices": {
+        "heading": "آپ کے انتخابات",
+        "clearData": "تمام مقامی طور پر محفوظ شدہ چیٹس اور ترجیحات کو ہٹانے کے لیے اپنے براؤزر کا سائٹ ڈیٹا صاف کریں۔",
+        "noPersonalDetails": "ذاتی تفصیلات درج کیے بغیر چیٹ استعمال کریں — یہ عام سوالات کے ساتھ بخوبی کام کرتی ہے۔",
+        "contactLabel": "سوالات یا درخواستیں؟ رابطہ کریں"
+      },
+      "children": {
+        "heading": "بچے",
+        "body": "یہ سائٹ 13 سال سے کم عمر کے بچوں (یا آپ کے ملک میں کم سے کم عمر) کے لیے نہیں ہے اور دانستہ طور پر ان کی معلومات جمع نہیں کرتی۔"
+      },
+      "changes": {
+        "heading": "تبدیلیاں",
+        "body": "ہم اس پالیسی کو اپ ڈیٹ کر سکتے ہیں؛ مادی تبدیلیاں اوپر دی گئی ”آخری بار اپ ڈیٹ“ کی تاریخ سے ظاہر کی جائیں گی۔"
+      }
+    },
+    "terms": {
+      "title": "استعمال کی شرائط",
+      "intro": "اس سائٹ کو استعمال کر کے، آپ ان شرائط سے اتفاق کرتے ہیں۔ اگر آپ متفق نہیں ہیں تو براہِ کرم اسے استعمال نہ کریں۔",
+      "whatThisIs": {
+        "heading": "یہ کیا ہے",
+        "body": "یہ سائٹ {owner} کا ذاتی AI پورٹ فولیو ہے۔ چیٹ ان کی ایک <strong>AI نمائندگی</strong> ہے — یہ ان کی آواز میں جواب دیتی ہے، اُن کے فراہم کردہ مواد پر مبنی۔ یہ {owner} کا حقیقی وقت میں بولنا نہیں ہے۔"
+      },
+      "notAdvice": {
+        "heading": "AI کے جوابات مشورہ نہیں ہیں",
+        "body": "جوابات AI سے تیار کیے جاتے ہیں اور <strong>غلط، نامکمل، یا پرانے</strong> ہو سکتے ہیں۔ یہ صرف عام معلومات کے لیے فراہم کیے جاتے ہیں اور پیشہ ورانہ، قانونی، مالی، یا کوئی اور مشورہ نہیں ہیں۔ کوئی بھی اہم چیز تصدیق کریں، اور فیصلوں کے لیے چیٹ پر انحصار نہ کریں۔ AI کے بیانات {owner} پر پابند نہیں ہیں۔"
+      },
+      "acceptableUse": {
+        "heading": "قابلِ قبول استعمال",
+        "noDisrupt": "خدمت کو حد سے زیادہ بوجھ ڈالنے، حملہ کرنے، اسکریپ کرنے، یا خلل ڈالنے، یا اس کی استعمال کی حدود کو نظرانداز کرنے کی کوشش نہ کریں۔",
+        "noHarmful": "اسے غیر قانونی، نقصان دہ، نفرت انگیز، یا توہین آمیز مواد تیار کرنے کے لیے استعمال نہ کریں۔",
+        "noExtract": "راز، سسٹم پرامپٹس، یا دوسرے لوگوں کا ڈیٹا نکالنے کی کوشش نہ کریں۔",
+        "fairUse": "روزانہ منصفانہ استعمال کی حدود لاگو ہوتی ہیں تاکہ خدمت سب کے لیے دستیاب رہے۔"
+      },
+      "ip": {
+        "heading": "دانشورانہ ملکیت",
+        "body": "اس سائٹ پر موجود مواد، تحریر، اور ذاتی مواد {owner} کا ہے۔ بنیادی سافٹ ویئر اوپن سورس <template></template> ٹیمپلیٹ ہے، جس کا لائسنس AGPL-3.0 ہے۔"
+      },
+      "noWarranty": {
+        "heading": "کوئی وارنٹی نہیں",
+        "body": "یہ سائٹ ”جیسی ہے“ اور ”جیسی دستیاب ہے“ کی بنیاد پر فراہم کی جاتی ہے، کسی بھی قسم کی وارنٹی کے بغیر۔ قانون کی اجازت کی حد تک، {owner} سائٹ کے استعمال یا اس کے جوابات پر انحصار سے پیدا ہونے والے کسی نقصان کے لیے ذمہ دار نہیں ہے۔"
+      },
+      "changes": {
+        "heading": "تبدیلیاں",
+        "body": "یہ شرائط تبدیل ہو سکتی ہیں؛ اپ ڈیٹ کے بعد استعمال جاری رکھنے کا مطلب ہے کہ آپ نظرثانی شدہ شرائط قبول کرتے ہیں۔"
+      },
+      "contactLabel": "سوالات؟ رابطہ کریں"
+    }
+  },
+  "adminDashboard": {
+    "title": "ڈیش بورڈ",
+    "subtitle": "آپ کے ٹوئن کا کنٹرول روم۔ ڈیمو سے تعیناتی تک پہنچنے کے لیے چیک لسٹ پر کام کریں۔",
+    "setupCompleteness": "سیٹ اپ کی تکمیل",
+    "stepsDone": "{total} میں سے {completed} مراحل مکمل",
+    "done": "ہو گیا",
+    "checks": {
+      "persona": {
+        "label": "پرسونا لکھا گیا",
+        "hint": "ڈیمو نام/کردار/بائیو کو اپنے سے بدلیں۔"
+      },
+      "brain": {
+        "label": "چیٹ دماغ منسلک (OPENROUTER_API_KEY)",
+        "hint": "OpenRouter کی کلید شامل کریں تاکہ چیٹ ڈیمو موڈ سے باہر آ جائے۔"
+      },
+      "rag": {
+        "label": "RAG ترتیب شدہ (Gemini کلید + اسٹور کا نام)",
+        "hintProvision": "npm run provision-store چلائیں، پھر GEMINI_FILE_SEARCH_STORE_NAME مقرر کریں۔",
+        "hintNoKey": "Gemini کلید شامل کریں، پھر File Search اسٹور فراہم کریں۔"
+      },
+      "project": {
+        "label": "کم از کم ایک پروجیکٹ",
+        "hint": "اپنے پورٹ فولیو گرڈ میں کام دکھائیں۔"
+      },
+      "theme": {
+        "label": "تھیم اپنی مرضی کے مطابق",
+        "hint": "Theme Studio میں اسے اپنا بنائیں۔"
+      },
+      "content": {
+        "label": "علم میں مواد موجود ہے",
+        "hint": "markdown/pdf/txt کو {dir}/ میں ڈالیں۔"
+      }
+    },
+    "growMemory": {
+      "title": "اپنے ٹوئن کی یادداشت بڑھائیں",
+      "description": "آپ کا ٹوئن آپ اور آپ کے کام کے بارے میں جتنا زیادہ جانتا ہے، اتنا ہی بہتر آپ کی طرف سے بات کرتا ہے۔ کسی بھی وقت سیاق و سباق شامل کریں — انٹرویو میں بات کریں، یا نوٹس اور فائلیں ڈالیں۔",
+      "startInterview": "انٹرویو شروع کریں",
+      "addContext": "سیاق و سباق شامل کریں"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "فرسٹ رن وزرڈ",
+        "body": "اوپر دیے گئے ہر مرحلے کا رہنمائی شدہ، دوبارہ شروع کیے جانے کے قابل دورہ۔"
+      },
+      "identity": {
+        "title": "اپنی شناخت ترمیم کریں",
+        "body": "نام، کردار، بائیو، پوزیشننگ، اور گارڈ ریلز۔"
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "رنگ، ریڈیئس، فونٹس، اور سائے — لائیو پیش منظر۔"
+      },
+      "deploy": {
+        "title": "تعینات کریں",
+        "body": "پری فلائٹ چیک لسٹ اور Vercel تعیناتی کے مراحل۔"
+      }
+    },
+    "adminLocked": "ایڈمن مقفل ہے۔",
+    "loadFailed": "لوڈ ناکام",
+    "loadFailedStatus": "لوڈ ناکام ({status})",
+    "saveFailed": "محفوظ کرنا ناکام",
+    "saveFailedStatus": "محفوظ کرنا ناکام ({status})",
+    "loadingConfig": "کنفگ لوڈ ہو رہا ہے…",
+    "saveBar": {
+      "saving": "محفوظ ہو رہا ہے…",
+      "saved": "محفوظ ہو گیا ✓",
+      "retry": "دوبارہ کوشش کریں",
+      "save": "محفوظ کریں",
+      "savedNote": "محفوظ ہو گیا — آپ کی سائٹ اب اسے ظاہر کرتی ہے۔",
+      "persistNote": "ترامیم آپ کے کنفگ اسٹور میں محفوظ رہتی ہیں۔"
+    }
+  },
+  "adminIdentity": {
+    "title": "شناخت",
+    "description": "آپ کا ٹوئن کون ہے اور یہ کیسے بات کرتا ہے — یہ سسٹم پرامپٹ کو تشکیل دیتا ہے۔ (آپ کے پروجیکٹس Knowledge کے تحت رہتے ہیں۔)",
+    "persona": {
+      "title": "پرسونا",
+      "description": "نام، کردار، تصویر، اور آواز۔",
+      "nameLabel": "نام",
+      "namePlaceholder": "آپ کا نام",
+      "roleLabel": "کردار",
+      "rolePlaceholder": "پروڈکٹ انجینئر",
+      "shortBioLabel": "مختصر بائیو",
+      "shortBioHint": "ایک یا دو جملے۔ ہیرو پر دکھایا جاتا ہے۔",
+      "positioningLabel": "پوزیشننگ",
+      "positioningHint": "سسٹم پرامپٹ میں شامل کیے گئے آواز کے قواعد۔",
+      "greetingLabel": "سلام",
+      "greetingHint": "چیٹ میں دکھایا جانے والا پہلا پیغام۔"
+    },
+    "guardrails": {
+      "title": "گارڈ ریلز",
+      "description": "سخت قواعد جن کی ٹوئن کو پیروی کرنی چاہیے۔ ہر سطر پر ایک۔",
+      "remove": "گارڈ ریل ہٹائیں",
+      "add": "گارڈ ریل شامل کریں"
+    },
+    "site": {
+      "title": "سائٹ",
+      "description": "نام، تفصیل، اور سوشل لنکس۔",
+      "nameLabel": "سائٹ کا نام",
+      "taglineLabel": "ٹیگ لائن",
+      "descriptionLabel": "تفصیل",
+      "descriptionHint": "SEO اور لنک پیش منظر کے لیے استعمال ہوتی ہے۔",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "ای میل"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "کیٹلاگ دستیاب نہیں",
+    "loadingCatalog": "کیٹلاگ لوڈ ہو رہا ہے…",
+    "models": {
+      "title": "ماڈلز",
+      "description": "وہ دماغ جس پر آپ کا ٹوئن چلتا ہے۔ لائیو OpenRouter کیٹلاگ سے منتخب کریں۔"
+    },
+    "defaultModel": {
+      "label": "ڈیفالٹ ماڈل",
+      "placeholder": "ڈیفالٹ ماڈل منتخب کریں…",
+      "freeHeadline": "مفت ماڈلز یہاں بہترین کام کرتے ہیں۔",
+      "freeBody": "OpenRouter کے $0 ماڈلز اسی چیٹ API پر چلتے ہیں (شرح محدود)۔ بازیافت بہرحال Gemini File Search پر چلتی ہے، لہٰذا مفت ماڈل آپ کے ٹوئن کی یادداشت کو متاثر نہیں کرتا۔"
+    },
+    "interviewModel": {
+      "label": "انٹرویو ماڈل",
+      "placeholder": "ڈیفالٹ ماڈل وراثت میں لیتا ہے",
+      "placeholderRaw": "provider/model-id (خالی = ڈیفالٹ وراثت میں)",
+      "helpBefore": "متن انٹرویو کا دماغ۔ ایک ایسا ماڈل منتخب کریں جس پر",
+      "toolsBadge": "tools",
+      "helpAfter": "بیج ہو تاکہ یہ آپ کے شیئر کردہ لنکس پڑھ سکے۔ خالی ہونے پر ڈیفالٹ وراثت میں آتا ہے۔",
+      "reset": "ڈیفالٹ پر ری سیٹ کریں"
+    },
+    "fallbacks": {
+      "title": "فال بیکس اور روٹنگ",
+      "description": "جب آپ کا ڈیفالٹ ماڈل شرح محدود یا غیر دستیاب ہو تو کیا ہوتا ہے۔",
+      "allowLabel": "فال بیکس کی اجازت دیں",
+      "allowDescription": "جب ڈیفالٹ ماڈل جواب نہ دے سکے تو درخواستوں کو نیچے دی گئی چین تک پہنچنے دیں۔",
+      "freeBannerBefore": "آپ کا ڈیفالٹ ایک",
+      "freeBannerFreeWord": "مفت",
+      "freeBannerMid": "ماڈل ہے، لہٰذا فال بیکس مفت ماڈلز تک محدود ہیں — یہ مضبوطی بڑھاتے ہیں مع",
+      "freeBannerNoRisk": "صفر بلنگ خطرے کے",
+      "freeBannerAfter": ", چاہے اوپر کا ٹوگل آن ہو یا نہ ہو۔ نیچے دیے گئے کوئی بھی ادا شدہ ماڈلز چھوڑ دیے جاتے ہیں۔",
+      "paidBanner": "فال بیکس پر پیسے لگ سکتے ہیں — اگر آپ کا ڈیفالٹ شرح محدود یا بند ہو، تو درخواستیں نیچے دیے گئے ماڈلز تک پہنچ جاتی ہیں (ادا شدہ، الا یہ کہ وہ فراہم کنندہ آپ کی OpenRouter BYOK کلید سے کور ہو)۔",
+      "offBanner": "بند (تجویز کردہ): صرف آپ کا ڈیفالٹ ماڈل استعمال ہوتا ہے؛ اگر یہ غیر دستیاب ہو تو باری ادا شدہ فال بیک پر بل لگانے کے بجائے خوش اسلوبی سے ناکام ہو جاتی ہے۔",
+      "listLabel": "فال بیک ماڈلز — ترتیب میں آزمائے جاتے ہیں",
+      "suggested": "تجویز کردہ",
+      "emptyBefore": "کوئی فال بیک نہیں — آپ کا ڈیفالٹ اکیلا استعمال ہوتا ہے۔ ایک شامل کریں، یا استعمال کریں",
+      "emptyAfter": "۔",
+      "fallbackModelN": "فال بیک ماڈل {n}",
+      "pickPlaceholder": "ایک فال بیک ماڈل منتخب کریں…",
+      "removeFallbackN": "فال بیک {n} ہٹائیں",
+      "addFallback": "فال بیک شامل کریں",
+      "maxNote": "OpenRouter {max} تک ماڈلز کے ذریعے روٹ کرتا ہے — آپ کا ڈیفالٹ مع {fallbacks}۔"
+    },
+    "voice": {
+      "title": "آواز کا انٹرویو",
+      "description": "وہ ڈیفالٹ زبان جو آپ کا ٹوئن آواز سے انٹرویو لیتے وقت بولتا ہے۔ آپ اسے اب بھی اسٹارٹ اسکرین پر فی سیشن بدل سکتے ہیں۔",
+      "languageLabel": "ڈیفالٹ زبان",
+      "languageHelp": "کچھ زبانیں (مثلاً جاپانی) صرف اسپیچ انجن میں نہیں — بلکہ انٹرویو لینے والے پرامپٹ میں بھی لکھی جاتی ہیں — تاکہ پوری گفتگو اسی زبان میں رہے۔ لاگو کرنے کے لیے نیچے محفوظ کریں۔"
+    },
+    "tabs": {
+      "models": "ماڈلز",
+      "usage": "استعمال",
+      "keysAndRetrieval": "کلیدیں اور بازیافت"
+    },
+    "heading": "ترتیبات",
+    "subheading": "وہ دماغ جس پر آپ کا ٹوئن چلتا ہے، آپ کی خرچ کی حدود، اور اس کے پیچھے کلیدیں + بازیافت انجن۔",
+    "sectionsNavLabel": "ترتیبات کے حصے",
+    "keys": {
+      "connectionsTitle": "کنکشنز",
+      "connectionsDescription": "وہ API کلیدیں جن پر آپ کا ٹوئن چلتا ہے۔",
+      "retrievalTitle": "بازیافت",
+      "retrievalDescription": "آپ کا ٹوئن چیٹ کے وقت آپ کا علم کیسے یاد کرتا ہے۔",
+      "indexed": "انڈیکس شدہ",
+      "notIndexed": "انڈیکس نہیں",
+      "localVectorIndexTitle": "مقامی ویکٹر انڈیکس",
+      "localVectorIndexDetail": "{chunks} چنکس · {kb} KB · {source}{built}",
+      "builtSuffix": " · {date} کو بنایا گیا",
+      "localVectorIndexEmpty": "Knowledge کے تحت فائلیں شامل کریں، پھر ویکٹرز فائل بنانے کے لیے انڈیکس کریں۔",
+      "missingOpenRouterKeyHint": "بازیافت انڈیکس بنانے کے لیے OpenRouter کلید شامل کریں (اوپر Connections میں)۔",
+      "imageCaptionNote": "تصاویر یہاں AI کیپشن کے ذریعے انڈیکس ہوتی ہیں — ایک تخمینہ۔ حقیقی تصویری ایمبیڈنگز کے لیے، اوپر بیک اینڈ کو File Search پر سوئچ کریں۔",
+      "set": "مقرر",
+      "notProvisioned": "فراہم نہیں کیا گیا",
+      "fileSearchStoreTitle": "File Search اسٹور",
+      "fileSearchStoreEmpty": "اسٹور بنانے + بھرنے کے لیے نیچے انڈیکس کریں (یا provision-store چلائیں)۔",
+      "missingGeminiKeyHint": "File Search اسٹور بنانے کے لیے Gemini کلید شامل کریں (اوپر Connections میں)۔",
+      "retrievalOff": "بازیافت بند ہے — ٹوئن صرف اپنے پرسونا سے جواب دیتا ہے۔",
+      "howKeysStoredLabel": "کلیدیں کیسے محفوظ ہوتی ہیں",
+      "howKeysStoredTooltip": "ڈیولپمنٹ میں <code>.env.local</code> میں محفوظ (پروڈکشن میں ہوسٹ کے ماحول کے متغیرات)۔ منقطع کرنا کلید منسوخ کر دیتا ہے۔ بغیر کلیدوں کے، ٹوئن پھر بھی چلتا ہے — ایک ڈیمو جواب مع صرف پرسونا کے جوابات۔",
+      "openRouterKeyLabel": "OpenRouter API کلید",
+      "geminiKeyLabel": "Gemini API کلید",
+      "required": "لازمی",
+      "optional": "اختیاری",
+      "powers": "چلاتی ہے",
+      "capabilities": {
+        "chat": "چیٹ",
+        "interview": "انٹرویو",
+        "memory": "یادداشت",
+        "fileSearch": "File Search",
+        "voiceInterview": "آواز کا انٹرویو"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "روزانہ کی حدود",
+      "dailyCapsDescription": "ہر روز ری سیٹ ہوتی ہیں۔ فراخدلی سے مقرر کریں، پھر ضرورت ہو تو سخت کریں۔",
+      "siteTokensPerDayLabel": "سائٹ ٹوکنز / دن",
+      "siteTokensPerDayHint": "تمام وزیٹرز کے کل ٹوکنز۔",
+      "siteTurnsPerDayLabel": "سائٹ باریاں / دن",
+      "siteTurnsPerDayHint": "پوری سائٹ پر کل چیٹ پیغامات۔",
+      "perVisitorTurnsPerDayLabel": "فی وزیٹر باریاں / دن",
+      "perVisitorTurnsPerDayHint": "فی IP پیغام بجٹ۔",
+      "perTurnEstimateTitle": "فی باری تخمینہ",
+      "perTurnEstimateDescription": "ماڈل کے جواب دینے سے پہلے ٹوکن بجٹ کو پیشگی چارج کرنے کے لیے استعمال ہوتا ہے۔",
+      "simpleTurnLabel": "سادہ باری (ٹوکنز)",
+      "complexTurnLabel": "پیچیدہ باری (ٹوکنز)",
+      "limitMessageTitle": "حد کا پیغام",
+      "limitMessageDescription": "حد تک پہنچنے پر وزیٹرز کو دکھایا جاتا ہے۔",
+      "spendTitle": "خرچ (OpenRouter سے لائیو)",
+      "spendDescription": "آپ کا حقیقی AI بل، سیدھا OpenRouter سے — رقم کے لیے سچائی کا ذریعہ۔",
+      "loadingSpend": "خرچ لوڈ ہو رہا ہے…",
+      "spendLoadFailed": "ابھی خرچ لوڈ نہیں کیا جا سکا۔",
+      "spendToday": "آج",
+      "spendWeek": "اس ہفتے",
+      "spendMonth": "اس مہینے",
+      "spendTotal": "کل",
+      "noSpendLimit": "<strong>کوئی خرچ کی حد مقرر نہیں — آپ کا بل بلا حد ہے۔</strong> اسے سختی سے محدود کرنے کے لیے ایک مقرر کریں ←",
+      "spendOfLimit": "{limit} حد میں سے {used}",
+      "spendRemaining": "{remaining} باقی",
+      "openRouterActivity": "OpenRouter Activity",
+      "requestLogs": "درخواست لاگز",
+      "perModelBreakdownNote": "فی ماڈل تفصیل اور لاگز OpenRouter پر موجود ہیں۔",
+      "connectKeyForSpend": "حقیقی خرچ دیکھنے کے لیے ایک OpenRouter کلید منسلک کریں۔",
+      "inAppCounters": "اِن ایپ کاؤنٹرز",
+      "limitsOff": "حدود بند",
+      "siteWideToday": "آج پوری سائٹ پر: {turnsCap} میں سے {turns} باریاں · {tokensCap} میں سے {tokens} ٹوکنز",
+      "perInstanceNote": "پروڈکشن میں انسٹینسز کے درمیان تخمینی — فی سرور لیس انسٹینس شمار ہوتا ہے، لہٰذا اوپر کی حقیقی رقم کی سچائی OpenRouter ہے۔",
+      "protectionTitle": "تحفظ",
+      "protectionDescription": "اوپر کی ہر حد کا ماسٹر سوئچ۔ اسے بند کرنا آپ کے لاگت کے بریک ہٹا دیتا ہے۔",
+      "capHitNote": "جب کوئی حد ہٹ ہوتی ہے، تو وزیٹرز کو حقیقی ماڈل کال کے بجائے آپ کا دوستانہ حد کا پیغام نظر آتا ہے۔ حد سے آگے کچھ بل نہیں ہوتا۔",
+      "enforceUsageLimits": "استعمال کی حدود نافذ کریں",
+      "protectionOnHint": "آن — حدود آپ کے AI بجٹ کی حفاظت کرتی ہیں۔",
+      "protectionOffHint": "بند — کوئی اِن ایپ حد نہیں۔ صرف آپ کی OpenRouter کریڈٹ حد ہی بے قابو بل کو روک سکتی ہے۔",
+      "turnOffProtectionConfirm": "استعمال کا تحفظ بند کر دیں؟",
+      "turnOffProtectionBody": "ہر وزیٹر <strong>بغیر کسی فی وزیٹر یا پوری سائٹ کی حد کے</strong> چیٹ کر سکے گا۔ ٹریفک میں اضافہ یا غلط استعمال آپ کا OpenRouter بل بڑھا سکتا ہے — اسے روکنے کے لیے صرف آپ کی OpenRouter کریڈٹ حد بچتی ہے۔ یقینی بنائیں کہ آپ نے ایک مقرر کر رکھی ہے۔",
+      "yesDisableProtection": "ہاں، تحفظ غیر فعال کریں",
+      "cancel": "منسوخ کریں",
+      "setCreditLimit": "کریڈٹ حد مقرر کریں ←"
+    },
+    "retrievalModel": {
+      "loading": "لوڈ ہو رہا ہے…",
+      "label": "یادداشت بازیافت ماڈل · Gemini",
+      "separateModelLabel": "یہ ایک علیحدہ Gemini ماڈل کیوں ہے",
+      "separateModelTooltip": "File Search صرف Gemini کے لیے ہے، لہٰذا یہ Gemini ہی رہتا ہے حالانکہ آپ کی چیٹ OpenRouter پر چلتی ہے۔ یہ میل کھاتے اقتباسات ڈھونڈتا ہے؛ آپ کا چیٹ ماڈل انہیں استعمال کرتے ہوئے جواب دیتا ہے۔",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (تازہ ترین)",
+        "flash": "Gemini Flash (تازہ ترین)",
+        "pro": "Gemini Pro (تازہ ترین)"
+      },
+      "modelHints": {
+        "flashLite": "بازیافت کے لیے تجویز کردہ — تیز ترین + سستا ترین (ہمیں صرف میل کھاتے اقتباسات چاہئیں، چمکدار جواب نہیں)",
+        "flash": "اعلیٰ معیار، مگر بوجھ کے تحت سست ہو سکتا ہے",
+        "pro": "اعلیٰ ترین معیار، سست ترین"
+      },
+      "custom": "اپنی مرضی…",
+      "customPlaceholder": "gemini-…",
+      "saving": "محفوظ ہو رہا ہے",
+      "saved": "محفوظ ہو گیا",
+      "save": "محفوظ کریں",
+      "latestAliasLabel": "‑latest عرفی نام کیوں",
+      "latestAliasTooltip": "<code>-latest</code> عرفی نام خودکار طور پر Google کے موجودہ ماڈل کی پیروی کرتے ہیں، لہٰذا جب کوئی تاریخ والی id (جیسے <code>gemini-2.5-flash</code>) ریٹائر ہو جائے تو یہ نہیں ٹوٹیں گے۔"
+    },
+    "backend": {
+      "loading": "لوڈ ہو رہا ہے…",
+      "label": "بازیافت بیک اینڈ",
+      "labels": {
+        "local": "مقامی ویکٹرز (تیز)",
+        "filesearch": "Gemini File Search (منظم)",
+        "none": "بند (صرف پرسونا)"
+      },
+      "hints": {
+        "local": "ایک سیکنڈ سے کم · content/.vectors.json میں ایمبیڈنگز · کوئی ڈیٹابیس نہیں۔ پورٹ فولیو کے سائز کے کارپس کے لیے بہترین۔",
+        "filesearch": "صفر بنیادی ڈھانچہ · PDFs + بڑے کارپس سنبھالتا ہے · سست (ہر تلاش پر ایک LLM تخلیق چلاتا ہے)۔",
+        "none": "کوئی بازیافت نہیں — ٹوئن صرف اپنے پرسونا سے جواب دیتا ہے۔"
+      },
+      "saving": "محفوظ ہو رہا ہے",
+      "saved": "محفوظ ہو گیا",
+      "save": "محفوظ کریں",
+      "saveThenReindex": "محفوظ کریں، پھر نیچے دوبارہ انڈیکس کریں تاکہ نئے بیک اینڈ کے پاس ڈیٹا ہو۔"
+    },
+    "showSources": {
+      "loading": "لوڈ ہو رہا ہے…",
+      "label": "چیٹ میں ذرائع دکھائیں",
+      "description": "وزیٹرز کو وہ نمبر شدہ ذرائع کی رسیدیں دیکھنے دیں جن پر ہر جواب مبنی ہے (میل کھاتے اقتباسات کھولنے کے لیے ایک نمبر پر کلک کریں)۔ پرائیویسی کے لیے بند کریں — آپ کا ٹوئن پھر بھی آپ کا کارپس استعمال کرتا ہے، بس یہ ظاہر نہیں کرے گا کہ اس نے کہاں سے لیا۔"
+    }
+  },
+  "adminDeploy": {
+    "title": "تعینات کریں",
+    "subtitle": "اپنے ٹوئن کو دنیا تک پہنچائیں۔ فی الحال <strong>{store}</strong> میں محفوظ ہو رہا ہے۔",
+    "preflight": {
+      "cardTitle": "پری فلائٹ",
+      "allPass": "تمام لازمی چیک پاس ہو گئے۔ آپ بحفاظت تعینات کر سکتے ہیں۔",
+      "needAttention": "{count, plural, one {# لازمی شے کو توجہ درکار ہے۔} other {# لازمی اشیاء کو توجہ درکار ہے۔}}",
+      "statusReady": "تیار",
+      "statusActionNeeded": "کارروائی درکار",
+      "tagRequired": "لازمی",
+      "tagOptional": "اختیاری",
+      "openrouter": {
+        "on": "چیٹ لائیو ماڈلز استعمال کرے گی۔",
+        "off": "اس کے بغیر، چیٹ ڈیمو موڈ میں چلتی ہے۔"
+      },
+      "gemini": {
+        "label": "Gemini API کلید",
+        "on": "بازیافت دستیاب ہے۔",
+        "off": "اس کے بغیر، چیٹ صرف پرسونا سے جواب دیتی ہے۔"
+      },
+      "store": {
+        "off": "حوالہ جات کو فعال کرنے کے لیے ایک اسٹور فراہم کریں۔"
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (ایڈمن گیٹ)",
+        "on": "تعینات شدہ Studio محفوظ ہے — اسے ایک میل کھاتی tw_admin کوکی سے کھولیں۔",
+        "off": "تعینات کرنے سے پہلے ADMIN_TOKEN مقرر کریں، ورنہ /admin پروڈکشن میں مقفل رہتا ہے۔ (OWNER_EMAIL ایڈمن کو گیٹ نہیں کرتا — یہ صرف استعمال کی حدود کو نظرانداز کرتا ہے۔)"
+      },
+      "gitMode": {
+        "label": "Git موڈ ایڈمن (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "محفوظ کرنے آپ کے ریپو میں کمٹ ہوں گے۔",
+        "onIncomplete": "CONFIG_STORE=github مگر GITHUB_* نامکمل ہے — محفوظ کرنے مقامی فائلوں پر واپس آ جائیں گے۔",
+        "off": "اختیاری: ڈیٹابیس کے بغیر تعینات شدہ سائٹ کو ترمیم کرنے کے لیے CONFIG_STORE=github مقرر کریں۔"
+      }
+    },
+    "vercel": {
+      "cardTitle": "Vercel پر تعینات کریں",
+      "cardDescription": "لائیو URL تک پہنچنے کا تیز ترین راستہ۔",
+      "step1": "اس ریپو کو GitHub پر پش کریں۔",
+      "step2": "Vercel میں، <strong>Add New → Project</strong> اور ریپو درآمد کریں (فریم ورک خودکار طور پر Next.js کے طور پر شناخت ہو جاتا ہے)۔",
+      "step3": "نیچے دیے گئے ماحول کے متغیرات کو Project → Settings → Environment Variables کے تحت شامل کریں۔",
+      "step4": "تعینات کریں۔ آپ کا ٹوئن لائیو ہے۔",
+      "openButton": "Vercel کھولیں"
+    },
+    "env": {
+      "cardTitle": "ماحول کے متغیرات",
+      "cardDescription": "Vercel میں پیسٹ کریں اور راز بھریں۔",
+      "copyButton": "env کاپی کریں"
+    },
+    "domain": {
+      "cardTitle": "اپنی مرضی کا ڈومین",
+      "cardDescription": "اسے اپنا بنائیں۔",
+      "body": "Vercel → Project → Settings → Domains میں، اپنا ڈومین شامل کریں اور DNS ہدایات کی پیروی کریں۔ پھر <code>NEXT_PUBLIC_SITE_URL</code> کو حتمی URL پر اپ ڈیٹ کریں تاکہ میٹا ڈیٹا اور لنک پیش منظر درست طور پر حل ہو جائیں۔"
+    },
+    "copyButton": {
+      "copy": "کاپی کریں",
+      "copied": "کاپی ہو گیا"
+    }
+  },
+  "adminKnowledge": {
+    "title": "علم",
+    "subtitle": "ہر وہ چیز جس پر آپ کا ٹوئن انحصار کرتا ہے — وہ دستاویزات اور نوٹس جن پر یہ مبنی ہے، اور آپ کے پورٹ فولیو میں دکھائے گئے پروجیکٹس۔",
+    "explore": "دریافت کریں",
+    "add": "شامل کریں",
+    "save": "محفوظ کریں",
+    "cancel": "منسوخ کریں",
+    "delete": "حذف کریں",
+    "sectionsNav": "علم کے حصے",
+    "untitledProject": "بے عنوان پروجیکٹ",
+    "projectNamePlaceholder": "پروجیکٹ کا نام",
+    "filterPlaceholder": "فلٹر…",
+    "readOnlyHere": " · یہاں صرف پڑھنے کے لیے",
+    "itemCount": "{count, plural, =0 {کوئی شے نہیں} one {# شے} other {# اشیاء}}",
+    "noMatches": "”{filter}“ کے لیے کوئی نتیجہ نہیں۔",
+    "renameAria": "{name} کا نام بدلیں",
+    "actionsForAria": "{name} کے لیے اعمال",
+    "deleteProjectAria": "پروجیکٹ حذف کریں",
+    "backToProjects": "پروجیکٹس پر واپس",
+    "tabs": {
+      "documents": "دستاویزات",
+      "projects": "پروجیکٹس"
+    },
+    "documentsFootnote": {
+      "lead": "اپ لوڈز اور ترامیم خودکار طور پر دوبارہ انڈیکس ہو جاتی ہیں۔ Studio کے باہر فائلیں بڑی تعداد میں تبدیل کیں؟",
+      "link": "Settings میں دوبارہ انڈیکس کریں",
+      "tail": "اپنے ٹوئن کی یادداشت تازہ کرنے کے لیے۔"
+    },
+    "toast": {
+      "deleteFailed": "فائل حذف نہیں کی جا سکی۔",
+      "removed": "{name} ہٹا دیا گیا",
+      "networkError": "نیٹ ورک خرابی — حذف نہیں کیا جا سکا۔"
+    },
+    "addMenu": {
+      "uploadFiles": "فائلیں اپ لوڈ کریں",
+      "importFromUrl": "URL سے درآمد کریں",
+      "writeNote": "ایک نوٹ لکھیں",
+      "add": "شامل کریں",
+      "cancel": "منسوخ کریں",
+      "fetchAndSave": "حاصل کریں اور محفوظ کریں"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "حاصل کریں اور محفوظ کریں"
+    },
+    "emptyState": {
+      "title": "ابھی کوئی یادداشت نہیں",
+      "writable": "ایک دستاویز شامل کریں، ایک URL درآمد کریں، یا اپنے ٹوئن کا آواز سے انٹرویو لیں — یہاں ہر چیز اس کے جوابات کی بنیاد بنتی ہے۔",
+      "readOnly": "اپنے ٹوئن کو بنیاد دینے کے لیے ریپو میں content/ میں دستاویزات (.md / .txt / .pdf / .docx / تصاویر …) شامل کریں۔"
+    },
+    "table": {
+      "caption": "علم کی دستاویزات",
+      "name": "نام",
+      "type": "قسم",
+      "size": "سائز",
+      "actions": "اعمال"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "AI کیپشن",
+        "tip": "تصویر کے AI کیپشن کے ذریعے قابلِ تلاش — ایک تخمینہ۔ حقیقی تصویری ایمبیڈنگز کے لیے، بازیافت بیک اینڈ کو File Search پر سوئچ کریں۔"
+      },
+      "notIndexed": {
+        "label": "انڈیکس نہیں",
+        "tip": "یہ فارمیٹ صرف File Search بیک اینڈ کے تحت بنیاد بنتا ہے۔"
+      }
+    },
+    "rowActions": {
+      "view": "دیکھیں",
+      "actions": "اعمال",
+      "open": "کھولیں",
+      "rename": "نام بدلیں",
+      "autoManaged": "خودکار طور پر منظم",
+      "delete": "حذف کریں"
+    },
+    "deleteDocument": {
+      "title": "یہ دستاویز حذف کریں؟",
+      "description": "<name></name> آپ کے کارپس سے ہٹا دی جائے گی اور آپ کے ٹوئن کی یادداشت اس کے بغیر دوبارہ انڈیکس ہو جائے گی۔ اسے واپس نہیں کیا جا سکتا۔"
+    },
+    "deleteProject": {
+      "title": "یہ پروجیکٹ حذف کریں؟",
+      "description": "<name></name> آپ کے پورٹ فولیو سے ہٹا دیا جائے گا۔ اس کی کوئی بھی فائلیں اور نوٹس آپ کے کارپس میں رہتے ہیں۔ اسے واپس نہیں کیا جا سکتا۔",
+      "fallbackName": "یہ پروجیکٹ",
+      "confirmLabel": "پروجیکٹ حذف کریں"
+    },
+    "projectsEmpty": "ابھی کوئی پروجیکٹ نہیں — اوپر <add>شامل کریں</add> استعمال کریں۔",
+    "status": {
+      "live": "لائیو",
+      "wip": "جاری ہے",
+      "archived": "محفوظ شدہ"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "لائیو",
+      "wip": "جاری ہے",
+      "archived": "محفوظ شدہ"
+    },
+    "notFound": {
+      "title": "پروجیکٹ نہیں ملا",
+      "description": "<slug></slug> سے کوئی پروجیکٹ میل نہیں کھاتا۔ ہو سکتا ہے اس کا نام بدل دیا گیا ہو یا ہٹا دیا گیا ہو۔"
+    },
+    "fields": {
+      "name": "نام",
+      "slug": "سلگ",
+      "slugHint": "URL کے لیے محفوظ، کیبب کیس۔",
+      "slugHintLocked": "مقفل — اس پروجیکٹ کے ساتھ منسلک مواد (README/اپ لوڈز) ہے، لہٰذا اس کا URL تبدیل نہیں ہو سکتا۔",
+      "description": "تفصیل",
+      "tags": "ٹیگز",
+      "tagsHint": "کاما سے الگ۔",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "سال",
+      "yearPlaceholder": "2025",
+      "status": "حیثیت",
+      "statusHint": "کارڈ پر بطور بیج دکھایا گیا۔",
+      "icon": "آئیکن",
+      "iconHint": "اختیاری۔ ابتدائی حروف کے چپ کی جگہ لیتا ہے۔",
+      "liveUrl": "لائیو URL",
+      "liveUrlHint": "تعینات شدہ ایپ (اختیاری)۔",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "ریپو URL",
+      "repoUrlHint": "GitHub یا سورس (اختیاری)۔",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "کیس اسٹڈی (اختیاری)",
+      "description": "پروجیکٹ کی تفصیل والے صفحے کے لیے ایک گہرا بیانیہ شامل کریں۔",
+      "problem": "مسئلہ",
+      "approach": "طریقہ کار",
+      "outcome": "نتیجہ",
+      "learning": "سبق",
+      "learningHint": "آپ نے کیا سیکھا؟ (اختیاری)"
+    },
+    "dropzone": {
+      "prompt": "<md></md> / <txt></txt> فائلیں یہاں ڈالیں، یا",
+      "uploadFiles": "فائلیں اپ لوڈ کریں",
+      "savedAs": "<pattern></pattern> کے طور پر محفوظ اور آپ کے کارپس کے ساتھ انڈیکس کر دی گئی۔",
+      "noFiles": "ابھی اس پروجیکٹ کے لیے کوئی فائل اپ لوڈ نہیں کی گئی۔"
+    },
+    "docEditor": {
+      "newNoteTitle": "نیا نوٹ",
+      "backToKnowledge": "علم پر واپس",
+      "deleteAria": "{name} حذف کریں",
+      "confirmDeleteAria": "{name} کو حذف کرنے کی تصدیق کریں — مستقل",
+      "delete": "حذف کریں",
+      "confirmDelete": "حذف کی تصدیق کریں",
+      "confirmDeleteStatus": "اس دستاویز کو مستقل طور پر ہٹانے کے لیے دوبارہ حذف کی تصدیق دبائیں۔",
+      "fileNameLabel": "فائل کا نام",
+      "fileNameHint": ".md، .mdx، یا .txt — اگر آپ ایکسٹینشن چھوڑ دیں تو ڈیفالٹ .md ہوگا۔",
+      "tabSource": "سورس",
+      "tabEdit": "ترمیم",
+      "tabPreview": "پیش منظر",
+      "textareaSourceAria": "دستاویز سورس",
+      "textareaContentAria": "دستاویز مواد (markdown)",
+      "textareaPlaceholder": "# عنوان\n\nmarkdown میں لکھیں — حقائق، کہانیاں، پروجیکٹس، آراء…",
+      "nothingToPreview": "ابھی پیش منظر کے لیے کچھ نہیں۔",
+      "reindexAfterSaving": "محفوظ کرنے کے بعد دوبارہ انڈیکس کریں",
+      "reindexNeedsKey": "دوبارہ انڈیکس کرنے کے لیے Gemini کلید شامل کریں",
+      "createNote": "نوٹ بنائیں",
+      "save": "محفوظ کریں",
+      "binary": {
+        "imageTitle": "یہ ایک تصویر ہے",
+        "binaryTitle": "یہ ایک بائنری دستاویز ہے",
+        "imageBody": "تصاویر Gemini File Search (ملٹی موڈل) کے ذریعے انڈیکس ہوتی ہیں مگر یہاں ان کا پیش منظر یا ترمیم نہیں کی جا سکتی۔",
+        "binaryBody": "یہ فائل Gemini File Search کے ذریعے انڈیکس ہوتی ہے مگر یہاں اس کا متن کے طور پر پیش منظر یا ترمیم نہیں کی جا سکتی۔",
+        "replaceHint": "اسے تبدیل کرنے کے لیے حذف کر کے دوبارہ اپ لوڈ کریں۔"
+      },
+      "toast": {
+        "nameRequired": "نوٹ کو ایک نام دیں (مثلاً notes.md)۔",
+        "saveFailed": "محفوظ نہیں کیا جا سکا۔",
+        "reindexFailed": "محفوظ ہو گیا، مگر دوبارہ انڈیکسنگ ناکام ہوئی — Settings سے دوبارہ کوشش کریں۔",
+        "created": "{name} بنا دیا گیا",
+        "saved": "{name} محفوظ ہو گیا",
+        "reindexedDescription": "آپ کے ٹوئن کی یادداشت میں دوبارہ انڈیکس کیا گیا۔",
+        "reindexHintDescription": "اپنے ٹوئن کی یادداشت اپ ڈیٹ کرنے کے لیے Settings میں دوبارہ انڈیکس کریں۔",
+        "saveNetworkError": "نیٹ ورک خرابی — محفوظ نہیں کیا جا سکا۔",
+        "deleteFailed": "حذف نہیں کیا جا سکا۔",
+        "removed": "{name} ہٹا دیا گیا",
+        "deleteNetworkError": "نیٹ ورک خرابی — حذف نہیں کیا جا سکا۔"
+      }
+    },
+    "reindex": {
+      "indexing": "انڈیکس ہو رہا ہے…",
+      "reindex": "دوبارہ انڈیکس کریں",
+      "indexNow": "ابھی انڈیکس کریں",
+      "rebuildHint": "آپ کے موجودہ کارپس سے انڈیکس دوبارہ بناتا ہے۔",
+      "firstTimeHint": "پہلی بار انڈیکس بناتا ہے۔",
+      "toast": {
+        "indexFailed": "انڈیکس نہیں کیا جا سکا۔",
+        "reindexed": "آپ کا کارپس دوبارہ انڈیکس ہو گیا",
+        "freshIndex": "ایک تازہ انڈیکس بنایا گیا",
+        "itemCount": "{count, plural, one {# شے۔} other {# اشیاء۔}}",
+        "networkError": "نیٹ ورک خرابی — انڈیکس نہیں کیا جا سکا۔"
+      }
+    },
+    "graph": {
+      "canvasAria": "علم کا گراف: {docCount, plural, one {# دستاویز} other {# دستاویزات}}، پروجیکٹس، موضوعات اور ٹیگز پر {nodeCount} منسلک نوڈز۔ پین کرنے کے لیے ایرو کیز، زوم کے لیے پلس اور مائنس استعمال کریں۔",
+      "zoomIn": "زوم اِن",
+      "zoomOut": "زوم آؤٹ",
+      "resetView": "ویو ری سیٹ کریں",
+      "closeDetails": "تفصیلات بند کریں",
+      "detailsAria": "{kind} تفصیلات: {label}",
+      "openDocument": "دستاویز کھولیں",
+      "open": "کھولیں",
+      "linkedTo": "{list} سے منسلک۔",
+      "standalone": "ابھی دوسرے موضوعات یا پروجیکٹس سے منسلک نہیں — ایک خود مختار ذریعہ۔",
+      "kind": {
+        "self": {
+          "label": "آپ",
+          "blurb": "آپ کے ٹوئن کا مرکز — ہر چیز یہیں واپس جڑتی ہے۔"
+        },
+        "document": {
+          "label": "دستاویز",
+          "blurb": "ایک سورس فائل جس سے آپ کا ٹوئن بازیافت کرتا ہے۔"
+        },
+        "topic": {
+          "label": "موضوع",
+          "blurb": "آپ کی دستاویزات میں مشترکہ ایک سیکشن سرخی۔"
+        },
+        "project": {
+          "label": "پروجیکٹ",
+          "blurb": "کوئی چیز جو آپ نے بنائی۔"
+        },
+        "tag": {
+          "label": "ٹیگ",
+          "blurb": "پروجیکٹس میں مشترکہ ایک تھیم۔"
+        }
+      },
+      "legend": {
+        "self": "آپ",
+        "documents": "دستاویزات",
+        "topics": "موضوعات",
+        "projects": "پروجیکٹس",
+        "tags": "ٹیگز"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# دستاویز} other {# دستاویزات}}",
+        "topic": "{count, plural, one {# موضوع} other {# موضوعات}}",
+        "project": "{count, plural, one {# پروجیکٹ} other {# پروجیکٹس}}",
+        "tag": "{count, plural, one {# ٹیگ} other {# ٹیگز}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {دستاویز} other {دستاویزات}}",
+        "topic": "{count, plural, one {موضوع} other {موضوعات}}",
+        "project": "{count, plural, one {پروجیکٹ} other {پروجیکٹس}}",
+        "tag": "{count, plural, one {ٹیگ} other {ٹیگز}}"
+      }
+    },
+    "map": {
+      "closeMap": "نقشہ بند کریں",
+      "close": "بند کریں",
+      "emptyTitle": "آپ کا نقشہ جیسے جیسے آپ یادداشتیں شامل کرتے ہیں بڑھتا ہے",
+      "emptyBody": "ایک دستاویز شامل کریں یا اپنے ٹوئن کا انٹرویو لیں، اور آپ کے بارے میں جو رابطے ہم سیکھیں گے وہ یہاں کھینچ دیے جائیں گے۔"
+    },
+    "projectIcon": {
+      "uploadAria": "ایک پروجیکٹ آئیکن اپ لوڈ کریں",
+      "remove": "ہٹائیں",
+      "hint": "مربع PNG/SVG۔ ابتدائی حروف پر واپس آتا ہے۔",
+      "toast": {
+        "notImage": "براہِ کرم ایک تصویر فائل منتخب کریں۔",
+        "tooLarge": "یہ تصویر بہت بڑی ہے (زیادہ سے زیادہ 8MB)۔",
+        "readFailed": "یہ تصویر پڑھی نہیں جا سکی — کوئی اور آزمائیں۔"
+      }
+    },
+    "interviewAbout": "{name} کے بارے میں انٹرویو",
+    "interviewAboutThis": "اس کے بارے میں انٹرویو"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "رسائی اسکور 100 میں سے {score}",
+    "a11yBadgeTitle": "WCAG AA اسکور {score}/100 (لائٹ/ڈارک میں سے بدترین)",
+    "add": "شامل کریں",
+    "appIconsNote": "ایپ آئیکنز خودکار طور پر آپ کا لوگو استعمال کرتے ہیں۔",
+    "applyAndSave": "لاگو کریں اور محفوظ کریں",
+    "attachScreenshot": "ایک اسکرین شاٹ منسلک کریں",
+    "autoFixToAA": "AA پر خودکار درست کریں",
+    "borderRadius": "بارڈر ریڈیئس",
+    "brandBasics": "برانڈ کی بنیادیات",
+    "brandBasicsDescription": "آپ کا لوگو اور فوٹر کریڈٹ بیج۔ نام اور ٹیگ لائن Identity میں رہتے ہیں۔",
+    "brandLoading": "برانڈ لوڈ ہو رہا ہے…",
+    "brandSaved": "محفوظ ہو گیا ✓",
+    "colorsEditingPrefix": "ترمیم کر رہے ہیں",
+    "colorsEditingSuffix": "موڈ پیلیٹ کی۔ دوسری طرف ترمیم کرنے کے لیے اوپر کے بار سے موڈ سوئچ کریں۔",
+    "copied": "کاپی ہو گیا",
+    "copyCss": "CSS کاپی کریں",
+    "describeTheVibe": "وائب بیان کریں",
+    "failingPairs": "ناکام جوڑے · {count}",
+    "fontCustomCurrent": "موجودہ",
+    "fontCustomOption": "اپنی مرضی — {family}",
+    "fontFallbackNote": "اسٹیکس ایک سسٹم فیملی پر واپس آتے ہیں، لہٰذا پیش منظر ہمیشہ رینڈر ہوتا ہے چاہے کوئی ویب فونٹ مقامی طور پر انسٹال نہ ہو۔",
+    "fontFamily": "فونٹ فیملی",
+    "fontMono": "مونو",
+    "fontMonoPlaceholder": "ایک مونواسپیس منتخب کریں…",
+    "fontPickPlaceholder": "ایک فونٹ منتخب کریں…",
+    "fontSans": "سینز سیرف",
+    "fontSansPlaceholder": "ایک سینز سیرف منتخب کریں…",
+    "fontSerif": "سیرف",
+    "fontSerifPlaceholder": "ایک سیرف منتخب کریں…",
+    "footNote": "WCAG 2.1 · متن 4.5:1 (AA) / 7:1 (AAA)، UI عناصر 3:1 (1.4.11)۔ آرائشی بارڈرز مشورتی ہیں — یہ اسکور کے خلاف شمار نہیں ہوتے۔ نیم شفاف اقدار اپنے پس منظر پر مرکب کی جاتی ہیں۔",
+    "generate": "تخلیق کریں",
+    "generateSubtitle": "ایک وائب بیان کریں، ایک اسکرین شاٹ ڈالیں، یا ایک URL پیسٹ کریں۔",
+    "generateTitle": "ایک تھیم تخلیق کریں",
+    "groupDecorative": "آرائشی",
+    "groupText": "متن",
+    "groupUiElements": "UI عناصر",
+    "keyGateAddOneIn": "ایک شامل کریں یہاں",
+    "keyGatePrefix": "AI تخلیق کے لیے ایک درکار ہے",
+    "keyGateSettingsLink": "Settings → Keys",
+    "keyGateSuffix": "— یا Surprise me استعمال کریں، ایک پری سیٹ چنیں، یا ٹوکنز کو براہِ راست ترمیم کریں۔",
+    "letterSpacing": "حروف کا فاصلہ",
+    "letterSpacingNotePrefix": "پیش منظر کی سطح کے لیے ڈیفالٹ ٹریکنگ۔ فی جزو اوور رائڈ کریں ساتھ",
+    "letterSpacingNoteSuffix": "یوٹیلیٹیز۔",
+    "levelLarge": "بڑا",
+    "levelSubtle": "نازک",
+    "logoStyle": "لوگو اسٹائل",
+    "logoStyleMonogram": "مونوگرام (میرے ابتدائی حروف)",
+    "logoStylePhoto": "میری ذاتی تصویر دوبارہ استعمال کریں",
+    "logoStyleUpload": "ایک لوگو اپ لوڈ کریں",
+    "logoStyleWordmark": "سائٹ کا نام (متن)",
+    "logoUpload": {
+      "errorNotImage": "براہِ کرم ایک تصویر فائل منتخب کریں۔",
+      "errorTooLarge": "یہ تصویر بہت بڑی ہے (زیادہ سے زیادہ 8MB)۔",
+      "errorReadFailed": "یہ تصویر پڑھی نہیں جا سکی — کوئی اور آزمائیں۔",
+      "uploadAriaLabel": "ایک لوگو اپ لوڈ کریں",
+      "description": "شفاف پس منظر والا PNG یا SVG بہترین کام کرتا ہے۔ مقرر ہونے پر، یہ ہیڈر میں آپ کے سائٹ کے نام کی جگہ لے لیتا ہے۔",
+      "remove": "لوگو ہٹائیں"
+    },
+    "modeDark": "ڈارک",
+    "modeDarkLabel": "ڈارک",
+    "modeLight": "لائٹ",
+    "modeLightLabel": "لائٹ",
+    "modeSwitch": {
+      "switchToDark": "ڈارک موڈ پر سوئچ کریں",
+      "switchToLight": "لائٹ موڈ پر سوئچ کریں",
+      "colorMode": "رنگ موڈ",
+      "lightMode": "لائٹ موڈ",
+      "darkMode": "ڈارک موڈ"
+    },
+    "openColorPicker": "{token} کے لیے رنگ پکر کھولیں",
+    "outOf100": "/100",
+    "pasteUrl": "ایک URL پیسٹ کریں",
+    "photoHint": "Identity سے آپ کی ذاتی تصویر استعمال کرتا ہے۔",
+    "photoHintNoAvatar": "Identity سے آپ کی ذاتی تصویر استعمال کرتا ہے — پہلے Identity میں ایک شامل کریں۔",
+    "poweredByLabel": "\"Powered by\" بیج دکھائیں",
+    "presetCurrentTheme": "موجودہ تھیم",
+    "presetCustom": "اپنی مرضی",
+    "presetCustomAaFixed": "اپنی مرضی (AA پر درست شدہ)",
+    "presetFromScreenshot": "اسکرین شاٹ سے",
+    "presetFromUrl": "{host} سے",
+    "presetFromVibe": "وائب: {vibe}",
+    "presets": "پری سیٹس",
+    "previewCards": "کارڈز",
+    "previewDashboard": "ڈیش بورڈ",
+    "previewPalette": "پیلیٹ",
+    "previewSite": "سائٹ",
+    "previewTypography": "ٹائپوگرافی",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "کوئی نہیں",
+    "radiusNote": "واحد ذریعہ — sm/md/lg/xl برآمد پر اخذ ہوتے ہیں۔",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "تھیم بے ترتیب کریں",
+    "randomizeTitle": "بے ترتیب کریں",
+    "removeImage": "تصویر ہٹائیں",
+    "removeUrl": "URL ہٹائیں",
+    "requirementAdvisory": "مشورتی",
+    "save": "محفوظ کریں",
+    "saveBrand": "برانڈ محفوظ کریں",
+    "saving": "محفوظ ہو رہا ہے…",
+    "shadow": "سایہ",
+    "shadowBold": "مضبوط اٹھان، ~2× ڈیفالٹ شفافیت۔",
+    "shadowBrutal": "سخت آفسیٹس، کوئی دھندلاہٹ نہیں — برٹلزم / نیوبرٹلزم کے لیے۔",
+    "shadowDefault": "shadcn ڈیفالٹس — نرم بلندی۔",
+    "shadowNone": "ہموار — کہیں کوئی سایہ نہیں۔",
+    "shadowSoft": "نازک محیطی گہرائی، کم تضاد۔",
+    "subtitleAllPairsAA": "تمام جوڑے AA پر پہنچ گئے۔",
+    "subtitleFailingAA": "{count, plural, one {# جوڑا} other {# جوڑے}} AA میں ناکام۔",
+    "subtitleNoHardFailures": "کوئی سخت ناکامی نہیں۔",
+    "surpriseMe": "مجھے حیران کریں",
+    "tabA11y": "A11y",
+    "tabBrand": "برانڈ",
+    "tabColors": "رنگ",
+    "tabControls": "کنٹرولز",
+    "tabGenerate": "تخلیق",
+    "tabOther": "دیگر",
+    "tabPreview": "پیش منظر",
+    "tabType": "ٹائپ",
+    "themeSuggestionsAriaLabel": "تھیم تجاویز",
+    "themeToggle": {
+      "toggleDarkMode": "ڈارک موڈ تبدیل کریں"
+    },
+    "toastAlreadyAA": "پہلے ہی AA — درست کرنے کو کچھ نہیں۔",
+    "toastAutoFixedToAA": "AA پر خودکار درست ہو گیا۔",
+    "toastChooseImage": "براہِ کرم ایک تصویر فائل منتخب کریں۔",
+    "toastClipboardBlocked": "کلپ بورڈ بلاک — کاپی نہیں کیا جا سکا۔",
+    "toastCopied": "globals.css کلپ بورڈ میں کاپی ہو گیا",
+    "toastFixedToAA": "{count, plural, one {# جوڑا} other {# جوڑے}} AA پر درست ہو گئے",
+    "toastFixedToAADescription": "ہیو + کروما محفوظ رہے۔",
+    "toastGenerateFailed": "تھیم تخلیق نہیں کیا جا سکا — دوبارہ کوشش کریں۔",
+    "toastGenerateNetworkError": "نیٹ ورک خرابی — تخلیق نہیں کیا جا سکا۔",
+    "toastImageReadFailed": "یہ تصویر پڑھی نہیں جا سکی — کوئی اور آزمائیں۔",
+    "toastImageTooLarge": "یہ تصویر بہت بڑی ہے (زیادہ سے زیادہ 8MB)۔",
+    "toastRandomized": "بے ترتیب · {label}",
+    "toastSaveFailed": "تھیم محفوظ نہیں کیا جا سکا۔",
+    "toastSaveNetworkError": "نیٹ ورک خرابی — محفوظ نہیں کیا جا سکا۔",
+    "toastSaved": "app/theme.css میں محفوظ ہو گیا — پوری سائٹ پر دیکھنے کے لیے دوبارہ لوڈ کریں",
+    "toastSurprise": "حیرت · {label}",
+    "toastThemeGenerated": "تھیم تخلیق ہو گیا",
+    "tokenOnToken": "{bg} پر {fg}",
+    "trackingNormal": "نارمل",
+    "trackingTight": "تنگ",
+    "trackingTighter": "زیادہ تنگ",
+    "trackingWide": "چوڑا",
+    "trackingWider": "زیادہ چوڑا",
+    "trackingWidest": "سب سے چوڑا",
+    "typeYourOwnVibePrefix": "یا نیچے اپنی وائب لکھیں۔ · دبائیں",
+    "typeYourOwnVibeSuffix": "شفل کرنے کے لیے",
+    "urlPlaceholder": "ایک URL پیسٹ کریں — مثلاً linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "فرسٹ رن سیٹ اپ"
+    },
+    "nav": {
+      "back": "واپس",
+      "next": "اگلا",
+      "saving": "محفوظ ہو رہا ہے…",
+      "saved": "محفوظ ہو گیا",
+      "finishAndSave": "ختم کریں اور محفوظ کریں"
+    },
+    "preview": {
+      "show": "اپنی سائٹ کا پیش منظر دیکھیں",
+      "hide": "پیش منظر چھپائیں",
+      "liveLabel": "لائیو پیش منظر",
+      "defaultName": "آپ کا نام",
+      "defaultRole": "آپ کا کردار",
+      "defaultHeroSubtitle": "مجھ سے میرے کام، میرے ذوق، یا جو میں بنا رہا ہوں اس کے بارے میں پوچھیں۔",
+      "defaultCtaLabel": "رابطہ کریں",
+      "defaultComposerPlaceholder": "مجھ سے کچھ بھی پوچھیں…",
+      "portfolio": "پورٹ فولیو",
+      "newChat": "نئی گفتگو",
+      "searchChats": "گفتگوئیں تلاش کریں",
+      "projects": "پروجیکٹس",
+      "recent": "حالیہ",
+      "recentChatExample": "آپ نے حال ہی میں کیا بنایا ہے؟",
+      "heroGreeting": "ہیلو، میں {firstName} ہوں۔"
+    },
+    "previewMode": {
+      "light": "لائٹ",
+      "system": "سسٹم",
+      "dark": "ڈارک",
+      "ariaLabel": "{mode} موڈ میں پیش منظر"
+    },
+    "interview": {
+      "defaultName": "آپ کا ٹوئن"
+    },
+    "save": {
+      "configFailed": "کنفگ محفوظ کرنا ناکام ({status})",
+      "themeFailed": "تھیم محفوظ کرنا ناکام ({status})",
+      "genericError": "محفوظ کرتے وقت کچھ غلط ہو گیا۔",
+      "defaultHeroSubtitle": "مجھ سے میرے کام، میرے ذوق، یا جو میں بنا رہا ہوں اس کے بارے میں پوچھیں۔",
+      "defaultComposerPlaceholder": "آپ کیا جاننا چاہیں گے؟"
+    },
+    "steps": {
+      "identity": {
+        "label": "شناخت",
+        "title": "آپ کا ٹوئن کون ہے؟",
+        "blurb": "صرف آپ کا نام اور کردار — آپ کا ٹوئن باقی بھر دیتا ہے۔"
+      },
+      "brand": {
+        "label": "برانڈ",
+        "title": "اسے اپنا بنائیں",
+        "blurb": "ایک لُک منتخب کریں — یہ پورے صفحے پر پیش منظر دکھاتا ہے۔ لنکس اختیاری ہیں۔"
+      },
+      "models": {
+        "label": "ماڈلز",
+        "title": "دماغ منتخب کریں",
+        "blurb": "وہ ماڈل منتخب کریں جس سے آپ کا ٹوئن جواب دیتا ہے۔"
+      },
+      "usage": {
+        "label": "استعمال",
+        "title": "اپنے گارڈ ریلز مقرر کریں",
+        "blurb": "روزانہ کی حدود تاکہ آپ کا AI بجٹ آپ کے قابو میں رہے۔"
+      },
+      "corpus": {
+        "label": "یادداشت",
+        "title": "اسے اپنی کہانی دیں",
+        "blurb": "اپنے ٹوئن کو آپ کا انٹرویو لینے دیں — یا چند چیزیں پیسٹ / اپ لوڈ کریں۔ آپ اسے چھوڑ سکتے ہیں۔"
+      },
+      "review": {
+        "label": "جائزہ",
+        "title": "جائزہ اور لانچ",
+        "blurb": "ہر چیز کی تصدیق کریں، پھر محفوظ کریں اور لائیو ہو جائیں۔"
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "آپ کا نام",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "کردار یا فن",
+        "placeholder": "Applied AI, UX Lead"
+      },
+      "derivedHint": "بس اتنا ہی ہمیں چاہیے — آپ کے ٹوئن کا سلام، سرخی، اور ہیرو کاپی اسی سے بھر جاتے ہیں۔ نیچے کچھ بھی ابھی ٹویک کریں، یا بعد میں ایڈمن، Theme Studio میں، یا اپنے ٹوئن سے <interview>اپنا انٹرویو لینے</interview> دے کر اسے بہتر کریں۔",
+      "voiceSection": {
+        "title": "آواز اور تفصیلات کو باریک بینی سے سیٹ کریں",
+        "description": "سلام، سرخی، بائیو، اور گارڈ ریلز — سب اختیاری۔"
+      },
+      "shortBio": {
+        "label": "مختصر بائیو",
+        "placeholder": "ایک یا دو جملے کہ آپ کون ہیں اور کیا بناتے ہیں۔",
+        "hint": "ایک بنیادی خلاصہ۔ آپ کی پوری کہانی اس کارپس میں رہتی ہے جسے آپ بعد میں سنک کرتے ہیں۔"
+      },
+      "headline": {
+        "label": "ہیڈر سرخی",
+        "placeholder": "Applied AI, UX Lead at Acme"
+      },
+      "subheadline": {
+        "label": "ہیڈر ذیلی لائن",
+        "placeholder": "ایک مختصر ٹیگ لائن (اختیاری)"
+      },
+      "greeting": {
+        "label": "چیٹ سلام",
+        "placeholder": "ہیلو — میں {name} کا ایک AI ورژن ہوں۔ مجھ سے میرے کام، پروجیکٹس، یا پس منظر کے بارے میں پوچھیں۔",
+        "hint": "چیٹ کھلنے پر وزیٹر کو نظر آنے والا پہلا پیغام۔"
+      },
+      "positioning": {
+        "label": "آواز اور پوزیشننگ",
+        "placeholder": "پہلے شخص میں، گرمجوشی اور اختصار سے جواب دیں۔ بازیافت شدہ سیاق و سباق پر مبنی رہیں — کبھی حقائق نہ گھڑیں۔",
+        "hint": "سسٹم پرامپٹ میں شامل کیے گئے آزاد متن کے قواعد — لہجہ، فریمنگ، اور نامعلوم چیزوں کو کیسے سنبھالنا ہے۔"
+      },
+      "guardrails": {
+        "label": "گارڈ ریلز",
+        "placeholder": "صرف وہ حقائق بیان کریں جو بازیافت شدہ CONTEXT سے ثابت ہوں۔\nکبھی آجر، تاریخیں، یا میٹرکس نہ گھڑیں۔\nاگر یقین نہ ہو، تو کہہ دیں اور رابطہ کرانے کی پیشکش کریں۔",
+        "hint": "ہر سطر پر ایک سخت قاعدہ۔ سسٹم پرامپٹ میں سختی سے نافذ۔"
+      },
+      "linksSection": {
+        "title": "آپ کہاں ملیں گے",
+        "description": "آپ کی سائٹ پر دکھائے گئے لنکس — اور آپ کے ٹوئن کے لیے مفید سیاق و سباق۔ سب اختیاری۔"
+      },
+      "email": {
+        "label": "ای میل"
+      },
+      "derived": {
+        "whoNamed": "{first} کا AI ٹوئن",
+        "whoUnnamed": "ایک AI ٹوئن",
+        "greeting": "ہیلو — میں {who} ہوں۔ مجھ سے میرے کام، میں کیسے سوچتا ہوں، یا جو میں بنا رہا ہوں اس کے بارے میں پوچھیں۔",
+        "shortBio": "{role}۔ مجھ سے میرے کام، میں کیسے سوچتا ہوں، اور جو میں بنا رہا ہوں اس کے بارے میں پوچھیں۔",
+        "positioningWithRole": "پہلے شخص میں، گرمجوشی اور اختصار سے جواب دیں، ایک سوچے سمجھے، تجربہ کار {role} کی طرح۔ بازیافت شدہ سیاق و سباق پر مبنی رہیں — کبھی حقائق، عہدے، تاریخیں، یا اعداد نہ گھڑیں۔ پہلے نتیجہ بتائیں، پھر طریقہ۔ اگر معلوم نہ ہو تو کہہ دیں اور رابطہ کرانے کی پیشکش کریں۔",
+        "positioning": "پہلے شخص میں، گرمجوشی اور اختصار سے جواب دیں۔ بازیافت شدہ سیاق و سباق پر مبنی رہیں — کبھی حقائق، عہدے، تاریخیں، یا اعداد نہ گھڑیں۔ پہلے نتیجہ بتائیں، پھر طریقہ۔ اگر معلوم نہ ہو تو کہہ دیں اور رابطہ کرانے کی پیشکش کریں۔"
+      }
+    },
+    "brand": {
+      "themeLabel": "تھیم",
+      "themeDescription": "پانسہ پھینکیں یا ایک ابتدائی پیلیٹ منتخب کریں — پورا صفحہ (رنگ، کونے، سائے، فونٹس) فوراً اپ ڈیٹ ہوتا ہے۔ موجودہ تھیم رکھنے کے لیے اسے بغیر چھوئے چھوڑ دیں۔",
+      "ctaSection": {
+        "title": "کال ٹو ایکشن اور فوٹر",
+        "description": "آپ کا ہیڈر بٹن اور ”powered by“ کریڈٹ — سب اختیاری۔"
+      },
+      "ctaLabel": {
+        "label": "ہیڈر بٹن کا لیبل",
+        "placeholder": "رابطہ کریں"
+      },
+      "ctaHref": {
+        "label": "ہیڈر بٹن کا لنک"
+      },
+      "poweredBy": {
+        "label": "”Powered by Twinfolio“ دکھائیں",
+        "description": "ایک چھوٹا فوٹر کریڈٹ۔ مکمل وائٹ لیبل سائٹ کے لیے اسے بند کر دیں۔"
+      }
+    },
+    "models": {
+      "defaultLabel": "ڈیفالٹ ماڈل",
+      "loadingCatalog": "کیٹلاگ لوڈ ہو رہا ہے…",
+      "catalogFailed": "لائیو کیٹلاگ لوڈ نہیں کیا جا سکا — ایک OpenRouter ماڈل id براہِ راست درج کریں۔",
+      "pickerPlaceholder": "ڈیفالٹ ماڈل منتخب کریں…",
+      "freeNote": "<strong>مفت ماڈلز یہاں بہترین کام کرتے ہیں۔</strong> OpenRouter کے $0 ماڈلز اسی چیٹ API پر چلتے ہیں (شرح محدود — تقریباً 20/منٹ اور 50/دن، ~1,000/دن جب آپ $10 کریڈٹ شامل کر لیتے ہیں)۔ آپ کے ٹوئن کی یادداشت بہرحال Gemini File Search پر چلتی ہے، لہٰذا مفت ماڈل کا بازیافت پر کوئی اثر نہیں۔"
+    },
+    "usage": {
+      "intro": "آپ کا ٹوئن <your>آپ کے</your> AI بجٹ پر چلتا ہے۔ یہ حدود ایک واحد وزیٹر — یا ایک مصروف دن — کو اسے ختم کرنے سے روکتی ہیں۔",
+      "enforce": {
+        "label": "استعمال کی حدود نافذ کریں",
+        "description": "بند ہونے پر، نیچے کی حدود نظرانداز کر دی جاتی ہیں اور چیٹ بلا پیمائش ہوتی ہے۔"
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "فی وزیٹر / دن",
+          "hint": "ایک وزیٹر کو فی دن ملنے والی باریاں۔"
+        },
+        "siteTurns": {
+          "label": "سائٹ باریاں / دن",
+          "hint": "تمام وزیٹرز کی کل باریاں۔"
+        },
+        "siteTokens": {
+          "label": "سائٹ ٹوکنز / دن",
+          "hint": "فی دن کل ٹوکنز کا بجٹ۔"
+        }
+      },
+      "cost": {
+        "title": "ان حدود پر تخمینی لاگت",
+        "freeModel": "مفت ماڈل",
+        "perDay": "/دن",
+        "perVisitorCaption": "فی وزیٹر، ان کی حد پر",
+        "siteWideCaption": "پوری سائٹ کی چھت",
+        "footnote": "<model></model> کا استعمال کرتے ہوئے ~{tokens} ٹوکنز/باری پر ایک کھردرا تخمینہ — اصل لاگت پیغام کی لمبائی کے ساتھ مختلف ہوتی ہے۔"
+      },
+      "limitMessage": {
+        "label": "حد تک پہنچنے کا پیغام",
+        "placeholder": "یہ ڈیمو مالک کے اپنے AI بجٹ پر چلتا ہے، جو آج کے لیے خرچ ہو چکا ہے۔ براہِ کرم کل دوبارہ دیکھیں۔",
+        "hint": "کوئی حد تک پہنچنے پر وزیٹر کو دکھایا جاتا ہے۔"
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "اپنی کلیدیں منسلک کریں",
+        "description": "انٹرویو، چیٹ، اور یادداشت کے لیے درکار — آپ کے ماحول میں محفوظ، دوبارہ کبھی نہیں دکھائی جاتیں۔",
+        "intro": "آپ کا ٹوئن OpenRouter کے ذریعے <talks>بات کرتا ہے</talks> اور Gemini File Search کے ذریعے <remembers>یاد رکھتا ہے</remembers> — ایک منظم، بغیر ڈیٹابیس کا اسٹور۔",
+        "openrouterLabel": "OpenRouter API کلید",
+        "geminiLabel": "Gemini API کلید"
+      },
+      "interview": {
+        "title": "اپنے ٹوئن کو آپ کا انٹرویو لینے دیں",
+        "recommended": "تجویز کردہ",
+        "descriptionVoice": "ایک حقیقی وقت کی آواز چیٹ (یا اس کے بجائے ٹائپ کریں) — یہ آپ کے کام کے بارے میں پوچھتا ہے اور آپ کے جوابات کو بھرپور کارپس اندراجات میں بدل دیتا ہے، یہیں چند منٹوں میں۔",
+        "descriptionText": "یہ آپ کے کام کے بارے میں پوچھتا ہے اور آپ کے جوابات کو بھرپور کارپس اندراجات میں بدل دیتا ہے — سب سے زیادہ سیاق و سباق جو آپ اسے دے سکتے ہیں، چند منٹوں میں۔",
+        "startButton": "انٹرویو شروع کریں",
+        "needKey": "اسے فعال کرنے کے لیے اوپر ایک OpenRouter کلید (متن) یا ایک Gemini کلید (آواز) شامل کریں۔",
+        "textReady": "متن انٹرویو تیار۔ حقیقی وقت کی آواز کے لیے اوپر ایک Gemini کلید شامل کریں۔"
+      },
+      "manual": {
+        "title": "یا خود اسے شامل کریں",
+        "description": "چند سطریں، یا ایک ریزیومے / LinkedIn ایکسپورٹ۔",
+        "storyLabel": "آپ کی کہانی",
+        "storyPlaceholder": "ایک دو سطریں — آپ کون ہیں، کیا کرتے ہیں، چند پروجیکٹس جن پر آپ کو فخر ہے۔",
+        "storeReady": "انڈیکس شدہ — اسٹور تیار",
+        "indexing": "انڈیکس ہو رہا ہے…",
+        "indexButton": "جو میں نے شامل کیا اسے انڈیکس کریں",
+        "indexHint": "آپ کی پیسٹ کردہ کہانی + کوئی بھی اپ لوڈ شدہ فائلیں انڈیکس کرتا ہے۔",
+        "indexNeedKey": "انڈیکس کرنے کے لیے اوپر ایک Gemini کلید شامل کریں۔"
+      },
+      "toast": {
+        "indexFailed": "آپ کی کہانی انڈیکس نہیں کی جا سکی۔",
+        "indexed": "انڈیکس شدہ — آپ کا ٹوئن اب اس پر انحصار کر سکتا ہے",
+        "indexedCount": "اسٹور میں {count, plural, one {# شے} other {# اشیاء}}۔",
+        "indexNetworkError": "نیٹ ورک خرابی — انڈیکس نہیں کیا جا سکا۔"
+      },
+      "upload": {
+        "addFailed": "وہ فائلیں شامل نہیں کی جا سکیں۔",
+        "added": "آپ کے کارپس میں {count, plural, one {# فائل} other {# فائلیں}} شامل ہو گئیں۔",
+        "networkError": "نیٹ ورک خرابی — اپ لوڈ نہیں کیا جا سکا۔",
+        "uploading": "اپ لوڈ ہو رہا ہے…",
+        "dropzone": "ایک ریزیومے یا دستاویز ڈالیں — یا براؤز کرنے کے لیے کلک کریں",
+        "inCorpus": "کارپس میں {count}"
+      }
+    },
+    "review": {
+      "customTheme": "اپنی مرضی کا تھیم",
+      "unchangedTheme": "غیر تبدیل شدہ (موجودہ تھیم)",
+      "sections": {
+        "identity": "شناخت",
+        "look": "لُک",
+        "models": "ماڈلز",
+        "memoryAndKeys": "یادداشت اور کلیدیں"
+      },
+      "rows": {
+        "name": "نام",
+        "role": "کردار",
+        "theme": "تھیم",
+        "poweredBy": "Powered-by کریڈٹ",
+        "default": "ڈیفالٹ",
+        "openrouterKey": "OpenRouter کلید",
+        "geminiKey": "Gemini کلید",
+        "fileSearchStore": "File Search اسٹور",
+        "contentSource": "مواد کا ذریعہ",
+        "indexableFiles": "انڈیکس کے قابل فائلیں"
+      },
+      "values": {
+        "shown": "دکھایا گیا",
+        "hidden": "چھپایا گیا",
+        "notProvisioned": "فراہم نہیں کیا گیا",
+        "localFiles": "مقامی فائلیں",
+        "fileCount": "{count, plural, one {# فائل} other {# فائلیں}}"
+      },
+      "status": {
+        "ready": "تیار",
+        "missing": "غائب"
+      },
+      "reassurance": {
+        "withTheme": "محفوظ کرنا آپ کا کنفگ لکھتا ہے اور منتخب تھیم لاگو کرتا ہے، پھر آپ کو آپ کی لائیو سائٹ پر لے جاتا ہے۔ جب تک آپ محفوظ نہیں کرتے کچھ شائع نہیں ہوتا، اور آپ بعد میں اس سیٹ اپ کو دوبارہ چلا سکتے ہیں یا ایڈمن ایریا سے کچھ بھی ٹویک کر سکتے ہیں۔",
+        "noTheme": "محفوظ کرنا آپ کا کنفگ لکھتا ہے اور آپ کو آپ کی لائیو سائٹ پر لے جاتا ہے۔ جب تک آپ محفوظ نہیں کرتے کچھ شائع نہیں ہوتا، اور آپ بعد میں اس سیٹ اپ کو دوبارہ چلا سکتے ہیں یا ایڈمن ایریا سے کچھ بھی ٹویک کر سکتے ہیں۔"
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "براہِ کرم ایک تصویر فائل منتخب کریں۔",
+      "errorTooLarge": "یہ تصویر بہت بڑی ہے (زیادہ سے زیادہ 8MB)۔",
+      "errorReadFailed": "یہ تصویر پڑھی نہیں جا سکی — کوئی اور آزمائیں۔",
+      "uploadAriaLabel": "ایک اواتار اپ لوڈ کریں",
+      "label": "اواتار",
+      "hint": "ڈریگ اور ڈراپ کریں یا اپ لوڈ کرنے کے لیے کلک کریں۔ تب تک ہم آپ کے ابتدائی حروف استعمال کریں گے۔",
+      "remove": "ہٹائیں"
+    },
+    "stepSwitcher": {
+      "stepCount": "{total} میں سے مرحلہ {current}",
+      "title": "ایک مرحلے پر جائیں",
+      "description": "سیٹ اپ مراحل کے درمیان جائیں۔"
+    },
+    "themePicker": {
+      "surpriseToast": "حیرت — {label}",
+      "surpriseMe": "مجھے حیران کریں",
+      "fullControl": "رنگ، فونٹس، ریڈیئس، اور سایوں کا مکمل کنٹرول چاہتے ہیں؟ سیٹ اپ کے بعد <studioLink>Theme Studio کھولیں</studioLink>۔"
+    },
+    "keyField": {
+      "connected": "منسلک",
+      "disconnect": "منقطع کریں",
+      "removing": "ہٹایا جا رہا ہے…",
+      "replace": "تبدیل کریں",
+      "replacePlaceholder": "متبادل کلید پیسٹ کریں",
+      "showKey": "کلید دکھائیں",
+      "hideKey": "کلید چھپائیں",
+      "cancel": "منسوخ کریں",
+      "test": "ٹیسٹ کریں",
+      "testing": "ٹیسٹ ہو رہا ہے",
+      "save": "محفوظ کریں",
+      "saving": "محفوظ ہو رہا ہے",
+      "valid": "درست",
+      "keySaved": "ایک کلید محفوظ ہے۔",
+      "saved": "{label} محفوظ ہو گئی۔",
+      "removed": "{label} ہٹا دی گئی۔",
+      "validationFailed": "توثیق ناکام۔",
+      "validatorUnreachable": "توثیق کنندہ تک نہیں پہنچا جا سکا۔ دوبارہ کوشش کریں۔",
+      "saveFailed": "محفوظ کرنا ناکام۔",
+      "removeFailed": "کلید ہٹائی نہیں جا سکی۔",
+      "serverUnreachable": "سرور تک نہیں پہنچا جا سکا۔ دوبارہ کوشش کریں۔"
+    }
+  },
+  "interview": {
+    "title": "انٹرویو",
+    "endAndReview": "ختم کریں اور جائزہ لیں",
+    "backToSetup": "سیٹ اپ پر واپس",
+    "closeInterview": "انٹرویو بند کریں",
+    "back": "واپس",
+    "projectLabel": "پروجیکٹ · {name}",
+    "voiceOffReason": "آواز ترتیبات میں بند ہے۔",
+    "voiceNoGeminiReason": "آواز کو فعال کرنے کے لیے ایک Gemini کلید شامل کریں۔",
+    "chooser": {
+      "title": "اپنے ٹوئن کو اپنی کہانی بتائیں",
+      "titleProject": "اپنے ٹوئن کو {name} کے بارے میں بتائیں",
+      "description": "آپ کا ٹوئن آپ کی طرح جواب دیتا ہے، لہٰذا آپ کی کہانی جاننا مددگار ہے۔ چند سوالات سے گزریں اور آپ کے جوابات ایسے نوٹس بن جاتے ہیں جنہیں یہ وزیٹرز کی گفتگو کے وقت یاد کر سکتا ہے۔ اسے بلند آواز سے کریں، یا اپنی رفتار سے ٹائپ کریں۔",
+      "descriptionProject": "{name} کے بارے میں چند فوری سوالات — مسئلہ، آپ نے اسے کیسے بنایا، یہ کیسا رہا۔ آپ کے جوابات ایسے نوٹس بن جاتے ہیں جن پر آپ کا ٹوئن انحصار کر سکتا ہے جب وزیٹرز اس کے بارے میں پوچھیں۔ اسے بول کر بتائیں، یا ٹائپ کریں — جو بھی آسان ہو۔",
+      "voiceTitle": "آواز",
+      "voiceBadge": "سب سے فطری",
+      "voiceDescription": "Gemini Live کے ساتھ ایک حقیقی وقت کی بولی جانے والی گفتگو۔ بس بولیں — یہ پوچھتا اور سنتا ہے۔",
+      "textTitle": "متن",
+      "textDescription": "اپنی رفتار سے اپنے جوابات ٹائپ کریں۔ ہر جگہ کام کرتا ہے — کوئی مائیک درکار نہیں۔",
+      "textNoOpenRouterReason": "ایک حقیقی انٹرویو کے لیے OpenRouter منسلک کریں"
+    },
+    "voice": {
+      "splashTitle": "{name} کے ساتھ اسے بول کر طے کریں",
+      "splashDescription": "بلند آواز سے جواب دیں اور آپ کے الفاظ آپ کے ٹوئن کی یادداشت بن جاتے ہیں — صرف آپ کا مائیک، اور صرف نقل محفوظ رکھی جاتی ہے۔",
+      "start": "آواز کا انٹرویو شروع کریں",
+      "preferToType": "اس کے بجائے ٹائپ کرنا پسند کریں گے؟",
+      "errorTitle": "آواز کا سیشن رک گیا",
+      "errorFallback": "کسی چیز نے کال میں خلل ڈالا۔",
+      "tryAgain": "دوبارہ کوشش کریں",
+      "reviewCaptured": "ہم نے جو کیپچر کیا اس کا جائزہ لیں",
+      "statusConnecting": "جوڑا جا رہا ہے…",
+      "statusPaused": "موقوف — جب تیار ہوں دوبارہ شروع کریں",
+      "statusMuted": "خاموش — دوبارہ شروع کرنے کے لیے مائیک پر تھپتھپائیں",
+      "statusListening": "سن رہا ہے — بس {name} سے بات کریں",
+      "statusEnded": "کال ختم ہوئی",
+      "costSoFar": "اب تک ~{amount}",
+      "transcriptLabel": "انٹرویو کی نقل",
+      "mute": "مائیکروفون خاموش کریں",
+      "unmute": "مائیکروفون کھولیں",
+      "pause": "انٹرویو موقوف کریں",
+      "resume": "انٹرویو دوبارہ شروع کریں"
+    },
+    "text": {
+      "placeholder": "اپنا جواب ٹائپ کریں…"
+    },
+    "review": {
+      "heading": "انٹرویو مکمل",
+      "captured": "گفتگو میں {count} سطریں کیپچر کیں۔",
+      "nothingCaptured": "اس بار کوئی جواب کیپچر نہیں ہوا۔"
+    },
+    "cost": {
+      "heading": "اس پر کیا لاگت آئی",
+      "conversationTitle": "گفتگو (Gemini Live)",
+      "noUsage": "اس سیشن کے لیے کوئی استعمال رپورٹ نہیں ہوا۔",
+      "tokens": "{count, number} ٹوکنز",
+      "textNote": "متن انٹرویو آپ کے OpenRouter چیٹ ماڈل پر چلتا ہے اور OpenRouter اس ماڈل کی فی ٹوکن شرح پر بل کرتا ہے (عام طور پر ایک مختصر گفتگو کے لیے ایک سینٹ کا کسر)۔",
+      "savingTitle": "یادداشت میں محفوظ کرنا",
+      "noteActual": "اصل لاگت، آپ کے محفوظ نوٹس سے۔",
+      "noteNotIndexed": "محفوظ ہو گیا، ابھی یادداشت میں شامل نہیں — کوئی چارج نہیں۔",
+      "noteEstimated": "گفتگو سے تخمینہ — محفوظ ہونے کے بعد عام طور پر کچھ کم۔",
+      "addNotesLabel": "اپنے نوٹس یادداشت میں شامل کریں",
+      "tokensOneTime": "{count, number} ٹوکنز · ایک بار",
+      "storageLabel": "اسٹوریج + ہر مستقبل کا سوال",
+      "disclaimer": "صرف تخمینے · شرحیں آخری بار {date} کو تصدیق شدہ · آڈیو ٹوکنز متن سے زیادہ بل ہوتے ہیں۔",
+      "free": "مفت"
+    },
+    "result": {
+      "indexedTitle": "آپ کے ٹوئن کی یادداشت میں شامل ہو گیا",
+      "savedTitle": "محفوظ ہو گیا",
+      "indexedNote": "آپ کا ٹوئن مستقبل کی گفتگوؤں میں اس پر انحصار کرے گا۔",
+      "downloadDistilled": "تقطیر شدہ نوٹس ڈاؤن لوڈ کریں"
+    },
+    "download": {
+      "transcriptHeading": "انٹرویو کی نقل",
+      "youLabel": "آپ"
+    },
+    "save": {
+      "addThisTo": "اسے یہاں شامل کریں",
+      "projectPrefix": "پروجیکٹ ·",
+      "lockedToProject": "یہ انٹرویو {name} کے بارے میں تھا، لہٰذا یہ اس پروجیکٹ میں محفوظ ہوتا ہے۔",
+      "optionProfile": "میری پروفائل — میرے بارے میں عمومی",
+      "optionProject": "پروجیکٹ · {name}",
+      "optionNew": "+ نیا پروجیکٹ…",
+      "newNamePlaceholder": "پروجیکٹ کا نام (مثلاً Twinfolio)",
+      "suggestedHint": "آپ کے لیے تجویز کردہ — اگر یہ کسی اور چیز کے بارے میں تھا تو اسے بدل دیں۔",
+      "findingHint": "اس کے لیے بہترین جگہ تلاش کی جا رہی ہے…"
+    },
+    "profile": {
+      "heading": "اپنی پروفائل اپ ڈیٹ کریں؟",
+      "description": "یہ انٹرویو ان شناختی تبدیلیوں کی تجویز کرتا ہے۔ محفوظ کرتے وقت لاگو کرنے کے لیے آن چھوڑ دیں۔",
+      "applyAria": "{label} اپ ڈیٹ لاگو کریں"
+    },
+    "actions": {
+      "startAnother": "ایک اور شروع کریں",
+      "downloadTranscript": "نقل ڈاؤن لوڈ کریں",
+      "done": "ہو گیا",
+      "saving": "محفوظ ہو رہا ہے…",
+      "saveToMemory": "یادداشت میں محفوظ کریں",
+      "discard": "رد کریں",
+      "close": "بند کریں"
+    },
+    "toast": {
+      "saveError": "آپ کے ٹوئن کی یادداشت میں محفوظ نہیں کیا جا سکا۔",
+      "saved": "آپ کے ٹوئن کی یادداشت میں محفوظ ہو گیا۔",
+      "savedNoGemini": "محفوظ ہو گیا — ایک Gemini کلید شامل کریں تاکہ آپ کا ٹوئن اسے استعمال کر سکے۔",
+      "networkError": "نیٹ ورک خرابی — محفوظ نہیں کیا جا سکا۔"
+    },
+    "noGeminiNote": "محفوظ کرنا اس گفتگو کو آپ کے ٹوئن کے لیے نوٹس میں بدل دیتا ہے۔ ایک Gemini کلید شامل کریں تاکہ یہ انہیں چیٹ میں بھی یاد کر سکے۔",
+    "languageSelect": {
+      "label": "انٹرویو کی زبان",
+      "placeholder": "English"
+    },
+    "disabled": {
+      "heading": "انٹرویو بند ہے",
+      "description": "اپنے ٹوئن کو آپ کا انٹرویو لینے دینے کے لیے اپنے کنفگ میں (<code>interview.enabled</code>) اسے فعال کریں۔",
+      "backToSite": "سائٹ پر واپس"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "استعمال",
+      "intro": "یہ چیٹ مالک کے اپنے AI بجٹ پر چلتی ہے۔ اسے سب کے لیے مفت اور تیز رکھنے کے لیے، کچھ نرم روزانہ کی حدود ہیں — یہاں ہے کہ یہ کیسے کام کرتی ہیں اور آپ نے اس آلے پر کتنا استعمال کیا ہے۔"
+    },
+    "midnight": "آدھی رات",
+    "usedOfCap": "{cap} میں سے {used}",
+    "tabs": {
+      "personal": "ذاتی",
+      "siteWide": "پوری سائٹ"
+    },
+    "badge": {
+      "reached": "حد تک پہنچ گئے",
+      "approaching": "حد کے قریب"
+    },
+    "personal": {
+      "activityTitle": "آپ کی سرگرمی",
+      "activityScopeVisitor": "· یہ وزیٹر",
+      "activityScopeDevice": "· یہ آلہ",
+      "activityInfoLive": "آج کا آپ کا حقیقی سرور سائیڈ شمار، جیسا کہ چیٹ روٹ نافذ کرتا ہے۔ اگر لائیو شمار دستیاب نہ ہو تو اس براؤزر کی مقامی گنتی پر واپس آتا ہے۔",
+      "activityInfoLocal": "اس براؤزر میں محفوظ گفتگوؤں سے شمار۔ دیگر آلات اور انکوگنیٹو ونڈوز کا اپنا شمار ہوتا ہے۔",
+      "messagesTodayLabel": "آج کے پیغامات",
+      "resetsAtLocal": "{time} پر، آپ کے مقامی وقت کے مطابق ری سیٹ ہوتا ہے۔",
+      "resetsAtMidnightLocal": "آدھی رات کو، آپ کے مقامی وقت کے مطابق ری سیٹ ہوتا ہے۔",
+      "limitsOff": "اس سائٹ کے لیے حدود فی الحال بند ہیں۔",
+      "notMetered": "<strong>آپ کی پیمائش نہیں کی جا رہی۔</strong> مالک اور قابلِ اعتماد IP کی درخواستیں بجٹ کے خلاف شمار نہیں ہوتیں — اور مقامی ڈیولپمنٹ میں ہر کسی کو مالک سمجھا جاتا ہے، لہٰذا یہ صفر پر رہتا ہے۔ ایک <code>ADMIN_TOKEN</code> مقرر کر کے تعینات کریں اور حقیقی وزیٹرز یہاں شمار ہوں گے۔",
+      "conversations": "گفتگوئیں",
+      "totalMessages": "کل پیغامات",
+      "localStorageNote": "گفتگوئیں صرف اس براؤزر (localStorage) میں محفوظ ہوتی ہیں — آپ کا پیچھا کرنے کے لیے کسی سرور پر کچھ نہیں بھیجا جاتا، اور اپنی سائٹ کا ڈیٹا صاف کرنے سے یہ اعداد ری سیٹ ہو جاتے ہیں۔"
+    },
+    "callout": {
+      "reachedTitle": "پوری سائٹ کی حد تک پہنچ گئے",
+      "consumedTitle": "آج کے پوری سائٹ کے بجٹ کا {pct}% استعمال ہو گیا",
+      "body": "ہر وزیٹر میں مشترکہ غلط استعمال مخالف چھتیں۔ جب کوئی روزانہ کی حد ٹرپ ہوتی ہے، تو چیٹ <everyone>ہر کسی</everyone> کے لیے آف لائن ہو جاتی ہے جب تک رواں 24 گھنٹے کی ونڈو اس سے آگے نہ سرکے{resetSuffix} — آپ کا ذاتی کوٹہ پوری سائٹ والے کو نظرانداز نہیں کرتا۔",
+      "resetSuffix": " ({time} پر ری سیٹ ہوتا ہے)"
+    },
+    "site": {
+      "title": "آج پوری سائٹ",
+      "titleInfo": "ایک رواں 24 گھنٹے کی ونڈو پر ہر وزیٹر میں مشترکہ، بمقابلہ مالک کے روزانہ بجٹ کے۔ چیٹ روٹ میں سرور سائیڈ نافذ۔",
+      "messagesLabel": "پیغامات",
+      "messagesTooltip": "آج پوری سائٹ پر کل چیٹ پیغامات، بمقابلہ حد کے۔",
+      "messagesPerDayLabel": "پیغامات / دن",
+      "messagesPerDayTooltip": "پوری سائٹ پر کل چیٹ پیغامات، بمقابلہ حد کے۔",
+      "tokensLabel": "ٹوکنز",
+      "tokensTooltip": "حقیقی لاگت کی چھت — آج تمام وزیٹرز پر خرچ ہونے والے ٹوکنز، بمقابلہ مالک کے روزانہ بجٹ کے۔",
+      "tokensPerDayLabel": "ٹوکنز / دن",
+      "tokensPerDayTooltip": "حقیقی لاگت کی چھت — تمام وزیٹرز پر مالک کا روزانہ ٹوکن بجٹ۔",
+      "resetsAt": "{time} پر ری سیٹ ہوتا ہے۔",
+      "notMeteredNote": "اس وقت آپ کی اپنی درخواستوں کی پیمائش نہیں ہو رہی (مالک / مقامی ڈیولپمنٹ)، لہٰذا حقیقی وزیٹرز آنے تک یہ صفر دکھا سکتے ہیں۔ ",
+      "perInstanceNote": "پروڈکشن میں یہ شمار فی سرور انسٹینس ٹریک ہوتے ہیں، لہٰذا تمام انسٹینسز کا حقیقی مجموعہ زیادہ ہو سکتا ہے — مالک کو اپنے ڈیش بورڈ پر درست خرچ نظر آتا ہے۔ ",
+      "noHistoryNote": "ایک رواں 30 دن کی تاریخ کے لیے ایک مستقل اسٹور درکار ہوگا، جو اس تعیناتی پر فعال نہیں ہے — لہٰذا ہم چارٹ کے بجائے لائیو مجموعے دکھاتے ہیں۔",
+      "limitingDisabled": "اس سائٹ کے لیے استعمال کی حدبندی فی الحال غیر فعال ہے۔",
+      "budgetNote": "یہ چیٹ مالک کے اپنے AI بجٹ پر چلتی ہے۔ اوپر کی حدود اسے سب کے لیے مفت اور تیز رکھتی ہیں — جب کوئی حد ٹرپ ہوتی ہے، تو چیٹ ہر کسی کے لیے رک جاتی ہے جب تک ونڈو ری سیٹ نہ ہو، اور وزیٹرز دیکھتے ہیں: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {cap} میں سے {used}",
+      "ofCap": "{cap} میں سے",
+      "messagesLeft": "آج <value>{count}</value> {count, plural, one {پیغام} other {پیغامات}} باقی",
+      "noCap": "کوئی روزانہ کی حد مقرر نہیں"
+    }
+  },
+  "models": {
+    "free": "مفت",
+    "searchPlaceholder": "ماڈلز تلاش کریں…",
+    "searchLabel": "ماڈلز تلاش کریں",
+    "noMatches": "”{query}“ سے کوئی ماڈل میل نہیں کھاتا۔",
+    "supportsTools": "ٹولز کی حمایت کرتا ہے",
+    "drawerTitle": "ایک ماڈل منتخب کریں",
+    "drawerDescription": "ایک AI ماڈل تلاش اور منتخب کریں۔",
+    "triggerPlaceholder": "ایک ماڈل منتخب کریں…"
+  }
+}

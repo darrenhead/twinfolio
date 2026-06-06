@@ -1,0 +1,1600 @@
+{
+  "common": {
+    "save": "Salvează",
+    "cancel": "Anulează",
+    "delete": "Șterge",
+    "edit": "Editează",
+    "open": "Deschide",
+    "close": "Închide",
+    "rename": "Redenumește",
+    "add": "Adaugă",
+    "back": "Înapoi",
+    "loading": "Se încarcă…",
+    "saving": "Se salvează…",
+    "saved": "Salvat",
+    "retry": "Încearcă din nou",
+    "confirm": "Confirmă",
+    "done": "Gata"
+  },
+  "languagePicker": {
+    "trigger": "Limbă",
+    "title": "Alege o limbă",
+    "description": "Setează limba interfeței. Conținutul portofoliului tău rămâne așa cum a fost scris.",
+    "current": "Limba curentă",
+    "searchPlaceholder": "Caută limbi…",
+    "noResults": "Nicio limbă nu corespunde căutării."
+  },
+  "chat": {
+    "composer": {
+      "add": "Adaugă",
+      "voiceInput": "Intrare vocală",
+      "stopListening": "Oprește ascultarea",
+      "stopGenerating": "Oprește generarea",
+      "sendMessage": "Trimite mesajul",
+      "ask": "Întreabă",
+      "message": "Mesaj",
+      "placeholder": "Întreabă-mă orice…"
+    },
+    "disclaimer": "Răspunsurile sunt generate de AI și pot fi inexacte — verifică orice este important. Conversând, ești de acord cu <terms>Termenii</terms> și <privacy>Confidențialitatea</privacy>.",
+    "project": "Proiect",
+    "genericError": "Ceva nu a mers bine. Te rugăm să încerci din nou.",
+    "limit": {
+      "withReset": "{error} Se resetează în {reset}."
+    },
+    "resetTime": {
+      "lessThanAnHour": "mai puțin de o oră",
+      "oneHour": "1 oră",
+      "hours": "{hours} ore",
+      "oneDay": "1 zi",
+      "days": "{days} zile"
+    },
+    "copy": {
+      "copy": "Copiază",
+      "copied": "Copiat"
+    },
+    "citations": {
+      "viewSources": "Vezi {count, plural, =0 {0 surse} one {# sursă} few {# surse} other {# de surse}}",
+      "sourceCount": "{count, plural, =0 {0 surse} one {# sursă} few {# surse} other {# de surse}}",
+      "sourceLabel": "Sursa {n}: {name}",
+      "untitledShort": "fără titlu",
+      "untitledSource": "Sursă fără titlu",
+      "panelDescription": "Pasajele pe care s-a bazat acest răspuns, cu cât de mult s-a potrivit fiecare.",
+      "match": "{percent}% potrivire"
+    },
+    "scrollToLatest": "Derulează la cel mai recent mesaj",
+    "thinking": {
+      "readingNotes": "Îmi citesc notițele…",
+      "searchingCorpus": "Caut în corpus…",
+      "pullingContext": "Extrag contextul relevant…",
+      "composingAnswer": "Compun un răspuns…",
+      "thinking": "Gândesc…"
+    },
+    "hero": {
+      "greeting": "Salut, sunt {name}."
+    },
+    "prompts": {
+      "problem": "Ce problemă a rezolvat asta?",
+      "approach": "Cum ai construit-o?",
+      "outcome": "Care a fost rezultatul?",
+      "techStack": "Care este stiva tehnologică?",
+      "learning": "Ce ai învățat?"
+    },
+    "allProjects": "Toate proiectele",
+    "newChatIn": "Conversație nouă în {name}…"
+  },
+  "nav": {
+    "projects": "Proiecte",
+    "newChat": "Conversație nouă",
+    "searchChats": "Caută conversații",
+    "searchConversations": "Caută conversații",
+    "searchPlaceholder": "Caută în conversațiile tale…",
+    "searchEmptyNoChats": "Nicio conversație încă. Începe o conversație și va apărea aici.",
+    "searchEmptyNoMatches": "Nicio potrivire.",
+    "poweredBy": "Susținut de <strong>{name}</strong>",
+    "poweredByAria": "Susținut de {name} — deschide proiectul",
+    "legal": "Aspecte legale",
+    "privacy": "Confidențialitate",
+    "terms": "Termeni",
+    "noConversations": "Nicio conversație încă.",
+    "recent": "Recente",
+    "conversationDeleted": "Conversație ștearsă",
+    "conversationTitle": "Titlul conversației",
+    "chatActions": "Acțiuni conversație",
+    "rename": "Redenumește",
+    "delete": "Șterge",
+    "toggleTheme": "Comută tema",
+    "brandMark": {
+      "openSidebar": "Deschide bara laterală",
+      "home": "Acasă",
+      "portfolio": "Portofoliu"
+    },
+    "themeToggle": {
+      "toggleTheme": "Comută tema",
+      "darkMode": "Mod întunecat",
+      "lightMode": "Mod luminos"
+    },
+    "openSidebar": "Deschide bara laterală",
+    "closeSidebar": "Închide bara laterală",
+    "getInTouch": "Contactează-mă"
+  },
+  "adminNav": {
+    "dashboard": "Panou de control",
+    "identity": "Identitate",
+    "knowledge": "Cunoștințe",
+    "appearance": "Aspect",
+    "settings": "Setări",
+    "deploy": "Publicare",
+    "onboarding": "Configurare inițială",
+    "branding": "Brand",
+    "theme": "Temă",
+    "models": "Modele",
+    "usage": "Utilizare",
+    "newNote": "Notiță nouă",
+    "breadcrumb": "Bară de navigare",
+    "new": "Nou",
+    "createProjectError": "Nu s-a putut crea un proiect — încearcă fila Cunoștințe.",
+    "startInterview": "Începe un interviu",
+    "uploadFiles": "Încarcă fișiere",
+    "importFromUrl": "Importă dintr-un URL",
+    "writeNote": "Scrie o notiță",
+    "addProject": "Adaugă un proiect",
+    "importWebPageHint": "Importă o pagină web ca notiță.",
+    "urlPlaceholder": "https://example.com/articol",
+    "back": "Înapoi",
+    "fetchAndSave": "Preia și salvează",
+    "drawerDescription": "Acțiuni rapide pentru a-ți dezvolta geamănul",
+    "savingTo": "Se salvează în",
+    "backToSite": "Înapoi la site",
+    "adminDashboardAria": "Panou de administrare",
+    "studioBrand": "Studio",
+    "adminBrand": "Admin",
+    "openSidebar": "Deschide bara laterală"
+  },
+  "adminChrome": {
+    "ownerMenu": "Meniul proprietarului",
+    "owner": "Proprietar",
+    "savingTo": "Se salvează în {storeLabel}",
+    "viewSite": "Vezi site-ul",
+    "lightMode": "Mod luminos",
+    "darkMode": "Mod întunecat",
+    "lockStudio": "Blochează Studio",
+    "incorrectPassword": "Parolă incorectă.",
+    "serverUnreachable": "Nu s-a putut contacta serverul. Încearcă din nou.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "Introdu parola de administrator pentru a continua.",
+    "noPasswordSet": "Această publicare nu are setată o parolă de administrator.",
+    "passwordPlaceholder": "Parolă de administrator",
+    "hidePassword": "Ascunde parola",
+    "showPassword": "Afișează parola",
+    "checking": "Se verifică…",
+    "unlockStudio": "Deblochează Studio",
+    "setupSetPrefix": "Setează",
+    "setupMiddle": "la o valoare aleatorie lungă în mediul gazdei tale, apoi reîncarcă și autentifică-te cu ea. Acel secret",
+    "setupIs": "este",
+    "setupSuffix": "parola — nu este nevoie de bază de date.",
+    "backToSite": "← Înapoi la site",
+    "usage": "Utilizare",
+    "welcomeGate": {
+      "title": "Configurarea inițială este blocată",
+      "backToSite": "← Înapoi la site"
+    },
+    "setupTokenPlaceholder": "un șir aleatoriu lung"
+  },
+  "home": {
+    "defaultHeroSubtitle": "Întreabă-mă despre munca mea, despre gusturile mele sau despre ce construiesc."
+  },
+  "projects": {
+    "heading": "Proiecte",
+    "intro": "Lucruri pe care le-am construit și lansat. Deschide oricare pentru a conversa despre el — întreabă despre problemă, despre abordare sau despre tehnologie.",
+    "sectionLabel": "Proiecte",
+    "listLabel": "Lista de proiecte",
+    "tagsLabel": "Etichete",
+    "chat": "Conversație",
+    "chatAbout": "Conversează despre {name}",
+    "emptyState": {
+      "before": "Niciun proiect încă. Adaugă câteva în",
+      "after": "sau prin /admin."
+    },
+    "navLabel": "Proiect",
+    "tabs": {
+      "chats": "Conversații",
+      "sources": "Surse"
+    },
+    "noSources": "Nicio sursă încă.",
+    "noChats": "Nicio conversație încă — întreabă ceva mai sus pentru a începe una.",
+    "close": "Închide",
+    "open": "Deschide",
+    "liveSiteTitle": "{name} — site live",
+    "embedBlocked": "Unele site-uri blochează încorporarea — dacă previzualizarea este goală, <link>deschide-l direct</link>.",
+    "techStackLabel": "Stivă tehnologică",
+    "fileNotPreviewable": "<file></file> stă la baza conversației acestui proiect, dar nu poate fi previzualizat aici.",
+    "caseStudy": {
+      "problem": "Problemă",
+      "approach": "Abordare",
+      "outcome": "Rezultat",
+      "learning": "Ce am învățat"
+    },
+    "time": {
+      "justNow": "chiar acum",
+      "minutesAgo": "acum {count} min",
+      "hoursAgo": "acum {count} h",
+      "daysAgo": "acum {count} z"
+    },
+    "statusLive": "Live",
+    "statusWip": "În curs",
+    "statusArchived": "Arhivat",
+    "heroVisitSite": "Vizitează site-ul",
+    "heroCode": "Cod",
+    "heroBuiltWith": "Construit cu"
+  },
+  "contact": {
+    "heading": "Contactează-mă",
+    "description": "Cea mai rapidă cale de a-l contacta pe {name} este mai jos. Sau pur și simplu întreabă în conversație — cunoaște munca și te poate îndruma în direcția potrivită.",
+    "nameFallback": "mine",
+    "channels": {
+      "email": "E-mail",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "Niciun canal de contact nu este configurat încă. Adaugă-le sub",
+      "after": "în twinfolio.json sau prin /admin."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "Ultima actualizare: {updated}",
+    "privacy": {
+      "title": "Confidențialitate",
+      "intro": "Această Politică de Confidențialitate explică modul în care acest site („site-ul”, „noi”) gestionează informațiile atunci când folosești conversația și îl navighezi. Acesta este portofoliul AI personal al lui {owner}.",
+      "shortVersion": {
+        "heading": "Pe scurt",
+        "body": "Acest site este intenționat minimalist: nu are <strong>nicio bază de date</strong>, niciun sistem de conturi și nu te urmărește pe web. Conversațiile tale rămân în propriul tău browser. Singurul lucru care părăsește dispozitivul tău este textul pe care îl trimiți în conversație, care este procesat de furnizori AI terți pentru a genera un răspuns."
+      },
+      "onDevice": {
+        "heading": "Ce rămâne pe dispozitivul tău",
+        "conversations": "<strong>Conversații.</strong> Istoricul conversațiilor tale este stocat doar în <strong>localStorage</strong>-ul browserului tău. Nu este niciodată trimis către serverele noastre sau stocat pe acestea. Ștergerea datelor site-ului îl elimină.",
+        "preferences": "<strong>Preferințe.</strong> Tema luminoasă/întunecată și starea barei laterale sunt stocate local ca setări funcționale."
+      },
+      "onServer": {
+        "heading": "Ce procesăm pe server",
+        "fairUse": "<strong>Limite de utilizare echitabilă.</strong> Pentru a menține conversația disponibilă tuturor în limita bugetului proprietarului, numărăm cererile față de plafoane zilnice. Aceasta folosește un identificator aleatoriu de vizitator (un cookie <code>tw_v</code>) și contoare temporare, în memorie. Identificatorul nu este legat de numele tău și nu este folosit pentru publicitate sau urmărire între site-uri.",
+        "aiProviders": "<strong>Mesajele tale → furnizori AI.</strong> Când trimiți un mesaj, textul său este transmis către servicii AI terțe pentru a genera un răspuns: <openrouter>OpenRouter</openrouter> (rutarea modelelor) și, pentru regăsire în materialul proprietarului, <gemini>Google Gemini</gemini>. Acești furnizori procesează datele tale conform propriilor termeni. Te rugăm să nu împărtășești informații personale sensibile în conversație."
+      },
+      "dontDo": {
+        "heading": "Ce nu facem",
+        "noAccounts": "Niciun cont, parolă sau profil pentru vizitatori.",
+        "noAdvertising": "Nicio publicitate, rețele de reclame sau urmărire între site-uri.",
+        "noSelling": "Nicio vânzare de informații personale."
+      },
+      "hosting": {
+        "heading": "Găzduire și jurnale",
+        "body": "Site-ul este de obicei găzduit pe o platformă serverless (de exemplu, Vercel), care poate păstra jurnale standard, temporare, ale cererilor (cum ar fi adresa IP și user agent-ul) pentru securitate și fiabilitate. Dacă găzduiești singur sau adaugi analitică, actualizează această secțiune pentru a reflecta acest lucru."
+      },
+      "choices": {
+        "heading": "Opțiunile tale",
+        "clearData": "Șterge datele site-ului din browserul tău pentru a elimina toate conversațiile și preferințele stocate local.",
+        "noPersonalDetails": "Folosește conversația fără a introduce date personale — funcționează bine cu întrebări generale.",
+        "contactLabel": "Întrebări sau cereri? Contactează"
+      },
+      "children": {
+        "heading": "Copii",
+        "body": "Acest site nu este destinat copiilor sub 13 ani (sau vârsta minimă din țara ta) și nu colectează cu bună știință informațiile lor."
+      },
+      "changes": {
+        "heading": "Modificări",
+        "body": "Putem actualiza această politică; modificările semnificative vor fi reflectate prin data „ultima actualizare” de mai sus."
+      }
+    },
+    "terms": {
+      "title": "Termeni de utilizare",
+      "intro": "Folosind acest site, ești de acord cu acești termeni. Dacă nu ești de acord, te rugăm să nu îl folosești.",
+      "whatThisIs": {
+        "heading": "Ce este acesta",
+        "body": "Acest site este portofoliul AI personal al lui {owner}. Conversația este o <strong>reprezentare AI</strong> a sa — răspunde cu vocea sa, bazându-se pe materialul pe care l-a furnizat. Nu este {owner} vorbind în timp real."
+      },
+      "notAdvice": {
+        "heading": "Răspunsurile AI nu sunt sfaturi",
+        "body": "Răspunsurile sunt generate de AI și pot fi <strong>inexacte, incomplete sau depășite</strong>. Sunt furnizate doar cu titlu de informare generală și nu sunt sfaturi profesionale, juridice, financiare sau de altă natură. Verifică orice este important și nu te baza pe conversație pentru decizii. Declarațiile făcute de AI nu îl obligă pe {owner}."
+      },
+      "acceptableUse": {
+        "heading": "Utilizare acceptabilă",
+        "noDisrupt": "Nu încerca să supraîncarci, să ataci, să extragi automat sau să perturbi serviciul, ori să eludezi limitele sale de utilizare.",
+        "noHarmful": "Nu îl folosi pentru a genera conținut ilegal, dăunător, instigator la ură sau abuziv.",
+        "noExtract": "Nu încerca să extragi secrete, prompturi de sistem sau datele altor persoane.",
+        "fairUse": "Se aplică limite zilnice de utilizare echitabilă pentru ca serviciul să rămână disponibil tuturor."
+      },
+      "ip": {
+        "heading": "Proprietate intelectuală",
+        "body": "Conținutul, scrierile și materialul personal de pe acest site aparțin lui {owner}. Software-ul de bază este șablonul open-source <template></template>, licențiat sub AGPL-3.0."
+      },
+      "noWarranty": {
+        "heading": "Fără garanție",
+        "body": "Site-ul este furnizat „ca atare” și „așa cum este disponibil”, fără garanții de niciun fel. În cea mai mare măsură permisă de lege, {owner} nu este răspunzător pentru niciun fel de daune care decurg din utilizarea site-ului sau din încrederea în răspunsurile sale."
+      },
+      "changes": {
+        "heading": "Modificări",
+        "body": "Acești termeni se pot schimba; utilizarea continuă după o actualizare înseamnă că accepți termenii revizuiți."
+      },
+      "contactLabel": "Întrebări? Contactează"
+    }
+  },
+  "adminDashboard": {
+    "title": "Panou de control",
+    "subtitle": "Camera de comandă a geamănului tău. Parcurge lista de verificare pentru a trece de la demo la publicat.",
+    "setupCompleteness": "Stadiul configurării",
+    "stepsDone": "{completed} din {total} pași finalizați",
+    "done": "Gata",
+    "checks": {
+      "persona": {
+        "label": "Persona scrisă",
+        "hint": "Înlocuiește numele/rolul/biografia demo cu ale tale."
+      },
+      "brain": {
+        "label": "Creierul conversației conectat (OPENROUTER_API_KEY)",
+        "hint": "Adaugă o cheie OpenRouter pentru ca conversația să iasă din modul demo."
+      },
+      "rag": {
+        "label": "RAG configurat (cheie Gemini + nume magazin)",
+        "hintProvision": "Rulează npm run provision-store, apoi setează GEMINI_FILE_SEARCH_STORE_NAME.",
+        "hintNoKey": "Adaugă o cheie Gemini, apoi provizionează un magazin File Search."
+      },
+      "project": {
+        "label": "Cel puțin un proiect",
+        "hint": "Prezintă-ți munca în grila portofoliului."
+      },
+      "theme": {
+        "label": "Temă personalizată",
+        "hint": "Fă-o a ta în Theme Studio."
+      },
+      "content": {
+        "label": "Cunoștințele au conținut",
+        "hint": "Adaugă fișiere markdown/pdf/txt în {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "Dezvoltă memoria geamănului tău",
+      "description": "Cu cât geamănul tău știe mai multe despre tine și munca ta, cu atât vorbește mai bine în numele tău. Adaugă context oricând — discută-l într-un interviu sau adaugă notițe și fișiere.",
+      "startInterview": "Începe un interviu",
+      "addContext": "Adaugă context"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "Asistent la prima rulare",
+        "body": "O parcurgere ghidată și reluabilă a fiecărui pas de mai sus."
+      },
+      "identity": {
+        "title": "Editează-ți identitatea",
+        "body": "Nume, rol, biografie, poziționare și reguli de protecție."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "Culori, rotunjire, fonturi și umbre — previzualizare live."
+      },
+      "deploy": {
+        "title": "Publicare",
+        "body": "Lista de verificare preliminară și pașii de publicare pe Vercel."
+      }
+    },
+    "adminLocked": "Administrare blocată.",
+    "loadFailed": "Încărcare eșuată",
+    "loadFailedStatus": "Încărcare eșuată ({status})",
+    "saveFailed": "Salvare eșuată",
+    "saveFailedStatus": "Salvare eșuată ({status})",
+    "loadingConfig": "Se încarcă configurația…",
+    "saveBar": {
+      "saving": "Se salvează…",
+      "saved": "Salvat ✓",
+      "retry": "Reîncearcă",
+      "save": "Salvează",
+      "savedNote": "Salvat — site-ul tău reflectă acum modificarea.",
+      "persistNote": "Modificările se salvează în magazinul tău de configurare."
+    }
+  },
+  "adminIdentity": {
+    "title": "Identitate",
+    "description": "Cine este geamănul tău și cum vorbește — asta modelează promptul de sistem. (Proiectele tale se află sub Cunoștințe.)",
+    "persona": {
+      "title": "Persona",
+      "description": "Nume, rol, fotografie și voce.",
+      "nameLabel": "Nume",
+      "namePlaceholder": "Numele tău",
+      "roleLabel": "Rol",
+      "rolePlaceholder": "Inginer de produs",
+      "shortBioLabel": "Biografie scurtă",
+      "shortBioHint": "Una sau două propoziții. Afișată în secțiunea principală.",
+      "positioningLabel": "Poziționare",
+      "positioningHint": "Reguli de ton injectate în promptul de sistem.",
+      "greetingLabel": "Salut",
+      "greetingHint": "Primul mesaj afișat în conversație."
+    },
+    "guardrails": {
+      "title": "Reguli de protecție",
+      "description": "Reguli stricte pe care geamănul trebuie să le respecte. Una pe linie.",
+      "remove": "Elimină regula de protecție",
+      "add": "Adaugă regulă de protecție"
+    },
+    "site": {
+      "title": "Site",
+      "description": "Nume, descriere și linkuri sociale.",
+      "nameLabel": "Numele site-ului",
+      "taglineLabel": "Slogan",
+      "descriptionLabel": "Descriere",
+      "descriptionHint": "Folosită pentru SEO și previzualizările linkurilor.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "E-mail"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "Catalog indisponibil",
+    "loadingCatalog": "Se încarcă catalogul…",
+    "models": {
+      "title": "Modele",
+      "description": "Creierul pe care rulează geamănul tău. Alege din catalogul live OpenRouter."
+    },
+    "defaultModel": {
+      "label": "Model implicit",
+      "placeholder": "Selectează modelul implicit…",
+      "freeHeadline": "Modelele gratuite funcționează excelent aici.",
+      "freeBody": "Modelele de 0 $ ale OpenRouter rulează prin același API de conversație (cu limită de rată). Regăsirea rulează oricum pe Gemini File Search, deci un model gratuit nu afectează memoria geamănului tău."
+    },
+    "interviewModel": {
+      "label": "Model pentru interviu",
+      "placeholder": "Moștenește modelul implicit",
+      "placeholderRaw": "furnizor/id-model (gol = moștenește implicitul)",
+      "helpBefore": "Creierul pentru interviul text. Alege un model cu insigna",
+      "toolsBadge": "unelte",
+      "helpAfter": "ca să poată citi linkurile pe care le împărtășești. Gol moștenește Implicitul.",
+      "reset": "Resetează la Implicit"
+    },
+    "fallbacks": {
+      "title": "Alternative și rutare",
+      "description": "Ce se întâmplă când modelul tău implicit are limită de rată sau este indisponibil.",
+      "allowLabel": "Permite alternativele",
+      "allowDescription": "Lasă cererile să treacă la lanțul de mai jos când modelul implicit nu poate răspunde.",
+      "freeBannerBefore": "Implicitul tău este un model",
+      "freeBannerFreeWord": "gratuit",
+      "freeBannerMid": ", deci alternativele sunt restricționate la modele gratuite — adaugă reziliență cu",
+      "freeBannerNoRisk": "risc zero de facturare",
+      "freeBannerAfter": ", fie că comutatorul de mai sus este pornit sau nu. Orice model cu plată de mai jos este omis.",
+      "paidBanner": "Alternativele pot costa bani — dacă implicitul tău are limită de rată sau este indisponibil, cererile trec la modelele de mai jos (cu plată, cu excepția cazului în care acel furnizor este acoperit de cheia ta OpenRouter BYOK).",
+      "offBanner": "Dezactivat (recomandat): se folosește doar modelul tău implicit; dacă este indisponibil, tura eșuează elegant în loc să factureze o alternativă cu plată.",
+      "listLabel": "Modele alternative — încercate în ordine",
+      "suggested": "Sugerat",
+      "emptyBefore": "Nicio alternativă — implicitul tău este folosit singur. Adaugă una sau folosește",
+      "emptyAfter": ".",
+      "fallbackModelN": "Model alternativ {n}",
+      "pickPlaceholder": "Alege un model alternativ…",
+      "removeFallbackN": "Elimină alternativa {n}",
+      "addFallback": "Adaugă alternativă",
+      "maxNote": "OpenRouter rutează prin până la {max} modele — implicitul tău plus {fallbacks}."
+    },
+    "voice": {
+      "title": "Interviu vocal",
+      "description": "Limba implicită pe care o vorbește geamănul tău când te intervievează prin voce. O poți schimba oricând pentru fiecare sesiune din ecranul de pornire.",
+      "languageLabel": "Limbă implicită",
+      "languageHelp": "Unele limbi (de ex. japoneza) sunt scrise și în promptul intervievatorului — nu doar în motorul de vorbire — astfel încât întreaga conversație să rămână în acea limbă. Salvează mai jos pentru a aplica."
+    },
+    "tabs": {
+      "models": "Modele",
+      "usage": "Utilizare",
+      "keysAndRetrieval": "Chei și regăsire"
+    },
+    "heading": "Setări",
+    "subheading": "Creierul pe care rulează geamănul tău, limitele de cheltuieli și cheile + motorul de regăsire din spatele său.",
+    "sectionsNavLabel": "Secțiuni de setări",
+    "keys": {
+      "connectionsTitle": "Conexiuni",
+      "connectionsDescription": "Cheile API pe care rulează geamănul tău.",
+      "retrievalTitle": "Regăsire",
+      "retrievalDescription": "Cum își amintește geamănul tău cunoștințele în timpul conversației.",
+      "indexed": "Indexat",
+      "notIndexed": "Neindexat",
+      "localVectorIndexTitle": "Index vectorial local",
+      "localVectorIndexDetail": "{chunks} fragmente · {kb} KB · {source}{built}",
+      "builtSuffix": " · construit {date}",
+      "localVectorIndexEmpty": "Adaugă fișiere în Cunoștințe, apoi indexează pentru a construi fișierul de vectori.",
+      "missingOpenRouterKeyHint": "Adaugă o cheie OpenRouter (în Conexiuni mai sus) pentru a construi indexul de regăsire.",
+      "imageCaptionNote": "Imaginile se indexează aici prin descriere AI — o aproximare. Pentru încorporări reale de imagini, comută backend-ul de mai sus la File Search.",
+      "set": "Setată",
+      "notProvisioned": "Neprovizionat",
+      "fileSearchStoreTitle": "Magazin File Search",
+      "fileSearchStoreEmpty": "Indexează mai jos (sau rulează provision-store) pentru a crea + popula magazinul.",
+      "missingGeminiKeyHint": "Adaugă o cheie Gemini (în Conexiuni mai sus) pentru a construi magazinul File Search.",
+      "retrievalOff": "Regăsirea este dezactivată — geamănul răspunde doar din persona sa.",
+      "howKeysStoredLabel": "Cum sunt stocate cheile",
+      "howKeysStoredTooltip": "Salvate în <code>.env.local</code> în dezvoltare (variabile de mediu ale gazdei în producție). Deconectarea revocă o cheie. Fără chei, geamănul tot rulează — un răspuns demo plus răspunsuri doar din persona.",
+      "openRouterKeyLabel": "Cheie API OpenRouter",
+      "geminiKeyLabel": "Cheie API Gemini",
+      "required": "Obligatoriu",
+      "optional": "Opțional",
+      "powers": "alimentează",
+      "capabilities": {
+        "chat": "Conversație",
+        "interview": "Interviu",
+        "memory": "Memorie",
+        "fileSearch": "File Search",
+        "voiceInterview": "Interviu vocal"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Plafoane zilnice",
+      "dailyCapsDescription": "Se resetează în fiecare zi. Setează generos, apoi strânge dacă e nevoie.",
+      "siteTokensPerDayLabel": "Tokenuri site / zi",
+      "siteTokensPerDayHint": "Total tokenuri pentru toți vizitatorii.",
+      "siteTurnsPerDayLabel": "Ture site / zi",
+      "siteTurnsPerDayHint": "Total mesaje de conversație la nivel de site.",
+      "perVisitorTurnsPerDayLabel": "Ture per vizitator / zi",
+      "perVisitorTurnsPerDayHint": "Bugetul de mesaje per IP.",
+      "perTurnEstimateTitle": "Estimare per tură",
+      "perTurnEstimateDescription": "Folosită pentru a pre-debita bugetul de tokenuri înainte ca un model să răspundă.",
+      "simpleTurnLabel": "Tură simplă (tokenuri)",
+      "complexTurnLabel": "Tură complexă (tokenuri)",
+      "limitMessageTitle": "Mesaj de limită",
+      "limitMessageDescription": "Afișat vizitatorilor odată ce un plafon este atins.",
+      "spendTitle": "Cheltuieli (live de la OpenRouter)",
+      "spendDescription": "Factura ta AI reală, direct de la OpenRouter — sursa de adevăr pentru bani.",
+      "loadingSpend": "Se încarcă cheltuielile…",
+      "spendLoadFailed": "Nu s-au putut încărca cheltuielile acum.",
+      "spendToday": "Astăzi",
+      "spendWeek": "Săptămâna aceasta",
+      "spendMonth": "Luna aceasta",
+      "spendTotal": "Total",
+      "noSpendLimit": "<strong>Nu este setată nicio limită de cheltuieli — factura ta este neplafonată.</strong> Setează una pentru a o plafona ferm →",
+      "spendOfLimit": "{used} din limita de {limit}",
+      "spendRemaining": "{remaining} rămas",
+      "openRouterActivity": "Activitate OpenRouter",
+      "requestLogs": "Jurnale de cereri",
+      "perModelBreakdownNote": "defalcarea per model și jurnalele se află pe OpenRouter.",
+      "connectKeyForSpend": "Conectează o cheie OpenRouter pentru a vedea cheltuielile reale.",
+      "inAppCounters": "Contoare în aplicație",
+      "limitsOff": "limite dezactivate",
+      "siteWideToday": "La nivel de site astăzi: {turns} din {turnsCap} ture · {tokens} din {tokensCap} tokenuri",
+      "perInstanceNote": "Aproximativ între instanțe în producție — numărat per instanță serverless, deci adevărul în bani reali de mai sus este OpenRouter.",
+      "protectionTitle": "Protecție",
+      "protectionDescription": "Comutatorul principal pentru fiecare plafon de mai sus. Dezactivarea sa îți elimină frânele de cost.",
+      "capHitNote": "Când un plafon este atins, vizitatorii văd mesajul tău prietenos de limită în loc de un apel real către model. Nimic nu se facturează dincolo de plafon.",
+      "enforceUsageLimits": "Aplică limitele de utilizare",
+      "protectionOnHint": "Pornit — plafoanele îți protejează bugetul AI.",
+      "protectionOffHint": "Dezactivat — niciun plafon în aplicație. Doar limita ta de credit OpenRouter poate opri o factură scăpată de sub control.",
+      "turnOffProtectionConfirm": "Dezactivezi protecția utilizării?",
+      "turnOffProtectionBody": "Fiecare vizitator va putea conversa <strong>fără niciun plafon per vizitator sau la nivel de site</strong>. Un vârf de trafic sau un abuz ar putea umfla factura ta OpenRouter — singurul lucru rămas să-l oprească este limita ta de credit OpenRouter. Asigură-te că ai setat una.",
+      "yesDisableProtection": "Da, dezactivează protecția",
+      "cancel": "Anulează",
+      "setCreditLimit": "Setează o limită de credit →"
+    },
+    "retrievalModel": {
+      "loading": "Se încarcă…",
+      "label": "Model de regăsire a memoriei · Gemini",
+      "separateModelLabel": "De ce este acesta un model Gemini separat",
+      "separateModelTooltip": "File Search este exclusiv Gemini, deci acesta rămâne Gemini chiar dacă conversația ta rulează pe OpenRouter. El găsește pasajele potrivite; modelul tău de conversație răspunde folosindu-le.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (cel mai recent)",
+        "flash": "Gemini Flash (cel mai recent)",
+        "pro": "Gemini Pro (cel mai recent)"
+      },
+      "modelHints": {
+        "flashLite": "Recomandat pentru regăsire — cel mai rapid + cel mai ieftin (avem nevoie doar de pasajele potrivite, nu de un răspuns șlefuit)",
+        "flash": "Calitate mai mare, dar poate fi mai lent la încărcare",
+        "pro": "Cea mai mare calitate, cel mai lent"
+      },
+      "custom": "Personalizat…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Se salvează",
+      "saved": "Salvat",
+      "save": "Salvează",
+      "latestAliasLabel": "De ce aliasurile -latest",
+      "latestAliasTooltip": "Aliasurile <code>-latest</code> urmăresc automat modelul curent al Google, deci nu se vor strica atunci când un id datat (precum <code>gemini-2.5-flash</code>) este retras."
+    },
+    "backend": {
+      "loading": "Se încarcă…",
+      "label": "Backend de regăsire",
+      "labels": {
+        "local": "Vectori locali (rapid)",
+        "filesearch": "Gemini File Search (gestionat)",
+        "none": "Dezactivat (doar persona)"
+      },
+      "hints": {
+        "local": "Sub 1 s · încorporări în content/.vectors.json · fără bază de date. Cel mai bun pentru un corpus de dimensiunea unui portofoliu.",
+        "filesearch": "Fără infrastructură · gestionează PDF-uri + corpusuri mari · mai lent (rulează o generare LLM pe căutare).",
+        "none": "Fără regăsire — geamănul răspunde doar din persona sa."
+      },
+      "saving": "Se salvează",
+      "saved": "Salvat",
+      "save": "Salvează",
+      "saveThenReindex": "Salvează, apoi reindexează mai jos pentru ca noul backend să aibă date."
+    },
+    "showSources": {
+      "loading": "Se încarcă…",
+      "label": "Afișează sursele în conversație",
+      "description": "Permite vizitatorilor să vadă chitanțele numerotate ale surselor pe care se bazează fiecare răspuns (apasă pe un număr pentru a deschide pasajele potrivite). Dezactivează pentru confidențialitate — geamănul tău folosește în continuare corpusul tău, doar că nu va dezvălui de unde a extras."
+    }
+  },
+  "adminDeploy": {
+    "title": "Publicare",
+    "subtitle": "Lansează-ți geamănul în lume. În prezent se salvează în <strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "Verificare preliminară",
+      "allPass": "Toate verificările obligatorii trec. Poți publica în siguranță.",
+      "needAttention": "{count, plural, one {# element obligatoriu necesită atenție.} few {# elemente obligatorii necesită atenție.} other {# de elemente obligatorii necesită atenție.}}",
+      "statusReady": "Pregătit",
+      "statusActionNeeded": "Acțiune necesară",
+      "tagRequired": "obligatoriu",
+      "tagOptional": "opțional",
+      "openrouter": {
+        "on": "Conversația va folosi modele live.",
+        "off": "Fără ea, conversația rulează în mod demo."
+      },
+      "gemini": {
+        "label": "Cheie API Gemini",
+        "on": "Regăsirea este disponibilă.",
+        "off": "Fără ea, conversația răspunde doar din persona."
+      },
+      "store": {
+        "off": "Provizionează un magazin pentru a activa citările."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (poarta de administrare)",
+        "on": "Studio-ul publicat este protejat — deblochează-l cu un cookie tw_admin potrivit.",
+        "off": "Setează ADMIN_TOKEN înainte de publicare, altfel /admin rămâne blocat în producție. (OWNER_EMAIL NU restricționează administrarea — doar ocolește plafoanele de utilizare.)"
+      },
+      "gitMode": {
+        "label": "Administrare în mod git (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "Salvările vor face commit în repozitoriul tău.",
+        "onIncomplete": "CONFIG_STORE=github, dar GITHUB_* este incomplet — salvările vor reveni la fișiere locale.",
+        "off": "Opțional: setează CONFIG_STORE=github pentru a edita site-ul publicat fără o bază de date."
+      }
+    },
+    "vercel": {
+      "cardTitle": "Publică pe Vercel",
+      "cardDescription": "Cea mai rapidă cale către un URL live.",
+      "step1": "Trimite acest repozitoriu pe GitHub.",
+      "step2": "În Vercel, <strong>Add New → Project</strong> și importă repozitoriul (framework-ul se detectează automat ca Next.js).",
+      "step3": "Adaugă variabilele de mediu de mai jos sub Project → Settings → Environment Variables.",
+      "step4": "Publică. Geamănul tău este live.",
+      "openButton": "Deschide Vercel"
+    },
+    "env": {
+      "cardTitle": "Variabile de mediu",
+      "cardDescription": "Lipește în Vercel și completează secretele.",
+      "copyButton": "Copiază env"
+    },
+    "domain": {
+      "cardTitle": "Domeniu personalizat",
+      "cardDescription": "Fă-l al tău.",
+      "body": "În Vercel → Project → Settings → Domains, adaugă domeniul tău și urmează instrucțiunile DNS. Apoi actualizează <code>NEXT_PUBLIC_SITE_URL</code> la URL-ul final, astfel încât metadatele și previzualizările linkurilor să se rezolve corect."
+    },
+    "copyButton": {
+      "copy": "Copiază",
+      "copied": "Copiat"
+    }
+  },
+  "adminKnowledge": {
+    "title": "Cunoștințe",
+    "subtitle": "Tot ceea ce folosește geamănul tău — documentele și notițele pe care se bazează, și proiectele afișate în portofoliul tău.",
+    "explore": "Explorează",
+    "add": "Adaugă",
+    "save": "Salvează",
+    "cancel": "Anulează",
+    "delete": "Șterge",
+    "sectionsNav": "Secțiuni de cunoștințe",
+    "untitledProject": "Proiect fără titlu",
+    "projectNamePlaceholder": "Numele proiectului",
+    "filterPlaceholder": "Filtrează…",
+    "readOnlyHere": " · doar pentru citire aici",
+    "itemCount": "{count, plural, =0 {Niciun element} one {# element} few {# elemente} other {# de elemente}}",
+    "noMatches": "Nicio potrivire pentru „{filter}”.",
+    "renameAria": "Redenumește {name}",
+    "actionsForAria": "Acțiuni pentru {name}",
+    "deleteProjectAria": "Șterge proiectul",
+    "backToProjects": "Înapoi la Proiecte",
+    "tabs": {
+      "documents": "Documente",
+      "projects": "Proiecte"
+    },
+    "documentsFootnote": {
+      "lead": "Încărcările și editările se reindexează automat. Ai modificat fișiere în masă în afara Studio-ului?",
+      "link": "Reindexează în Setări",
+      "tail": "pentru a reîmprospăta memoria geamănului tău."
+    },
+    "toast": {
+      "deleteFailed": "Nu s-a putut șterge fișierul.",
+      "removed": "{name} eliminat",
+      "networkError": "Eroare de rețea — nu s-a putut șterge."
+    },
+    "addMenu": {
+      "uploadFiles": "Încarcă fișiere",
+      "importFromUrl": "Importă dintr-un URL",
+      "writeNote": "Scrie o notiță",
+      "add": "Adaugă",
+      "cancel": "Anulează",
+      "fetchAndSave": "Preia și salvează"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/articol",
+      "fetchAndSave": "Preia și salvează"
+    },
+    "emptyState": {
+      "title": "Nicio amintire încă",
+      "writable": "Adaugă un document, importă un URL sau intervievează-ți geamănul prin voce — totul de aici îi întemeiază răspunsurile.",
+      "readOnly": "Adaugă documente (.md / .txt / .pdf / .docx / imagini …) în content/ din repozitoriu pentru a-i da geamănului tău pe ce să se bazeze."
+    },
+    "table": {
+      "caption": "Documente de cunoștințe",
+      "name": "Nume",
+      "type": "Tip",
+      "size": "Dimensiune",
+      "actions": "Acțiuni"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "Descriere AI",
+        "tip": "Căutabil printr-o descriere AI a imaginii — o aproximare. Pentru încorporări reale de imagini, comută backend-ul de regăsire la File Search."
+      },
+      "notIndexed": {
+        "label": "Neindexat",
+        "tip": "Acest format se întemeiază doar cu backend-ul File Search."
+      }
+    },
+    "rowActions": {
+      "view": "Vizualizează",
+      "actions": "Acțiuni",
+      "open": "Deschide",
+      "rename": "Redenumește",
+      "autoManaged": "Gestionat automat",
+      "delete": "Șterge"
+    },
+    "deleteDocument": {
+      "title": "Ștergi acest document?",
+      "description": "<name></name> va fi eliminat din corpusul tău, iar memoria geamănului tău va fi reindexată fără el. Această acțiune nu poate fi anulată."
+    },
+    "deleteProject": {
+      "title": "Ștergi acest proiect?",
+      "description": "<name></name> va fi eliminat din portofoliul tău. Orice fișiere și notițe pe care le are rămân în corpusul tău. Această acțiune nu poate fi anulată.",
+      "fallbackName": "Acest proiect",
+      "confirmLabel": "Șterge proiectul"
+    },
+    "projectsEmpty": "Niciun proiect încă — folosește <add>Adaugă</add> mai sus.",
+    "status": {
+      "live": "Live",
+      "wip": "În curs",
+      "archived": "Arhivat"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "Live",
+      "wip": "În curs",
+      "archived": "Arhivat"
+    },
+    "notFound": {
+      "title": "Proiectul nu a fost găsit",
+      "description": "Niciun proiect nu corespunde cu <slug></slug>. Este posibil să fi fost redenumit sau eliminat."
+    },
+    "fields": {
+      "name": "Nume",
+      "slug": "Slug",
+      "slugHint": "Sigur pentru URL, în format kebab-case.",
+      "slugHintLocked": "Blocat — acest proiect are conținut atașat (README/încărcări), deci URL-ul său nu poate fi schimbat.",
+      "description": "Descriere",
+      "tags": "Etichete",
+      "tagsHint": "Separate prin virgulă.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "An",
+      "yearPlaceholder": "2025",
+      "status": "Stare",
+      "statusHint": "Afișat ca insignă pe card.",
+      "icon": "Pictogramă",
+      "iconHint": "Opțional. Înlocuiește jetonul cu inițiale.",
+      "liveUrl": "URL live",
+      "liveUrlHint": "Aplicația publicată (opțional).",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "URL repozitoriu",
+      "repoUrlHint": "GitHub sau sursa (opțional).",
+      "repoUrlPlaceholder": "https://github.com/tu/repo"
+    },
+    "caseStudy": {
+      "title": "Studiu de caz (opțional)",
+      "description": "Adaugă o narațiune mai amplă pentru pagina de detalii a proiectului.",
+      "problem": "Problemă",
+      "approach": "Abordare",
+      "outcome": "Rezultat",
+      "learning": "Învățăminte",
+      "learningHint": "Ce ai învățat? (opțional)"
+    },
+    "dropzone": {
+      "prompt": "Trage fișiere <md></md> / <txt></txt> aici, sau",
+      "uploadFiles": "Încarcă fișiere",
+      "savedAs": "Salvat ca <pattern></pattern> și indexat cu corpusul tău.",
+      "noFiles": "Niciun fișier încărcat încă pentru acest proiect."
+    },
+    "docEditor": {
+      "newNoteTitle": "Notiță nouă",
+      "backToKnowledge": "Înapoi la Cunoștințe",
+      "deleteAria": "Șterge {name}",
+      "confirmDeleteAria": "Confirmă ștergerea {name} — permanent",
+      "delete": "Șterge",
+      "confirmDelete": "Confirmă ștergerea",
+      "confirmDeleteStatus": "Apasă din nou pe confirmă ștergerea pentru a elimina permanent acest document.",
+      "fileNameLabel": "Numele fișierului",
+      "fileNameHint": ".md, .mdx sau .txt — implicit .md dacă omiți extensia.",
+      "tabSource": "Sursă",
+      "tabEdit": "Editează",
+      "tabPreview": "Previzualizare",
+      "textareaSourceAria": "Sursa documentului",
+      "textareaContentAria": "Conținutul documentului (markdown)",
+      "textareaPlaceholder": "# Titlu\n\nScrie în markdown — fapte, povești, proiecte, opinii…",
+      "nothingToPreview": "Nimic de previzualizat încă.",
+      "reindexAfterSaving": "Reindexează după salvare",
+      "reindexNeedsKey": "Adaugă o cheie Gemini pentru a reindexa",
+      "createNote": "Creează notiță",
+      "save": "Salvează",
+      "binary": {
+        "imageTitle": "Aceasta este o imagine",
+        "binaryTitle": "Acesta este un document binar",
+        "imageBody": "Imaginile sunt indexate prin Gemini File Search (multimodal), dar nu pot fi previzualizate sau editate aici.",
+        "binaryBody": "Acest fișier este indexat prin Gemini File Search, dar nu poate fi previzualizat sau editat ca text aici.",
+        "replaceHint": "Șterge și reîncarcă pentru a-l înlocui."
+      },
+      "toast": {
+        "nameRequired": "Dă notiței un nume (de ex. notes.md).",
+        "saveFailed": "Nu s-a putut salva.",
+        "reindexFailed": "Salvat, dar reindexarea a eșuat — încearcă din nou din Setări.",
+        "created": "{name} creat",
+        "saved": "{name} salvat",
+        "reindexedDescription": "Reindexat în memoria geamănului tău.",
+        "reindexHintDescription": "Reindexează în Setări pentru a actualiza memoria geamănului tău.",
+        "saveNetworkError": "Eroare de rețea — nu s-a putut salva.",
+        "deleteFailed": "Nu s-a putut șterge.",
+        "removed": "{name} eliminat",
+        "deleteNetworkError": "Eroare de rețea — nu s-a putut șterge."
+      }
+    },
+    "reindex": {
+      "indexing": "Se indexează…",
+      "reindex": "Reindexează",
+      "indexNow": "Indexează acum",
+      "rebuildHint": "Reconstruiește indexul din corpusul tău actual.",
+      "firstTimeHint": "Construiește indexul pentru prima dată.",
+      "toast": {
+        "indexFailed": "Nu s-a putut indexa.",
+        "reindexed": "Corpusul tău a fost reindexat",
+        "freshIndex": "S-a construit un index nou",
+        "itemCount": "{count, plural, one {# element.} few {# elemente.} other {# de elemente.}}",
+        "networkError": "Eroare de rețea — nu s-a putut indexa."
+      }
+    },
+    "graph": {
+      "canvasAria": "Graf de cunoștințe: {nodeCount} noduri conectate de-a lungul a {docCount, plural, one {# document} few {# documente} other {# de documente}}, proiecte, subiecte și etichete. Folosește tastele săgeți pentru a panorama, plus și minus pentru a mări.",
+      "zoomIn": "Mărește",
+      "zoomOut": "Micșorează",
+      "resetView": "Resetează vizualizarea",
+      "closeDetails": "Închide detaliile",
+      "detailsAria": "Detalii {kind}: {label}",
+      "openDocument": "Deschide documentul",
+      "open": "Deschide",
+      "linkedTo": "Legat de {list}.",
+      "standalone": "Încă nelegat de alte subiecte sau proiecte — o sursă de sine stătătoare.",
+      "kind": {
+        "self": {
+          "label": "Tu",
+          "blurb": "Centrul geamănului tău — totul se conectează înapoi aici."
+        },
+        "document": {
+          "label": "Document",
+          "blurb": "Un fișier sursă din care geamănul tău extrage informații."
+        },
+        "topic": {
+          "label": "Subiect",
+          "blurb": "Un titlu de secțiune comun mai multor documente."
+        },
+        "project": {
+          "label": "Proiect",
+          "blurb": "Ceva ce ai construit."
+        },
+        "tag": {
+          "label": "Etichetă",
+          "blurb": "O temă comună mai multor proiecte."
+        }
+      },
+      "legend": {
+        "self": "Tu",
+        "documents": "Documente",
+        "topics": "Subiecte",
+        "projects": "Proiecte",
+        "tags": "Etichete"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# document} few {# documente} other {# de documente}}",
+        "topic": "{count, plural, one {# subiect} few {# subiecte} other {# de subiecte}}",
+        "project": "{count, plural, one {# proiect} few {# proiecte} other {# de proiecte}}",
+        "tag": "{count, plural, one {# etichetă} few {# etichete} other {# de etichete}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {Document} few {Documente} other {Documente}}",
+        "topic": "{count, plural, one {Subiect} few {Subiecte} other {Subiecte}}",
+        "project": "{count, plural, one {Proiect} few {Proiecte} other {Proiecte}}",
+        "tag": "{count, plural, one {Etichetă} few {Etichete} other {Etichete}}"
+      }
+    },
+    "map": {
+      "closeMap": "Închide harta",
+      "close": "Închide",
+      "emptyTitle": "Harta ta crește pe măsură ce adaugi amintiri",
+      "emptyBody": "Adaugă un document sau intervievează-ți geamănul, iar conexiunile pe care le aflăm despre tine vor fi desenate aici."
+    },
+    "projectIcon": {
+      "uploadAria": "Încarcă o pictogramă de proiect",
+      "remove": "Elimină",
+      "hint": "PNG/SVG pătrat. Revine la inițiale.",
+      "toast": {
+        "notImage": "Te rugăm să alegi un fișier imagine.",
+        "tooLarge": "Acea imagine este prea mare (maxim 8 MB).",
+        "readFailed": "Nu s-a putut citi acea imagine — încearcă alta."
+      }
+    },
+    "interviewAbout": "Interviu despre {name}",
+    "interviewAboutThis": "Interviu despre acesta"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "Scor de accesibilitate {score} din 100",
+    "a11yBadgeTitle": "Scor WCAG AA {score}/100 (cel mai slab dintre luminos/întunecat)",
+    "add": "Adaugă",
+    "appIconsNote": "Pictogramele aplicației folosesc automat logo-ul tău.",
+    "applyAndSave": "Aplică și salvează",
+    "attachScreenshot": "Atașează o captură de ecran",
+    "autoFixToAA": "Corectează automat la AA",
+    "borderRadius": "Rază a marginii",
+    "brandBasics": "Elemente de bază ale brandului",
+    "brandBasicsDescription": "Logo-ul tău și insigna de credit din subsol. Numele și sloganul se află în Identitate.",
+    "brandLoading": "Se încarcă brandul…",
+    "brandSaved": "Salvat ✓",
+    "colorsEditingPrefix": "Se editează paleta modului",
+    "colorsEditingSuffix": ". Comută modurile din bara de sus pentru a edita cealaltă parte.",
+    "copied": "Copiat",
+    "copyCss": "Copiază CSS",
+    "describeTheVibe": "Descrie atmosfera",
+    "failingPairs": "Perechi care eșuează · {count}",
+    "fontCustomCurrent": "curent",
+    "fontCustomOption": "Personalizat — {family}",
+    "fontFallbackNote": "Stivele revin la o familie de sistem, deci previzualizarea se randează întotdeauna chiar dacă un font web nu este instalat local.",
+    "fontFamily": "Familie de fonturi",
+    "fontMono": "Monospațiat",
+    "fontMonoPlaceholder": "Alege un monospațiat…",
+    "fontPickPlaceholder": "Alege un font…",
+    "fontSans": "Fără serife",
+    "fontSansPlaceholder": "Alege un font fără serife…",
+    "fontSerif": "Cu serife",
+    "fontSerifPlaceholder": "Alege un font cu serife…",
+    "footNote": "WCAG 2.1 · text 4.5:1 (AA) / 7:1 (AAA), elemente UI 3:1 (1.4.11). Marginile decorative sunt orientative — nu se scad din scor. Valorile translucide sunt compuse peste fundalul lor.",
+    "generate": "Generează",
+    "generateSubtitle": "Descrie o atmosferă, adaugă o captură de ecran sau lipește un URL.",
+    "generateTitle": "Generează o temă",
+    "groupDecorative": "Decorativ",
+    "groupText": "Text",
+    "groupUiElements": "Elemente UI",
+    "keyGateAddOneIn": "Adaugă una în",
+    "keyGatePrefix": "Generarea AI necesită o",
+    "keyGateSettingsLink": "Setări → Chei",
+    "keyGateSuffix": "— sau folosește Surprinde-mă, alege un preset ori editează tokenurile direct.",
+    "letterSpacing": "Spațiere între litere",
+    "letterSpacingNotePrefix": "Spațierea implicită pentru suprafața de previzualizare. Suprascrie per componentă cu utilitarele",
+    "letterSpacingNoteSuffix": ".",
+    "levelLarge": "Mare",
+    "levelSubtle": "Subtil",
+    "logoStyle": "Stilul logo-ului",
+    "logoStyleMonogram": "Monogramă (inițialele mele)",
+    "logoStylePhoto": "Refolosește fotografia mea personală",
+    "logoStyleUpload": "Încarcă un logo",
+    "logoStyleWordmark": "Numele site-ului (text)",
+    "logoUpload": {
+      "errorNotImage": "Te rugăm să alegi un fișier imagine.",
+      "errorTooLarge": "Acea imagine este prea mare (maxim 8 MB).",
+      "errorReadFailed": "Nu s-a putut citi acea imagine — încearcă alta.",
+      "uploadAriaLabel": "Încarcă un logo",
+      "description": "PNG sau SVG cu fundal transparent funcționează cel mai bine. Când este setat, înlocuiește numele site-ului tău în antet.",
+      "remove": "Elimină logo-ul"
+    },
+    "modeDark": "întunecat",
+    "modeDarkLabel": "Întunecat",
+    "modeLight": "luminos",
+    "modeLightLabel": "Luminos",
+    "modeSwitch": {
+      "switchToDark": "Comută la modul întunecat",
+      "switchToLight": "Comută la modul luminos",
+      "colorMode": "Mod de culoare",
+      "lightMode": "Mod luminos",
+      "darkMode": "Mod întunecat"
+    },
+    "openColorPicker": "Deschide selectorul de culori pentru {token}",
+    "outOf100": "/100",
+    "pasteUrl": "Lipește un URL",
+    "photoHint": "Folosește fotografia ta personală din Identitate.",
+    "photoHintNoAvatar": "Folosește fotografia ta personală din Identitate — adaugă una în Identitate mai întâi.",
+    "poweredByLabel": "Afișează insigna „Susținut de”",
+    "presetCurrentTheme": "Tema curentă",
+    "presetCustom": "Personalizat",
+    "presetCustomAaFixed": "Personalizat (corectat la AA)",
+    "presetFromScreenshot": "Din captură de ecran",
+    "presetFromUrl": "Din {host}",
+    "presetFromVibe": "Atmosferă: {vibe}",
+    "presets": "Preseturi",
+    "previewCards": "Carduri",
+    "previewDashboard": "Panou de control",
+    "previewPalette": "Paletă",
+    "previewSite": "Site",
+    "previewTypography": "Tipografie",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "Niciuna",
+    "radiusNote": "Sursă unică — sm/md/lg/xl se derivă la export.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "Aleatorizează tema",
+    "randomizeTitle": "Aleatorizează",
+    "removeImage": "Elimină imaginea",
+    "removeUrl": "Elimină URL-ul",
+    "requirementAdvisory": "orientativ",
+    "save": "Salvează",
+    "saveBrand": "Salvează brandul",
+    "saving": "Se salvează…",
+    "shadow": "Umbră",
+    "shadowBold": "Ridicare mai puternică, opacitate de ~2× față de implicit.",
+    "shadowBrutal": "Decalaje dure, fără estompare — pentru brutalism / neobrutalism.",
+    "shadowDefault": "Implicitele shadcn — elevație blândă.",
+    "shadowNone": "Plat — fără umbre nicăieri.",
+    "shadowSoft": "Adâncime ambientală subtilă, contrast scăzut.",
+    "subtitleAllPairsAA": "Toate perechile ating AA.",
+    "subtitleFailingAA": "{count, plural, one {# pereche eșuează} few {# perechi eșuează} other {# de perechi eșuează}} la AA.",
+    "subtitleNoHardFailures": "Niciun eșec major.",
+    "surpriseMe": "Surprinde-mă",
+    "tabA11y": "Accesibilitate",
+    "tabBrand": "Brand",
+    "tabColors": "Culori",
+    "tabControls": "Controale",
+    "tabGenerate": "Generează",
+    "tabOther": "Altele",
+    "tabPreview": "Previzualizare",
+    "tabType": "Tip",
+    "themeSuggestionsAriaLabel": "Sugestii de temă",
+    "themeToggle": {
+      "toggleDarkMode": "Comută modul întunecat"
+    },
+    "toastAlreadyAA": "Deja AA — nimic de corectat.",
+    "toastAutoFixedToAA": "Corectat automat la AA.",
+    "toastChooseImage": "Te rugăm să alegi un fișier imagine.",
+    "toastClipboardBlocked": "Clipboard blocat — nu s-a putut copia.",
+    "toastCopied": "globals.css copiat în clipboard",
+    "toastFixedToAA": "Corectat {count, plural, one {# pereche} few {# perechi} other {# de perechi}} la AA",
+    "toastFixedToAADescription": "Nuanță + cromă păstrate.",
+    "toastGenerateFailed": "Nu s-a putut genera o temă — încearcă din nou.",
+    "toastGenerateNetworkError": "Eroare de rețea — nu s-a putut genera.",
+    "toastImageReadFailed": "Nu s-a putut citi acea imagine — încearcă alta.",
+    "toastImageTooLarge": "Acea imagine este prea mare (maxim 8 MB).",
+    "toastRandomized": "Aleatorizat · {label}",
+    "toastSaveFailed": "Nu s-a putut salva tema.",
+    "toastSaveNetworkError": "Eroare de rețea — nu s-a putut salva.",
+    "toastSaved": "Salvat în app/theme.css — reîncarcă pentru a-l vedea pe tot site-ul",
+    "toastSurprise": "Surpriză · {label}",
+    "toastThemeGenerated": "Temă generată",
+    "tokenOnToken": "{fg} pe {bg}",
+    "trackingNormal": "Normal",
+    "trackingTight": "Strâns",
+    "trackingTighter": "Mai strâns",
+    "trackingWide": "Larg",
+    "trackingWider": "Mai larg",
+    "trackingWidest": "Cel mai larg",
+    "typeYourOwnVibePrefix": "Sau scrie-ți propria atmosferă mai jos. · apasă",
+    "typeYourOwnVibeSuffix": "pentru a amesteca",
+    "urlPlaceholder": "Lipește un URL — de ex. linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "Configurare la prima rulare"
+    },
+    "nav": {
+      "back": "Înapoi",
+      "next": "Înainte",
+      "saving": "Se salvează…",
+      "saved": "Salvat",
+      "finishAndSave": "Finalizează și salvează"
+    },
+    "preview": {
+      "show": "Previzualizează-ți site-ul",
+      "hide": "Ascunde previzualizarea",
+      "liveLabel": "Previzualizare live",
+      "defaultName": "Numele tău",
+      "defaultRole": "Rolul tău",
+      "defaultHeroSubtitle": "Întreabă-mă despre munca mea, despre gusturile mele sau despre ce construiesc.",
+      "defaultCtaLabel": "Contactează-mă",
+      "defaultComposerPlaceholder": "Întreabă-mă orice…",
+      "portfolio": "Portofoliu",
+      "newChat": "Conversație nouă",
+      "searchChats": "Caută conversații",
+      "projects": "Proiecte",
+      "recent": "Recente",
+      "recentChatExample": "Ce ai construit recent?",
+      "heroGreeting": "Salut, sunt {firstName}."
+    },
+    "previewMode": {
+      "light": "Luminos",
+      "system": "Sistem",
+      "dark": "Întunecat",
+      "ariaLabel": "Previzualizare în mod {mode}"
+    },
+    "interview": {
+      "defaultName": "geamănul tău"
+    },
+    "save": {
+      "configFailed": "Salvarea configurației a eșuat ({status})",
+      "themeFailed": "Salvarea temei a eșuat ({status})",
+      "genericError": "Ceva nu a mers bine în timpul salvării.",
+      "defaultHeroSubtitle": "Întreabă-mă despre munca mea, despre gusturile mele sau despre ce construiesc.",
+      "defaultComposerPlaceholder": "Ce ai vrea să afli?"
+    },
+    "steps": {
+      "identity": {
+        "label": "Identitate",
+        "title": "Cine este geamănul tău?",
+        "blurb": "Doar numele și rolul tău — geamănul tău completează restul."
+      },
+      "brand": {
+        "label": "Brand",
+        "title": "Fă-l al tău",
+        "blurb": "Alege un aspect — se previzualizează pe toată pagina. Linkurile sunt opționale."
+      },
+      "models": {
+        "label": "Modele",
+        "title": "Alege creierul",
+        "blurb": "Alege modelul cu care răspunde geamănul tău."
+      },
+      "usage": {
+        "label": "Utilizare",
+        "title": "Setează-ți regulile de protecție",
+        "blurb": "Plafoane zilnice pentru ca bugetul tău AI să rămână sub controlul tău."
+      },
+      "corpus": {
+        "label": "Memorie",
+        "title": "Dă-i povestea ta",
+        "blurb": "Lasă-ți geamănul să te intervieveze — sau lipește / încarcă câteva lucruri. Poți sări peste asta."
+      },
+      "review": {
+        "label": "Revizuire",
+        "title": "Revizuiește și lansează",
+        "blurb": "Confirmă totul, apoi salvează și pornește."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "Numele tău",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "Rol sau meserie",
+        "placeholder": "AI aplicat, lider UX"
+      },
+      "derivedHint": "Asta e tot ce ne trebuie — salutul, titlul și textul principal ale geamănului tău sunt completate din asta. Ajustează orice mai jos acum sau rafinează-l mai târziu în administrare, în Theme Studio sau lăsându-ți geamănul să te <interview>intervieveze</interview>.",
+      "voiceSection": {
+        "title": "Reglează fin vocea și detaliile",
+        "description": "Salut, titlu, biografie și reguli de protecție — toate opționale."
+      },
+      "shortBio": {
+        "label": "Biografie scurtă",
+        "placeholder": "O propoziție sau două despre cine ești și ce construiești.",
+        "hint": "Un rezumat de bază. Povestea ta completă se află în corpusul pe care îl sincronizezi mai târziu."
+      },
+      "headline": {
+        "label": "Titlu antet",
+        "placeholder": "AI aplicat, lider UX la Acme"
+      },
+      "subheadline": {
+        "label": "Subtitlu antet",
+        "placeholder": "Un slogan scurt (opțional)"
+      },
+      "greeting": {
+        "label": "Salut în conversație",
+        "placeholder": "Bună — sunt o versiune AI a lui {name}. Întreabă-mă despre munca, proiectele sau experiența mea.",
+        "hint": "Primul mesaj pe care îl vede un vizitator când se deschide conversația."
+      },
+      "positioning": {
+        "label": "Voce și poziționare",
+        "placeholder": "Răspunde la persoana întâi, cu căldură și concizie. Rămâi ancorat în contextul regăsit — nu inventa niciodată fapte.",
+        "hint": "Reguli în text liber injectate în promptul de sistem — ton, încadrare și cum să gestionezi necunoscutele."
+      },
+      "guardrails": {
+        "label": "Reguli de protecție",
+        "placeholder": "Afirmă doar fapte susținute de CONTEXTUL regăsit.\nNu fabrica niciodată angajatori, date sau valori.\nDacă nu ești sigur, spune asta și oferă-te să pui în legătură.",
+        "hint": "O regulă strictă pe linie. Aplicată strict în promptul de sistem."
+      },
+      "linksSection": {
+        "title": "Unde te pot găsi",
+        "description": "Linkuri afișate pe site-ul tău — și context util pentru geamănul tău. Toate opționale."
+      },
+      "email": {
+        "label": "E-mail"
+      },
+      "derived": {
+        "whoNamed": "geamănul AI al lui {first}",
+        "whoUnnamed": "un geamăn AI",
+        "greeting": "Bună — sunt {who}. Întreabă-mă despre munca mea, despre cum gândesc sau despre ce construiesc.",
+        "shortBio": "{role}. Întreabă-mă despre munca mea, despre cum gândesc și despre ce construiesc.",
+        "positioningWithRole": "Răspunde la persoana întâi, cu căldură și concizie, ca un {role} atent și experimentat. Rămâi ancorat în contextul regăsit — nu inventa niciodată fapte, titluri, date sau numere. Începe cu rezultatul, apoi cu modul. Dacă nu știi, spune asta și oferă-te să pui în legătură.",
+        "positioning": "Răspunde la persoana întâi, cu căldură și concizie. Rămâi ancorat în contextul regăsit — nu inventa niciodată fapte, titluri, date sau numere. Începe cu rezultatul, apoi cu modul. Dacă nu știi, spune asta și oferă-te să pui în legătură."
+      }
+    },
+    "brand": {
+      "themeLabel": "Temă",
+      "themeDescription": "Aruncă zarurile sau alege o paletă de pornire — întreaga pagină (culori, colțuri, umbre, fonturi) se actualizează instantaneu. Las-o neatinsă pentru a păstra tema curentă.",
+      "ctaSection": {
+        "title": "Apel la acțiune și subsol",
+        "description": "Butonul tău din antet și creditul „susținut de” — toate opționale."
+      },
+      "ctaLabel": {
+        "label": "Eticheta butonului din antet",
+        "placeholder": "Contactează-mă"
+      },
+      "ctaHref": {
+        "label": "Linkul butonului din antet"
+      },
+      "poweredBy": {
+        "label": "Afișează „Susținut de Twinfolio”",
+        "description": "Un mic credit în subsol. Dezactivează-l pentru un site complet white-label."
+      }
+    },
+    "models": {
+      "defaultLabel": "Model implicit",
+      "loadingCatalog": "Se încarcă catalogul…",
+      "catalogFailed": "Nu s-a putut încărca catalogul live — introdu direct un id de model OpenRouter.",
+      "pickerPlaceholder": "Selectează modelul implicit…",
+      "freeNote": "<strong>Modelele gratuite funcționează excelent aici.</strong> Modelele de 0 $ ale OpenRouter rulează prin același API de conversație (cu limită de rată — aproximativ 20/min și 50/zi, ~1.000/zi după ce ai adăugat 10 $ în credite). Memoria geamănului tău rulează oricum pe Gemini File Search, deci un model gratuit nu are niciun efect asupra regăsirii."
+    },
+    "usage": {
+      "intro": "Geamănul tău rulează pe bugetul AI <your>al tău</your>. Aceste plafoane împiedică un singur vizitator — sau o zi aglomerată — să-l golească.",
+      "enforce": {
+        "label": "Aplică limitele de utilizare",
+        "description": "Când este dezactivat, plafoanele de mai jos sunt ignorate, iar conversația este necontorizată."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "Per vizitator / zi",
+          "hint": "Ture pe care le primește un vizitator pe zi."
+        },
+        "siteTurns": {
+          "label": "Ture site / zi",
+          "hint": "Total ture pentru toți vizitatorii."
+        },
+        "siteTokens": {
+          "label": "Tokenuri site / zi",
+          "hint": "Bugetul total de tokenuri pe zi."
+        }
+      },
+      "cost": {
+        "title": "Cost estimat la aceste plafoane",
+        "freeModel": "Model gratuit",
+        "perDay": "/zi",
+        "perVisitorCaption": "Per vizitator, la plafonul său",
+        "siteWideCaption": "Plafon la nivel de site",
+        "footnote": "Estimare aproximativă folosind <model></model> la ~{tokens} tokenuri/tură — costul real variază cu lungimea mesajului."
+      },
+      "limitMessage": {
+        "label": "Mesaj la atingerea limitei",
+        "placeholder": "Acest demo rulează pe bugetul AI propriu al proprietarului, care este epuizat pentru astăzi. Te rugăm să revii mâine.",
+        "hint": "Afișat unui vizitator când orice plafon este atins."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "Conectează-ți cheile",
+        "description": "Necesare pentru interviu, conversație și memorie — salvate în mediul tău, niciodată afișate din nou.",
+        "intro": "Geamănul tău <talks>vorbește</talks> prin OpenRouter și <remembers>își amintește</remembers> prin Gemini File Search — un magazin gestionat, fără bază de date.",
+        "openrouterLabel": "Cheie API OpenRouter",
+        "geminiLabel": "Cheie API Gemini"
+      },
+      "interview": {
+        "title": "Lasă-ți geamănul să te intervieveze",
+        "recommended": "Recomandat",
+        "descriptionVoice": "O conversație vocală în timp real (sau scrie în schimb) — întreabă despre munca ta și transformă răspunsurile tale în intrări bogate de corpus, chiar aici, în câteva minute.",
+        "descriptionText": "Întreabă despre munca ta și transformă răspunsurile tale în intrări bogate de corpus — cel mai mult context pe care i-l poți da, în câteva minute.",
+        "startButton": "Începe interviul",
+        "needKey": "Adaugă o cheie OpenRouter (text) sau o cheie Gemini (voce) mai sus pentru a-l activa.",
+        "textReady": "Interviul text este pregătit. Adaugă o cheie Gemini mai sus pentru voce în timp real."
+      },
+      "manual": {
+        "title": "Sau adaugă-l singur",
+        "description": "Câteva rânduri sau un CV / export LinkedIn.",
+        "storyLabel": "Povestea ta",
+        "storyPlaceholder": "Un rând sau două — cine ești, ce faci, câteva proiecte de care ești mândru.",
+        "storeReady": "Indexat — magazin pregătit",
+        "indexing": "Se indexează…",
+        "indexButton": "Indexează ce am adăugat",
+        "indexHint": "Indexează povestea lipită + orice fișiere încărcate.",
+        "indexNeedKey": "Adaugă o cheie Gemini mai sus pentru a indexa."
+      },
+      "toast": {
+        "indexFailed": "Nu s-a putut indexa povestea ta.",
+        "indexed": "Indexat — geamănul tău se poate baza pe el acum",
+        "indexedCount": "{count, plural, one {# element} few {# elemente} other {# de elemente}} în magazin.",
+        "indexNetworkError": "Eroare de rețea — nu s-a putut indexa."
+      },
+      "upload": {
+        "addFailed": "Nu s-au putut adăuga acele fișiere.",
+        "added": "Adăugat {count, plural, one {# fișier} few {# fișiere} other {# de fișiere}} în corpusul tău.",
+        "networkError": "Eroare de rețea — nu s-a putut încărca.",
+        "uploading": "Se încarcă…",
+        "dropzone": "Trage un CV sau un document — sau apasă pentru a răsfoi",
+        "inCorpus": "{count} în corpus"
+      }
+    },
+    "review": {
+      "customTheme": "Temă personalizată",
+      "unchangedTheme": "Neschimbată (tema curentă)",
+      "sections": {
+        "identity": "Identitate",
+        "look": "Aspect",
+        "models": "Modele",
+        "memoryAndKeys": "Memorie și chei"
+      },
+      "rows": {
+        "name": "Nume",
+        "role": "Rol",
+        "theme": "Temă",
+        "poweredBy": "Credit „susținut de”",
+        "default": "Implicit",
+        "openrouterKey": "Cheie OpenRouter",
+        "geminiKey": "Cheie Gemini",
+        "fileSearchStore": "Magazin File Search",
+        "contentSource": "Sursă de conținut",
+        "indexableFiles": "Fișiere indexabile"
+      },
+      "values": {
+        "shown": "Afișat",
+        "hidden": "Ascuns",
+        "notProvisioned": "Neprovizionat",
+        "localFiles": "Fișiere locale",
+        "fileCount": "{count, plural, one {# fișier} few {# fișiere} other {# de fișiere}}"
+      },
+      "status": {
+        "ready": "Pregătit",
+        "missing": "Lipsește"
+      },
+      "reassurance": {
+        "withTheme": "Salvarea scrie configurația ta și aplică tema aleasă, apoi te duce la site-ul tău live. Nimic nu este publicat până nu salvezi, iar mai târziu poți relua această configurare sau ajusta orice din zona de administrare.",
+        "noTheme": "Salvarea scrie configurația ta și te duce la site-ul tău live. Nimic nu este publicat până nu salvezi, iar mai târziu poți relua această configurare sau ajusta orice din zona de administrare."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Te rugăm să alegi un fișier imagine.",
+      "errorTooLarge": "Acea imagine este prea mare (maxim 8 MB).",
+      "errorReadFailed": "Nu s-a putut citi acea imagine — încearcă alta.",
+      "uploadAriaLabel": "Încarcă un avatar",
+      "label": "Avatar",
+      "hint": "Trage și plasează sau apasă pentru a încărca. Vom folosi inițialele tale până atunci.",
+      "remove": "Elimină"
+    },
+    "stepSwitcher": {
+      "stepCount": "Pasul {current} din {total}",
+      "title": "Sari la un pas",
+      "description": "Navighează între pașii de configurare."
+    },
+    "themePicker": {
+      "surpriseToast": "Surpriză — {label}",
+      "surpriseMe": "Surprinde-mă",
+      "fullControl": "Vrei control total asupra culorilor, fonturilor, razei și umbrelor? <studioLink>Deschide Theme Studio</studioLink> după configurare."
+    },
+    "keyField": {
+      "connected": "Conectat",
+      "disconnect": "Deconectează",
+      "removing": "Se elimină…",
+      "replace": "Înlocuiește",
+      "replacePlaceholder": "Lipește cheia de înlocuire",
+      "showKey": "Afișează cheia",
+      "hideKey": "Ascunde cheia",
+      "cancel": "Anulează",
+      "test": "Testează",
+      "testing": "Se testează",
+      "save": "Salvează",
+      "saving": "Se salvează",
+      "valid": "Validă",
+      "keySaved": "O cheie este salvată.",
+      "saved": "{label} salvată.",
+      "removed": "{label} eliminată.",
+      "validationFailed": "Validarea a eșuat.",
+      "validatorUnreachable": "Nu s-a putut contacta validatorul. Încearcă din nou.",
+      "saveFailed": "Salvarea a eșuat.",
+      "removeFailed": "Nu s-a putut elimina cheia.",
+      "serverUnreachable": "Nu s-a putut contacta serverul. Încearcă din nou."
+    }
+  },
+  "interview": {
+    "title": "Interviu",
+    "endAndReview": "Încheie și revizuiește",
+    "backToSetup": "Înapoi la configurare",
+    "closeInterview": "Închide interviul",
+    "back": "Înapoi",
+    "projectLabel": "Proiect · {name}",
+    "voiceOffReason": "Vocea este dezactivată în setări.",
+    "voiceNoGeminiReason": "Adaugă o cheie Gemini pentru a activa vocea.",
+    "chooser": {
+      "title": "Spune-i geamănului tău povestea ta",
+      "titleProject": "Spune-i geamănului tău despre {name}",
+      "description": "Geamănul tău răspunde ca tine, deci ajută să-ți cunoască povestea. Parcurge câteva întrebări, iar răspunsurile tale devin notițe pe care le poate rememora când vizitatorii conversează. Discută-le cu voce tare sau scrie în ritmul tău.",
+      "descriptionProject": "Câteva întrebări rapide despre {name} — problema, cum l-ai construit, cum a mers. Răspunsurile tale devin notițe pe care geamănul tău se poate baza când vizitatorii întreabă despre el. Discută-le sau scrie — cum îți e mai ușor.",
+      "voiceTitle": "Voce",
+      "voiceBadge": "Cel mai natural",
+      "voiceDescription": "O conversație vorbită în timp real cu Gemini Live. Doar vorbește — el întreabă și ascultă.",
+      "textTitle": "Text",
+      "textDescription": "Scrie-ți răspunsurile în ritmul tău. Funcționează oriunde — fără microfon.",
+      "textNoOpenRouterReason": "Conectează OpenRouter pentru un interviu real"
+    },
+    "voice": {
+      "splashTitle": "Discută cu {name}",
+      "splashDescription": "Răspunde cu voce tare, iar cuvintele tale devin memoria geamănului tău — doar microfonul tău, și se păstrează doar transcrierea.",
+      "start": "Începe interviul vocal",
+      "preferToType": "Preferi să scrii în schimb?",
+      "errorTitle": "Sesiunea vocală s-a oprit",
+      "errorFallback": "Ceva a întrerupt apelul.",
+      "tryAgain": "Încearcă din nou",
+      "reviewCaptured": "Revizuiește ce am capturat",
+      "statusConnecting": "Se conectează…",
+      "statusPaused": "În pauză — reia când ești gata",
+      "statusMuted": "Microfon oprit — atinge microfonul pentru a relua",
+      "statusListening": "Ascult — doar vorbește cu {name}",
+      "statusEnded": "Apel încheiat",
+      "costSoFar": "~{amount} până acum",
+      "transcriptLabel": "Transcrierea interviului",
+      "mute": "Oprește microfonul",
+      "unmute": "Pornește microfonul",
+      "pause": "Întrerupe interviul",
+      "resume": "Reia interviul"
+    },
+    "text": {
+      "placeholder": "Scrie-ți răspunsul…"
+    },
+    "review": {
+      "heading": "Interviu finalizat",
+      "captured": "S-au capturat {count} rânduri de-a lungul conversației.",
+      "nothingCaptured": "Nu s-au capturat răspunsuri de această dată."
+    },
+    "cost": {
+      "heading": "Cât a costat asta",
+      "conversationTitle": "Conversația (Gemini Live)",
+      "noUsage": "Nu s-a raportat nicio utilizare pentru această sesiune.",
+      "tokens": "{count, number} tokenuri",
+      "textNote": "Interviul text rulează pe modelul tău de conversație OpenRouter și este facturat de OpenRouter la tariful per token al acelui model (de obicei o fracțiune de cent pentru o conversație scurtă).",
+      "savingTitle": "Se salvează în memorie",
+      "noteActual": "Cost real, din notițele tale salvate.",
+      "noteNotIndexed": "Salvat, încă neadăugat în memorie — fără taxă.",
+      "noteEstimated": "Estimat din conversație — de obicei puțin mai mic odată salvat.",
+      "addNotesLabel": "Adaugă notițele tale în memorie",
+      "tokensOneTime": "{count, number} tokenuri · o singură dată",
+      "storageLabel": "Stocare + fiecare întrebare viitoare",
+      "disclaimer": "Doar estimări · tarife verificate ultima dată {date} · tokenurile audio sunt facturate mai mult decât textul.",
+      "free": "gratuit"
+    },
+    "result": {
+      "indexedTitle": "Adăugat în memoria geamănului tău",
+      "savedTitle": "Salvat",
+      "indexedNote": "Geamănul tău se va baza pe asta în conversațiile viitoare.",
+      "downloadDistilled": "Descarcă notițele distilate"
+    },
+    "download": {
+      "transcriptHeading": "Transcrierea interviului",
+      "youLabel": "Tu"
+    },
+    "save": {
+      "addThisTo": "Adaugă asta la",
+      "projectPrefix": "Proiect ·",
+      "lockedToProject": "Acest interviu a fost despre {name}, deci se salvează la acel proiect.",
+      "optionProfile": "Profilul meu — general despre mine",
+      "optionProject": "Proiect · {name}",
+      "optionNew": "+ Proiect nou…",
+      "newNamePlaceholder": "Numele proiectului (de ex. Twinfolio)",
+      "suggestedHint": "Sugerat pentru tine — schimbă-l dacă a fost despre altceva.",
+      "findingHint": "Se caută cel mai bun loc pentru asta…"
+    },
+    "profile": {
+      "heading": "Îți actualizezi profilul?",
+      "description": "Acest interviu sugerează aceste modificări de identitate. Lasă activat pentru a aplica la salvare.",
+      "applyAria": "Aplică actualizarea {label}"
+    },
+    "actions": {
+      "startAnother": "Începe altul",
+      "downloadTranscript": "Descarcă transcrierea",
+      "done": "Gata",
+      "saving": "Se salvează…",
+      "saveToMemory": "Salvează în memorie",
+      "discard": "Renunță",
+      "close": "Închide"
+    },
+    "toast": {
+      "saveError": "Nu s-a putut salva în memoria geamănului tău.",
+      "saved": "Salvat în memoria geamănului tău.",
+      "savedNoGemini": "Salvat — adaugă o cheie Gemini pentru ca geamănul tău să-l poată folosi.",
+      "networkError": "Eroare de rețea — nu s-a putut salva."
+    },
+    "noGeminiNote": "Salvarea transformă această conversație în notițe pentru geamănul tău. Adaugă o cheie Gemini pentru ca el să le poată rememora și în conversație.",
+    "languageSelect": {
+      "label": "Limba interviului",
+      "placeholder": "Engleză"
+    },
+    "disabled": {
+      "heading": "Interviul este dezactivat",
+      "description": "Activează-l în configurația ta (<code>interview.enabled</code>) pentru a lăsa geamănul tău să te intervieveze.",
+      "backToSite": "Înapoi la site"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "Utilizare",
+      "intro": "Această conversație rulează pe bugetul AI propriu al proprietarului. Pentru a o menține gratuită și rapidă pentru toți, există limite zilnice blânde — iată cum funcționează și cât ai folosit pe acest dispozitiv."
+    },
+    "midnight": "miezul nopții",
+    "usedOfCap": "{used} din {cap}",
+    "tabs": {
+      "personal": "Personal",
+      "siteWide": "La nivel de site"
+    },
+    "badge": {
+      "reached": "Plafon atins",
+      "approaching": "Plafon apropiat"
+    },
+    "personal": {
+      "activityTitle": "Activitatea ta",
+      "activityScopeVisitor": "· acest vizitator",
+      "activityScopeDevice": "· acest dispozitiv",
+      "activityInfoLive": "Numărul tău real din partea serverului de astăzi, așa cum este aplicat de ruta conversației. Revine la totalul local al acestui browser dacă numărul live este indisponibil.",
+      "activityInfoLocal": "Numărat din conversațiile stocate în acest browser. Alte dispozitive și ferestre incognito au propriul lor număr.",
+      "messagesTodayLabel": "Mesaje astăzi",
+      "resetsAtLocal": "Se resetează la {time}, ora ta locală.",
+      "resetsAtMidnightLocal": "Se resetează la miezul nopții, ora ta locală.",
+      "limitsOff": "Limitele sunt momentan dezactivate pentru acest site.",
+      "notMetered": "<strong>Nu ești contorizat.</strong> Cererile proprietarului și de la IP-uri de încredere nu se scad din buget — iar în dezvoltarea locală toți sunt tratați ca proprietarul, deci acest număr rămâne la zero. Publică cu un <code>ADMIN_TOKEN</code> setat și vizitatorii reali vor conta aici.",
+      "conversations": "Conversații",
+      "totalMessages": "Total mesaje",
+      "localStorageNote": "Conversațiile sunt stocate doar în acest browser (localStorage) — nimic nu este trimis către un server pentru a te urmări, iar ștergerea datelor site-ului resetează aceste numere."
+    },
+    "callout": {
+      "reachedTitle": "Plafonul la nivel de site a fost atins",
+      "consumedTitle": "{pct}% din bugetul la nivel de site de astăzi a fost consumat",
+      "body": "Plafoane anti-abuz partajate între toți vizitatorii. Când orice plafon zilnic se declanșează, conversația devine indisponibilă pentru <everyone>toți</everyone> până când fereastra glisantă de 24 h trece dincolo de el{resetSuffix} — cota ta personală nu o suprascrie pe cea de la nivel de site.",
+      "resetSuffix": " (se resetează la {time})"
+    },
+    "site": {
+      "title": "La nivel de site astăzi",
+      "titleInfo": "Partajat între toți vizitatorii pe o fereastră glisantă de 24 h, față de bugetul zilnic al proprietarului. Aplicat din partea serverului în ruta conversației.",
+      "messagesLabel": "Mesaje",
+      "messagesTooltip": "Total mesaje de conversație la nivel de site astăzi, față de plafon.",
+      "messagesPerDayLabel": "Mesaje / zi",
+      "messagesPerDayTooltip": "Total mesaje de conversație la nivel de site, față de plafon.",
+      "tokensLabel": "Tokenuri",
+      "tokensTooltip": "Plafonul real de cost — tokenuri cheltuite de toți vizitatorii astăzi, față de bugetul zilnic al proprietarului.",
+      "tokensPerDayLabel": "Tokenuri / zi",
+      "tokensPerDayTooltip": "Plafonul real de cost — bugetul zilnic de tokenuri al proprietarului pentru toți vizitatorii.",
+      "resetsAt": "Se resetează la {time}.",
+      "notMeteredNote": "Chiar acum propriile tale cereri nu sunt contorizate (proprietar / dezvoltare locală), deci acestea pot afișa zero până sosesc vizitatori reali. ",
+      "perInstanceNote": "În producție aceste numere sunt urmărite per instanță de server, deci totalul real pentru toate instanțele poate fi mai mare — proprietarul vede cheltuielile exacte pe panoul său. ",
+      "noHistoryNote": "Un istoric glisant de 30 de zile ar necesita un magazin persistent, care nu este activat pe această publicare — deci afișăm totaluri live în loc de un grafic.",
+      "limitingDisabled": "Limitarea utilizării este momentan dezactivată pentru acest site.",
+      "budgetNote": "Această conversație rulează pe bugetul AI propriu al proprietarului. Plafoanele de mai sus o mențin gratuită și rapidă pentru toți — când un plafon se declanșează, conversația se întrerupe pentru toți până când fereastra se resetează, iar vizitatorii văd: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {used} din {cap}",
+      "ofCap": "din {cap}",
+      "messagesLeft": "<value>{count}</value> {count, plural, one {mesaj rămas} few {mesaje rămase} other {de mesaje rămase}} astăzi",
+      "noCap": "Niciun plafon zilnic setat"
+    }
+  },
+  "models": {
+    "free": "Gratuit",
+    "searchPlaceholder": "Caută modele…",
+    "searchLabel": "Caută modele",
+    "noMatches": "Niciun model nu corespunde cu „{query}”.",
+    "supportsTools": "Acceptă unelte",
+    "drawerTitle": "Alege un model",
+    "drawerDescription": "Caută și selectează un model AI.",
+    "triggerPlaceholder": "Selectează un model…"
+  }
+}

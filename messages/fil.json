@@ -1,0 +1,1600 @@
+{
+  "common": {
+    "save": "I-save",
+    "cancel": "Kanselahin",
+    "delete": "I-delete",
+    "edit": "I-edit",
+    "open": "Buksan",
+    "close": "Isara",
+    "rename": "Palitan ang pangalan",
+    "add": "Magdagdag",
+    "back": "Bumalik",
+    "loading": "Naglo-load…",
+    "saving": "Nise-save…",
+    "saved": "Na-save",
+    "retry": "Subukang muli",
+    "confirm": "Kumpirmahin",
+    "done": "Tapos na"
+  },
+  "languagePicker": {
+    "trigger": "Wika",
+    "title": "Pumili ng wika",
+    "description": "Itakda ang wika para sa interface. Mananatili ang nilalaman ng iyong portfolio kung paano ito isinulat.",
+    "current": "Kasalukuyang wika",
+    "searchPlaceholder": "Maghanap ng mga wika…",
+    "noResults": "Walang wikang tumutugma sa iyong paghahanap."
+  },
+  "chat": {
+    "composer": {
+      "add": "Magdagdag",
+      "voiceInput": "Boses na input",
+      "stopListening": "Itigil ang pakikinig",
+      "stopGenerating": "Itigil ang pagbuo",
+      "sendMessage": "Ipadala ang mensahe",
+      "ask": "Magtanong",
+      "message": "Mensahe",
+      "placeholder": "Itanong mo kahit ano…"
+    },
+    "disclaimer": "Ang mga sagot ay AI-generated at maaaring hindi tumpak — i-verify ang anumang mahalaga. Sa pakikipag-chat, sumasang-ayon ka sa <terms>Mga Tuntunin</terms> at <privacy>Privacy</privacy>.",
+    "project": "Proyekto",
+    "genericError": "May nangyaring mali. Pakisubukang muli.",
+    "limit": {
+      "withReset": "{error} Magre-reset sa loob ng {reset}."
+    },
+    "resetTime": {
+      "lessThanAnHour": "wala pang isang oras",
+      "oneHour": "1 oras",
+      "hours": "{hours} oras",
+      "oneDay": "1 araw",
+      "days": "{days} araw"
+    },
+    "copy": {
+      "copy": "Kopyahin",
+      "copied": "Nakopya na"
+    },
+    "citations": {
+      "viewSources": "Tingnan ang {count, plural, =0 {0 pinagmulan} one {# pinagmulan} other {# na pinagmulan}}",
+      "sourceCount": "{count, plural, =0 {0 pinagmulan} one {# pinagmulan} other {# na pinagmulan}}",
+      "sourceLabel": "Pinagmulan {n}: {name}",
+      "untitledShort": "walang pamagat",
+      "untitledSource": "Pinagmulang walang pamagat",
+      "panelDescription": "Ang mga sipi kung saan nakabatay ang sagot na ito, kasama kung gaano kalapit ang bawat tugma.",
+      "match": "{percent}% tugma"
+    },
+    "scrollToLatest": "Mag-scroll sa pinakabagong mensahe",
+    "thinking": {
+      "readingNotes": "Binabasa ang aking mga tala…",
+      "searchingCorpus": "Hinahanap sa corpus…",
+      "pullingContext": "Kinukuha ang kaugnay na konteksto…",
+      "composingAnswer": "Bumubuo ng sagot…",
+      "thinking": "Nag-iisip…"
+    },
+    "hero": {
+      "greeting": "Kumusta, ako si {name}."
+    },
+    "prompts": {
+      "problem": "Anong problema ang nalutas nito?",
+      "approach": "Paano mo ito ginawa?",
+      "outcome": "Ano ang naging resulta?",
+      "techStack": "Ano ang tech stack?",
+      "learning": "Ano ang natutunan mo?"
+    },
+    "allProjects": "Lahat ng proyekto",
+    "newChatIn": "Bagong chat sa {name}…"
+  },
+  "nav": {
+    "projects": "Mga Proyekto",
+    "newChat": "Bagong chat",
+    "searchChats": "Maghanap ng mga chat",
+    "searchConversations": "Maghanap ng mga usapan",
+    "searchPlaceholder": "Maghanap sa iyong mga usapan…",
+    "searchEmptyNoChats": "Wala pang usapan. Magsimula ng chat at lalabas ito rito.",
+    "searchEmptyNoMatches": "Walang tugma.",
+    "poweredBy": "Pinapagana ng <strong>{name}</strong>",
+    "poweredByAria": "Pinapagana ng {name} — buksan ang proyekto",
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "terms": "Mga Tuntunin",
+    "noConversations": "Wala pang usapan.",
+    "recent": "Kamakailan",
+    "conversationDeleted": "Na-delete ang usapan",
+    "conversationTitle": "Pamagat ng usapan",
+    "chatActions": "Mga aksyon sa chat",
+    "rename": "Palitan ang pangalan",
+    "delete": "I-delete",
+    "toggleTheme": "I-toggle ang tema",
+    "brandMark": {
+      "openSidebar": "Buksan ang sidebar",
+      "home": "Home",
+      "portfolio": "Portfolio"
+    },
+    "themeToggle": {
+      "toggleTheme": "I-toggle ang tema",
+      "darkMode": "Dark mode",
+      "lightMode": "Light mode"
+    },
+    "openSidebar": "Buksan ang sidebar",
+    "closeSidebar": "Isara ang sidebar",
+    "getInTouch": "Makipag-ugnayan"
+  },
+  "adminNav": {
+    "dashboard": "Dashboard",
+    "identity": "Pagkakakilanlan",
+    "knowledge": "Kaalaman",
+    "appearance": "Itsura",
+    "settings": "Mga Setting",
+    "deploy": "I-deploy",
+    "onboarding": "Onboarding",
+    "branding": "Branding",
+    "theme": "Tema",
+    "models": "Mga Modelo",
+    "usage": "Paggamit",
+    "newNote": "Bagong tala",
+    "breadcrumb": "Breadcrumb",
+    "new": "Bago",
+    "createProjectError": "Hindi makagawa ng proyekto — subukan ang tab na Kaalaman.",
+    "startInterview": "Magsimula ng interbyu",
+    "uploadFiles": "Mag-upload ng mga file",
+    "importFromUrl": "Mag-import mula sa URL",
+    "writeNote": "Sumulat ng tala",
+    "addProject": "Magdagdag ng proyekto",
+    "importWebPageHint": "Mag-import ng web page bilang tala.",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "Bumalik",
+    "fetchAndSave": "Kunin at i-save",
+    "drawerDescription": "Mabilis na aksyon para palaguin ang iyong twin",
+    "savingTo": "Nise-save sa",
+    "backToSite": "Bumalik sa site",
+    "adminDashboardAria": "Admin dashboard",
+    "studioBrand": "Studio",
+    "adminBrand": "Admin",
+    "openSidebar": "Buksan ang sidebar"
+  },
+  "adminChrome": {
+    "ownerMenu": "Menu ng may-ari",
+    "owner": "May-ari",
+    "savingTo": "Nise-save sa {storeLabel}",
+    "viewSite": "Tingnan ang site",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "lockStudio": "I-lock ang Studio",
+    "incorrectPassword": "Maling password.",
+    "serverUnreachable": "Hindi maabot ang server. Subukang muli.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "Ilagay ang iyong admin password para magpatuloy.",
+    "noPasswordSet": "Walang admin password na nakatakda ang deploy na ito.",
+    "passwordPlaceholder": "Admin password",
+    "hidePassword": "Itago ang password",
+    "showPassword": "Ipakita ang password",
+    "checking": "Sinusuri…",
+    "unlockStudio": "I-unlock ang Studio",
+    "setupSetPrefix": "Itakda",
+    "setupMiddle": "sa mahaba at random na halaga sa environment ng iyong host, pagkatapos ay i-reload at mag-sign in gamit ito. Ang isang sekretong iyon",
+    "setupIs": "ang",
+    "setupSuffix": "password — walang database na kailangan.",
+    "backToSite": "← Bumalik sa site",
+    "usage": "Paggamit",
+    "welcomeGate": {
+      "title": "Naka-lock ang onboarding",
+      "backToSite": "← Bumalik sa site"
+    },
+    "setupTokenPlaceholder": "isang mahaba at random na string"
+  },
+  "home": {
+    "defaultHeroSubtitle": "Tanungin mo ako tungkol sa aking gawa, sa aking panlasa, o sa kung ano ang ginagawa ko."
+  },
+  "projects": {
+    "heading": "Mga Proyekto",
+    "intro": "Mga bagay na aking ginawa at na-ship. Buksan ang alinman para makipag-chat tungkol dito — magtanong tungkol sa problema, sa paraan, o sa teknolohiya.",
+    "sectionLabel": "Mga Proyekto",
+    "listLabel": "Listahan ng mga proyekto",
+    "tagsLabel": "Mga Tag",
+    "chat": "Chat",
+    "chatAbout": "Mag-chat tungkol sa {name}",
+    "emptyState": {
+      "before": "Wala pang proyekto. Magdagdag sa",
+      "after": "o sa pamamagitan ng /admin."
+    },
+    "navLabel": "Proyekto",
+    "tabs": {
+      "chats": "Mga Chat",
+      "sources": "Mga Pinagmulan"
+    },
+    "noSources": "Wala pang pinagmulan.",
+    "noChats": "Wala pang chat — magtanong sa itaas para magsimula.",
+    "close": "Isara",
+    "open": "Buksan",
+    "liveSiteTitle": "{name} — live na site",
+    "embedBlocked": "Hinaharang ng ilang site ang pag-embed — kung blangko ang preview, <link>buksan ito nang direkta</link>.",
+    "techStackLabel": "Tech stack",
+    "fileNotPreviewable": "Ang <file></file> ay batayan ng chat ng proyektong ito ngunit hindi mape-preview rito.",
+    "caseStudy": {
+      "problem": "Problema",
+      "approach": "Paraan",
+      "outcome": "Resulta",
+      "learning": "Ang aking natutunan"
+    },
+    "time": {
+      "justNow": "kani-kanina lang",
+      "minutesAgo": "{count}m ang nakalipas",
+      "hoursAgo": "{count}h ang nakalipas",
+      "daysAgo": "{count}d ang nakalipas"
+    },
+    "statusLive": "Live",
+    "statusWip": "Kasalukuyang ginagawa",
+    "statusArchived": "Naka-archive",
+    "heroVisitSite": "Bisitahin ang site",
+    "heroCode": "Code",
+    "heroBuiltWith": "Ginawa gamit ang"
+  },
+  "contact": {
+    "heading": "Makipag-ugnayan",
+    "description": "Ang pinakamabilis na paraan para makaabot kay {name} ay nasa ibaba. O magtanong na lang sa chat — alam nito ang mga gawa at maituturo ka nito sa tamang direksyon.",
+    "nameFallback": "ako",
+    "channels": {
+      "email": "Email",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "Wala pang naka-configure na contact channel. Idagdag ang mga ito sa ilalim ng",
+      "after": "sa twinfolio.json o sa pamamagitan ng /admin."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "Huling na-update: {updated}",
+    "privacy": {
+      "title": "Privacy",
+      "intro": "Ipinapaliwanag ng Patakaran sa Privacy na ito kung paano hinahawakan ng site na ito (“ang site”, “kami”) ang impormasyon kapag ginamit mo ang chat at nag-browse dito. Ito ang personal na AI portfolio ni {owner}.",
+      "shortVersion": {
+        "heading": "Ang maikling bersyon",
+        "body": "Sadyang minimal ang site na ito: wala itong <strong>database</strong>, walang account system, at hindi ka sinusubaybayan sa buong web. Nananatili ang iyong mga usapan sa sarili mong browser. Ang tanging bagay na umaalis sa iyong device ay ang tekstong ipinapadala mo sa chat, na pinoproseso ng mga third-party na AI provider para makabuo ng sagot."
+      },
+      "onDevice": {
+        "heading": "Ano ang nananatili sa iyong device",
+        "conversations": "<strong>Mga usapan.</strong> Ang iyong kasaysayan ng chat ay nakaimbak lamang sa <strong>localStorage</strong> ng iyong browser. Hindi ito kailanman ipinapadala o iniimbak sa aming mga server. Mabubura ito kapag nilinis mo ang data ng iyong site.",
+        "preferences": "<strong>Mga kagustuhan.</strong> Ang light/dark na tema at estado ng sidebar ay naka-imbak nang lokal bilang functional na mga setting."
+      },
+      "onServer": {
+        "heading": "Ano ang pinoproseso namin sa server",
+        "fairUse": "<strong>Mga limitasyon sa patas na paggamit.</strong> Para panatilihing available ang chat para sa lahat sa loob ng badyet ng may-ari, binibilang namin ang mga request laban sa pang-araw-araw na limitasyon. Gumagamit ito ng random na identifier ng bisita (isang <code>tw_v</code> cookie) at panandalian, in-memory na mga counter. Hindi naka-ugnay ang identifier sa iyong pangalan at hindi ito ginagamit para sa advertising o cross-site tracking.",
+        "aiProviders": "<strong>Ang iyong mga mensahe → mga AI provider.</strong> Kapag nagpadala ka ng mensahe, ipinapasa ang teksto nito sa mga third-party na serbisyo ng AI para makabuo ng tugon: <openrouter>OpenRouter</openrouter> (model routing) at, para sa pagkuha mula sa materyal ng may-ari, <gemini>Google Gemini</gemini>. Pinoproseso ng mga provider na ito ang iyong input sa ilalim ng kanilang sariling mga tuntunin. Mangyaring huwag magbahagi ng sensitibong personal na impormasyon sa chat."
+      },
+      "dontDo": {
+        "heading": "Ano ang hindi namin ginagawa",
+        "noAccounts": "Walang account, password, o profile para sa mga bisita.",
+        "noAdvertising": "Walang advertising, ad networks, o cross-site tracking.",
+        "noSelling": "Walang pagbebenta ng personal na impormasyon."
+      },
+      "hosting": {
+        "heading": "Hosting at mga log",
+        "body": "Karaniwang naka-host ang site sa isang serverless platform (halimbawa, Vercel), na maaaring magtago ng karaniwan at panandaliang mga log ng request (tulad ng IP address at user agent) para sa seguridad at pagiging maaasahan. Kung ikaw mismo ang nagho-host o nagdagdag ng analytics, i-update ang seksyong ito para ipakita iyon."
+      },
+      "choices": {
+        "heading": "Ang iyong mga pagpipilian",
+        "clearData": "Linisin ang data ng site ng iyong browser para alisin ang lahat ng lokal na nakaimbak na chat at kagustuhan.",
+        "noPersonalDetails": "Gamitin ang chat nang hindi naglalagay ng personal na detalye — gumagana ito nang maayos sa pangkalahatang mga tanong.",
+        "contactLabel": "May mga tanong o kahilingan? Makipag-ugnayan kay"
+      },
+      "children": {
+        "heading": "Mga Bata",
+        "body": "Hindi nakadirekta ang site na ito sa mga batang wala pang 13 taong gulang (o sa pinakamababang edad sa iyong bansa) at hindi ito sadyang kumukuha ng kanilang impormasyon."
+      },
+      "changes": {
+        "heading": "Mga Pagbabago",
+        "body": "Maaari naming i-update ang patakarang ito; ipapakita ang materyal na mga pagbabago sa pamamagitan ng petsang “huling na-update” sa itaas."
+      }
+    },
+    "terms": {
+      "title": "Mga Tuntunin ng Paggamit",
+      "intro": "Sa paggamit ng site na ito, sumasang-ayon ka sa mga tuntuning ito. Kung hindi ka sumasang-ayon, mangyaring huwag itong gamitin.",
+      "whatThisIs": {
+        "heading": "Ano ito",
+        "body": "Ang site na ito ang personal na AI portfolio ni {owner}. Ang chat ay isang <strong>AI representation</strong> nila — sumasagot ito sa kanilang boses, nakabatay sa materyal na kanilang ibinigay. Hindi ito si {owner} na nagsasalita nang real time."
+      },
+      "notAdvice": {
+        "heading": "Ang mga sagot ng AI ay hindi payo",
+        "body": "Binubuo ng AI ang mga sagot at maaaring <strong>hindi tumpak, hindi kumpleto, o luma na</strong>. Ibinibigay ang mga ito para sa pangkalahatang impormasyon lamang at hindi ito propesyonal, legal, pinansyal, o iba pang payo. I-verify ang anumang mahalaga, at huwag umasa sa chat para sa mga desisyon. Ang mga pahayag na ginawa ng AI ay hindi nagbubuklod kay {owner}."
+      },
+      "acceptableUse": {
+        "heading": "Katanggap-tanggap na paggamit",
+        "noDisrupt": "Huwag subukang i-overload, atakihin, i-scrape, o gambalain ang serbisyo, o iwasan ang mga limitasyon sa paggamit nito.",
+        "noHarmful": "Huwag itong gamitin para bumuo ng ilegal, nakakasama, mapoot, o mapang-abusong nilalaman.",
+        "noExtract": "Huwag subukang kumuha ng mga sekreto, system prompt, o data ng ibang tao.",
+        "fairUse": "Naaangkop ang pang-araw-araw na limitasyon sa patas na paggamit para manatiling available ang serbisyo para sa lahat."
+      },
+      "ip": {
+        "heading": "Intelektwal na ari-arian",
+        "body": "Ang nilalaman, sinulat, at personal na materyal sa site na ito ay pag-aari ni {owner}. Ang pinagbabatayang software ay ang open-source na <template></template> template, naka-lisensya sa ilalim ng AGPL-3.0."
+      },
+      "noWarranty": {
+        "heading": "Walang warranty",
+        "body": "Ibinibigay ang site na “as is” at “as available”, nang walang anumang uri ng warranty. Sa pinakamalawak na lawak na pinapahintulutan ng batas, hindi mananagot si {owner} para sa anumang pinsalang dulot ng iyong paggamit ng site o pag-asa sa mga tugon nito."
+      },
+      "changes": {
+        "heading": "Mga Pagbabago",
+        "body": "Maaaring magbago ang mga tuntuning ito; ang patuloy na paggamit pagkatapos ng pag-update ay nangangahulugang tinatanggap mo ang mga binagong tuntunin."
+      },
+      "contactLabel": "May mga tanong? Makipag-ugnayan kay"
+    }
+  },
+  "adminDashboard": {
+    "title": "Dashboard",
+    "subtitle": "Ang control room ng iyong twin. Tapusin ang checklist para makarating mula demo hanggang naka-deploy.",
+    "setupCompleteness": "Pagkakumpleto ng setup",
+    "stepsDone": "{completed} sa {total} hakbang ang tapos na",
+    "done": "Tapos na",
+    "checks": {
+      "persona": {
+        "label": "Naisulat na ang persona",
+        "hint": "Palitan ang demo na pangalan/tungkulin/bio ng sa iyo."
+      },
+      "brain": {
+        "label": "Nakakonekta ang utak ng chat (OPENROUTER_API_KEY)",
+        "hint": "Magdagdag ng OpenRouter key para umalis ang chat sa demo mode."
+      },
+      "rag": {
+        "label": "Naka-configure ang RAG (Gemini key + pangalan ng store)",
+        "hintProvision": "Patakbuhin ang npm run provision-store, pagkatapos ay itakda ang GEMINI_FILE_SEARCH_STORE_NAME.",
+        "hintNoKey": "Magdagdag ng Gemini key, pagkatapos ay mag-provision ng File Search store."
+      },
+      "project": {
+        "label": "Hindi bababa sa isang proyekto",
+        "hint": "Ipakita ang gawa sa grid ng iyong portfolio."
+      },
+      "theme": {
+        "label": "Na-customize ang tema",
+        "hint": "Gawin itong sa iyo sa Theme Studio."
+      },
+      "content": {
+        "label": "May nilalaman ang Kaalaman",
+        "hint": "Maglagay ng markdown/pdf/txt sa {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "Palaguin ang memorya ng iyong twin",
+      "description": "Habang mas marami ang alam ng iyong twin tungkol sa iyo at sa iyong gawa, mas mahusay itong magsasalita sa ngalan mo. Magdagdag ng konteksto anumang oras — pag-usapan ito sa isang interbyu, o maglagay ng mga tala at file.",
+      "startInterview": "Magsimula ng interbyu",
+      "addContext": "Magdagdag ng konteksto"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "First-run wizard",
+        "body": "Isang gabay at maipagpapatuloy na walkthrough ng bawat hakbang sa itaas."
+      },
+      "identity": {
+        "title": "I-edit ang iyong pagkakakilanlan",
+        "body": "Pangalan, tungkulin, bio, positioning, at mga guardrail."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "Mga kulay, radius, font, at shadow — live na preview."
+      },
+      "deploy": {
+        "title": "I-deploy",
+        "body": "Preflight checklist at mga hakbang sa pag-deploy sa Vercel."
+      }
+    },
+    "adminLocked": "Naka-lock ang admin.",
+    "loadFailed": "Nabigo ang pag-load",
+    "loadFailedStatus": "Nabigo ang pag-load ({status})",
+    "saveFailed": "Nabigo ang pag-save",
+    "saveFailedStatus": "Nabigo ang pag-save ({status})",
+    "loadingConfig": "Naglo-load ng config…",
+    "saveBar": {
+      "saving": "Nise-save…",
+      "saved": "Na-save ✓",
+      "retry": "Subukang muli",
+      "save": "I-save",
+      "savedNote": "Na-save — naipapakita na ito ng iyong site ngayon.",
+      "persistNote": "Nananatili ang mga edit sa iyong config store."
+    }
+  },
+  "adminIdentity": {
+    "title": "Pagkakakilanlan",
+    "description": "Kung sino ang iyong twin at kung paano ito nagsasalita — hinuhubog nito ang system prompt. (Ang iyong mga proyekto ay nasa ilalim ng Kaalaman.)",
+    "persona": {
+      "title": "Persona",
+      "description": "Pangalan, tungkulin, larawan, at boses.",
+      "nameLabel": "Pangalan",
+      "namePlaceholder": "Ang Iyong Pangalan",
+      "roleLabel": "Tungkulin",
+      "rolePlaceholder": "Product Engineer",
+      "shortBioLabel": "Maikling bio",
+      "shortBioHint": "Isa o dalawang pangungusap. Ipinapakita sa hero.",
+      "positioningLabel": "Positioning",
+      "positioningHint": "Mga tuntunin ng boses na inilalagay sa system prompt.",
+      "greetingLabel": "Pagbati",
+      "greetingHint": "Unang mensaheng ipinapakita sa chat."
+    },
+    "guardrails": {
+      "title": "Mga Guardrail",
+      "description": "Mga matitigas na panuntunan na dapat sundin ng twin. Isa kada linya.",
+      "remove": "Alisin ang guardrail",
+      "add": "Magdagdag ng guardrail"
+    },
+    "site": {
+      "title": "Site",
+      "description": "Pangalan, paglalarawan, at mga social link.",
+      "nameLabel": "Pangalan ng site",
+      "taglineLabel": "Tagline",
+      "descriptionLabel": "Paglalarawan",
+      "descriptionHint": "Ginagamit para sa SEO at mga link preview.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "Email"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "Hindi available ang katalogo",
+    "loadingCatalog": "Naglo-load ng katalogo…",
+    "models": {
+      "title": "Mga Modelo",
+      "description": "Ang utak na pinapatakbo ng iyong twin. Pumili mula sa live na katalogo ng OpenRouter."
+    },
+    "defaultModel": {
+      "label": "Default na modelo",
+      "placeholder": "Piliin ang default na modelo…",
+      "freeHeadline": "Mahusay gumana ang mga libreng modelo rito.",
+      "freeBody": "Ang $0 na mga modelo ng OpenRouter ay tumatakbo sa parehong chat API (may rate-limit). Tumatakbo ang pagkuha sa Gemini File Search alinmang paraan, kaya hindi naaapektuhan ng libreng modelo ang memorya ng iyong twin."
+    },
+    "interviewModel": {
+      "label": "Modelo ng interbyu",
+      "placeholder": "Minamana ang default na modelo",
+      "placeholderRaw": "provider/model-id (blangko = manahin ang default)",
+      "helpBefore": "Ang utak ng text-interview. Pumili ng modelong may",
+      "toolsBadge": "tools",
+      "helpAfter": "badge para mabasa nito ang mga link na ibinahagi mo. Ang blangko ay minamana ang Default.",
+      "reset": "I-reset sa Default"
+    },
+    "fallbacks": {
+      "title": "Mga Fallback at routing",
+      "description": "Ano ang nangyayari kapag na-rate-limit o hindi available ang iyong default na modelo.",
+      "allowLabel": "Payagan ang mga fallback",
+      "allowDescription": "Hayaang mag-fall through ang mga request sa kadena sa ibaba kapag hindi makasagot ang default na modelo.",
+      "freeBannerBefore": "Ang iyong default ay isang",
+      "freeBannerFreeWord": "libre",
+      "freeBannerMid": "na modelo, kaya ang mga fallback ay limitado sa mga libreng modelo — nagdaragdag sila ng katatagan na may",
+      "freeBannerNoRisk": "walang panganib sa pagsingil",
+      "freeBannerAfter": ", naka-on man o naka-off ang toggle sa itaas. Nilalaktawan ang anumang bayad na modelo sa ibaba.",
+      "paidBanner": "Maaaring magkagastos ang mga fallback — kung na-rate-limit o down ang iyong default, mag-fall through ang mga request sa mga modelo sa ibaba (bayad, maliban kung saklaw ng iyong OpenRouter BYOK key ang provider na iyon).",
+      "offBanner": "Off (inirerekomenda): ang iyong default na modelo lang ang ginagamit; kung hindi ito available, magaan na nabibigo ang turn sa halip na singilin ang bayad na fallback.",
+      "listLabel": "Mga fallback na modelo — sinusubukan ayon sa pagkakasunod",
+      "suggested": "Iminumungkahi",
+      "emptyBefore": "Walang fallback — ang iyong default ang ginagamit mag-isa. Magdagdag ng isa, o gamitin ang",
+      "emptyAfter": ".",
+      "fallbackModelN": "Fallback na modelo {n}",
+      "pickPlaceholder": "Pumili ng fallback na modelo…",
+      "removeFallbackN": "Alisin ang fallback {n}",
+      "addFallback": "Magdagdag ng fallback",
+      "maxNote": "Nagruruta ang OpenRouter sa hanggang {max} na modelo — ang iyong default kasama ang {fallbacks}."
+    },
+    "voice": {
+      "title": "Boses na interbyu",
+      "description": "Ang default na wikang sinasalita ng iyong twin kapag iniinterbyu ka nito sa boses. Maaari mo pa rin itong palitan kada session sa start screen.",
+      "languageLabel": "Default na wika",
+      "languageHelp": "Ang ilang wika (hal. Hapon) ay isinusulat din sa prompt ng interviewer — hindi lang sa speech engine — para manatili sa wikang iyon ang buong usapan. I-save sa ibaba para ipatupad."
+    },
+    "tabs": {
+      "models": "Mga Modelo",
+      "usage": "Paggamit",
+      "keysAndRetrieval": "Mga Key at pagkuha"
+    },
+    "heading": "Mga Setting",
+    "subheading": "Ang utak na pinapatakbo ng iyong twin, ang iyong mga limitasyon sa gastos, at ang mga key + retrieval engine sa likod nito.",
+    "sectionsNavLabel": "Mga seksyon ng mga setting",
+    "keys": {
+      "connectionsTitle": "Mga Koneksyon",
+      "connectionsDescription": "Ang mga API key na pinapatakbo ng iyong twin.",
+      "retrievalTitle": "Pagkuha",
+      "retrievalDescription": "Kung paano naaalala ng iyong twin ang iyong kaalaman sa oras ng chat.",
+      "indexed": "Na-index",
+      "notIndexed": "Hindi na-index",
+      "localVectorIndexTitle": "Lokal na vector index",
+      "localVectorIndexDetail": "{chunks} chunk · {kb} KB · {source}{built}",
+      "builtSuffix": " · ginawa {date}",
+      "localVectorIndexEmpty": "Magdagdag ng mga file sa ilalim ng Kaalaman, pagkatapos ay i-index para mabuo ang vectors file.",
+      "missingOpenRouterKeyHint": "Magdagdag ng OpenRouter key (sa Mga Koneksyon sa itaas) para mabuo ang retrieval index.",
+      "imageCaptionNote": "Naiindex ang mga larawan sa pamamagitan ng AI caption rito — isang pagtatantya. Para sa totoong image embeddings, ilipat ang backend sa itaas sa File Search.",
+      "set": "Nakatakda",
+      "notProvisioned": "Hindi naka-provision",
+      "fileSearchStoreTitle": "File Search store",
+      "fileSearchStoreEmpty": "Mag-index sa ibaba (o patakbuhin ang provision-store) para gumawa at punan ang store.",
+      "missingGeminiKeyHint": "Magdagdag ng Gemini key (sa Mga Koneksyon sa itaas) para mabuo ang File Search store.",
+      "retrievalOff": "Naka-off ang pagkuha — sumasagot ang twin mula sa persona nito lamang.",
+      "howKeysStoredLabel": "Paano nakaimbak ang mga key",
+      "howKeysStoredTooltip": "Naka-save sa <code>.env.local</code> sa dev (host env vars sa produksyon). Binabawi ng Disconnect ang isang key. Nang walang mga key, tumatakbo pa rin ang twin — isang demo na sagot kasama ang mga sagot mula sa persona lamang.",
+      "openRouterKeyLabel": "OpenRouter API key",
+      "geminiKeyLabel": "Gemini API key",
+      "required": "Kinakailangan",
+      "optional": "Opsyonal",
+      "powers": "pinapagana",
+      "capabilities": {
+        "chat": "Chat",
+        "interview": "Interbyu",
+        "memory": "Memorya",
+        "fileSearch": "File Search",
+        "voiceInterview": "Boses na interbyu"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Mga pang-araw-araw na limitasyon",
+      "dailyCapsDescription": "Nagre-reset araw-araw. Itakda nang maluwag, pagkatapos ay higpitan kung kailangan.",
+      "siteTokensPerDayLabel": "Token ng site / araw",
+      "siteTokensPerDayHint": "Kabuuang token sa lahat ng bisita.",
+      "siteTurnsPerDayLabel": "Turn ng site / araw",
+      "siteTurnsPerDayHint": "Kabuuang mensahe ng chat sa buong site.",
+      "perVisitorTurnsPerDayLabel": "Turn kada bisita / araw",
+      "perVisitorTurnsPerDayHint": "Badyet ng mensahe kada IP.",
+      "perTurnEstimateTitle": "Pagtatantya kada turn",
+      "perTurnEstimateDescription": "Ginagamit para i-pre-charge ang badyet ng token bago sumagot ang modelo.",
+      "simpleTurnLabel": "Simpleng turn (token)",
+      "complexTurnLabel": "Komplikadong turn (token)",
+      "limitMessageTitle": "Mensahe ng limitasyon",
+      "limitMessageDescription": "Ipinapakita sa mga bisita kapag naabot na ang isang limitasyon.",
+      "spendTitle": "Gastos (live mula sa OpenRouter)",
+      "spendDescription": "Ang iyong tunay na AI bill, direkta mula sa OpenRouter — ang pinagmumulan ng katotohanan para sa pera.",
+      "loadingSpend": "Naglo-load ng gastos…",
+      "spendLoadFailed": "Hindi ma-load ang gastos sa ngayon.",
+      "spendToday": "Ngayon",
+      "spendWeek": "Ngayong linggo",
+      "spendMonth": "Ngayong buwan",
+      "spendTotal": "Kabuuan",
+      "noSpendLimit": "<strong>Walang nakatakdang limitasyon sa gastos — walang limit ang iyong bill.</strong> Magtakda ng isa para hard-cap ito →",
+      "spendOfLimit": "{used} sa {limit} na limitasyon",
+      "spendRemaining": "{remaining} ang natitira",
+      "openRouterActivity": "OpenRouter Activity",
+      "requestLogs": "Mga log ng request",
+      "perModelBreakdownNote": "ang per-model na breakdown at mga log ay nasa OpenRouter.",
+      "connectKeyForSpend": "Magkonekta ng OpenRouter key para makita ang tunay na gastos.",
+      "inAppCounters": "Mga in-app counter",
+      "limitsOff": "naka-off ang mga limitasyon",
+      "siteWideToday": "Sa buong site ngayon: {turns} sa {turnsCap} na turn · {tokens} sa {tokensCap} na token",
+      "perInstanceNote": "Tinatantya sa mga instance sa produksyon — binibilang kada serverless instance, kaya ang katotohanan sa totoong pera sa itaas ay ang OpenRouter.",
+      "protectionTitle": "Proteksyon",
+      "protectionDescription": "Ang master switch para sa bawat limitasyon sa itaas. Ang pag-disable nito ay nag-aalis ng iyong mga preno sa gastos.",
+      "capHitNote": "Kapag naabot ang isang limitasyon, makikita ng mga bisita ang iyong palakaibigang mensahe ng limitasyon sa halip na isang tunay na tawag sa modelo. Walang sinisingil pagkalampas sa limitasyon.",
+      "enforceUsageLimits": "Ipatupad ang mga limitasyon sa paggamit",
+      "protectionOnHint": "On — pinoprotektahan ng mga limitasyon ang iyong AI budget.",
+      "protectionOffHint": "Off — walang in-app na limitasyon. Tanging ang iyong OpenRouter credit limit ang makakapigil sa isang lumolobong bill.",
+      "turnOffProtectionConfirm": "I-off ang proteksyon sa paggamit?",
+      "turnOffProtectionBody": "Magagawa ng bawat bisita na mag-chat nang <strong>walang limitasyon kada bisita o sa buong site</strong>. Maaaring pataasin ng biglaang dami ng traffic o pang-aabuso ang iyong OpenRouter bill — ang tanging natitira para pigilan ito ay ang iyong OpenRouter credit limit. Tiyaking nagtakda ka ng isa.",
+      "yesDisableProtection": "Oo, i-disable ang proteksyon",
+      "cancel": "Kanselahin",
+      "setCreditLimit": "Magtakda ng credit limit →"
+    },
+    "retrievalModel": {
+      "loading": "Naglo-load…",
+      "label": "Modelo ng pagkuha ng memorya · Gemini",
+      "separateModelLabel": "Bakit hiwalay na Gemini model ito",
+      "separateModelTooltip": "Gemini-only ang File Search, kaya nananatili itong Gemini kahit na tumatakbo sa OpenRouter ang iyong chat. Hinahanap nito ang tumutugmang mga sipi; ginagamit ang mga ito ng iyong chat model para sumagot.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (latest)",
+        "flash": "Gemini Flash (latest)",
+        "pro": "Gemini Pro (latest)"
+      },
+      "modelHints": {
+        "flashLite": "Inirerekomenda para sa pagkuha — pinakamabilis at pinakamura (kailangan lang natin ang tumutugmang mga sipi, hindi isang pinakintab na sagot)",
+        "flash": "Mas mataas na kalidad, ngunit maaaring mas mabagal sa mabigat na paggamit",
+        "pro": "Pinakamataas na kalidad, pinakamabagal"
+      },
+      "custom": "Custom…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Nise-save",
+      "saved": "Na-save",
+      "save": "I-save",
+      "latestAliasLabel": "Bakit ang mga -latest na alias",
+      "latestAliasTooltip": "Ang mga <code>-latest</code> na alias ay awtomatikong sumusubaybay sa kasalukuyang modelo ng Google, kaya hindi sila masisira kapag inalis ang isang naka-petsang id (tulad ng <code>gemini-2.5-flash</code>)."
+    },
+    "backend": {
+      "loading": "Naglo-load…",
+      "label": "Retrieval backend",
+      "labels": {
+        "local": "Lokal na vectors (mabilis)",
+        "filesearch": "Gemini File Search (managed)",
+        "none": "Off (persona lamang)"
+      },
+      "hints": {
+        "local": "Wala pang 1s · embeddings sa content/.vectors.json · walang database. Pinakamainam para sa corpus na kasinlaki ng portfolio.",
+        "filesearch": "Walang-infra · hinahawakan ang mga PDF + malalaking corpus · mas mabagal (nagpapatakbo ng LLM generation kada lookup).",
+        "none": "Walang pagkuha — sumasagot ang twin mula sa persona nito lamang."
+      },
+      "saving": "Nise-save",
+      "saved": "Na-save",
+      "save": "I-save",
+      "saveThenReindex": "I-save, pagkatapos ay Mag-re-index sa ibaba para may data ang bagong backend."
+    },
+    "showSources": {
+      "loading": "Naglo-load…",
+      "label": "Ipakita ang mga pinagmulan sa chat",
+      "description": "Hayaang makita ng mga bisita ang nakanumerong mga resibo ng pinagmulan kung saan nakabatay ang bawat sagot (i-click ang numero para buksan ang tumutugmang mga sipi). I-off para sa privacy — ginagamit pa rin ng iyong twin ang iyong corpus, hindi lang nito ipapakita kung saan ito kumuha."
+    }
+  },
+  "adminDeploy": {
+    "title": "I-deploy",
+    "subtitle": "I-ship ang iyong twin sa mundo. Kasalukuyang nise-save sa <strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "Preflight",
+      "allPass": "Pumasa ang lahat ng kinakailangang check. Ligtas ka nang mag-deploy.",
+      "needAttention": "{count, plural, one {# kinakailangang item ang nangangailangan ng pansin.} other {# kinakailangang item ang nangangailangan ng pansin.}}",
+      "statusReady": "Handa na",
+      "statusActionNeeded": "Kailangan ng aksyon",
+      "tagRequired": "kinakailangan",
+      "tagOptional": "opsyonal",
+      "openrouter": {
+        "on": "Gagamit ang chat ng mga live na modelo.",
+        "off": "Kung wala ito, tatakbo ang chat sa demo mode."
+      },
+      "gemini": {
+        "label": "Gemini API key",
+        "on": "Available ang pagkuha.",
+        "off": "Kung wala ito, sumasagot ang chat mula sa persona lamang."
+      },
+      "store": {
+        "off": "Mag-provision ng store para paganahin ang mga citation."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (admin gate)",
+        "on": "Protektado ang naka-deploy na Studio — i-unlock ito gamit ang tumutugmang tw_admin cookie.",
+        "off": "Itakda ang ADMIN_TOKEN bago mag-deploy, o mananatiling naka-lock ang /admin sa produksyon. (Hindi ginagate ng OWNER_EMAIL ang admin — nilalampasan lang nito ang mga limitasyon sa paggamit.)"
+      },
+      "gitMode": {
+        "label": "Git-mode admin (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "Magko-commit sa iyong repo ang mga pag-save.",
+        "onIncomplete": "CONFIG_STORE=github ngunit hindi kumpleto ang GITHUB_* — babalik sa mga lokal na file ang mga pag-save.",
+        "off": "Opsyonal: itakda ang CONFIG_STORE=github para i-edit ang naka-deploy na site nang walang database."
+      }
+    },
+    "vercel": {
+      "cardTitle": "I-deploy sa Vercel",
+      "cardDescription": "Ang pinakamabilis na landas patungo sa live na URL.",
+      "step1": "I-push ang repo na ito sa GitHub.",
+      "step2": "Sa Vercel, <strong>Add New → Project</strong> at i-import ang repo (awtomatikong natutukoy ang framework bilang Next.js).",
+      "step3": "Idagdag ang mga environment variable sa ibaba sa ilalim ng Project → Settings → Environment Variables.",
+      "step4": "I-deploy. Live na ang iyong twin.",
+      "openButton": "Buksan ang Vercel"
+    },
+    "env": {
+      "cardTitle": "Mga environment variable",
+      "cardDescription": "I-paste sa Vercel at punan ang mga sekreto.",
+      "copyButton": "Kopyahin ang env"
+    },
+    "domain": {
+      "cardTitle": "Custom na domain",
+      "cardDescription": "Gawin itong sa iyo.",
+      "body": "Sa Vercel → Project → Settings → Domains, idagdag ang iyong domain at sundin ang mga tagubilin sa DNS. Pagkatapos ay i-update ang <code>NEXT_PUBLIC_SITE_URL</code> sa huling URL para tama ang pag-resolve ng metadata at mga link preview."
+    },
+    "copyButton": {
+      "copy": "Kopyahin",
+      "copied": "Nakopya na"
+    }
+  },
+  "adminKnowledge": {
+    "title": "Kaalaman",
+    "subtitle": "Lahat ng pinagbabatayan ng iyong twin — ang mga dokumento at tala kung saan ito nakaugat, at ang mga proyektong ipinapakita sa iyong portfolio.",
+    "explore": "Galugarin",
+    "add": "Magdagdag",
+    "save": "I-save",
+    "cancel": "Kanselahin",
+    "delete": "I-delete",
+    "sectionsNav": "Mga seksyon ng Kaalaman",
+    "untitledProject": "Proyektong walang pamagat",
+    "projectNamePlaceholder": "Pangalan ng proyekto",
+    "filterPlaceholder": "Salain…",
+    "readOnlyHere": " · read-only dito",
+    "itemCount": "{count, plural, =0 {Walang item} one {# item} other {# item}}",
+    "noMatches": "Walang tugma para sa “{filter}”.",
+    "renameAria": "Palitan ang pangalan ng {name}",
+    "actionsForAria": "Mga aksyon para sa {name}",
+    "deleteProjectAria": "I-delete ang proyekto",
+    "backToProjects": "Bumalik sa Mga Proyekto",
+    "tabs": {
+      "documents": "Mga Dokumento",
+      "projects": "Mga Proyekto"
+    },
+    "documentsFootnote": {
+      "lead": "Awtomatikong nire-re-index ang mga upload at edit. May mga file na binagong maramihan sa labas ng Studio?",
+      "link": "Mag-re-index sa Mga Setting",
+      "tail": "para i-refresh ang memorya ng iyong twin."
+    },
+    "toast": {
+      "deleteFailed": "Hindi ma-delete ang file.",
+      "removed": "Inalis ang {name}",
+      "networkError": "Network error — hindi ma-delete."
+    },
+    "addMenu": {
+      "uploadFiles": "Mag-upload ng mga file",
+      "importFromUrl": "Mag-import mula sa URL",
+      "writeNote": "Sumulat ng tala",
+      "add": "Magdagdag",
+      "cancel": "Kanselahin",
+      "fetchAndSave": "Kunin at i-save"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "Kunin at i-save"
+    },
+    "emptyState": {
+      "title": "Wala pang memorya",
+      "writable": "Magdagdag ng dokumento, mag-import ng URL, o interbyuhin ang iyong twin sa boses — lahat dito ay nagiging batayan ng mga sagot nito.",
+      "readOnly": "Magdagdag ng mga dokumento (.md / .txt / .pdf / .docx / mga larawan …) sa content/ sa repo para bigyan ang iyong twin ng mapagbabatayan."
+    },
+    "table": {
+      "caption": "Mga dokumento ng kaalaman",
+      "name": "Pangalan",
+      "type": "Uri",
+      "size": "Laki",
+      "actions": "Mga Aksyon"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "AI caption",
+        "tip": "Mahahanap sa pamamagitan ng AI caption ng larawan — isang pagtatantya. Para sa totoong image embeddings, ilipat ang retrieval backend sa File Search."
+      },
+      "notIndexed": {
+        "label": "Hindi na-index",
+        "tip": "Ang format na ito ay nagiging batayan lamang sa ilalim ng File Search backend."
+      }
+    },
+    "rowActions": {
+      "view": "Tingnan",
+      "actions": "Mga Aksyon",
+      "open": "Buksan",
+      "rename": "Palitan ang pangalan",
+      "autoManaged": "Awtomatikong pinamamahalaan",
+      "delete": "I-delete"
+    },
+    "deleteDocument": {
+      "title": "I-delete ang dokumentong ito?",
+      "description": "Aalisin ang <name></name> mula sa iyong corpus at ire-re-index ang memorya ng iyong twin nang wala ito. Hindi ito mababawi."
+    },
+    "deleteProject": {
+      "title": "I-delete ang proyektong ito?",
+      "description": "Aalisin ang <name></name> mula sa iyong portfolio. Mananatili sa iyong corpus ang anumang file at tala nito. Hindi ito mababawi.",
+      "fallbackName": "Ang proyektong ito",
+      "confirmLabel": "I-delete ang proyekto"
+    },
+    "projectsEmpty": "Wala pang proyekto — gamitin ang <add>Magdagdag</add> sa itaas.",
+    "status": {
+      "live": "Live",
+      "wip": "Kasalukuyang ginagawa",
+      "archived": "Naka-archive"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "Live",
+      "wip": "Kasalukuyang ginagawa",
+      "archived": "Naka-archive"
+    },
+    "notFound": {
+      "title": "Hindi nahanap ang proyekto",
+      "description": "Walang proyektong tumutugma sa <slug></slug>. Maaaring napalitan ng pangalan o naalis ito."
+    },
+    "fields": {
+      "name": "Pangalan",
+      "slug": "Slug",
+      "slugHint": "URL-safe, kebab-case.",
+      "slugHintLocked": "Naka-lock — may nakakabit na nilalaman ang proyektong ito (README/upload), kaya hindi mapapalitan ang URL nito.",
+      "description": "Paglalarawan",
+      "tags": "Mga Tag",
+      "tagsHint": "Pinaghihiwalay ng kuwit.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "Taon",
+      "yearPlaceholder": "2025",
+      "status": "Status",
+      "statusHint": "Ipinapakita bilang badge sa card.",
+      "icon": "Icon",
+      "iconHint": "Opsyonal. Pinapalitan ang initials chip.",
+      "liveUrl": "Live na URL",
+      "liveUrlHint": "Ang naka-deploy na app (opsyonal).",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "URL ng Repo",
+      "repoUrlHint": "GitHub o pinagmulan (opsyonal).",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "Case Study (Opsyonal)",
+      "description": "Magdagdag ng mas malalim na salaysay para sa detalye na page ng proyekto.",
+      "problem": "Problema",
+      "approach": "Paraan",
+      "outcome": "Resulta",
+      "learning": "Natutunan",
+      "learningHint": "Ano ang natutunan mo? (opsyonal)"
+    },
+    "dropzone": {
+      "prompt": "Ihulog ang mga <md></md> / <txt></txt> na file dito, o",
+      "uploadFiles": "Mag-upload ng mga file",
+      "savedAs": "Na-save bilang <pattern></pattern> at na-index kasama ang iyong corpus.",
+      "noFiles": "Wala pang na-upload na file para sa proyektong ito."
+    },
+    "docEditor": {
+      "newNoteTitle": "Bagong tala",
+      "backToKnowledge": "Bumalik sa Kaalaman",
+      "deleteAria": "I-delete ang {name}",
+      "confirmDeleteAria": "Kumpirmahin ang pag-delete ng {name} — permanente",
+      "delete": "I-delete",
+      "confirmDelete": "Kumpirmahin ang pag-delete",
+      "confirmDeleteStatus": "Pindutin muli ang kumpirmahin ang pag-delete para permanenteng alisin ang dokumentong ito.",
+      "fileNameLabel": "Pangalan ng file",
+      "fileNameHint": ".md, .mdx, o .txt — naka-default sa .md kung walang inilagay na extension.",
+      "tabSource": "Source",
+      "tabEdit": "I-edit",
+      "tabPreview": "Preview",
+      "textareaSourceAria": "Source ng dokumento",
+      "textareaContentAria": "Nilalaman ng dokumento (markdown)",
+      "textareaPlaceholder": "# Pamagat\n\nSumulat sa markdown — mga katotohanan, kuwento, proyekto, opinyon…",
+      "nothingToPreview": "Wala pang ipe-preview.",
+      "reindexAfterSaving": "Mag-re-index pagkatapos i-save",
+      "reindexNeedsKey": "Magdagdag ng Gemini key para mag-re-index",
+      "createNote": "Gumawa ng tala",
+      "save": "I-save",
+      "binary": {
+        "imageTitle": "Isa itong larawan",
+        "binaryTitle": "Isa itong binary na dokumento",
+        "imageBody": "Naiindex ang mga larawan sa pamamagitan ng Gemini File Search (multimodal) ngunit hindi mape-preview o ma-edit dito.",
+        "binaryBody": "Naiindex ang file na ito sa pamamagitan ng Gemini File Search ngunit hindi mape-preview o ma-edit bilang teksto rito.",
+        "replaceHint": "I-delete at i-upload muli para palitan ito."
+      },
+      "toast": {
+        "nameRequired": "Bigyan ng pangalan ang tala (hal. notes.md).",
+        "saveFailed": "Hindi ma-save.",
+        "reindexFailed": "Na-save, ngunit nabigo ang pag-re-index — subukang muli mula sa Mga Setting.",
+        "created": "Ginawa ang {name}",
+        "saved": "Na-save ang {name}",
+        "reindexedDescription": "Na-re-index sa memorya ng iyong twin.",
+        "reindexHintDescription": "Mag-re-index sa Mga Setting para i-update ang memorya ng iyong twin.",
+        "saveNetworkError": "Network error — hindi ma-save.",
+        "deleteFailed": "Hindi ma-delete.",
+        "removed": "Inalis ang {name}",
+        "deleteNetworkError": "Network error — hindi ma-delete."
+      }
+    },
+    "reindex": {
+      "indexing": "Nag-iindex…",
+      "reindex": "Mag-re-index",
+      "indexNow": "Mag-index ngayon",
+      "rebuildHint": "Muling binubuo ang index mula sa iyong kasalukuyang corpus.",
+      "firstTimeHint": "Binubuo ang index sa unang pagkakataon.",
+      "toast": {
+        "indexFailed": "Hindi ma-index.",
+        "reindexed": "Na-re-index ang iyong corpus",
+        "freshIndex": "Bumuo ng sariwang index",
+        "itemCount": "{count, plural, one {# item.} other {# item.}}",
+        "networkError": "Network error — hindi ma-index."
+      }
+    },
+    "graph": {
+      "canvasAria": "Knowledge graph: {nodeCount} na konektadong node sa {docCount, plural, one {# dokumento} other {# dokumento}}, mga proyekto, paksa at tag. Gamitin ang mga arrow key para mag-pan, plus at minus para mag-zoom.",
+      "zoomIn": "Mag-zoom in",
+      "zoomOut": "Mag-zoom out",
+      "resetView": "I-reset ang view",
+      "closeDetails": "Isara ang mga detalye",
+      "detailsAria": "{kind} na detalye: {label}",
+      "openDocument": "Buksan ang dokumento",
+      "open": "Buksan",
+      "linkedTo": "Naka-link sa {list}.",
+      "standalone": "Hindi pa naka-link sa ibang paksa o proyekto — isang nakatayong pinagmulan.",
+      "kind": {
+        "self": {
+          "label": "Ikaw",
+          "blurb": "Ang sentro ng iyong twin — lahat ay bumabalik dito."
+        },
+        "document": {
+          "label": "Dokumento",
+          "blurb": "Isang source file kung saan kumukuha ang iyong twin."
+        },
+        "topic": {
+          "label": "Paksa",
+          "blurb": "Isang heading ng seksyon na ibinabahagi sa iyong mga dokumento."
+        },
+        "project": {
+          "label": "Proyekto",
+          "blurb": "Isang bagay na iyong ginawa."
+        },
+        "tag": {
+          "label": "Tag",
+          "blurb": "Isang temang ibinabahagi sa mga proyekto."
+        }
+      },
+      "legend": {
+        "self": "Ikaw",
+        "documents": "Mga Dokumento",
+        "topics": "Mga Paksa",
+        "projects": "Mga Proyekto",
+        "tags": "Mga Tag"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# dokumento} other {# dokumento}}",
+        "topic": "{count, plural, one {# paksa} other {# paksa}}",
+        "project": "{count, plural, one {# proyekto} other {# proyekto}}",
+        "tag": "{count, plural, one {# tag} other {# tag}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {Dokumento} other {Mga Dokumento}}",
+        "topic": "{count, plural, one {Paksa} other {Mga Paksa}}",
+        "project": "{count, plural, one {Proyekto} other {Mga Proyekto}}",
+        "tag": "{count, plural, one {Tag} other {Mga Tag}}"
+      }
+    },
+    "map": {
+      "closeMap": "Isara ang mapa",
+      "close": "Isara",
+      "emptyTitle": "Lumalago ang iyong mapa habang nagdaragdag ka ng mga memorya",
+      "emptyBody": "Magdagdag ng dokumento o interbyuhin ang iyong twin, at ang mga koneksyong nalalaman namin tungkol sa iyo ay iguguhit dito."
+    },
+    "projectIcon": {
+      "uploadAria": "Mag-upload ng icon ng proyekto",
+      "remove": "Alisin",
+      "hint": "Square PNG/SVG. Babalik sa initials.",
+      "toast": {
+        "notImage": "Mangyaring pumili ng image file.",
+        "tooLarge": "Masyadong malaki ang larawang iyon (max 8MB).",
+        "readFailed": "Hindi mabasa ang larawang iyon — subukan ang iba."
+      }
+    },
+    "interviewAbout": "Mag-interbyu tungkol sa {name}",
+    "interviewAboutThis": "Mag-interbyu tungkol dito"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "Iskor sa accessibility na {score} sa 100",
+    "a11yBadgeTitle": "WCAG AA na iskor {score}/100 (pinakamababa sa light/dark)",
+    "add": "Magdagdag",
+    "appIconsNote": "Awtomatikong ginagamit ng mga app icon ang iyong logo.",
+    "applyAndSave": "Ilapat at I-save",
+    "attachScreenshot": "Maglakip ng screenshot",
+    "autoFixToAA": "Auto-fix sa AA",
+    "borderRadius": "Border radius",
+    "brandBasics": "Mga pangunahing brand",
+    "brandBasicsDescription": "Ang iyong logo at ang footer credit badge. Ang pangalan at tagline ay nasa Pagkakakilanlan.",
+    "brandLoading": "Naglo-load ng brand…",
+    "brandSaved": "Na-save ✓",
+    "colorsEditingPrefix": "Ine-edit ang palette ng",
+    "colorsEditingSuffix": "mode. Magpalit ng mode mula sa itaas na bar para i-edit ang kabilang panig.",
+    "copied": "Nakopya na",
+    "copyCss": "Kopyahin ang CSS",
+    "describeTheVibe": "Ilarawan ang vibe",
+    "failingPairs": "Bumabagsak na pares · {count}",
+    "fontCustomCurrent": "kasalukuyan",
+    "fontCustomOption": "Custom — {family}",
+    "fontFallbackNote": "Babalik ang mga stack sa system family, kaya palaging nagre-render ang preview kahit hindi naka-install nang lokal ang isang web font.",
+    "fontFamily": "Font family",
+    "fontMono": "Mono",
+    "fontMonoPlaceholder": "Pumili ng monospace…",
+    "fontPickPlaceholder": "Pumili ng font…",
+    "fontSans": "Sans-serif",
+    "fontSansPlaceholder": "Pumili ng sans-serif…",
+    "fontSerif": "Serif",
+    "fontSerifPlaceholder": "Pumili ng serif…",
+    "footNote": "WCAG 2.1 · teksto 4.5:1 (AA) / 7:1 (AAA), UI elements 3:1 (1.4.11). Ang mga pang-dekorasyong border ay advisory — hindi sila binibilang laban sa iskor. Ang mga translucent na halaga ay isinasama sa kanilang background.",
+    "generate": "Bumuo",
+    "generateSubtitle": "Ilarawan ang isang vibe, maglagay ng screenshot, o mag-paste ng URL.",
+    "generateTitle": "Bumuo ng tema",
+    "groupDecorative": "Dekoratibo",
+    "groupText": "Teksto",
+    "groupUiElements": "Mga UI element",
+    "keyGateAddOneIn": "Magdagdag ng isa sa",
+    "keyGatePrefix": "Nangangailangan ng",
+    "keyGateSettingsLink": "Settings → Keys",
+    "keyGateSuffix": "ang AI generation — o gamitin ang Sorpresahin ako, pumili ng preset, o i-edit ang mga token nang direkta.",
+    "letterSpacing": "Letter spacing",
+    "letterSpacingNotePrefix": "Default na tracking para sa preview surface. I-override kada component gamit ang",
+    "letterSpacingNoteSuffix": "na mga utility.",
+    "levelLarge": "Malaki",
+    "levelSubtle": "Banayad",
+    "logoStyle": "Estilo ng logo",
+    "logoStyleMonogram": "Monogram (ang aking initials)",
+    "logoStylePhoto": "Gamitin muli ang aking personal na larawan",
+    "logoStyleUpload": "Mag-upload ng logo",
+    "logoStyleWordmark": "Pangalan ng site (teksto)",
+    "logoUpload": {
+      "errorNotImage": "Mangyaring pumili ng image file.",
+      "errorTooLarge": "Masyadong malaki ang larawang iyon (max 8MB).",
+      "errorReadFailed": "Hindi mabasa ang larawang iyon — subukan ang iba.",
+      "uploadAriaLabel": "Mag-upload ng logo",
+      "description": "Pinakamainam ang PNG o SVG na may transparent na background. Kapag nakatakda, pinapalitan nito ang pangalan ng iyong site sa header.",
+      "remove": "Alisin ang logo"
+    },
+    "modeDark": "dark",
+    "modeDarkLabel": "Dark",
+    "modeLight": "light",
+    "modeLightLabel": "Light",
+    "modeSwitch": {
+      "switchToDark": "Lumipat sa dark mode",
+      "switchToLight": "Lumipat sa light mode",
+      "colorMode": "Color mode",
+      "lightMode": "Light mode",
+      "darkMode": "Dark mode"
+    },
+    "openColorPicker": "Buksan ang color picker para sa {token}",
+    "outOf100": "/100",
+    "pasteUrl": "Mag-paste ng URL",
+    "photoHint": "Ginagamit ang iyong personal na larawan mula sa Pagkakakilanlan.",
+    "photoHintNoAvatar": "Ginagamit ang iyong personal na larawan mula sa Pagkakakilanlan — magdagdag muna ng isa sa Pagkakakilanlan.",
+    "poweredByLabel": "Ipakita ang \"Powered by\" badge",
+    "presetCurrentTheme": "Kasalukuyang tema",
+    "presetCustom": "Custom",
+    "presetCustomAaFixed": "Custom (AA-fixed)",
+    "presetFromScreenshot": "Mula sa screenshot",
+    "presetFromUrl": "Mula sa {host}",
+    "presetFromVibe": "Vibe: {vibe}",
+    "presets": "Mga Preset",
+    "previewCards": "Mga Card",
+    "previewDashboard": "Dashboard",
+    "previewPalette": "Palette",
+    "previewSite": "Site",
+    "previewTypography": "Typography",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "Wala",
+    "radiusNote": "Iisang pinagmulan — ang sm/md/lg/xl ay hinahango sa pag-export.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "I-randomize ang tema",
+    "randomizeTitle": "I-randomize",
+    "removeImage": "Alisin ang larawan",
+    "removeUrl": "Alisin ang URL",
+    "requirementAdvisory": "advisory",
+    "save": "I-save",
+    "saveBrand": "I-save ang brand",
+    "saving": "Nise-save…",
+    "shadow": "Shadow",
+    "shadowBold": "Mas malakas na lift, ~2× ang default na opacity.",
+    "shadowBrutal": "Matitigas na offset, walang blur — para sa brutalism / neobrutalism.",
+    "shadowDefault": "Mga default ng shadcn — banayad na elevation.",
+    "shadowNone": "Patag — walang shadow kahit saan.",
+    "shadowSoft": "Banayad na ambient na lalim, mababang kontrast.",
+    "subtitleAllPairsAA": "Lahat ng pares ay pumasa sa AA.",
+    "subtitleFailingAA": "{count, plural, one {# pares} other {# pares}} ang bumabagsak sa AA.",
+    "subtitleNoHardFailures": "Walang matitinding pagkabigo.",
+    "surpriseMe": "Sorpresahin ako",
+    "tabA11y": "A11y",
+    "tabBrand": "Brand",
+    "tabColors": "Mga Kulay",
+    "tabControls": "Mga Kontrol",
+    "tabGenerate": "Bumuo",
+    "tabOther": "Iba pa",
+    "tabPreview": "Preview",
+    "tabType": "Type",
+    "themeSuggestionsAriaLabel": "Mga mungkahi sa tema",
+    "themeToggle": {
+      "toggleDarkMode": "I-toggle ang dark mode"
+    },
+    "toastAlreadyAA": "AA na — walang aayusin.",
+    "toastAutoFixedToAA": "Awtomatikong naayos sa AA.",
+    "toastChooseImage": "Mangyaring pumili ng image file.",
+    "toastClipboardBlocked": "Naka-block ang clipboard — hindi makopya.",
+    "toastCopied": "Nakopya ang globals.css sa clipboard",
+    "toastFixedToAA": "Naayos ang {count, plural, one {# pares} other {# pares}} sa AA",
+    "toastFixedToAADescription": "Napanatili ang hue + chroma.",
+    "toastGenerateFailed": "Hindi makabuo ng tema — subukang muli.",
+    "toastGenerateNetworkError": "Network error — hindi makabuo.",
+    "toastImageReadFailed": "Hindi mabasa ang larawang iyon — subukan ang iba.",
+    "toastImageTooLarge": "Masyadong malaki ang larawang iyon (max 8MB).",
+    "toastRandomized": "Na-randomize · {label}",
+    "toastSaveFailed": "Hindi ma-save ang tema.",
+    "toastSaveNetworkError": "Network error — hindi ma-save.",
+    "toastSaved": "Na-save sa app/theme.css — i-reload para makita ito sa buong site",
+    "toastSurprise": "Sorpresa · {label}",
+    "toastThemeGenerated": "Nabuo ang tema",
+    "tokenOnToken": "{fg} sa {bg}",
+    "trackingNormal": "Normal",
+    "trackingTight": "Tight",
+    "trackingTighter": "Tighter",
+    "trackingWide": "Wide",
+    "trackingWider": "Wider",
+    "trackingWidest": "Widest",
+    "typeYourOwnVibePrefix": "O i-type ang sarili mong vibe sa ibaba. · pindutin ang",
+    "typeYourOwnVibeSuffix": "para mag-shuffle",
+    "urlPlaceholder": "Mag-paste ng URL — hal. linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "First-run setup"
+    },
+    "nav": {
+      "back": "Bumalik",
+      "next": "Susunod",
+      "saving": "Nise-save…",
+      "saved": "Na-save",
+      "finishAndSave": "Tapusin at i-save"
+    },
+    "preview": {
+      "show": "I-preview ang iyong site",
+      "hide": "Itago ang preview",
+      "liveLabel": "Live na preview",
+      "defaultName": "Ang Iyong Pangalan",
+      "defaultRole": "Ang Iyong Tungkulin",
+      "defaultHeroSubtitle": "Tanungin mo ako tungkol sa aking gawa, sa aking panlasa, o sa kung ano ang ginagawa ko.",
+      "defaultCtaLabel": "Makipag-ugnayan",
+      "defaultComposerPlaceholder": "Itanong mo kahit ano…",
+      "portfolio": "Portfolio",
+      "newChat": "Bagong chat",
+      "searchChats": "Maghanap ng mga chat",
+      "projects": "Mga Proyekto",
+      "recent": "Kamakailan",
+      "recentChatExample": "Ano ang ginawa mo kamakailan?",
+      "heroGreeting": "Kumusta, ako si {firstName}."
+    },
+    "previewMode": {
+      "light": "Light",
+      "system": "System",
+      "dark": "Dark",
+      "ariaLabel": "I-preview sa {mode} mode"
+    },
+    "interview": {
+      "defaultName": "ang iyong twin"
+    },
+    "save": {
+      "configFailed": "Nabigo ang pag-save ng config ({status})",
+      "themeFailed": "Nabigo ang pag-save ng tema ({status})",
+      "genericError": "May nangyaring mali habang nise-save.",
+      "defaultHeroSubtitle": "Tanungin mo ako tungkol sa aking gawa, sa aking panlasa, o sa kung ano ang ginagawa ko.",
+      "defaultComposerPlaceholder": "Ano ang gusto mong malaman?"
+    },
+    "steps": {
+      "identity": {
+        "label": "Pagkakakilanlan",
+        "title": "Sino ang iyong twin?",
+        "blurb": "Ang iyong pangalan at tungkulin lang — pupunan ng iyong twin ang iba."
+      },
+      "brand": {
+        "label": "Brand",
+        "title": "Gawin itong sa iyo",
+        "blurb": "Pumili ng itsura — nagpe-preview ito sa buong page. Opsyonal ang mga link."
+      },
+      "models": {
+        "label": "Mga Modelo",
+        "title": "Piliin ang utak",
+        "blurb": "Piliin ang modelong gagamitin ng iyong twin sa pagsagot."
+      },
+      "usage": {
+        "label": "Paggamit",
+        "title": "Itakda ang iyong mga guardrail",
+        "blurb": "Mga pang-araw-araw na limitasyon para manatili sa kontrol mo ang iyong AI budget."
+      },
+      "corpus": {
+        "label": "Memorya",
+        "title": "Ibigay ang iyong kuwento",
+        "blurb": "Hayaang interbyuhin ka ng iyong twin — o mag-paste / mag-upload ng ilang bagay. Maaari mo itong laktawan."
+      },
+      "review": {
+        "label": "Suriin",
+        "title": "Suriin at ilunsad",
+        "blurb": "Kumpirmahin ang lahat, pagkatapos ay i-save at mag-go-live."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "Ang iyong pangalan",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "Tungkulin o craft",
+        "placeholder": "Applied AI, UX Lead"
+      },
+      "derivedHint": "Iyon lang ang kailangan namin — ang pagbati, headline, at hero copy ng iyong twin ay napupunan mula rito. I-tweak ang anuman sa ibaba ngayon, o pinuhin ito mamaya sa admin, sa Theme Studio, o sa pamamagitan ng pagpapa-<interview>interbyu sa iyo</interview> ng iyong twin.",
+      "voiceSection": {
+        "title": "I-fine-tune ang boses at mga detalye",
+        "description": "Pagbati, headline, bio, at mga guardrail — lahat opsyonal."
+      },
+      "shortBio": {
+        "label": "Maikling bio",
+        "placeholder": "Isa o dalawang pangungusap tungkol sa kung sino ka at kung ano ang ginagawa mo.",
+        "hint": "Isang nakabatay na buod. Ang iyong buong kuwento ay nasa corpus na isi-sync mo mamaya."
+      },
+      "headline": {
+        "label": "Header headline",
+        "placeholder": "Applied AI, UX Lead sa Acme"
+      },
+      "subheadline": {
+        "label": "Header sub-line",
+        "placeholder": "Isang maikling tagline (opsyonal)"
+      },
+      "greeting": {
+        "label": "Pagbati sa chat",
+        "placeholder": "Kumusta — isa akong AI na bersyon ni {name}. Tanungin mo ako tungkol sa aking gawa, mga proyekto, o background.",
+        "hint": "Ang unang mensaheng nakikita ng bisita kapag bumukas ang chat."
+      },
+      "positioning": {
+        "label": "Boses at positioning",
+        "placeholder": "Sumagot sa unang panauhan, mainit at maigsi. Manatiling nakabatay sa nakuhang konteksto — huwag kailanman mag-imbento ng mga katotohanan.",
+        "hint": "Mga tuntuning free-text na inilalagay sa system prompt — tono, framing, at kung paano haharapin ang mga hindi alam."
+      },
+      "guardrails": {
+        "label": "Mga Guardrail",
+        "placeholder": "Magsabi lamang ng mga katotohanang sinusuportahan ng nakuhang CONTEXT.\nHuwag kailanman gumawa-gawa ng mga employer, petsa, o sukatan.\nKung hindi sigurado, sabihin ito at mag-alok na ikonekta.",
+        "hint": "Isang matigas na panuntunan kada linya. Mahigpit na ipinapatupad sa system prompt."
+      },
+      "linksSection": {
+        "title": "Saan ka mahahanap",
+        "description": "Mga link na ipinapakita sa iyong site — at kapaki-pakinabang na konteksto para sa iyong twin. Lahat opsyonal."
+      },
+      "email": {
+        "label": "Email"
+      },
+      "derived": {
+        "whoNamed": "AI twin ni {first}",
+        "whoUnnamed": "isang AI twin",
+        "greeting": "Kumusta — ako si {who}. Tanungin mo ako tungkol sa aking gawa, kung paano ako mag-isip, o kung ano ang ginagawa ko.",
+        "shortBio": "{role}. Tanungin mo ako tungkol sa aking gawa, kung paano ako mag-isip, at kung ano ang ginagawa ko.",
+        "positioningWithRole": "Sumagot sa unang panauhan, mainit at maigsi, tulad ng isang maalalahanin at bihasang {role}. Manatiling nakabatay sa nakuhang konteksto — huwag kailanman mag-imbento ng mga katotohanan, titulo, petsa, o numero. Maunang ibigay ang resulta, pagkatapos ang paraan. Kung hindi mo alam, sabihin ito at mag-alok na ikonekta.",
+        "positioning": "Sumagot sa unang panauhan, mainit at maigsi. Manatiling nakabatay sa nakuhang konteksto — huwag kailanman mag-imbento ng mga katotohanan, titulo, petsa, o numero. Maunang ibigay ang resulta, pagkatapos ang paraan. Kung hindi mo alam, sabihin ito at mag-alok na ikonekta."
+      }
+    },
+    "brand": {
+      "themeLabel": "Tema",
+      "themeDescription": "Pumili nang random o pumili ng panimulang palette — agad na nag-a-update ang buong page (mga kulay, sulok, shadow, font). Iwanang hindi nagagalaw para panatilihin ang kasalukuyang tema.",
+      "ctaSection": {
+        "title": "Call-to-action at footer",
+        "description": "Ang iyong header button at ang “powered by” credit — lahat opsyonal."
+      },
+      "ctaLabel": {
+        "label": "Label ng header button",
+        "placeholder": "Makipag-ugnayan"
+      },
+      "ctaHref": {
+        "label": "Link ng header button"
+      },
+      "poweredBy": {
+        "label": "Ipakita ang “Powered by Twinfolio”",
+        "description": "Isang maliit na footer credit. I-off ito para sa ganap na white-label na site."
+      }
+    },
+    "models": {
+      "defaultLabel": "Default na modelo",
+      "loadingCatalog": "Naglo-load ng katalogo…",
+      "catalogFailed": "Hindi ma-load ang live na katalogo — maglagay ng OpenRouter model id nang direkta.",
+      "pickerPlaceholder": "Piliin ang default na modelo…",
+      "freeNote": "<strong>Mahusay gumana ang mga libreng modelo rito.</strong> Ang $0 na mga modelo ng OpenRouter ay tumatakbo sa parehong chat API (may rate-limit — humigit-kumulang 20/min at 50/araw, ~1,000/araw kapag nakadagdag ka na ng $10 sa credits). Tumatakbo ang memorya ng iyong twin sa Gemini File Search alinmang paraan, kaya walang epekto sa pagkuha ang isang libreng modelo."
+    },
+    "usage": {
+      "intro": "Tumatakbo ang iyong twin sa <your>iyong</your> AI budget. Pinipigilan ng mga limitasyong ito ang iisang bisita — o isang abalang araw — na maubos ito.",
+      "enforce": {
+        "label": "Ipatupad ang mga limitasyon sa paggamit",
+        "description": "Kapag naka-off, hindi pinapansin ang mga limitasyon sa ibaba at hindi minimetro ang chat."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "Kada bisita / araw",
+          "hint": "Mga turn na nakukuha ng isang bisita kada araw."
+        },
+        "siteTurns": {
+          "label": "Turn ng site / araw",
+          "hint": "Kabuuang turn sa lahat ng bisita."
+        },
+        "siteTokens": {
+          "label": "Token ng site / araw",
+          "hint": "Kabuuang badyet ng token kada araw."
+        }
+      },
+      "cost": {
+        "title": "Tinatayang gastos sa mga limitasyong ito",
+        "freeModel": "Libreng modelo",
+        "perDay": "/araw",
+        "perVisitorCaption": "Kada bisita, sa kanilang limitasyon",
+        "siteWideCaption": "Limitasyon sa buong site",
+        "footnote": "Magaspang na pagtatantya gamit ang <model></model> sa ~{tokens} na token/turn — nag-iiba ang aktwal na gastos ayon sa haba ng mensahe."
+      },
+      "limitMessage": {
+        "label": "Mensahe kapag naabot ang limitasyon",
+        "placeholder": "Tumatakbo ang demo na ito sa sariling AI budget ng may-ari, na nagastos na para sa araw na ito. Mangyaring bumalik bukas.",
+        "hint": "Ipinapakita sa bisita kapag naabot ang anumang limitasyon."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "Ikonekta ang iyong mga key",
+        "description": "Kailangan para sa interbyu, chat, at memorya — naka-save sa iyong environment, hindi na muling ipapakita.",
+        "intro": "Ang iyong twin ay <talks>nagsasalita</talks> sa pamamagitan ng OpenRouter at <remembers>naaalala</remembers> sa pamamagitan ng Gemini File Search — isang managed at walang-database na store.",
+        "openrouterLabel": "OpenRouter API key",
+        "geminiLabel": "Gemini API key"
+      },
+      "interview": {
+        "title": "Hayaang interbyuhin ka ng iyong twin",
+        "recommended": "Inirerekomenda",
+        "descriptionVoice": "Isang realtime na boses na chat (o mag-type na lang) — nagtatanong ito tungkol sa iyong gawa at ginagawang masaganang entry sa corpus ang iyong mga sagot, rito mismo sa loob ng ilang minuto.",
+        "descriptionText": "Nagtatanong ito tungkol sa iyong gawa at ginagawang masaganang entry sa corpus ang iyong mga sagot — ang pinakamaraming konteksto na maibibigay mo, sa loob ng ilang minuto.",
+        "startButton": "Magsimula ng interbyu",
+        "needKey": "Magdagdag ng OpenRouter key (teksto) o Gemini key (boses) sa itaas para paganahin ito.",
+        "textReady": "Handa na ang text interview. Magdagdag ng Gemini key sa itaas para sa realtime na boses."
+      },
+      "manual": {
+        "title": "O idagdag mo mismo",
+        "description": "Ilang linya, o isang résumé / LinkedIn export.",
+        "storyLabel": "Ang iyong kuwento",
+        "storyPlaceholder": "Isa o dalawang linya — kung sino ka, ano ang ginagawa mo, ilang proyektong ipinagmamalaki mo.",
+        "storeReady": "Na-index — handa na ang store",
+        "indexing": "Nag-iindex…",
+        "indexButton": "I-index ang aking idinagdag",
+        "indexHint": "Iniindex ang iyong na-paste na kuwento + anumang na-upload na file.",
+        "indexNeedKey": "Magdagdag ng Gemini key sa itaas para mag-index."
+      },
+      "toast": {
+        "indexFailed": "Hindi ma-index ang iyong kuwento.",
+        "indexed": "Na-index — magagamit na ito ng iyong twin ngayon",
+        "indexedCount": "{count, plural, one {# item} other {# item}} sa store.",
+        "indexNetworkError": "Network error — hindi ma-index."
+      },
+      "upload": {
+        "addFailed": "Hindi maidagdag ang mga file na iyon.",
+        "added": "Nagdagdag ng {count, plural, one {# file} other {# file}} sa iyong corpus.",
+        "networkError": "Network error — hindi ma-upload.",
+        "uploading": "Nag-a-upload…",
+        "dropzone": "Maghulog ng résumé o dokumento — o mag-click para mag-browse",
+        "inCorpus": "{count} sa corpus"
+      }
+    },
+    "review": {
+      "customTheme": "Custom na tema",
+      "unchangedTheme": "Hindi nabago (kasalukuyang tema)",
+      "sections": {
+        "identity": "Pagkakakilanlan",
+        "look": "Itsura",
+        "models": "Mga Modelo",
+        "memoryAndKeys": "Memorya at mga key"
+      },
+      "rows": {
+        "name": "Pangalan",
+        "role": "Tungkulin",
+        "theme": "Tema",
+        "poweredBy": "Powered-by credit",
+        "default": "Default",
+        "openrouterKey": "OpenRouter key",
+        "geminiKey": "Gemini key",
+        "fileSearchStore": "File Search store",
+        "contentSource": "Pinagmulan ng nilalaman",
+        "indexableFiles": "Mga file na mai-index"
+      },
+      "values": {
+        "shown": "Ipinapakita",
+        "hidden": "Nakatago",
+        "notProvisioned": "Hindi naka-provision",
+        "localFiles": "Mga lokal na file",
+        "fileCount": "{count, plural, one {# file} other {# file}}"
+      },
+      "status": {
+        "ready": "Handa na",
+        "missing": "Nawawala"
+      },
+      "reassurance": {
+        "withTheme": "Sa pag-save, isinusulat ang iyong config at inilalapat ang napiling tema, pagkatapos ay dadalhin ka sa iyong live na site. Walang inilalathala hangga't hindi ka nagse-save, at maaari mong patakbuhin muli ang setup na ito o i-tweak ang anuman mamaya mula sa admin area.",
+        "noTheme": "Sa pag-save, isinusulat ang iyong config at dadalhin ka sa iyong live na site. Walang inilalathala hangga't hindi ka nagse-save, at maaari mong patakbuhin muli ang setup na ito o i-tweak ang anuman mamaya mula sa admin area."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Mangyaring pumili ng image file.",
+      "errorTooLarge": "Masyadong malaki ang larawang iyon (max 8MB).",
+      "errorReadFailed": "Hindi mabasa ang larawang iyon — subukan ang iba.",
+      "uploadAriaLabel": "Mag-upload ng avatar",
+      "label": "Avatar",
+      "hint": "I-drag at i-drop o mag-click para mag-upload. Gagamitin namin ang iyong initials hanggang noon.",
+      "remove": "Alisin"
+    },
+    "stepSwitcher": {
+      "stepCount": "Hakbang {current} sa {total}",
+      "title": "Lumukso sa isang hakbang",
+      "description": "Mag-navigate sa pagitan ng mga hakbang ng setup."
+    },
+    "themePicker": {
+      "surpriseToast": "Sorpresa — {label}",
+      "surpriseMe": "Sorpresahin ako",
+      "fullControl": "Gusto mo ng ganap na kontrol sa mga kulay, font, radius, at shadow? <studioLink>Buksan ang Theme Studio</studioLink> pagkatapos ng setup."
+    },
+    "keyField": {
+      "connected": "Nakakonekta",
+      "disconnect": "Idiskonekta",
+      "removing": "Inaalis…",
+      "replace": "Palitan",
+      "replacePlaceholder": "I-paste ang pamalit na key",
+      "showKey": "Ipakita ang key",
+      "hideKey": "Itago ang key",
+      "cancel": "Kanselahin",
+      "test": "Subukan",
+      "testing": "Sinusubok",
+      "save": "I-save",
+      "saving": "Nise-save",
+      "valid": "Wasto",
+      "keySaved": "May naka-save na key.",
+      "saved": "Na-save ang {label}.",
+      "removed": "Inalis ang {label}.",
+      "validationFailed": "Nabigo ang pag-validate.",
+      "validatorUnreachable": "Hindi maabot ang validator. Subukang muli.",
+      "saveFailed": "Nabigo ang pag-save.",
+      "removeFailed": "Hindi maalis ang key.",
+      "serverUnreachable": "Hindi maabot ang server. Subukang muli."
+    }
+  },
+  "interview": {
+    "title": "Interbyu",
+    "endAndReview": "Tapusin at suriin",
+    "backToSetup": "Bumalik sa setup",
+    "closeInterview": "Isara ang interbyu",
+    "back": "Bumalik",
+    "projectLabel": "Proyekto · {name}",
+    "voiceOffReason": "Naka-off ang boses sa mga setting.",
+    "voiceNoGeminiReason": "Magdagdag ng Gemini key para paganahin ang boses.",
+    "chooser": {
+      "title": "Ikuwento sa iyong twin ang iyong kuwento",
+      "titleProject": "Ikuwento sa iyong twin ang tungkol sa {name}",
+      "description": "Sumasagot ang iyong twin bilang ikaw, kaya nakakatulong na malaman ang iyong kuwento. Dumaan sa ilang tanong at ang iyong mga sagot ay nagiging mga talang maaalala nito kapag nag-chat ang mga bisita. Pag-usapan ito nang malakas, o mag-type sa sarili mong bilis.",
+      "descriptionProject": "Ilang mabilis na tanong tungkol sa {name} — ang problema, kung paano mo ito ginawa, kung paano ito napunta. Ang iyong mga sagot ay nagiging mga talang mapagbabatayan ng iyong twin kapag nagtanong ang mga bisita tungkol dito. Pag-usapan ito, o mag-type — alinman ang mas madali.",
+      "voiceTitle": "Boses",
+      "voiceBadge": "Pinakanatural",
+      "voiceDescription": "Isang realtime na binigkas na usapan sa Gemini Live. Magsalita lang — nagtatanong at nakikinig ito.",
+      "textTitle": "Teksto",
+      "textDescription": "I-type ang iyong mga sagot sa sarili mong bilis. Gumagana kahit saan — hindi kailangan ng mic.",
+      "textNoOpenRouterReason": "Ikonekta ang OpenRouter para sa isang tunay na interbyu"
+    },
+    "voice": {
+      "splashTitle": "Pag-usapan ito kasama si {name}",
+      "splashDescription": "Sumagot nang malakas at ang iyong mga salita ay nagiging memorya ng iyong twin — ang iyong mic lang, at ang transcript lamang ang iniingatan.",
+      "start": "Magsimula ng boses na interbyu",
+      "preferToType": "Mas gusto mong mag-type?",
+      "errorTitle": "Tumigil ang boses na session",
+      "errorFallback": "May humadlang sa tawag.",
+      "tryAgain": "Subukang muli",
+      "reviewCaptured": "Suriin ang aming nakuha",
+      "statusConnecting": "Kumokonekta…",
+      "statusPaused": "Naka-pause — magpatuloy kapag handa ka na",
+      "statusMuted": "Naka-mute — i-tap ang mic para magpatuloy",
+      "statusListening": "Nakikinig — magsalita lang kay {name}",
+      "statusEnded": "Tapos na ang tawag",
+      "costSoFar": "~{amount} sa ngayon",
+      "transcriptLabel": "Transcript ng interbyu",
+      "mute": "I-mute ang mikropono",
+      "unmute": "I-unmute ang mikropono",
+      "pause": "I-pause ang interbyu",
+      "resume": "Ipagpatuloy ang interbyu"
+    },
+    "text": {
+      "placeholder": "I-type ang iyong sagot…"
+    },
+    "review": {
+      "heading": "Kumpleto na ang interbyu",
+      "captured": "Nakuha ang {count} na linya sa buong usapan.",
+      "nothingCaptured": "Walang sagot na nakuha sa pagkakataong ito."
+    },
+    "cost": {
+      "heading": "Kung magkano ang halaga nito",
+      "conversationTitle": "Ang usapan (Gemini Live)",
+      "noUsage": "Walang paggamit na naiulat para sa session na ito.",
+      "tokens": "{count, number} na token",
+      "textNote": "Ang text interview ay tumatakbo sa iyong OpenRouter chat model at sinisingil ng OpenRouter sa per-token na rate ng modelong iyon (karaniwang bahagi ng isang sentimo para sa isang maikling usapan).",
+      "savingTitle": "Nise-save sa memorya",
+      "noteActual": "Aktwal na gastos, mula sa iyong mga naka-save na tala.",
+      "noteNotIndexed": "Na-save, hindi pa naidaragdag sa memorya — walang singil.",
+      "noteEstimated": "Tinantya mula sa usapan — kadalasan ay bahagyang mas mababa kapag na-save na.",
+      "addNotesLabel": "Idagdag ang iyong mga tala sa memorya",
+      "tokensOneTime": "{count, number} na token · isang beses",
+      "storageLabel": "Storage + bawat hinaharap na tanong",
+      "disclaimer": "Mga pagtatantya lang · huling na-verify ang mga rate noong {date} · ang mga audio token ay sinisingil nang mas mataas kaysa teksto.",
+      "free": "libre"
+    },
+    "result": {
+      "indexedTitle": "Naidagdag sa memorya ng iyong twin",
+      "savedTitle": "Na-save",
+      "indexedNote": "Gagamitin ito ng iyong twin sa mga susunod na usapan.",
+      "downloadDistilled": "I-download ang mga distiladong tala"
+    },
+    "download": {
+      "transcriptHeading": "Transcript ng interbyu",
+      "youLabel": "Ikaw"
+    },
+    "save": {
+      "addThisTo": "Idagdag ito sa",
+      "projectPrefix": "Proyekto ·",
+      "lockedToProject": "Ang interbyung ito ay tungkol sa {name}, kaya nise-save ito sa proyektong iyon.",
+      "optionProfile": "Aking profile — pangkalahatang tungkol-sa-akin",
+      "optionProject": "Proyekto · {name}",
+      "optionNew": "+ Bagong proyekto…",
+      "newNamePlaceholder": "Pangalan ng proyekto (hal. Twinfolio)",
+      "suggestedHint": "Iminumungkahi para sa iyo — palitan ito kung tungkol ito sa ibang bagay.",
+      "findingHint": "Hinahanap ang pinakamainam na lugar para dito…"
+    },
+    "profile": {
+      "heading": "I-update ang iyong profile?",
+      "description": "Iminumungkahi ng interbyung ito ang mga pagbabagong ito sa pagkakakilanlan. Iwanang naka-on para ilapat kapag nag-save ka.",
+      "applyAria": "Ilapat ang update sa {label}"
+    },
+    "actions": {
+      "startAnother": "Magsimula ng isa pa",
+      "downloadTranscript": "I-download ang transcript",
+      "done": "Tapos na",
+      "saving": "Nise-save…",
+      "saveToMemory": "I-save sa memorya",
+      "discard": "Itapon",
+      "close": "Isara"
+    },
+    "toast": {
+      "saveError": "Hindi ma-save sa memorya ng iyong twin.",
+      "saved": "Na-save sa memorya ng iyong twin.",
+      "savedNoGemini": "Na-save — magdagdag ng Gemini key para magamit ito ng iyong twin.",
+      "networkError": "Network error — hindi ma-save."
+    },
+    "noGeminiNote": "Sa pag-save, ginagawang mga tala para sa iyong twin ang usapang ito. Magdagdag ng Gemini key para maalala rin nito ang mga ito sa chat.",
+    "languageSelect": {
+      "label": "Wika ng interbyu",
+      "placeholder": "English"
+    },
+    "disabled": {
+      "heading": "Naka-off ang interbyu",
+      "description": "Paganahin ito sa iyong config (<code>interview.enabled</code>) para hayaang interbyuhin ka ng iyong twin.",
+      "backToSite": "Bumalik sa site"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "Paggamit",
+      "intro": "Tumatakbo ang chat na ito sa sariling AI budget ng may-ari. Para panatilihing libre at mabilis para sa lahat, may banayad na mga pang-araw-araw na limitasyon — narito kung paano ito gumagana at kung ano ang nagamit mo sa device na ito."
+    },
+    "midnight": "hatinggabi",
+    "usedOfCap": "{used} sa {cap}",
+    "tabs": {
+      "personal": "Personal",
+      "siteWide": "Buong site"
+    },
+    "badge": {
+      "reached": "Naabot ang limitasyon",
+      "approaching": "Papalapit na sa limitasyon"
+    },
+    "personal": {
+      "activityTitle": "Ang iyong aktibidad",
+      "activityScopeVisitor": "· ang bisitang ito",
+      "activityScopeDevice": "· ang device na ito",
+      "activityInfoLive": "Ang iyong tunay na server-side na bilang ngayon, gaya ng ipinatutupad ng chat route. Babalik sa lokal na tally ng browser na ito kung hindi available ang live na bilang.",
+      "activityInfoLocal": "Binibilang mula sa mga usapang nakaimbak sa browser na ito. Ang ibang device at incognito window ay may sariling bilang.",
+      "messagesTodayLabel": "Mga mensahe ngayon",
+      "resetsAtLocal": "Magre-reset sa {time}, sa iyong lokal na oras.",
+      "resetsAtMidnightLocal": "Magre-reset sa hatinggabi, sa iyong lokal na oras.",
+      "limitsOff": "Kasalukuyang naka-off ang mga limitasyon para sa site na ito.",
+      "notMetered": "<strong>Hindi ka minimetro.</strong> Ang mga request mula sa may-ari at pinagkakatiwalaang IP ay hindi binibilang laban sa badyet — at sa lokal na development, lahat ay itinuturing na may-ari, kaya nananatili itong zero. Mag-deploy nang may nakatakdang <code>ADMIN_TOKEN</code> at mabibilang dito ang tunay na mga bisita.",
+      "conversations": "Mga Usapan",
+      "totalMessages": "Kabuuang mensahe",
+      "localStorageNote": "Ang mga usapan ay nakaimbak lamang sa browser na ito (localStorage) — walang ipinapadala sa server para subaybayan ka, at ang paglilinis ng data ng iyong site ay nagre-reset sa mga numerong ito."
+    },
+    "callout": {
+      "reachedTitle": "Naabot ang limitasyon sa buong site",
+      "consumedTitle": "{pct}% ng badyet sa buong site ngayong araw ang nagamit na",
+      "body": "Mga limitasyong panlaban sa pang-aabuso na ibinabahagi sa bawat bisita. Kapag naabot ang anumang pang-araw-araw na limitasyon, mag-o-offline ang chat para sa <everyone>lahat</everyone> hanggang lumampas dito ang gumugulong na 24h na window{resetSuffix} — hindi inilalampasan ng iyong personal na quota ang sa buong site.",
+      "resetSuffix": " (magre-reset sa {time})"
+    },
+    "site": {
+      "title": "Buong site ngayon",
+      "titleInfo": "Ibinabahagi sa bawat bisita sa isang gumugulong na 24h na window, laban sa pang-araw-araw na badyet ng may-ari. Ipinatutupad sa server sa chat route.",
+      "messagesLabel": "Mga Mensahe",
+      "messagesTooltip": "Kabuuang mensahe ng chat sa buong site ngayong araw, laban sa limitasyon.",
+      "messagesPerDayLabel": "Mga mensahe / araw",
+      "messagesPerDayTooltip": "Kabuuang mensahe ng chat sa buong site, laban sa limitasyon.",
+      "tokensLabel": "Mga Token",
+      "tokensTooltip": "Ang tunay na limitasyon sa gastos — mga token na ginastos sa lahat ng bisita ngayong araw, laban sa pang-araw-araw na badyet ng may-ari.",
+      "tokensPerDayLabel": "Mga token / araw",
+      "tokensPerDayTooltip": "Ang tunay na limitasyon sa gastos — ang pang-araw-araw na badyet ng token ng may-ari sa lahat ng bisita.",
+      "resetsAt": "Magre-reset sa {time}.",
+      "notMeteredNote": "Sa ngayon, hindi minimetro ang iyong sariling mga request (may-ari / lokal na dev), kaya maaaring maging zero ang mga ito hanggang dumating ang tunay na mga bisita. ",
+      "perInstanceNote": "Sa produksyon, ang mga bilang na ito ay sinusubaybayan kada server instance, kaya ang tunay na kabuuan sa lahat ng instance ay maaaring mas mataas — nakikita ng may-ari ang eksaktong gastos sa kanilang dashboard. ",
+      "noHistoryNote": "Ang gumugulong na 30-araw na kasaysayan ay mangangailangan ng paulit-ulit na store, na hindi naka-enable sa deployment na ito — kaya nagpapakita kami ng live na kabuuan sa halip na isang chart.",
+      "limitingDisabled": "Kasalukuyang naka-disable ang paglilimita sa paggamit para sa site na ito.",
+      "budgetNote": "Tumatakbo ang chat na ito sa sariling AI budget ng may-ari. Pinapanatili ng mga limitasyon sa itaas na libre at mabilis ito para sa lahat — kapag naabot ang isang limitasyon, nag-pa-pause ang chat para sa lahat hanggang magre-reset ang window, at makikita ng mga bisita ang: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {used} sa {cap}",
+      "ofCap": "sa {cap}",
+      "messagesLeft": "<value>{count}</value> {count, plural, one {mensahe} other {mensahe}} ang natitira ngayong araw",
+      "noCap": "Walang nakatakdang pang-araw-araw na limitasyon"
+    }
+  },
+  "models": {
+    "free": "Libre",
+    "searchPlaceholder": "Maghanap ng mga modelo…",
+    "searchLabel": "Maghanap ng mga modelo",
+    "noMatches": "Walang modelong tumutugma sa “{query}”.",
+    "supportsTools": "Sumusuporta sa tools",
+    "drawerTitle": "Pumili ng modelo",
+    "drawerDescription": "Maghanap at pumili ng AI model.",
+    "triggerPlaceholder": "Pumili ng modelo…"
+  }
+}

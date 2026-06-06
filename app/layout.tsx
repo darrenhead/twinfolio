@@ -8,6 +8,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { resolveIconSource } from "@/lib/brand";
 import { config } from "@/lib/config";
 import { localeDir } from "@/lib/i18n/config";
+import { scriptFontFamily, scriptFontVariables } from "@/lib/i18n/fonts";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 import "flag-icons/css/flag-icons.min.css";
@@ -36,15 +37,27 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // works everywhere; `lang`/`dir` reflect the chosen language.
   const locale = await getLocale();
   const messages = await getMessages();
+  // Non-Latin locales prepend a script-appropriate font (loaded on demand).
+  const fontFamily = scriptFontFamily(locale);
 
   return (
     <html
       lang={locale}
       dir={localeDir(locale)}
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, inter.variable, dmSansHeading.variable, "font-sans")}
+      className={cn(
+        "antialiased",
+        fontMono.variable,
+        inter.variable,
+        dmSansHeading.variable,
+        scriptFontVariables,
+        "font-sans",
+      )}
     >
-      <body className="bg-background text-foreground min-h-dvh">
+      <body
+        className="bg-background text-foreground min-h-dvh"
+        style={fontFamily ? { fontFamily } : undefined}
+      >
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             <TooltipProvider delayDuration={150}>{children}</TooltipProvider>

@@ -36,6 +36,15 @@ export const locales = [
   "nl",
   "pl",
   "uk",
+  "fa",
+  "ur",
+  "ms",
+  "sw",
+  "ta",
+  "fil",
+  "ro",
+  "el",
+  "he",
 ] as const;
 
 export type Locale = (typeof locales)[number];
@@ -76,10 +85,19 @@ export const localeMeta: Record<
   nl: { native: "Nederlands", english: "Dutch", country: "nl" },
   pl: { native: "Polski", english: "Polish", country: "pl" },
   uk: { native: "Українська", english: "Ukrainian", country: "ua" },
+  fa: { native: "فارسی", english: "Persian", country: "ir" }, // RTL
+  ur: { native: "اردو", english: "Urdu", country: "pk" }, // RTL
+  ms: { native: "Bahasa Melayu", english: "Malay", country: "my" },
+  sw: { native: "Kiswahili", english: "Swahili" }, // globe — pan-East-African
+  ta: { native: "தமிழ்", english: "Tamil" }, // globe — India/Sri Lanka/Singapore
+  fil: { native: "Filipino", english: "Filipino", country: "ph" },
+  ro: { native: "Română", english: "Romanian", country: "ro" },
+  el: { native: "Ελληνικά", english: "Greek", country: "gr" },
+  he: { native: "עברית", english: "Hebrew", country: "il" }, // RTL
 };
 
 /** Right-to-left locales. `<html dir>` is driven off this. */
-const RTL_LOCALES = new Set<string>(["ar"]);
+const RTL_LOCALES = new Set<string>(["ar", "fa", "ur", "he"]);
 
 export function localeDir(locale: string): "ltr" | "rtl" {
   return RTL_LOCALES.has(locale) ? "rtl" : "ltr";

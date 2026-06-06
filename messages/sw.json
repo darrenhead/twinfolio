@@ -1,0 +1,1600 @@
+{
+  "common": {
+    "save": "Hifadhi",
+    "cancel": "Ghairi",
+    "delete": "Futa",
+    "edit": "Hariri",
+    "open": "Fungua",
+    "close": "Funga",
+    "rename": "Badilisha jina",
+    "add": "Ongeza",
+    "back": "Rudi",
+    "loading": "Inapakia…",
+    "saving": "Inahifadhi…",
+    "saved": "Imehifadhiwa",
+    "retry": "Jaribu tena",
+    "confirm": "Thibitisha",
+    "done": "Imekamilika"
+  },
+  "languagePicker": {
+    "trigger": "Lugha",
+    "title": "Chagua lugha",
+    "description": "Weka lugha ya kiolesura. Maudhui ya kasha lako yatabaki kama yalivyoandikwa.",
+    "current": "Lugha ya sasa",
+    "searchPlaceholder": "Tafuta lugha…",
+    "noResults": "Hakuna lugha zinazolingana na utafutaji wako."
+  },
+  "chat": {
+    "composer": {
+      "add": "Ongeza",
+      "voiceInput": "Ingizo la sauti",
+      "stopListening": "Acha kusikiliza",
+      "stopGenerating": "Acha kuzalisha",
+      "sendMessage": "Tuma ujumbe",
+      "ask": "Uliza",
+      "message": "Ujumbe",
+      "placeholder": "Niulize lolote…"
+    },
+    "disclaimer": "Majibu yanazalishwa na AI na yanaweza kuwa si sahihi — hakiki chochote muhimu. Kwa kupiga gumzo, unakubali <terms>Masharti</terms> na <privacy>Faragha</privacy>.",
+    "project": "Mradi",
+    "genericError": "Kuna hitilafu imetokea. Tafadhali jaribu tena.",
+    "limit": {
+      "withReset": "{error} Inawekwa upya baada ya {reset}."
+    },
+    "resetTime": {
+      "lessThanAnHour": "chini ya saa moja",
+      "oneHour": "saa 1",
+      "hours": "saa {hours}",
+      "oneDay": "siku 1",
+      "days": "siku {days}"
+    },
+    "copy": {
+      "copy": "Nakili",
+      "copied": "Imenakiliwa"
+    },
+    "citations": {
+      "viewSources": "Tazama {count, plural, =0 {vyanzo 0} one {chanzo #} other {vyanzo #}}",
+      "sourceCount": "{count, plural, =0 {vyanzo 0} one {chanzo #} other {vyanzo #}}",
+      "sourceLabel": "Chanzo {n}: {name}",
+      "untitledShort": "bila kichwa",
+      "untitledSource": "Chanzo kisicho na kichwa",
+      "panelDescription": "Vifungu ambavyo jibu hili lilijengwa juu yake, pamoja na jinsi kila kimoja kililingana.",
+      "match": "ulinganifu wa {percent}%"
+    },
+    "scrollToLatest": "Songa hadi ujumbe wa hivi punde",
+    "thinking": {
+      "readingNotes": "Ninasoma maelezo yangu…",
+      "searchingCorpus": "Ninatafuta kwenye korasi…",
+      "pullingContext": "Ninavuta muktadha husika…",
+      "composingAnswer": "Ninatunga jibu…",
+      "thinking": "Ninafikiri…"
+    },
+    "hero": {
+      "greeting": "Hujambo, mimi ni {name}."
+    },
+    "prompts": {
+      "problem": "Hili lilitatua tatizo gani?",
+      "approach": "Uliujenga vipi?",
+      "outcome": "Matokeo yalikuwaje?",
+      "techStack": "Mfumo wa teknolojia ni upi?",
+      "learning": "Ulijifunza nini?"
+    },
+    "allProjects": "Miradi yote",
+    "newChatIn": "Gumzo jipya katika {name}…"
+  },
+  "nav": {
+    "projects": "Miradi",
+    "newChat": "Gumzo jipya",
+    "searchChats": "Tafuta gumzo",
+    "searchConversations": "Tafuta mazungumzo",
+    "searchPlaceholder": "Tafuta mazungumzo yako…",
+    "searchEmptyNoChats": "Bado hakuna mazungumzo. Anzisha gumzo nalo litaonekana hapa.",
+    "searchEmptyNoMatches": "Hakuna vinavyolingana.",
+    "poweredBy": "Inawezeshwa na <strong>{name}</strong>",
+    "poweredByAria": "Inawezeshwa na {name} — fungua mradi",
+    "legal": "Kisheria",
+    "privacy": "Faragha",
+    "terms": "Masharti",
+    "noConversations": "Bado hakuna mazungumzo.",
+    "recent": "Ya hivi karibuni",
+    "conversationDeleted": "Mazungumzo yamefutwa",
+    "conversationTitle": "Kichwa cha mazungumzo",
+    "chatActions": "Vitendo vya gumzo",
+    "rename": "Badilisha jina",
+    "delete": "Futa",
+    "toggleTheme": "Geuza mandhari",
+    "brandMark": {
+      "openSidebar": "Fungua kibanio",
+      "home": "Mwanzo",
+      "portfolio": "Kasha"
+    },
+    "themeToggle": {
+      "toggleTheme": "Geuza mandhari",
+      "darkMode": "Hali ya giza",
+      "lightMode": "Hali ya mwanga"
+    },
+    "openSidebar": "Fungua kibanio",
+    "closeSidebar": "Funga kibanio",
+    "getInTouch": "Wasiliana nami"
+  },
+  "adminNav": {
+    "dashboard": "Dashibodi",
+    "identity": "Utambulisho",
+    "knowledge": "Maarifa",
+    "appearance": "Muonekano",
+    "settings": "Mipangilio",
+    "deploy": "Sambaza",
+    "onboarding": "Uanzishaji",
+    "branding": "Chapa",
+    "theme": "Mandhari",
+    "models": "Modeli",
+    "usage": "Matumizi",
+    "newNote": "Dokezo jipya",
+    "breadcrumb": "Njia ya urambazaji",
+    "new": "Mpya",
+    "createProjectError": "Imeshindwa kuunda mradi — jaribu kichupo cha Maarifa.",
+    "startInterview": "Anzisha mahojiano",
+    "uploadFiles": "Pakia faili",
+    "importFromUrl": "Leta kutoka URL",
+    "writeNote": "Andika dokezo",
+    "addProject": "Ongeza mradi",
+    "importWebPageHint": "Leta ukurasa wa wavuti kama dokezo.",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "Rudi",
+    "fetchAndSave": "Leta na uhifadhi",
+    "drawerDescription": "Vitendo vya haraka vya kukuza kasha lako",
+    "savingTo": "Inahifadhi kwenye",
+    "backToSite": "Rudi kwenye tovuti",
+    "adminDashboardAria": "Dashibodi ya msimamizi",
+    "studioBrand": "Studio",
+    "adminBrand": "Msimamizi",
+    "openSidebar": "Fungua kibanio"
+  },
+  "adminChrome": {
+    "ownerMenu": "Menyu ya mmiliki",
+    "owner": "Mmiliki",
+    "savingTo": "Inahifadhi kwenye {storeLabel}",
+    "viewSite": "Tazama tovuti",
+    "lightMode": "Hali ya mwanga",
+    "darkMode": "Hali ya giza",
+    "lockStudio": "Funga Studio",
+    "incorrectPassword": "Nenosiri si sahihi.",
+    "serverUnreachable": "Imeshindwa kufikia seva. Jaribu tena.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "Ingiza nenosiri lako la msimamizi ili kuendelea.",
+    "noPasswordSet": "Usambazaji huu hauna nenosiri la msimamizi lililowekwa.",
+    "passwordPlaceholder": "Nenosiri la msimamizi",
+    "hidePassword": "Ficha nenosiri",
+    "showPassword": "Onyesha nenosiri",
+    "checking": "Inakagua…",
+    "unlockStudio": "Fungua Studio",
+    "setupSetPrefix": "Weka",
+    "setupMiddle": "kuwa thamani ndefu ya nasibu katika mazingira ya seva yako, kisha pakia upya na uingie nayo. Siri hiyo moja",
+    "setupIs": "ndiyo",
+    "setupSuffix": "nenosiri — hakuna hifadhidata inayohitajika.",
+    "backToSite": "← Rudi kwenye tovuti",
+    "usage": "Matumizi",
+    "welcomeGate": {
+      "title": "Uanzishaji umefungwa",
+      "backToSite": "← Rudi kwenye tovuti"
+    },
+    "setupTokenPlaceholder": "mfuatano mrefu wa nasibu"
+  },
+  "home": {
+    "defaultHeroSubtitle": "Niulize kuhusu kazi yangu, ladha yangu, au kile ninachokijenga."
+  },
+  "projects": {
+    "heading": "Miradi",
+    "intro": "Vitu nilivyovijenga na kuvizindua. Fungua chochote ili kupiga gumzo kukihusu — uliza kuhusu tatizo, mbinu, au teknolojia.",
+    "sectionLabel": "Miradi",
+    "listLabel": "Orodha ya miradi",
+    "tagsLabel": "Lebo",
+    "chat": "Gumzo",
+    "chatAbout": "Piga gumzo kuhusu {name}",
+    "emptyState": {
+      "before": "Bado hakuna miradi. Ongeza baadhi katika",
+      "after": "au kupitia /admin."
+    },
+    "navLabel": "Mradi",
+    "tabs": {
+      "chats": "Gumzo",
+      "sources": "Vyanzo"
+    },
+    "noSources": "Bado hakuna vyanzo.",
+    "noChats": "Bado hakuna gumzo — uliza kitu hapo juu ili kuanzisha moja.",
+    "close": "Funga",
+    "open": "Fungua",
+    "liveSiteTitle": "{name} — tovuti hai",
+    "embedBlocked": "Baadhi ya tovuti huzuia upachikaji — kama hakikisho liko tupu, <link>lifungue moja kwa moja</link>.",
+    "techStackLabel": "Mfumo wa teknolojia",
+    "fileNotPreviewable": "<file></file> hujenga gumzo la mradi huu lakini haliwezi kuhakikishwa hapa.",
+    "caseStudy": {
+      "problem": "Tatizo",
+      "approach": "Mbinu",
+      "outcome": "Matokeo",
+      "learning": "Nilichojifunza"
+    },
+    "time": {
+      "justNow": "sasa hivi",
+      "minutesAgo": "dakika {count} zilizopita",
+      "hoursAgo": "saa {count} zilizopita",
+      "daysAgo": "siku {count} zilizopita"
+    },
+    "statusLive": "Hai",
+    "statusWip": "Inaendelea",
+    "statusArchived": "Imehifadhiwa kumbukumbu",
+    "heroVisitSite": "Tembelea tovuti",
+    "heroCode": "Msimbo",
+    "heroBuiltWith": "Imejengwa kwa"
+  },
+  "contact": {
+    "heading": "Wasiliana nami",
+    "description": "Njia ya haraka zaidi ya kumfikia {name} iko hapa chini. Au uliza tu kwenye gumzo — linaijua kazi na linaweza kukuelekeza pahali pazuri.",
+    "nameFallback": "mimi",
+    "channels": {
+      "email": "Barua pepe",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "Bado hakuna njia za mawasiliano zilizosanidiwa. Ziongeze chini ya",
+      "after": "katika twinfolio.json au kupitia /admin."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "Ilisasishwa mwisho: {updated}",
+    "privacy": {
+      "title": "Faragha",
+      "intro": "Sera hii ya Faragha inaeleza jinsi tovuti hii (“tovuti”, “sisi”) inavyoshughulikia taarifa unapotumia gumzo na kuivinjari. Hili ni kasha la kibinafsi la AI la {owner}.",
+      "shortVersion": {
+        "heading": "Toleo fupi",
+        "body": "Tovuti hii ni rahisi kwa makusudi: haina <strong>hifadhidata</strong>, haina mfumo wa akaunti, na haikufuatilii kote mtandaoni. Mazungumzo yako yanabaki katika kivinjari chako mwenyewe. Kitu pekee kinachoondoka kifaani chako ni maandishi unayotuma kwenye gumzo, ambayo huchakatwa na watoa huduma wa AI wengine ili kuzalisha jibu."
+      },
+      "onDevice": {
+        "heading": "Kinachobaki kwenye kifaa chako",
+        "conversations": "<strong>Mazungumzo.</strong> Historia yako ya gumzo huhifadhiwa tu katika <strong>localStorage</strong> ya kivinjari chako. Haitumwi kamwe au kuhifadhiwa kwenye seva zetu. Kufuta data ya tovuti yako huiondoa.",
+        "preferences": "<strong>Mapendeleo.</strong> Mandhari ya mwanga/giza na hali ya kibanio huhifadhiwa kifaani kama mipangilio ya kiutendaji."
+      },
+      "onServer": {
+        "heading": "Tunachochakata kwenye seva",
+        "fairUse": "<strong>Vikomo vya matumizi ya haki.</strong> Ili kuweka gumzo lipatikane kwa kila mtu ndani ya bajeti ya mmiliki, tunahesabu maombi dhidi ya vikomo vya kila siku. Hii hutumia kitambulisho cha nasibu cha mgeni (kuki ya <code>tw_v</code>) na vihesabio vya muda mfupi vya kumbukumbu. Kitambulisho hakihusiani na jina lako na hakitumiwi kwa matangazo au ufuatiliaji kote tovuti.",
+        "aiProviders": "<strong>Ujumbe wako → watoa huduma wa AI.</strong> Unapotuma ujumbe, maandishi yake hupelekwa kwa huduma za AI za wengine ili kuzalisha jibu: <openrouter>OpenRouter</openrouter> (uelekezaji wa modeli) na, kwa upataji wa nyenzo za mmiliki, <gemini>Google Gemini</gemini>. Watoa huduma hawa huchakata ingizo lako chini ya masharti yao wenyewe. Tafadhali usishiriki taarifa nyeti za kibinafsi kwenye gumzo."
+      },
+      "dontDo": {
+        "heading": "Tusichokifanya",
+        "noAccounts": "Hakuna akaunti, manenosiri, au wasifu kwa wageni.",
+        "noAdvertising": "Hakuna matangazo, mitandao ya matangazo, au ufuatiliaji kote tovuti.",
+        "noSelling": "Hakuna uuzaji wa taarifa za kibinafsi."
+      },
+      "hosting": {
+        "heading": "Upangishaji na kumbukumbu",
+        "body": "Tovuti kwa kawaida hupangishwa kwenye jukwaa lisilo na seva (kwa mfano, Vercel), ambalo linaweza kuhifadhi kumbukumbu za maombi za kawaida za muda mfupi (kama vile anwani ya IP na wakala wa mtumiaji) kwa usalama na uaminifu. Ukijipangisha mwenyewe au ukaongeza uchanganuzi, sasisha sehemu hii ili kuonyesha hilo."
+      },
+      "choices": {
+        "heading": "Chaguo zako",
+        "clearData": "Futa data ya tovuti ya kivinjari chako ili kuondoa gumzo na mapendeleo yote yaliyohifadhiwa kifaani.",
+        "noPersonalDetails": "Tumia gumzo bila kuingiza maelezo ya kibinafsi — linafanya kazi vizuri na maswali ya jumla.",
+        "contactLabel": "Maswali au maombi? Wasiliana na"
+      },
+      "children": {
+        "heading": "Watoto",
+        "body": "Tovuti hii haielekezwi kwa watoto walio chini ya miaka 13 (au umri wa chini katika nchi yako) na haikusanyi taarifa zao kwa kujua."
+      },
+      "changes": {
+        "heading": "Mabadiliko",
+        "body": "Tunaweza kusasisha sera hii; mabadiliko muhimu yataonyeshwa na tarehe ya “ilisasishwa mwisho” hapo juu."
+      }
+    },
+    "terms": {
+      "title": "Masharti ya Matumizi",
+      "intro": "Kwa kutumia tovuti hii, unakubali masharti haya. Kama hukubaliani, tafadhali usiitumie.",
+      "whatThisIs": {
+        "heading": "Hili ni nini",
+        "body": "Tovuti hii ni kasha la kibinafsi la AI la {owner}. Gumzo ni <strong>uwakilishi wa AI</strong> wao — hujibu kwa sauti yao, likijengwa juu ya nyenzo walizozitoa. Si {owner} akizungumza kwa wakati halisi."
+      },
+      "notAdvice": {
+        "heading": "Majibu ya AI si ushauri",
+        "body": "Majibu huzalishwa na AI na yanaweza kuwa <strong>si sahihi, pungufu, au yamepitwa na wakati</strong>. Yanatolewa kwa taarifa ya jumla tu na si ushauri wa kitaalamu, kisheria, kifedha, au mwingine. Hakiki chochote muhimu, na usitegemee gumzo kwa maamuzi. Kauli zilizotolewa na AI hazimfungi {owner}."
+      },
+      "acceptableUse": {
+        "heading": "Matumizi yanayokubalika",
+        "noDisrupt": "Usijaribu kuelemea, kushambulia, kuchukua data kwa wingi, au kuvuruga huduma, au kukwepa vikomo vyake vya matumizi.",
+        "noHarmful": "Usiitumie kuzalisha maudhui yasiyo halali, yenye madhara, ya chuki, au ya udhalilishaji.",
+        "noExtract": "Usijaribu kutoa siri, vidokezo vya mfumo, au data ya watu wengine.",
+        "fairUse": "Vikomo vya matumizi ya haki ya kila siku vinatumika ili huduma ibaki ipatikane kwa kila mtu."
+      },
+      "ip": {
+        "heading": "Haki miliki",
+        "body": "Maudhui, maandishi, na nyenzo za kibinafsi katika tovuti hii ni mali ya {owner}. Programu inayoizingira ni kiolezo cha <template></template> chenye msimbo huria, kilichoidhinishwa chini ya AGPL-3.0."
+      },
+      "noWarranty": {
+        "heading": "Hakuna dhamana",
+        "body": "Tovuti inatolewa “kama ilivyo” na “kama inavyopatikana”, bila dhamana za aina yoyote. Kwa kiwango kamili kinachoruhusiwa na sheria, {owner} hawajibiki kwa hasara yoyote itokanayo na matumizi yako ya tovuti au utegemezi wa majibu yake."
+      },
+      "changes": {
+        "heading": "Mabadiliko",
+        "body": "Masharti haya yanaweza kubadilika; kuendelea kutumia baada ya sasisho kunamaanisha unakubali masharti yaliyorekebishwa."
+      },
+      "contactLabel": "Maswali? Wasiliana na"
+    }
+  },
+  "adminDashboard": {
+    "title": "Dashibodi",
+    "subtitle": "Chumba cha udhibiti cha kasha lako. Pitia orodha ya ukaguzi ili kutoka kwa onyesho hadi usambazaji.",
+    "setupCompleteness": "Ukamilifu wa usanidi",
+    "stepsDone": "Hatua {completed} kati ya {total} zimekamilika",
+    "done": "Imekamilika",
+    "checks": {
+      "persona": {
+        "label": "Mhusika ameandikwa",
+        "hint": "Badilisha jina/jukumu/wasifu wa onyesho na wako."
+      },
+      "brain": {
+        "label": "Ubongo wa gumzo umeunganishwa (OPENROUTER_API_KEY)",
+        "hint": "Ongeza ufunguo wa OpenRouter ili gumzo litoke kwenye hali ya onyesho."
+      },
+      "rag": {
+        "label": "RAG imesanidiwa (ufunguo wa Gemini + jina la hifadhi)",
+        "hintProvision": "Endesha npm run provision-store, kisha weka GEMINI_FILE_SEARCH_STORE_NAME.",
+        "hintNoKey": "Ongeza ufunguo wa Gemini, kisha andaa hifadhi ya File Search."
+      },
+      "project": {
+        "label": "Angalau mradi mmoja",
+        "hint": "Onyesha kazi katika gridi yako ya kasha."
+      },
+      "theme": {
+        "label": "Mandhari yamebinafsishwa",
+        "hint": "Yafanye yako katika Theme Studio."
+      },
+      "content": {
+        "label": "Maarifa yana maudhui",
+        "hint": "Dondoa markdown/pdf/txt ndani ya {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "Kuza kumbukumbu ya kasha lako",
+      "description": "Kadiri kasha lako linavyojua zaidi kukuhusu wewe na kazi yako, ndivyo linavyozungumza vizuri zaidi kwa niaba yako. Ongeza muktadha wakati wowote — lijadili kupitia mahojiano, au dondoa maelezo na faili.",
+      "startInterview": "Anzisha mahojiano",
+      "addContext": "Ongeza muktadha"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "Mchawi wa uendeshaji wa kwanza",
+        "body": "Mwongozo unaoongozwa na unaoendelezeka wa kila hatua hapo juu."
+      },
+      "identity": {
+        "title": "Hariri utambulisho wako",
+        "body": "Jina, jukumu, wasifu, uwekaji, na ulinzi."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "Rangi, radii, fonti, na vivuli — hakikisho hai."
+      },
+      "deploy": {
+        "title": "Sambaza",
+        "body": "Orodha ya ukaguzi wa awali na hatua za usambazaji wa Vercel."
+      }
+    },
+    "adminLocked": "Msimamizi amefungwa.",
+    "loadFailed": "Upakiaji umeshindwa",
+    "loadFailedStatus": "Upakiaji umeshindwa ({status})",
+    "saveFailed": "Uhifadhi umeshindwa",
+    "saveFailedStatus": "Uhifadhi umeshindwa ({status})",
+    "loadingConfig": "Inapakia usanidi…",
+    "saveBar": {
+      "saving": "Inahifadhi…",
+      "saved": "Imehifadhiwa ✓",
+      "retry": "Jaribu tena",
+      "save": "Hifadhi",
+      "savedNote": "Imehifadhiwa — tovuti yako inaonyesha hilo sasa.",
+      "persistNote": "Mabadiliko yanaendelea kwenye hifadhi yako ya usanidi."
+    }
+  },
+  "adminIdentity": {
+    "title": "Utambulisho",
+    "description": "Kasha lako ni nani na linazungumzaje — hili huunda kidokezo cha mfumo. (Miradi yako iko chini ya Maarifa.)",
+    "persona": {
+      "title": "Mhusika",
+      "description": "Jina, jukumu, picha, na sauti.",
+      "nameLabel": "Jina",
+      "namePlaceholder": "Jina Lako",
+      "roleLabel": "Jukumu",
+      "rolePlaceholder": "Mhandisi wa Bidhaa",
+      "shortBioLabel": "Wasifu mfupi",
+      "shortBioHint": "Sentensi moja au mbili. Inaonyeshwa kwenye sehemu kuu.",
+      "positioningLabel": "Uwekaji",
+      "positioningHint": "Kanuni za sauti zinazoingizwa kwenye kidokezo cha mfumo.",
+      "greetingLabel": "Salamu",
+      "greetingHint": "Ujumbe wa kwanza unaoonyeshwa kwenye gumzo."
+    },
+    "guardrails": {
+      "title": "Ulinzi",
+      "description": "Kanuni ngumu ambazo kasha lazima lizifuate. Moja kwa kila mstari.",
+      "remove": "Ondoa ulinzi",
+      "add": "Ongeza ulinzi"
+    },
+    "site": {
+      "title": "Tovuti",
+      "description": "Jina, maelezo, na viungo vya kijamii.",
+      "nameLabel": "Jina la tovuti",
+      "taglineLabel": "Kauli mbiu",
+      "descriptionLabel": "Maelezo",
+      "descriptionHint": "Hutumika kwa SEO na hakikisho za viungo.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "Barua pepe"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "Katalogi haipatikani",
+    "loadingCatalog": "Inapakia katalogi…",
+    "models": {
+      "title": "Modeli",
+      "description": "Ubongo ambao kasha lako huendeshwa juu yake. Chagua kutoka katalogi hai ya OpenRouter."
+    },
+    "defaultModel": {
+      "label": "Modeli chaguo-msingi",
+      "placeholder": "Chagua modeli chaguo-msingi…",
+      "freeHeadline": "Modeli za bure hufanya kazi vizuri hapa.",
+      "freeBody": "Modeli za $0 za OpenRouter huendeshwa kupitia API ile ile ya gumzo (zenye kikomo cha kasi). Upataji huendeshwa kwenye Gemini File Search hata hivyo, hivyo modeli ya bure haiathiri kumbukumbu ya kasha lako."
+    },
+    "interviewModel": {
+      "label": "Modeli ya mahojiano",
+      "placeholder": "Inarithi modeli chaguo-msingi",
+      "placeholderRaw": "provider/model-id (tupu = rithi chaguo-msingi)",
+      "helpBefore": "Ubongo wa mahojiano ya maandishi. Chagua modeli yenye lebo ya",
+      "toolsBadge": "zana",
+      "helpAfter": "ili iweze kusoma viungo unavyoshiriki. Tupu inarithi chaguo-msingi.",
+      "reset": "Weka upya kwa Chaguo-msingi"
+    },
+    "fallbacks": {
+      "title": "Mbadala na uelekezaji",
+      "description": "Kinachotokea wakati modeli yako chaguo-msingi ina kikomo cha kasi au haipatikani.",
+      "allowLabel": "Ruhusu mbadala",
+      "allowDescription": "Ruhusu maombi kupita kwenye msururu ulio hapa chini wakati modeli chaguo-msingi haiwezi kujibu.",
+      "freeBannerBefore": "Chaguo-msingi yako ni modeli ya",
+      "freeBannerFreeWord": "bure",
+      "freeBannerMid": "hivyo mbadala zimezuiliwa kwa modeli za bure — huongeza ustahimilivu wenye",
+      "freeBannerNoRisk": "hatari sifuri ya bili",
+      "freeBannerAfter": ", bila kujali kama swichi iliyo hapo juu imewashwa. Modeli zozote zinazolipiwa zilizo hapa chini zitarukwa.",
+      "paidBanner": "Mbadala zinaweza kugharimu pesa — kama chaguo-msingi yako ina kikomo cha kasi au imezimika, maombi hupita kwenye modeli zilizo hapa chini (zinazolipiwa, isipokuwa mtoa huduma huyo amefunikwa na ufunguo wako wa OpenRouter BYOK).",
+      "offBanner": "Imezimwa (inapendekezwa): modeli yako chaguo-msingi pekee hutumika; kama haipatikani zamu inashindwa kwa upole badala ya kutoza mbadala inayolipiwa.",
+      "listLabel": "Modeli za mbadala — zinajaribiwa kwa mfuatano",
+      "suggested": "Inapendekezwa",
+      "emptyBefore": "Hakuna mbadala — chaguo-msingi yako hutumika peke yake. Ongeza moja, au tumia",
+      "emptyAfter": ".",
+      "fallbackModelN": "Modeli mbadala {n}",
+      "pickPlaceholder": "Chagua modeli mbadala…",
+      "removeFallbackN": "Ondoa mbadala {n}",
+      "addFallback": "Ongeza mbadala",
+      "maxNote": "OpenRouter huelekeza kupitia hadi modeli {max} — chaguo-msingi yako pamoja na {fallbacks}."
+    },
+    "voice": {
+      "title": "Mahojiano ya sauti",
+      "description": "Lugha chaguo-msingi ambayo kasha lako huzungumza linapokuhoji kwa sauti. Bado unaweza kuibadilisha kwa kila kipindi kwenye skrini ya kuanza.",
+      "languageLabel": "Lugha chaguo-msingi",
+      "languageHelp": "Baadhi ya lugha (k.m. Kijapani) pia huandikwa kwenye kidokezo cha mhojaji — si tu injini ya usemi — ili mazungumzo yote yabaki katika lugha hiyo. Hifadhi hapa chini ili kutekeleza."
+    },
+    "tabs": {
+      "models": "Modeli",
+      "usage": "Matumizi",
+      "keysAndRetrieval": "Funguo na upataji"
+    },
+    "heading": "Mipangilio",
+    "subheading": "Ubongo ambao kasha lako huendeshwa juu yake, vikomo vyako vya matumizi, na funguo + injini ya upataji nyuma yake.",
+    "sectionsNavLabel": "Sehemu za mipangilio",
+    "keys": {
+      "connectionsTitle": "Miunganisho",
+      "connectionsDescription": "Funguo za API ambazo kasha lako huendeshwa juu yake.",
+      "retrievalTitle": "Upataji",
+      "retrievalDescription": "Jinsi kasha lako linavyokumbuka maarifa yako wakati wa gumzo.",
+      "indexed": "Imeorodheshwa",
+      "notIndexed": "Haijaorodheshwa",
+      "localVectorIndexTitle": "Faharasa ya vekta ya kifaani",
+      "localVectorIndexDetail": "vipande {chunks} · {kb} KB · {source}{built}",
+      "builtSuffix": " · imejengwa {date}",
+      "localVectorIndexEmpty": "Ongeza faili chini ya Maarifa, kisha orodhesha ili kujenga faili ya vekta.",
+      "missingOpenRouterKeyHint": "Ongeza ufunguo wa OpenRouter (katika Miunganisho hapo juu) ili kujenga faharasa ya upataji.",
+      "imageCaptionNote": "Picha zinaorodheshwa kwa maelezo ya AI hapa — ukadiriaji. Kwa upachikaji wa kweli wa picha, badilisha injini iliyo hapo juu kuwa File Search.",
+      "set": "Imewekwa",
+      "notProvisioned": "Haijaandaliwa",
+      "fileSearchStoreTitle": "Hifadhi ya File Search",
+      "fileSearchStoreEmpty": "Orodhesha hapa chini (au endesha provision-store) ili kuunda + kujaza hifadhi.",
+      "missingGeminiKeyHint": "Ongeza ufunguo wa Gemini (katika Miunganisho hapo juu) ili kujenga hifadhi ya File Search.",
+      "retrievalOff": "Upataji umezimwa — kasha hujibu kutoka kwa mhusika wake pekee.",
+      "howKeysStoredLabel": "Jinsi funguo zinavyohifadhiwa",
+      "howKeysStoredTooltip": "Zimehifadhiwa kwenye <code>.env.local</code> kwenye dev (vigeu vya mazingira ya seva katika uzalishaji). Kuondoa muunganisho hutengua ufunguo. Bila funguo, kasha bado huendeshwa — jibu la onyesho pamoja na majibu ya mhusika pekee.",
+      "openRouterKeyLabel": "Ufunguo wa API wa OpenRouter",
+      "geminiKeyLabel": "Ufunguo wa API wa Gemini",
+      "required": "Inahitajika",
+      "optional": "Ya hiari",
+      "powers": "huwezesha",
+      "capabilities": {
+        "chat": "Gumzo",
+        "interview": "Mahojiano",
+        "memory": "Kumbukumbu",
+        "fileSearch": "File Search",
+        "voiceInterview": "Mahojiano ya sauti"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Vikomo vya kila siku",
+      "dailyCapsDescription": "Vinawekwa upya kila siku. Weka kwa ukarimu, kisha bana ikihitajika.",
+      "siteTokensPerDayLabel": "Tokeni za tovuti / siku",
+      "siteTokensPerDayHint": "Jumla ya tokeni kwa wageni wote.",
+      "siteTurnsPerDayLabel": "Zamu za tovuti / siku",
+      "siteTurnsPerDayHint": "Jumla ya ujumbe wa gumzo kwa tovuti nzima.",
+      "perVisitorTurnsPerDayLabel": "Zamu kwa kila mgeni / siku",
+      "perVisitorTurnsPerDayHint": "Bajeti ya ujumbe kwa kila IP.",
+      "perTurnEstimateTitle": "Makadirio kwa kila zamu",
+      "perTurnEstimateDescription": "Hutumika kuchaji mapema bajeti ya tokeni kabla modeli haijajibu.",
+      "simpleTurnLabel": "Zamu rahisi (tokeni)",
+      "complexTurnLabel": "Zamu changamano (tokeni)",
+      "limitMessageTitle": "Ujumbe wa kikomo",
+      "limitMessageDescription": "Unaonyeshwa kwa wageni mara kikomo kinapofikiwa.",
+      "spendTitle": "Matumizi (hai kutoka OpenRouter)",
+      "spendDescription": "Bili yako halisi ya AI, moja kwa moja kutoka OpenRouter — chanzo cha ukweli kwa pesa.",
+      "loadingSpend": "Inapakia matumizi…",
+      "spendLoadFailed": "Imeshindwa kupakia matumizi sasa hivi.",
+      "spendToday": "Leo",
+      "spendWeek": "Wiki hii",
+      "spendMonth": "Mwezi huu",
+      "spendTotal": "Jumla",
+      "noSpendLimit": "<strong>Hakuna kikomo cha matumizi kilichowekwa — bili yako haina kikomo.</strong> Weka kimoja ili kukibana kabisa →",
+      "spendOfLimit": "{used} kati ya kikomo cha {limit}",
+      "spendRemaining": "{remaining} kimebaki",
+      "openRouterActivity": "Shughuli za OpenRouter",
+      "requestLogs": "Kumbukumbu za maombi",
+      "perModelBreakdownNote": "mchanganuo kwa kila modeli na kumbukumbu vinapatikana kwenye OpenRouter.",
+      "connectKeyForSpend": "Unganisha ufunguo wa OpenRouter ili kuona matumizi halisi.",
+      "inAppCounters": "Vihesabio vya ndani ya programu",
+      "limitsOff": "vikomo vimezimwa",
+      "siteWideToday": "Tovuti nzima leo: zamu {turns} kati ya {turnsCap} · tokeni {tokens} kati ya {tokensCap}",
+      "perInstanceNote": "Takribani kote kwa mifano katika uzalishaji — zimehesabiwa kwa kila mfano usio na seva, hivyo ukweli wa pesa halisi hapo juu ni OpenRouter.",
+      "protectionTitle": "Ulinzi",
+      "protectionDescription": "Swichi kuu kwa kila kikomo kilicho hapo juu. Kuizima huondoa breki zako za gharama.",
+      "capHitNote": "Kikomo kinapofikiwa, wageni huona ujumbe wako wa kikomo wenye urafiki badala ya wito halisi wa modeli. Hakuna kinachotozwa baada ya kikomo.",
+      "enforceUsageLimits": "Tekeleza vikomo vya matumizi",
+      "protectionOnHint": "Imewashwa — vikomo hulinda bajeti yako ya AI.",
+      "protectionOffHint": "Imezimwa — hakuna kikomo cha ndani ya programu. Ni kikomo chako cha mkopo cha OpenRouter pekee kinachoweza kusimamisha bili inayopaa.",
+      "turnOffProtectionConfirm": "Zima ulinzi wa matumizi?",
+      "turnOffProtectionBody": "Kila mgeni ataweza kupiga gumzo bila <strong>kikomo kwa kila mgeni au kwa tovuti nzima</strong>. Ongezeko la trafiki au unyanyasaji vinaweza kupandisha bili yako ya OpenRouter — kitu pekee kilichosalia cha kuisimamisha ni kikomo chako cha mkopo cha OpenRouter. Hakikisha umeweka kimoja.",
+      "yesDisableProtection": "Ndiyo, zima ulinzi",
+      "cancel": "Ghairi",
+      "setCreditLimit": "Weka kikomo cha mkopo →"
+    },
+    "retrievalModel": {
+      "loading": "Inapakia…",
+      "label": "Modeli ya upataji wa kumbukumbu · Gemini",
+      "separateModelLabel": "Kwa nini hii ni modeli tofauti ya Gemini",
+      "separateModelTooltip": "File Search ni ya Gemini pekee, hivyo hii inabaki Gemini ingawa gumzo lako huendeshwa kwenye OpenRouter. Inapata vifungu vinavyolingana; modeli yako ya gumzo hujibu kwa kuvitumia.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (ya hivi punde)",
+        "flash": "Gemini Flash (ya hivi punde)",
+        "pro": "Gemini Pro (ya hivi punde)"
+      },
+      "modelHints": {
+        "flashLite": "Inapendekezwa kwa upataji — ya kasi zaidi + ya bei nafuu zaidi (tunahitaji tu vifungu vinavyolingana, si jibu lililong'arishwa)",
+        "flash": "Ubora wa juu zaidi, lakini inaweza kuwa polepole chini ya mzigo",
+        "pro": "Ubora wa juu zaidi, polepole zaidi"
+      },
+      "custom": "Maalum…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Inahifadhi",
+      "saved": "Imehifadhiwa",
+      "save": "Hifadhi",
+      "latestAliasLabel": "Kwa nini lakabu za -latest",
+      "latestAliasTooltip": "Lakabu za <code>-latest</code> hufuatilia kiotomatiki modeli ya sasa ya Google, hivyo hazitavunjika wakati kitambulisho chenye tarehe (kama <code>gemini-2.5-flash</code>) kinapostaafishwa."
+    },
+    "backend": {
+      "loading": "Inapakia…",
+      "label": "Injini ya upataji",
+      "labels": {
+        "local": "Vekta za kifaani (haraka)",
+        "filesearch": "Gemini File Search (inayosimamiwa)",
+        "none": "Imezimwa (mhusika pekee)"
+      },
+      "hints": {
+        "local": "Chini ya sekunde 1 · upachikaji katika content/.vectors.json · hakuna hifadhidata. Bora kwa korasi ya ukubwa wa kasha.",
+        "filesearch": "Hakuna miundombinu · hushughulikia PDF + korasi kubwa · polepole (huendesha uzalishaji wa LLM kwa kila utafutaji).",
+        "none": "Hakuna upataji — kasha hujibu kutoka kwa mhusika wake peke yake."
+      },
+      "saving": "Inahifadhi",
+      "saved": "Imehifadhiwa",
+      "save": "Hifadhi",
+      "saveThenReindex": "Hifadhi, kisha Orodhesha upya hapa chini ili injini mpya iwe na data."
+    },
+    "showSources": {
+      "loading": "Inapakia…",
+      "label": "Onyesha vyanzo kwenye gumzo",
+      "description": "Ruhusu wageni kuona stakabadhi za vyanzo zenye nambari ambazo kila jibu hujengwa juu yake (bofya nambari ili kufungua vifungu vinavyolingana). Zima kwa faragha — kasha lako bado hutumia korasi yako, halitafichua tu kile lilichovuta."
+    }
+  },
+  "adminDeploy": {
+    "title": "Sambaza",
+    "subtitle": "Peleka kasha lako duniani. Kwa sasa inahifadhi kwenye <strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "Ukaguzi wa awali",
+      "allPass": "Ukaguzi wote unaohitajika umepita. Unaweza kusambaza kwa usalama.",
+      "needAttention": "{count, plural, one {Kipengele # kinachohitajika kinahitaji uangalizi.} other {Vipengele # vinavyohitajika vinahitaji uangalizi.}}",
+      "statusReady": "Tayari",
+      "statusActionNeeded": "Hatua inahitajika",
+      "tagRequired": "inahitajika",
+      "tagOptional": "ya hiari",
+      "openrouter": {
+        "on": "Gumzo litatumia modeli hai.",
+        "off": "Bila hiyo, gumzo huendeshwa katika hali ya onyesho."
+      },
+      "gemini": {
+        "label": "Ufunguo wa API wa Gemini",
+        "on": "Upataji unapatikana.",
+        "off": "Bila hiyo, gumzo hujibu kutoka kwa mhusika pekee."
+      },
+      "store": {
+        "off": "Andaa hifadhi ili kuwezesha manukuu."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (lango la msimamizi)",
+        "on": "Studio iliyosambazwa imelindwa — ifungue kwa kuki ya tw_admin inayolingana.",
+        "off": "Weka ADMIN_TOKEN kabla ya kusambaza, vinginevyo /admin inabaki imefungwa katika uzalishaji. (OWNER_EMAIL HAILINDI msimamizi — inakwepa tu vikomo vya matumizi.)"
+      },
+      "gitMode": {
+        "label": "Msimamizi wa hali ya git (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "Uhifadhi utafanya commit kwenye hazina yako.",
+        "onIncomplete": "CONFIG_STORE=github lakini GITHUB_* haijakamilika — uhifadhi utarudi kwa faili za kifaani.",
+        "off": "Ya hiari: weka CONFIG_STORE=github ili kuhariri tovuti iliyosambazwa bila hifadhidata."
+      }
+    },
+    "vercel": {
+      "cardTitle": "Sambaza kwa Vercel",
+      "cardDescription": "Njia ya haraka zaidi ya kupata URL hai.",
+      "step1": "Sukuma hazina hii kwa GitHub.",
+      "step2": "Katika Vercel, <strong>Add New → Project</strong> na uagize hazina (mfumo hujitambua kiotomatiki kama Next.js).",
+      "step3": "Ongeza vigeu vya mazingira vilivyo hapa chini chini ya Project → Settings → Environment Variables.",
+      "step4": "Sambaza. Kasha lako liko hai.",
+      "openButton": "Fungua Vercel"
+    },
+    "env": {
+      "cardTitle": "Vigeu vya mazingira",
+      "cardDescription": "Bandika kwenye Vercel na ujaze siri.",
+      "copyButton": "Nakili env"
+    },
+    "domain": {
+      "cardTitle": "Kikoa maalum",
+      "cardDescription": "Kifanye chako.",
+      "body": "Katika Vercel → Project → Settings → Domains, ongeza kikoa chako na ufuate maelekezo ya DNS. Kisha sasisha <code>NEXT_PUBLIC_SITE_URL</code> hadi URL ya mwisho ili metadata na hakikisho za viungo zitatue ipasavyo."
+    },
+    "copyButton": {
+      "copy": "Nakili",
+      "copied": "Imenakiliwa"
+    }
+  },
+  "adminKnowledge": {
+    "title": "Maarifa",
+    "subtitle": "Kila kitu kasha lako linachotegemea — nyaraka na maelezo linajengwa juu yake, na miradi inayoonyeshwa katika kasha lako.",
+    "explore": "Chunguza",
+    "add": "Ongeza",
+    "save": "Hifadhi",
+    "cancel": "Ghairi",
+    "delete": "Futa",
+    "sectionsNav": "Sehemu za maarifa",
+    "untitledProject": "Mradi usio na kichwa",
+    "projectNamePlaceholder": "Jina la mradi",
+    "filterPlaceholder": "Chuja…",
+    "readOnlyHere": " · husomeka tu hapa",
+    "itemCount": "{count, plural, =0 {Hakuna vipengele} one {kipengele #} other {vipengele #}}",
+    "noMatches": "Hakuna vinavyolingana na “{filter}”.",
+    "renameAria": "Badilisha jina {name}",
+    "actionsForAria": "Vitendo vya {name}",
+    "deleteProjectAria": "Futa mradi",
+    "backToProjects": "Rudi kwa Miradi",
+    "tabs": {
+      "documents": "Nyaraka",
+      "projects": "Miradi"
+    },
+    "documentsFootnote": {
+      "lead": "Upakiaji na uhariri huorodheshwa upya kiotomatiki. Faili zilizobadilishwa kwa wingi nje ya Studio?",
+      "link": "Orodhesha upya katika Mipangilio",
+      "tail": "ili kuburudisha kumbukumbu ya kasha lako."
+    },
+    "toast": {
+      "deleteFailed": "Imeshindwa kufuta faili.",
+      "removed": "Imeondolewa {name}",
+      "networkError": "Hitilafu ya mtandao — imeshindwa kufuta."
+    },
+    "addMenu": {
+      "uploadFiles": "Pakia faili",
+      "importFromUrl": "Leta kutoka URL",
+      "writeNote": "Andika dokezo",
+      "add": "Ongeza",
+      "cancel": "Ghairi",
+      "fetchAndSave": "Leta na uhifadhi"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "Leta na uhifadhi"
+    },
+    "emptyState": {
+      "title": "Bado hakuna kumbukumbu",
+      "writable": "Ongeza nyaraka, leta URL, au mhoji kasha lako kwa sauti — kila kitu hapa hujenga majibu yake.",
+      "readOnly": "Ongeza nyaraka (.md / .txt / .pdf / .docx / picha …) kwa content/ katika hazina ili kulipa kasha lako kitu cha kujengea."
+    },
+    "table": {
+      "caption": "Nyaraka za maarifa",
+      "name": "Jina",
+      "type": "Aina",
+      "size": "Ukubwa",
+      "actions": "Vitendo"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "Maelezo ya AI",
+        "tip": "Hutafutwa kupitia maelezo ya AI ya picha — ukadiriaji. Kwa upachikaji wa kweli wa picha, badilisha injini ya upataji kuwa File Search."
+      },
+      "notIndexed": {
+        "label": "Haijaorodheshwa",
+        "tip": "Muundo huu hujengwa tu chini ya injini ya File Search."
+      }
+    },
+    "rowActions": {
+      "view": "Tazama",
+      "actions": "Vitendo",
+      "open": "Fungua",
+      "rename": "Badilisha jina",
+      "autoManaged": "Inasimamiwa kiotomatiki",
+      "delete": "Futa"
+    },
+    "deleteDocument": {
+      "title": "Futa hati hii?",
+      "description": "<name></name> itaondolewa kwenye korasi yako na kumbukumbu ya kasha lako itaorodheshwa upya bila hiyo. Hili haliwezi kutenguliwa."
+    },
+    "deleteProject": {
+      "title": "Futa mradi huu?",
+      "description": "<name></name> utaondolewa kwenye kasha lako. Faili na maelezo yoyote ulionayo yatabaki kwenye korasi yako. Hili haliwezi kutenguliwa.",
+      "fallbackName": "Mradi huu",
+      "confirmLabel": "Futa mradi"
+    },
+    "projectsEmpty": "Bado hakuna miradi — tumia <add>Ongeza</add> hapo juu.",
+    "status": {
+      "live": "Hai",
+      "wip": "Inaendelea",
+      "archived": "Imehifadhiwa kumbukumbu"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "Hai",
+      "wip": "Inaendelea",
+      "archived": "Imehifadhiwa kumbukumbu"
+    },
+    "notFound": {
+      "title": "Mradi haukupatikana",
+      "description": "Hakuna mradi unaolingana na <slug></slug>. Huenda ulibadilishwa jina au kuondolewa."
+    },
+    "fields": {
+      "name": "Jina",
+      "slug": "Slug",
+      "slugHint": "Salama kwa URL, hali ya kebab-case.",
+      "slugHintLocked": "Imefungwa — mradi huu una maudhui yaliyoambatishwa (README/upakiaji), hivyo URL yake haiwezi kubadilika.",
+      "description": "Maelezo",
+      "tags": "Lebo",
+      "tagsHint": "Zinatenganishwa kwa koma.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "Mwaka",
+      "yearPlaceholder": "2025",
+      "status": "Hali",
+      "statusHint": "Inaonyeshwa kama beji kwenye kadi.",
+      "icon": "Aikoni",
+      "iconHint": "Ya hiari. Inabadilisha chipu ya herufi za mwanzo.",
+      "liveUrl": "URL hai",
+      "liveUrlHint": "Programu iliyosambazwa (ya hiari).",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "URL ya hazina",
+      "repoUrlHint": "GitHub au chanzo (ya hiari).",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "Uchunguzi Kifani (Ya hiari)",
+      "description": "Ongeza simulizi ya kina kwa ukurasa wa maelezo ya mradi.",
+      "problem": "Tatizo",
+      "approach": "Mbinu",
+      "outcome": "Matokeo",
+      "learning": "Kujifunza",
+      "learningHint": "Ulijifunza nini? (ya hiari)"
+    },
+    "dropzone": {
+      "prompt": "Dondoa faili za <md></md> / <txt></txt> hapa, au",
+      "uploadFiles": "Pakia faili",
+      "savedAs": "Imehifadhiwa kama <pattern></pattern> na imeorodheshwa pamoja na korasi yako.",
+      "noFiles": "Bado hakuna faili zilizopakiwa kwa mradi huu."
+    },
+    "docEditor": {
+      "newNoteTitle": "Dokezo jipya",
+      "backToKnowledge": "Rudi kwa Maarifa",
+      "deleteAria": "Futa {name}",
+      "confirmDeleteAria": "Thibitisha kufuta {name} — ya kudumu",
+      "delete": "Futa",
+      "confirmDelete": "Thibitisha kufuta",
+      "confirmDeleteStatus": "Bonyeza thibitisha kufuta tena ili kuondoa hati hii kabisa.",
+      "fileNameLabel": "Jina la faili",
+      "fileNameHint": ".md, .mdx, au .txt — chaguo-msingi ni .md ukiacha kiendelezi.",
+      "tabSource": "Chanzo",
+      "tabEdit": "Hariri",
+      "tabPreview": "Hakikisho",
+      "textareaSourceAria": "Chanzo cha hati",
+      "textareaContentAria": "Maudhui ya hati (markdown)",
+      "textareaPlaceholder": "# Kichwa\n\nAndika kwa markdown — ukweli, hadithi, miradi, maoni…",
+      "nothingToPreview": "Bado hakuna cha kuhakikisha.",
+      "reindexAfterSaving": "Orodhesha upya baada ya kuhifadhi",
+      "reindexNeedsKey": "Ongeza ufunguo wa Gemini ili kuorodhesha upya",
+      "createNote": "Unda dokezo",
+      "save": "Hifadhi",
+      "binary": {
+        "imageTitle": "Hii ni picha",
+        "binaryTitle": "Hii ni hati ya binary",
+        "imageBody": "Picha zinaorodheshwa kupitia Gemini File Search (multimodal) lakini haziwezi kuhakikishwa au kuhaririwa hapa.",
+        "binaryBody": "Faili hii inaorodheshwa kupitia Gemini File Search lakini haiwezi kuhakikishwa au kuhaririwa kama maandishi hapa.",
+        "replaceHint": "Futa na upakie upya ili kuibadilisha."
+      },
+      "toast": {
+        "nameRequired": "Lipe dokezo jina (k.m. notes.md).",
+        "saveFailed": "Imeshindwa kuhifadhi.",
+        "reindexFailed": "Imehifadhiwa, lakini kuorodhesha upya kumeshindwa — jaribu tena kutoka Mipangilio.",
+        "created": "Imeundwa {name}",
+        "saved": "Imehifadhiwa {name}",
+        "reindexedDescription": "Imeorodheshwa upya kwenye kumbukumbu ya kasha lako.",
+        "reindexHintDescription": "Orodhesha upya katika Mipangilio ili kusasisha kumbukumbu ya kasha lako.",
+        "saveNetworkError": "Hitilafu ya mtandao — imeshindwa kuhifadhi.",
+        "deleteFailed": "Imeshindwa kufuta.",
+        "removed": "Imeondolewa {name}",
+        "deleteNetworkError": "Hitilafu ya mtandao — imeshindwa kufuta."
+      }
+    },
+    "reindex": {
+      "indexing": "Inaorodhesha…",
+      "reindex": "Orodhesha upya",
+      "indexNow": "Orodhesha sasa",
+      "rebuildHint": "Hujenga upya faharasa kutoka korasi yako ya sasa.",
+      "firstTimeHint": "Hujenga faharasa kwa mara ya kwanza.",
+      "toast": {
+        "indexFailed": "Imeshindwa kuorodhesha.",
+        "reindexed": "Imeorodhesha upya korasi yako",
+        "freshIndex": "Imejenga faharasa mpya",
+        "itemCount": "{count, plural, one {kipengele #.} other {vipengele #.}}",
+        "networkError": "Hitilafu ya mtandao — imeshindwa kuorodhesha."
+      }
+    },
+    "graph": {
+      "canvasAria": "Grafu ya maarifa: nodi {nodeCount} zilizounganishwa kote {docCount, plural, one {hati #} other {nyaraka #}}, miradi, mada na lebo. Tumia vitufe vya mishale kupanga, pamoja na kuongeza na kupunguza ili kuzungusha.",
+      "zoomIn": "Kuza",
+      "zoomOut": "Punguza",
+      "resetView": "Weka upya muonekano",
+      "closeDetails": "Funga maelezo",
+      "detailsAria": "Maelezo ya {kind}: {label}",
+      "openDocument": "Fungua hati",
+      "open": "Fungua",
+      "linkedTo": "Imeunganishwa na {list}.",
+      "standalone": "Bado haijaunganishwa na mada au miradi mingine — chanzo kinachojitegemea.",
+      "kind": {
+        "self": {
+          "label": "Wewe",
+          "blurb": "Kitovu cha kasha lako — kila kitu kinaunganishwa hapa."
+        },
+        "document": {
+          "label": "Hati",
+          "blurb": "Faili ya chanzo ambayo kasha lako hupata kutoka kwake."
+        },
+        "topic": {
+          "label": "Mada",
+          "blurb": "Kichwa cha sehemu kinachoshirikiwa kote katika nyaraka zako."
+        },
+        "project": {
+          "label": "Mradi",
+          "blurb": "Kitu ulichokijenga."
+        },
+        "tag": {
+          "label": "Lebo",
+          "blurb": "Mada inayoshirikiwa kote katika miradi."
+        }
+      },
+      "legend": {
+        "self": "Wewe",
+        "documents": "Nyaraka",
+        "topics": "Mada",
+        "projects": "Miradi",
+        "tags": "Lebo"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {hati #} other {nyaraka #}}",
+        "topic": "{count, plural, one {mada #} other {mada #}}",
+        "project": "{count, plural, one {mradi #} other {miradi #}}",
+        "tag": "{count, plural, one {lebo #} other {lebo #}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {Hati} other {Nyaraka}}",
+        "topic": "{count, plural, one {Mada} other {Mada}}",
+        "project": "{count, plural, one {Mradi} other {Miradi}}",
+        "tag": "{count, plural, one {Lebo} other {Lebo}}"
+      }
+    },
+    "map": {
+      "closeMap": "Funga ramani",
+      "close": "Funga",
+      "emptyTitle": "Ramani yako hukua unapoongeza kumbukumbu",
+      "emptyBody": "Ongeza hati au mhoji kasha lako, na miunganisho tunayoijifunza kukuhusu itachorwa hapa."
+    },
+    "projectIcon": {
+      "uploadAria": "Pakia aikoni ya mradi",
+      "remove": "Ondoa",
+      "hint": "PNG/SVG ya mraba. Hurudi kwa herufi za mwanzo.",
+      "toast": {
+        "notImage": "Tafadhali chagua faili ya picha.",
+        "tooLarge": "Picha hiyo ni kubwa mno (kiwango cha juu 8MB).",
+        "readFailed": "Imeshindwa kusoma picha hiyo — jaribu nyingine."
+      }
+    },
+    "interviewAbout": "Mahojiano kuhusu {name}",
+    "interviewAboutThis": "Mahojiano kuhusu hili"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "Alama ya ufikivu {score} kati ya 100",
+    "a11yBadgeTitle": "Alama ya WCAG AA {score}/100 (mbaya zaidi ya mwanga/giza)",
+    "add": "Ongeza",
+    "appIconsNote": "Aikoni za programu hutumia nembo yako kiotomatiki.",
+    "applyAndSave": "Tekeleza na Uhifadhi",
+    "attachScreenshot": "Ambatisha picha ya skrini",
+    "autoFixToAA": "Rekebisha kiotomatiki hadi AA",
+    "borderRadius": "Radii ya mpaka",
+    "brandBasics": "Misingi ya chapa",
+    "brandBasicsDescription": "Nembo yako na beji ya sifa ya kijachini. Jina na kauli mbiu viko katika Utambulisho.",
+    "brandLoading": "Inapakia chapa…",
+    "brandSaved": "Imehifadhiwa ✓",
+    "colorsEditingPrefix": "Inahariri",
+    "colorsEditingSuffix": "paleti ya hali. Badilisha hali kutoka upau wa juu ili kuhariri upande mwingine.",
+    "copied": "Imenakiliwa",
+    "copyCss": "Nakili CSS",
+    "describeTheVibe": "Eleza hisia",
+    "failingPairs": "Jozi zinazoshindwa · {count}",
+    "fontCustomCurrent": "ya sasa",
+    "fontCustomOption": "Maalum — {family}",
+    "fontFallbackNote": "Mirundi hurudi kwa familia ya mfumo, hivyo hakikisho daima huonyeshwa hata kama fonti ya wavuti haijasakinishwa kifaani.",
+    "fontFamily": "Familia ya fonti",
+    "fontMono": "Mono",
+    "fontMonoPlaceholder": "Chagua monospace…",
+    "fontPickPlaceholder": "Chagua fonti…",
+    "fontSans": "Sans-serif",
+    "fontSansPlaceholder": "Chagua sans-serif…",
+    "fontSerif": "Serif",
+    "fontSerifPlaceholder": "Chagua serif…",
+    "footNote": "WCAG 2.1 · maandishi 4.5:1 (AA) / 7:1 (AAA), vipengele vya UI 3:1 (1.4.11). Mipaka ya mapambo ni ya ushauri — haihesabiwi dhidi ya alama. Thamani zinazopita mwanga huunganishwa juu ya usuli wao.",
+    "generate": "Zalisha",
+    "generateSubtitle": "Eleza hisia, dondoa picha ya skrini, au bandika URL.",
+    "generateTitle": "Zalisha mandhari",
+    "groupDecorative": "Mapambo",
+    "groupText": "Maandishi",
+    "groupUiElements": "Vipengele vya UI",
+    "keyGateAddOneIn": "Ongeza moja katika",
+    "keyGatePrefix": "Uzalishaji wa AI unahitaji",
+    "keyGateSettingsLink": "Mipangilio → Funguo",
+    "keyGateSuffix": "— au tumia Nishtue, chagua awali, au hariri tokeni moja kwa moja.",
+    "letterSpacing": "Nafasi ya herufi",
+    "letterSpacingNotePrefix": "Ufuatiliaji chaguo-msingi kwa eneo la hakikisho. Tengua kwa kila kijenzi kwa",
+    "letterSpacingNoteSuffix": "huduma.",
+    "levelLarge": "Kubwa",
+    "levelSubtle": "Hafifu",
+    "logoStyle": "Mtindo wa nembo",
+    "logoStyleMonogram": "Monogramu (herufi zangu za mwanzo)",
+    "logoStylePhoto": "Tumia tena picha yangu binafsi",
+    "logoStyleUpload": "Pakia nembo",
+    "logoStyleWordmark": "Jina la tovuti (maandishi)",
+    "logoUpload": {
+      "errorNotImage": "Tafadhali chagua faili ya picha.",
+      "errorTooLarge": "Picha hiyo ni kubwa mno (kiwango cha juu 8MB).",
+      "errorReadFailed": "Imeshindwa kusoma picha hiyo — jaribu nyingine.",
+      "uploadAriaLabel": "Pakia nembo",
+      "description": "PNG au SVG yenye usuli wa uwazi hufanya kazi vizuri zaidi. Ikiwekwa, inabadilisha jina la tovuti yako kwenye kichwa.",
+      "remove": "Ondoa nembo"
+    },
+    "modeDark": "giza",
+    "modeDarkLabel": "Giza",
+    "modeLight": "mwanga",
+    "modeLightLabel": "Mwanga",
+    "modeSwitch": {
+      "switchToDark": "Badilisha kwa hali ya giza",
+      "switchToLight": "Badilisha kwa hali ya mwanga",
+      "colorMode": "Hali ya rangi",
+      "lightMode": "Hali ya mwanga",
+      "darkMode": "Hali ya giza"
+    },
+    "openColorPicker": "Fungua kichagua rangi kwa {token}",
+    "outOf100": "/100",
+    "pasteUrl": "Bandika URL",
+    "photoHint": "Hutumia picha yako binafsi kutoka Utambulisho.",
+    "photoHintNoAvatar": "Hutumia picha yako binafsi kutoka Utambulisho — ongeza moja katika Utambulisho kwanza.",
+    "poweredByLabel": "Onyesha beji ya \"Inawezeshwa na\"",
+    "presetCurrentTheme": "Mandhari ya sasa",
+    "presetCustom": "Maalum",
+    "presetCustomAaFixed": "Maalum (yaliyorekebishwa kwa AA)",
+    "presetFromScreenshot": "Kutoka picha ya skrini",
+    "presetFromUrl": "Kutoka {host}",
+    "presetFromVibe": "Hisia: {vibe}",
+    "presets": "Awali",
+    "previewCards": "Kadi",
+    "previewDashboard": "Dashibodi",
+    "previewPalette": "Paleti",
+    "previewSite": "Tovuti",
+    "previewTypography": "Uandishi",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "Hakuna",
+    "radiusNote": "Chanzo kimoja — sm/md/lg/xl hutokana wakati wa kuhamisha nje.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "Fanya mandhari ya nasibu",
+    "randomizeTitle": "Fanya ya nasibu",
+    "removeImage": "Ondoa picha",
+    "removeUrl": "Ondoa URL",
+    "requirementAdvisory": "ushauri",
+    "save": "Hifadhi",
+    "saveBrand": "Hifadhi chapa",
+    "saving": "Inahifadhi…",
+    "shadow": "Kivuli",
+    "shadowBold": "Mwinuko mkali zaidi, ~mara 2 ya uwazi chaguo-msingi.",
+    "shadowBrutal": "Mwelekeo mgumu, bila ukungu — kwa ubrutalisti / neobrutalisti.",
+    "shadowDefault": "Chaguo-msingi za shadcn — mwinuko mpole.",
+    "shadowNone": "Tambarare — hakuna vivuli popote.",
+    "shadowSoft": "Kina hafifu cha mazingira, utofautishaji wa chini.",
+    "subtitleAllPairsAA": "Jozi zote zimefikia AA.",
+    "subtitleFailingAA": "{count, plural, one {Jozi #} other {Jozi #}} zinazoshindwa AA.",
+    "subtitleNoHardFailures": "Hakuna kushindwa kugumu.",
+    "surpriseMe": "Nishtue",
+    "tabA11y": "Ufikivu",
+    "tabBrand": "Chapa",
+    "tabColors": "Rangi",
+    "tabControls": "Vidhibiti",
+    "tabGenerate": "Zalisha",
+    "tabOther": "Nyingine",
+    "tabPreview": "Hakikisho",
+    "tabType": "Uandishi",
+    "themeSuggestionsAriaLabel": "Mapendekezo ya mandhari",
+    "themeToggle": {
+      "toggleDarkMode": "Geuza hali ya giza"
+    },
+    "toastAlreadyAA": "Tayari ni AA — hakuna cha kurekebisha.",
+    "toastAutoFixedToAA": "Yamerekebishwa kiotomatiki hadi AA.",
+    "toastChooseImage": "Tafadhali chagua faili ya picha.",
+    "toastClipboardBlocked": "Ubao wa kunakili umezuiwa — imeshindwa kunakili.",
+    "toastCopied": "Imenakili globals.css kwenye ubao wa kunakili",
+    "toastFixedToAA": "Imerekebisha {count, plural, one {jozi #} other {jozi #}} hadi AA",
+    "toastFixedToAADescription": "Rangi na chroma vimehifadhiwa.",
+    "toastGenerateFailed": "Imeshindwa kuzalisha mandhari — jaribu tena.",
+    "toastGenerateNetworkError": "Hitilafu ya mtandao — imeshindwa kuzalisha.",
+    "toastImageReadFailed": "Imeshindwa kusoma picha hiyo — jaribu nyingine.",
+    "toastImageTooLarge": "Picha hiyo ni kubwa mno (kiwango cha juu 8MB).",
+    "toastRandomized": "Ya nasibu · {label}",
+    "toastSaveFailed": "Imeshindwa kuhifadhi mandhari.",
+    "toastSaveNetworkError": "Hitilafu ya mtandao — imeshindwa kuhifadhi.",
+    "toastSaved": "Imehifadhiwa kwenye app/theme.css — pakia upya ili kuiona kote kwenye tovuti",
+    "toastSurprise": "Mshtuko · {label}",
+    "toastThemeGenerated": "Mandhari yamezalishwa",
+    "tokenOnToken": "{fg} juu ya {bg}",
+    "trackingNormal": "Kawaida",
+    "trackingTight": "Bana",
+    "trackingTighter": "Bana zaidi",
+    "trackingWide": "Pana",
+    "trackingWider": "Pana zaidi",
+    "trackingWidest": "Pana sana",
+    "typeYourOwnVibePrefix": "Au andika hisia zako hapa chini. · bonyeza",
+    "typeYourOwnVibeSuffix": "ili kuchanganya",
+    "urlPlaceholder": "Bandika URL — k.m. linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "Usanidi wa uendeshaji wa kwanza"
+    },
+    "nav": {
+      "back": "Rudi",
+      "next": "Endelea",
+      "saving": "Inahifadhi…",
+      "saved": "Imehifadhiwa",
+      "finishAndSave": "Maliza na uhifadhi"
+    },
+    "preview": {
+      "show": "Hakiki tovuti yako",
+      "hide": "Ficha hakikisho",
+      "liveLabel": "Hakikisho hai",
+      "defaultName": "Jina Lako",
+      "defaultRole": "Jukumu Lako",
+      "defaultHeroSubtitle": "Niulize kuhusu kazi yangu, ladha yangu, au kile ninachokijenga.",
+      "defaultCtaLabel": "Wasiliana nami",
+      "defaultComposerPlaceholder": "Niulize lolote…",
+      "portfolio": "Kasha",
+      "newChat": "Gumzo jipya",
+      "searchChats": "Tafuta gumzo",
+      "projects": "Miradi",
+      "recent": "Ya hivi karibuni",
+      "recentChatExample": "Umejenga nini hivi karibuni?",
+      "heroGreeting": "Hujambo, mimi ni {firstName}."
+    },
+    "previewMode": {
+      "light": "Mwanga",
+      "system": "Mfumo",
+      "dark": "Giza",
+      "ariaLabel": "Hakiki katika hali ya {mode}"
+    },
+    "interview": {
+      "defaultName": "kasha lako"
+    },
+    "save": {
+      "configFailed": "Kuhifadhi usanidi kumeshindwa ({status})",
+      "themeFailed": "Kuhifadhi mandhari kumeshindwa ({status})",
+      "genericError": "Kuna hitilafu imetokea wakati wa kuhifadhi.",
+      "defaultHeroSubtitle": "Niulize kuhusu kazi yangu, ladha yangu, au kile ninachokijenga.",
+      "defaultComposerPlaceholder": "Ungependa kujua nini?"
+    },
+    "steps": {
+      "identity": {
+        "label": "Utambulisho",
+        "title": "Kasha lako ni nani?",
+        "blurb": "Jina lako na jukumu tu — kasha lako litajaza yaliyobaki."
+      },
+      "brand": {
+        "label": "Chapa",
+        "title": "Ifanye yako",
+        "blurb": "Chagua muonekano — unahakikiwa kote ukurasani. Viungo ni vya hiari."
+      },
+      "models": {
+        "label": "Modeli",
+        "title": "Chagua ubongo",
+        "blurb": "Chagua modeli ambayo kasha lako litajibu kwayo."
+      },
+      "usage": {
+        "label": "Matumizi",
+        "title": "Weka ulinzi wako",
+        "blurb": "Vikomo vya kila siku ili bajeti yako ya AI ibaki chini ya udhibiti wako."
+      },
+      "corpus": {
+        "label": "Kumbukumbu",
+        "title": "Lipe hadithi yako",
+        "blurb": "Ruhusu kasha lako likuhoji — au bandika / pakia vitu vichache. Unaweza kuruka hatua hii."
+      },
+      "review": {
+        "label": "Pitia",
+        "title": "Pitia na uzindue",
+        "blurb": "Thibitisha kila kitu, kisha hifadhi na uende hai."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "Jina lako",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "Jukumu au ufundi",
+        "placeholder": "AI Iliyotumika, Kiongozi wa UX"
+      },
+      "derivedHint": "Hicho ndicho kila tunachohitaji — salamu, kichwa cha habari, na nakala kuu ya kasha lako vinajazwa kutoka hapa. Rekebisha chochote kilicho hapa chini sasa, au kiboreshe baadaye katika msimamizi, Theme Studio, au kwa kuruhusu kasha lako <interview>likuhoji</interview>.",
+      "voiceSection": {
+        "title": "Sahihisha sauti na maelezo",
+        "description": "Salamu, kichwa cha habari, wasifu, na ulinzi — vyote ni vya hiari."
+      },
+      "shortBio": {
+        "label": "Wasifu mfupi",
+        "placeholder": "Sentensi moja au mbili kuhusu wewe ni nani na unachokijenga.",
+        "hint": "Muhtasari wa msingi. Hadithi yako kamili iko katika korasi unayoisawazisha baadaye."
+      },
+      "headline": {
+        "label": "Kichwa cha kichwa cha habari",
+        "placeholder": "AI Iliyotumika, Kiongozi wa UX katika Acme"
+      },
+      "subheadline": {
+        "label": "Mstari mdogo wa kichwa",
+        "placeholder": "Kauli mbiu fupi (ya hiari)"
+      },
+      "greeting": {
+        "label": "Salamu ya gumzo",
+        "placeholder": "Habari — mimi ni toleo la AI la {name}. Niulize kuhusu kazi yangu, miradi, au asili yangu.",
+        "hint": "Ujumbe wa kwanza ambao mgeni huona gumzo linapofunguka."
+      },
+      "positioning": {
+        "label": "Sauti na uwekaji",
+        "placeholder": "Jibu kwa nafsi ya kwanza, kwa joto na ufupi. Jengwa juu ya muktadha uliopatikana — usibuni ukweli kamwe.",
+        "hint": "Kanuni za maandishi huru zinazoingizwa kwenye kidokezo cha mfumo — toni, uundaji, na jinsi ya kushughulikia yasiyojulikana."
+      },
+      "guardrails": {
+        "label": "Ulinzi",
+        "placeholder": "Sema tu ukweli unaoungwa mkono na MUKTADHA uliopatikana.\nUsibuni waajiri, tarehe, au vipimo kamwe.\nKama huna uhakika, sema hivyo na utoe kuunganisha.",
+        "hint": "Kanuni ngumu moja kwa kila mstari. Inatekelezwa kikamilifu kwenye kidokezo cha mfumo."
+      },
+      "linksSection": {
+        "title": "Mahali pa kukupata",
+        "description": "Viungo vinavyoonyeshwa kwenye tovuti yako — na muktadha muhimu kwa kasha lako. Vyote ni vya hiari."
+      },
+      "email": {
+        "label": "Barua pepe"
+      },
+      "derived": {
+        "whoNamed": "Kasha la AI la {first}",
+        "whoUnnamed": "kasha la AI",
+        "greeting": "Habari — mimi ni {who}. Niulize kuhusu kazi yangu, jinsi ninavyofikiri, au kile ninachokijenga.",
+        "shortBio": "{role}. Niulize kuhusu kazi yangu, jinsi ninavyofikiri, na kile ninachokijenga.",
+        "positioningWithRole": "Jibu kwa nafsi ya kwanza, kwa joto na ufupi, kama {role} mwenye fikra na uzoefu. Jengwa juu ya muktadha uliopatikana — usibuni ukweli, vyeo, tarehe, au nambari kamwe. Anza na matokeo, kisha jinsi. Kama hujui, sema hivyo na utoe kuunganisha.",
+        "positioning": "Jibu kwa nafsi ya kwanza, kwa joto na ufupi. Jengwa juu ya muktadha uliopatikana — usibuni ukweli, vyeo, tarehe, au nambari kamwe. Anza na matokeo, kisha jinsi. Kama hujui, sema hivyo na utoe kuunganisha."
+      }
+    },
+    "brand": {
+      "themeLabel": "Mandhari",
+      "themeDescription": "Sukuma dadu au chagua paleti ya kuanzia — ukurasa mzima (rangi, pembe, vivuli, fonti) husasishwa papo hapo. Yaache bila kuyagusa ili kuweka mandhari ya sasa.",
+      "ctaSection": {
+        "title": "Wito wa kuchukua hatua na kijachini",
+        "description": "Kitufe chako cha kichwa na sifa ya “inawezeshwa na” — vyote ni vya hiari."
+      },
+      "ctaLabel": {
+        "label": "Lebo ya kitufe cha kichwa",
+        "placeholder": "Wasiliana nami"
+      },
+      "ctaHref": {
+        "label": "Kiungo cha kitufe cha kichwa"
+      },
+      "poweredBy": {
+        "label": "Onyesha “Inawezeshwa na Twinfolio”",
+        "description": "Sifa ndogo ya kijachini. Izime kwa tovuti ya lebo nyeupe kabisa."
+      }
+    },
+    "models": {
+      "defaultLabel": "Modeli chaguo-msingi",
+      "loadingCatalog": "Inapakia katalogi…",
+      "catalogFailed": "Imeshindwa kupakia katalogi hai — ingiza kitambulisho cha modeli ya OpenRouter moja kwa moja.",
+      "pickerPlaceholder": "Chagua modeli chaguo-msingi…",
+      "freeNote": "<strong>Modeli za bure hufanya kazi vizuri hapa.</strong> Modeli za $0 za OpenRouter huendeshwa kupitia API ile ile ya gumzo (zenye kikomo cha kasi — takriban 20/dakika na 50/siku, ~1,000/siku ukishaongeza mkopo wa $10). Kumbukumbu ya kasha lako huendeshwa kwenye Gemini File Search hata hivyo, hivyo modeli ya bure haina athari kwa upataji."
+    },
+    "usage": {
+      "intro": "Kasha lako huendeshwa kwenye bajeti yako ya AI <your>yako</your>. Vikomo hivi huzuia mgeni mmoja — au siku yenye shughuli nyingi — kuikausha.",
+      "enforce": {
+        "label": "Tekeleza vikomo vya matumizi",
+        "description": "Ikiwa imezimwa, vikomo vilivyo hapa chini hupuuzwa na gumzo halipimwi."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "Kwa kila mgeni / siku",
+          "hint": "Zamu ambazo mgeni mmoja hupata kwa siku."
+        },
+        "siteTurns": {
+          "label": "Zamu za tovuti / siku",
+          "hint": "Jumla ya zamu kwa wageni wote."
+        },
+        "siteTokens": {
+          "label": "Tokeni za tovuti / siku",
+          "hint": "Bajeti ya jumla ya tokeni kwa siku."
+        }
+      },
+      "cost": {
+        "title": "Gharama inayokadiriwa kwa vikomo hivi",
+        "freeModel": "Modeli ya bure",
+        "perDay": "/siku",
+        "perVisitorCaption": "Kwa kila mgeni, katika kikomo chao",
+        "siteWideCaption": "Ukomo wa tovuti nzima",
+        "footnote": "Makadirio mabichi kwa kutumia <model></model> kwa ~{tokens} tokeni/zamu — gharama halisi hutofautiana na urefu wa ujumbe."
+      },
+      "limitMessage": {
+        "label": "Ujumbe wa kikomo kufikiwa",
+        "placeholder": "Onyesho hili huendeshwa kwenye bajeti ya AI ya mmiliki mwenyewe, ambayo imetumika kwa leo. Tafadhali rudi tena kesho.",
+        "hint": "Unaonyeshwa kwa mgeni wakati kikomo chochote kinapofikiwa."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "Unganisha funguo zako",
+        "description": "Zinahitajika kwa mahojiano, gumzo, na kumbukumbu — zimehifadhiwa kwenye mazingira yako, hazitaonyeshwa tena.",
+        "intro": "Kasha lako <talks>huzungumza</talks> kupitia OpenRouter na <remembers>hukumbuka</remembers> kupitia Gemini File Search — hifadhi inayosimamiwa, isiyo na hifadhidata.",
+        "openrouterLabel": "Ufunguo wa API wa OpenRouter",
+        "geminiLabel": "Ufunguo wa API wa Gemini"
+      },
+      "interview": {
+        "title": "Ruhusu kasha lako likuhoji",
+        "recommended": "Inapendekezwa",
+        "descriptionVoice": "Gumzo la sauti la wakati halisi (au andika badala yake) — huuliza kuhusu kazi yako na hugeuza majibu yako kuwa maingizo tajiri ya korasi, hapa hapa katika dakika chache.",
+        "descriptionText": "Huuliza kuhusu kazi yako na hugeuza majibu yako kuwa maingizo tajiri ya korasi — muktadha mkubwa zaidi unaoweza kulipa, katika dakika chache.",
+        "startButton": "Anzisha mahojiano",
+        "needKey": "Ongeza ufunguo wa OpenRouter (maandishi) au ufunguo wa Gemini (sauti) hapo juu ili kuiwezesha.",
+        "textReady": "Mahojiano ya maandishi yako tayari. Ongeza ufunguo wa Gemini hapo juu kwa sauti ya wakati halisi."
+      },
+      "manual": {
+        "title": "Au iongeze mwenyewe",
+        "description": "Mistari michache, au wasifu / hamishaji ya LinkedIn.",
+        "storyLabel": "Hadithi yako",
+        "storyPlaceholder": "Mstari mmoja au miwili — wewe ni nani, unachofanya, miradi michache unayojivunia.",
+        "storeReady": "Imeorodheshwa — hifadhi iko tayari",
+        "indexing": "Inaorodhesha…",
+        "indexButton": "Orodhesha nilichoongeza",
+        "indexHint": "Huorodhesha hadithi yako iliyobandikwa + faili zozote zilizopakiwa.",
+        "indexNeedKey": "Ongeza ufunguo wa Gemini hapo juu ili kuorodhesha."
+      },
+      "toast": {
+        "indexFailed": "Imeshindwa kuorodhesha hadithi yako.",
+        "indexed": "Imeorodheshwa — kasha lako linaweza kuitegemea sasa",
+        "indexedCount": "{count, plural, one {kipengele #} other {vipengele #}} katika hifadhi.",
+        "indexNetworkError": "Hitilafu ya mtandao — imeshindwa kuorodhesha."
+      },
+      "upload": {
+        "addFailed": "Imeshindwa kuongeza faili hizo.",
+        "added": "Imeongeza {count, plural, one {faili #} other {faili #}} kwa korasi yako.",
+        "networkError": "Hitilafu ya mtandao — imeshindwa kupakia.",
+        "uploading": "Inapakia…",
+        "dropzone": "Dondoa wasifu au hati — au bofya kuvinjari",
+        "inCorpus": "{count} katika korasi"
+      }
+    },
+    "review": {
+      "customTheme": "Mandhari maalum",
+      "unchangedTheme": "Hayajabadilika (mandhari ya sasa)",
+      "sections": {
+        "identity": "Utambulisho",
+        "look": "Muonekano",
+        "models": "Modeli",
+        "memoryAndKeys": "Kumbukumbu na funguo"
+      },
+      "rows": {
+        "name": "Jina",
+        "role": "Jukumu",
+        "theme": "Mandhari",
+        "poweredBy": "Sifa ya inawezeshwa-na",
+        "default": "Chaguo-msingi",
+        "openrouterKey": "Ufunguo wa OpenRouter",
+        "geminiKey": "Ufunguo wa Gemini",
+        "fileSearchStore": "Hifadhi ya File Search",
+        "contentSource": "Chanzo cha maudhui",
+        "indexableFiles": "Faili zinazoorodhesheka"
+      },
+      "values": {
+        "shown": "Imeonyeshwa",
+        "hidden": "Imefichwa",
+        "notProvisioned": "Haijaandaliwa",
+        "localFiles": "Faili za kifaani",
+        "fileCount": "{count, plural, one {faili #} other {faili #}}"
+      },
+      "status": {
+        "ready": "Tayari",
+        "missing": "Inakosekana"
+      },
+      "reassurance": {
+        "withTheme": "Kuhifadhi huandika usanidi wako na hutekeleza mandhari uliyochagua, kisha hukupeleka kwenye tovuti yako hai. Hakuna kinachochapishwa hadi uhifadhi, na unaweza kuendesha tena usanidi huu au kurekebisha chochote baadaye kutoka eneo la msimamizi.",
+        "noTheme": "Kuhifadhi huandika usanidi wako na hukupeleka kwenye tovuti yako hai. Hakuna kinachochapishwa hadi uhifadhi, na unaweza kuendesha tena usanidi huu au kurekebisha chochote baadaye kutoka eneo la msimamizi."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Tafadhali chagua faili ya picha.",
+      "errorTooLarge": "Picha hiyo ni kubwa mno (kiwango cha juu 8MB).",
+      "errorReadFailed": "Imeshindwa kusoma picha hiyo — jaribu nyingine.",
+      "uploadAriaLabel": "Pakia avatari",
+      "label": "Avatari",
+      "hint": "Buruta na udondoshe au bofya kupakia. Tutatumia herufi zako za mwanzo hadi wakati huo.",
+      "remove": "Ondoa"
+    },
+    "stepSwitcher": {
+      "stepCount": "Hatua {current} ya {total}",
+      "title": "Rukia hatua",
+      "description": "Pitia kati ya hatua za usanidi."
+    },
+    "themePicker": {
+      "surpriseToast": "Mshtuko — {label}",
+      "surpriseMe": "Nishtue",
+      "fullControl": "Unataka udhibiti kamili wa rangi, fonti, radii, na vivuli? <studioLink>Fungua Theme Studio</studioLink> baada ya usanidi."
+    },
+    "keyField": {
+      "connected": "Imeunganishwa",
+      "disconnect": "Ondoa muunganisho",
+      "removing": "Inaondoa…",
+      "replace": "Badilisha",
+      "replacePlaceholder": "Bandika ufunguo mbadala",
+      "showKey": "Onyesha ufunguo",
+      "hideKey": "Ficha ufunguo",
+      "cancel": "Ghairi",
+      "test": "Jaribu",
+      "testing": "Inajaribu",
+      "save": "Hifadhi",
+      "saving": "Inahifadhi",
+      "valid": "Halali",
+      "keySaved": "Ufunguo umehifadhiwa.",
+      "saved": "{label} imehifadhiwa.",
+      "removed": "{label} imeondolewa.",
+      "validationFailed": "Uthibitishaji umeshindwa.",
+      "validatorUnreachable": "Imeshindwa kufikia kithibitishi. Jaribu tena.",
+      "saveFailed": "Uhifadhi umeshindwa.",
+      "removeFailed": "Imeshindwa kuondoa ufunguo.",
+      "serverUnreachable": "Imeshindwa kufikia seva. Jaribu tena."
+    }
+  },
+  "interview": {
+    "title": "Mahojiano",
+    "endAndReview": "Maliza na upitie",
+    "backToSetup": "Rudi kwenye usanidi",
+    "closeInterview": "Funga mahojiano",
+    "back": "Rudi",
+    "projectLabel": "Mradi · {name}",
+    "voiceOffReason": "Sauti imezimwa katika mipangilio.",
+    "voiceNoGeminiReason": "Ongeza ufunguo wa Gemini ili kuwezesha sauti.",
+    "chooser": {
+      "title": "Eleza kasha lako hadithi yako",
+      "titleProject": "Eleza kasha lako kuhusu {name}",
+      "description": "Kasha lako hujibu kama wewe, hivyo husaidia kujua hadithi yako. Pitia maswali machache na majibu yako huwa maelezo ambayo linaweza kuyakumbuka wageni wanapopiga gumzo. Lijadili kwa sauti, au andika kwa kasi yako mwenyewe.",
+      "descriptionProject": "Maswali machache ya haraka kuhusu {name} — tatizo, jinsi ulivyoijenga, jinsi ilivyoenda. Majibu yako huwa maelezo ambayo kasha lako linaweza kuyategemea wageni wanapouliza kuihusu. Lijadili, au andika — lolote lililo rahisi zaidi.",
+      "voiceTitle": "Sauti",
+      "voiceBadge": "Asilia zaidi",
+      "voiceDescription": "Mazungumzo ya kuongea ya wakati halisi na Gemini Live. Ongea tu — huuliza na husikiliza.",
+      "textTitle": "Maandishi",
+      "textDescription": "Andika majibu yako kwa kasi yako mwenyewe. Hufanya kazi popote — hakuna maikrofoni inayohitajika.",
+      "textNoOpenRouterReason": "Unganisha OpenRouter kwa mahojiano halisi"
+    },
+    "voice": {
+      "splashTitle": "Lijadili na {name}",
+      "splashDescription": "Jibu kwa sauti na maneno yako huwa kumbukumbu ya kasha lako — maikrofoni yako tu, na ni nakala tu inayohifadhiwa.",
+      "start": "Anzisha mahojiano ya sauti",
+      "preferToType": "Unapendelea kuandika badala yake?",
+      "errorTitle": "Kipindi cha sauti kimesimama",
+      "errorFallback": "Kitu kilikatiza wito.",
+      "tryAgain": "Jaribu tena",
+      "reviewCaptured": "Pitia tulichonasa",
+      "statusConnecting": "Inaunganisha…",
+      "statusPaused": "Imesitishwa — endelea ukiwa tayari",
+      "statusMuted": "Imenyamazishwa — gusa maikrofoni ili kuendelea",
+      "statusListening": "Inasikiliza — ongea tu na {name}",
+      "statusEnded": "Wito umeisha",
+      "costSoFar": "~{amount} hadi sasa",
+      "transcriptLabel": "Nakala ya mahojiano",
+      "mute": "Nyamazisha maikrofoni",
+      "unmute": "Ondoa unyamazishaji wa maikrofoni",
+      "pause": "Sitisha mahojiano",
+      "resume": "Endeleza mahojiano"
+    },
+    "text": {
+      "placeholder": "Andika jibu lako…"
+    },
+    "review": {
+      "heading": "Mahojiano yamekamilika",
+      "captured": "Imenasa mistari {count} katika mazungumzo yote.",
+      "nothingCaptured": "Hakuna majibu yaliyonaswa wakati huu."
+    },
+    "cost": {
+      "heading": "Hili lilichogharimu",
+      "conversationTitle": "Mazungumzo (Gemini Live)",
+      "noUsage": "Hakuna matumizi yaliyoripotiwa kwa kipindi hiki.",
+      "tokens": "tokeni {count, number}",
+      "textNote": "Mahojiano ya maandishi huendeshwa kwenye modeli yako ya gumzo ya OpenRouter na hutozwa na OpenRouter kwa kiwango cha kila tokeni cha modeli hiyo (kwa kawaida sehemu ya senti kwa mazungumzo mafupi).",
+      "savingTitle": "Inahifadhi kwenye kumbukumbu",
+      "noteActual": "Gharama halisi, kutoka kwa maelezo yako yaliyohifadhiwa.",
+      "noteNotIndexed": "Imehifadhiwa, bado haijaongezwa kwenye kumbukumbu — hakuna malipo.",
+      "noteEstimated": "Imekadiriwa kutoka kwa mazungumzo — kwa kawaida kidogo kidogo mara ikishahifadhiwa.",
+      "addNotesLabel": "Ongeza maelezo yako kwenye kumbukumbu",
+      "tokensOneTime": "tokeni {count, number} · mara moja",
+      "storageLabel": "Hifadhi + kila swali la baadaye",
+      "disclaimer": "Makadirio tu · viwango vilihakikiwa mwisho {date} · tokeni za sauti hutozwa zaidi ya maandishi.",
+      "free": "bure"
+    },
+    "result": {
+      "indexedTitle": "Imeongezwa kwenye kumbukumbu ya kasha lako",
+      "savedTitle": "Imehifadhiwa",
+      "indexedNote": "Kasha lako litaitegemea hii katika mazungumzo yajayo.",
+      "downloadDistilled": "Pakua maelezo yaliyochujwa"
+    },
+    "download": {
+      "transcriptHeading": "Nakala ya mahojiano",
+      "youLabel": "Wewe"
+    },
+    "save": {
+      "addThisTo": "Ongeza hii kwa",
+      "projectPrefix": "Mradi ·",
+      "lockedToProject": "Mahojiano haya yalikuwa kuhusu {name}, hivyo yanahifadhiwa kwenye mradi huo.",
+      "optionProfile": "Wasifu wangu — wa jumla kunihusu",
+      "optionProject": "Mradi · {name}",
+      "optionNew": "+ Mradi mpya…",
+      "newNamePlaceholder": "Jina la mradi (k.m. Twinfolio)",
+      "suggestedHint": "Imependekezwa kwako — ibadilishe kama hii ilikuwa kuhusu kitu kingine.",
+      "findingHint": "Inatafuta mahali bora kwa hili…"
+    },
+    "profile": {
+      "heading": "Sasisha wasifu wako?",
+      "description": "Mahojiano haya yanapendekeza mabadiliko haya ya utambulisho. Acha imewashwa ili kutekeleza unapohifadhi.",
+      "applyAria": "Tekeleza sasisho la {label}"
+    },
+    "actions": {
+      "startAnother": "Anzisha mengine",
+      "downloadTranscript": "Pakua nakala",
+      "done": "Imekamilika",
+      "saving": "Inahifadhi…",
+      "saveToMemory": "Hifadhi kwenye kumbukumbu",
+      "discard": "Tupa",
+      "close": "Funga"
+    },
+    "toast": {
+      "saveError": "Imeshindwa kuhifadhi kwenye kumbukumbu ya kasha lako.",
+      "saved": "Imehifadhiwa kwenye kumbukumbu ya kasha lako.",
+      "savedNoGemini": "Imehifadhiwa — ongeza ufunguo wa Gemini ili kasha lako liweze kuitumia.",
+      "networkError": "Hitilafu ya mtandao — imeshindwa kuhifadhi."
+    },
+    "noGeminiNote": "Kuhifadhi hugeuza mazungumzo haya kuwa maelezo kwa kasha lako. Ongeza ufunguo wa Gemini ili liweze kuyakumbuka kwenye gumzo pia.",
+    "languageSelect": {
+      "label": "Lugha ya mahojiano",
+      "placeholder": "Kiingereza"
+    },
+    "disabled": {
+      "heading": "Mahojiano yamezimwa",
+      "description": "Iwezeshe katika usanidi wako (<code>interview.enabled</code>) ili kuruhusu kasha lako likuhoji.",
+      "backToSite": "Rudi kwenye tovuti"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "Matumizi",
+      "intro": "Gumzo hili huendeshwa kwenye bajeti ya AI ya mmiliki mwenyewe. Ili kuliweka bila malipo na haraka kwa kila mtu, kuna vikomo vya kila siku vya upole — hivi ndivyo vinavyofanya kazi na ulichotumia kwenye kifaa hiki."
+    },
+    "midnight": "saa sita usiku",
+    "usedOfCap": "{used} kati ya {cap}",
+    "tabs": {
+      "personal": "Binafsi",
+      "siteWide": "Tovuti nzima"
+    },
+    "badge": {
+      "reached": "Kikomo kimefikiwa",
+      "approaching": "Kikomo kinakaribia"
+    },
+    "personal": {
+      "activityTitle": "Shughuli yako",
+      "activityScopeVisitor": "· mgeni huyu",
+      "activityScopeDevice": "· kifaa hiki",
+      "activityInfoLive": "Hesabu yako halisi ya upande wa seva leo, kama inavyotekelezwa na njia ya gumzo. Hurudi kwa jumla ya kifaani ya kivinjari hiki kama hesabu hai haipatikani.",
+      "activityInfoLocal": "Imehesabiwa kutoka kwa mazungumzo yaliyohifadhiwa katika kivinjari hiki. Vifaa vingine na madirisha ya faragha vina hesabu yao wenyewe.",
+      "messagesTodayLabel": "Ujumbe leo",
+      "resetsAtLocal": "Inawekwa upya saa {time}, kwa muda wako wa kienyeji.",
+      "resetsAtMidnightLocal": "Inawekwa upya saa sita usiku, kwa muda wako wa kienyeji.",
+      "limitsOff": "Vikomo kwa sasa vimezimwa kwa tovuti hii.",
+      "notMetered": "<strong>Hupimwi.</strong> Maombi ya mmiliki na IP zinazoaminika hayahesabiwi dhidi ya bajeti — na katika utengenezaji wa kienyeji kila mtu hutendewa kama mmiliki, hivyo hii inabaki sifuri. Sambaza ukiwa na <code>ADMIN_TOKEN</code> iliyowekwa na wageni halisi watahesabiwa hapa.",
+      "conversations": "Mazungumzo",
+      "totalMessages": "Jumla ya ujumbe",
+      "localStorageNote": "Mazungumzo huhifadhiwa tu katika kivinjari hiki (localStorage) — hakuna kinachotumwa kwa seva kukufuatilia, na kufuta data ya tovuti yako huweka upya nambari hizi."
+    },
+    "callout": {
+      "reachedTitle": "Kikomo cha tovuti nzima kimefikiwa",
+      "consumedTitle": "{pct}% ya bajeti ya tovuti nzima ya leo imetumika",
+      "body": "Ukomo wa kuzuia unyanyasaji unaoshirikiwa kote kwa kila mgeni. Kikomo chochote cha kila siku kinapojikwaa, gumzo huenda nje ya mtandao kwa <everyone>kila mtu</everyone> hadi dirisha la saa 24 linalozunguka lipite{resetSuffix} — kiasi chako binafsi hakitengui cha tovuti nzima.",
+      "resetSuffix": " (inawekwa upya saa {time})"
+    },
+    "site": {
+      "title": "Tovuti nzima leo",
+      "titleInfo": "Inashirikiwa kote kwa kila mgeni kwenye dirisha linalozunguka la saa 24, dhidi ya bajeti ya kila siku ya mmiliki. Inatekelezwa upande wa seva katika njia ya gumzo.",
+      "messagesLabel": "Ujumbe",
+      "messagesTooltip": "Jumla ya ujumbe wa gumzo kwa tovuti nzima leo, dhidi ya kikomo.",
+      "messagesPerDayLabel": "Ujumbe / siku",
+      "messagesPerDayTooltip": "Jumla ya ujumbe wa gumzo kwa tovuti nzima, dhidi ya kikomo.",
+      "tokensLabel": "Tokeni",
+      "tokensTooltip": "Ukomo halisi wa gharama — tokeni zilizotumika kwa wageni wote leo, dhidi ya bajeti ya kila siku ya mmiliki.",
+      "tokensPerDayLabel": "Tokeni / siku",
+      "tokensPerDayTooltip": "Ukomo halisi wa gharama — bajeti ya kila siku ya tokeni ya mmiliki kwa wageni wote.",
+      "resetsAt": "Inawekwa upya saa {time}.",
+      "notMeteredNote": "Sasa hivi maombi yako mwenyewe hayapimwi (mmiliki / dev ya kienyeji), hivyo hizi zinaweza kusoma sifuri hadi wageni halisi wafike. ",
+      "perInstanceNote": "Katika uzalishaji hesabu hizi hufuatiliwa kwa kila mfano wa seva, hivyo jumla halisi kote kwa mifano yote inaweza kuwa juu zaidi — mmiliki huona matumizi kamili kwenye dashibodi yao. ",
+      "noHistoryNote": "Historia ya siku 30 inayozunguka ingehitaji hifadhi ya kudumu, ambayo haijawezeshwa kwenye usambazaji huu — hivyo tunaonyesha jumla hai badala ya chati.",
+      "limitingDisabled": "Kupima matumizi kwa sasa kumezimwa kwa tovuti hii.",
+      "budgetNote": "Gumzo hili huendeshwa kwenye bajeti ya AI ya mmiliki mwenyewe. Vikomo vilivyo hapo juu huiweka bila malipo na haraka kwa kila mtu — kikomo kinapojikwaa, gumzo husitishwa kwa kila mtu hadi dirisha liwekwe upya, na wageni huona: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {used} kati ya {cap}",
+      "ofCap": "kati ya {cap}",
+      "messagesLeft": "<value>{count}</value> {count, plural, one {ujumbe} other {ujumbe}} umebaki leo",
+      "noCap": "Hakuna kikomo cha kila siku kilichowekwa"
+    }
+  },
+  "models": {
+    "free": "Bure",
+    "searchPlaceholder": "Tafuta modeli…",
+    "searchLabel": "Tafuta modeli",
+    "noMatches": "Hakuna modeli zinazolingana na “{query}”.",
+    "supportsTools": "Inasaidia zana",
+    "drawerTitle": "Chagua modeli",
+    "drawerDescription": "Tafuta na uchague modeli ya AI.",
+    "triggerPlaceholder": "Chagua modeli…"
+  }
+}

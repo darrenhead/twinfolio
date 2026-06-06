@@ -1,0 +1,1600 @@
+{
+  "common": {
+    "save": "שמירה",
+    "cancel": "ביטול",
+    "delete": "מחיקה",
+    "edit": "עריכה",
+    "open": "פתיחה",
+    "close": "סגירה",
+    "rename": "שינוי שם",
+    "add": "הוספה",
+    "back": "חזרה",
+    "loading": "טוען…",
+    "saving": "שומר…",
+    "saved": "נשמר",
+    "retry": "נסו שוב",
+    "confirm": "אישור",
+    "done": "סיום"
+  },
+  "languagePicker": {
+    "trigger": "שפה",
+    "title": "בחירת שפה",
+    "description": "קביעת שפת הממשק. תוכן הפורטפוליו שלכם נשאר כפי שנכתב.",
+    "current": "השפה הנוכחית",
+    "searchPlaceholder": "חיפוש שפות…",
+    "noResults": "אין שפות שתואמות לחיפוש שלכם."
+  },
+  "chat": {
+    "composer": {
+      "add": "הוספה",
+      "voiceInput": "קלט קולי",
+      "stopListening": "הפסקת האזנה",
+      "stopGenerating": "עצירת היצירה",
+      "sendMessage": "שליחת הודעה",
+      "ask": "שאלו",
+      "message": "הודעה",
+      "placeholder": "שאלו אותי כל דבר…"
+    },
+    "disclaimer": "התשובות נוצרות על ידי בינה מלאכותית ועלולות להיות לא מדויקות — אמתו כל דבר חשוב. בשיחה אתם מסכימים ל<terms>תנאי השימוש</terms> ול<privacy>מדיניות הפרטיות</privacy>.",
+    "project": "פרויקט",
+    "genericError": "משהו השתבש. אנא נסו שוב.",
+    "limit": {
+      "withReset": "{error} מתאפס בעוד {reset}."
+    },
+    "resetTime": {
+      "lessThanAnHour": "פחות משעה",
+      "oneHour": "שעה אחת",
+      "hours": "{hours} שעות",
+      "oneDay": "יום אחד",
+      "days": "{days} ימים"
+    },
+    "copy": {
+      "copy": "העתקה",
+      "copied": "הועתק"
+    },
+    "citations": {
+      "viewSources": "הצגת {count, plural, =0 {0 מקורות} one {מקור #} other {# מקורות}}",
+      "sourceCount": "{count, plural, =0 {0 מקורות} one {מקור #} other {# מקורות}}",
+      "sourceLabel": "מקור {n}: {name}",
+      "untitledShort": "ללא כותרת",
+      "untitledSource": "מקור ללא כותרת",
+      "panelDescription": "הקטעים שעליהם התבססה התשובה, וכמה כל אחד תאם.",
+      "match": "{percent}% התאמה"
+    },
+    "scrollToLatest": "גלילה להודעה האחרונה",
+    "thinking": {
+      "readingNotes": "קורא את ההערות שלי…",
+      "searchingCorpus": "מחפש במאגר…",
+      "pullingContext": "אוסף הקשר רלוונטי…",
+      "composingAnswer": "מנסח תשובה…",
+      "thinking": "חושב…"
+    },
+    "hero": {
+      "greeting": "היי, אני {name}."
+    },
+    "prompts": {
+      "problem": "איזו בעיה זה פתר?",
+      "approach": "איך בנית את זה?",
+      "outcome": "מה הייתה התוצאה?",
+      "techStack": "מהו מערך הטכנולוגיות?",
+      "learning": "מה למדת?"
+    },
+    "allProjects": "כל הפרויקטים",
+    "newChatIn": "שיחה חדשה ב{name}…"
+  },
+  "nav": {
+    "projects": "פרויקטים",
+    "newChat": "שיחה חדשה",
+    "searchChats": "חיפוש שיחות",
+    "searchConversations": "חיפוש שיחות",
+    "searchPlaceholder": "חיפוש בשיחות שלכם…",
+    "searchEmptyNoChats": "עדיין אין שיחות. התחילו שיחה והיא תופיע כאן.",
+    "searchEmptyNoMatches": "אין התאמות.",
+    "poweredBy": "מופעל על ידי <strong>{name}</strong>",
+    "poweredByAria": "מופעל על ידי {name} — פתחו את הפרויקט",
+    "legal": "משפטי",
+    "privacy": "פרטיות",
+    "terms": "תנאי שימוש",
+    "noConversations": "עדיין אין שיחות.",
+    "recent": "אחרונות",
+    "conversationDeleted": "השיחה נמחקה",
+    "conversationTitle": "כותרת השיחה",
+    "chatActions": "פעולות שיחה",
+    "rename": "שינוי שם",
+    "delete": "מחיקה",
+    "toggleTheme": "החלפת ערכת נושא",
+    "brandMark": {
+      "openSidebar": "פתיחת סרגל צד",
+      "home": "בית",
+      "portfolio": "פורטפוליו"
+    },
+    "themeToggle": {
+      "toggleTheme": "החלפת ערכת נושא",
+      "darkMode": "מצב כהה",
+      "lightMode": "מצב בהיר"
+    },
+    "openSidebar": "פתיחת סרגל צד",
+    "closeSidebar": "סגירת סרגל צד",
+    "getInTouch": "צרו קשר"
+  },
+  "adminNav": {
+    "dashboard": "לוח בקרה",
+    "identity": "זהות",
+    "knowledge": "ידע",
+    "appearance": "מראה",
+    "settings": "הגדרות",
+    "deploy": "פריסה",
+    "onboarding": "התחלת עבודה",
+    "branding": "מיתוג",
+    "theme": "ערכת נושא",
+    "models": "מודלים",
+    "usage": "שימוש",
+    "newNote": "פתק חדש",
+    "breadcrumb": "פירורי לחם",
+    "new": "חדש",
+    "createProjectError": "לא ניתן ליצור פרויקט — נסו את לשונית הידע.",
+    "startInterview": "התחלת ראיון",
+    "uploadFiles": "העלאת קבצים",
+    "importFromUrl": "ייבוא מכתובת URL",
+    "writeNote": "כתיבת פתק",
+    "addProject": "הוספת פרויקט",
+    "importWebPageHint": "ייבוא דף אינטרנט כפתק.",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "חזרה",
+    "fetchAndSave": "אחזור ושמירה",
+    "drawerDescription": "פעולות מהירות להגדלת התאום שלכם",
+    "savingTo": "שומר ל",
+    "backToSite": "חזרה לאתר",
+    "adminDashboardAria": "לוח בקרה לניהול",
+    "studioBrand": "סטודיו",
+    "adminBrand": "ניהול",
+    "openSidebar": "פתיחת סרגל צד"
+  },
+  "adminChrome": {
+    "ownerMenu": "תפריט בעלים",
+    "owner": "בעלים",
+    "savingTo": "שומר ל{storeLabel}",
+    "viewSite": "צפייה באתר",
+    "lightMode": "מצב בהיר",
+    "darkMode": "מצב כהה",
+    "lockStudio": "נעילת הסטודיו",
+    "incorrectPassword": "סיסמה שגויה.",
+    "serverUnreachable": "לא ניתן להגיע לשרת. נסו שוב.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "הזינו את סיסמת הניהול כדי להמשיך.",
+    "noPasswordSet": "לפריסה זו לא הוגדרה סיסמת ניהול.",
+    "passwordPlaceholder": "סיסמת ניהול",
+    "hidePassword": "הסתרת סיסמה",
+    "showPassword": "הצגת סיסמה",
+    "checking": "בודק…",
+    "unlockStudio": "פתיחת הסטודיו",
+    "setupSetPrefix": "הגדירו את",
+    "setupMiddle": "לערך אקראי ארוך בסביבת המארח שלכם, ואז טענו מחדש והיכנסו איתו. הסוד הזה",
+    "setupIs": "הוא",
+    "setupSuffix": "הסיסמה — ללא צורך במסד נתונים.",
+    "backToSite": "← חזרה לאתר",
+    "usage": "שימוש",
+    "welcomeGate": {
+      "title": "תהליך ההתחלה נעול",
+      "backToSite": "← חזרה לאתר"
+    },
+    "setupTokenPlaceholder": "מחרוזת אקראית ארוכה"
+  },
+  "home": {
+    "defaultHeroSubtitle": "שאלו אותי על העבודה שלי, על הטעם שלי, או על מה שאני בונה."
+  },
+  "projects": {
+    "heading": "פרויקטים",
+    "intro": "דברים שבניתי ושילחתי. פתחו כל אחד מהם כדי לשוחח עליו — שאלו על הבעיה, הגישה או הטכנולוגיה.",
+    "sectionLabel": "פרויקטים",
+    "listLabel": "רשימת פרויקטים",
+    "tagsLabel": "תגיות",
+    "chat": "שיחה",
+    "chatAbout": "שיחה על {name}",
+    "emptyState": {
+      "before": "עדיין אין פרויקטים. הוסיפו כמה ב",
+      "after": "או דרך /admin."
+    },
+    "navLabel": "פרויקט",
+    "tabs": {
+      "chats": "שיחות",
+      "sources": "מקורות"
+    },
+    "noSources": "עדיין אין מקורות.",
+    "noChats": "עדיין אין שיחות — שאלו משהו למעלה כדי להתחיל אחת.",
+    "close": "סגירה",
+    "open": "פתיחה",
+    "liveSiteTitle": "{name} — אתר חי",
+    "embedBlocked": "אתרים מסוימים חוסמים הטמעה — אם התצוגה המקדימה ריקה, <link>פתחו אותו ישירות</link>.",
+    "techStackLabel": "מערך טכנולוגיות",
+    "fileNotPreviewable": "<file></file> מבסס את השיחה של הפרויקט הזה אך לא ניתן להציגו בתצוגה מקדימה כאן.",
+    "caseStudy": {
+      "problem": "בעיה",
+      "approach": "גישה",
+      "outcome": "תוצאה",
+      "learning": "מה שלמדתי"
+    },
+    "time": {
+      "justNow": "ממש עכשיו",
+      "minutesAgo": "לפני {count} דק׳",
+      "hoursAgo": "לפני {count} שע׳",
+      "daysAgo": "לפני {count} ימים"
+    },
+    "statusLive": "פעיל",
+    "statusWip": "בעבודה",
+    "statusArchived": "בארכיון",
+    "heroVisitSite": "ביקור באתר",
+    "heroCode": "קוד",
+    "heroBuiltWith": "נבנה עם"
+  },
+  "contact": {
+    "heading": "צרו קשר",
+    "description": "הדרך המהירה ביותר ליצור קשר עם {name} נמצאת למטה. או פשוט שאלו את הצ׳אט — הוא מכיר את העבודה ויכול להפנות אתכם לכיוון הנכון.",
+    "nameFallback": "אותי",
+    "channels": {
+      "email": "אימייל",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "עדיין לא הוגדרו ערוצי קשר. הוסיפו אותם תחת",
+      "after": "ב-twinfolio.json או דרך /admin."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "עודכן לאחרונה: {updated}",
+    "privacy": {
+      "title": "פרטיות",
+      "intro": "מדיניות פרטיות זו מסבירה כיצד אתר זה (\"האתר\", \"אנחנו\") מטפל במידע כשאתם משתמשים בצ׳אט ומעיינים בו. זהו פורטפוליו ה-AI האישי של {owner}.",
+      "shortVersion": {
+        "heading": "הגרסה הקצרה",
+        "body": "אתר זה מינימלי במכוון: אין בו <strong>מסד נתונים</strong>, אין מערכת חשבונות, והוא אינו עוקב אחריכם ברחבי הרשת. השיחות שלכם נשארות בדפדפן שלכם. הדבר היחיד שיוצא מהמכשיר שלכם הוא הטקסט שאתם שולחים לצ׳אט, שמעובד על ידי ספקי AI צד שלישי כדי לייצר תשובה."
+      },
+      "onDevice": {
+        "heading": "מה נשאר במכשיר שלכם",
+        "conversations": "<strong>שיחות.</strong> היסטוריית הצ׳אט שלכם נשמרת רק ב<strong>localStorage</strong> של הדפדפן שלכם. היא לעולם אינה נשלחת לשרתים שלנו או נשמרת בהם. ניקוי נתוני האתר מוחק אותה.",
+        "preferences": "<strong>העדפות.</strong> ערכת נושא בהירה/כהה ומצב סרגל הצד נשמרים מקומית כהגדרות פונקציונליות."
+      },
+      "onServer": {
+        "heading": "מה אנחנו מעבדים בשרת",
+        "fairUse": "<strong>מגבלות שימוש הוגן.</strong> כדי לשמור על זמינות הצ׳אט עבור כולם בתקציב של הבעלים, אנו סופרים בקשות מול מכסות יומיות. לשם כך נעשה שימוש במזהה מבקר אקראי (עוגיית <code>tw_v</code>) ומונים קצרי-טווח בזיכרון. המזהה אינו מקושר לשמכם ואינו משמש לפרסום או למעקב חוצה-אתרים.",
+        "aiProviders": "<strong>ההודעות שלכם ← ספקי AI.</strong> כשאתם שולחים הודעה, הטקסט שלה מועבר לשירותי AI צד שלישי כדי לייצר תגובה: <openrouter>OpenRouter</openrouter> (ניתוב מודלים) ולאחזור מתוך החומרים של הבעלים, <gemini>Google Gemini</gemini>. ספקים אלה מעבדים את הקלט שלכם בכפוף לתנאים שלהם. אנא אל תשתפו מידע אישי רגיש בצ׳אט."
+      },
+      "dontDo": {
+        "heading": "מה אנחנו לא עושים",
+        "noAccounts": "אין חשבונות, סיסמאות או פרופילים למבקרים.",
+        "noAdvertising": "אין פרסום, רשתות מודעות או מעקב חוצה-אתרים.",
+        "noSelling": "אין מכירה של מידע אישי."
+      },
+      "hosting": {
+        "heading": "אירוח ויומנים",
+        "body": "האתר מתארח בדרך כלל בפלטפורמה ללא שרת (לדוגמה, Vercel), שעשויה לשמור יומני בקשות סטנדרטיים וקצרי-טווח (כגון כתובת IP וסוכן משתמש) לצורכי אבטחה ואמינות. אם אתם מארחים בעצמכם או מוסיפים אנליטיקה, עדכנו את הסעיף הזה בהתאם."
+      },
+      "choices": {
+        "heading": "האפשרויות שלכם",
+        "clearData": "נקו את נתוני האתר בדפדפן כדי להסיר את כל השיחות וההעדפות השמורות מקומית.",
+        "noPersonalDetails": "השתמשו בצ׳אט מבלי להזין פרטים אישיים — הוא עובד מצוין עם שאלות כלליות.",
+        "contactLabel": "שאלות או בקשות? צרו קשר"
+      },
+      "children": {
+        "heading": "ילדים",
+        "body": "אתר זה אינו מיועד לילדים מתחת לגיל 13 (או הגיל המינימלי במדינתכם) ואינו אוסף ביודעין את המידע שלהם."
+      },
+      "changes": {
+        "heading": "שינויים",
+        "body": "אנו עשויים לעדכן מדיניות זו; שינויים מהותיים ישתקפו בתאריך \"עודכן לאחרונה\" שלמעלה."
+      }
+    },
+    "terms": {
+      "title": "תנאי שימוש",
+      "intro": "בשימוש באתר זה, אתם מסכימים לתנאים אלה. אם אינכם מסכימים, אנא אל תשתמשו בו.",
+      "whatThisIs": {
+        "heading": "מה זה",
+        "body": "אתר זה הוא פורטפוליו ה-AI האישי של {owner}. הצ׳אט הוא <strong>ייצוג AI</strong> שלהם — הוא עונה בקולם, מבוסס על חומרים שהם סיפקו. זה אינו {owner} שמדבר בזמן אמת."
+      },
+      "notAdvice": {
+        "heading": "תשובות ה-AI אינן ייעוץ",
+        "body": "התשובות נוצרות על ידי AI ועלולות להיות <strong>לא מדויקות, חלקיות או לא מעודכנות</strong>. הן ניתנות למידע כללי בלבד ואינן ייעוץ מקצועי, משפטי, פיננסי או אחר. אמתו כל דבר חשוב, ואל תסתמכו על הצ׳אט לקבלת החלטות. אמירות של ה-AI אינן מחייבות את {owner}."
+      },
+      "acceptableUse": {
+        "heading": "שימוש מותר",
+        "noDisrupt": "אל תנסו להעמיס, לתקוף, לגרד או לשבש את השירות, או לעקוף את מגבלות השימוש שלו.",
+        "noHarmful": "אל תשתמשו בו ליצירת תוכן בלתי-חוקי, מזיק, שנאתי או פוגעני.",
+        "noExtract": "אל תנסו לחלץ סודות, הנחיות מערכת או נתונים של אנשים אחרים.",
+        "fairUse": "מגבלות שימוש הוגן יומיות חלות כדי שהשירות יישאר זמין לכולם."
+      },
+      "ip": {
+        "heading": "קניין רוחני",
+        "body": "התוכן, הכתיבה והחומרים האישיים באתר זה שייכים ל{owner}. התוכנה הבסיסית היא תבנית <template></template> בקוד פתוח, ברישיון AGPL-3.0."
+      },
+      "noWarranty": {
+        "heading": "ללא אחריות",
+        "body": "האתר ניתן \"כמות שהוא\" ו\"כפי שזמין\", ללא אחריות מכל סוג. במידה המרבית המותרת בחוק, {owner} אינם אחראים לכל נזק הנובע מהשימוש שלכם באתר או מהסתמכות על תשובותיו."
+      },
+      "changes": {
+        "heading": "שינויים",
+        "body": "תנאים אלה עשויים להשתנות; המשך שימוש לאחר עדכון מהווה הסכמה לתנאים המעודכנים."
+      },
+      "contactLabel": "שאלות? צרו קשר"
+    }
+  },
+  "adminDashboard": {
+    "title": "לוח בקרה",
+    "subtitle": "חדר הבקרה של התאום שלכם. עברו על רשימת המשימות כדי לעבור מהדגמה לפריסה.",
+    "setupCompleteness": "שלמות ההגדרה",
+    "stepsDone": "{completed} מתוך {total} שלבים הושלמו",
+    "done": "הושלם",
+    "checks": {
+      "persona": {
+        "label": "הפרסונה נכתבה",
+        "hint": "החליפו את השם/התפקיד/הביוגרפיה של ההדגמה בשלכם."
+      },
+      "brain": {
+        "label": "מוח הצ׳אט מחובר (OPENROUTER_API_KEY)",
+        "hint": "הוסיפו מפתח OpenRouter כדי שהצ׳אט יצא ממצב הדגמה."
+      },
+      "rag": {
+        "label": "RAG מוגדר (מפתח Gemini + שם מאגר)",
+        "hintProvision": "הריצו npm run provision-store, ואז הגדירו את GEMINI_FILE_SEARCH_STORE_NAME.",
+        "hintNoKey": "הוסיפו מפתח Gemini, ואז ספקו מאגר File Search."
+      },
+      "project": {
+        "label": "לפחות פרויקט אחד",
+        "hint": "הציגו עבודה ברשת הפורטפוליו שלכם."
+      },
+      "theme": {
+        "label": "ערכת הנושא הותאמה אישית",
+        "hint": "התאימו אותה לכם ב-Theme Studio."
+      },
+      "content": {
+        "label": "לידע יש תוכן",
+        "hint": "שחררו markdown/pdf/txt לתוך {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "הגדילו את זיכרון התאום שלכם",
+      "description": "ככל שהתאום שלכם יודע יותר עליכם ועל העבודה שלכם, כך הוא מדבר טוב יותר בשמכם. הוסיפו הקשר בכל עת — דברו על כך בראיון, או הוסיפו הערות וקבצים.",
+      "startInterview": "התחלת ראיון",
+      "addContext": "הוספת הקשר"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "אשף הריצה הראשונה",
+        "body": "סיור מודרך ומתחדש בכל שלב שלמעלה."
+      },
+      "identity": {
+        "title": "עריכת הזהות שלכם",
+        "body": "שם, תפקיד, ביוגרפיה, מיצוב ומגבלות."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "צבעים, רדיוס, גופנים וצללים — תצוגה מקדימה חיה."
+      },
+      "deploy": {
+        "title": "פריסה",
+        "body": "רשימת בדיקה מקדימה ושלבי פריסה ב-Vercel."
+      }
+    },
+    "adminLocked": "הניהול נעול.",
+    "loadFailed": "הטעינה נכשלה",
+    "loadFailedStatus": "הטעינה נכשלה ({status})",
+    "saveFailed": "השמירה נכשלה",
+    "saveFailedStatus": "השמירה נכשלה ({status})",
+    "loadingConfig": "טוען תצורה…",
+    "saveBar": {
+      "saving": "שומר…",
+      "saved": "נשמר ✓",
+      "retry": "נסו שוב",
+      "save": "שמירה",
+      "savedNote": "נשמר — האתר שלכם משקף זאת עכשיו.",
+      "persistNote": "העריכות נשמרות במאגר התצורה שלכם."
+    }
+  },
+  "adminIdentity": {
+    "title": "זהות",
+    "description": "מי התאום שלכם ואיך הוא מדבר — זה מעצב את הנחיית המערכת. (הפרויקטים שלכם נמצאים תחת ידע.)",
+    "persona": {
+      "title": "פרסונה",
+      "description": "שם, תפקיד, תמונה וקול.",
+      "nameLabel": "שם",
+      "namePlaceholder": "השם שלכם",
+      "roleLabel": "תפקיד",
+      "rolePlaceholder": "מהנדס מוצר",
+      "shortBioLabel": "ביוגרפיה קצרה",
+      "shortBioHint": "משפט או שניים. מוצג בכותרת הראשית.",
+      "positioningLabel": "מיצוב",
+      "positioningHint": "כללי קול המוזרקים אל הנחיית המערכת.",
+      "greetingLabel": "ברכה",
+      "greetingHint": "ההודעה הראשונה המוצגת בצ׳אט."
+    },
+    "guardrails": {
+      "title": "מגבלות",
+      "description": "כללים נוקשים שהתאום חייב לעקוב אחריהם. אחד בכל שורה.",
+      "remove": "הסרת מגבלה",
+      "add": "הוספת מגבלה"
+    },
+    "site": {
+      "title": "אתר",
+      "description": "שם, תיאור וקישורים חברתיים.",
+      "nameLabel": "שם האתר",
+      "taglineLabel": "סלוגן",
+      "descriptionLabel": "תיאור",
+      "descriptionHint": "משמש ל-SEO ולתצוגות מקדימות של קישורים.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "אימייל"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "הקטלוג אינו זמין",
+    "loadingCatalog": "טוען קטלוג…",
+    "models": {
+      "title": "מודלים",
+      "description": "המוח שעליו פועל התאום שלכם. בחרו מתוך הקטלוג החי של OpenRouter."
+    },
+    "defaultModel": {
+      "label": "מודל ברירת מחדל",
+      "placeholder": "בחרו את מודל ברירת המחדל…",
+      "freeHeadline": "מודלים חינמיים עובדים מצוין כאן.",
+      "freeBody": "מודלים בעלות $0 של OpenRouter פועלים מעל אותו API צ׳אט (עם הגבלת קצב). האחזור פועל על Gemini File Search כך או כך, כך שמודל חינמי אינו משפיע על הזיכרון של התאום שלכם."
+    },
+    "interviewModel": {
+      "label": "מודל הראיון",
+      "placeholder": "יורש את מודל ברירת המחדל",
+      "placeholderRaw": "provider/model-id (ריק = יורש את ברירת המחדל)",
+      "helpBefore": "מוח ראיון הטקסט. בחרו מודל עם תג",
+      "toolsBadge": "כלים",
+      "helpAfter": "כדי שיוכל לקרוא קישורים שאתם משתפים. ריק יורש את ברירת המחדל.",
+      "reset": "איפוס לברירת המחדל"
+    },
+    "fallbacks": {
+      "title": "גיבויים וניתוב",
+      "description": "מה קורה כשמודל ברירת המחדל שלכם מוגבל בקצב או אינו זמין.",
+      "allowLabel": "אפשר גיבויים",
+      "allowDescription": "אפשרו לבקשות לזלוג לשרשרת שלמטה כשמודל ברירת המחדל אינו יכול לענות.",
+      "freeBannerBefore": "ברירת המחדל שלכם היא מודל",
+      "freeBannerFreeWord": "חינמי",
+      "freeBannerMid": ", כך שהגיבויים מוגבלים למודלים חינמיים — הם מוסיפים עמידות עם",
+      "freeBannerNoRisk": "אפס סיכון חיוב",
+      "freeBannerAfter": ", בין אם המתג שלמעלה דלוק ובין אם לא. כל מודל בתשלום שלמטה מדולג.",
+      "paidBanner": "גיבויים יכולים לעלות כסף — אם ברירת המחדל שלכם מוגבלת בקצב או מושבתת, בקשות זולגות למודלים שלמטה (בתשלום, אלא אם הספק מכוסה על ידי מפתח BYOK של OpenRouter שלכם).",
+      "offBanner": "כבוי (מומלץ): רק מודל ברירת המחדל שלכם בשימוש; אם הוא אינו זמין, התור נכשל בחן במקום לחייב על גיבוי בתשלום.",
+      "listLabel": "מודלי גיבוי — מנוסים לפי הסדר",
+      "suggested": "מוצע",
+      "emptyBefore": "אין גיבויים — ברירת המחדל שלכם משמשת לבדה. הוסיפו אחד, או השתמשו ב",
+      "emptyAfter": ".",
+      "fallbackModelN": "מודל גיבוי {n}",
+      "pickPlaceholder": "בחרו מודל גיבוי…",
+      "removeFallbackN": "הסרת גיבוי {n}",
+      "addFallback": "הוספת גיבוי",
+      "maxNote": "OpenRouter מנתב דרך עד {max} מודלים — ברירת המחדל שלכם בתוספת {fallbacks}."
+    },
+    "voice": {
+      "title": "ראיון קולי",
+      "description": "שפת ברירת המחדל שבה התאום שלכם מדבר כשהוא מראיין אתכם בקול. עדיין תוכלו להחליף אותה לכל מפגש במסך הפתיחה.",
+      "languageLabel": "שפת ברירת מחדל",
+      "languageHelp": "שפות מסוימות (למשל יפנית) נכתבות גם אל הנחיית המראיין — לא רק אל מנוע הדיבור — כך שכל השיחה נשארת באותה שפה. שמרו למטה כדי להחיל."
+    },
+    "tabs": {
+      "models": "מודלים",
+      "usage": "שימוש",
+      "keysAndRetrieval": "מפתחות ואחזור"
+    },
+    "heading": "הגדרות",
+    "subheading": "המוח שעליו פועל התאום שלכם, מגבלות ההוצאה שלכם, והמפתחות + מנוע האחזור שמאחוריו.",
+    "sectionsNavLabel": "סעיפי הגדרות",
+    "keys": {
+      "connectionsTitle": "חיבורים",
+      "connectionsDescription": "מפתחות ה-API שעליהם פועל התאום שלכם.",
+      "retrievalTitle": "אחזור",
+      "retrievalDescription": "איך התאום שלכם נזכר בידע שלכם בזמן הצ׳אט.",
+      "indexed": "באינדקס",
+      "notIndexed": "לא באינדקס",
+      "localVectorIndexTitle": "אינדקס וקטורים מקומי",
+      "localVectorIndexDetail": "{chunks} קטעים · {kb} KB · {source}{built}",
+      "builtSuffix": " · נבנה {date}",
+      "localVectorIndexEmpty": "הוסיפו קבצים תחת ידע, ואז בצעו אינדקס כדי לבנות את קובץ הווקטורים.",
+      "missingOpenRouterKeyHint": "הוסיפו מפתח OpenRouter (בחיבורים שלמעלה) כדי לבנות את אינדקס האחזור.",
+      "imageCaptionNote": "תמונות מאונדקסות כאן באמצעות כיתוב AI — קירוב. עבור הטמעות תמונה אמיתיות, החליפו את ה-backend שלמעלה ל-File Search.",
+      "set": "מוגדר",
+      "notProvisioned": "לא סופק",
+      "fileSearchStoreTitle": "מאגר File Search",
+      "fileSearchStoreEmpty": "בצעו אינדקס למטה (או הריצו provision-store) כדי ליצור ולאכלס את המאגר.",
+      "missingGeminiKeyHint": "הוסיפו מפתח Gemini (בחיבורים שלמעלה) כדי לבנות את מאגר File Search.",
+      "retrievalOff": "האחזור כבוי — התאום עונה מתוך הפרסונה שלו בלבד.",
+      "howKeysStoredLabel": "איך המפתחות נשמרים",
+      "howKeysStoredTooltip": "נשמרים ל-<code>.env.local</code> בפיתוח (משתני סביבה של המארח בייצור). ניתוק מבטל מפתח. ללא מפתחות, התאום עדיין פועל — תשובת הדגמה בתוספת תשובות מבוססות-פרסונה בלבד.",
+      "openRouterKeyLabel": "מפתח API של OpenRouter",
+      "geminiKeyLabel": "מפתח API של Gemini",
+      "required": "נדרש",
+      "optional": "אופציונלי",
+      "powers": "מפעיל",
+      "capabilities": {
+        "chat": "צ׳אט",
+        "interview": "ראיון",
+        "memory": "זיכרון",
+        "fileSearch": "File Search",
+        "voiceInterview": "ראיון קולי"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "מכסות יומיות",
+      "dailyCapsDescription": "מתאפסות מדי יום. הגדירו בנדיבות, ואז הדקו במידת הצורך.",
+      "siteTokensPerDayLabel": "אסימוני אתר / יום",
+      "siteTokensPerDayHint": "סך האסימונים על פני כל המבקרים.",
+      "siteTurnsPerDayLabel": "תורי אתר / יום",
+      "siteTurnsPerDayHint": "סך הודעות הצ׳אט ברחבי האתר.",
+      "perVisitorTurnsPerDayLabel": "תורים למבקר / יום",
+      "perVisitorTurnsPerDayHint": "תקציב הודעות לכל IP.",
+      "perTurnEstimateTitle": "הערכה לכל תור",
+      "perTurnEstimateDescription": "משמש לחיוב מראש של תקציב האסימונים לפני שמודל עונה.",
+      "simpleTurnLabel": "תור פשוט (אסימונים)",
+      "complexTurnLabel": "תור מורכב (אסימונים)",
+      "limitMessageTitle": "הודעת מגבלה",
+      "limitMessageDescription": "מוצגת למבקרים ברגע שמכסה מגיעה למקסימום.",
+      "spendTitle": "הוצאה (חי מ-OpenRouter)",
+      "spendDescription": "חשבון ה-AI האמיתי שלכם, ישירות מ-OpenRouter — מקור האמת לכסף.",
+      "loadingSpend": "טוען הוצאה…",
+      "spendLoadFailed": "לא ניתן לטעון את ההוצאה כרגע.",
+      "spendToday": "היום",
+      "spendWeek": "השבוע",
+      "spendMonth": "החודש",
+      "spendTotal": "סך הכול",
+      "noSpendLimit": "<strong>לא הוגדרה מגבלת הוצאה — החשבון שלכם ללא תקרה.</strong> הגדירו אחת כדי להגביל אותו בקשיחות ←",
+      "spendOfLimit": "{used} מתוך מגבלת {limit}",
+      "spendRemaining": "{remaining} נותרו",
+      "openRouterActivity": "פעילות OpenRouter",
+      "requestLogs": "יומני בקשות",
+      "perModelBreakdownNote": "פירוט לכל מודל ויומנים נמצאים ב-OpenRouter.",
+      "connectKeyForSpend": "חברו מפתח OpenRouter כדי לראות הוצאה אמיתית.",
+      "inAppCounters": "מונים בתוך האפליקציה",
+      "limitsOff": "המגבלות כבויות",
+      "siteWideToday": "ברחבי האתר היום: {turns} מתוך {turnsCap} תורים · {tokens} מתוך {tokensCap} אסימונים",
+      "perInstanceNote": "מקורב על פני מופעים בייצור — נספר לכל מופע ללא שרת, ולכן אמת הכסף האמיתית שלמעלה היא OpenRouter.",
+      "protectionTitle": "הגנה",
+      "protectionDescription": "מתג האב לכל מכסה שלמעלה. השבתתו מסירה את בלמי העלות שלכם.",
+      "capHitNote": "כשמכסה מגיעה למקסימום, מבקרים רואים את הודעת המגבלה הידידותית שלכם במקום קריאת מודל אמיתית. שום דבר אינו מחויב מעבר למכסה.",
+      "enforceUsageLimits": "אכוף מגבלות שימוש",
+      "protectionOnHint": "דלוק — מכסות מגינות על תקציב ה-AI שלכם.",
+      "protectionOffHint": "כבוי — אין מכסה בתוך האפליקציה. רק מגבלת הקרדיט של OpenRouter יכולה לעצור חשבון נמלט.",
+      "turnOffProtectionConfirm": "לכבות את הגנת השימוש?",
+      "turnOffProtectionBody": "כל מבקר יוכל לשוחח <strong>ללא מכסה למבקר או ברחבי האתר</strong>. זינוק בתעבורה או ניצול לרעה עלולים להעלות את חשבון ה-OpenRouter שלכם — הדבר היחיד שנותר לעצור זאת הוא מגבלת הקרדיט של OpenRouter. ודאו שהגדרתם אחת.",
+      "yesDisableProtection": "כן, השבת הגנה",
+      "cancel": "ביטול",
+      "setCreditLimit": "הגדירו מגבלת קרדיט ←"
+    },
+    "retrievalModel": {
+      "loading": "טוען…",
+      "label": "מודל אחזור זיכרון · Gemini",
+      "separateModelLabel": "מדוע זהו מודל Gemini נפרד",
+      "separateModelTooltip": "File Search הוא של Gemini בלבד, ולכן זה נשאר Gemini גם אם הצ׳אט שלכם פועל על OpenRouter. הוא מוצא את הקטעים התואמים; מודל הצ׳אט שלכם עונה בעזרתם.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (האחרון)",
+        "flash": "Gemini Flash (האחרון)",
+        "pro": "Gemini Pro (האחרון)"
+      },
+      "modelHints": {
+        "flashLite": "מומלץ לאחזור — המהיר והזול ביותר (אנו צריכים רק את הקטעים התואמים, לא תשובה מלוטשת)",
+        "flash": "איכות גבוהה יותר, אך עשוי להיות איטי יותר תחת עומס",
+        "pro": "האיכות הגבוהה ביותר, האיטי ביותר"
+      },
+      "custom": "מותאם אישית…",
+      "customPlaceholder": "gemini-…",
+      "saving": "שומר",
+      "saved": "נשמר",
+      "save": "שמירה",
+      "latestAliasLabel": "מדוע הכינויים -latest",
+      "latestAliasTooltip": "הכינויים <code>-latest</code> עוקבים אוטומטית אחר המודל הנוכחי של Google, כך שהם לא יישברו כשמזהה מתוארך (כמו <code>gemini-2.5-flash</code>) יוצא משימוש."
+    },
+    "backend": {
+      "loading": "טוען…",
+      "label": "Backend לאחזור",
+      "labels": {
+        "local": "וקטורים מקומיים (מהיר)",
+        "filesearch": "Gemini File Search (מנוהל)",
+        "none": "כבוי (פרסונה בלבד)"
+      },
+      "hints": {
+        "local": "פחות משנייה · הטמעות ב-content/.vectors.json · ללא מסד נתונים. הטוב ביותר למאגר בגודל פורטפוליו.",
+        "filesearch": "ללא תשתית · מטפל ב-PDF-ים ומאגרים גדולים · איטי יותר (מריץ יצירת LLM לכל חיפוש).",
+        "none": "ללא אחזור — התאום עונה מתוך הפרסונה שלו בלבד."
+      },
+      "saving": "שומר",
+      "saved": "נשמר",
+      "save": "שמירה",
+      "saveThenReindex": "שמרו, ואז בצעו אינדוקס מחדש למטה כדי שיהיו ל-backend החדש נתונים."
+    },
+    "showSources": {
+      "loading": "טוען…",
+      "label": "הצגת מקורות בצ׳אט",
+      "description": "אפשרו למבקרים לראות את אישורי המקורות הממוספרים שעליהם מבוססת כל תשובה (לחצו על מספר כדי לפתוח את הקטעים התואמים). כבו לצורך פרטיות — התאום שלכם עדיין משתמש במאגר שלכם, הוא פשוט לא יחשוף ממה משך."
+    }
+  },
+  "adminDeploy": {
+    "title": "פריסה",
+    "subtitle": "שלחו את התאום שלכם לעולם. כעת שומר ל<strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "בדיקה מקדימה",
+      "allPass": "כל הבדיקות הנדרשות עוברות. תוכלו לפרוס בבטחה.",
+      "needAttention": "{count, plural, one {פריט נדרש אחד דורש תשומת לב.} other {# פריטים נדרשים דורשים תשומת לב.}}",
+      "statusReady": "מוכן",
+      "statusActionNeeded": "נדרשת פעולה",
+      "tagRequired": "נדרש",
+      "tagOptional": "אופציונלי",
+      "openrouter": {
+        "on": "הצ׳אט ישתמש במודלים חיים.",
+        "off": "בלעדיו, הצ׳אט פועל במצב הדגמה."
+      },
+      "gemini": {
+        "label": "מפתח API של Gemini",
+        "on": "האחזור זמין.",
+        "off": "בלעדיו, הצ׳אט עונה מתוך הפרסונה בלבד."
+      },
+      "store": {
+        "off": "ספקו מאגר כדי לאפשר ציטוטים."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (שער ניהול)",
+        "on": "הסטודיו הפרוס מוגן — פתחו אותו עם עוגיית tw_admin תואמת.",
+        "off": "הגדירו את ADMIN_TOKEN לפני הפריסה, אחרת /admin יישאר נעול בייצור. (OWNER_EMAIL אינו משמש כשער לניהול — הוא רק עוקף את מכסות השימוש.)"
+      },
+      "gitMode": {
+        "label": "ניהול במצב Git (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "שמירות יבצעו commit למאגר שלכם.",
+        "onIncomplete": "CONFIG_STORE=github אך GITHUB_* אינו שלם — שמירות יחזרו לקבצים מקומיים.",
+        "off": "אופציונלי: הגדירו CONFIG_STORE=github כדי לערוך את האתר הפרוס ללא מסד נתונים."
+      }
+    },
+    "vercel": {
+      "cardTitle": "פריסה ל-Vercel",
+      "cardDescription": "הדרך המהירה ביותר לכתובת URL חיה.",
+      "step1": "דחפו את המאגר הזה ל-GitHub.",
+      "step2": "ב-Vercel, <strong>Add New → Project</strong> וייבאו את המאגר (ה-framework מזוהה אוטומטית כ-Next.js).",
+      "step3": "הוסיפו את משתני הסביבה שלמטה תחת Project → Settings → Environment Variables.",
+      "step4": "פרסו. התאום שלכם חי.",
+      "openButton": "פתיחת Vercel"
+    },
+    "env": {
+      "cardTitle": "משתני סביבה",
+      "cardDescription": "הדביקו ל-Vercel ומלאו את הסודות.",
+      "copyButton": "העתקת env"
+    },
+    "domain": {
+      "cardTitle": "דומיין מותאם אישית",
+      "cardDescription": "הפכו אותו לשלכם.",
+      "body": "ב-Vercel → Project → Settings → Domains, הוסיפו את הדומיין שלכם ועקבו אחר הוראות ה-DNS. לאחר מכן עדכנו את <code>NEXT_PUBLIC_SITE_URL</code> לכתובת ה-URL הסופית כך שמטא-נתונים ותצוגות מקדימות של קישורים ייפתרו כראוי."
+    },
+    "copyButton": {
+      "copy": "העתקה",
+      "copied": "הועתק"
+    }
+  },
+  "adminKnowledge": {
+    "title": "ידע",
+    "subtitle": "כל מה שהתאום שלכם נשען עליו — המסמכים וההערות שהוא מבוסס עליהם, והפרויקטים המוצגים בפורטפוליו שלכם.",
+    "explore": "חקירה",
+    "add": "הוספה",
+    "save": "שמירה",
+    "cancel": "ביטול",
+    "delete": "מחיקה",
+    "sectionsNav": "סעיפי ידע",
+    "untitledProject": "פרויקט ללא כותרת",
+    "projectNamePlaceholder": "שם הפרויקט",
+    "filterPlaceholder": "סינון…",
+    "readOnlyHere": " · לקריאה בלבד כאן",
+    "itemCount": "{count, plural, =0 {אין פריטים} one {פריט #} other {# פריטים}}",
+    "noMatches": "אין התאמות עבור “{filter}”.",
+    "renameAria": "שינוי שם {name}",
+    "actionsForAria": "פעולות עבור {name}",
+    "deleteProjectAria": "מחיקת פרויקט",
+    "backToProjects": "חזרה לפרויקטים",
+    "tabs": {
+      "documents": "מסמכים",
+      "projects": "פרויקטים"
+    },
+    "documentsFootnote": {
+      "lead": "העלאות ועריכות מאונדקסות מחדש אוטומטית. שיניתם קבצים בכמות מחוץ לסטודיו?",
+      "link": "בצעו אינדוקס מחדש בהגדרות",
+      "tail": "כדי לרענן את זיכרון התאום שלכם."
+    },
+    "toast": {
+      "deleteFailed": "לא ניתן למחוק את הקובץ.",
+      "removed": "הוסר {name}",
+      "networkError": "שגיאת רשת — לא ניתן למחוק."
+    },
+    "addMenu": {
+      "uploadFiles": "העלאת קבצים",
+      "importFromUrl": "ייבוא מכתובת URL",
+      "writeNote": "כתיבת פתק",
+      "add": "הוספה",
+      "cancel": "ביטול",
+      "fetchAndSave": "אחזור ושמירה"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "אחזור ושמירה"
+    },
+    "emptyState": {
+      "title": "עדיין אין זיכרונות",
+      "writable": "הוסיפו מסמך, ייבאו כתובת URL, או ראיינו את התאום שלכם בקול — כל מה שכאן מבסס את התשובות שלו.",
+      "readOnly": "הוסיפו מסמכים (.md / .txt / .pdf / .docx / תמונות …) אל content/ במאגר כדי לתת לתאום שלכם על מה להתבסס."
+    },
+    "table": {
+      "caption": "מסמכי ידע",
+      "name": "שם",
+      "type": "סוג",
+      "size": "גודל",
+      "actions": "פעולות"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "כיתוב AI",
+        "tip": "ניתן לחיפוש באמצעות כיתוב AI של התמונה — קירוב. עבור הטמעות תמונה אמיתיות, החליפו את ה-backend לאחזור ל-File Search."
+      },
+      "notIndexed": {
+        "label": "לא באינדקס",
+        "tip": "פורמט זה מתבסס רק תחת ה-backend של File Search."
+      }
+    },
+    "rowActions": {
+      "view": "צפייה",
+      "actions": "פעולות",
+      "open": "פתיחה",
+      "rename": "שינוי שם",
+      "autoManaged": "מנוהל אוטומטית",
+      "delete": "מחיקה"
+    },
+    "deleteDocument": {
+      "title": "למחוק את המסמך הזה?",
+      "description": "<name></name> יוסר מהמאגר שלכם, וזיכרון התאום שלכם יאונדקס מחדש בלעדיו. לא ניתן לבטל זאת."
+    },
+    "deleteProject": {
+      "title": "למחוק את הפרויקט הזה?",
+      "description": "<name></name> יוסר מהפורטפוליו שלכם. כל הקבצים וההערות שלו נשארים במאגר שלכם. לא ניתן לבטל זאת.",
+      "fallbackName": "פרויקט זה",
+      "confirmLabel": "מחיקת פרויקט"
+    },
+    "projectsEmpty": "עדיין אין פרויקטים — השתמשו ב<add>הוספה</add> שלמעלה.",
+    "status": {
+      "live": "פעיל",
+      "wip": "בעבודה",
+      "archived": "בארכיון"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "פעיל",
+      "wip": "בעבודה",
+      "archived": "בארכיון"
+    },
+    "notFound": {
+      "title": "הפרויקט לא נמצא",
+      "description": "אין פרויקט שתואם ל-<slug></slug>. ייתכן ששמו שונה או שהוסר."
+    },
+    "fields": {
+      "name": "שם",
+      "slug": "Slug",
+      "slugHint": "בטוח ל-URL, kebab-case.",
+      "slugHintLocked": "נעול — לפרויקט הזה יש תוכן מצורף (README/העלאות), ולכן כתובת ה-URL שלו אינה יכולה להשתנות.",
+      "description": "תיאור",
+      "tags": "תגיות",
+      "tagsHint": "מופרדות בפסיקים.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "שנה",
+      "yearPlaceholder": "2025",
+      "status": "סטטוס",
+      "statusHint": "מוצג כתג על הכרטיס.",
+      "icon": "אייקון",
+      "iconHint": "אופציונלי. מחליף את שבב ראשי התיבות.",
+      "liveUrl": "כתובת URL חיה",
+      "liveUrlHint": "האפליקציה הפרוסה (אופציונלי).",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "כתובת URL של מאגר",
+      "repoUrlHint": "GitHub או מקור (אופציונלי).",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "מקרה בוחן (אופציונלי)",
+      "description": "הוסיפו נרטיב מעמיק יותר לדף פרטי הפרויקט.",
+      "problem": "בעיה",
+      "approach": "גישה",
+      "outcome": "תוצאה",
+      "learning": "למידה",
+      "learningHint": "מה למדת? (אופציונלי)"
+    },
+    "dropzone": {
+      "prompt": "שחררו קבצי <md></md> / <txt></txt> כאן, או",
+      "uploadFiles": "העלאת קבצים",
+      "savedAs": "נשמר כ-<pattern></pattern> ואונדקס עם המאגר שלכם.",
+      "noFiles": "עדיין לא הועלו קבצים עבור הפרויקט הזה."
+    },
+    "docEditor": {
+      "newNoteTitle": "פתק חדש",
+      "backToKnowledge": "חזרה לידע",
+      "deleteAria": "מחיקת {name}",
+      "confirmDeleteAria": "אישור מחיקת {name} — לצמיתות",
+      "delete": "מחיקה",
+      "confirmDelete": "אישור מחיקה",
+      "confirmDeleteStatus": "לחצו על אישור מחיקה שוב כדי להסיר לצמיתות את המסמך הזה.",
+      "fileNameLabel": "שם הקובץ",
+      "fileNameHint": ".md, .mdx, או .txt — ברירת המחדל היא .md אם אתם משמיטים את הסיומת.",
+      "tabSource": "מקור",
+      "tabEdit": "עריכה",
+      "tabPreview": "תצוגה מקדימה",
+      "textareaSourceAria": "מקור המסמך",
+      "textareaContentAria": "תוכן המסמך (markdown)",
+      "textareaPlaceholder": "# כותרת\n\nכתבו ב-markdown — עובדות, סיפורים, פרויקטים, דעות…",
+      "nothingToPreview": "עדיין אין מה להציג בתצוגה מקדימה.",
+      "reindexAfterSaving": "אינדוקס מחדש לאחר השמירה",
+      "reindexNeedsKey": "הוסיפו מפתח Gemini כדי לבצע אינדוקס מחדש",
+      "createNote": "יצירת פתק",
+      "save": "שמירה",
+      "binary": {
+        "imageTitle": "זוהי תמונה",
+        "binaryTitle": "זהו מסמך בינארי",
+        "imageBody": "תמונות מאונדקסות באמצעות Gemini File Search (מולטימודלי) אך לא ניתן להציגן בתצוגה מקדימה או לערוך אותן כאן.",
+        "binaryBody": "קובץ זה מאונדקס באמצעות Gemini File Search אך לא ניתן להציגו בתצוגה מקדימה או לערוך אותו כטקסט כאן.",
+        "replaceHint": "מחקו והעלו מחדש כדי להחליף אותו."
+      },
+      "toast": {
+        "nameRequired": "תנו לפתק שם (למשל notes.md).",
+        "saveFailed": "לא ניתן לשמור.",
+        "reindexFailed": "נשמר, אך האינדוקס מחדש נכשל — נסו שוב מההגדרות.",
+        "created": "נוצר {name}",
+        "saved": "נשמר {name}",
+        "reindexedDescription": "אונדקס מחדש אל זיכרון התאום שלכם.",
+        "reindexHintDescription": "בצעו אינדוקס מחדש בהגדרות כדי לעדכן את זיכרון התאום שלכם.",
+        "saveNetworkError": "שגיאת רשת — לא ניתן לשמור.",
+        "deleteFailed": "לא ניתן למחוק.",
+        "removed": "הוסר {name}",
+        "deleteNetworkError": "שגיאת רשת — לא ניתן למחוק."
+      }
+    },
+    "reindex": {
+      "indexing": "מבצע אינדקס…",
+      "reindex": "אינדוקס מחדש",
+      "indexNow": "אינדקס עכשיו",
+      "rebuildHint": "בונה מחדש את האינדקס מהמאגר הנוכחי שלכם.",
+      "firstTimeHint": "בונה את האינדקס בפעם הראשונה.",
+      "toast": {
+        "indexFailed": "לא ניתן לבצע אינדקס.",
+        "reindexed": "אונדקס מחדש את המאגר שלכם",
+        "freshIndex": "נבנה אינדקס חדש",
+        "itemCount": "{count, plural, one {פריט #.} other {# פריטים.}}",
+        "networkError": "שגיאת רשת — לא ניתן לבצע אינדקס."
+      }
+    },
+    "graph": {
+      "canvasAria": "גרף ידע: {nodeCount} צמתים מחוברים על פני {docCount, plural, one {מסמך #} other {# מסמכים}}, פרויקטים, נושאים ותגיות. השתמשו במקשי החצים כדי להזיז, פלוס ומינוס כדי לשנות זום.",
+      "zoomIn": "הגדלה",
+      "zoomOut": "הקטנה",
+      "resetView": "איפוס תצוגה",
+      "closeDetails": "סגירת פרטים",
+      "detailsAria": "פרטי {kind}: {label}",
+      "openDocument": "פתיחת מסמך",
+      "open": "פתיחה",
+      "linkedTo": "מקושר ל{list}.",
+      "standalone": "עדיין לא מקושר לנושאים או פרויקטים אחרים — מקור עצמאי.",
+      "kind": {
+        "self": {
+          "label": "אתם",
+          "blurb": "המרכז של התאום שלכם — הכול מתחבר בחזרה לכאן."
+        },
+        "document": {
+          "label": "מסמך",
+          "blurb": "קובץ מקור שהתאום שלכם מאחזר ממנו."
+        },
+        "topic": {
+          "label": "נושא",
+          "blurb": "כותרת סעיף משותפת על פני המסמכים שלכם."
+        },
+        "project": {
+          "label": "פרויקט",
+          "blurb": "משהו שבניתם."
+        },
+        "tag": {
+          "label": "תגית",
+          "blurb": "נושא משותף על פני פרויקטים."
+        }
+      },
+      "legend": {
+        "self": "אתם",
+        "documents": "מסמכים",
+        "topics": "נושאים",
+        "projects": "פרויקטים",
+        "tags": "תגיות"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {מסמך #} other {# מסמכים}}",
+        "topic": "{count, plural, one {נושא #} other {# נושאים}}",
+        "project": "{count, plural, one {פרויקט #} other {# פרויקטים}}",
+        "tag": "{count, plural, one {תגית #} other {# תגיות}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {מסמך} other {מסמכים}}",
+        "topic": "{count, plural, one {נושא} other {נושאים}}",
+        "project": "{count, plural, one {פרויקט} other {פרויקטים}}",
+        "tag": "{count, plural, one {תגית} other {תגיות}}"
+      }
+    },
+    "map": {
+      "closeMap": "סגירת מפה",
+      "close": "סגירה",
+      "emptyTitle": "המפה שלכם צומחת ככל שאתם מוסיפים זיכרונות",
+      "emptyBody": "הוסיפו מסמך או ראיינו את התאום שלכם, והקשרים שנלמד עליכם ישורטטו כאן."
+    },
+    "projectIcon": {
+      "uploadAria": "העלאת אייקון פרויקט",
+      "remove": "הסרה",
+      "hint": "PNG/SVG ריבועי. חוזר לראשי תיבות.",
+      "toast": {
+        "notImage": "אנא בחרו קובץ תמונה.",
+        "tooLarge": "התמונה הזו גדולה מדי (מקסימום 8MB).",
+        "readFailed": "לא ניתן לקרוא את התמונה הזו — נסו אחרת."
+      }
+    },
+    "interviewAbout": "ראיון על {name}",
+    "interviewAboutThis": "ראיון על זה"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "ציון נגישות {score} מתוך 100",
+    "a11yBadgeTitle": "ציון WCAG AA {score}/100 (הגרוע מבין בהיר/כהה)",
+    "add": "הוספה",
+    "appIconsNote": "אייקוני האפליקציה משתמשים בלוגו שלכם אוטומטית.",
+    "applyAndSave": "החלה ושמירה",
+    "attachScreenshot": "צירוף צילום מסך",
+    "autoFixToAA": "תיקון אוטומטי ל-AA",
+    "borderRadius": "רדיוס גבול",
+    "brandBasics": "יסודות מותג",
+    "brandBasicsDescription": "הלוגו שלכם ותג הקרדיט בכותרת התחתונה. שם וסלוגן נמצאים בזהות.",
+    "brandLoading": "טוען מותג…",
+    "brandSaved": "נשמר ✓",
+    "colorsEditingPrefix": "עורך את פלטת מצב",
+    "colorsEditingSuffix": ". החליפו מצבים מהסרגל העליון כדי לערוך את הצד השני.",
+    "copied": "הועתק",
+    "copyCss": "העתקת CSS",
+    "describeTheVibe": "תארו את האווירה",
+    "failingPairs": "זוגות נכשלים · {count}",
+    "fontCustomCurrent": "נוכחי",
+    "fontCustomOption": "מותאם אישית — {family}",
+    "fontFallbackNote": "מערכי הגופנים חוזרים למשפחת מערכת, כך שהתצוגה המקדימה תמיד נטענת גם אם גופן רשת אינו מותקן מקומית.",
+    "fontFamily": "משפחת גופנים",
+    "fontMono": "Mono",
+    "fontMonoPlaceholder": "בחרו monospace…",
+    "fontPickPlaceholder": "בחרו גופן…",
+    "fontSans": "Sans-serif",
+    "fontSansPlaceholder": "בחרו sans-serif…",
+    "fontSerif": "Serif",
+    "fontSerifPlaceholder": "בחרו serif…",
+    "footNote": "WCAG 2.1 · טקסט 4.5:1 (AA) / 7:1 (AAA), רכיבי ממשק 3:1 (1.4.11). גבולות דקורטיביים הם מייעצים — הם אינם נספרים מול הציון. ערכים שקופים-למחצה מורכבים מעל הרקע שלהם.",
+    "generate": "יצירה",
+    "generateSubtitle": "תארו אווירה, שחררו צילום מסך, או הדביקו כתובת URL.",
+    "generateTitle": "יצירת ערכת נושא",
+    "groupDecorative": "דקורטיבי",
+    "groupText": "טקסט",
+    "groupUiElements": "רכיבי ממשק",
+    "keyGateAddOneIn": "הוסיפו אחד ב",
+    "keyGatePrefix": "יצירת AI דורשת מפתח",
+    "keyGateSettingsLink": "הגדרות → מפתחות",
+    "keyGateSuffix": "— או השתמשו ב-Surprise me, בחרו ערכה מוגדרת מראש, או ערכו אסימונים ישירות.",
+    "letterSpacing": "מרווח אותיות",
+    "letterSpacingNotePrefix": "מרווח ברירת המחדל למשטח התצוגה המקדימה. עקפו לכל רכיב באמצעות כלי השירות",
+    "letterSpacingNoteSuffix": ".",
+    "levelLarge": "גדול",
+    "levelSubtle": "עדין",
+    "logoStyle": "סגנון לוגו",
+    "logoStyleMonogram": "מונוגרמה (ראשי התיבות שלי)",
+    "logoStylePhoto": "שימוש חוזר בתמונה האישית שלי",
+    "logoStyleUpload": "העלאת לוגו",
+    "logoStyleWordmark": "שם האתר (טקסט)",
+    "logoUpload": {
+      "errorNotImage": "אנא בחרו קובץ תמונה.",
+      "errorTooLarge": "התמונה הזו גדולה מדי (מקסימום 8MB).",
+      "errorReadFailed": "לא ניתן לקרוא את התמונה הזו — נסו אחרת.",
+      "uploadAriaLabel": "העלאת לוגו",
+      "description": "PNG או SVG עם רקע שקוף עובד הכי טוב. כשמוגדר, הוא מחליף את שם האתר שלכם בכותרת.",
+      "remove": "הסרת לוגו"
+    },
+    "modeDark": "כהה",
+    "modeDarkLabel": "כהה",
+    "modeLight": "בהיר",
+    "modeLightLabel": "בהיר",
+    "modeSwitch": {
+      "switchToDark": "מעבר למצב כהה",
+      "switchToLight": "מעבר למצב בהיר",
+      "colorMode": "מצב צבע",
+      "lightMode": "מצב בהיר",
+      "darkMode": "מצב כהה"
+    },
+    "openColorPicker": "פתיחת בורר הצבעים עבור {token}",
+    "outOf100": "/100",
+    "pasteUrl": "הדביקו כתובת URL",
+    "photoHint": "משתמש בתמונה האישית שלכם מזהות.",
+    "photoHintNoAvatar": "משתמש בתמונה האישית שלכם מזהות — הוסיפו אחת בזהות קודם.",
+    "poweredByLabel": "הצגת תג \"Powered by\"",
+    "presetCurrentTheme": "ערכת הנושא הנוכחית",
+    "presetCustom": "מותאם אישית",
+    "presetCustomAaFixed": "מותאם אישית (מתוקן ל-AA)",
+    "presetFromScreenshot": "מצילום מסך",
+    "presetFromUrl": "מ-{host}",
+    "presetFromVibe": "אווירה: {vibe}",
+    "presets": "ערכות מוגדרות מראש",
+    "previewCards": "כרטיסים",
+    "previewDashboard": "לוח בקרה",
+    "previewPalette": "פלטה",
+    "previewSite": "אתר",
+    "previewTypography": "טיפוגרפיה",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "ללא",
+    "radiusNote": "מקור יחיד — sm/md/lg/xl נגזרים בייצוא.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "הגרלת ערכת נושא",
+    "randomizeTitle": "הגרלה",
+    "removeImage": "הסרת תמונה",
+    "removeUrl": "הסרת כתובת URL",
+    "requirementAdvisory": "מייעץ",
+    "save": "שמירה",
+    "saveBrand": "שמירת מותג",
+    "saving": "שומר…",
+    "shadow": "צל",
+    "shadowBold": "הרמה חזקה יותר, ~פי 2 אטימות ברירת המחדל.",
+    "shadowBrutal": "היסטים קשיחים, ללא טשטוש — לברוטליזם / ניאו-ברוטליזם.",
+    "shadowDefault": "ברירות המחדל של shadcn — הגבהה עדינה.",
+    "shadowNone": "שטוח — ללא צללים בשום מקום.",
+    "shadowSoft": "עומק סביבתי עדין, ניגודיות נמוכה.",
+    "subtitleAllPairsAA": "כל הזוגות עומדים ב-AA.",
+    "subtitleFailingAA": "{count, plural, one {זוג #} other {# זוגות}} נכשלים ב-AA.",
+    "subtitleNoHardFailures": "אין כשלים קשיחים.",
+    "surpriseMe": "הפתיעו אותי",
+    "tabA11y": "נגישות",
+    "tabBrand": "מותג",
+    "tabColors": "צבעים",
+    "tabControls": "פקדים",
+    "tabGenerate": "יצירה",
+    "tabOther": "אחר",
+    "tabPreview": "תצוגה מקדימה",
+    "tabType": "טיפוגרפיה",
+    "themeSuggestionsAriaLabel": "הצעות לערכת נושא",
+    "themeToggle": {
+      "toggleDarkMode": "החלפת מצב כהה"
+    },
+    "toastAlreadyAA": "כבר ב-AA — אין מה לתקן.",
+    "toastAutoFixedToAA": "תוקן אוטומטית ל-AA.",
+    "toastChooseImage": "אנא בחרו קובץ תמונה.",
+    "toastClipboardBlocked": "הלוח חסום — לא ניתן להעתיק.",
+    "toastCopied": "globals.css הועתק ללוח",
+    "toastFixedToAA": "תוקנו {count, plural, one {זוג #} other {# זוגות}} ל-AA",
+    "toastFixedToAADescription": "גוון וכרומה נשמרו.",
+    "toastGenerateFailed": "לא ניתן ליצור ערכת נושא — נסו שוב.",
+    "toastGenerateNetworkError": "שגיאת רשת — לא ניתן ליצור.",
+    "toastImageReadFailed": "לא ניתן לקרוא את התמונה הזו — נסו אחרת.",
+    "toastImageTooLarge": "התמונה הזו גדולה מדי (מקסימום 8MB).",
+    "toastRandomized": "הוגרל · {label}",
+    "toastSaveFailed": "לא ניתן לשמור את ערכת הנושא.",
+    "toastSaveNetworkError": "שגיאת רשת — לא ניתן לשמור.",
+    "toastSaved": "נשמר ל-app/theme.css — טענו מחדש כדי לראות זאת בכל האתר",
+    "toastSurprise": "הפתעה · {label}",
+    "toastThemeGenerated": "ערכת הנושא נוצרה",
+    "tokenOnToken": "{fg} על {bg}",
+    "trackingNormal": "רגיל",
+    "trackingTight": "צפוף",
+    "trackingTighter": "צפוף יותר",
+    "trackingWide": "רחב",
+    "trackingWider": "רחב יותר",
+    "trackingWidest": "הרחב ביותר",
+    "typeYourOwnVibePrefix": "או הקלידו את האווירה שלכם למטה. · לחצו",
+    "typeYourOwnVibeSuffix": "כדי לערבב",
+    "urlPlaceholder": "הדביקו כתובת URL — למשל linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "הגדרת ריצה ראשונה"
+    },
+    "nav": {
+      "back": "חזרה",
+      "next": "הבא",
+      "saving": "שומר…",
+      "saved": "נשמר",
+      "finishAndSave": "סיום ושמירה"
+    },
+    "preview": {
+      "show": "תצוגה מקדימה של האתר שלכם",
+      "hide": "הסתרת התצוגה המקדימה",
+      "liveLabel": "תצוגה מקדימה חיה",
+      "defaultName": "השם שלכם",
+      "defaultRole": "התפקיד שלכם",
+      "defaultHeroSubtitle": "שאלו אותי על העבודה שלי, על הטעם שלי, או על מה שאני בונה.",
+      "defaultCtaLabel": "צרו קשר",
+      "defaultComposerPlaceholder": "שאלו אותי כל דבר…",
+      "portfolio": "פורטפוליו",
+      "newChat": "שיחה חדשה",
+      "searchChats": "חיפוש שיחות",
+      "projects": "פרויקטים",
+      "recent": "אחרונות",
+      "recentChatExample": "מה בנית לאחרונה?",
+      "heroGreeting": "היי, אני {firstName}."
+    },
+    "previewMode": {
+      "light": "בהיר",
+      "system": "מערכת",
+      "dark": "כהה",
+      "ariaLabel": "תצוגה מקדימה במצב {mode}"
+    },
+    "interview": {
+      "defaultName": "התאום שלכם"
+    },
+    "save": {
+      "configFailed": "שמירת התצורה נכשלה ({status})",
+      "themeFailed": "שמירת ערכת הנושא נכשלה ({status})",
+      "genericError": "משהו השתבש במהלך השמירה.",
+      "defaultHeroSubtitle": "שאלו אותי על העבודה שלי, על הטעם שלי, או על מה שאני בונה.",
+      "defaultComposerPlaceholder": "מה תרצו לדעת?"
+    },
+    "steps": {
+      "identity": {
+        "label": "זהות",
+        "title": "מי התאום שלכם?",
+        "blurb": "רק השם והתפקיד שלכם — התאום שלכם משלים את השאר."
+      },
+      "brand": {
+        "label": "מותג",
+        "title": "הפכו אותו לשלכם",
+        "blurb": "בחרו מראה — הוא מוצג בתצוגה מקדימה בכל הדף. קישורים אופציונליים."
+      },
+      "models": {
+        "label": "מודלים",
+        "title": "בחרו את המוח",
+        "blurb": "בחרו את המודל שאיתו התאום שלכם עונה."
+      },
+      "usage": {
+        "label": "שימוש",
+        "title": "הגדירו את המגבלות שלכם",
+        "blurb": "מכסות יומיות כדי שתקציב ה-AI שלכם יישאר בשליטתכם."
+      },
+      "corpus": {
+        "label": "זיכרון",
+        "title": "תנו לו את הסיפור שלכם",
+        "blurb": "תנו לתאום שלכם לראיין אתכם — או הדביקו / העלו כמה דברים. תוכלו לדלג על זה."
+      },
+      "review": {
+        "label": "סקירה",
+        "title": "סקירה והשקה",
+        "blurb": "אשרו הכול, ואז שמרו וצאו לאוויר."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "השם שלכם",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "תפקיד או מקצוע",
+        "placeholder": "AI יישומי, ראש צוות UX"
+      },
+      "derivedHint": "זה כל מה שאנחנו צריכים — הברכה, הכותרת ותוכן הכותרת הראשית של התאום שלכם ממולאים מכאן. כווננו כל דבר למטה עכשיו, או חדדו אותו מאוחר יותר בניהול, ב-Theme Studio, או על ידי כך שתתנו לתאום שלכם <interview>לראיין אתכם</interview>.",
+      "voiceSection": {
+        "title": "כיוונון עדין של קול ופרטים",
+        "description": "ברכה, כותרת, ביוגרפיה ומגבלות — הכול אופציונלי."
+      },
+      "shortBio": {
+        "label": "ביוגרפיה קצרה",
+        "placeholder": "משפט או שניים על מי אתם ומה אתם בונים.",
+        "hint": "תקציר מבסס. הסיפור המלא שלכם נמצא במאגר שאתם מסנכרנים מאוחר יותר."
+      },
+      "headline": {
+        "label": "כותרת הכותרת",
+        "placeholder": "AI יישומי, ראש צוות UX ב-Acme"
+      },
+      "subheadline": {
+        "label": "שורת המשנה של הכותרת",
+        "placeholder": "סלוגן קצר (אופציונלי)"
+      },
+      "greeting": {
+        "label": "ברכת הצ׳אט",
+        "placeholder": "היי — אני גרסת AI של {name}. שאלו אותי על העבודה, הפרויקטים או הרקע שלי.",
+        "hint": "ההודעה הראשונה שמבקר רואה כשהצ׳אט נפתח."
+      },
+      "positioning": {
+        "label": "קול ומיצוב",
+        "placeholder": "ענו בגוף ראשון, בחום ובתמציתיות. הישארו מבוססים בהקשר המאוחזר — לעולם אל תמציאו עובדות.",
+        "hint": "כללי טקסט חופשי המוזרקים אל הנחיית המערכת — טון, מסגור, וכיצד לטפל בדברים לא ידועים."
+      },
+      "guardrails": {
+        "label": "מגבלות",
+        "placeholder": "ציינו רק עובדות הנתמכות על ידי ההקשר המאוחזר.\nלעולם אל תמציאו מעסיקים, תאריכים או מדדים.\nאם אינכם בטוחים, אמרו זאת והציעו לחבר.",
+        "hint": "כלל נוקשה אחד בכל שורה. נאכף בקפדנות בהנחיית המערכת."
+      },
+      "linksSection": {
+        "title": "איפה למצוא אתכם",
+        "description": "קישורים המוצגים באתר שלכם — והקשר שימושי לתאום שלכם. הכול אופציונלי."
+      },
+      "email": {
+        "label": "אימייל"
+      },
+      "derived": {
+        "whoNamed": "התאום AI של {first}",
+        "whoUnnamed": "תאום AI",
+        "greeting": "היי — אני {who}. שאלו אותי על העבודה שלי, איך אני חושב, או מה אני בונה.",
+        "shortBio": "{role}. שאלו אותי על העבודה שלי, איך אני חושב, ומה אני בונה.",
+        "positioningWithRole": "ענו בגוף ראשון, בחום ובתמציתיות, כמו {role} מנוסה ומעמיק. הישארו מבוססים בהקשר המאוחזר — לעולם אל תמציאו עובדות, תארים, תאריכים או מספרים. הובילו עם התוצאה, ואז עם האיך. אם אינכם יודעים, אמרו זאת והציעו לחבר.",
+        "positioning": "ענו בגוף ראשון, בחום ובתמציתיות. הישארו מבוססים בהקשר המאוחזר — לעולם אל תמציאו עובדות, תארים, תאריכים או מספרים. הובילו עם התוצאה, ואז עם האיך. אם אינכם יודעים, אמרו זאת והציעו לחבר."
+      }
+    },
+    "brand": {
+      "themeLabel": "ערכת נושא",
+      "themeDescription": "הטילו את הקובייה או בחרו פלטת התחלה — כל הדף (צבעים, פינות, צללים, גופנים) מתעדכן מיד. השאירו ללא נגיעה כדי לשמור על ערכת הנושא הנוכחית.",
+      "ctaSection": {
+        "title": "קריאה לפעולה וכותרת תחתונה",
+        "description": "כפתור הכותרת שלכם וקרדיט ה-\"powered by\" — הכול אופציונלי."
+      },
+      "ctaLabel": {
+        "label": "תווית כפתור הכותרת",
+        "placeholder": "צרו קשר"
+      },
+      "ctaHref": {
+        "label": "קישור כפתור הכותרת"
+      },
+      "poweredBy": {
+        "label": "הצגת \"Powered by Twinfolio\"",
+        "description": "קרדיט קטן בכותרת התחתונה. כבו אותו לאתר white-label לחלוטין."
+      }
+    },
+    "models": {
+      "defaultLabel": "מודל ברירת מחדל",
+      "loadingCatalog": "טוען קטלוג…",
+      "catalogFailed": "לא ניתן לטעון את הקטלוג החי — הזינו מזהה מודל של OpenRouter ישירות.",
+      "pickerPlaceholder": "בחרו את מודל ברירת המחדל…",
+      "freeNote": "<strong>מודלים חינמיים עובדים מצוין כאן.</strong> מודלים בעלות $0 של OpenRouter פועלים מעל אותו API צ׳אט (עם הגבלת קצב — בערך 20 לדקה ו-50 ליום, ~1,000 ליום ברגע שהוספתם $10 בקרדיט). הזיכרון של התאום שלכם פועל על Gemini File Search כך או כך, כך שלמודל חינמי אין השפעה על האחזור."
+    },
+    "usage": {
+      "intro": "התאום שלכם פועל על תקציב ה-AI <your>שלכם</your>. המכסות האלה מונעות ממבקר יחיד — או מיום עמוס — לרוקן אותו.",
+      "enforce": {
+        "label": "אכוף מגבלות שימוש",
+        "description": "כשכבוי, המכסות שלמטה מתעלמות והצ׳אט אינו נמדד."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "למבקר / יום",
+          "hint": "תורים שמבקר אחד מקבל ביום."
+        },
+        "siteTurns": {
+          "label": "תורי אתר / יום",
+          "hint": "סך התורים על פני כל המבקרים."
+        },
+        "siteTokens": {
+          "label": "אסימוני אתר / יום",
+          "hint": "תקציב סך האסימונים ליום."
+        }
+      },
+      "cost": {
+        "title": "עלות מוערכת במכסות אלה",
+        "freeModel": "מודל חינמי",
+        "perDay": "/יום",
+        "perVisitorCaption": "למבקר, במכסה שלו",
+        "siteWideCaption": "תקרה ברחבי האתר",
+        "footnote": "הערכה גסה בשימוש ב-<model></model> בכ-{tokens} אסימונים/תור — העלות בפועל משתנה עם אורך ההודעה."
+      },
+      "limitMessage": {
+        "label": "הודעת הגעה למגבלה",
+        "placeholder": "הדגמה זו פועלת על תקציב ה-AI של הבעלים, שמוצה להיום. אנא בדקו שוב מחר.",
+        "hint": "מוצג למבקר כשמכסה כלשהי מגיעה למקסימום."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "חברו את המפתחות שלכם",
+        "description": "נדרש לראיון, לצ׳אט ולזיכרון — נשמר לסביבה שלכם, לעולם לא יוצג שוב.",
+        "intro": "התאום שלכם <talks>מדבר</talks> דרך OpenRouter ו<remembers>זוכר</remembers> דרך Gemini File Search — מאגר מנוהל וללא מסד נתונים.",
+        "openrouterLabel": "מפתח API של OpenRouter",
+        "geminiLabel": "מפתח API של Gemini"
+      },
+      "interview": {
+        "title": "תנו לתאום שלכם לראיין אתכם",
+        "recommended": "מומלץ",
+        "descriptionVoice": "שיחה קולית בזמן אמת (או הקלדה במקום) — היא שואלת על העבודה שלכם והופכת את תשובותיכם לרשומות מאגר עשירות, ממש כאן בכמה דקות.",
+        "descriptionText": "היא שואלת על העבודה שלכם והופכת את תשובותיכם לרשומות מאגר עשירות — ההקשר הרב ביותר שתוכלו לתת לה, בכמה דקות.",
+        "startButton": "התחלת ראיון",
+        "needKey": "הוסיפו מפתח OpenRouter (טקסט) או מפתח Gemini (קול) למעלה כדי לאפשר זאת.",
+        "textReady": "ראיון טקסט מוכן. הוסיפו מפתח Gemini למעלה לקול בזמן אמת."
+      },
+      "manual": {
+        "title": "או הוסיפו אותו בעצמכם",
+        "description": "כמה שורות, או קורות חיים / ייצוא LinkedIn.",
+        "storyLabel": "הסיפור שלכם",
+        "storyPlaceholder": "שורה או שתיים — מי אתם, מה אתם עושים, כמה פרויקטים שאתם גאים בהם.",
+        "storeReady": "באינדקס — המאגר מוכן",
+        "indexing": "מבצע אינדקס…",
+        "indexButton": "אינדקס את מה שהוספתי",
+        "indexHint": "מאנדקס את הסיפור שהדבקתם + כל קובץ שהועלה.",
+        "indexNeedKey": "הוסיפו מפתח Gemini למעלה כדי לבצע אינדקס."
+      },
+      "toast": {
+        "indexFailed": "לא ניתן לאנדקס את הסיפור שלכם.",
+        "indexed": "באינדקס — התאום שלכם יכול להישען עליו עכשיו",
+        "indexedCount": "{count, plural, one {פריט #} other {# פריטים}} במאגר.",
+        "indexNetworkError": "שגיאת רשת — לא ניתן לבצע אינדקס."
+      },
+      "upload": {
+        "addFailed": "לא ניתן להוסיף את הקבצים האלה.",
+        "added": "נוספו {count, plural, one {קובץ #} other {# קבצים}} למאגר שלכם.",
+        "networkError": "שגיאת רשת — לא ניתן להעלות.",
+        "uploading": "מעלה…",
+        "dropzone": "שחררו קורות חיים או מסמך — או לחצו לעיון",
+        "inCorpus": "{count} במאגר"
+      }
+    },
+    "review": {
+      "customTheme": "ערכת נושא מותאמת אישית",
+      "unchangedTheme": "ללא שינוי (ערכת הנושא הנוכחית)",
+      "sections": {
+        "identity": "זהות",
+        "look": "מראה",
+        "models": "מודלים",
+        "memoryAndKeys": "זיכרון ומפתחות"
+      },
+      "rows": {
+        "name": "שם",
+        "role": "תפקיד",
+        "theme": "ערכת נושא",
+        "poweredBy": "קרדיט powered-by",
+        "default": "ברירת מחדל",
+        "openrouterKey": "מפתח OpenRouter",
+        "geminiKey": "מפתח Gemini",
+        "fileSearchStore": "מאגר File Search",
+        "contentSource": "מקור תוכן",
+        "indexableFiles": "קבצים הניתנים לאינדקס"
+      },
+      "values": {
+        "shown": "מוצג",
+        "hidden": "מוסתר",
+        "notProvisioned": "לא סופק",
+        "localFiles": "קבצים מקומיים",
+        "fileCount": "{count, plural, one {קובץ #} other {# קבצים}}"
+      },
+      "status": {
+        "ready": "מוכן",
+        "missing": "חסר"
+      },
+      "reassurance": {
+        "withTheme": "שמירה כותבת את התצורה שלכם ומחילה את ערכת הנושא שנבחרה, ואז לוקחת אתכם לאתר החי שלכם. שום דבר אינו מתפרסם עד שאתם שומרים, ותוכלו להריץ מחדש את ההגדרה הזו או לכוונן כל דבר מאוחר יותר מאזור הניהול.",
+        "noTheme": "שמירה כותבת את התצורה שלכם ולוקחת אתכם לאתר החי שלכם. שום דבר אינו מתפרסם עד שאתם שומרים, ותוכלו להריץ מחדש את ההגדרה הזו או לכוונן כל דבר מאוחר יותר מאזור הניהול."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "אנא בחרו קובץ תמונה.",
+      "errorTooLarge": "התמונה הזו גדולה מדי (מקסימום 8MB).",
+      "errorReadFailed": "לא ניתן לקרוא את התמונה הזו — נסו אחרת.",
+      "uploadAriaLabel": "העלאת תמונת פרופיל",
+      "label": "תמונת פרופיל",
+      "hint": "גררו ושחררו או לחצו להעלאה. נשתמש בראשי התיבות שלכם עד אז.",
+      "remove": "הסרה"
+    },
+    "stepSwitcher": {
+      "stepCount": "שלב {current} מתוך {total}",
+      "title": "קפיצה לשלב",
+      "description": "ניווט בין שלבי ההגדרה."
+    },
+    "themePicker": {
+      "surpriseToast": "הפתעה — {label}",
+      "surpriseMe": "הפתיעו אותי",
+      "fullControl": "רוצים שליטה מלאה בצבעים, גופנים, רדיוס וצללים? <studioLink>פתחו את Theme Studio</studioLink> לאחר ההגדרה."
+    },
+    "keyField": {
+      "connected": "מחובר",
+      "disconnect": "ניתוק",
+      "removing": "מסיר…",
+      "replace": "החלפה",
+      "replacePlaceholder": "הדביקו את מפתח ההחלפה",
+      "showKey": "הצגת מפתח",
+      "hideKey": "הסתרת מפתח",
+      "cancel": "ביטול",
+      "test": "בדיקה",
+      "testing": "בודק",
+      "save": "שמירה",
+      "saving": "שומר",
+      "valid": "תקין",
+      "keySaved": "מפתח נשמר.",
+      "saved": "{label} נשמר.",
+      "removed": "{label} הוסר.",
+      "validationFailed": "האימות נכשל.",
+      "validatorUnreachable": "לא ניתן להגיע למאמת. נסו שוב.",
+      "saveFailed": "השמירה נכשלה.",
+      "removeFailed": "לא ניתן להסיר את המפתח.",
+      "serverUnreachable": "לא ניתן להגיע לשרת. נסו שוב."
+    }
+  },
+  "interview": {
+    "title": "ראיון",
+    "endAndReview": "סיום וסקירה",
+    "backToSetup": "חזרה להגדרה",
+    "closeInterview": "סגירת הראיון",
+    "back": "חזרה",
+    "projectLabel": "פרויקט · {name}",
+    "voiceOffReason": "הקול כבוי בהגדרות.",
+    "voiceNoGeminiReason": "הוסיפו מפתח Gemini כדי לאפשר קול.",
+    "chooser": {
+      "title": "ספרו לתאום שלכם את הסיפור שלכם",
+      "titleProject": "ספרו לתאום שלכם על {name}",
+      "description": "התאום שלכם עונה כמוכם, ולכן עוזר לו להכיר את הסיפור שלכם. עברו על כמה שאלות והתשובות שלכם הופכות להערות שהוא יכול להיזכר בהן כשמבקרים משוחחים. דברו על כך בקול רם, או הקלידו בקצב שלכם.",
+      "descriptionProject": "כמה שאלות מהירות על {name} — הבעיה, איך בניתם אותו, איך הלך. התשובות שלכם הופכות להערות שהתאום שלכם יכול להישען עליהן כשמבקרים שואלים עליו. דברו על כך, או הקלידו — מה שקל יותר.",
+      "voiceTitle": "קול",
+      "voiceBadge": "הכי טבעי",
+      "voiceDescription": "שיחה מדוברת בזמן אמת עם Gemini Live. פשוט דברו — היא שואלת ומקשיבה.",
+      "textTitle": "טקסט",
+      "textDescription": "הקלידו את תשובותיכם בקצב שלכם. עובד בכל מקום — לא נדרש מיקרופון.",
+      "textNoOpenRouterReason": "חברו OpenRouter לראיון אמיתי"
+    },
+    "voice": {
+      "splashTitle": "דברו על כך עם {name}",
+      "splashDescription": "ענו בקול רם והמילים שלכם הופכות לזיכרון של התאום שלכם — רק המיקרופון שלכם, ורק התמליל נשמר.",
+      "start": "התחלת ראיון קולי",
+      "preferToType": "מעדיפים להקליד במקום?",
+      "errorTitle": "מפגש הקול נעצר",
+      "errorFallback": "משהו קטע את השיחה.",
+      "tryAgain": "נסו שוב",
+      "reviewCaptured": "סקרו את מה שלכדנו",
+      "statusConnecting": "מתחבר…",
+      "statusPaused": "מושהה — חדשו כשאתם מוכנים",
+      "statusMuted": "מושתק — הקישו על המיקרופון כדי לחדש",
+      "statusListening": "מקשיב — פשוט דברו עם {name}",
+      "statusEnded": "השיחה הסתיימה",
+      "costSoFar": "~{amount} עד כה",
+      "transcriptLabel": "תמליל הראיון",
+      "mute": "השתקת מיקרופון",
+      "unmute": "ביטול השתקת מיקרופון",
+      "pause": "השהיית הראיון",
+      "resume": "חידוש הראיון"
+    },
+    "text": {
+      "placeholder": "הקלידו את תשובתכם…"
+    },
+    "review": {
+      "heading": "הראיון הושלם",
+      "captured": "נלכדו {count} שורות לאורך השיחה.",
+      "nothingCaptured": "לא נלכדו תשובות הפעם."
+    },
+    "cost": {
+      "heading": "מה זה עלה",
+      "conversationTitle": "השיחה (Gemini Live)",
+      "noUsage": "לא דווח שימוש עבור המפגש הזה.",
+      "tokens": "{count, number} אסימונים",
+      "textNote": "ראיון הטקסט פועל על מודל הצ׳אט שלכם ב-OpenRouter ומחויב על ידי OpenRouter לפי תעריף האסימון של אותו מודל (בדרך כלל שבריר של סנט עבור שיחה קצרה).",
+      "savingTitle": "שומר לזיכרון",
+      "noteActual": "עלות בפועל, מההערות השמורות שלכם.",
+      "noteNotIndexed": "נשמר, עדיין לא נוסף לזיכרון — ללא חיוב.",
+      "noteEstimated": "מוערך מהשיחה — בדרך כלל קצת פחות לאחר השמירה.",
+      "addNotesLabel": "הוסיפו את ההערות שלכם לזיכרון",
+      "tokensOneTime": "{count, number} אסימונים · חד-פעמי",
+      "storageLabel": "אחסון + כל שאלה עתידית",
+      "disclaimer": "הערכות בלבד · התעריפים אומתו לאחרונה {date} · אסימוני אודיו מחויבים גבוה יותר מטקסט.",
+      "free": "חינם"
+    },
+    "result": {
+      "indexedTitle": "נוסף לזיכרון התאום שלכם",
+      "savedTitle": "נשמר",
+      "indexedNote": "התאום שלכם יישען על זה בשיחות עתידיות.",
+      "downloadDistilled": "הורידו את ההערות המזוקקות"
+    },
+    "download": {
+      "transcriptHeading": "תמליל הראיון",
+      "youLabel": "אתם"
+    },
+    "save": {
+      "addThisTo": "הוסיפו את זה ל",
+      "projectPrefix": "פרויקט ·",
+      "lockedToProject": "הראיון הזה היה על {name}, ולכן הוא נשמר לפרויקט הזה.",
+      "optionProfile": "הפרופיל שלי — כללי עליי",
+      "optionProject": "פרויקט · {name}",
+      "optionNew": "+ פרויקט חדש…",
+      "newNamePlaceholder": "שם הפרויקט (למשל Twinfolio)",
+      "suggestedHint": "מוצע עבורכם — שנו אותו אם זה היה על משהו אחר.",
+      "findingHint": "מוצא את המקום הטוב ביותר לזה…"
+    },
+    "profile": {
+      "heading": "לעדכן את הפרופיל שלכם?",
+      "description": "הראיון הזה מציע את שינויי הזהות האלה. השאירו דלוק כדי להחיל בעת השמירה.",
+      "applyAria": "החל עדכון {label}"
+    },
+    "actions": {
+      "startAnother": "התחילו עוד אחד",
+      "downloadTranscript": "הורדת תמליל",
+      "done": "סיום",
+      "saving": "שומר…",
+      "saveToMemory": "שמירה לזיכרון",
+      "discard": "מחיקה",
+      "close": "סגירה"
+    },
+    "toast": {
+      "saveError": "לא ניתן לשמור לזיכרון התאום שלכם.",
+      "saved": "נשמר לזיכרון התאום שלכם.",
+      "savedNoGemini": "נשמר — הוסיפו מפתח Gemini כדי שהתאום שלכם יוכל להשתמש בו.",
+      "networkError": "שגיאת רשת — לא ניתן לשמור."
+    },
+    "noGeminiNote": "שמירה הופכת את השיחה הזו להערות עבור התאום שלכם. הוסיפו מפתח Gemini כדי שיוכל להיזכר בהן גם בצ׳אט.",
+    "languageSelect": {
+      "label": "שפת הראיון",
+      "placeholder": "אנגלית"
+    },
+    "disabled": {
+      "heading": "הראיון כבוי",
+      "description": "הפעילו אותו בתצורה שלכם (<code>interview.enabled</code>) כדי לתת לתאום שלכם לראיין אתכם.",
+      "backToSite": "חזרה לאתר"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "שימוש",
+      "intro": "צ׳אט זה פועל על תקציב ה-AI של הבעלים. כדי לשמור אותו חינמי ומהיר לכולם, יש מגבלות יומיות עדינות — הנה איך הן עובדות ומה השתמשתם במכשיר הזה."
+    },
+    "midnight": "חצות",
+    "usedOfCap": "{used} מתוך {cap}",
+    "tabs": {
+      "personal": "אישי",
+      "siteWide": "ברחבי האתר"
+    },
+    "badge": {
+      "reached": "הגעתם למכסה",
+      "approaching": "מתקרבים למכסה"
+    },
+    "personal": {
+      "activityTitle": "הפעילות שלכם",
+      "activityScopeVisitor": "· המבקר הזה",
+      "activityScopeDevice": "· המכשיר הזה",
+      "activityInfoLive": "ספירת השרת האמיתית שלכם היום, כפי שנאכפת על ידי מסלול הצ׳אט. חוזרת לספירה המקומית של הדפדפן הזה אם הספירה החיה אינה זמינה.",
+      "activityInfoLocal": "נספר מתוך שיחות השמורות בדפדפן הזה. למכשירים אחרים ולחלונות גלישה בסתר יש ספירה משלהם.",
+      "messagesTodayLabel": "הודעות היום",
+      "resetsAtLocal": "מתאפס ב-{time}, לפי השעון המקומי שלכם.",
+      "resetsAtMidnightLocal": "מתאפס בחצות, לפי השעון המקומי שלכם.",
+      "limitsOff": "המגבלות כבויות כרגע עבור האתר הזה.",
+      "notMetered": "<strong>אתם לא נמדדים.</strong> בקשות של בעלים ו-IP מהימן אינן נספרות מול התקציב — ובפיתוח מקומי כולם מטופלים כבעלים, ולכן זה נשאר אפס. פרסו עם <code>ADMIN_TOKEN</code> מוגדר ומבקרים אמיתיים ייספרו כאן.",
+      "conversations": "שיחות",
+      "totalMessages": "סך ההודעות",
+      "localStorageNote": "השיחות נשמרות רק בדפדפן הזה (localStorage) — שום דבר אינו נשלח לשרת כדי לעקוב אחריכם, וניקוי נתוני האתר מאפס את המספרים האלה."
+    },
+    "callout": {
+      "reachedTitle": "הגעתם למכסה ברחבי האתר",
+      "consumedTitle": "{pct}% מתקציב היום ברחבי האתר נצרך",
+      "body": "תקרות נגד ניצול לרעה משותפות בין כל המבקרים. כשמכסה יומית כלשהי נחצית, הצ׳אט יוצא לא-מקוון עבור <everyone>כולם</everyone> עד שחלון 24 השעות המתגלגל חולף מעבר לה{resetSuffix} — המכסה האישית שלכם אינה עוקפת את זו שברחבי האתר.",
+      "resetSuffix": " (מתאפס ב-{time})"
+    },
+    "site": {
+      "title": "ברחבי האתר היום",
+      "titleInfo": "משותף בין כל המבקרים בחלון 24 שעות מתגלגל, מול התקציב היומי של הבעלים. נאכף בצד השרת במסלול הצ׳אט.",
+      "messagesLabel": "הודעות",
+      "messagesTooltip": "סך הודעות הצ׳אט ברחבי האתר היום, מול המכסה.",
+      "messagesPerDayLabel": "הודעות / יום",
+      "messagesPerDayTooltip": "סך הודעות הצ׳אט ברחבי האתר, מול המכסה.",
+      "tokensLabel": "אסימונים",
+      "tokensTooltip": "תקרת העלות האמיתית — אסימונים שהוצאו על פני כל המבקרים היום, מול התקציב היומי של הבעלים.",
+      "tokensPerDayLabel": "אסימונים / יום",
+      "tokensPerDayTooltip": "תקרת העלות האמיתית — תקציב האסימונים היומי של הבעלים על פני כל המבקרים.",
+      "resetsAt": "מתאפס ב-{time}.",
+      "notMeteredNote": "כרגע הבקשות שלכם אינן נמדדות (בעלים / פיתוח מקומי), ולכן אלה עשויות להראות אפס עד שמבקרים אמיתיים מגיעים. ",
+      "perInstanceNote": "בייצור הספירות האלה נעקבות לכל מופע שרת, ולכן הסך האמיתי על פני כל המופעים עשוי להיות גבוה יותר — הבעלים רואים הוצאה מדויקת בלוח הבקרה שלהם. ",
+      "noHistoryNote": "היסטוריה מתגלגלת של 30 יום הייתה דורשת מאגר קבוע, שאינו מופעל בפריסה הזו — ולכן אנו מציגים סכומים חיים במקום גרף.",
+      "limitingDisabled": "הגבלת השימוש מושבתת כרגע עבור האתר הזה.",
+      "budgetNote": "צ׳אט זה פועל על תקציב ה-AI של הבעלים. המכסות שלמעלה שומרות אותו חינמי ומהיר לכולם — כשמכסה נחצית, הצ׳אט מושהה לכולם עד שהחלון מתאפס, ומבקרים רואים: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {used} מתוך {cap}",
+      "ofCap": "מתוך {cap}",
+      "messagesLeft": "<value>{count}</value> {count, plural, one {הודעה} other {הודעות}} נותרו היום",
+      "noCap": "לא הוגדרה מכסה יומית"
+    }
+  },
+  "models": {
+    "free": "חינם",
+    "searchPlaceholder": "חיפוש מודלים…",
+    "searchLabel": "חיפוש מודלים",
+    "noMatches": "אין מודלים שתואמים ל-“{query}”.",
+    "supportsTools": "תומך בכלים",
+    "drawerTitle": "בחירת מודל",
+    "drawerDescription": "חפשו ובחרו מודל AI.",
+    "triggerPlaceholder": "בחרו מודל…"
+  }
+}

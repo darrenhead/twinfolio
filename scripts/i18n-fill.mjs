@@ -20,6 +20,7 @@ const messagesDir = join(root, "messages");
 const TARGET_LOCALES = [
   "zh", "es", "hi", "ar", "bn", "fr", "de", "ja", "pt", "ru",
   "tr", "it", "ko", "zh-Hant", "vi", "th", "id", "nl", "pl", "uk",
+  "fa", "ur", "ms", "sw", "ta", "fil", "ro", "el", "he",
 ];
 
 const fill = process.argv.includes("--fill");
