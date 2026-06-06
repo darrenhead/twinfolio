@@ -40,8 +40,9 @@ import {
 } from "@/lib/interview/types";
 import { READ_URL_TOOL } from "@/lib/interview/live-tools";
 
-/** Connection lifecycle states surfaced to the UI. */
-export type LiveSessionState = "connecting" | "live" | "closed" | "error";
+/** Connection lifecycle states surfaced to the UI. `paused` = the owner
+ *  suspended the call (socket closed, mic held); resume() reconnects it. */
+export type LiveSessionState = "connecting" | "live" | "paused" | "closed" | "error";
 
 /** Callbacks the host UI provides to observe the call. */
 export type LiveSessionOptions = {
@@ -98,6 +99,12 @@ export class LiveInterviewSession {
 
   private state: LiveSessionState = "closed";
   private stopped = false;
+  /** True between pause() and resume(): the socket is closed but the call is
+   *  only suspended, not ended. */
+  private paused = false;
+  /** The mute state captured at pause() time, restored on resume() so a pause
+   *  never silently clears the owner's explicit mute. */
+  private wasMuted = false;
 
   // Per-session generation: a reconnect bumps it so the prior session's late
   // onmessage/onclose/onerror callbacks become no-ops.
@@ -146,6 +153,7 @@ export class LiveInterviewSession {
     }
 
     this.stopped = false;
+    this.paused = false;
     this.reconnectAttempts = 0;
     this.resumptionHandle = null;
     this.kickoffPending = true;
@@ -200,12 +208,76 @@ export class LiveInterviewSession {
     return this.mic?.isMuted() ?? false;
   }
 
+  /** Whether the call is currently suspended (between pause() and resume()). */
+  isPaused(): boolean {
+    return this.paused;
+  }
+
+  /**
+   * Suspend the call: close the Live socket so nothing is heard, said, or billed
+   * while paused, but KEEP the mic, the player, and the latest resumption handle
+   * so resume() can reconnect and continue the same conversation. Flushes the
+   * in-progress lines (a pause naturally ends the current utterance) so the
+   * transcript stays clean and nothing is lost if the owner ends from here.
+   * Only meaningful from a live call; a no-op otherwise.
+   */
+  pause(): void {
+    if (this.state !== "live") return;
+    this.paused = true;
+    this.wasMuted = this.mic?.isMuted() ?? false;
+    // Bump the generation so the closing session's onclose/onmessage become
+    // no-ops — in particular onclose must NOT trigger a reconnect here.
+    this.sessionGen += 1;
+
+    const session = this.session;
+    this.session = null;
+    try {
+      session?.close();
+    } catch {
+      /* already closed */
+    }
+    this.mic?.setMuted(true);
+    this.player?.clear();
+    this.finalize("you");
+    this.finalize("twin");
+    this.setState("paused");
+  }
+
+  /**
+   * Resume a paused call: reconnect with the latest resumption handle (continuing
+   * the same conversation) and restore the mic to its pre-pause mute state. If no
+   * handle ever arrived (paused in the first moments), reconnect fresh and have
+   * the twin re-introduce. No-op unless paused.
+   */
+  async resume(): Promise<void> {
+    if (!this.paused) return;
+    this.paused = false;
+    this.setState("connecting");
+    this.player?.clear();
+    // No resumption handle yet → a brand-new session; nudge the twin to reopen.
+    this.kickoffPending = !this.resumptionHandle;
+    try {
+      await this.openSession(this.resumptionHandle);
+    } catch (err) {
+      this.fail(err, "Couldn't resume the voice session. Please try again.");
+      return;
+    }
+    // A stop() that landed mid-reconnect already tore us down.
+    if (this.stopped) {
+      await this.stop();
+      return;
+    }
+    // onopen flips the state back to "live"; restore the owner's mute choice.
+    this.mic?.setMuted(this.wasMuted);
+  }
+
   /**
    * End the call and release every resource. Idempotent — safe to call more than
    * once and safe to call mid-connect.
    */
   async stop(): Promise<void> {
     this.stopped = true;
+    this.paused = false;
     this.sessionGen += 1; // invalidate any in-flight session callbacks
 
     const session = this.session;

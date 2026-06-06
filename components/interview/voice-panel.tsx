@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeft, Mic, MicOff, PhoneOff } from "lucide-react";
+import { ArrowLeft, Mic, MicOff, Pause, PhoneOff, Play } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -145,6 +145,13 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
       });
     }, []);
 
+    const togglePause = React.useCallback(() => {
+      const session = sessionRef.current;
+      if (!session) return;
+      if (session.isPaused()) void session.resume();
+      else session.pause();
+    }, []);
+
     const end = React.useCallback(async () => {
       // stop() flushes any in-progress line via onTranscript → entriesRef, so the
       // ref holds the final transcript once the await resolves.
@@ -166,7 +173,9 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
     }, []);
 
     const idle = state === "closed" && entries.length === 0 && !partialTwin && !partialYou;
-    const canEnd = state === "live" || state === "connecting" || entries.length > 0;
+    const canEnd =
+      state === "live" || state === "connecting" || state === "paused" || entries.length > 0;
+    const paused = state === "paused";
 
     React.useEffect(() => {
       onCanEndChange?.(canEnd);
@@ -276,6 +285,7 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
                 "size-2 rounded-full",
                 activity && "bg-amber-500 animate-pulse",
                 !activity && state === "connecting" && "bg-amber-500 animate-pulse",
+                !activity && paused && "bg-amber-500",
                 !activity && state === "live" && !muted && "bg-emerald-500",
                 !activity && state === "live" && muted && "bg-muted-foreground",
                 !activity && state === "closed" && "bg-muted-foreground",
@@ -287,11 +297,13 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
                 ? activity
                 : state === "connecting"
                   ? "Connecting…"
-                  : state === "live"
-                    ? muted
-                      ? "Muted — tap the mic to resume"
-                      : `Listening — just talk to ${twinName}`
-                    : "Call ended"}
+                  : paused
+                    ? "Paused — resume when you’re ready"
+                    : state === "live"
+                      ? muted
+                        ? "Muted — tap the mic to resume"
+                        : `Listening — just talk to ${twinName}`
+                      : "Call ended"}
             </span>
           </div>
           {liveCost.totalUsd > 0 ? (
@@ -320,7 +332,7 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
           </div>
         </div>
 
-        {/* Controls — mute mic + End & review, side by side. */}
+        {/* Controls — mute, pause/resume, and End & review, side by side. */}
         <div className="flex shrink-0 items-center justify-center gap-3 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <Button
             type="button"
@@ -335,6 +347,21 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
               <MicOff className="size-5" aria-hidden />
             ) : (
               <Mic className="size-5" aria-hidden />
+            )}
+          </Button>
+          <Button
+            type="button"
+            variant={paused ? "default" : "outline"}
+            size="icon"
+            onClick={togglePause}
+            disabled={state !== "live" && !paused}
+            aria-label={paused ? "Resume interview" : "Pause interview"}
+            className="size-12 rounded-full"
+          >
+            {paused ? (
+              <Play className="size-5" aria-hidden />
+            ) : (
+              <Pause className="size-5" aria-hidden />
             )}
           </Button>
           <Button

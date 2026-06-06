@@ -56,7 +56,7 @@ export function VoiceOrb({
 }) {
   const live = state === "live";
   const errored = state === "error";
-  const dimmed = state === "connecting" || (muted && live);
+  const dimmed = state === "connecting" || state === "paused" || (muted && live);
 
   // Reactive amplitude in [0,1]. A motion value so the rAF loops drive the
   // animation without triggering React re-renders every frame.
