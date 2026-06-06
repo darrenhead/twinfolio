@@ -17,7 +17,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const messagesDir = join(root, "messages");
 
 // Keep in sync with lib/i18n/config.ts `locales` (minus the source, en).
-const TARGET_LOCALES = ["es", "zh", "hi", "pt", "fr", "de", "ja", "ko", "ru", "it"];
+const TARGET_LOCALES = [
+  "zh", "es", "hi", "ar", "bn", "fr", "de", "ja", "pt", "ru",
+  "tr", "it", "ko", "zh-Hant", "vi", "th", "id", "nl", "pl", "uk",
+];
 
 const fill = process.argv.includes("--fill");
 
@@ -68,16 +71,23 @@ for (const loc of TARGET_LOCALES) {
   const have = new Set(keyPaths(data));
   const missing = enKeys.filter((k) => !have.has(k));
   const extra = [...have].filter((k) => !enKeys.includes(k));
-  if (missing.length === 0 && extra.length === 0) {
+  // Values present but emptied in the locale while non-empty in en (an
+  // accidental drop — would truncate a sentence-fragment string).
+  const emptied = enKeys.filter((k) => {
+    const ev = getPath(en, k);
+    const lv = getPath(data, k);
+    return typeof ev === "string" && ev.trim() !== "" && typeof lv === "string" && lv.trim() === "";
+  });
+  if (missing.length === 0 && extra.length === 0 && emptied.length === 0) {
     console.log(`  ${loc}: ✓ parity (${have.size} keys)`);
     continue;
   }
-  console.log(`  ${loc}: missing ${missing.length}, extra ${extra.length}`);
-  if (missing.length) problems++;
-  if (fill && missing.length) {
-    for (const k of missing) setPath(data, k, getPath(en, k));
+  console.log(`  ${loc}: missing ${missing.length}, extra ${extra.length}, emptied ${emptied.length}`);
+  if (missing.length || emptied.length) problems++;
+  if (fill && (missing.length || emptied.length)) {
+    for (const k of [...missing, ...emptied]) setPath(data, k, getPath(en, k));
     writeFileSync(p, JSON.stringify(data, null, 2) + "\n");
-    console.log(`    ↳ backfilled ${missing.length} keys from en`);
+    console.log(`    ↳ backfilled ${missing.length + emptied.length} keys from en`);
   }
 }
 

@@ -20,7 +20,9 @@
     "trigger": "언어",
     "title": "언어 선택",
     "description": "인터페이스 언어를 설정하세요. 포트폴리오 콘텐츠는 작성된 그대로 유지됩니다.",
-    "current": "현재 언어"
+    "current": "현재 언어",
+    "searchPlaceholder": "언어 검색…",
+    "noResults": "검색과 일치하는 언어가 없습니다."
   },
   "chat": {
     "composer": {
@@ -112,7 +114,8 @@
       "lightMode": "라이트 모드"
     },
     "openSidebar": "사이드바 열기",
-    "closeSidebar": "사이드바 닫기"
+    "closeSidebar": "사이드바 닫기",
+    "getInTouch": "연락하기"
   },
   "adminNav": {
     "dashboard": "대시보드",
@@ -157,7 +160,7 @@
     "lockStudio": "스튜디오 잠그기",
     "incorrectPassword": "비밀번호가 올바르지 않습니다.",
     "serverUnreachable": "서버에 연결할 수 없습니다. 다시 시도하세요.",
-    "adminStudio": "관리자 스튜디오",
+    "adminStudio": "Admin Studio",
     "enterPasswordPrompt": "계속하려면 관리자 비밀번호를 입력하세요.",
     "noPasswordSet": "이 배포에는 관리자 비밀번호가 설정되어 있지 않습니다.",
     "passwordPlaceholder": "관리자 비밀번호",
@@ -177,7 +180,9 @@
     },
     "setupTokenPlaceholder": "길고 무작위한 문자열"
   },
-  "home": {},
+  "home": {
+    "defaultHeroSubtitle": "제 작업, 취향, 또는 지금 만들고 있는 것에 대해 물어보세요."
+  },
   "projects": {
     "heading": "프로젝트",
     "intro": "제가 만들고 출시한 것들입니다. 아무거나 열어 채팅으로 이야기해 보세요 — 문제, 접근 방식, 기술에 대해 물어보세요.",
@@ -1021,7 +1026,7 @@
     "toastThemeGenerated": "테마 생성됨",
     "toastAutoFixedToAA": "AA로 자동 수정됨.",
     "toastGenerateNetworkError": "네트워크 오류 — 생성할 수 없습니다.",
-    "toastSurprise": "놀라움 · {label}",
+    "toastSurprise": "서프라이즈 · {label}",
     "toastChooseImage": "이미지 파일을 선택하세요.",
     "toastImageTooLarge": "이미지가 너무 큽니다 (최대 8MB).",
     "toastImageReadFailed": "이미지를 읽을 수 없습니다 — 다른 것을 시도하세요.",
@@ -1375,7 +1380,7 @@
       "description": "설정 단계 사이를 이동하세요."
     },
     "themePicker": {
-      "surpriseToast": "깜짝 — {label}",
+      "surpriseToast": "서프라이즈 — {label}",
       "surpriseMe": "깜짝 추천",
       "fullControl": "색상, 글꼴, 모서리 둥글기, 그림자를 완전히 제어하고 싶으신가요? 설정 후 <studioLink>Theme Studio를 여세요</studioLink>."
     },
@@ -1457,7 +1462,7 @@
       "heading": "이것의 비용",
       "conversationTitle": "대화 (Gemini Live)",
       "noUsage": "이 세션에 대해 보고된 사용량이 없습니다.",
-      "tokens": "{count, number} 토큰",
+      "tokens": "{count, number}개 토큰",
       "textNote": "텍스트 인터뷰는 당신의 OpenRouter 채팅 모델로 실행되며 해당 모델의 토큰당 요율로 OpenRouter에서 청구됩니다(짧은 대화의 경우 보통 1센트의 일부).",
       "savingTitle": "기억에 저장",
       "noteActual": "저장된 메모 기준 실제 비용.",

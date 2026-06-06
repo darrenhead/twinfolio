@@ -139,7 +139,7 @@ function ModelList({
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("searchPlaceholder")}
           aria-label={t("searchLabel")}
-          className="h-10 w-full rounded-3xl bg-muted/60 pl-10 pr-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:bg-muted"
+          className="h-10 w-full rounded-3xl bg-muted/60 ps-10 pe-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:bg-muted"
         />
       </div>
 
@@ -164,7 +164,7 @@ function ModelList({
                     aria-selected={selected}
                     onClick={() => onPick(m.id)}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-2xl px-3 py-2 text-left transition-colors",
+                      "flex w-full items-center gap-3 rounded-2xl px-3 py-2 text-start transition-colors",
                       selected ? "bg-primary/10" : "hover:bg-muted/70",
                     )}
                   >
@@ -226,7 +226,7 @@ const TriggerButton = React.forwardRef<
       ref={ref}
       type="button"
       className={cn(
-        "flex h-11 w-full items-center gap-2.5 rounded-3xl bg-muted/50 px-3.5 text-left text-sm outline-none transition-colors hover:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/30 aria-expanded:bg-muted",
+        "flex h-11 w-full items-center gap-2.5 rounded-3xl bg-muted/50 px-3.5 text-start text-sm outline-none transition-colors hover:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/30 aria-expanded:bg-muted",
         className,
       )}
       {...props}

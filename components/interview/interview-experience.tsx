@@ -313,7 +313,7 @@ function ModeCard({
         onClick={onClick}
         disabled={disabled}
         className={cn(
-          "group border-border flex flex-1 flex-col gap-3 rounded-xl border p-5 text-left transition-all",
+          "group border-border flex flex-1 flex-col gap-3 rounded-xl border p-5 text-start transition-all",
           "focus-visible:ring-ring/40 outline-none focus-visible:ring-3",
           disabled
             ? "cursor-not-allowed opacity-60"

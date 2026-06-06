@@ -1,0 +1,1600 @@
+{
+  "common": {
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "open": "Mở",
+    "close": "Đóng",
+    "rename": "Đổi tên",
+    "add": "Thêm",
+    "back": "Quay lại",
+    "loading": "Đang tải…",
+    "saving": "Đang lưu…",
+    "saved": "Đã lưu",
+    "retry": "Thử lại",
+    "confirm": "Xác nhận",
+    "done": "Xong"
+  },
+  "languagePicker": {
+    "trigger": "Ngôn ngữ",
+    "title": "Chọn ngôn ngữ",
+    "description": "Đặt ngôn ngữ cho giao diện. Nội dung portfolio của bạn vẫn giữ nguyên như đã viết.",
+    "current": "Ngôn ngữ hiện tại",
+    "searchPlaceholder": "Tìm ngôn ngữ…",
+    "noResults": "Không có ngôn ngữ nào khớp với tìm kiếm của bạn."
+  },
+  "chat": {
+    "composer": {
+      "add": "Thêm",
+      "voiceInput": "Nhập bằng giọng nói",
+      "stopListening": "Dừng nghe",
+      "stopGenerating": "Dừng tạo",
+      "sendMessage": "Gửi tin nhắn",
+      "ask": "Hỏi",
+      "message": "Tin nhắn",
+      "placeholder": "Hỏi tôi bất cứ điều gì…"
+    },
+    "disclaimer": "Câu trả lời do AI tạo ra và có thể không chính xác — hãy kiểm chứng mọi điều quan trọng. Khi trò chuyện, bạn đồng ý với <terms>Điều khoản</terms> & <privacy>Quyền riêng tư</privacy>.",
+    "project": "Dự án",
+    "genericError": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "limit": {
+      "withReset": "{error} Đặt lại sau {reset}."
+    },
+    "resetTime": {
+      "lessThanAnHour": "dưới một giờ",
+      "oneHour": "1 giờ",
+      "hours": "{hours} giờ",
+      "oneDay": "1 ngày",
+      "days": "{days} ngày"
+    },
+    "copy": {
+      "copy": "Sao chép",
+      "copied": "Đã sao chép"
+    },
+    "citations": {
+      "viewSources": "Xem {count, plural, =0 {0 nguồn} other {# nguồn}}",
+      "sourceCount": "{count, plural, =0 {0 nguồn} other {# nguồn}}",
+      "sourceLabel": "Nguồn {n}: {name}",
+      "untitledShort": "không có tiêu đề",
+      "untitledSource": "Nguồn không có tiêu đề",
+      "panelDescription": "Các đoạn văn mà câu trả lời này dựa vào, kèm mức độ khớp của từng đoạn.",
+      "match": "khớp {percent}%"
+    },
+    "scrollToLatest": "Cuộn đến tin nhắn mới nhất",
+    "thinking": {
+      "readingNotes": "Đang đọc ghi chú của tôi…",
+      "searchingCorpus": "Đang tìm trong kho dữ liệu…",
+      "pullingContext": "Đang lấy ngữ cảnh liên quan…",
+      "composingAnswer": "Đang soạn câu trả lời…",
+      "thinking": "Đang suy nghĩ…"
+    },
+    "hero": {
+      "greeting": "Chào bạn, tôi là {name}."
+    },
+    "prompts": {
+      "problem": "Dự án này giải quyết vấn đề gì?",
+      "approach": "Bạn đã xây dựng nó như thế nào?",
+      "outcome": "Kết quả ra sao?",
+      "techStack": "Bộ công nghệ là gì?",
+      "learning": "Bạn đã học được điều gì?"
+    },
+    "allProjects": "Tất cả dự án",
+    "newChatIn": "Cuộc trò chuyện mới trong {name}…"
+  },
+  "nav": {
+    "projects": "Dự án",
+    "newChat": "Trò chuyện mới",
+    "searchChats": "Tìm cuộc trò chuyện",
+    "searchConversations": "Tìm cuộc trò chuyện",
+    "searchPlaceholder": "Tìm trong các cuộc trò chuyện của bạn…",
+    "searchEmptyNoChats": "Chưa có cuộc trò chuyện nào. Hãy bắt đầu trò chuyện và nó sẽ hiển thị ở đây.",
+    "searchEmptyNoMatches": "Không có kết quả khớp.",
+    "poweredBy": "Vận hành bởi <strong>{name}</strong>",
+    "poweredByAria": "Vận hành bởi {name} — mở dự án",
+    "legal": "Pháp lý",
+    "privacy": "Quyền riêng tư",
+    "terms": "Điều khoản",
+    "noConversations": "Chưa có cuộc trò chuyện nào.",
+    "recent": "Gần đây",
+    "conversationDeleted": "Đã xóa cuộc trò chuyện",
+    "conversationTitle": "Tiêu đề cuộc trò chuyện",
+    "chatActions": "Thao tác trò chuyện",
+    "rename": "Đổi tên",
+    "delete": "Xóa",
+    "toggleTheme": "Chuyển đổi giao diện",
+    "brandMark": {
+      "openSidebar": "Mở thanh bên",
+      "home": "Trang chủ",
+      "portfolio": "Portfolio"
+    },
+    "themeToggle": {
+      "toggleTheme": "Chuyển đổi giao diện",
+      "darkMode": "Chế độ tối",
+      "lightMode": "Chế độ sáng"
+    },
+    "openSidebar": "Mở thanh bên",
+    "closeSidebar": "Đóng thanh bên",
+    "getInTouch": "Liên hệ"
+  },
+  "adminNav": {
+    "dashboard": "Bảng điều khiển",
+    "identity": "Danh tính",
+    "knowledge": "Kiến thức",
+    "appearance": "Giao diện",
+    "settings": "Cài đặt",
+    "deploy": "Triển khai",
+    "onboarding": "Thiết lập ban đầu",
+    "branding": "Thương hiệu",
+    "theme": "Giao diện",
+    "models": "Mô hình",
+    "usage": "Mức sử dụng",
+    "newNote": "Ghi chú mới",
+    "breadcrumb": "Đường dẫn",
+    "new": "Mới",
+    "createProjectError": "Không thể tạo dự án — hãy thử tab Kiến thức.",
+    "startInterview": "Bắt đầu phỏng vấn",
+    "uploadFiles": "Tải tệp lên",
+    "importFromUrl": "Nhập từ URL",
+    "writeNote": "Viết ghi chú",
+    "addProject": "Thêm dự án",
+    "importWebPageHint": "Nhập một trang web thành ghi chú.",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "Quay lại",
+    "fetchAndSave": "Tải về & lưu",
+    "drawerDescription": "Thao tác nhanh để phát triển bản sao của bạn",
+    "savingTo": "Đang lưu vào",
+    "backToSite": "Quay lại trang web",
+    "adminDashboardAria": "Bảng điều khiển quản trị",
+    "studioBrand": "Studio",
+    "adminBrand": "Quản trị",
+    "openSidebar": "Mở thanh bên"
+  },
+  "adminChrome": {
+    "ownerMenu": "Menu chủ sở hữu",
+    "owner": "Chủ sở hữu",
+    "savingTo": "Đang lưu vào {storeLabel}",
+    "viewSite": "Xem trang web",
+    "lightMode": "Chế độ sáng",
+    "darkMode": "Chế độ tối",
+    "lockStudio": "Khóa Studio",
+    "incorrectPassword": "Mật khẩu không đúng.",
+    "serverUnreachable": "Không kết nối được với máy chủ. Hãy thử lại.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "Nhập mật khẩu quản trị của bạn để tiếp tục.",
+    "noPasswordSet": "Bản triển khai này chưa đặt mật khẩu quản trị.",
+    "passwordPlaceholder": "Mật khẩu quản trị",
+    "hidePassword": "Ẩn mật khẩu",
+    "showPassword": "Hiện mật khẩu",
+    "checking": "Đang kiểm tra…",
+    "unlockStudio": "Mở khóa Studio",
+    "setupSetPrefix": "Đặt",
+    "setupMiddle": "thành một chuỗi ngẫu nhiên dài trong môi trường máy chủ của bạn, sau đó tải lại và đăng nhập bằng nó. Một bí mật duy nhất đó",
+    "setupIs": "chính là",
+    "setupSuffix": "mật khẩu — không cần cơ sở dữ liệu.",
+    "backToSite": "← Quay lại trang web",
+    "usage": "Mức sử dụng",
+    "welcomeGate": {
+      "title": "Thiết lập ban đầu đang bị khóa",
+      "backToSite": "← Quay lại trang web"
+    },
+    "setupTokenPlaceholder": "một chuỗi ngẫu nhiên dài"
+  },
+  "home": {
+    "defaultHeroSubtitle": "Hãy hỏi tôi về công việc, gu thẩm mỹ, hoặc những gì tôi đang xây dựng."
+  },
+  "projects": {
+    "heading": "Dự án",
+    "intro": "Những thứ tôi đã xây dựng và ra mắt. Mở bất kỳ dự án nào để trò chuyện về nó — hỏi về vấn đề, cách tiếp cận, hay công nghệ.",
+    "sectionLabel": "Dự án",
+    "listLabel": "Danh sách dự án",
+    "tagsLabel": "Thẻ",
+    "chat": "Trò chuyện",
+    "chatAbout": "Trò chuyện về {name}",
+    "emptyState": {
+      "before": "Chưa có dự án nào. Thêm vài dự án trong",
+      "after": "hoặc qua /admin."
+    },
+    "navLabel": "Dự án",
+    "tabs": {
+      "chats": "Trò chuyện",
+      "sources": "Nguồn"
+    },
+    "noSources": "Chưa có nguồn nào.",
+    "noChats": "Chưa có cuộc trò chuyện nào — hãy hỏi điều gì đó ở trên để bắt đầu.",
+    "close": "Đóng",
+    "open": "Mở",
+    "liveSiteTitle": "{name} — trang web trực tiếp",
+    "embedBlocked": "Một số trang web chặn nhúng — nếu bản xem trước trống, hãy <link>mở trực tiếp</link>.",
+    "techStackLabel": "Bộ công nghệ",
+    "fileNotPreviewable": "<file></file> là cơ sở cho cuộc trò chuyện của dự án này nhưng không thể xem trước ở đây.",
+    "caseStudy": {
+      "problem": "Vấn đề",
+      "approach": "Cách tiếp cận",
+      "outcome": "Kết quả",
+      "learning": "Điều tôi học được"
+    },
+    "time": {
+      "justNow": "vừa xong",
+      "minutesAgo": "{count} phút trước",
+      "hoursAgo": "{count} giờ trước",
+      "daysAgo": "{count} ngày trước"
+    },
+    "statusLive": "Đang hoạt động",
+    "statusWip": "Đang thực hiện",
+    "statusArchived": "Đã lưu trữ",
+    "heroVisitSite": "Truy cập trang web",
+    "heroCode": "Mã nguồn",
+    "heroBuiltWith": "Xây dựng bằng"
+  },
+  "contact": {
+    "heading": "Liên hệ",
+    "description": "Cách nhanh nhất để liên hệ với {name} ở bên dưới. Hoặc cứ hỏi phần trò chuyện — nó biết rõ công việc và có thể hướng bạn đến đúng nơi.",
+    "nameFallback": "tôi",
+    "channels": {
+      "email": "Email",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "Chưa có kênh liên hệ nào được cấu hình. Thêm chúng trong",
+      "after": "ở twinfolio.json hoặc qua /admin."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "Cập nhật lần cuối: {updated}",
+    "privacy": {
+      "title": "Quyền riêng tư",
+      "intro": "Chính sách Quyền riêng tư này giải thích cách trang web này (“trang web”, “chúng tôi”) xử lý thông tin khi bạn dùng phần trò chuyện và duyệt nó. Đây là portfolio AI cá nhân của {owner}.",
+      "shortVersion": {
+        "heading": "Phiên bản ngắn gọn",
+        "body": "Trang web này được giữ tối giản một cách có chủ đích: nó <strong>không có cơ sở dữ liệu</strong>, không có hệ thống tài khoản, và không theo dõi bạn trên khắp web. Các cuộc trò chuyện của bạn nằm trong chính trình duyệt của bạn. Điều duy nhất rời khỏi thiết bị của bạn là văn bản bạn gửi đến phần trò chuyện, được xử lý bởi các nhà cung cấp AI bên thứ ba để tạo câu trả lời."
+      },
+      "onDevice": {
+        "heading": "Những gì được giữ trên thiết bị của bạn",
+        "conversations": "<strong>Cuộc trò chuyện.</strong> Lịch sử trò chuyện của bạn chỉ được lưu trong <strong>localStorage</strong> của trình duyệt. Nó không bao giờ được gửi đến hay lưu trên máy chủ của chúng tôi. Xóa dữ liệu trang web sẽ xóa nó.",
+        "preferences": "<strong>Tùy chọn.</strong> Giao diện sáng/tối và trạng thái thanh bên được lưu cục bộ dưới dạng cài đặt chức năng."
+      },
+      "onServer": {
+        "heading": "Những gì chúng tôi xử lý trên máy chủ",
+        "fairUse": "<strong>Giới hạn sử dụng hợp lý.</strong> Để giữ phần trò chuyện luôn sẵn sàng cho mọi người trong ngân sách của chủ sở hữu, chúng tôi đếm số yêu cầu theo hạn mức hằng ngày. Việc này dùng một định danh khách truy cập ngẫu nhiên (cookie <code>tw_v</code>) và các bộ đếm trong bộ nhớ tồn tại ngắn. Định danh này không liên kết với tên của bạn và không dùng cho quảng cáo hay theo dõi giữa các trang.",
+        "aiProviders": "<strong>Tin nhắn của bạn → nhà cung cấp AI.</strong> Khi bạn gửi tin nhắn, văn bản của nó được chuyển đến các dịch vụ AI bên thứ ba để tạo phản hồi: <openrouter>OpenRouter</openrouter> (định tuyến mô hình) và, để truy xuất từ tài liệu của chủ sở hữu, <gemini>Google Gemini</gemini>. Các nhà cung cấp này xử lý dữ liệu nhập của bạn theo điều khoản riêng của họ. Vui lòng không chia sẻ thông tin cá nhân nhạy cảm trong phần trò chuyện."
+      },
+      "dontDo": {
+        "heading": "Những gì chúng tôi không làm",
+        "noAccounts": "Không có tài khoản, mật khẩu hay hồ sơ cho khách truy cập.",
+        "noAdvertising": "Không quảng cáo, mạng quảng cáo hay theo dõi giữa các trang.",
+        "noSelling": "Không bán thông tin cá nhân."
+      },
+      "hosting": {
+        "heading": "Lưu trữ & nhật ký",
+        "body": "Trang web thường được lưu trữ trên một nền tảng serverless (ví dụ Vercel), nền tảng này có thể giữ các nhật ký yêu cầu tiêu chuẩn, tồn tại ngắn (như địa chỉ IP và user agent) vì mục đích bảo mật và độ tin cậy. Nếu bạn tự lưu trữ hoặc thêm phân tích, hãy cập nhật phần này cho phù hợp."
+      },
+      "choices": {
+        "heading": "Lựa chọn của bạn",
+        "clearData": "Xóa dữ liệu trang web trong trình duyệt để gỡ toàn bộ cuộc trò chuyện và tùy chọn được lưu cục bộ.",
+        "noPersonalDetails": "Dùng phần trò chuyện mà không cần nhập thông tin cá nhân — nó vẫn hoạt động tốt với các câu hỏi chung.",
+        "contactLabel": "Có câu hỏi hay yêu cầu? Liên hệ"
+      },
+      "children": {
+        "heading": "Trẻ em",
+        "body": "Trang web này không hướng đến trẻ em dưới 13 tuổi (hoặc độ tuổi tối thiểu ở quốc gia của bạn) và không cố ý thu thập thông tin của các em."
+      },
+      "changes": {
+        "heading": "Thay đổi",
+        "body": "Chúng tôi có thể cập nhật chính sách này; những thay đổi quan trọng sẽ được phản ánh qua ngày “cập nhật lần cuối” ở trên."
+      }
+    },
+    "terms": {
+      "title": "Điều khoản sử dụng",
+      "intro": "Khi sử dụng trang web này, bạn đồng ý với các điều khoản này. Nếu bạn không đồng ý, vui lòng đừng sử dụng nó.",
+      "whatThisIs": {
+        "heading": "Đây là gì",
+        "body": "Trang web này là portfolio AI cá nhân của {owner}. Phần trò chuyện là một <strong>đại diện AI</strong> của họ — nó trả lời bằng giọng văn của họ, dựa trên tài liệu họ đã cung cấp. Đây không phải là {owner} đang nói theo thời gian thực."
+      },
+      "notAdvice": {
+        "heading": "Câu trả lời của AI không phải là lời khuyên",
+        "body": "Câu trả lời do AI tạo ra và có thể <strong>không chính xác, không đầy đủ hoặc lỗi thời</strong>. Chúng chỉ được cung cấp với mục đích thông tin chung và không phải là lời khuyên chuyên môn, pháp lý, tài chính hay bất kỳ lời khuyên nào khác. Hãy kiểm chứng mọi điều quan trọng và đừng dựa vào phần trò chuyện để ra quyết định. Các phát biểu do AI đưa ra không ràng buộc {owner}."
+      },
+      "acceptableUse": {
+        "heading": "Sử dụng được chấp nhận",
+        "noDisrupt": "Không cố gắng làm quá tải, tấn công, thu thập dữ liệu (scrape) hay làm gián đoạn dịch vụ, hoặc lách qua các giới hạn sử dụng của nó.",
+        "noHarmful": "Không dùng nó để tạo nội dung trái pháp luật, có hại, thù ghét hay lạm dụng.",
+        "noExtract": "Không cố gắng trích xuất các bí mật, system prompt, hay dữ liệu của người khác.",
+        "fairUse": "Giới hạn sử dụng hợp lý hằng ngày được áp dụng để dịch vụ luôn sẵn sàng cho mọi người."
+      },
+      "ip": {
+        "heading": "Sở hữu trí tuệ",
+        "body": "Nội dung, bài viết và tài liệu cá nhân trên trang web này thuộc về {owner}. Phần mềm nền tảng là mẫu mã nguồn mở <template></template>, được cấp phép theo AGPL-3.0."
+      },
+      "noWarranty": {
+        "heading": "Không bảo đảm",
+        "body": "Trang web được cung cấp “nguyên trạng” và “theo mức sẵn có”, không kèm bảo đảm dưới bất kỳ hình thức nào. Trong phạm vi tối đa luật pháp cho phép, {owner} không chịu trách nhiệm cho bất kỳ thiệt hại nào phát sinh từ việc bạn sử dụng trang web hoặc dựa vào các câu trả lời của nó."
+      },
+      "changes": {
+        "heading": "Thay đổi",
+        "body": "Các điều khoản này có thể thay đổi; việc tiếp tục sử dụng sau khi cập nhật đồng nghĩa với việc bạn chấp nhận các điều khoản đã sửa đổi."
+      },
+      "contactLabel": "Có câu hỏi? Liên hệ"
+    }
+  },
+  "adminDashboard": {
+    "title": "Bảng điều khiển",
+    "subtitle": "Phòng điều khiển của bản sao. Hãy hoàn thành danh sách kiểm tra để đi từ bản demo đến lúc triển khai.",
+    "setupCompleteness": "Mức độ hoàn thành thiết lập",
+    "stepsDone": "Đã hoàn thành {completed}/{total} bước",
+    "done": "Xong",
+    "checks": {
+      "persona": {
+        "label": "Đã viết hồ sơ nhân vật",
+        "hint": "Thay tên/vai trò/tiểu sử demo bằng của bạn."
+      },
+      "brain": {
+        "label": "Đã kết nối bộ não trò chuyện (OPENROUTER_API_KEY)",
+        "hint": "Thêm khóa OpenRouter để phần trò chuyện thoát khỏi chế độ demo."
+      },
+      "rag": {
+        "label": "Đã cấu hình RAG (khóa Gemini + tên kho)",
+        "hintProvision": "Chạy npm run provision-store, rồi đặt GEMINI_FILE_SEARCH_STORE_NAME.",
+        "hintNoKey": "Thêm khóa Gemini, rồi tạo một kho File Search."
+      },
+      "project": {
+        "label": "Có ít nhất một dự án",
+        "hint": "Trưng bày công việc trong lưới portfolio của bạn."
+      },
+      "theme": {
+        "label": "Đã tùy chỉnh giao diện",
+        "hint": "Biến nó thành của bạn trong Theme Studio."
+      },
+      "content": {
+        "label": "Phần Kiến thức đã có nội dung",
+        "hint": "Bỏ tệp markdown/pdf/txt vào {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "Mở rộng trí nhớ cho bản sao",
+      "description": "Bản sao càng biết nhiều về bạn và công việc của bạn, nó càng phát ngôn tốt thay cho bạn. Hãy thêm ngữ cảnh bất cứ lúc nào — trao đổi qua một buổi phỏng vấn, hoặc bỏ vào ghi chú và tệp.",
+      "startInterview": "Bắt đầu phỏng vấn",
+      "addContext": "Thêm ngữ cảnh"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "Trình hướng dẫn lần đầu",
+        "body": "Một hướng dẫn từng bước có thể tiếp tục lại, qua mọi bước ở trên."
+      },
+      "identity": {
+        "title": "Chỉnh sửa danh tính của bạn",
+        "body": "Tên, vai trò, tiểu sử, định vị và các nguyên tắc bảo vệ."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "Màu sắc, bo góc, phông chữ và bóng đổ — xem trước trực tiếp."
+      },
+      "deploy": {
+        "title": "Triển khai",
+        "body": "Danh sách kiểm tra trước khi triển khai và các bước triển khai Vercel."
+      }
+    },
+    "adminLocked": "Quản trị đã khóa.",
+    "loadFailed": "Tải thất bại",
+    "loadFailedStatus": "Tải thất bại ({status})",
+    "saveFailed": "Lưu thất bại",
+    "saveFailedStatus": "Lưu thất bại ({status})",
+    "loadingConfig": "Đang tải cấu hình…",
+    "saveBar": {
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu ✓",
+      "retry": "Thử lại",
+      "save": "Lưu",
+      "savedNote": "Đã lưu — trang web của bạn đã phản ánh điều đó.",
+      "persistNote": "Các chỉnh sửa được lưu vào kho cấu hình của bạn."
+    }
+  },
+  "adminIdentity": {
+    "title": "Danh tính",
+    "description": "Bản sao của bạn là ai và nói chuyện ra sao — điều này định hình system prompt. (Các dự án của bạn nằm trong phần Kiến thức.)",
+    "persona": {
+      "title": "Hồ sơ nhân vật",
+      "description": "Tên, vai trò, ảnh và giọng văn.",
+      "nameLabel": "Tên",
+      "namePlaceholder": "Tên của bạn",
+      "roleLabel": "Vai trò",
+      "rolePlaceholder": "Kỹ sư sản phẩm",
+      "shortBioLabel": "Tiểu sử ngắn",
+      "shortBioHint": "Một hoặc hai câu. Hiển thị trên phần hero.",
+      "positioningLabel": "Định vị",
+      "positioningHint": "Các quy tắc về giọng văn được đưa vào system prompt.",
+      "greetingLabel": "Lời chào",
+      "greetingHint": "Tin nhắn đầu tiên hiển thị trong phần trò chuyện."
+    },
+    "guardrails": {
+      "title": "Nguyên tắc bảo vệ",
+      "description": "Các quy tắc cứng mà bản sao phải tuân theo. Mỗi quy tắc một dòng.",
+      "remove": "Xóa nguyên tắc",
+      "add": "Thêm nguyên tắc"
+    },
+    "site": {
+      "title": "Trang web",
+      "description": "Tên, mô tả và liên kết mạng xã hội.",
+      "nameLabel": "Tên trang web",
+      "taglineLabel": "Khẩu hiệu",
+      "descriptionLabel": "Mô tả",
+      "descriptionHint": "Dùng cho SEO và xem trước liên kết.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "Email"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "Danh mục không khả dụng",
+    "loadingCatalog": "Đang tải danh mục…",
+    "models": {
+      "title": "Mô hình",
+      "description": "Bộ não mà bản sao của bạn chạy trên đó. Chọn từ danh mục OpenRouter trực tiếp."
+    },
+    "defaultModel": {
+      "label": "Mô hình mặc định",
+      "placeholder": "Chọn mô hình mặc định…",
+      "freeHeadline": "Các mô hình miễn phí hoạt động rất tốt ở đây.",
+      "freeBody": "Các mô hình $0 của OpenRouter chạy trên cùng API trò chuyện (có giới hạn tốc độ). Việc truy xuất chạy trên Gemini File Search dù thế nào, nên một mô hình miễn phí không ảnh hưởng đến trí nhớ của bản sao."
+    },
+    "interviewModel": {
+      "label": "Mô hình phỏng vấn",
+      "placeholder": "Kế thừa mô hình mặc định",
+      "placeholderRaw": "provider/model-id (để trống = kế thừa mặc định)",
+      "helpBefore": "Bộ não cho phỏng vấn dạng văn bản. Chọn một mô hình có nhãn",
+      "toolsBadge": "tools",
+      "helpAfter": "để nó có thể đọc các liên kết bạn chia sẻ. Để trống sẽ kế thừa mặc định.",
+      "reset": "Đặt lại về Mặc định"
+    },
+    "fallbacks": {
+      "title": "Dự phòng & định tuyến",
+      "description": "Điều gì xảy ra khi mô hình mặc định của bạn bị giới hạn tốc độ hoặc không khả dụng.",
+      "allowLabel": "Cho phép dự phòng",
+      "allowDescription": "Cho phép các yêu cầu chuyển xuống chuỗi bên dưới khi mô hình mặc định không trả lời được.",
+      "freeBannerBefore": "Mặc định của bạn là một mô hình",
+      "freeBannerFreeWord": "miễn phí",
+      "freeBannerMid": ", nên các mô hình dự phòng bị giới hạn ở mô hình miễn phí — chúng tăng độ ổn định với",
+      "freeBannerNoRisk": "không rủi ro thanh toán",
+      "freeBannerAfter": ", dù công tắc ở trên có bật hay không. Mọi mô hình trả phí bên dưới đều bị bỏ qua.",
+      "paidBanner": "Các mô hình dự phòng có thể tốn tiền — nếu mặc định của bạn bị giới hạn tốc độ hoặc gặp sự cố, các yêu cầu sẽ chuyển xuống các mô hình bên dưới (trả phí, trừ khi nhà cung cấp đó được khóa OpenRouter BYOK của bạn bao trả).",
+      "offBanner": "Tắt (khuyến nghị): chỉ dùng mô hình mặc định của bạn; nếu nó không khả dụng, lượt trò chuyện sẽ thất bại một cách nhẹ nhàng thay vì tính phí một mô hình dự phòng trả phí.",
+      "listLabel": "Các mô hình dự phòng — thử theo thứ tự",
+      "suggested": "Gợi ý",
+      "emptyBefore": "Không có dự phòng — chỉ dùng riêng mô hình mặc định của bạn. Hãy thêm một mô hình, hoặc dùng",
+      "emptyAfter": ".",
+      "fallbackModelN": "Mô hình dự phòng {n}",
+      "pickPlaceholder": "Chọn một mô hình dự phòng…",
+      "removeFallbackN": "Xóa mô hình dự phòng {n}",
+      "addFallback": "Thêm dự phòng",
+      "maxNote": "OpenRouter định tuyến qua tối đa {max} mô hình — mặc định của bạn cộng với {fallbacks}."
+    },
+    "voice": {
+      "title": "Phỏng vấn bằng giọng nói",
+      "description": "Ngôn ngữ mặc định mà bản sao của bạn dùng khi phỏng vấn bạn bằng giọng nói. Bạn vẫn có thể đổi nó theo từng phiên ở màn hình bắt đầu.",
+      "languageLabel": "Ngôn ngữ mặc định",
+      "languageHelp": "Một số ngôn ngữ (ví dụ tiếng Nhật) còn được ghi vào prompt của người phỏng vấn — không chỉ trong bộ máy giọng nói — để cả cuộc trò chuyện giữ nguyên ngôn ngữ đó. Lưu bên dưới để áp dụng."
+    },
+    "tabs": {
+      "models": "Mô hình",
+      "usage": "Mức sử dụng",
+      "keysAndRetrieval": "Khóa & truy xuất"
+    },
+    "heading": "Cài đặt",
+    "subheading": "Bộ não mà bản sao của bạn chạy trên đó, giới hạn chi tiêu của bạn, cùng các khóa + bộ máy truy xuất phía sau nó.",
+    "sectionsNavLabel": "Các mục cài đặt",
+    "keys": {
+      "connectionsTitle": "Kết nối",
+      "connectionsDescription": "Các khóa API mà bản sao của bạn chạy trên đó.",
+      "retrievalTitle": "Truy xuất",
+      "retrievalDescription": "Cách bản sao của bạn gợi lại kiến thức khi trò chuyện.",
+      "indexed": "Đã lập chỉ mục",
+      "notIndexed": "Chưa lập chỉ mục",
+      "localVectorIndexTitle": "Chỉ mục vector cục bộ",
+      "localVectorIndexDetail": "{chunks} đoạn · {kb} KB · {source}{built}",
+      "builtSuffix": " · tạo ngày {date}",
+      "localVectorIndexEmpty": "Thêm tệp trong phần Kiến thức, rồi lập chỉ mục để tạo tệp vector.",
+      "missingOpenRouterKeyHint": "Thêm khóa OpenRouter (ở phần Kết nối bên trên) để tạo chỉ mục truy xuất.",
+      "imageCaptionNote": "Hình ảnh được lập chỉ mục theo chú thích do AI tạo ở đây — chỉ là gần đúng. Để có embedding hình ảnh thực sự, hãy chuyển backend bên trên sang File Search.",
+      "set": "Đã đặt",
+      "notProvisioned": "Chưa tạo",
+      "fileSearchStoreTitle": "Kho File Search",
+      "fileSearchStoreEmpty": "Lập chỉ mục bên dưới (hoặc chạy provision-store) để tạo + nạp dữ liệu cho kho.",
+      "missingGeminiKeyHint": "Thêm khóa Gemini (ở phần Kết nối bên trên) để tạo kho File Search.",
+      "retrievalOff": "Truy xuất đang tắt — bản sao chỉ trả lời từ hồ sơ nhân vật của nó.",
+      "howKeysStoredLabel": "Cách lưu các khóa",
+      "howKeysStoredTooltip": "Được lưu vào <code>.env.local</code> khi phát triển (biến môi trường máy chủ khi sản xuất). Ngắt kết nối sẽ thu hồi khóa. Khi không có khóa, bản sao vẫn chạy — một câu trả lời demo cộng với các câu trả lời chỉ dựa trên hồ sơ nhân vật.",
+      "openRouterKeyLabel": "Khóa API OpenRouter",
+      "geminiKeyLabel": "Khóa API Gemini",
+      "required": "Bắt buộc",
+      "optional": "Tùy chọn",
+      "powers": "vận hành",
+      "capabilities": {
+        "chat": "Trò chuyện",
+        "interview": "Phỏng vấn",
+        "memory": "Trí nhớ",
+        "fileSearch": "File Search",
+        "voiceInterview": "Phỏng vấn bằng giọng nói"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Hạn mức hằng ngày",
+      "dailyCapsDescription": "Đặt lại mỗi ngày. Hãy đặt rộng rãi, rồi siết lại nếu cần.",
+      "siteTokensPerDayLabel": "Token toàn trang / ngày",
+      "siteTokensPerDayHint": "Tổng token trên tất cả khách truy cập.",
+      "siteTurnsPerDayLabel": "Lượt trò chuyện toàn trang / ngày",
+      "siteTurnsPerDayHint": "Tổng số tin nhắn trò chuyện trên toàn trang.",
+      "perVisitorTurnsPerDayLabel": "Lượt trò chuyện mỗi khách / ngày",
+      "perVisitorTurnsPerDayHint": "Ngân sách tin nhắn theo mỗi IP.",
+      "perTurnEstimateTitle": "Ước tính mỗi lượt",
+      "perTurnEstimateDescription": "Dùng để tính trước ngân sách token trước khi một mô hình trả lời.",
+      "simpleTurnLabel": "Lượt đơn giản (token)",
+      "complexTurnLabel": "Lượt phức tạp (token)",
+      "limitMessageTitle": "Thông báo giới hạn",
+      "limitMessageDescription": "Hiển thị cho khách truy cập khi đạt một hạn mức.",
+      "spendTitle": "Chi tiêu (trực tiếp từ OpenRouter)",
+      "spendDescription": "Hóa đơn AI thực của bạn, lấy thẳng từ OpenRouter — nguồn sự thật về tiền bạc.",
+      "loadingSpend": "Đang tải chi tiêu…",
+      "spendLoadFailed": "Không tải được chi tiêu ngay lúc này.",
+      "spendToday": "Hôm nay",
+      "spendWeek": "Tuần này",
+      "spendMonth": "Tháng này",
+      "spendTotal": "Tổng",
+      "noSpendLimit": "<strong>Chưa đặt giới hạn chi tiêu — hóa đơn của bạn không có trần.</strong> Hãy đặt một giới hạn để chốt cứng nó →",
+      "spendOfLimit": "{used} trên giới hạn {limit}",
+      "spendRemaining": "Còn lại {remaining}",
+      "openRouterActivity": "Hoạt động OpenRouter",
+      "requestLogs": "Nhật ký yêu cầu",
+      "perModelBreakdownNote": "phân tích theo từng mô hình & nhật ký nằm trên OpenRouter.",
+      "connectKeyForSpend": "Kết nối khóa OpenRouter để xem chi tiêu thực.",
+      "inAppCounters": "Bộ đếm trong ứng dụng",
+      "limitsOff": "tắt giới hạn",
+      "siteWideToday": "Toàn trang hôm nay: {turns}/{turnsCap} lượt · {tokens}/{tokensCap} token",
+      "perInstanceNote": "Gần đúng trên các phiên bản khi sản xuất — được đếm theo mỗi phiên bản serverless, nên sự thật về tiền bạc chính xác ở trên là từ OpenRouter.",
+      "protectionTitle": "Bảo vệ",
+      "protectionDescription": "Công tắc tổng cho mọi hạn mức ở trên. Tắt nó sẽ gỡ bỏ các phanh hãm chi phí của bạn.",
+      "capHitNote": "Khi đạt một hạn mức, khách truy cập sẽ thấy thông báo giới hạn thân thiện của bạn thay vì một lệnh gọi mô hình thực. Không có gì bị tính phí vượt quá hạn mức.",
+      "enforceUsageLimits": "Áp dụng giới hạn sử dụng",
+      "protectionOnHint": "Bật — các hạn mức bảo vệ ngân sách AI của bạn.",
+      "protectionOffHint": "Tắt — không có hạn mức trong ứng dụng. Chỉ giới hạn tín dụng OpenRouter của bạn mới có thể chặn một hóa đơn vượt tầm kiểm soát.",
+      "turnOffProtectionConfirm": "Tắt bảo vệ mức sử dụng?",
+      "turnOffProtectionBody": "Mọi khách truy cập sẽ có thể trò chuyện <strong>không có hạn mức theo mỗi khách hay theo toàn trang</strong>. Một đợt tăng lưu lượng hoặc lạm dụng có thể đẩy hóa đơn OpenRouter của bạn lên cao — điều duy nhất còn lại để chặn nó là giới hạn tín dụng OpenRouter của bạn. Hãy chắc chắn bạn đã đặt một giới hạn.",
+      "yesDisableProtection": "Đồng ý, tắt bảo vệ",
+      "cancel": "Hủy",
+      "setCreditLimit": "Đặt giới hạn tín dụng →"
+    },
+    "retrievalModel": {
+      "loading": "Đang tải…",
+      "label": "Mô hình truy xuất trí nhớ · Gemini",
+      "separateModelLabel": "Vì sao đây là một mô hình Gemini riêng",
+      "separateModelTooltip": "File Search chỉ dành cho Gemini, nên phần này vẫn là Gemini dù phần trò chuyện của bạn chạy trên OpenRouter. Nó tìm các đoạn văn khớp; mô hình trò chuyện của bạn trả lời dựa trên chúng.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (mới nhất)",
+        "flash": "Gemini Flash (mới nhất)",
+        "pro": "Gemini Pro (mới nhất)"
+      },
+      "modelHints": {
+        "flashLite": "Khuyến nghị cho truy xuất — nhanh nhất + rẻ nhất (chúng ta chỉ cần các đoạn văn khớp, không cần một câu trả lời trau chuốt)",
+        "flash": "Chất lượng cao hơn, nhưng có thể chậm hơn khi tải nặng",
+        "pro": "Chất lượng cao nhất, chậm nhất"
+      },
+      "custom": "Tùy chỉnh…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Đang lưu",
+      "saved": "Đã lưu",
+      "save": "Lưu",
+      "latestAliasLabel": "Vì sao có các bí danh -latest",
+      "latestAliasTooltip": "Các bí danh <code>-latest</code> tự động bám theo mô hình hiện hành của Google, nên chúng sẽ không hỏng khi một id có ngày tháng (như <code>gemini-2.5-flash</code>) bị ngừng dùng."
+    },
+    "backend": {
+      "loading": "Đang tải…",
+      "label": "Backend truy xuất",
+      "labels": {
+        "local": "Vector cục bộ (nhanh)",
+        "filesearch": "Gemini File Search (được quản lý)",
+        "none": "Tắt (chỉ hồ sơ nhân vật)"
+      },
+      "hints": {
+        "local": "Dưới 1 giây · embedding trong content/.vectors.json · không cần cơ sở dữ liệu. Tốt nhất cho một kho dữ liệu cỡ portfolio.",
+        "filesearch": "Không cần hạ tầng · xử lý được PDF + kho dữ liệu lớn · chậm hơn (chạy một lần tạo sinh LLM mỗi lượt tra cứu).",
+        "none": "Không truy xuất — bản sao chỉ trả lời từ hồ sơ nhân vật của nó."
+      },
+      "saving": "Đang lưu",
+      "saved": "Đã lưu",
+      "save": "Lưu",
+      "saveThenReindex": "Lưu, rồi Lập chỉ mục lại bên dưới để backend mới có dữ liệu."
+    },
+    "showSources": {
+      "loading": "Đang tải…",
+      "label": "Hiện nguồn trong phần trò chuyện",
+      "description": "Cho phép khách truy cập thấy các nguồn được đánh số mà mỗi câu trả lời dựa vào (nhấp vào một số để mở các đoạn văn khớp). Tắt đi vì lý do riêng tư — bản sao của bạn vẫn dùng kho dữ liệu, chỉ là sẽ không tiết lộ nó lấy từ đâu."
+    }
+  },
+  "adminDeploy": {
+    "title": "Triển khai",
+    "subtitle": "Đưa bản sao của bạn ra với thế giới. Hiện đang lưu vào <strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "Kiểm tra trước",
+      "allPass": "Tất cả các mục bắt buộc đều đạt. Bạn có thể triển khai an toàn.",
+      "needAttention": "{count, plural, other {# mục bắt buộc cần được xử lý.}}",
+      "statusReady": "Sẵn sàng",
+      "statusActionNeeded": "Cần xử lý",
+      "tagRequired": "bắt buộc",
+      "tagOptional": "tùy chọn",
+      "openrouter": {
+        "on": "Phần trò chuyện sẽ dùng các mô hình trực tiếp.",
+        "off": "Nếu thiếu nó, phần trò chuyện chạy ở chế độ demo."
+      },
+      "gemini": {
+        "label": "Khóa API Gemini",
+        "on": "Truy xuất đã sẵn sàng.",
+        "off": "Nếu thiếu nó, phần trò chuyện chỉ trả lời từ hồ sơ nhân vật."
+      },
+      "store": {
+        "off": "Tạo một kho để bật trích dẫn nguồn."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (cổng quản trị)",
+        "on": "Studio đã triển khai được bảo vệ — mở khóa nó bằng cookie tw_admin khớp.",
+        "off": "Đặt ADMIN_TOKEN trước khi triển khai, nếu không /admin sẽ vẫn bị khóa khi sản xuất. (OWNER_EMAIL KHÔNG kiểm soát quyền quản trị — nó chỉ bỏ qua các hạn mức sử dụng.)"
+      },
+      "gitMode": {
+        "label": "Quản trị chế độ Git (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "Mỗi lần lưu sẽ commit vào kho của bạn.",
+        "onIncomplete": "CONFIG_STORE=github nhưng GITHUB_* chưa đầy đủ — các lần lưu sẽ quay về dùng tệp cục bộ.",
+        "off": "Tùy chọn: đặt CONFIG_STORE=github để sửa trang web đã triển khai mà không cần cơ sở dữ liệu."
+      }
+    },
+    "vercel": {
+      "cardTitle": "Triển khai lên Vercel",
+      "cardDescription": "Con đường nhanh nhất đến một URL trực tiếp.",
+      "step1": "Đẩy kho này lên GitHub.",
+      "step2": "Trong Vercel, <strong>Add New → Project</strong> và nhập kho (framework tự nhận diện là Next.js).",
+      "step3": "Thêm các biến môi trường bên dưới vào Project → Settings → Environment Variables.",
+      "step4": "Triển khai. Bản sao của bạn đã trực tuyến.",
+      "openButton": "Mở Vercel"
+    },
+    "env": {
+      "cardTitle": "Biến môi trường",
+      "cardDescription": "Dán vào Vercel và điền các bí mật.",
+      "copyButton": "Sao chép env"
+    },
+    "domain": {
+      "cardTitle": "Tên miền tùy chỉnh",
+      "cardDescription": "Biến nó thành của bạn.",
+      "body": "Trong Vercel → Project → Settings → Domains, thêm tên miền của bạn và làm theo hướng dẫn DNS. Sau đó cập nhật <code>NEXT_PUBLIC_SITE_URL</code> thành URL cuối cùng để metadata và xem trước liên kết phân giải đúng."
+    },
+    "copyButton": {
+      "copy": "Sao chép",
+      "copied": "Đã sao chép"
+    }
+  },
+  "adminKnowledge": {
+    "title": "Kiến thức",
+    "subtitle": "Mọi thứ bản sao của bạn dựa vào — các tài liệu và ghi chú làm cơ sở cho nó, cùng các dự án hiển thị trong portfolio của bạn.",
+    "explore": "Khám phá",
+    "add": "Thêm",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "sectionsNav": "Các mục Kiến thức",
+    "untitledProject": "Dự án chưa đặt tên",
+    "projectNamePlaceholder": "Tên dự án",
+    "filterPlaceholder": "Lọc…",
+    "readOnlyHere": " · chỉ đọc ở đây",
+    "itemCount": "{count, plural, =0 {Không có mục nào} other {# mục}}",
+    "noMatches": "Không có kết quả cho “{filter}”.",
+    "renameAria": "Đổi tên {name}",
+    "actionsForAria": "Thao tác cho {name}",
+    "deleteProjectAria": "Xóa dự án",
+    "backToProjects": "Quay lại Dự án",
+    "tabs": {
+      "documents": "Tài liệu",
+      "projects": "Dự án"
+    },
+    "documentsFootnote": {
+      "lead": "Các tệp tải lên và chỉnh sửa sẽ tự động lập chỉ mục lại. Đã thay đổi hàng loạt tệp bên ngoài Studio?",
+      "link": "Lập chỉ mục lại trong Cài đặt",
+      "tail": "để làm mới trí nhớ của bản sao."
+    },
+    "toast": {
+      "deleteFailed": "Không thể xóa tệp.",
+      "removed": "Đã gỡ {name}",
+      "networkError": "Lỗi mạng — không thể xóa."
+    },
+    "addMenu": {
+      "uploadFiles": "Tải tệp lên",
+      "importFromUrl": "Nhập từ URL",
+      "writeNote": "Viết ghi chú",
+      "add": "Thêm",
+      "cancel": "Hủy",
+      "fetchAndSave": "Tải về & lưu"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "Tải về & lưu"
+    },
+    "emptyState": {
+      "title": "Chưa có ký ức nào",
+      "writable": "Thêm một tài liệu, nhập một URL, hoặc phỏng vấn bản sao của bạn bằng giọng nói — mọi thứ ở đây làm cơ sở cho câu trả lời của nó.",
+      "readOnly": "Thêm tài liệu (.md / .txt / .pdf / .docx / hình ảnh …) vào content/ trong kho để cho bản sao của bạn có thứ làm cơ sở."
+    },
+    "table": {
+      "caption": "Tài liệu Kiến thức",
+      "name": "Tên",
+      "type": "Loại",
+      "size": "Kích thước",
+      "actions": "Thao tác"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "Chú thích AI",
+        "tip": "Có thể tìm kiếm qua chú thích AI của hình ảnh — chỉ là gần đúng. Để có embedding hình ảnh thực sự, hãy chuyển backend truy xuất sang File Search."
+      },
+      "notIndexed": {
+        "label": "Chưa lập chỉ mục",
+        "tip": "Định dạng này chỉ làm cơ sở khi dùng backend File Search."
+      }
+    },
+    "rowActions": {
+      "view": "Xem",
+      "actions": "Thao tác",
+      "open": "Mở",
+      "rename": "Đổi tên",
+      "autoManaged": "Tự động quản lý",
+      "delete": "Xóa"
+    },
+    "deleteDocument": {
+      "title": "Xóa tài liệu này?",
+      "description": "<name></name> sẽ bị gỡ khỏi kho dữ liệu của bạn và trí nhớ của bản sao sẽ được lập chỉ mục lại mà không có nó. Việc này không thể hoàn tác."
+    },
+    "deleteProject": {
+      "title": "Xóa dự án này?",
+      "description": "<name></name> sẽ bị gỡ khỏi portfolio của bạn. Mọi tệp và ghi chú của nó vẫn ở trong kho dữ liệu của bạn. Việc này không thể hoàn tác.",
+      "fallbackName": "Dự án này",
+      "confirmLabel": "Xóa dự án"
+    },
+    "projectsEmpty": "Chưa có dự án nào — dùng <add>Thêm</add> ở trên.",
+    "status": {
+      "live": "Đang hoạt động",
+      "wip": "Đang thực hiện",
+      "archived": "Đã lưu trữ"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "Đang hoạt động",
+      "wip": "Đang thực hiện",
+      "archived": "Đã lưu trữ"
+    },
+    "notFound": {
+      "title": "Không tìm thấy dự án",
+      "description": "Không có dự án nào khớp với <slug></slug>. Có thể nó đã được đổi tên hoặc gỡ bỏ."
+    },
+    "fields": {
+      "name": "Tên",
+      "slug": "Slug",
+      "slugHint": "An toàn cho URL, dạng kebab-case.",
+      "slugHintLocked": "Đã khóa — dự án này có nội dung đính kèm (README/tệp tải lên), nên URL của nó không thể thay đổi.",
+      "description": "Mô tả",
+      "tags": "Thẻ",
+      "tagsHint": "Phân tách bằng dấu phẩy.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "Năm",
+      "yearPlaceholder": "2025",
+      "status": "Trạng thái",
+      "statusHint": "Hiển thị dưới dạng huy hiệu trên thẻ.",
+      "icon": "Biểu tượng",
+      "iconHint": "Tùy chọn. Thay thế chip viết tắt.",
+      "liveUrl": "URL trực tiếp",
+      "liveUrlHint": "Ứng dụng đã triển khai (tùy chọn).",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "URL kho mã",
+      "repoUrlHint": "GitHub hoặc mã nguồn (tùy chọn).",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "Nghiên cứu tình huống (Tùy chọn)",
+      "description": "Thêm một câu chuyện sâu hơn cho trang chi tiết dự án.",
+      "problem": "Vấn đề",
+      "approach": "Cách tiếp cận",
+      "outcome": "Kết quả",
+      "learning": "Bài học",
+      "learningHint": "Bạn đã học được điều gì? (tùy chọn)"
+    },
+    "dropzone": {
+      "prompt": "Thả tệp <md></md> / <txt></txt> vào đây, hoặc",
+      "uploadFiles": "Tải tệp lên",
+      "savedAs": "Đã lưu thành <pattern></pattern> và lập chỉ mục cùng kho dữ liệu của bạn.",
+      "noFiles": "Chưa có tệp nào được tải lên cho dự án này."
+    },
+    "docEditor": {
+      "newNoteTitle": "Ghi chú mới",
+      "backToKnowledge": "Quay lại Kiến thức",
+      "deleteAria": "Xóa {name}",
+      "confirmDeleteAria": "Xác nhận xóa {name} — vĩnh viễn",
+      "delete": "Xóa",
+      "confirmDelete": "Xác nhận xóa",
+      "confirmDeleteStatus": "Nhấn xác nhận xóa lần nữa để gỡ bỏ vĩnh viễn tài liệu này.",
+      "fileNameLabel": "Tên tệp",
+      "fileNameHint": ".md, .mdx hoặc .txt — mặc định là .md nếu bạn bỏ phần mở rộng.",
+      "tabSource": "Mã nguồn",
+      "tabEdit": "Sửa",
+      "tabPreview": "Xem trước",
+      "textareaSourceAria": "Mã nguồn tài liệu",
+      "textareaContentAria": "Nội dung tài liệu (markdown)",
+      "textareaPlaceholder": "# Tiêu đề\n\nViết bằng markdown — sự kiện, câu chuyện, dự án, quan điểm…",
+      "nothingToPreview": "Chưa có gì để xem trước.",
+      "reindexAfterSaving": "Lập chỉ mục lại sau khi lưu",
+      "reindexNeedsKey": "Thêm khóa Gemini để lập chỉ mục lại",
+      "createNote": "Tạo ghi chú",
+      "save": "Lưu",
+      "binary": {
+        "imageTitle": "Đây là một hình ảnh",
+        "binaryTitle": "Đây là một tài liệu nhị phân",
+        "imageBody": "Hình ảnh được lập chỉ mục qua Gemini File Search (đa phương thức) nhưng không thể xem trước hay chỉnh sửa ở đây.",
+        "binaryBody": "Tệp này được lập chỉ mục qua Gemini File Search nhưng không thể xem trước hay chỉnh sửa dưới dạng văn bản ở đây.",
+        "replaceHint": "Xóa và tải lại để thay thế nó."
+      },
+      "toast": {
+        "nameRequired": "Hãy đặt tên cho ghi chú (ví dụ notes.md).",
+        "saveFailed": "Không thể lưu.",
+        "reindexFailed": "Đã lưu, nhưng lập chỉ mục lại thất bại — hãy thử lại từ Cài đặt.",
+        "created": "Đã tạo {name}",
+        "saved": "Đã lưu {name}",
+        "reindexedDescription": "Đã lập chỉ mục lại vào trí nhớ của bản sao.",
+        "reindexHintDescription": "Lập chỉ mục lại trong Cài đặt để cập nhật trí nhớ của bản sao.",
+        "saveNetworkError": "Lỗi mạng — không thể lưu.",
+        "deleteFailed": "Không thể xóa.",
+        "removed": "Đã gỡ {name}",
+        "deleteNetworkError": "Lỗi mạng — không thể xóa."
+      }
+    },
+    "reindex": {
+      "indexing": "Đang lập chỉ mục…",
+      "reindex": "Lập chỉ mục lại",
+      "indexNow": "Lập chỉ mục ngay",
+      "rebuildHint": "Xây dựng lại chỉ mục từ kho dữ liệu hiện tại của bạn.",
+      "firstTimeHint": "Xây dựng chỉ mục lần đầu tiên.",
+      "toast": {
+        "indexFailed": "Không thể lập chỉ mục.",
+        "reindexed": "Đã lập chỉ mục lại kho dữ liệu của bạn",
+        "freshIndex": "Đã xây dựng một chỉ mục mới",
+        "itemCount": "{count, plural, other {# mục.}}",
+        "networkError": "Lỗi mạng — không thể lập chỉ mục."
+      }
+    },
+    "graph": {
+      "canvasAria": "Đồ thị kiến thức: {nodeCount} nút được kết nối trên {docCount, plural, other {# tài liệu}}, dự án, chủ đề và thẻ. Dùng phím mũi tên để di chuyển, cộng và trừ để thu phóng.",
+      "zoomIn": "Phóng to",
+      "zoomOut": "Thu nhỏ",
+      "resetView": "Đặt lại khung nhìn",
+      "closeDetails": "Đóng chi tiết",
+      "detailsAria": "Chi tiết {kind}: {label}",
+      "openDocument": "Mở tài liệu",
+      "open": "Mở",
+      "linkedTo": "Liên kết với {list}.",
+      "standalone": "Chưa liên kết với chủ đề hay dự án nào khác — một nguồn độc lập.",
+      "kind": {
+        "self": {
+          "label": "Bạn",
+          "blurb": "Trung tâm của bản sao — mọi thứ đều kết nối trở lại đây."
+        },
+        "document": {
+          "label": "Tài liệu",
+          "blurb": "Một tệp nguồn mà bản sao của bạn truy xuất từ đó."
+        },
+        "topic": {
+          "label": "Chủ đề",
+          "blurb": "Một tiêu đề mục được chia sẻ giữa các tài liệu của bạn."
+        },
+        "project": {
+          "label": "Dự án",
+          "blurb": "Một thứ bạn đã xây dựng."
+        },
+        "tag": {
+          "label": "Thẻ",
+          "blurb": "Một chủ đề được chia sẻ giữa các dự án."
+        }
+      },
+      "legend": {
+        "self": "Bạn",
+        "documents": "Tài liệu",
+        "topics": "Chủ đề",
+        "projects": "Dự án",
+        "tags": "Thẻ"
+      },
+      "countLabel": {
+        "document": "{count, plural, other {# tài liệu}}",
+        "topic": "{count, plural, other {# chủ đề}}",
+        "project": "{count, plural, other {# dự án}}",
+        "tag": "{count, plural, other {# thẻ}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, other {Tài liệu}}",
+        "topic": "{count, plural, other {Chủ đề}}",
+        "project": "{count, plural, other {Dự án}}",
+        "tag": "{count, plural, other {Thẻ}}"
+      }
+    },
+    "map": {
+      "closeMap": "Đóng bản đồ",
+      "close": "Đóng",
+      "emptyTitle": "Bản đồ của bạn lớn dần khi bạn thêm ký ức",
+      "emptyBody": "Thêm một tài liệu hoặc phỏng vấn bản sao của bạn, và những kết nối chúng tôi biết được về bạn sẽ được vẽ ở đây."
+    },
+    "projectIcon": {
+      "uploadAria": "Tải lên một biểu tượng dự án",
+      "remove": "Gỡ bỏ",
+      "hint": "PNG/SVG vuông. Dự phòng về chữ viết tắt.",
+      "toast": {
+        "notImage": "Vui lòng chọn một tệp hình ảnh.",
+        "tooLarge": "Hình ảnh đó quá lớn (tối đa 8MB).",
+        "readFailed": "Không đọc được hình ảnh đó — hãy thử ảnh khác."
+      }
+    },
+    "interviewAbout": "Phỏng vấn về {name}",
+    "interviewAboutThis": "Phỏng vấn về dự án này"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "Điểm trợ năng {score} trên 100",
+    "a11yBadgeTitle": "Điểm WCAG AA {score}/100 (thấp nhất giữa sáng/tối)",
+    "add": "Thêm",
+    "appIconsNote": "Biểu tượng ứng dụng tự động dùng logo của bạn.",
+    "applyAndSave": "Áp dụng & Lưu",
+    "attachScreenshot": "Đính kèm ảnh chụp màn hình",
+    "autoFixToAA": "Tự động sửa về AA",
+    "borderRadius": "Bo góc viền",
+    "brandBasics": "Thông tin thương hiệu cơ bản",
+    "brandBasicsDescription": "Logo của bạn và huy hiệu ghi công ở chân trang. Tên & khẩu hiệu nằm trong phần Danh tính.",
+    "brandLoading": "Đang tải thương hiệu…",
+    "brandSaved": "Đã lưu ✓",
+    "colorsEditingPrefix": "Đang chỉnh bảng màu của chế độ",
+    "colorsEditingSuffix": ". Chuyển chế độ từ thanh trên cùng để chỉnh phía còn lại.",
+    "copied": "Đã sao chép",
+    "copyCss": "Sao chép CSS",
+    "describeTheVibe": "Mô tả phong cách",
+    "failingPairs": "Cặp không đạt · {count}",
+    "fontCustomCurrent": "hiện tại",
+    "fontCustomOption": "Tùy chỉnh — {family}",
+    "fontFallbackNote": "Các bộ phông dự phòng về một họ phông hệ thống, nên bản xem trước luôn hiển thị ngay cả khi một web font chưa được cài cục bộ.",
+    "fontFamily": "Họ phông chữ",
+    "fontMono": "Mono",
+    "fontMonoPlaceholder": "Chọn một phông monospace…",
+    "fontPickPlaceholder": "Chọn một phông…",
+    "fontSans": "Sans-serif",
+    "fontSansPlaceholder": "Chọn một phông sans-serif…",
+    "fontSerif": "Serif",
+    "fontSerifPlaceholder": "Chọn một phông serif…",
+    "footNote": "WCAG 2.1 · văn bản 4.5:1 (AA) / 7:1 (AAA), phần tử giao diện 3:1 (1.4.11). Viền trang trí chỉ mang tính tham khảo — chúng không tính vào điểm. Các giá trị trong suốt được hợp ảnh lên nền của chúng.",
+    "generate": "Tạo",
+    "generateSubtitle": "Mô tả một phong cách, thả vào một ảnh chụp màn hình, hoặc dán một URL.",
+    "generateTitle": "Tạo một giao diện",
+    "groupDecorative": "Trang trí",
+    "groupText": "Văn bản",
+    "groupUiElements": "Phần tử giao diện",
+    "keyGateAddOneIn": "Thêm một khóa trong",
+    "keyGatePrefix": "Tạo bằng AI cần một",
+    "keyGateSettingsLink": "Cài đặt → Khóa",
+    "keyGateSuffix": "— hoặc dùng Bất ngờ cho tôi, chọn một mẫu có sẵn, hoặc chỉnh trực tiếp các token.",
+    "letterSpacing": "Khoảng cách chữ",
+    "letterSpacingNotePrefix": "Khoảng cách chữ mặc định cho bề mặt xem trước. Ghi đè cho từng thành phần bằng các tiện ích",
+    "letterSpacingNoteSuffix": ".",
+    "levelLarge": "Lớn",
+    "levelSubtle": "Tinh tế",
+    "logoStyle": "Kiểu logo",
+    "logoStyleMonogram": "Chữ lồng (chữ viết tắt của tôi)",
+    "logoStylePhoto": "Dùng lại ảnh cá nhân của tôi",
+    "logoStyleUpload": "Tải lên một logo",
+    "logoStyleWordmark": "Tên trang web (chữ)",
+    "logoUpload": {
+      "errorNotImage": "Vui lòng chọn một tệp hình ảnh.",
+      "errorTooLarge": "Hình ảnh đó quá lớn (tối đa 8MB).",
+      "errorReadFailed": "Không đọc được hình ảnh đó — hãy thử ảnh khác.",
+      "uploadAriaLabel": "Tải lên một logo",
+      "description": "PNG hoặc SVG với nền trong suốt hoạt động tốt nhất. Khi được đặt, nó thay thế tên trang web của bạn ở phần đầu trang.",
+      "remove": "Gỡ bỏ logo"
+    },
+    "modeDark": "tối",
+    "modeDarkLabel": "Tối",
+    "modeLight": "sáng",
+    "modeLightLabel": "Sáng",
+    "modeSwitch": {
+      "switchToDark": "Chuyển sang chế độ tối",
+      "switchToLight": "Chuyển sang chế độ sáng",
+      "colorMode": "Chế độ màu",
+      "lightMode": "Chế độ sáng",
+      "darkMode": "Chế độ tối"
+    },
+    "openColorPicker": "Mở bộ chọn màu cho {token}",
+    "outOf100": "/100",
+    "pasteUrl": "Dán một URL",
+    "photoHint": "Dùng ảnh cá nhân của bạn từ phần Danh tính.",
+    "photoHintNoAvatar": "Dùng ảnh cá nhân của bạn từ phần Danh tính — hãy thêm một ảnh trong phần Danh tính trước.",
+    "poweredByLabel": "Hiện huy hiệu \"Vận hành bởi\"",
+    "presetCurrentTheme": "Giao diện hiện tại",
+    "presetCustom": "Tùy chỉnh",
+    "presetCustomAaFixed": "Tùy chỉnh (đã sửa AA)",
+    "presetFromScreenshot": "Từ ảnh chụp màn hình",
+    "presetFromUrl": "Từ {host}",
+    "presetFromVibe": "Phong cách: {vibe}",
+    "presets": "Mẫu có sẵn",
+    "previewCards": "Thẻ",
+    "previewDashboard": "Bảng điều khiển",
+    "previewPalette": "Bảng màu",
+    "previewSite": "Trang web",
+    "previewTypography": "Kiểu chữ",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "Không",
+    "radiusNote": "Một nguồn duy nhất — sm/md/lg/xl được suy ra khi xuất.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "Ngẫu nhiên hóa giao diện",
+    "randomizeTitle": "Ngẫu nhiên",
+    "removeImage": "Gỡ bỏ hình ảnh",
+    "removeUrl": "Gỡ bỏ URL",
+    "requirementAdvisory": "tham khảo",
+    "save": "Lưu",
+    "saveBrand": "Lưu thương hiệu",
+    "saving": "Đang lưu…",
+    "shadow": "Bóng đổ",
+    "shadowBold": "Nâng mạnh hơn, độ mờ ~2× mặc định.",
+    "shadowBrutal": "Lệch cứng, không làm mờ — cho phong cách brutalism / neobrutalism.",
+    "shadowDefault": "Mặc định shadcn — nâng nhẹ nhàng.",
+    "shadowNone": "Phẳng — không có bóng đổ ở đâu cả.",
+    "shadowSoft": "Chiều sâu mờ ảo tinh tế, tương phản thấp.",
+    "subtitleAllPairsAA": "Mọi cặp đều đạt AA.",
+    "subtitleFailingAA": "{count, plural, other {# cặp}} không đạt AA.",
+    "subtitleNoHardFailures": "Không có lỗi nghiêm trọng.",
+    "surpriseMe": "Bất ngờ cho tôi",
+    "tabA11y": "Trợ năng",
+    "tabBrand": "Thương hiệu",
+    "tabColors": "Màu sắc",
+    "tabControls": "Điều khiển",
+    "tabGenerate": "Tạo",
+    "tabOther": "Khác",
+    "tabPreview": "Xem trước",
+    "tabType": "Kiểu chữ",
+    "themeSuggestionsAriaLabel": "Gợi ý giao diện",
+    "themeToggle": {
+      "toggleDarkMode": "Chuyển đổi chế độ tối"
+    },
+    "toastAlreadyAA": "Đã đạt AA — không có gì để sửa.",
+    "toastAutoFixedToAA": "Đã tự động sửa về AA.",
+    "toastChooseImage": "Vui lòng chọn một tệp hình ảnh.",
+    "toastClipboardBlocked": "Bị chặn clipboard — không thể sao chép.",
+    "toastCopied": "Đã sao chép globals.css vào clipboard",
+    "toastFixedToAA": "Đã sửa {count, plural, other {# cặp}} về AA",
+    "toastFixedToAADescription": "Tông màu + độ bão hòa được giữ nguyên.",
+    "toastGenerateFailed": "Không thể tạo giao diện — hãy thử lại.",
+    "toastGenerateNetworkError": "Lỗi mạng — không thể tạo.",
+    "toastImageReadFailed": "Không đọc được hình ảnh đó — hãy thử ảnh khác.",
+    "toastImageTooLarge": "Hình ảnh đó quá lớn (tối đa 8MB).",
+    "toastRandomized": "Đã ngẫu nhiên hóa · {label}",
+    "toastSaveFailed": "Không thể lưu giao diện.",
+    "toastSaveNetworkError": "Lỗi mạng — không thể lưu.",
+    "toastSaved": "Đã lưu vào app/theme.css — tải lại để thấy nó trên toàn trang",
+    "toastSurprise": "Bất ngờ · {label}",
+    "toastThemeGenerated": "Đã tạo giao diện",
+    "tokenOnToken": "{fg} trên {bg}",
+    "trackingNormal": "Bình thường",
+    "trackingTight": "Hẹp",
+    "trackingTighter": "Hẹp hơn",
+    "trackingWide": "Rộng",
+    "trackingWider": "Rộng hơn",
+    "trackingWidest": "Rộng nhất",
+    "typeYourOwnVibePrefix": "Hoặc gõ phong cách của riêng bạn bên dưới. · nhấn",
+    "typeYourOwnVibeSuffix": "để xáo trộn",
+    "urlPlaceholder": "Dán một URL — ví dụ linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "Thiết lập lần đầu"
+    },
+    "nav": {
+      "back": "Quay lại",
+      "next": "Tiếp",
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu",
+      "finishAndSave": "Hoàn tất & lưu"
+    },
+    "preview": {
+      "show": "Xem trước trang web của bạn",
+      "hide": "Ẩn bản xem trước",
+      "liveLabel": "Xem trước trực tiếp",
+      "defaultName": "Tên của bạn",
+      "defaultRole": "Vai trò của bạn",
+      "defaultHeroSubtitle": "Hãy hỏi tôi về công việc, gu thẩm mỹ, hoặc những gì tôi đang xây dựng.",
+      "defaultCtaLabel": "Liên hệ",
+      "defaultComposerPlaceholder": "Hỏi tôi bất cứ điều gì…",
+      "portfolio": "Portfolio",
+      "newChat": "Trò chuyện mới",
+      "searchChats": "Tìm cuộc trò chuyện",
+      "projects": "Dự án",
+      "recent": "Gần đây",
+      "recentChatExample": "Gần đây bạn đã xây dựng gì?",
+      "heroGreeting": "Chào bạn, tôi là {firstName}."
+    },
+    "previewMode": {
+      "light": "Sáng",
+      "system": "Hệ thống",
+      "dark": "Tối",
+      "ariaLabel": "Xem trước ở chế độ {mode}"
+    },
+    "interview": {
+      "defaultName": "bản sao của bạn"
+    },
+    "save": {
+      "configFailed": "Lưu cấu hình thất bại ({status})",
+      "themeFailed": "Lưu giao diện thất bại ({status})",
+      "genericError": "Đã xảy ra lỗi khi lưu.",
+      "defaultHeroSubtitle": "Hãy hỏi tôi về công việc, gu thẩm mỹ, hoặc những gì tôi đang xây dựng.",
+      "defaultComposerPlaceholder": "Bạn muốn biết điều gì?"
+    },
+    "steps": {
+      "identity": {
+        "label": "Danh tính",
+        "title": "Bản sao của bạn là ai?",
+        "blurb": "Chỉ cần tên và vai trò của bạn — bản sao sẽ điền nốt phần còn lại."
+      },
+      "brand": {
+        "label": "Thương hiệu",
+        "title": "Biến nó thành của bạn",
+        "blurb": "Chọn một diện mạo — nó xem trước trên toàn trang. Các liên kết là tùy chọn."
+      },
+      "models": {
+        "label": "Mô hình",
+        "title": "Chọn bộ não",
+        "blurb": "Chọn mô hình mà bản sao của bạn dùng để trả lời."
+      },
+      "usage": {
+        "label": "Mức sử dụng",
+        "title": "Đặt các nguyên tắc bảo vệ của bạn",
+        "blurb": "Hạn mức hằng ngày để ngân sách AI của bạn luôn nằm trong tầm kiểm soát."
+      },
+      "corpus": {
+        "label": "Trí nhớ",
+        "title": "Trao cho nó câu chuyện của bạn",
+        "blurb": "Để bản sao phỏng vấn bạn — hoặc dán / tải lên vài thứ. Bạn có thể bỏ qua bước này."
+      },
+      "review": {
+        "label": "Xem lại",
+        "title": "Xem lại & ra mắt",
+        "blurb": "Xác nhận mọi thứ, rồi lưu và lên sóng."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "Tên của bạn",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "Vai trò hoặc nghề",
+        "placeholder": "Applied AI, UX Lead"
+      },
+      "derivedHint": "Đó là tất cả những gì chúng tôi cần — lời chào, dòng tiêu đề và nội dung hero của bản sao đều được điền từ đây. Tinh chỉnh bất cứ thứ gì bên dưới ngay bây giờ, hoặc tinh chỉnh sau trong phần quản trị, Theme Studio, hoặc bằng cách để bản sao <interview>phỏng vấn bạn</interview>.",
+      "voiceSection": {
+        "title": "Tinh chỉnh giọng văn & chi tiết",
+        "description": "Lời chào, dòng tiêu đề, tiểu sử và nguyên tắc bảo vệ — đều tùy chọn."
+      },
+      "shortBio": {
+        "label": "Tiểu sử ngắn",
+        "placeholder": "Một hai câu về bạn là ai và bạn xây dựng gì.",
+        "hint": "Một bản tóm tắt nền tảng. Câu chuyện đầy đủ của bạn nằm trong kho dữ liệu bạn đồng bộ sau này."
+      },
+      "headline": {
+        "label": "Dòng tiêu đề phần đầu trang",
+        "placeholder": "Applied AI, UX Lead tại Acme"
+      },
+      "subheadline": {
+        "label": "Dòng phụ phần đầu trang",
+        "placeholder": "Một khẩu hiệu ngắn (tùy chọn)"
+      },
+      "greeting": {
+        "label": "Lời chào trò chuyện",
+        "placeholder": "Chào — tôi là phiên bản AI của {name}. Hãy hỏi tôi về công việc, dự án, hoặc tiểu sử của tôi.",
+        "hint": "Tin nhắn đầu tiên mà khách truy cập thấy khi mở phần trò chuyện."
+      },
+      "positioning": {
+        "label": "Giọng văn & định vị",
+        "placeholder": "Trả lời ở ngôi thứ nhất, ấm áp và súc tích. Bám vào ngữ cảnh được truy xuất — không bao giờ bịa ra sự kiện.",
+        "hint": "Các quy tắc dạng văn bản tự do được đưa vào system prompt — tông giọng, cách diễn đạt, và cách xử lý những điều chưa biết."
+      },
+      "guardrails": {
+        "label": "Nguyên tắc bảo vệ",
+        "placeholder": "Chỉ nêu các sự kiện được CONTEXT truy xuất hỗ trợ.\nKhông bao giờ bịa ra nhà tuyển dụng, ngày tháng hay số liệu.\nNếu không chắc, hãy nói vậy và đề nghị kết nối.",
+        "hint": "Mỗi dòng một quy tắc cứng. Được thực thi nghiêm ngặt trong system prompt."
+      },
+      "linksSection": {
+        "title": "Nơi tìm thấy bạn",
+        "description": "Các liên kết hiển thị trên trang web của bạn — và là ngữ cảnh hữu ích cho bản sao của bạn. Tất cả đều tùy chọn."
+      },
+      "email": {
+        "label": "Email"
+      },
+      "derived": {
+        "whoNamed": "Bản sao AI của {first}",
+        "whoUnnamed": "một bản sao AI",
+        "greeting": "Chào — tôi là {who}. Hãy hỏi tôi về công việc, cách tôi suy nghĩ, hoặc những gì tôi đang xây dựng.",
+        "shortBio": "{role}. Hãy hỏi tôi về công việc, cách tôi suy nghĩ, và những gì tôi đang xây dựng.",
+        "positioningWithRole": "Trả lời ở ngôi thứ nhất, ấm áp và súc tích, như một {role} chu đáo và giàu kinh nghiệm. Bám vào ngữ cảnh được truy xuất — không bao giờ bịa ra sự kiện, chức danh, ngày tháng hay con số. Mở đầu bằng kết quả, rồi đến cách làm. Nếu bạn không biết, hãy nói vậy và đề nghị kết nối.",
+        "positioning": "Trả lời ở ngôi thứ nhất, ấm áp và súc tích. Bám vào ngữ cảnh được truy xuất — không bao giờ bịa ra sự kiện, chức danh, ngày tháng hay con số. Mở đầu bằng kết quả, rồi đến cách làm. Nếu bạn không biết, hãy nói vậy và đề nghị kết nối."
+      }
+    },
+    "brand": {
+      "themeLabel": "Giao diện",
+      "themeDescription": "Tung xúc xắc hoặc chọn một bảng màu khởi đầu — toàn trang (màu sắc, bo góc, bóng đổ, phông chữ) cập nhật ngay lập tức. Để nguyên không động vào để giữ giao diện hiện tại.",
+      "ctaSection": {
+        "title": "Lời kêu gọi hành động & chân trang",
+        "description": "Nút ở phần đầu trang của bạn và phần ghi công “vận hành bởi” — đều tùy chọn."
+      },
+      "ctaLabel": {
+        "label": "Nhãn nút phần đầu trang",
+        "placeholder": "Liên hệ"
+      },
+      "ctaHref": {
+        "label": "Liên kết nút phần đầu trang"
+      },
+      "poweredBy": {
+        "label": "Hiện “Vận hành bởi Twinfolio”",
+        "description": "Một dòng ghi công nhỏ ở chân trang. Tắt nó đi để có một trang web hoàn toàn nhãn trắng."
+      }
+    },
+    "models": {
+      "defaultLabel": "Mô hình mặc định",
+      "loadingCatalog": "Đang tải danh mục…",
+      "catalogFailed": "Không tải được danh mục trực tiếp — hãy nhập trực tiếp một model id của OpenRouter.",
+      "pickerPlaceholder": "Chọn mô hình mặc định…",
+      "freeNote": "<strong>Các mô hình miễn phí hoạt động rất tốt ở đây.</strong> Các mô hình $0 của OpenRouter chạy trên cùng API trò chuyện (có giới hạn tốc độ — khoảng 20/phút và 50/ngày, ~1.000/ngày khi bạn đã nạp $10 tín dụng). Trí nhớ của bản sao chạy trên Gemini File Search dù thế nào, nên một mô hình miễn phí không ảnh hưởng đến việc truy xuất."
+    },
+    "usage": {
+      "intro": "Bản sao của bạn chạy bằng <your>ngân sách AI của bạn</your>. Các hạn mức này ngăn một khách truy cập đơn lẻ — hoặc một ngày bận rộn — làm cạn kiệt nó.",
+      "enforce": {
+        "label": "Áp dụng giới hạn sử dụng",
+        "description": "Khi tắt, các hạn mức bên dưới bị bỏ qua và phần trò chuyện không bị đo đếm."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "Mỗi khách / ngày",
+          "hint": "Số lượt một khách truy cập có được mỗi ngày."
+        },
+        "siteTurns": {
+          "label": "Lượt trò chuyện toàn trang / ngày",
+          "hint": "Tổng số lượt trên tất cả khách truy cập."
+        },
+        "siteTokens": {
+          "label": "Token toàn trang / ngày",
+          "hint": "Tổng ngân sách token mỗi ngày."
+        }
+      },
+      "cost": {
+        "title": "Chi phí ước tính ở các hạn mức này",
+        "freeModel": "Mô hình miễn phí",
+        "perDay": "/ngày",
+        "perVisitorCaption": "Mỗi khách, ở mức hạn mức của họ",
+        "siteWideCaption": "Trần toàn trang",
+        "footnote": "Ước tính sơ bộ dùng <model></model> ở ~{tokens} token/lượt — chi phí thực tế thay đổi theo độ dài tin nhắn."
+      },
+      "limitMessage": {
+        "label": "Thông báo khi đạt giới hạn",
+        "placeholder": "Bản demo này chạy bằng ngân sách AI của riêng chủ sở hữu, và hôm nay đã dùng hết. Vui lòng quay lại vào ngày mai.",
+        "hint": "Hiển thị cho khách truy cập khi đạt bất kỳ hạn mức nào."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "Kết nối các khóa của bạn",
+        "description": "Cần cho phỏng vấn, trò chuyện và trí nhớ — được lưu vào môi trường của bạn, không bao giờ hiển thị lại.",
+        "intro": "Bản sao của bạn <talks>nói</talks> qua OpenRouter và <remembers>ghi nhớ</remembers> qua Gemini File Search — một kho được quản lý, không cần cơ sở dữ liệu.",
+        "openrouterLabel": "Khóa API OpenRouter",
+        "geminiLabel": "Khóa API Gemini"
+      },
+      "interview": {
+        "title": "Để bản sao phỏng vấn bạn",
+        "recommended": "Khuyến nghị",
+        "descriptionVoice": "Một cuộc trò chuyện bằng giọng nói thời gian thực (hoặc gõ thay thế) — nó hỏi về công việc của bạn và biến câu trả lời của bạn thành các mục dữ liệu phong phú, ngay tại đây trong vài phút.",
+        "descriptionText": "Nó hỏi về công việc của bạn và biến câu trả lời của bạn thành các mục dữ liệu phong phú — ngữ cảnh nhiều nhất bạn có thể trao cho nó, trong vài phút.",
+        "startButton": "Bắt đầu phỏng vấn",
+        "needKey": "Thêm khóa OpenRouter (văn bản) hoặc khóa Gemini (giọng nói) ở trên để bật nó.",
+        "textReady": "Phỏng vấn văn bản đã sẵn sàng. Thêm khóa Gemini ở trên để có giọng nói thời gian thực."
+      },
+      "manual": {
+        "title": "Hoặc tự thêm",
+        "description": "Vài dòng, hoặc một bản xuất résumé / LinkedIn.",
+        "storyLabel": "Câu chuyện của bạn",
+        "storyPlaceholder": "Một hai dòng — bạn là ai, bạn làm gì, và vài dự án bạn tự hào.",
+        "storeReady": "Đã lập chỉ mục — kho sẵn sàng",
+        "indexing": "Đang lập chỉ mục…",
+        "indexButton": "Lập chỉ mục những gì tôi đã thêm",
+        "indexHint": "Lập chỉ mục câu chuyện bạn đã dán + bất kỳ tệp nào đã tải lên.",
+        "indexNeedKey": "Thêm khóa Gemini ở trên để lập chỉ mục."
+      },
+      "toast": {
+        "indexFailed": "Không thể lập chỉ mục câu chuyện của bạn.",
+        "indexed": "Đã lập chỉ mục — bản sao của bạn có thể dựa vào nó ngay bây giờ",
+        "indexedCount": "{count, plural, other {# mục}} trong kho.",
+        "indexNetworkError": "Lỗi mạng — không thể lập chỉ mục."
+      },
+      "upload": {
+        "addFailed": "Không thể thêm những tệp đó.",
+        "added": "Đã thêm {count, plural, other {# tệp}} vào kho dữ liệu của bạn.",
+        "networkError": "Lỗi mạng — không thể tải lên.",
+        "uploading": "Đang tải lên…",
+        "dropzone": "Thả một résumé hoặc tài liệu — hoặc nhấp để duyệt",
+        "inCorpus": "{count} trong kho dữ liệu"
+      }
+    },
+    "review": {
+      "customTheme": "Giao diện tùy chỉnh",
+      "unchangedTheme": "Không đổi (giao diện hiện tại)",
+      "sections": {
+        "identity": "Danh tính",
+        "look": "Diện mạo",
+        "models": "Mô hình",
+        "memoryAndKeys": "Trí nhớ & khóa"
+      },
+      "rows": {
+        "name": "Tên",
+        "role": "Vai trò",
+        "theme": "Giao diện",
+        "poweredBy": "Ghi công vận hành bởi",
+        "default": "Mặc định",
+        "openrouterKey": "Khóa OpenRouter",
+        "geminiKey": "Khóa Gemini",
+        "fileSearchStore": "Kho File Search",
+        "contentSource": "Nguồn nội dung",
+        "indexableFiles": "Tệp có thể lập chỉ mục"
+      },
+      "values": {
+        "shown": "Hiển thị",
+        "hidden": "Ẩn",
+        "notProvisioned": "Chưa tạo",
+        "localFiles": "Tệp cục bộ",
+        "fileCount": "{count, plural, other {# tệp}}"
+      },
+      "status": {
+        "ready": "Sẵn sàng",
+        "missing": "Thiếu"
+      },
+      "reassurance": {
+        "withTheme": "Việc lưu sẽ ghi cấu hình của bạn và áp dụng giao diện đã chọn, rồi đưa bạn đến trang web trực tiếp của bạn. Không có gì được công bố cho đến khi bạn lưu, và bạn có thể chạy lại thiết lập này hoặc tinh chỉnh bất cứ thứ gì sau này từ khu vực quản trị.",
+        "noTheme": "Việc lưu sẽ ghi cấu hình của bạn và đưa bạn đến trang web trực tiếp của bạn. Không có gì được công bố cho đến khi bạn lưu, và bạn có thể chạy lại thiết lập này hoặc tinh chỉnh bất cứ thứ gì sau này từ khu vực quản trị."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Vui lòng chọn một tệp hình ảnh.",
+      "errorTooLarge": "Hình ảnh đó quá lớn (tối đa 8MB).",
+      "errorReadFailed": "Không đọc được hình ảnh đó — hãy thử ảnh khác.",
+      "uploadAriaLabel": "Tải lên một ảnh đại diện",
+      "label": "Ảnh đại diện",
+      "hint": "Kéo & thả hoặc nhấp để tải lên. Chúng tôi sẽ dùng chữ viết tắt của bạn cho đến lúc đó.",
+      "remove": "Gỡ bỏ"
+    },
+    "stepSwitcher": {
+      "stepCount": "Bước {current}/{total}",
+      "title": "Nhảy đến một bước",
+      "description": "Di chuyển giữa các bước thiết lập."
+    },
+    "themePicker": {
+      "surpriseToast": "Bất ngờ — {label}",
+      "surpriseMe": "Bất ngờ cho tôi",
+      "fullControl": "Muốn toàn quyền kiểm soát màu sắc, phông chữ, bo góc và bóng đổ? <studioLink>Mở Theme Studio</studioLink> sau khi thiết lập."
+    },
+    "keyField": {
+      "connected": "Đã kết nối",
+      "disconnect": "Ngắt kết nối",
+      "removing": "Đang gỡ…",
+      "replace": "Thay thế",
+      "replacePlaceholder": "Dán khóa thay thế",
+      "showKey": "Hiện khóa",
+      "hideKey": "Ẩn khóa",
+      "cancel": "Hủy",
+      "test": "Kiểm tra",
+      "testing": "Đang kiểm tra",
+      "save": "Lưu",
+      "saving": "Đang lưu",
+      "valid": "Hợp lệ",
+      "keySaved": "Một khóa đã được lưu.",
+      "saved": "Đã lưu {label}.",
+      "removed": "Đã gỡ {label}.",
+      "validationFailed": "Xác thực thất bại.",
+      "validatorUnreachable": "Không kết nối được với bộ xác thực. Hãy thử lại.",
+      "saveFailed": "Lưu thất bại.",
+      "removeFailed": "Không thể gỡ khóa.",
+      "serverUnreachable": "Không kết nối được với máy chủ. Hãy thử lại."
+    }
+  },
+  "interview": {
+    "title": "Phỏng vấn",
+    "endAndReview": "Kết thúc & xem lại",
+    "backToSetup": "Quay lại thiết lập",
+    "closeInterview": "Đóng phỏng vấn",
+    "back": "Quay lại",
+    "projectLabel": "Dự án · {name}",
+    "voiceOffReason": "Giọng nói đang bị tắt trong cài đặt.",
+    "voiceNoGeminiReason": "Thêm khóa Gemini để bật giọng nói.",
+    "chooser": {
+      "title": "Kể câu chuyện của bạn cho bản sao",
+      "titleProject": "Kể cho bản sao về {name}",
+      "description": "Bản sao của bạn trả lời thay bạn, nên việc biết câu chuyện của bạn rất hữu ích. Hãy đi qua vài câu hỏi và câu trả lời của bạn trở thành ghi chú nó có thể gợi lại khi khách trò chuyện. Nói ra thành lời, hoặc gõ theo nhịp độ của bạn.",
+      "descriptionProject": "Vài câu hỏi nhanh về {name} — vấn đề, cách bạn xây dựng nó, và nó diễn ra ra sao. Câu trả lời của bạn trở thành ghi chú mà bản sao có thể dựa vào khi khách hỏi về nó. Nói ra, hoặc gõ — tùy cách nào dễ hơn.",
+      "voiceTitle": "Giọng nói",
+      "voiceBadge": "Tự nhiên nhất",
+      "voiceDescription": "Một cuộc trò chuyện nói thời gian thực với Gemini Live. Cứ nói — nó hỏi và lắng nghe.",
+      "textTitle": "Văn bản",
+      "textDescription": "Gõ câu trả lời theo nhịp độ của bạn. Hoạt động ở mọi nơi — không cần micro.",
+      "textNoOpenRouterReason": "Kết nối OpenRouter để có một cuộc phỏng vấn thực sự"
+    },
+    "voice": {
+      "splashTitle": "Trao đổi với {name}",
+      "splashDescription": "Trả lời thành tiếng và lời của bạn trở thành trí nhớ của bản sao — chỉ cần micro của bạn, và chỉ bản ghi lời được giữ lại.",
+      "start": "Bắt đầu phỏng vấn bằng giọng nói",
+      "preferToType": "Muốn gõ thay thế?",
+      "errorTitle": "Phiên giọng nói đã dừng",
+      "errorFallback": "Có gì đó đã làm gián đoạn cuộc gọi.",
+      "tryAgain": "Thử lại",
+      "reviewCaptured": "Xem lại những gì chúng tôi đã ghi nhận",
+      "statusConnecting": "Đang kết nối…",
+      "statusPaused": "Đã tạm dừng — tiếp tục khi bạn sẵn sàng",
+      "statusMuted": "Đã tắt tiếng — chạm vào micro để tiếp tục",
+      "statusListening": "Đang lắng nghe — cứ nói với {name}",
+      "statusEnded": "Cuộc gọi đã kết thúc",
+      "costSoFar": "~{amount} đến giờ",
+      "transcriptLabel": "Bản ghi phỏng vấn",
+      "mute": "Tắt tiếng micro",
+      "unmute": "Bật tiếng micro",
+      "pause": "Tạm dừng phỏng vấn",
+      "resume": "Tiếp tục phỏng vấn"
+    },
+    "text": {
+      "placeholder": "Gõ câu trả lời của bạn…"
+    },
+    "review": {
+      "heading": "Phỏng vấn hoàn tất",
+      "captured": "Đã ghi nhận {count} dòng qua cuộc trò chuyện.",
+      "nothingCaptured": "Lần này không có câu trả lời nào được ghi nhận."
+    },
+    "cost": {
+      "heading": "Chi phí của việc này",
+      "conversationTitle": "Cuộc trò chuyện (Gemini Live)",
+      "noUsage": "Không có mức sử dụng nào được báo cáo cho phiên này.",
+      "tokens": "{count, number} token",
+      "textNote": "Phỏng vấn văn bản chạy trên mô hình trò chuyện OpenRouter của bạn và được OpenRouter tính phí theo mức giá mỗi token của mô hình đó (thường chỉ một phần nhỏ của một xu cho một cuộc trò chuyện ngắn).",
+      "savingTitle": "Đang lưu vào trí nhớ",
+      "noteActual": "Chi phí thực tế, từ các ghi chú đã lưu của bạn.",
+      "noteNotIndexed": "Đã lưu, chưa thêm vào trí nhớ — không tính phí.",
+      "noteEstimated": "Ước tính từ cuộc trò chuyện — thường ít hơn một chút khi đã lưu.",
+      "addNotesLabel": "Thêm ghi chú của bạn vào trí nhớ",
+      "tokensOneTime": "{count, number} token · một lần",
+      "storageLabel": "Lưu trữ + mọi câu hỏi trong tương lai",
+      "disclaimer": "Chỉ là ước tính · mức giá kiểm chứng lần cuối {date} · token âm thanh được tính phí cao hơn văn bản.",
+      "free": "miễn phí"
+    },
+    "result": {
+      "indexedTitle": "Đã thêm vào trí nhớ của bản sao",
+      "savedTitle": "Đã lưu",
+      "indexedNote": "Bản sao của bạn sẽ dựa vào điều này trong các cuộc trò chuyện sau.",
+      "downloadDistilled": "Tải về phần ghi chú đã chắt lọc"
+    },
+    "download": {
+      "transcriptHeading": "Bản ghi phỏng vấn",
+      "youLabel": "Bạn"
+    },
+    "save": {
+      "addThisTo": "Thêm điều này vào",
+      "projectPrefix": "Dự án ·",
+      "lockedToProject": "Buổi phỏng vấn này về {name}, nên nó được lưu vào dự án đó.",
+      "optionProfile": "Hồ sơ của tôi — thông tin chung về tôi",
+      "optionProject": "Dự án · {name}",
+      "optionNew": "+ Dự án mới…",
+      "newNamePlaceholder": "Tên dự án (ví dụ Twinfolio)",
+      "suggestedHint": "Gợi ý cho bạn — đổi nó nếu việc này về thứ khác.",
+      "findingHint": "Đang tìm nơi tốt nhất cho điều này…"
+    },
+    "profile": {
+      "heading": "Cập nhật hồ sơ của bạn?",
+      "description": "Buổi phỏng vấn này gợi ý những thay đổi danh tính sau. Để bật để áp dụng khi bạn lưu.",
+      "applyAria": "Áp dụng cập nhật {label}"
+    },
+    "actions": {
+      "startAnother": "Bắt đầu một buổi khác",
+      "downloadTranscript": "Tải về bản ghi",
+      "done": "Xong",
+      "saving": "Đang lưu…",
+      "saveToMemory": "Lưu vào trí nhớ",
+      "discard": "Bỏ đi",
+      "close": "Đóng"
+    },
+    "toast": {
+      "saveError": "Không thể lưu vào trí nhớ của bản sao.",
+      "saved": "Đã lưu vào trí nhớ của bản sao.",
+      "savedNoGemini": "Đã lưu — thêm khóa Gemini để bản sao của bạn có thể dùng nó.",
+      "networkError": "Lỗi mạng — không thể lưu."
+    },
+    "noGeminiNote": "Việc lưu biến cuộc trò chuyện này thành ghi chú cho bản sao của bạn. Thêm khóa Gemini để nó cũng có thể gợi lại chúng khi trò chuyện.",
+    "languageSelect": {
+      "label": "Ngôn ngữ phỏng vấn",
+      "placeholder": "English"
+    },
+    "disabled": {
+      "heading": "Phỏng vấn đang bị tắt",
+      "description": "Bật nó trong cấu hình của bạn (<code>interview.enabled</code>) để cho bản sao phỏng vấn bạn.",
+      "backToSite": "Quay lại trang web"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "Mức sử dụng",
+      "intro": "Phần trò chuyện này chạy bằng ngân sách AI của riêng chủ sở hữu. Để giữ nó miễn phí và nhanh cho mọi người, có những giới hạn hằng ngày nhẹ nhàng — đây là cách chúng hoạt động và những gì bạn đã dùng trên thiết bị này."
+    },
+    "midnight": "nửa đêm",
+    "usedOfCap": "{used}/{cap}",
+    "tabs": {
+      "personal": "Cá nhân",
+      "siteWide": "Toàn trang"
+    },
+    "badge": {
+      "reached": "Đã đạt hạn mức",
+      "approaching": "Sắp đạt hạn mức"
+    },
+    "personal": {
+      "activityTitle": "Hoạt động của bạn",
+      "activityScopeVisitor": "· khách này",
+      "activityScopeDevice": "· thiết bị này",
+      "activityInfoLive": "Số đếm thực phía máy chủ của bạn hôm nay, theo cách route trò chuyện áp dụng. Quay về số đếm cục bộ của trình duyệt này nếu số đếm trực tiếp không khả dụng.",
+      "activityInfoLocal": "Được đếm từ các cuộc trò chuyện lưu trong trình duyệt này. Các thiết bị khác và cửa sổ ẩn danh có số đếm riêng.",
+      "messagesTodayLabel": "Tin nhắn hôm nay",
+      "resetsAtLocal": "Đặt lại lúc {time}, theo giờ địa phương của bạn.",
+      "resetsAtMidnightLocal": "Đặt lại vào nửa đêm, theo giờ địa phương của bạn.",
+      "limitsOff": "Các giới hạn hiện đang tắt cho trang web này.",
+      "notMetered": "<strong>Bạn không bị đo đếm.</strong> Các yêu cầu của chủ sở hữu và IP tin cậy không tính vào ngân sách — và trong quá trình phát triển cục bộ thì mọi người đều được coi là chủ sở hữu, nên con số này giữ ở mức không. Triển khai với <code>ADMIN_TOKEN</code> đã đặt và khách truy cập thực sẽ được tính ở đây.",
+      "conversations": "Cuộc trò chuyện",
+      "totalMessages": "Tổng số tin nhắn",
+      "localStorageNote": "Các cuộc trò chuyện chỉ được lưu trong trình duyệt này (localStorage) — không có gì được gửi đến máy chủ để theo dõi bạn, và việc xóa dữ liệu trang web sẽ đặt lại các con số này."
+    },
+    "callout": {
+      "reachedTitle": "Đã đạt hạn mức toàn trang",
+      "consumedTitle": "Đã dùng {pct}% ngân sách toàn trang hôm nay",
+      "body": "Các trần chống lạm dụng được chia sẻ cho mọi khách truy cập. Khi bất kỳ hạn mức hằng ngày nào bị chạm, phần trò chuyện sẽ ngoại tuyến với <everyone>tất cả mọi người</everyone> cho đến khi cửa sổ 24h trượt qua nó{resetSuffix} — hạn ngạch cá nhân của bạn không thay được hạn mức toàn trang.",
+      "resetSuffix": " (đặt lại lúc {time})"
+    },
+    "site": {
+      "title": "Toàn trang hôm nay",
+      "titleInfo": "Được chia sẻ cho mọi khách truy cập trên một cửa sổ 24h trượt, so với ngân sách hằng ngày của chủ sở hữu. Được áp dụng phía máy chủ trong route trò chuyện.",
+      "messagesLabel": "Tin nhắn",
+      "messagesTooltip": "Tổng số tin nhắn trò chuyện toàn trang hôm nay, so với hạn mức.",
+      "messagesPerDayLabel": "Tin nhắn / ngày",
+      "messagesPerDayTooltip": "Tổng số tin nhắn trò chuyện toàn trang, so với hạn mức.",
+      "tokensLabel": "Token",
+      "tokensTooltip": "Trần chi phí thực — số token đã dùng trên tất cả khách truy cập hôm nay, so với ngân sách hằng ngày của chủ sở hữu.",
+      "tokensPerDayLabel": "Token / ngày",
+      "tokensPerDayTooltip": "Trần chi phí thực — ngân sách token hằng ngày của chủ sở hữu trên tất cả khách truy cập.",
+      "resetsAt": "Đặt lại lúc {time}.",
+      "notMeteredNote": "Ngay lúc này các yêu cầu của riêng bạn không bị đo đếm (chủ sở hữu / phát triển cục bộ), nên những con số này có thể hiển thị không cho đến khi có khách truy cập thực. ",
+      "perInstanceNote": "Khi sản xuất, các số đếm này được theo dõi theo mỗi phiên bản máy chủ, nên tổng thực sự trên tất cả các phiên bản có thể cao hơn — chủ sở hữu thấy chi tiêu chính xác trên bảng điều khiển của họ. ",
+      "noHistoryNote": "Lịch sử cuốn chiếu 30 ngày sẽ cần một kho lưu trữ bền vững, vốn không được bật trên bản triển khai này — nên chúng tôi hiển thị tổng trực tiếp thay vì một biểu đồ.",
+      "limitingDisabled": "Giới hạn mức sử dụng hiện đang bị tắt cho trang web này.",
+      "budgetNote": "Phần trò chuyện này chạy bằng ngân sách AI của riêng chủ sở hữu. Các hạn mức ở trên giữ cho nó miễn phí và nhanh với mọi người — khi một hạn mức bị chạm, phần trò chuyện tạm dừng với tất cả mọi người cho đến khi cửa sổ đặt lại, và khách truy cập thấy: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {used}/{cap}",
+      "ofCap": "trên {cap}",
+      "messagesLeft": "Còn lại <value>{count}</value> {count, plural, other {tin nhắn}} hôm nay",
+      "noCap": "Chưa đặt hạn mức hằng ngày"
+    }
+  },
+  "models": {
+    "free": "Miễn phí",
+    "searchPlaceholder": "Tìm mô hình…",
+    "searchLabel": "Tìm mô hình",
+    "noMatches": "Không có mô hình nào khớp với “{query}”.",
+    "supportsTools": "Hỗ trợ tools",
+    "drawerTitle": "Chọn một mô hình",
+    "drawerDescription": "Tìm và chọn một mô hình AI.",
+    "triggerPlaceholder": "Chọn một mô hình…"
+  }
+}

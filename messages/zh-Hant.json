@@ -1,0 +1,1600 @@
+{
+  "common": {
+    "save": "儲存",
+    "cancel": "取消",
+    "delete": "刪除",
+    "edit": "編輯",
+    "open": "開啟",
+    "close": "關閉",
+    "rename": "重新命名",
+    "add": "新增",
+    "back": "返回",
+    "loading": "載入中…",
+    "saving": "儲存中…",
+    "saved": "已儲存",
+    "retry": "再試一次",
+    "confirm": "確認",
+    "done": "完成"
+  },
+  "languagePicker": {
+    "trigger": "語言",
+    "title": "選擇語言",
+    "description": "設定介面語言。你的作品集內容會維持原本撰寫的樣子。",
+    "current": "目前語言",
+    "searchPlaceholder": "搜尋語言…",
+    "noResults": "沒有符合搜尋的語言。"
+  },
+  "chat": {
+    "composer": {
+      "add": "新增",
+      "voiceInput": "語音輸入",
+      "stopListening": "停止聆聽",
+      "stopGenerating": "停止生成",
+      "sendMessage": "傳送訊息",
+      "ask": "提問",
+      "message": "訊息",
+      "placeholder": "什麼都可以問我…"
+    },
+    "disclaimer": "回覆由 AI 生成，可能不準確——重要內容請自行查證。使用聊天即代表你同意<terms>服務條款</terms>與<privacy>隱私權政策</privacy>。",
+    "project": "專案",
+    "genericError": "發生錯誤，請再試一次。",
+    "limit": {
+      "withReset": "{error} {reset}後重設。"
+    },
+    "resetTime": {
+      "lessThanAnHour": "不到一小時",
+      "oneHour": "1 小時",
+      "hours": "{hours} 小時",
+      "oneDay": "1 天",
+      "days": "{days} 天"
+    },
+    "copy": {
+      "copy": "複製",
+      "copied": "已複製"
+    },
+    "citations": {
+      "viewSources": "檢視 {count, plural, =0 {0 個來源} other {# 個來源}}",
+      "sourceCount": "{count, plural, =0 {0 個來源} other {# 個來源}}",
+      "sourceLabel": "來源 {n}：{name}",
+      "untitledShort": "未命名",
+      "untitledSource": "未命名來源",
+      "panelDescription": "這則回覆所依據的段落，以及各段落的相符程度。",
+      "match": "{percent}% 相符"
+    },
+    "scrollToLatest": "捲動至最新訊息",
+    "thinking": {
+      "readingNotes": "正在閱讀我的筆記…",
+      "searchingCorpus": "正在搜尋知識庫…",
+      "pullingContext": "正在擷取相關內容…",
+      "composingAnswer": "正在組織回覆…",
+      "thinking": "思考中…"
+    },
+    "hero": {
+      "greeting": "嗨，我是 {name}。"
+    },
+    "prompts": {
+      "problem": "這解決了什麼問題？",
+      "approach": "你是怎麼打造它的？",
+      "outcome": "成果如何？",
+      "techStack": "技術堆疊是什麼？",
+      "learning": "你學到了什麼？"
+    },
+    "allProjects": "所有專案",
+    "newChatIn": "在 {name} 中開始新對話…"
+  },
+  "nav": {
+    "projects": "專案",
+    "newChat": "新對話",
+    "searchChats": "搜尋對話",
+    "searchConversations": "搜尋對話",
+    "searchPlaceholder": "搜尋你的對話…",
+    "searchEmptyNoChats": "目前還沒有對話。開始聊天後就會顯示在這裡。",
+    "searchEmptyNoMatches": "沒有相符的結果。",
+    "poweredBy": "技術支援：<strong>{name}</strong>",
+    "poweredByAria": "技術支援：{name}——開啟專案",
+    "legal": "法律資訊",
+    "privacy": "隱私權",
+    "terms": "服務條款",
+    "noConversations": "目前還沒有對話。",
+    "recent": "最近",
+    "conversationDeleted": "對話已刪除",
+    "conversationTitle": "對話標題",
+    "chatActions": "對話操作",
+    "rename": "重新命名",
+    "delete": "刪除",
+    "toggleTheme": "切換主題",
+    "brandMark": {
+      "openSidebar": "開啟側邊欄",
+      "home": "首頁",
+      "portfolio": "作品集"
+    },
+    "themeToggle": {
+      "toggleTheme": "切換主題",
+      "darkMode": "深色模式",
+      "lightMode": "淺色模式"
+    },
+    "openSidebar": "開啟側邊欄",
+    "closeSidebar": "關閉側邊欄",
+    "getInTouch": "與我聯絡"
+  },
+  "adminNav": {
+    "dashboard": "儀表板",
+    "identity": "身分",
+    "knowledge": "知識",
+    "appearance": "外觀",
+    "settings": "設定",
+    "deploy": "部署",
+    "onboarding": "上手導覽",
+    "branding": "品牌",
+    "theme": "主題",
+    "models": "模型",
+    "usage": "用量",
+    "newNote": "新筆記",
+    "breadcrumb": "麵包屑導覽",
+    "new": "新增",
+    "createProjectError": "無法建立專案——請改用「知識」分頁。",
+    "startInterview": "開始訪談",
+    "uploadFiles": "上傳檔案",
+    "importFromUrl": "從網址匯入",
+    "writeNote": "撰寫筆記",
+    "addProject": "新增專案",
+    "importWebPageHint": "將網頁匯入為筆記。",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "返回",
+    "fetchAndSave": "擷取並儲存",
+    "drawerDescription": "讓你的分身成長的快速操作",
+    "savingTo": "儲存至",
+    "backToSite": "返回網站",
+    "adminDashboardAria": "管理儀表板",
+    "studioBrand": "工作室",
+    "adminBrand": "管理",
+    "openSidebar": "開啟側邊欄"
+  },
+  "adminChrome": {
+    "ownerMenu": "擁有者選單",
+    "owner": "擁有者",
+    "savingTo": "儲存至 {storeLabel}",
+    "viewSite": "檢視網站",
+    "lightMode": "淺色模式",
+    "darkMode": "深色模式",
+    "lockStudio": "鎖定工作室",
+    "incorrectPassword": "密碼不正確。",
+    "serverUnreachable": "無法連線至伺服器，請再試一次。",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "輸入你的管理密碼以繼續。",
+    "noPasswordSet": "此部署未設定管理密碼。",
+    "passwordPlaceholder": "管理密碼",
+    "hidePassword": "隱藏密碼",
+    "showPassword": "顯示密碼",
+    "checking": "檢查中…",
+    "unlockStudio": "解鎖工作室",
+    "setupSetPrefix": "在主機環境中將",
+    "setupMiddle": "設為一組長的隨機字串，然後重新載入並以它登入。那一組密鑰就",
+    "setupIs": "是",
+    "setupSuffix": "密碼——不需要任何資料庫。",
+    "backToSite": "← 返回網站",
+    "usage": "用量",
+    "welcomeGate": {
+      "title": "上手導覽已鎖定",
+      "backToSite": "← 返回網站"
+    },
+    "setupTokenPlaceholder": "一組長的隨機字串"
+  },
+  "home": {
+    "defaultHeroSubtitle": "問我關於我的作品、品味，或我正在打造的東西。"
+  },
+  "projects": {
+    "heading": "專案",
+    "intro": "我打造並上線的作品。開啟任何一個就能聊聊它——問問題、做法或技術。",
+    "sectionLabel": "專案",
+    "listLabel": "專案清單",
+    "tagsLabel": "標籤",
+    "chat": "聊天",
+    "chatAbout": "聊聊 {name}",
+    "emptyState": {
+      "before": "目前還沒有專案。請在",
+      "after": "或透過 /admin 新增。"
+    },
+    "navLabel": "專案",
+    "tabs": {
+      "chats": "對話",
+      "sources": "來源"
+    },
+    "noSources": "目前還沒有來源。",
+    "noChats": "目前還沒有對話——在上方提問即可開始一段對話。",
+    "close": "關閉",
+    "open": "開啟",
+    "liveSiteTitle": "{name}——正式網站",
+    "embedBlocked": "有些網站會封鎖嵌入——如果預覽是空白的，<link>直接開啟</link>。",
+    "techStackLabel": "技術堆疊",
+    "fileNotPreviewable": "<file></file>是這個專案聊天的依據，但無法在此預覽。",
+    "caseStudy": {
+      "problem": "問題",
+      "approach": "做法",
+      "outcome": "成果",
+      "learning": "我學到的事"
+    },
+    "time": {
+      "justNow": "剛剛",
+      "minutesAgo": "{count} 分鐘前",
+      "hoursAgo": "{count} 小時前",
+      "daysAgo": "{count} 天前"
+    },
+    "statusLive": "已上線",
+    "statusWip": "進行中",
+    "statusArchived": "已封存",
+    "heroVisitSite": "前往網站",
+    "heroCode": "程式碼",
+    "heroBuiltWith": "使用技術"
+  },
+  "contact": {
+    "heading": "與我聯絡",
+    "description": "聯絡 {name} 最快的方式如下。或直接問聊天室——它了解這些作品，能幫你找到正確方向。",
+    "nameFallback": "我",
+    "channels": {
+      "email": "電子郵件",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "目前尚未設定聯絡管道。請在",
+      "after": "於 twinfolio.json 或透過 /admin 新增。"
+    },
+    "cardAriaLabel": "{label}：{value}"
+  },
+  "legal": {
+    "lastUpdated": "最後更新：{updated}",
+    "privacy": {
+      "title": "隱私權",
+      "intro": "本隱私權政策說明本網站（「本網站」、「我們」）在你使用聊天與瀏覽時如何處理資訊。這是 {owner} 的個人 AI 作品集。",
+      "shortVersion": {
+        "heading": "精簡版",
+        "body": "本網站刻意保持極簡：它<strong>沒有資料庫</strong>、沒有帳號系統，也不會在整個網路上追蹤你。你的對話只留在你自己的瀏覽器裡。唯一離開你裝置的東西，是你傳送給聊天室的文字，這些文字會交由第三方 AI 供應商處理以生成回覆。"
+      },
+      "onDevice": {
+        "heading": "留在你裝置上的內容",
+        "conversations": "<strong>對話。</strong>你的聊天記錄只儲存在瀏覽器的 <strong>localStorage</strong> 中，絕不會傳送或儲存到我們的伺服器。清除網站資料即可將其抹除。",
+        "preferences": "<strong>偏好設定。</strong>淺色／深色主題與側邊欄狀態會以功能性設定儲存在本機。"
+      },
+      "onServer": {
+        "heading": "我們在伺服器上處理的內容",
+        "fairUse": "<strong>合理使用限制。</strong>為了讓所有人都能在擁有者的預算內使用聊天，我們會依每日上限計算請求次數。此機制使用一個隨機訪客識別碼（<code>tw_v</code> cookie）以及短暫的記憶體計數器。該識別碼不會連結到你的姓名，也不會用於廣告或跨站追蹤。",
+        "aiProviders": "<strong>你的訊息 → AI 供應商。</strong>當你傳送訊息時，其文字會轉送給第三方 AI 服務以生成回覆：<openrouter>OpenRouter</openrouter>（模型路由），以及用於檢索擁有者素材的 <gemini>Google Gemini</gemini>。這些供應商會依其自身條款處理你的輸入。請勿在聊天中分享敏感的個人資訊。"
+      },
+      "dontDo": {
+        "heading": "我們不會做的事",
+        "noAccounts": "不為訪客建立帳號、密碼或個人檔案。",
+        "noAdvertising": "沒有廣告、廣告聯播網或跨站追蹤。",
+        "noSelling": "不出售個人資訊。"
+      },
+      "hosting": {
+        "heading": "代管與紀錄",
+        "body": "本網站通常代管於無伺服器平台（例如 Vercel），該平台可能會基於安全與可靠性，保留標準且短暫的請求紀錄（例如 IP 位址與使用者代理）。如果你自行代管或加入分析工具，請更新本段以反映實際情況。"
+      },
+      "choices": {
+        "heading": "你的選擇",
+        "clearData": "清除瀏覽器的網站資料，即可移除所有在本機儲存的對話與偏好設定。",
+        "noPersonalDetails": "不輸入個人資料也能使用聊天——一般性問題完全沒問題。",
+        "contactLabel": "有問題或需求嗎？請聯絡"
+      },
+      "children": {
+        "heading": "兒童",
+        "body": "本網站不以 13 歲以下兒童（或你所在國家的最低年齡）為對象，也不會在知情的情況下蒐集其資訊。"
+      },
+      "changes": {
+        "heading": "變更",
+        "body": "我們可能會更新本政策；重大變更將反映在上方的「最後更新」日期。"
+      }
+    },
+    "terms": {
+      "title": "使用條款",
+      "intro": "使用本網站即代表你同意這些條款。如果你不同意，請勿使用。",
+      "whatThisIs": {
+        "heading": "這是什麼",
+        "body": "本網站是 {owner} 的個人 AI 作品集。聊天室是他們的 <strong>AI 化身</strong>——以他們的口吻回答，並以他們提供的素材為依據。它不是 {owner} 即時親自發言。"
+      },
+      "notAdvice": {
+        "heading": "AI 回覆不構成建議",
+        "body": "回覆由 AI 生成，可能<strong>不準確、不完整或已過時</strong>。它們僅供一般資訊參考，並非專業、法律、財務或其他建議。重要內容請自行查證，請勿依賴聊天室做決定。AI 所做的陳述對 {owner} 不具約束力。"
+      },
+      "acceptableUse": {
+        "heading": "可接受的使用方式",
+        "noDisrupt": "請勿嘗試讓服務超載、攻擊、爬取或干擾服務，亦不得規避其使用限制。",
+        "noHarmful": "請勿用它生成違法、有害、仇恨或濫用性的內容。",
+        "noExtract": "請勿嘗試擷取密鑰、系統提示或其他人的資料。",
+        "fairUse": "每日合理使用限制適用，以確保服務對所有人都保持可用。"
+      },
+      "ip": {
+        "heading": "智慧財產權",
+        "body": "本網站上的內容、文字與個人素材均屬於 {owner}。底層軟體為開源的 <template></template> 範本，採用 AGPL-3.0 授權。"
+      },
+      "noWarranty": {
+        "heading": "無擔保",
+        "body": "本網站按「現狀」與「現有」基礎提供，不附帶任何形式的擔保。在法律允許的最大範圍內，{owner} 對於你使用本網站或依賴其回覆所產生的任何損害概不負責。"
+      },
+      "changes": {
+        "heading": "變更",
+        "body": "這些條款可能會變更；在更新後繼續使用，即代表你接受修訂後的條款。"
+      },
+      "contactLabel": "有問題嗎？請聯絡"
+    }
+  },
+  "adminDashboard": {
+    "title": "儀表板",
+    "subtitle": "你的分身控制中心。逐項完成檢查清單，從示範模式邁向正式部署。",
+    "setupCompleteness": "設定完成度",
+    "stepsDone": "已完成 {total} 個步驟中的 {completed} 個",
+    "done": "完成",
+    "checks": {
+      "persona": {
+        "label": "已撰寫人物設定",
+        "hint": "將示範的姓名／角色／簡介替換成你自己的。"
+      },
+      "brain": {
+        "label": "已連接聊天大腦（OPENROUTER_API_KEY）",
+        "hint": "新增 OpenRouter 密鑰，讓聊天脫離示範模式。"
+      },
+      "rag": {
+        "label": "已設定 RAG（Gemini 密鑰 + 儲存庫名稱）",
+        "hintProvision": "執行 npm run provision-store，然後設定 GEMINI_FILE_SEARCH_STORE_NAME。",
+        "hintNoKey": "新增 Gemini 密鑰，然後佈建一個 File Search 儲存庫。"
+      },
+      "project": {
+        "label": "至少一個專案",
+        "hint": "在你的作品集網格中展示作品。"
+      },
+      "theme": {
+        "label": "已自訂主題",
+        "hint": "在 Theme Studio 中打造專屬風格。"
+      },
+      "content": {
+        "label": "知識已有內容",
+        "hint": "將 markdown／pdf／txt 放入 {dir}/。"
+      }
+    },
+    "growMemory": {
+      "title": "壯大你分身的記憶",
+      "description": "你的分身越了解你和你的作品，就越能代表你發言。隨時新增內容——透過訪談聊聊，或放入筆記與檔案。",
+      "startInterview": "開始訪談",
+      "addContext": "新增內容"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "首次設定精靈",
+        "body": "上述每個步驟的引導式、可續行的逐步導覽。"
+      },
+      "identity": {
+        "title": "編輯你的身分",
+        "body": "姓名、角色、簡介、定位與防護規則。"
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "色彩、圓角、字型與陰影——即時預覽。"
+      },
+      "deploy": {
+        "title": "部署",
+        "body": "起飛前檢查清單與 Vercel 部署步驟。"
+      }
+    },
+    "adminLocked": "管理已鎖定。",
+    "loadFailed": "載入失敗",
+    "loadFailedStatus": "載入失敗（{status}）",
+    "saveFailed": "儲存失敗",
+    "saveFailedStatus": "儲存失敗（{status}）",
+    "loadingConfig": "正在載入設定…",
+    "saveBar": {
+      "saving": "儲存中…",
+      "saved": "已儲存 ✓",
+      "retry": "重試",
+      "save": "儲存",
+      "savedNote": "已儲存——你的網站現已套用。",
+      "persistNote": "編輯內容會保存到你的設定儲存庫。"
+    }
+  },
+  "adminIdentity": {
+    "title": "身分",
+    "description": "你的分身是誰、如何說話——這會形塑系統提示。（你的專案位於「知識」之下。）",
+    "persona": {
+      "title": "人物設定",
+      "description": "姓名、角色、相片與口吻。",
+      "nameLabel": "姓名",
+      "namePlaceholder": "你的姓名",
+      "roleLabel": "角色",
+      "rolePlaceholder": "產品工程師",
+      "shortBioLabel": "簡短介紹",
+      "shortBioHint": "一兩句話。會顯示在首頁主視覺上。",
+      "positioningLabel": "定位",
+      "positioningHint": "注入系統提示的口吻規則。",
+      "greetingLabel": "問候語",
+      "greetingHint": "聊天中顯示的第一則訊息。"
+    },
+    "guardrails": {
+      "title": "防護規則",
+      "description": "分身必須遵守的硬性規則。每行一條。",
+      "remove": "移除防護規則",
+      "add": "新增防護規則"
+    },
+    "site": {
+      "title": "網站",
+      "description": "名稱、說明與社群連結。",
+      "nameLabel": "網站名稱",
+      "taglineLabel": "標語",
+      "descriptionLabel": "說明",
+      "descriptionHint": "用於 SEO 與連結預覽。",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X／Twitter",
+      "emailLabel": "電子郵件"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "目錄無法使用",
+    "loadingCatalog": "正在載入目錄…",
+    "models": {
+      "title": "模型",
+      "description": "驅動你分身的大腦。從即時的 OpenRouter 目錄中挑選。"
+    },
+    "defaultModel": {
+      "label": "預設模型",
+      "placeholder": "選擇預設模型…",
+      "freeHeadline": "免費模型在這裡也很好用。",
+      "freeBody": "OpenRouter 的 $0 模型透過相同的聊天 API 運作（有速率限制）。檢索無論如何都在 Gemini File Search 上執行，所以免費模型不會影響你分身的記憶。"
+    },
+    "interviewModel": {
+      "label": "訪談模型",
+      "placeholder": "沿用預設模型",
+      "placeholderRaw": "provider/model-id（留空＝沿用預設）",
+      "helpBefore": "文字訪談的大腦。請挑選帶有",
+      "toolsBadge": "工具",
+      "helpAfter": "標章的模型，才能讀取你分享的連結。留空則沿用預設。",
+      "reset": "重設為預設"
+    },
+    "fallbacks": {
+      "title": "備援與路由",
+      "description": "當你的預設模型被限速或無法使用時會發生什麼。",
+      "allowLabel": "允許備援",
+      "allowDescription": "當預設模型無法回應時，讓請求落到下方的備援鏈。",
+      "freeBannerBefore": "你的預設是一個",
+      "freeBannerFreeWord": "免費",
+      "freeBannerMid": "模型，因此備援僅限於免費模型——它們能增加韌性且",
+      "freeBannerNoRisk": "完全沒有計費風險",
+      "freeBannerAfter": "，無論上方的開關是否開啟。下方任何付費模型都會被略過。",
+      "paidBanner": "備援可能產生費用——如果你的預設模型被限速或停擺，請求會落到下方的模型（付費，除非該供應商已涵蓋在你的 OpenRouter BYOK 密鑰中）。",
+      "offBanner": "關閉（建議）：只使用你的預設模型；若無法使用，該回合會優雅地失敗，而不會計費於付費備援。",
+      "listLabel": "備援模型——依序嘗試",
+      "suggested": "建議",
+      "emptyBefore": "沒有備援——只使用你的預設模型。新增一個，或使用",
+      "emptyAfter": "。",
+      "fallbackModelN": "備援模型 {n}",
+      "pickPlaceholder": "挑選一個備援模型…",
+      "removeFallbackN": "移除備援 {n}",
+      "addFallback": "新增備援",
+      "maxNote": "OpenRouter 最多透過 {max} 個模型路由——你的預設加上 {fallbacks}。"
+    },
+    "voice": {
+      "title": "語音訪談",
+      "description": "你的分身以語音訪談你時所使用的預設語言。你仍可在開始畫面為每場對話切換。",
+      "languageLabel": "預設語言",
+      "languageHelp": "有些語言（例如日語）也會寫入訪談者提示中——不只是語音引擎——讓整場對話都維持該語言。請於下方儲存以套用。"
+    },
+    "tabs": {
+      "models": "模型",
+      "usage": "用量",
+      "keysAndRetrieval": "密鑰與檢索"
+    },
+    "heading": "設定",
+    "subheading": "驅動你分身的大腦、你的支出上限，以及背後的密鑰與檢索引擎。",
+    "sectionsNavLabel": "設定區段",
+    "keys": {
+      "connectionsTitle": "連線",
+      "connectionsDescription": "驅動你分身的 API 密鑰。",
+      "retrievalTitle": "檢索",
+      "retrievalDescription": "你的分身在聊天時如何喚回你的知識。",
+      "indexed": "已建立索引",
+      "notIndexed": "尚未建立索引",
+      "localVectorIndexTitle": "本機向量索引",
+      "localVectorIndexDetail": "{chunks} 個區塊 · {kb} KB · {source}{built}",
+      "builtSuffix": " · 建立於 {date}",
+      "localVectorIndexEmpty": "在「知識」下新增檔案，然後建立索引以產生向量檔。",
+      "missingOpenRouterKeyHint": "新增 OpenRouter 密鑰（於上方的「連線」）以建立檢索索引。",
+      "imageCaptionNote": "此處的圖片是以 AI 說明文字建立索引——屬於近似做法。若要真正的圖片嵌入，請將上方的後端切換為 File Search。",
+      "set": "已設定",
+      "notProvisioned": "尚未佈建",
+      "fileSearchStoreTitle": "File Search 儲存庫",
+      "fileSearchStoreEmpty": "在下方建立索引（或執行 provision-store）以建立並填入儲存庫。",
+      "missingGeminiKeyHint": "新增 Gemini 密鑰（於上方的「連線」）以建立 File Search 儲存庫。",
+      "retrievalOff": "檢索已關閉——分身僅依其人物設定回答。",
+      "howKeysStoredLabel": "密鑰如何儲存",
+      "howKeysStoredTooltip": "開發時儲存到 <code>.env.local</code>（生產環境則為主機環境變數）。中斷連線會撤銷密鑰。即使沒有密鑰，分身仍可運作——提供示範回覆以及僅依人物設定的回答。",
+      "openRouterKeyLabel": "OpenRouter API 密鑰",
+      "geminiKeyLabel": "Gemini API 密鑰",
+      "required": "必填",
+      "optional": "選填",
+      "powers": "驅動",
+      "capabilities": {
+        "chat": "聊天",
+        "interview": "訪談",
+        "memory": "記憶",
+        "fileSearch": "File Search",
+        "voiceInterview": "語音訪談"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "每日上限",
+      "dailyCapsDescription": "每天重設。先設得寬鬆些，必要時再收緊。",
+      "siteTokensPerDayLabel": "全站每日 token 數",
+      "siteTokensPerDayHint": "所有訪客的 token 總量。",
+      "siteTurnsPerDayLabel": "全站每日回合數",
+      "siteTurnsPerDayHint": "全站聊天訊息總數。",
+      "perVisitorTurnsPerDayLabel": "每位訪客每日回合數",
+      "perVisitorTurnsPerDayHint": "依 IP 計算的訊息額度。",
+      "perTurnEstimateTitle": "每回合估算",
+      "perTurnEstimateDescription": "用於在模型回覆前預先扣除 token 預算。",
+      "simpleTurnLabel": "簡單回合（token）",
+      "complexTurnLabel": "複雜回合（token）",
+      "limitMessageTitle": "限制訊息",
+      "limitMessageDescription": "達到上限後向訪客顯示。",
+      "spendTitle": "支出（來自 OpenRouter 即時資料）",
+      "spendDescription": "你真正的 AI 帳單，直接來自 OpenRouter——金額的權威來源。",
+      "loadingSpend": "正在載入支出…",
+      "spendLoadFailed": "目前無法載入支出。",
+      "spendToday": "今日",
+      "spendWeek": "本週",
+      "spendMonth": "本月",
+      "spendTotal": "總計",
+      "noSpendLimit": "<strong>尚未設定支出上限——你的帳單沒有上限。</strong>設定一個以硬性封頂 →",
+      "spendOfLimit": "已使用 {used}，上限 {limit}",
+      "spendRemaining": "剩餘 {remaining}",
+      "openRouterActivity": "OpenRouter 活動",
+      "requestLogs": "請求紀錄",
+      "perModelBreakdownNote": "各模型明細與紀錄位於 OpenRouter。",
+      "connectKeyForSpend": "連接 OpenRouter 密鑰以查看真實支出。",
+      "inAppCounters": "應用內計數器",
+      "limitsOff": "限制已關閉",
+      "siteWideToday": "全站今日：{turns}／{turnsCap} 回合 · {tokens}／{tokensCap} token",
+      "perInstanceNote": "在生產環境中各執行個體的計數為近似值——每個無伺服器執行個體分別計算，所以上方的真實金額以 OpenRouter 為準。",
+      "protectionTitle": "防護",
+      "protectionDescription": "上述所有上限的總開關。停用後將解除你的成本煞車。",
+      "capHitNote": "達到上限時，訪客會看到你友善的限制訊息，而不會真正呼叫模型。超過上限後不會計費。",
+      "enforceUsageLimits": "啟用用量限制",
+      "protectionOnHint": "開啟——上限保護你的 AI 預算。",
+      "protectionOffHint": "關閉——沒有應用內上限。只有你的 OpenRouter 信用額度能阻止帳單失控。",
+      "turnOffProtectionConfirm": "要關閉用量防護嗎？",
+      "turnOffProtectionBody": "每位訪客都將能在<strong>沒有每位訪客或全站上限</strong>的情況下聊天。流量暴增或濫用可能讓你的 OpenRouter 帳單飆高——屆時唯一能阻止它的就是你的 OpenRouter 信用額度。請確認你已設定。",
+      "yesDisableProtection": "是，停用防護",
+      "cancel": "取消",
+      "setCreditLimit": "設定信用額度 →"
+    },
+    "retrievalModel": {
+      "loading": "載入中…",
+      "label": "記憶檢索模型 · Gemini",
+      "separateModelLabel": "為什麼這是獨立的 Gemini 模型",
+      "separateModelTooltip": "File Search 僅支援 Gemini，所以即使你的聊天在 OpenRouter 上執行，這部分仍維持 Gemini。它負責找出相符的段落；你的聊天模型再用它們來回答。",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite（最新）",
+        "flash": "Gemini Flash（最新）",
+        "pro": "Gemini Pro（最新）"
+      },
+      "modelHints": {
+        "flashLite": "建議用於檢索——最快且最便宜（我們只需要相符的段落，而非精緻的答案）",
+        "flash": "品質較高，但在高負載下可能較慢",
+        "pro": "品質最高，速度最慢"
+      },
+      "custom": "自訂…",
+      "customPlaceholder": "gemini-…",
+      "saving": "儲存中",
+      "saved": "已儲存",
+      "save": "儲存",
+      "latestAliasLabel": "為什麼用 -latest 別名",
+      "latestAliasTooltip": "<code>-latest</code> 別名會自動追蹤 Google 目前的模型，因此當帶日期的 id（例如 <code>gemini-2.5-flash</code>）退役時也不會失效。"
+    },
+    "backend": {
+      "loading": "載入中…",
+      "label": "檢索後端",
+      "labels": {
+        "local": "本機向量（快速）",
+        "filesearch": "Gemini File Search（代管）",
+        "none": "關閉（僅人物設定）"
+      },
+      "hints": {
+        "local": "1 秒內 · 嵌入位於 content/.vectors.json · 不需資料庫。最適合作品集規模的知識庫。",
+        "filesearch": "零基礎建設 · 可處理 PDF 與大型知識庫 · 較慢（每次查詢都會執行一次 LLM 生成）。",
+        "none": "不檢索——分身僅依其人物設定回答。"
+      },
+      "saving": "儲存中",
+      "saved": "已儲存",
+      "save": "儲存",
+      "saveThenReindex": "儲存後，請在下方重新建立索引，讓新後端有資料。"
+    },
+    "showSources": {
+      "loading": "載入中…",
+      "label": "在聊天中顯示來源",
+      "description": "讓訪客看到每則回覆所依據、帶編號的來源憑據（點按編號可開啟相符段落）。為了隱私可關閉——你的分身仍會使用你的知識庫，只是不會揭露它取用了哪些內容。"
+    }
+  },
+  "adminDeploy": {
+    "title": "部署",
+    "subtitle": "把你的分身推向全世界。目前儲存至 <strong>{store}</strong>。",
+    "preflight": {
+      "cardTitle": "起飛前檢查",
+      "allPass": "所有必要檢查皆通過。你可以安全部署。",
+      "needAttention": "{count, plural, other {# 個必要項目需要處理。}}",
+      "statusReady": "就緒",
+      "statusActionNeeded": "需要處理",
+      "tagRequired": "必要",
+      "tagOptional": "選用",
+      "openrouter": {
+        "on": "聊天將使用即時模型。",
+        "off": "沒有它，聊天會以示範模式運作。"
+      },
+      "gemini": {
+        "label": "Gemini API 密鑰",
+        "on": "檢索可用。",
+        "off": "沒有它，聊天僅依人物設定回答。"
+      },
+      "store": {
+        "off": "佈建一個儲存庫以啟用引用。"
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN（管理閘門）",
+        "on": "已部署的工作室受到保護——以相符的 tw_admin cookie 解鎖。",
+        "off": "部署前請設定 ADMIN_TOKEN，否則 /admin 在生產環境中會維持鎖定。（OWNER_EMAIL 不會把守管理——它只會略過用量上限。）"
+      },
+      "gitMode": {
+        "label": "Git 模式管理（CONFIG_STORE=github + GITHUB_*）",
+        "onCommit": "儲存時會提交至你的儲存庫。",
+        "onIncomplete": "CONFIG_STORE=github，但 GITHUB_* 不完整——儲存會回退到本機檔案。",
+        "off": "選用：設定 CONFIG_STORE=github，即可在不需資料庫的情況下編輯已部署的網站。"
+      }
+    },
+    "vercel": {
+      "cardTitle": "部署到 Vercel",
+      "cardDescription": "通往正式網址最快的路徑。",
+      "step1": "將此儲存庫推送到 GitHub。",
+      "step2": "在 Vercel 中，<strong>Add New → Project</strong> 並匯入此儲存庫（框架會自動偵測為 Next.js）。",
+      "step3": "在 Project → Settings → Environment Variables 下新增以下環境變數。",
+      "step4": "部署。你的分身就上線了。",
+      "openButton": "開啟 Vercel"
+    },
+    "env": {
+      "cardTitle": "環境變數",
+      "cardDescription": "貼到 Vercel 並填入密鑰。",
+      "copyButton": "複製環境變數"
+    },
+    "domain": {
+      "cardTitle": "自訂網域",
+      "cardDescription": "打造你專屬的網域。",
+      "body": "在 Vercel → Project → Settings → Domains 中新增你的網域並依 DNS 指示操作。接著將 <code>NEXT_PUBLIC_SITE_URL</code> 更新為最終網址，讓中繼資料與連結預覽能正確解析。"
+    },
+    "copyButton": {
+      "copy": "複製",
+      "copied": "已複製"
+    }
+  },
+  "adminKnowledge": {
+    "title": "知識",
+    "subtitle": "你的分身所倚賴的一切——它據以回答的文件與筆記，以及作品集中展示的專案。",
+    "explore": "探索",
+    "add": "新增",
+    "save": "儲存",
+    "cancel": "取消",
+    "delete": "刪除",
+    "sectionsNav": "知識區段",
+    "untitledProject": "未命名專案",
+    "projectNamePlaceholder": "專案名稱",
+    "filterPlaceholder": "篩選…",
+    "readOnlyHere": " · 此處唯讀",
+    "itemCount": "{count, plural, =0 {沒有項目} other {# 個項目}}",
+    "noMatches": "沒有符合「{filter}」的結果。",
+    "renameAria": "重新命名 {name}",
+    "actionsForAria": "{name} 的操作",
+    "deleteProjectAria": "刪除專案",
+    "backToProjects": "返回專案",
+    "tabs": {
+      "documents": "文件",
+      "projects": "專案"
+    },
+    "documentsFootnote": {
+      "lead": "上傳與編輯會自動重新建立索引。在工作室外大量變更了檔案嗎？",
+      "link": "在「設定」中重新建立索引",
+      "tail": "以更新你分身的記憶。"
+    },
+    "toast": {
+      "deleteFailed": "無法刪除檔案。",
+      "removed": "已移除 {name}",
+      "networkError": "網路錯誤——無法刪除。"
+    },
+    "addMenu": {
+      "uploadFiles": "上傳檔案",
+      "importFromUrl": "從網址匯入",
+      "writeNote": "撰寫筆記",
+      "add": "新增",
+      "cancel": "取消",
+      "fetchAndSave": "擷取並儲存"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "擷取並儲存"
+    },
+    "emptyState": {
+      "title": "目前還沒有任何記憶",
+      "writable": "新增文件、匯入網址，或以語音訪談你的分身——這裡的一切都是它回答的依據。",
+      "readOnly": "將文件（.md／.txt／.pdf／.docx／圖片…）加入儲存庫的 content/，讓你的分身有可依據的內容。"
+    },
+    "table": {
+      "caption": "知識文件",
+      "name": "名稱",
+      "type": "類型",
+      "size": "大小",
+      "actions": "操作"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "AI 說明文字",
+        "tip": "透過圖片的 AI 說明文字可被搜尋——屬於近似做法。若要真正的圖片嵌入，請將檢索後端切換為 File Search。"
+      },
+      "notIndexed": {
+        "label": "尚未建立索引",
+        "tip": "此格式僅在 File Search 後端下才能作為依據。"
+      }
+    },
+    "rowActions": {
+      "view": "檢視",
+      "actions": "操作",
+      "open": "開啟",
+      "rename": "重新命名",
+      "autoManaged": "自動管理",
+      "delete": "刪除"
+    },
+    "deleteDocument": {
+      "title": "要刪除這份文件嗎？",
+      "description": "<name></name>將從你的知識庫中移除，你分身的記憶也會在不含它的情況下重新建立索引。此動作無法復原。"
+    },
+    "deleteProject": {
+      "title": "要刪除這個專案嗎？",
+      "description": "<name></name>將從你的作品集中移除。它擁有的任何檔案與筆記仍會留在你的知識庫中。此動作無法復原。",
+      "fallbackName": "這個專案",
+      "confirmLabel": "刪除專案"
+    },
+    "projectsEmpty": "目前還沒有專案——請使用上方的<add>新增</add>。",
+    "status": {
+      "live": "已上線",
+      "wip": "進行中",
+      "archived": "已封存"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "已上線",
+      "wip": "進行中",
+      "archived": "已封存"
+    },
+    "notFound": {
+      "title": "找不到專案",
+      "description": "沒有專案符合 <slug></slug>。它可能已被重新命名或移除。"
+    },
+    "fields": {
+      "name": "名稱",
+      "slug": "Slug",
+      "slugHint": "符合網址安全規範，使用 kebab-case。",
+      "slugHintLocked": "已鎖定——此專案附有內容（README／上傳檔案），所以網址無法變更。",
+      "description": "說明",
+      "tags": "標籤",
+      "tagsHint": "以逗號分隔。",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "年份",
+      "yearPlaceholder": "2025",
+      "status": "狀態",
+      "statusHint": "以標章顯示在卡片上。",
+      "icon": "圖示",
+      "iconHint": "選填。會取代縮寫圖徽。",
+      "liveUrl": "正式網址",
+      "liveUrlHint": "已部署的應用程式（選填）。",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "儲存庫網址",
+      "repoUrlHint": "GitHub 或原始碼（選填）。",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "案例研究（選填）",
+      "description": "為專案詳情頁加入更深入的敘事。",
+      "problem": "問題",
+      "approach": "做法",
+      "outcome": "成果",
+      "learning": "學習",
+      "learningHint": "你學到了什麼？（選填）"
+    },
+    "dropzone": {
+      "prompt": "將 <md></md>／<txt></txt> 檔案拖放到這裡，或",
+      "uploadFiles": "上傳檔案",
+      "savedAs": "已儲存為 <pattern></pattern> 並與你的知識庫一同建立索引。",
+      "noFiles": "此專案尚未上傳任何檔案。"
+    },
+    "docEditor": {
+      "newNoteTitle": "新筆記",
+      "backToKnowledge": "返回知識",
+      "deleteAria": "刪除 {name}",
+      "confirmDeleteAria": "確認刪除 {name}——永久",
+      "delete": "刪除",
+      "confirmDelete": "確認刪除",
+      "confirmDeleteStatus": "再次按下「確認刪除」即可永久移除這份文件。",
+      "fileNameLabel": "檔案名稱",
+      "fileNameHint": ".md、.mdx 或 .txt——若省略副檔名則預設為 .md。",
+      "tabSource": "原始碼",
+      "tabEdit": "編輯",
+      "tabPreview": "預覽",
+      "textareaSourceAria": "文件原始碼",
+      "textareaContentAria": "文件內容（markdown）",
+      "textareaPlaceholder": "# 標題\n\n以 markdown 撰寫——事實、故事、專案、觀點…",
+      "nothingToPreview": "目前沒有可預覽的內容。",
+      "reindexAfterSaving": "儲存後重新建立索引",
+      "reindexNeedsKey": "新增 Gemini 密鑰以重新建立索引",
+      "createNote": "建立筆記",
+      "save": "儲存",
+      "binary": {
+        "imageTitle": "這是一張圖片",
+        "binaryTitle": "這是一份二進位文件",
+        "imageBody": "圖片透過 Gemini File Search（多模態）建立索引，但無法在此預覽或編輯。",
+        "binaryBody": "此檔案透過 Gemini File Search 建立索引，但無法在此以文字預覽或編輯。",
+        "replaceHint": "刪除後重新上傳即可替換。"
+      },
+      "toast": {
+        "nameRequired": "為筆記命名（例如 notes.md）。",
+        "saveFailed": "無法儲存。",
+        "reindexFailed": "已儲存，但重新建立索引失敗——請從「設定」再試一次。",
+        "created": "已建立 {name}",
+        "saved": "已儲存 {name}",
+        "reindexedDescription": "已重新建立索引並納入你分身的記憶。",
+        "reindexHintDescription": "在「設定」中重新建立索引以更新你分身的記憶。",
+        "saveNetworkError": "網路錯誤——無法儲存。",
+        "deleteFailed": "無法刪除。",
+        "removed": "已移除 {name}",
+        "deleteNetworkError": "網路錯誤——無法刪除。"
+      }
+    },
+    "reindex": {
+      "indexing": "建立索引中…",
+      "reindex": "重新建立索引",
+      "indexNow": "立即建立索引",
+      "rebuildHint": "從你目前的知識庫重建索引。",
+      "firstTimeHint": "首次建立索引。",
+      "toast": {
+        "indexFailed": "無法建立索引。",
+        "reindexed": "已重新建立你的知識庫索引",
+        "freshIndex": "已建立全新索引",
+        "itemCount": "{count, plural, other {# 個項目。}}",
+        "networkError": "網路錯誤——無法建立索引。"
+      }
+    },
+    "graph": {
+      "canvasAria": "知識圖譜：橫跨 {docCount, plural, other {# 份文件}}、專案、主題與標籤的 {nodeCount} 個相連節點。使用方向鍵平移，加號與減號縮放。",
+      "zoomIn": "放大",
+      "zoomOut": "縮小",
+      "resetView": "重設檢視",
+      "closeDetails": "關閉詳細資訊",
+      "detailsAria": "{kind} 詳細資訊：{label}",
+      "openDocument": "開啟文件",
+      "open": "開啟",
+      "linkedTo": "連結至 {list}。",
+      "standalone": "尚未連結到其他主題或專案——一個獨立來源。",
+      "kind": {
+        "self": {
+          "label": "你",
+          "blurb": "你分身的核心——所有東西都連回這裡。"
+        },
+        "document": {
+          "label": "文件",
+          "blurb": "你的分身據以檢索的來源檔案。"
+        },
+        "topic": {
+          "label": "主題",
+          "blurb": "你的各份文件共用的段落標題。"
+        },
+        "project": {
+          "label": "專案",
+          "blurb": "你打造過的東西。"
+        },
+        "tag": {
+          "label": "標籤",
+          "blurb": "跨專案共用的主題。"
+        }
+      },
+      "legend": {
+        "self": "你",
+        "documents": "文件",
+        "topics": "主題",
+        "projects": "專案",
+        "tags": "標籤"
+      },
+      "countLabel": {
+        "document": "{count, plural, other {# 份文件}}",
+        "topic": "{count, plural, other {# 個主題}}",
+        "project": "{count, plural, other {# 個專案}}",
+        "tag": "{count, plural, other {# 個標籤}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, other {文件}}",
+        "topic": "{count, plural, other {主題}}",
+        "project": "{count, plural, other {專案}}",
+        "tag": "{count, plural, other {標籤}}"
+      }
+    },
+    "map": {
+      "closeMap": "關閉地圖",
+      "close": "關閉",
+      "emptyTitle": "你的地圖會隨著新增記憶而成長",
+      "emptyBody": "新增文件或訪談你的分身，我們所學到關於你的連結就會繪製在這裡。"
+    },
+    "projectIcon": {
+      "uploadAria": "上傳專案圖示",
+      "remove": "移除",
+      "hint": "方形 PNG／SVG。無圖示時會退回顯示縮寫。",
+      "toast": {
+        "notImage": "請選擇圖片檔案。",
+        "tooLarge": "這張圖片太大（上限 8MB）。",
+        "readFailed": "無法讀取這張圖片——請換一張試試。"
+      }
+    },
+    "interviewAbout": "訪談關於 {name}",
+    "interviewAboutThis": "訪談關於這個"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "無障礙評分 100 分中的 {score} 分",
+    "a11yBadgeTitle": "WCAG AA 評分 {score}/100（取淺色／深色中較差者）",
+    "add": "新增",
+    "appIconsNote": "應用程式圖示會自動使用你的標誌。",
+    "applyAndSave": "套用並儲存",
+    "attachScreenshot": "附加螢幕截圖",
+    "autoFixToAA": "自動修正至 AA",
+    "borderRadius": "邊框圓角",
+    "brandBasics": "品牌基礎",
+    "brandBasicsDescription": "你的標誌與頁尾的署名標章。名稱與標語位於「身分」。",
+    "brandLoading": "正在載入品牌…",
+    "brandSaved": "已儲存 ✓",
+    "colorsEditingPrefix": "正在編輯",
+    "colorsEditingSuffix": "模式的色盤。從上方列切換模式以編輯另一側。",
+    "copied": "已複製",
+    "copyCss": "複製 CSS",
+    "describeTheVibe": "描述氛圍",
+    "failingPairs": "未通過的配對 · {count}",
+    "fontCustomCurrent": "目前",
+    "fontCustomOption": "自訂——{family}",
+    "fontFallbackNote": "字體堆疊會退回系統字族，因此即使本機未安裝網路字型，預覽也一定會呈現。",
+    "fontFamily": "字型家族",
+    "fontMono": "等寬",
+    "fontMonoPlaceholder": "挑選一個等寬字型…",
+    "fontPickPlaceholder": "挑選一個字型…",
+    "fontSans": "無襯線",
+    "fontSansPlaceholder": "挑選一個無襯線字型…",
+    "fontSerif": "襯線",
+    "fontSerifPlaceholder": "挑選一個襯線字型…",
+    "footNote": "WCAG 2.1 · 文字 4.5:1（AA）／7:1（AAA），UI 元素 3:1（1.4.11）。裝飾性邊框僅供參考——不計入評分。半透明值會疊合到其背景上計算。",
+    "generate": "生成",
+    "generateSubtitle": "描述一種氛圍、放入螢幕截圖，或貼上網址。",
+    "generateTitle": "生成主題",
+    "groupDecorative": "裝飾",
+    "groupText": "文字",
+    "groupUiElements": "UI 元素",
+    "keyGateAddOneIn": "新增一個於",
+    "keyGatePrefix": "AI 生成需要一個",
+    "keyGateSettingsLink": "設定 → 密鑰",
+    "keyGateSuffix": "——或使用「給我驚喜」、挑選預設集，或直接編輯 token。",
+    "letterSpacing": "字元間距",
+    "letterSpacingNotePrefix": "預覽表面的預設字距。可使用",
+    "letterSpacingNoteSuffix": "工具類別逐元件覆寫。",
+    "levelLarge": "大",
+    "levelSubtle": "細微",
+    "logoStyle": "標誌樣式",
+    "logoStyleMonogram": "字母組合（我的縮寫）",
+    "logoStylePhoto": "重複使用我的個人相片",
+    "logoStyleUpload": "上傳標誌",
+    "logoStyleWordmark": "網站名稱（文字）",
+    "logoUpload": {
+      "errorNotImage": "請選擇圖片檔案。",
+      "errorTooLarge": "這張圖片太大（上限 8MB）。",
+      "errorReadFailed": "無法讀取這張圖片——請換一張試試。",
+      "uploadAriaLabel": "上傳標誌",
+      "description": "透明背景的 PNG 或 SVG 效果最佳。設定後，它會在頁首取代你的網站名稱。",
+      "remove": "移除標誌"
+    },
+    "modeDark": "深色",
+    "modeDarkLabel": "深色",
+    "modeLight": "淺色",
+    "modeLightLabel": "淺色",
+    "modeSwitch": {
+      "switchToDark": "切換為深色模式",
+      "switchToLight": "切換為淺色模式",
+      "colorMode": "色彩模式",
+      "lightMode": "淺色模式",
+      "darkMode": "深色模式"
+    },
+    "openColorPicker": "開啟 {token} 的選色器",
+    "outOf100": "/100",
+    "pasteUrl": "貼上網址",
+    "photoHint": "使用你在「身分」中的個人相片。",
+    "photoHintNoAvatar": "使用你在「身分」中的個人相片——請先在「身分」新增一張。",
+    "poweredByLabel": "顯示「Powered by」標章",
+    "presetCurrentTheme": "目前主題",
+    "presetCustom": "自訂",
+    "presetCustomAaFixed": "自訂（已修正至 AA）",
+    "presetFromScreenshot": "來自螢幕截圖",
+    "presetFromUrl": "來自 {host}",
+    "presetFromVibe": "氛圍：{vibe}",
+    "presets": "預設集",
+    "previewCards": "卡片",
+    "previewDashboard": "儀表板",
+    "previewPalette": "色盤",
+    "previewSite": "網站",
+    "previewTypography": "排版",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "無",
+    "radiusNote": "單一來源——sm/md/lg/xl 於匯出時衍生。",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "隨機產生主題",
+    "randomizeTitle": "隨機產生",
+    "removeImage": "移除圖片",
+    "removeUrl": "移除網址",
+    "requirementAdvisory": "建議性",
+    "save": "儲存",
+    "saveBrand": "儲存品牌",
+    "saving": "儲存中…",
+    "shadow": "陰影",
+    "shadowBold": "更強的浮起感，約為預設透明度的 2 倍。",
+    "shadowBrutal": "硬邊偏移、無模糊——適合粗獷主義／新粗獷主義。",
+    "shadowDefault": "shadcn 預設——溫和的層次感。",
+    "shadowNone": "扁平——任何地方都沒有陰影。",
+    "shadowSoft": "細微的環境深度，低對比。",
+    "subtitleAllPairsAA": "所有配對皆達 AA。",
+    "subtitleFailingAA": "{count, plural, other {# 組配對}}未通過 AA。",
+    "subtitleNoHardFailures": "沒有硬性失敗。",
+    "surpriseMe": "給我驚喜",
+    "tabA11y": "無障礙",
+    "tabBrand": "品牌",
+    "tabColors": "色彩",
+    "tabControls": "控制項",
+    "tabGenerate": "生成",
+    "tabOther": "其他",
+    "tabPreview": "預覽",
+    "tabType": "字體",
+    "themeSuggestionsAriaLabel": "主題建議",
+    "themeToggle": {
+      "toggleDarkMode": "切換深色模式"
+    },
+    "toastAlreadyAA": "已達 AA——無需修正。",
+    "toastAutoFixedToAA": "已自動修正至 AA。",
+    "toastChooseImage": "請選擇圖片檔案。",
+    "toastClipboardBlocked": "剪貼簿被封鎖——無法複製。",
+    "toastCopied": "已將 globals.css 複製到剪貼簿",
+    "toastFixedToAA": "已將 {count, plural, other {# 組配對}}修正至 AA",
+    "toastFixedToAADescription": "已保留色相與彩度。",
+    "toastGenerateFailed": "無法生成主題——請再試一次。",
+    "toastGenerateNetworkError": "網路錯誤——無法生成。",
+    "toastImageReadFailed": "無法讀取這張圖片——請換一張試試。",
+    "toastImageTooLarge": "這張圖片太大（上限 8MB）。",
+    "toastRandomized": "已隨機產生 · {label}",
+    "toastSaveFailed": "無法儲存主題。",
+    "toastSaveNetworkError": "網路錯誤——無法儲存。",
+    "toastSaved": "已儲存至 app/theme.css——重新載入即可在整個網站看到效果",
+    "toastSurprise": "驚喜 · {label}",
+    "toastThemeGenerated": "已生成主題",
+    "tokenOnToken": "{fg} 於 {bg} 上",
+    "trackingNormal": "正常",
+    "trackingTight": "緊",
+    "trackingTighter": "更緊",
+    "trackingWide": "寬",
+    "trackingWider": "更寬",
+    "trackingWidest": "最寬",
+    "typeYourOwnVibePrefix": "或在下方輸入你自己的氛圍。 · 按",
+    "typeYourOwnVibeSuffix": "重新洗牌",
+    "urlPlaceholder": "貼上網址——例如 linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "首次執行設定"
+    },
+    "nav": {
+      "back": "返回",
+      "next": "下一步",
+      "saving": "儲存中…",
+      "saved": "已儲存",
+      "finishAndSave": "完成並儲存"
+    },
+    "preview": {
+      "show": "預覽你的網站",
+      "hide": "隱藏預覽",
+      "liveLabel": "即時預覽",
+      "defaultName": "你的姓名",
+      "defaultRole": "你的角色",
+      "defaultHeroSubtitle": "問我關於我的作品、品味，或我正在打造的東西。",
+      "defaultCtaLabel": "與我聯絡",
+      "defaultComposerPlaceholder": "什麼都可以問我…",
+      "portfolio": "作品集",
+      "newChat": "新對話",
+      "searchChats": "搜尋對話",
+      "projects": "專案",
+      "recent": "最近",
+      "recentChatExample": "你最近打造了什麼？",
+      "heroGreeting": "嗨，我是 {firstName}。"
+    },
+    "previewMode": {
+      "light": "淺色",
+      "system": "系統",
+      "dark": "深色",
+      "ariaLabel": "以 {mode} 模式預覽"
+    },
+    "interview": {
+      "defaultName": "你的分身"
+    },
+    "save": {
+      "configFailed": "儲存設定失敗（{status}）",
+      "themeFailed": "儲存主題失敗（{status}）",
+      "genericError": "儲存時發生錯誤。",
+      "defaultHeroSubtitle": "問我關於我的作品、品味，或我正在打造的東西。",
+      "defaultComposerPlaceholder": "你想知道什麼？"
+    },
+    "steps": {
+      "identity": {
+        "label": "身分",
+        "title": "你的分身是誰？",
+        "blurb": "只要你的姓名和角色——其餘的由你的分身補齊。"
+      },
+      "brand": {
+        "label": "品牌",
+        "title": "打造專屬風格",
+        "blurb": "挑選一種外觀——它會在整個頁面預覽。連結為選填。"
+      },
+      "models": {
+        "label": "模型",
+        "title": "選擇大腦",
+        "blurb": "挑選你分身用來回覆的模型。"
+      },
+      "usage": {
+        "label": "用量",
+        "title": "設定你的防護規則",
+        "blurb": "每日上限，讓你的 AI 預算掌握在自己手中。"
+      },
+      "corpus": {
+        "label": "記憶",
+        "title": "給它你的故事",
+        "blurb": "讓你的分身訪談你——或貼上／上傳一些東西。這步可以略過。"
+      },
+      "review": {
+        "label": "檢視",
+        "title": "檢視並啟用",
+        "blurb": "確認一切，然後儲存並上線。"
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "你的姓名",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "角色或專長",
+        "placeholder": "應用 AI、UX 主導"
+      },
+      "derivedHint": "這就是我們需要的全部——你分身的問候語、標題與首頁文案都會據此填入。現在可以調整下方任何項目，或稍後在管理區、Theme Studio 中再修改，或讓你的分身<interview>訪談你</interview>。",
+      "voiceSection": {
+        "title": "微調口吻與細節",
+        "description": "問候語、標題、簡介與防護規則——全為選填。"
+      },
+      "shortBio": {
+        "label": "簡短介紹",
+        "placeholder": "用一兩句話介紹你是誰、你打造什麼。",
+        "hint": "一段定錨摘要。你的完整故事存放在稍後同步的知識庫中。"
+      },
+      "headline": {
+        "label": "頁首標題",
+        "placeholder": "Acme 的應用 AI、UX 主導"
+      },
+      "subheadline": {
+        "label": "頁首副標",
+        "placeholder": "一句簡短標語（選填）"
+      },
+      "greeting": {
+        "label": "聊天問候語",
+        "placeholder": "嗨——我是 {name} 的 AI 版本。問我關於我的作品、專案或背景。",
+        "hint": "訪客開啟聊天時看到的第一則訊息。"
+      },
+      "positioning": {
+        "label": "口吻與定位",
+        "placeholder": "以第一人稱、溫暖且簡潔地回答。緊扣檢索到的內容——切勿杜撰事實。",
+        "hint": "注入系統提示的自由文字規則——語氣、框架，以及如何處理未知。"
+      },
+      "guardrails": {
+        "label": "防護規則",
+        "placeholder": "只陳述檢索到的 CONTEXT 所支持的事實。\n切勿杜撰雇主、日期或數據。\n若不確定，就直說，並主動提議協助聯繫。",
+        "hint": "每行一條硬性規則。在系統提示中嚴格執行。"
+      },
+      "linksSection": {
+        "title": "在哪裡能找到你",
+        "description": "顯示在你網站上的連結——也是你分身的有用背景。全為選填。"
+      },
+      "email": {
+        "label": "電子郵件"
+      },
+      "derived": {
+        "whoNamed": "{first} 的 AI 分身",
+        "whoUnnamed": "一個 AI 分身",
+        "greeting": "嗨——我是{who}。問我關於我的作品、我的思考方式，或我正在打造的東西。",
+        "shortBio": "{role}。問我關於我的作品、我的思考方式，以及我正在打造的東西。",
+        "positioningWithRole": "以第一人稱、溫暖且簡潔地回答，就像一位深思熟慮、經驗豐富的 {role}。緊扣檢索到的內容——切勿杜撰事實、頭銜、日期或數字。先講成果，再講做法。若你不知道，就直說，並主動提議協助聯繫。",
+        "positioning": "以第一人稱、溫暖且簡潔地回答。緊扣檢索到的內容——切勿杜撰事實、頭銜、日期或數字。先講成果，再講做法。若你不知道，就直說，並主動提議協助聯繫。"
+      }
+    },
+    "brand": {
+      "themeLabel": "主題",
+      "themeDescription": "擲骰子或挑選一組起始色盤——整個頁面（色彩、圓角、陰影、字型）會立即更新。保持不動則沿用目前主題。",
+      "ctaSection": {
+        "title": "行動呼籲與頁尾",
+        "description": "你的頁首按鈕與「powered by」署名——全為選填。"
+      },
+      "ctaLabel": {
+        "label": "頁首按鈕文字",
+        "placeholder": "與我聯絡"
+      },
+      "ctaHref": {
+        "label": "頁首按鈕連結"
+      },
+      "poweredBy": {
+        "label": "顯示「Powered by Twinfolio」",
+        "description": "一個小型頁尾署名。關閉它即可打造完全白標的網站。"
+      }
+    },
+    "models": {
+      "defaultLabel": "預設模型",
+      "loadingCatalog": "正在載入目錄…",
+      "catalogFailed": "無法載入即時目錄——請直接輸入 OpenRouter 模型 id。",
+      "pickerPlaceholder": "選擇預設模型…",
+      "freeNote": "<strong>免費模型在這裡也很好用。</strong>OpenRouter 的 $0 模型透過相同的聊天 API 運作（有速率限制——大約每分鐘 20 次、每天 50 次，在你儲值 $10 額度後約每天 1,000 次）。你分身的記憶無論如何都在 Gemini File Search 上執行，所以免費模型對檢索沒有影響。"
+    },
+    "usage": {
+      "intro": "你的分身運作於<your>你的</your> AI 預算之上。這些上限可防止單一訪客——或忙碌的一天——把預算耗盡。",
+      "enforce": {
+        "label": "啟用用量限制",
+        "description": "關閉時，下方上限將被忽略，聊天不計量。"
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "每位訪客／天",
+          "hint": "單一訪客每天可使用的回合數。"
+        },
+        "siteTurns": {
+          "label": "全站每日回合數",
+          "hint": "所有訪客的回合總數。"
+        },
+        "siteTokens": {
+          "label": "全站每日 token 數",
+          "hint": "每日 token 總預算。"
+        }
+      },
+      "cost": {
+        "title": "在這些上限下的預估成本",
+        "freeModel": "免費模型",
+        "perDay": "／天",
+        "perVisitorCaption": "每位訪客，達其上限時",
+        "siteWideCaption": "全站上限",
+        "footnote": "使用 <model></model>、以每回合約 {tokens} token 估算的粗略值——實際成本會隨訊息長度而變。"
+      },
+      "limitMessage": {
+        "label": "達到上限的訊息",
+        "placeholder": "此示範運作於擁有者自己的 AI 預算之上，今日的額度已用盡。請明天再來看看。",
+        "hint": "達到任一上限時向訪客顯示。"
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "連接你的密鑰",
+        "description": "訪談、聊天與記憶都需要——儲存到你的環境中，之後不會再次顯示。",
+        "intro": "你的分身透過 OpenRouter <talks>說話</talks>，並透過 Gemini File Search <remembers>記憶</remembers>——一個代管、無資料庫的儲存庫。",
+        "openrouterLabel": "OpenRouter API 密鑰",
+        "geminiLabel": "Gemini API 密鑰"
+      },
+      "interview": {
+        "title": "讓你的分身訪談你",
+        "recommended": "建議",
+        "descriptionVoice": "即時語音對話（或改用打字）——它會詢問你的作品，並把你的回答轉成豐富的知識庫條目，就在這裡、幾分鐘內完成。",
+        "descriptionText": "它會詢問你的作品，並把你的回答轉成豐富的知識庫條目——這是你能給它的最多背景，幾分鐘內完成。",
+        "startButton": "開始訪談",
+        "needKey": "在上方新增 OpenRouter 密鑰（文字）或 Gemini 密鑰（語音）以啟用。",
+        "textReady": "文字訪談已就緒。在上方新增 Gemini 密鑰以啟用即時語音。"
+      },
+      "manual": {
+        "title": "或自己加入",
+        "description": "幾行字，或一份履歷／LinkedIn 匯出檔。",
+        "storyLabel": "你的故事",
+        "storyPlaceholder": "一兩行——你是誰、做什麼、幾個你引以為傲的專案。",
+        "storeReady": "已建立索引——儲存庫就緒",
+        "indexing": "建立索引中…",
+        "indexButton": "為我加入的內容建立索引",
+        "indexHint": "為你貼上的故事與任何上傳的檔案建立索引。",
+        "indexNeedKey": "在上方新增 Gemini 密鑰以建立索引。"
+      },
+      "toast": {
+        "indexFailed": "無法為你的故事建立索引。",
+        "indexed": "已建立索引——你的分身現在可以運用它",
+        "indexedCount": "儲存庫中有 {count, plural, other {# 個項目}}。",
+        "indexNetworkError": "網路錯誤——無法建立索引。"
+      },
+      "upload": {
+        "addFailed": "無法新增那些檔案。",
+        "added": "已將 {count, plural, other {# 個檔案}}加入你的知識庫。",
+        "networkError": "網路錯誤——無法上傳。",
+        "uploading": "上傳中…",
+        "dropzone": "放入履歷或文件——或點按以瀏覽",
+        "inCorpus": "知識庫中有 {count} 個"
+      }
+    },
+    "review": {
+      "customTheme": "自訂主題",
+      "unchangedTheme": "未變更（目前主題）",
+      "sections": {
+        "identity": "身分",
+        "look": "外觀",
+        "models": "模型",
+        "memoryAndKeys": "記憶與密鑰"
+      },
+      "rows": {
+        "name": "名稱",
+        "role": "角色",
+        "theme": "主題",
+        "poweredBy": "Powered-by 署名",
+        "default": "預設",
+        "openrouterKey": "OpenRouter 密鑰",
+        "geminiKey": "Gemini 密鑰",
+        "fileSearchStore": "File Search 儲存庫",
+        "contentSource": "內容來源",
+        "indexableFiles": "可建立索引的檔案"
+      },
+      "values": {
+        "shown": "顯示",
+        "hidden": "隱藏",
+        "notProvisioned": "尚未佈建",
+        "localFiles": "本機檔案",
+        "fileCount": "{count, plural, other {# 個檔案}}"
+      },
+      "status": {
+        "ready": "就緒",
+        "missing": "缺少"
+      },
+      "reassurance": {
+        "withTheme": "儲存會寫入你的設定並套用所選主題，然後帶你前往正式網站。在你儲存之前不會發佈任何內容，你也可以稍後從管理區重新執行此設定或調整任何項目。",
+        "noTheme": "儲存會寫入你的設定並帶你前往正式網站。在你儲存之前不會發佈任何內容，你也可以稍後從管理區重新執行此設定或調整任何項目。"
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "請選擇圖片檔案。",
+      "errorTooLarge": "這張圖片太大（上限 8MB）。",
+      "errorReadFailed": "無法讀取這張圖片——請換一張試試。",
+      "uploadAriaLabel": "上傳大頭貼",
+      "label": "大頭貼",
+      "hint": "拖放或點按以上傳。在那之前我們會先使用你的姓名縮寫。",
+      "remove": "移除"
+    },
+    "stepSwitcher": {
+      "stepCount": "第 {current} 步，共 {total} 步",
+      "title": "跳至某個步驟",
+      "description": "在設定步驟之間導覽。"
+    },
+    "themePicker": {
+      "surpriseToast": "驚喜——{label}",
+      "surpriseMe": "給我驚喜",
+      "fullControl": "想完全掌控色彩、字型、圓角與陰影嗎？設定完成後<studioLink>開啟 Theme Studio</studioLink>。"
+    },
+    "keyField": {
+      "connected": "已連接",
+      "disconnect": "中斷連線",
+      "removing": "移除中…",
+      "replace": "替換",
+      "replacePlaceholder": "貼上要替換的密鑰",
+      "showKey": "顯示密鑰",
+      "hideKey": "隱藏密鑰",
+      "cancel": "取消",
+      "test": "測試",
+      "testing": "測試中",
+      "save": "儲存",
+      "saving": "儲存中",
+      "valid": "有效",
+      "keySaved": "已儲存一組密鑰。",
+      "saved": "已儲存 {label}。",
+      "removed": "已移除 {label}。",
+      "validationFailed": "驗證失敗。",
+      "validatorUnreachable": "無法連線至驗證器，請再試一次。",
+      "saveFailed": "儲存失敗。",
+      "removeFailed": "無法移除密鑰。",
+      "serverUnreachable": "無法連線至伺服器，請再試一次。"
+    }
+  },
+  "interview": {
+    "title": "訪談",
+    "endAndReview": "結束並檢視",
+    "backToSetup": "返回設定",
+    "closeInterview": "關閉訪談",
+    "back": "返回",
+    "projectLabel": "專案 · {name}",
+    "voiceOffReason": "語音已在設定中關閉。",
+    "voiceNoGeminiReason": "新增 Gemini 密鑰以啟用語音。",
+    "chooser": {
+      "title": "把你的故事告訴你的分身",
+      "titleProject": "把 {name} 告訴你的分身",
+      "description": "你的分身會以你的身分回答，所以了解你的故事很有幫助。走過幾個問題，你的回答就會成為它在訪客聊天時可喚回的筆記。可以說出來，也可以照自己的步調打字。",
+      "descriptionProject": "幾個關於 {name} 的快速問題——問題、你如何打造、進展如何。你的回答會成為你分身在訪客詢問時可運用的筆記。可以說出來，也可以打字——哪種比較方便都行。",
+      "voiceTitle": "語音",
+      "voiceBadge": "最自然",
+      "voiceDescription": "與 Gemini Live 進行即時口語對話。儘管說——它會詢問並聆聽。",
+      "textTitle": "文字",
+      "textDescription": "照自己的步調打出回答。任何地方都能用——不需麥克風。",
+      "textNoOpenRouterReason": "連接 OpenRouter 以進行真正的訪談"
+    },
+    "voice": {
+      "splashTitle": "與 {name} 聊個透徹",
+      "splashDescription": "說出你的回答，它們就會成為你分身的記憶——只用你的麥克風，而且只保留逐字稿。",
+      "start": "開始語音訪談",
+      "preferToType": "比較想打字嗎？",
+      "errorTitle": "語音工作階段已停止",
+      "errorFallback": "通話被某事中斷了。",
+      "tryAgain": "再試一次",
+      "reviewCaptured": "檢視我們擷取到的內容",
+      "statusConnecting": "連線中…",
+      "statusPaused": "已暫停——準備好就繼續",
+      "statusMuted": "已靜音——點按麥克風以繼續",
+      "statusListening": "聆聽中——儘管對 {name} 說話",
+      "statusEnded": "通話已結束",
+      "costSoFar": "目前約 {amount}",
+      "transcriptLabel": "訪談逐字稿",
+      "mute": "將麥克風靜音",
+      "unmute": "取消麥克風靜音",
+      "pause": "暫停訪談",
+      "resume": "繼續訪談"
+    },
+    "text": {
+      "placeholder": "輸入你的回答…"
+    },
+    "review": {
+      "heading": "訪談完成",
+      "captured": "在整段對話中擷取了 {count} 行。",
+      "nothingCaptured": "這次沒有擷取到任何回答。"
+    },
+    "cost": {
+      "heading": "這花了多少成本",
+      "conversationTitle": "對話（Gemini Live）",
+      "noUsage": "此工作階段未回報任何用量。",
+      "tokens": "{count, number} 個 token",
+      "textNote": "文字訪談在你的 OpenRouter 聊天模型上執行，並由 OpenRouter 以該模型的每 token 費率計費（短對話通常只花不到一美分）。",
+      "savingTitle": "儲存到記憶",
+      "noteActual": "實際成本，來自你已儲存的筆記。",
+      "noteNotIndexed": "已儲存，尚未加入記憶——不收費。",
+      "noteEstimated": "從對話估算——儲存後通常會略低一些。",
+      "addNotesLabel": "將你的筆記加入記憶",
+      "tokensOneTime": "{count, number} 個 token · 一次性",
+      "storageLabel": "儲存＋未來每一次提問",
+      "disclaimer": "僅為估算 · 費率最後驗證於 {date} · 音訊 token 的計費高於文字。",
+      "free": "免費"
+    },
+    "result": {
+      "indexedTitle": "已加入你分身的記憶",
+      "savedTitle": "已儲存",
+      "indexedNote": "你的分身會在未來的對話中運用它。",
+      "downloadDistilled": "下載精煉後的筆記"
+    },
+    "download": {
+      "transcriptHeading": "訪談逐字稿",
+      "youLabel": "你"
+    },
+    "save": {
+      "addThisTo": "將這個加入",
+      "projectPrefix": "專案 ·",
+      "lockedToProject": "這場訪談是關於 {name} 的，所以會儲存到該專案。",
+      "optionProfile": "我的個人檔案——一般的關於我",
+      "optionProject": "專案 · {name}",
+      "optionNew": "+ 新專案…",
+      "newNamePlaceholder": "專案名稱（例如 Twinfolio）",
+      "suggestedHint": "為你建議——如果這其實是關於別的事，請更改。",
+      "findingHint": "正在為這個尋找最合適的位置…"
+    },
+    "profile": {
+      "heading": "要更新你的個人檔案嗎？",
+      "description": "這場訪談建議了這些身分變更。保持開啟即可在儲存時套用。",
+      "applyAria": "套用 {label} 更新"
+    },
+    "actions": {
+      "startAnother": "開始另一場",
+      "downloadTranscript": "下載逐字稿",
+      "done": "完成",
+      "saving": "儲存中…",
+      "saveToMemory": "儲存到記憶",
+      "discard": "捨棄",
+      "close": "關閉"
+    },
+    "toast": {
+      "saveError": "無法儲存到你分身的記憶。",
+      "saved": "已儲存到你分身的記憶。",
+      "savedNoGemini": "已儲存——新增 Gemini 密鑰，讓你的分身能運用它。",
+      "networkError": "網路錯誤——無法儲存。"
+    },
+    "noGeminiNote": "儲存會把這段對話轉成你分身的筆記。新增 Gemini 密鑰，讓它在聊天時也能喚回這些內容。",
+    "languageSelect": {
+      "label": "訪談語言",
+      "placeholder": "English"
+    },
+    "disabled": {
+      "heading": "訪談已關閉",
+      "description": "在你的設定中啟用它（<code>interview.enabled</code>），讓你的分身可以訪談你。",
+      "backToSite": "返回網站"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "用量",
+      "intro": "這個聊天運作於擁有者自己的 AI 預算之上。為了讓它對所有人都保持免費又快速，有溫和的每日限制——以下說明它們如何運作，以及你在這台裝置上用了多少。"
+    },
+    "midnight": "午夜",
+    "usedOfCap": "{used}／{cap}",
+    "tabs": {
+      "personal": "個人",
+      "siteWide": "全站"
+    },
+    "badge": {
+      "reached": "已達上限",
+      "approaching": "接近上限"
+    },
+    "personal": {
+      "activityTitle": "你的活動",
+      "activityScopeVisitor": "· 此訪客",
+      "activityScopeDevice": "· 此裝置",
+      "activityInfoLive": "你今日真實的伺服器端計數，由聊天路由強制執行。若無法取得即時計數，則回退至此瀏覽器的本機統計。",
+      "activityInfoLocal": "從儲存在此瀏覽器中的對話計算。其他裝置與無痕視窗各有自己的計數。",
+      "messagesTodayLabel": "今日訊息數",
+      "resetsAtLocal": "在你的當地時間 {time} 重設。",
+      "resetsAtMidnightLocal": "在你的當地時間午夜重設。",
+      "limitsOff": "此網站目前已關閉限制。",
+      "notMetered": "<strong>你沒有被計量。</strong>擁有者與受信任 IP 的請求不計入預算——而在本機開發中所有人都被視為擁有者，所以這裡維持為零。部署時設定 <code>ADMIN_TOKEN</code>，真實訪客就會計算在這裡。",
+      "conversations": "對話",
+      "totalMessages": "訊息總數",
+      "localStorageNote": "對話只儲存在此瀏覽器（localStorage）——不會傳送任何東西到伺服器來追蹤你，清除你的網站資料即可重設這些數字。"
+    },
+    "callout": {
+      "reachedTitle": "已達全站上限",
+      "consumedTitle": "今日全站預算已消耗 {pct}%",
+      "body": "所有訪客共享的反濫用上限。當任一每日上限觸發時，聊天會對<everyone>所有人</everyone>離線，直到滾動的 24 小時視窗滑過它為止{resetSuffix}——你的個人額度不會凌駕全站額度。",
+      "resetSuffix": "（在 {time} 重設）"
+    },
+    "site": {
+      "title": "全站今日",
+      "titleInfo": "在滾動的 24 小時視窗內由所有訪客共享，對比擁有者的每日預算。在聊天路由中於伺服器端強制執行。",
+      "messagesLabel": "訊息",
+      "messagesTooltip": "今日全站聊天訊息總數，對比上限。",
+      "messagesPerDayLabel": "每日訊息數",
+      "messagesPerDayTooltip": "全站聊天訊息總數，對比上限。",
+      "tokensLabel": "Token",
+      "tokensTooltip": "真實成本上限——今日所有訪客花費的 token，對比擁有者的每日預算。",
+      "tokensPerDayLabel": "每日 token 數",
+      "tokensPerDayTooltip": "真實成本上限——擁有者橫跨所有訪客的每日 token 預算。",
+      "resetsAt": "在 {time} 重設。",
+      "notMeteredNote": "目前你自己的請求未被計量（擁有者／本機開發），所以在真實訪客出現前這些可能顯示為零。 ",
+      "perInstanceNote": "在生產環境中這些計數依各伺服器執行個體分別追蹤，所以橫跨所有執行個體的真實總數可能更高——擁有者會在其儀表板上看到精確支出。 ",
+      "noHistoryNote": "滾動的 30 天歷史需要持久化儲存，而此部署未啟用——所以我們顯示即時總數，而非圖表。",
+      "limitingDisabled": "此網站目前已停用用量限制。",
+      "budgetNote": "這個聊天運作於擁有者自己的 AI 預算之上。上述上限讓它對所有人都保持免費又快速——當上限觸發時，聊天會對所有人暫停，直到視窗重設，訪客則會看到：<quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}：{used}／{cap}",
+      "ofCap": "／{cap}",
+      "messagesLeft": "今日剩餘 <value>{count}</value> {count, plural, other {則訊息}}",
+      "noCap": "未設定每日上限"
+    }
+  },
+  "models": {
+    "free": "免費",
+    "searchPlaceholder": "搜尋模型…",
+    "searchLabel": "搜尋模型",
+    "noMatches": "沒有符合「{query}」的模型。",
+    "supportsTools": "支援工具",
+    "drawerTitle": "選擇一個模型",
+    "drawerDescription": "搜尋並選取一個 AI 模型。",
+    "triggerPlaceholder": "選擇一個模型…"
+  }
+}

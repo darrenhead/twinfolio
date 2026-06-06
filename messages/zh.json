@@ -20,7 +20,9 @@
     "trigger": "语言",
     "title": "选择语言",
     "description": "设置界面语言。你作品集的内容将保持原样。",
-    "current": "当前语言"
+    "current": "当前语言",
+    "searchPlaceholder": "搜索语言…",
+    "noResults": "没有匹配你搜索的语言。"
   },
   "chat": {
     "composer": {
@@ -112,7 +114,8 @@
       "lightMode": "浅色模式"
     },
     "openSidebar": "打开侧边栏",
-    "closeSidebar": "关闭侧边栏"
+    "closeSidebar": "关闭侧边栏",
+    "getInTouch": "联系我"
   },
   "adminNav": {
     "dashboard": "仪表盘",
@@ -157,7 +160,7 @@
     "lockStudio": "锁定工作室",
     "incorrectPassword": "密码不正确。",
     "serverUnreachable": "无法连接服务器，请重试。",
-    "adminStudio": "管理工作室",
+    "adminStudio": "Admin Studio",
     "enterPasswordPrompt": "请输入管理员密码以继续。",
     "noPasswordSet": "此部署尚未设置管理员密码。",
     "passwordPlaceholder": "管理员密码",
@@ -177,7 +180,9 @@
     },
     "setupTokenPlaceholder": "一串很长的随机字符"
   },
-  "home": {},
+  "home": {
+    "defaultHeroSubtitle": "问我关于我的作品、我的品味，或我正在打造的东西。"
+  },
   "projects": {
     "heading": "项目",
     "intro": "我构建并交付过的作品。点击任意项目即可就它展开对话——询问它要解决的问题、采用的方法或技术细节。",
@@ -236,7 +241,7 @@
       "before": "尚未配置任何联系方式。请在",
       "after": "的 twinfolio.json 中或通过 /admin 添加。"
     },
-    "cardAriaLabel": "{label}：{value}"
+    "cardAriaLabel": "{label}: {value}"
   },
   "legal": {
     "lastUpdated": "最后更新：{updated}",
@@ -364,7 +369,7 @@
         "body": "姓名、角色、简介、定位与防护规则。"
       },
       "theme": {
-        "title": "主题工作室",
+        "title": "Theme Studio",
         "body": "颜色、圆角、字体与阴影——实时预览。"
       },
       "deploy": {
@@ -1169,7 +1174,7 @@
       },
       "role": {
         "label": "角色或专长",
-        "placeholder": "应用 AI、UX 负责人"
+        "placeholder": "Applied AI, UX Lead"
       },
       "derivedHint": "这就是我们所需的全部——你数字分身的问候语、标题和首页文案都由此生成。现在就调整下方的任何内容，或稍后在管理后台、主题工作室中优化，又或让你的数字分身<interview>访谈你</interview>。",
       "voiceSection": {
@@ -1375,7 +1380,7 @@
       "description": "在各设置步骤间切换。"
     },
     "themePicker": {
-      "surpriseToast": "惊喜——{label}",
+      "surpriseToast": "惊喜 — {label}",
       "surpriseMe": "给我个惊喜",
       "fullControl": "想要完全掌控颜色、字体、圆角和阴影？设置完成后 <studioLink>打开 Theme Studio</studioLink>。"
     },
@@ -1457,7 +1462,7 @@
       "heading": "本次花费",
       "conversationTitle": "对话（Gemini Live）",
       "noUsage": "本次会话未报告任何用量。",
-      "tokens": "{count, number} 个令牌",
+      "tokens": "{count, number} 个 token",
       "textNote": "文本访谈运行在你的 OpenRouter 聊天模型上，并按该模型的每令牌费率由 OpenRouter 计费（一段简短对话通常只需几分之一美分）。",
       "savingTitle": "保存到记忆",
       "noteActual": "实际成本，来自你保存的笔记。",

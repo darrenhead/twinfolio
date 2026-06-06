@@ -20,7 +20,9 @@
     "trigger": "Язык",
     "title": "Выберите язык",
     "description": "Задайте язык интерфейса. Содержимое вашего портфолио останется как есть.",
-    "current": "Текущий язык"
+    "current": "Текущий язык",
+    "searchPlaceholder": "Поиск языков…",
+    "noResults": "Нет языков, соответствующих вашему запросу."
   },
   "chat": {
     "composer": {
@@ -88,7 +90,7 @@
     "searchPlaceholder": "Найдите свои разговоры…",
     "searchEmptyNoChats": "Пока нет разговоров. Начните чат, и он появится здесь.",
     "searchEmptyNoMatches": "Совпадений нет.",
-    "poweredBy": "Работает на <strong>{name}</strong>",
+    "poweredBy": "На платформе <strong>{name}</strong>",
     "poweredByAria": "Работает на {name} — открыть проект",
     "legal": "Правовая информация",
     "privacy": "Конфиденциальность",
@@ -112,7 +114,8 @@
       "lightMode": "Светлая тема"
     },
     "openSidebar": "Открыть боковую панель",
-    "closeSidebar": "Закрыть боковую панель"
+    "closeSidebar": "Закрыть боковую панель",
+    "getInTouch": "Связаться"
   },
   "adminNav": {
     "dashboard": "Панель управления",
@@ -157,7 +160,7 @@
     "lockStudio": "Заблокировать Студию",
     "incorrectPassword": "Неверный пароль.",
     "serverUnreachable": "Не удалось связаться с сервером. Повторите попытку.",
-    "adminStudio": "Студия администратора",
+    "adminStudio": "Admin Studio",
     "enterPasswordPrompt": "Введите пароль администратора, чтобы продолжить.",
     "noPasswordSet": "Для этого развёртывания не задан пароль администратора.",
     "passwordPlaceholder": "Пароль администратора",
@@ -177,7 +180,9 @@
     },
     "setupTokenPlaceholder": "длинная случайная строка"
   },
-  "home": {},
+  "home": {
+    "defaultHeroSubtitle": "Спросите меня о моей работе, моих вкусах или о том, что я создаю."
+  },
   "projects": {
     "heading": "Проекты",
     "intro": "То, что я создал и выпустил. Откройте любой, чтобы поговорить о нём — спросите о задаче, подходе или технологиях.",
@@ -364,7 +369,7 @@
         "body": "Имя, роль, биография, позиционирование и ограничения."
       },
       "theme": {
-        "title": "Студия тем",
+        "title": "Theme Studio",
         "body": "Цвета, скругления, шрифты и тени — с предпросмотром в реальном времени."
       },
       "deploy": {
@@ -396,7 +401,7 @@
       "nameLabel": "Имя",
       "namePlaceholder": "Ваше имя",
       "roleLabel": "Роль",
-      "rolePlaceholder": "Инженер-продуктолог",
+      "rolePlaceholder": "Product Engineer",
       "shortBioLabel": "Краткая биография",
       "shortBioHint": "Одно-два предложения. Показывается в главном блоке.",
       "positioningLabel": "Позиционирование",
@@ -908,10 +913,10 @@
         "tag": "{count, plural, one {# тег} few {# тега} many {# тегов} other {# тега}}"
       },
       "groupHeading": {
-        "document": "{count, plural, one {Документ} few {Документа} many {Документов} other {Документа}}",
+        "document": "{count, plural, one {Документ} few {Документа} many {Документов} other {Документы}}",
         "topic": "{count, plural, one {Тема} few {Темы} many {Тем} other {Темы}}",
         "project": "{count, plural, one {Проект} few {Проекта} many {Проектов} other {Проекта}}",
-        "tag": "{count, plural, one {Тег} few {Тега} many {Тегов} other {Тега}}"
+        "tag": "{count, plural, one {Тег} few {Тега} many {Тегов} other {Теги}}"
       }
     },
     "map": {
@@ -1165,11 +1170,11 @@
     "identity": {
       "name": {
         "label": "Ваше имя",
-        "placeholder": "Ада Лавлейс"
+        "placeholder": "Ada Lovelace"
       },
       "role": {
         "label": "Роль или специальность",
-        "placeholder": "Прикладной ИИ, ведущий UX"
+        "placeholder": "Applied AI, UX Lead"
       },
       "derivedHint": "Это всё, что нам нужно — приветствие, заголовок и главный текст вашего двойника заполняются на основе этого. Скорректируйте что-либо ниже сейчас или уточните позже в админ-панели, Студии тем или позволив вашему двойнику <interview>взять у вас интервью</interview>.",
       "voiceSection": {

@@ -74,7 +74,7 @@ export function AdminLogin({ hasToken }: { hasToken: boolean }) {
               autoFocus
               autoComplete="current-password"
               className={cn(
-                "border-input bg-background focus-visible:border-ring focus-visible:ring-ring/25 h-11 w-full rounded-lg border pr-10 pl-3.5 text-sm shadow-xs outline-none transition-[color,box-shadow,border-color] focus-visible:ring-[3px]",
+                "border-input bg-background focus-visible:border-ring focus-visible:ring-ring/25 h-11 w-full rounded-lg border pe-10 ps-3.5 text-sm shadow-xs outline-none transition-[color,box-shadow,border-color] focus-visible:ring-[3px]",
                 error && "border-destructive",
               )}
             />
@@ -94,7 +94,7 @@ export function AdminLogin({ hasToken }: { hasToken: boolean }) {
           </Button>
         </form>
       ) : (
-        <div className="border-border bg-muted/30 text-muted-foreground w-full space-y-2 rounded-lg border p-4 text-left text-xs leading-relaxed">
+        <div className="border-border bg-muted/30 text-muted-foreground w-full space-y-2 rounded-lg border p-4 text-start text-xs leading-relaxed">
           <p>
             {t("setupSetPrefix")}{" "}
             <code className="bg-muted rounded px-1 py-0.5 font-mono">ADMIN_TOKEN</code>{" "}

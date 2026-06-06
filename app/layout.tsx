@@ -10,6 +10,7 @@ import { config } from "@/lib/config";
 import { localeDir } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
 import "./globals.css";
+import "flag-icons/css/flag-icons.min.css";
 
 // Favicon + apple-touch icon from the brand mark (uploaded logo, else photo).
 // Data-URL icons render in modern browsers; null leaves the framework default.

@@ -40,7 +40,7 @@ export function ThinkingIndicator() {
   const statusText = t(STATUS_KEYS[idx]);
 
   return (
-    <div className="ml-1 flex items-center gap-3">
+    <div className="ms-1 flex items-center gap-3">
       {/* Spinning crescent arc — 40% of the circumference visible. */}
       <div
         className="relative inline-flex shrink-0 items-center justify-center"

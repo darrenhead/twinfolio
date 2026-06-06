@@ -174,7 +174,7 @@ export function NewActionLauncher({
       <Plus className="size-[18px] shrink-0" strokeWidth={2.25} aria-hidden />
       <span className="group-data-[collapsible=icon]:hidden">{t("new")}</span>
       <ChevronDown
-        className="ml-auto size-4 shrink-0 opacity-70 group-data-[collapsible=icon]:hidden"
+        className="ms-auto size-4 shrink-0 opacity-70 group-data-[collapsible=icon]:hidden"
         aria-hidden
       />
     </button>
@@ -321,7 +321,7 @@ function ActionRow({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
+        "flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-start text-sm transition-colors hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
         emphasized && "bg-primary/5 font-medium",
       )}
     >

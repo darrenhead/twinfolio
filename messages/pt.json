@@ -20,7 +20,9 @@
     "trigger": "Idioma",
     "title": "Escolha um idioma",
     "description": "Defina o idioma da interface. O conteúdo do seu portfólio permanece como foi escrito.",
-    "current": "Idioma atual"
+    "current": "Idioma atual",
+    "searchPlaceholder": "Buscar idiomas…",
+    "noResults": "Nenhum idioma corresponde à sua busca."
   },
   "chat": {
     "composer": {
@@ -88,7 +90,7 @@
     "searchPlaceholder": "Pesquise nas suas conversas…",
     "searchEmptyNoChats": "Nenhuma conversa ainda. Inicie um chat e ele aparecerá aqui.",
     "searchEmptyNoMatches": "Nenhum resultado.",
-    "poweredBy": "Desenvolvido por <strong>{name}</strong>",
+    "poweredBy": "Desenvolvido com <strong>{name}</strong>",
     "poweredByAria": "Desenvolvido por {name} — abrir o projeto",
     "legal": "Jurídico",
     "privacy": "Privacidade",
@@ -112,7 +114,8 @@
       "lightMode": "Modo claro"
     },
     "openSidebar": "Abrir barra lateral",
-    "closeSidebar": "Fechar barra lateral"
+    "closeSidebar": "Fechar barra lateral",
+    "getInTouch": "Entre em contato"
   },
   "adminNav": {
     "dashboard": "Painel",
@@ -177,7 +180,9 @@
     },
     "setupTokenPlaceholder": "uma sequência longa e aleatória"
   },
-  "home": {},
+  "home": {
+    "defaultHeroSubtitle": "Pergunte-me sobre o meu trabalho, o meu gosto ou o que estou construindo."
+  },
   "projects": {
     "heading": "Projetos",
     "intro": "Coisas que construí e lancei. Abra qualquer uma para conversar sobre ela — pergunte sobre o problema, a abordagem ou a tecnologia.",
@@ -396,7 +401,7 @@
       "nameLabel": "Nome",
       "namePlaceholder": "Seu Nome",
       "roleLabel": "Cargo",
-      "rolePlaceholder": "Engenheiro(a) de Produto",
+      "rolePlaceholder": "Engenheiro de Produto",
       "shortBioLabel": "Biografia curta",
       "shortBioHint": "Uma ou duas frases. Exibida no hero.",
       "positioningLabel": "Posicionamento",
@@ -1169,7 +1174,7 @@
       },
       "role": {
         "label": "Cargo ou ofício",
-        "placeholder": "IA Aplicada, Líder de UX"
+        "placeholder": "Applied AI, UX Lead"
       },
       "derivedHint": "É tudo o que precisamos — a saudação, a headline e o texto do hero do seu twin são preenchidos a partir disso. Ajuste qualquer coisa abaixo agora, ou refine depois na administração, no Theme Studio, ou deixando seu twin <interview>entrevistar você</interview>.",
       "voiceSection": {

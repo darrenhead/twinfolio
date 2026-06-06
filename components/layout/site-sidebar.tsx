@@ -91,7 +91,7 @@ export function SiteSidebar({
   const navItems = NAV_ITEMS.filter((i) => i.href !== "/projects" || hasProjects)
 
   return (
-    <Sidebar collapsible="icon" className="border-r-0">
+    <Sidebar collapsible="icon" className="border-e-0">
       <SidebarHeader className="pb-0">
         {/* EXPANDED: brand mark on the left, collapse toggle on the right. */}
         <div className="flex items-center justify-between gap-2 px-2 pt-1 group-data-[collapsible=icon]:hidden">

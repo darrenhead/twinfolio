@@ -20,7 +20,9 @@
     "trigger": "Langue",
     "title": "Choisir une langue",
     "description": "Définissez la langue de l’interface. Le contenu de votre portfolio reste tel qu’il a été rédigé.",
-    "current": "Langue actuelle"
+    "current": "Langue actuelle",
+    "searchPlaceholder": "Rechercher des langues…",
+    "noResults": "Aucune langue ne correspond à votre recherche."
   },
   "chat": {
     "composer": {
@@ -112,7 +114,8 @@
       "lightMode": "Mode clair"
     },
     "openSidebar": "Ouvrir la barre latérale",
-    "closeSidebar": "Fermer la barre latérale"
+    "closeSidebar": "Fermer la barre latérale",
+    "getInTouch": "Me contacter"
   },
   "adminNav": {
     "dashboard": "Tableau de bord",
@@ -157,7 +160,7 @@
     "lockStudio": "Verrouiller le Studio",
     "incorrectPassword": "Mot de passe incorrect.",
     "serverUnreachable": "Impossible de joindre le serveur. Réessayez.",
-    "adminStudio": "Studio d’administration",
+    "adminStudio": "Admin Studio",
     "enterPasswordPrompt": "Saisissez votre mot de passe administrateur pour continuer.",
     "noPasswordSet": "Ce déploiement n’a aucun mot de passe administrateur défini.",
     "passwordPlaceholder": "Mot de passe administrateur",
@@ -177,7 +180,9 @@
     },
     "setupTokenPlaceholder": "une longue chaîne aléatoire"
   },
-  "home": {},
+  "home": {
+    "defaultHeroSubtitle": "Posez-moi des questions sur mon travail, mes goûts ou ce que je suis en train de créer."
+  },
   "projects": {
     "heading": "Projets",
     "intro": "Des choses que j’ai construites et livrées. Ouvrez-en une pour en discuter — posez des questions sur le problème, l’approche ou la technique.",
@@ -236,7 +241,7 @@
       "before": "Aucun canal de contact n’est encore configuré. Ajoutez-en sous",
       "after": "dans twinfolio.json ou via /admin."
     },
-    "cardAriaLabel": "{label} : {value}"
+    "cardAriaLabel": "{label}: {value}"
   },
   "legal": {
     "lastUpdated": "Dernière mise à jour : {updated}",
@@ -1457,7 +1462,7 @@
       "heading": "Ce que cela a coûté",
       "conversationTitle": "La conversation (Gemini Live)",
       "noUsage": "Aucune utilisation n’a été signalée pour cette session.",
-      "tokens": "{count, number} tokens",
+      "tokens": "{count, number} jetons",
       "textNote": "L’entretien textuel tourne sur votre modèle de discussion OpenRouter et est facturé par OpenRouter au tarif par token de ce modèle (généralement une fraction de centime pour une courte conversation).",
       "savingTitle": "Enregistrement en mémoire",
       "noteActual": "Coût réel, d’après vos notes enregistrées.",

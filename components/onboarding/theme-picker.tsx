@@ -20,7 +20,7 @@ const SURPRISE_SWATCHES = [
 ];
 
 const cardBase =
-  "group relative flex flex-col gap-2.5 rounded-xl border p-3 text-left transition-colors";
+  "group relative flex flex-col gap-2.5 rounded-xl border p-3 text-start transition-colors";
 
 /**
  * The onboarding theme experience — a compact slice of the Theme Studio. A grid

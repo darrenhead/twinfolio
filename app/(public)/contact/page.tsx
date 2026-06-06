@@ -141,7 +141,7 @@ function ContactCard({ channel }: { channel: Channel }) {
       <HugeiconsIcon
         icon={ArrowUpRight01Icon}
         strokeWidth={1.75}
-        className="text-muted-foreground/60 group-hover:text-foreground ml-auto size-4 shrink-0 transition-colors"
+        className="text-muted-foreground/60 group-hover:text-foreground ms-auto size-4 shrink-0 transition-colors"
       />
     </article>
   );

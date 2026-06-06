@@ -20,7 +20,9 @@
     "trigger": "Sprache",
     "title": "Sprache wählen",
     "description": "Lege die Sprache der Oberfläche fest. Die Inhalte deines Portfolios bleiben wie geschrieben.",
-    "current": "Aktuelle Sprache"
+    "current": "Aktuelle Sprache",
+    "searchPlaceholder": "Sprachen suchen…",
+    "noResults": "Keine Sprachen entsprechen deiner Suche."
   },
   "chat": {
     "composer": {
@@ -112,7 +114,8 @@
       "lightMode": "Heller Modus"
     },
     "openSidebar": "Seitenleiste öffnen",
-    "closeSidebar": "Seitenleiste schließen"
+    "closeSidebar": "Seitenleiste schließen",
+    "getInTouch": "Kontakt aufnehmen"
   },
   "adminNav": {
     "dashboard": "Dashboard",
@@ -157,7 +160,7 @@
     "lockStudio": "Studio sperren",
     "incorrectPassword": "Falsches Passwort.",
     "serverUnreachable": "Server konnte nicht erreicht werden. Versuche es erneut.",
-    "adminStudio": "Admin-Studio",
+    "adminStudio": "Admin Studio",
     "enterPasswordPrompt": "Gib dein Admin-Passwort ein, um fortzufahren.",
     "noPasswordSet": "Für dieses Deployment ist kein Admin-Passwort festgelegt.",
     "passwordPlaceholder": "Admin-Passwort",
@@ -177,7 +180,9 @@
     },
     "setupTokenPlaceholder": "eine lange zufällige Zeichenfolge"
   },
-  "home": {},
+  "home": {
+    "defaultHeroSubtitle": "Frag mich über meine Arbeit, meinen Geschmack oder woran ich gerade baue."
+  },
   "projects": {
     "heading": "Projekte",
     "intro": "Dinge, die ich gebaut und veröffentlicht habe. Öffne eines, um darüber zu chatten – frag nach dem Problem, dem Ansatz oder der Technik.",
@@ -364,7 +369,7 @@
         "body": "Name, Rolle, Bio, Positionierung und Leitplanken."
       },
       "theme": {
-        "title": "Theme-Studio",
+        "title": "Theme Studio",
         "body": "Farben, Radius, Schriften und Schatten – Live-Vorschau."
       },
       "deploy": {

@@ -140,7 +140,7 @@ function ConversationItem({
         triggerRipple(e)
       }}
       className={cn(
-        "text-muted-foreground hover:bg-foreground/10 hover:text-foreground relative mr-1 flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full transition",
+        "text-muted-foreground hover:bg-foreground/10 hover:text-foreground relative me-1 flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full transition",
         "opacity-70 group-hover:opacity-100 focus-visible:opacity-100",
         menuOpen && "bg-foreground/10 text-foreground opacity-100",
       )}

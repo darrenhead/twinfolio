@@ -20,7 +20,9 @@
     "trigger": "Idioma",
     "title": "Elige un idioma",
     "description": "Establece el idioma de la interfaz. El contenido de tu portafolio se mantiene tal como está escrito.",
-    "current": "Idioma actual"
+    "current": "Idioma actual",
+    "searchPlaceholder": "Buscar idiomas…",
+    "noResults": "Ningún idioma coincide con tu búsqueda."
   },
   "chat": {
     "composer": {
@@ -88,7 +90,7 @@
     "searchPlaceholder": "Busca en tus conversaciones…",
     "searchEmptyNoChats": "Aún no hay conversaciones. Inicia un chat y aparecerá aquí.",
     "searchEmptyNoMatches": "Sin coincidencias.",
-    "poweredBy": "Con la tecnología de <strong>{name}</strong>",
+    "poweredBy": "Desarrollado con <strong>{name}</strong>",
     "poweredByAria": "Con la tecnología de {name}: abrir el proyecto",
     "legal": "Legal",
     "privacy": "Privacidad",
@@ -112,7 +114,8 @@
       "lightMode": "Modo claro"
     },
     "openSidebar": "Abrir barra lateral",
-    "closeSidebar": "Cerrar barra lateral"
+    "closeSidebar": "Cerrar barra lateral",
+    "getInTouch": "Ponte en contacto"
   },
   "adminNav": {
     "dashboard": "Panel",
@@ -177,7 +180,9 @@
     },
     "setupTokenPlaceholder": "una cadena aleatoria larga"
   },
-  "home": {},
+  "home": {
+    "defaultHeroSubtitle": "Pregúntame sobre mi trabajo, mis gustos o lo que estoy construyendo."
+  },
   "projects": {
     "heading": "Proyectos",
     "intro": "Cosas que he construido y lanzado. Abre cualquiera para chatear sobre ella: pregunta por el problema, el enfoque o la tecnología.",
@@ -396,7 +401,7 @@
       "nameLabel": "Nombre",
       "namePlaceholder": "Tu nombre",
       "roleLabel": "Rol",
-      "rolePlaceholder": "Ingeniero de producto",
+      "rolePlaceholder": "Ingeniero de Producto",
       "shortBioLabel": "Biografía breve",
       "shortBioHint": "Una o dos frases. Se muestra en la portada.",
       "positioningLabel": "Posicionamiento",
@@ -1084,7 +1089,7 @@
     "presetCurrentTheme": "Tema actual",
     "presetFromScreenshot": "Desde captura de pantalla",
     "presetFromUrl": "Desde {host}",
-    "presetFromVibe": "Estilo: {vibe}"
+    "presetFromVibe": "Vibe: {vibe}"
   },
   "onboarding": {
     "header": {
@@ -1169,7 +1174,7 @@
       },
       "role": {
         "label": "Rol u oficio",
-        "placeholder": "IA aplicada, líder de UX"
+        "placeholder": "IA Aplicada, Líder de UX"
       },
       "derivedHint": "Eso es todo lo que necesitamos: el saludo, el titular y el texto de portada de tu twin se completan a partir de esto. Ajusta cualquier cosa de abajo ahora, o refínala más tarde en la administración, el Theme Studio o dejando que tu twin te <interview>entreviste</interview>.",
       "voiceSection": {

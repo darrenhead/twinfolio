@@ -41,7 +41,7 @@ export function ProjectHero({ project }: { project: Project }) {
   const badge = status ? STATUS[status] : undefined;
 
   return (
-    <div className="flex flex-col gap-5 text-left">
+    <div className="flex flex-col gap-5 text-start">
       <div className="flex items-center gap-4">
         {iconPath ? (
           // eslint-disable-next-line @next/next/no-img-element -- owner-supplied path, no loader/domain config

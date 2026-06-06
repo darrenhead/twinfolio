@@ -246,7 +246,7 @@ export function UsagePanel({
                   visitorTurnsToday >= liveCaps.perVisitorDailyTurns &&
                     liveCaps.perVisitorDailyTurns > 0,
                 )}
-                className="ml-auto"
+                className="ms-auto"
               />
             ) : null}
           </header>

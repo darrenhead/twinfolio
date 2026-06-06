@@ -80,7 +80,7 @@ function StudioShellInner({ hasOpenRouter }: StudioShellProps) {
           value={editorTab}
           onValueChange={(v) => setEditorTab(v as EditorTab)}
           className={cn(
-            "min-h-0 flex-col gap-0 overflow-hidden border-b border-border bg-background lg:flex lg:border-r lg:border-b-0",
+            "min-h-0 flex-col gap-0 overflow-hidden border-b border-border bg-background lg:flex lg:border-e lg:border-b-0",
             mobilePane === "controls" ? "flex" : "hidden",
           )}
         >

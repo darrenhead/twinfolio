@@ -134,7 +134,7 @@ export function UsageStep({ draft, update }: StepProps) {
             <div>
               <div className="text-lg font-semibold tabular-nums">
                 {formatUsd(est.perVisitorUsd)}
-                <span className="ml-0.5 text-xs font-normal text-muted-foreground">
+                <span className="ms-0.5 text-xs font-normal text-muted-foreground">
                   {t("usage.cost.perDay")}
                 </span>
               </div>
@@ -143,7 +143,7 @@ export function UsageStep({ draft, update }: StepProps) {
             <div>
               <div className="text-lg font-semibold tabular-nums">
                 {formatUsd(est.siteUsd)}
-                <span className="ml-0.5 text-xs font-normal text-muted-foreground">
+                <span className="ms-0.5 text-xs font-normal text-muted-foreground">
                   {t("usage.cost.perDay")}
                 </span>
               </div>

@@ -599,7 +599,7 @@ function DetailPanel({
     <aside
       role="dialog"
       aria-label={t("graph.detailsAria", { kind: kindLabel(t, node.kind), label: node.label })}
-      className="bg-background/95 motion-safe:animate-in motion-safe:slide-in-from-right-3 motion-safe:fade-in-0 motion-safe:duration-200 absolute inset-y-0 right-0 flex w-[280px] max-w-[85%] flex-col border-l border-border backdrop-blur-sm"
+      className="bg-background/95 motion-safe:animate-in motion-safe:slide-in-from-right-3 motion-safe:fade-in-0 motion-safe:duration-200 absolute inset-y-0 right-0 flex w-[280px] max-w-[85%] flex-col border-s border-border backdrop-blur-sm"
     >
       <div className="flex items-start justify-between gap-2 border-b border-border p-4">
         <div className="min-w-0">
@@ -619,7 +619,7 @@ function DetailPanel({
           type="button"
           onClick={onClose}
           aria-label={t("graph.closeDetails")}
-          className="text-muted-foreground hover:text-foreground hover:bg-accent -mr-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md transition-colors"
+          className="text-muted-foreground hover:text-foreground hover:bg-accent -me-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md transition-colors"
         >
           <X className="size-4" aria-hidden />
         </button>

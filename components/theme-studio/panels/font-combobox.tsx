@@ -81,7 +81,7 @@ export function FontCombobox({
         }}
         aria-label={resolvedPlaceholder}
         className={cn(
-          "h-9 w-full appearance-none truncate rounded-md border border-input bg-background pl-3 pr-8 text-sm text-foreground transition-colors hover:bg-muted/50 focus:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30",
+          "h-9 w-full appearance-none truncate rounded-md border border-input bg-background ps-3 pe-8 text-sm text-foreground transition-colors hover:bg-muted/50 focus:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30",
         )}
         style={{ fontFamily: currentStack || undefined }}
       >

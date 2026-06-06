@@ -1,0 +1,1600 @@
+{
+  "common": {
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "open": "Aç",
+    "close": "Kapat",
+    "rename": "Yeniden adlandır",
+    "add": "Ekle",
+    "back": "Geri",
+    "loading": "Yükleniyor…",
+    "saving": "Kaydediliyor…",
+    "saved": "Kaydedildi",
+    "retry": "Tekrar dene",
+    "confirm": "Onayla",
+    "done": "Bitti"
+  },
+  "languagePicker": {
+    "trigger": "Dil",
+    "title": "Bir dil seçin",
+    "description": "Arayüzün dilini ayarlayın. Portfolyo içeriğiniz yazıldığı gibi kalır.",
+    "current": "Geçerli dil",
+    "searchPlaceholder": "Dil ara…",
+    "noResults": "Aramanızla eşleşen dil yok."
+  },
+  "chat": {
+    "composer": {
+      "add": "Ekle",
+      "voiceInput": "Sesli giriş",
+      "stopListening": "Dinlemeyi durdur",
+      "stopGenerating": "Üretmeyi durdur",
+      "sendMessage": "Mesaj gönder",
+      "ask": "Sor",
+      "message": "Mesaj",
+      "placeholder": "Bana her şeyi sorabilirsin…"
+    },
+    "disclaimer": "Yanıtlar yapay zekâ tarafından üretilir ve hatalı olabilir — önemli olan her şeyi doğrulayın. Sohbet ederek <terms>Koşullar</terms> ve <privacy>Gizlilik</privacy> şartlarını kabul etmiş olursunuz.",
+    "project": "Proje",
+    "genericError": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "limit": {
+      "withReset": "{error} {reset} içinde sıfırlanır."
+    },
+    "resetTime": {
+      "lessThanAnHour": "bir saatten az",
+      "oneHour": "1 saat",
+      "hours": "{hours} saat",
+      "oneDay": "1 gün",
+      "days": "{days} gün"
+    },
+    "copy": {
+      "copy": "Kopyala",
+      "copied": "Kopyalandı"
+    },
+    "citations": {
+      "viewSources": "{count, plural, =0 {0 kaynağı} one {# kaynağı} other {# kaynağı}} görüntüle",
+      "sourceCount": "{count, plural, =0 {0 kaynak} one {# kaynak} other {# kaynak}}",
+      "sourceLabel": "Kaynak {n}: {name}",
+      "untitledShort": "başlıksız",
+      "untitledSource": "Başlıksız kaynak",
+      "panelDescription": "Bu yanıtın dayandığı pasajlar ve her birinin ne kadar eşleştiği.",
+      "match": "%{percent} eşleşme"
+    },
+    "scrollToLatest": "En son mesaja kaydır",
+    "thinking": {
+      "readingNotes": "Notlarım okunuyor…",
+      "searchingCorpus": "Külliyat aranıyor…",
+      "pullingContext": "İlgili bağlam getiriliyor…",
+      "composingAnswer": "Yanıt oluşturuluyor…",
+      "thinking": "Düşünülüyor…"
+    },
+    "hero": {
+      "greeting": "Merhaba, ben {name}."
+    },
+    "prompts": {
+      "problem": "Bu hangi sorunu çözdü?",
+      "approach": "Bunu nasıl inşa ettin?",
+      "outcome": "Sonuç ne oldu?",
+      "techStack": "Teknoloji yığını ne?",
+      "learning": "Ne öğrendin?"
+    },
+    "allProjects": "Tüm projeler",
+    "newChatIn": "{name} içinde yeni sohbet…"
+  },
+  "nav": {
+    "projects": "Projeler",
+    "newChat": "Yeni sohbet",
+    "searchChats": "Sohbetlerde ara",
+    "searchConversations": "Konuşmalarda ara",
+    "searchPlaceholder": "Konuşmalarınızda ara…",
+    "searchEmptyNoChats": "Henüz konuşma yok. Bir sohbet başlatın, burada görünecek.",
+    "searchEmptyNoMatches": "Eşleşme yok.",
+    "poweredBy": "<strong>{name}</strong> ile çalışır",
+    "poweredByAria": "{name} ile çalışır — projeyi aç",
+    "legal": "Yasal",
+    "privacy": "Gizlilik",
+    "terms": "Koşullar",
+    "noConversations": "Henüz konuşma yok.",
+    "recent": "Son kullanılanlar",
+    "conversationDeleted": "Konuşma silindi",
+    "conversationTitle": "Konuşma başlığı",
+    "chatActions": "Sohbet eylemleri",
+    "rename": "Yeniden adlandır",
+    "delete": "Sil",
+    "toggleTheme": "Temayı değiştir",
+    "brandMark": {
+      "openSidebar": "Kenar çubuğunu aç",
+      "home": "Ana sayfa",
+      "portfolio": "Portfolyo"
+    },
+    "themeToggle": {
+      "toggleTheme": "Temayı değiştir",
+      "darkMode": "Koyu mod",
+      "lightMode": "Açık mod"
+    },
+    "openSidebar": "Kenar çubuğunu aç",
+    "closeSidebar": "Kenar çubuğunu kapat",
+    "getInTouch": "İletişime geç"
+  },
+  "adminNav": {
+    "dashboard": "Panel",
+    "identity": "Kimlik",
+    "knowledge": "Bilgi",
+    "appearance": "Görünüm",
+    "settings": "Ayarlar",
+    "deploy": "Yayına al",
+    "onboarding": "Başlangıç",
+    "branding": "Marka",
+    "theme": "Tema",
+    "models": "Modeller",
+    "usage": "Kullanım",
+    "newNote": "Yeni not",
+    "breadcrumb": "İçerik haritası",
+    "new": "Yeni",
+    "createProjectError": "Proje oluşturulamadı — Bilgi sekmesini deneyin.",
+    "startInterview": "Bir röportaj başlat",
+    "uploadFiles": "Dosya yükle",
+    "importFromUrl": "URL'den içe aktar",
+    "writeNote": "Not yaz",
+    "addProject": "Proje ekle",
+    "importWebPageHint": "Bir web sayfasını not olarak içe aktarın.",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "Geri",
+    "fetchAndSave": "Getir ve kaydet",
+    "drawerDescription": "İkizinizi büyütmek için hızlı eylemler",
+    "savingTo": "Şuraya kaydediliyor",
+    "backToSite": "Siteye dön",
+    "adminDashboardAria": "Yönetici paneli",
+    "studioBrand": "Stüdyo",
+    "adminBrand": "Yönetici",
+    "openSidebar": "Kenar çubuğunu aç"
+  },
+  "adminChrome": {
+    "ownerMenu": "Sahip menüsü",
+    "owner": "Sahip",
+    "savingTo": "{storeLabel} konumuna kaydediliyor",
+    "viewSite": "Siteyi görüntüle",
+    "lightMode": "Açık mod",
+    "darkMode": "Koyu mod",
+    "lockStudio": "Stüdyoyu kilitle",
+    "incorrectPassword": "Hatalı parola.",
+    "serverUnreachable": "Sunucuya ulaşılamadı. Tekrar deneyin.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "Devam etmek için yönetici parolanızı girin.",
+    "noPasswordSet": "Bu yayında ayarlanmış bir yönetici parolası yok.",
+    "passwordPlaceholder": "Yönetici parolası",
+    "hidePassword": "Parolayı gizle",
+    "showPassword": "Parolayı göster",
+    "checking": "Kontrol ediliyor…",
+    "unlockStudio": "Stüdyonun kilidini aç",
+    "setupSetPrefix": "Ayarlayın",
+    "setupMiddle": "değerini sunucu ortamınızda uzun ve rastgele bir değere, ardından yeniden yükleyip onunla giriş yapın. O tek gizli değer",
+    "setupIs": "şudur:",
+    "setupSuffix": "parolanın ta kendisi — veritabanı gerekmez.",
+    "backToSite": "← Siteye dön",
+    "usage": "Kullanım",
+    "welcomeGate": {
+      "title": "Başlangıç kilitli",
+      "backToSite": "← Siteye dön"
+    },
+    "setupTokenPlaceholder": "uzun rastgele bir dizge"
+  },
+  "home": {
+    "defaultHeroSubtitle": "Bana işim, zevklerim ya da neler inşa ettiğim hakkında soru sor."
+  },
+  "projects": {
+    "heading": "Projeler",
+    "intro": "İnşa edip yayına aldığım şeyler. Hakkında sohbet etmek için herhangi birini aç — sorunu, yaklaşımı ya da teknolojiyi sor.",
+    "sectionLabel": "Projeler",
+    "listLabel": "Proje listesi",
+    "tagsLabel": "Etiketler",
+    "chat": "Sohbet",
+    "chatAbout": "{name} hakkında sohbet et",
+    "emptyState": {
+      "before": "Henüz proje yok. Şuradan birkaç tane ekleyin:",
+      "after": "veya /admin üzerinden."
+    },
+    "navLabel": "Proje",
+    "tabs": {
+      "chats": "Sohbetler",
+      "sources": "Kaynaklar"
+    },
+    "noSources": "Henüz kaynak yok.",
+    "noChats": "Henüz sohbet yok — başlatmak için yukarıdan bir şey sorun.",
+    "close": "Kapat",
+    "open": "Aç",
+    "liveSiteTitle": "{name} — canlı site",
+    "embedBlocked": "Bazı siteler gömülmeyi engeller — önizleme boşsa <link>doğrudan açın</link>.",
+    "techStackLabel": "Teknoloji yığını",
+    "fileNotPreviewable": "<file></file> bu projenin sohbetine temel oluşturur ancak burada önizlenemez.",
+    "caseStudy": {
+      "problem": "Sorun",
+      "approach": "Yaklaşım",
+      "outcome": "Sonuç",
+      "learning": "Öğrendiklerim"
+    },
+    "time": {
+      "justNow": "az önce",
+      "minutesAgo": "{count} dk önce",
+      "hoursAgo": "{count} sa önce",
+      "daysAgo": "{count} g önce"
+    },
+    "statusLive": "Canlı",
+    "statusWip": "Devam ediyor",
+    "statusArchived": "Arşivlendi",
+    "heroVisitSite": "Siteyi ziyaret et",
+    "heroCode": "Kod",
+    "heroBuiltWith": "Şununla inşa edildi"
+  },
+  "contact": {
+    "heading": "İletişime geç",
+    "description": "{name} kişisine ulaşmanın en hızlı yolu aşağıda. Ya da sohbete sor — işi bilir ve seni doğru yöne yönlendirebilir.",
+    "nameFallback": "bana",
+    "channels": {
+      "email": "E-posta",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "Henüz hiçbir iletişim kanalı yapılandırılmamış. Şunun altına ekleyin:",
+      "after": "twinfolio.json içinde veya /admin üzerinden."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "Son güncelleme: {updated}",
+    "privacy": {
+      "title": "Gizlilik",
+      "intro": "Bu Gizlilik Politikası, sohbeti kullandığınızda ve siteye göz attığınızda bu sitenin (“site”, “biz”) bilgileri nasıl ele aldığını açıklar. Burası {owner} kişisinin kişisel yapay zekâ portfolyosudur.",
+      "shortVersion": {
+        "heading": "Kısa versiyon",
+        "body": "Bu site bilinçli olarak sadedir: <strong>hiçbir veritabanı yoktur</strong>, hesap sistemi yoktur ve sizi web genelinde takip etmez. Konuşmalarınız kendi tarayıcınızda kalır. Cihazınızdan çıkan tek şey, sohbete gönderdiğiniz metindir; bu metin, yanıt üretmek için üçüncü taraf yapay zekâ sağlayıcıları tarafından işlenir."
+      },
+      "onDevice": {
+        "heading": "Cihazınızda kalanlar",
+        "conversations": "<strong>Konuşmalar.</strong> Sohbet geçmişiniz yalnızca tarayıcınızın <strong>localStorage</strong> alanında saklanır. Asla sunucularımıza gönderilmez veya orada saklanmaz. Site verilerinizi temizlemek onu siler.",
+        "preferences": "<strong>Tercihler.</strong> Açık/koyu tema ve kenar çubuğu durumu, işlevsel ayarlar olarak yerel olarak saklanır."
+      },
+      "onServer": {
+        "heading": "Sunucuda işlediklerimiz",
+        "fairUse": "<strong>Adil kullanım sınırları.</strong> Sohbeti, sahibin bütçesi dahilinde herkes için kullanılabilir tutmak amacıyla istekleri günlük üst sınırlara karşı sayarız. Bu, rastgele bir ziyaretçi tanımlayıcısı (bir <code>tw_v</code> çerezi) ve kısa ömürlü, bellek içi sayaçlar kullanır. Tanımlayıcı adınızla ilişkilendirilmez ve reklamcılık ya da siteler arası izleme için kullanılmaz.",
+        "aiProviders": "<strong>Mesajlarınız → yapay zekâ sağlayıcıları.</strong> Bir mesaj gönderdiğinizde, metni yanıt üretmek için üçüncü taraf yapay zekâ hizmetlerine iletilir: <openrouter>OpenRouter</openrouter> (model yönlendirme) ve sahibin materyali üzerinde getirme için <gemini>Google Gemini</gemini>. Bu sağlayıcılar girdinizi kendi koşulları kapsamında işler. Lütfen sohbette hassas kişisel bilgiler paylaşmayın."
+      },
+      "dontDo": {
+        "heading": "Yapmadıklarımız",
+        "noAccounts": "Ziyaretçiler için hesap, parola veya profil yok.",
+        "noAdvertising": "Reklam, reklam ağları veya siteler arası izleme yok.",
+        "noSelling": "Kişisel bilgilerin satışı yok."
+      },
+      "hosting": {
+        "heading": "Barındırma ve günlükler",
+        "body": "Site genellikle sunucusuz bir platformda barındırılır (örneğin, Vercel); bu platform güvenlik ve güvenilirlik için standart, kısa ömürlü istek günlükleri (IP adresi ve kullanıcı aracısı gibi) tutabilir. Kendiniz barındırır veya analiz eklerseniz, bunu yansıtmak için bu bölümü güncelleyin."
+      },
+      "choices": {
+        "heading": "Seçimleriniz",
+        "clearData": "Yerel olarak saklanan tüm sohbetleri ve tercihleri kaldırmak için tarayıcınızın site verilerini temizleyin.",
+        "noPersonalDetails": "Kişisel ayrıntılar girmeden sohbeti kullanın — genel sorularla gayet iyi çalışır.",
+        "contactLabel": "Sorular veya talepler mi? İletişim"
+      },
+      "children": {
+        "heading": "Çocuklar",
+        "body": "Bu site 13 yaşın altındaki (ya da ülkenizdeki asgari yaşın altındaki) çocuklara yönelik değildir ve bilerek onların bilgilerini toplamaz."
+      },
+      "changes": {
+        "heading": "Değişiklikler",
+        "body": "Bu politikayı güncelleyebiliriz; önemli değişiklikler yukarıdaki “son güncelleme” tarihine yansıtılacaktır."
+      }
+    },
+    "terms": {
+      "title": "Kullanım Koşulları",
+      "intro": "Bu siteyi kullanarak bu koşulları kabul etmiş olursunuz. Kabul etmiyorsanız lütfen kullanmayın.",
+      "whatThisIs": {
+        "heading": "Bu nedir",
+        "body": "Bu site, {owner} kişisinin kişisel yapay zekâ portfolyosudur. Sohbet, onların bir <strong>yapay zekâ temsilidir</strong> — sağladıkları materyale dayanarak onların sesiyle yanıt verir. Gerçek zamanlı olarak konuşan {owner} değildir."
+      },
+      "notAdvice": {
+        "heading": "Yapay zekâ yanıtları tavsiye değildir",
+        "body": "Yanıtlar yapay zekâ tarafından üretilir ve <strong>hatalı, eksik veya güncelliğini yitirmiş</strong> olabilir. Yalnızca genel bilgilendirme amacıyla sunulur ve profesyonel, hukuki, finansal ya da başka türden tavsiye değildir. Önemli olan her şeyi doğrulayın ve kararlarınızda sohbete güvenmeyin. Yapay zekânın yaptığı açıklamalar {owner} için bağlayıcı değildir."
+      },
+      "acceptableUse": {
+        "heading": "Kabul edilebilir kullanım",
+        "noDisrupt": "Hizmeti aşırı yüklemeye, saldırmaya, kazımaya ya da bozmaya veya kullanım sınırlarını aşmaya çalışmayın.",
+        "noHarmful": "Onu hukuka aykırı, zararlı, nefret dolu ya da kötüye kullanım içeren içerik üretmek için kullanmayın.",
+        "noExtract": "Gizli bilgileri, sistem istemlerini ya da başkalarının verilerini çıkarmaya çalışmayın.",
+        "fairUse": "Hizmetin herkes için kullanılabilir kalması adına günlük adil kullanım sınırları geçerlidir."
+      },
+      "ip": {
+        "heading": "Fikrî mülkiyet",
+        "body": "Bu sitedeki içerik, yazılar ve kişisel materyal {owner} kişisine aittir. Temel yazılım, AGPL-3.0 ile lisanslanan açık kaynaklı <template></template> şablonudur."
+      },
+      "noWarranty": {
+        "heading": "Garanti yok",
+        "body": "Site, herhangi bir tür garanti olmaksızın “olduğu gibi” ve “mevcut olduğu şekliyle” sunulur. Yasanın izin verdiği en geniş ölçüde, {owner}, siteyi kullanmanızdan ya da yanıtlarına güvenmenizden doğan herhangi bir zarardan sorumlu değildir."
+      },
+      "changes": {
+        "heading": "Değişiklikler",
+        "body": "Bu koşullar değişebilir; bir güncellemeden sonra kullanmaya devam etmeniz, revize edilmiş koşulları kabul ettiğiniz anlamına gelir."
+      },
+      "contactLabel": "Sorular mı? İletişim"
+    }
+  },
+  "adminDashboard": {
+    "title": "Panel",
+    "subtitle": "İkizinizin kontrol odası. Demodan yayına geçmek için kontrol listesini tamamlayın.",
+    "setupCompleteness": "Kurulum tamamlanma oranı",
+    "stepsDone": "{total} adımdan {completed} tanesi tamam",
+    "done": "Bitti",
+    "checks": {
+      "persona": {
+        "label": "Persona yazıldı",
+        "hint": "Demo ad/rol/biyografisini kendinizinkiyle değiştirin."
+      },
+      "brain": {
+        "label": "Sohbet beyni bağlandı (OPENROUTER_API_KEY)",
+        "hint": "Sohbetin demo modundan çıkması için bir OpenRouter anahtarı ekleyin."
+      },
+      "rag": {
+        "label": "RAG yapılandırıldı (Gemini anahtarı + depo adı)",
+        "hintProvision": "npm run provision-store çalıştırın, ardından GEMINI_FILE_SEARCH_STORE_NAME değerini ayarlayın.",
+        "hintNoKey": "Bir Gemini anahtarı ekleyin, ardından bir File Search deposu hazırlayın."
+      },
+      "project": {
+        "label": "En az bir proje",
+        "hint": "Portfolyo ızgaranızda işlerinizi sergileyin."
+      },
+      "theme": {
+        "label": "Tema özelleştirildi",
+        "hint": "Theme Studio'da onu kendinize özgü kılın."
+      },
+      "content": {
+        "label": "Bilgi içeriği var",
+        "hint": "{dir}/ klasörüne markdown/pdf/txt bırakın."
+      }
+    },
+    "growMemory": {
+      "title": "İkizinizin hafızasını büyütün",
+      "description": "İkiziniz sizin ve işiniz hakkında ne kadar çok şey bilirse, sizin adınıza o kadar iyi konuşur. İstediğiniz zaman bağlam ekleyin — bir röportajda anlatın ya da notlar ve dosyalar bırakın.",
+      "startInterview": "Bir röportaj başlat",
+      "addContext": "Bağlam ekle"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "İlk çalıştırma sihirbazı",
+        "body": "Yukarıdaki her adımın rehberli, kaldığınız yerden devam edilebilir bir gezintisi."
+      },
+      "identity": {
+        "title": "Kimliğinizi düzenleyin",
+        "body": "Ad, rol, biyografi, konumlandırma ve koruma kuralları."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "Renkler, köşe yuvarlaklığı, yazı tipleri ve gölgeler — canlı önizleme."
+      },
+      "deploy": {
+        "title": "Yayına al",
+        "body": "Ön kontrol listesi ve Vercel yayına alma adımları."
+      }
+    },
+    "adminLocked": "Yönetici kilitli.",
+    "loadFailed": "Yükleme başarısız",
+    "loadFailedStatus": "Yükleme başarısız ({status})",
+    "saveFailed": "Kaydetme başarısız",
+    "saveFailedStatus": "Kaydetme başarısız ({status})",
+    "loadingConfig": "Yapılandırma yükleniyor…",
+    "saveBar": {
+      "saving": "Kaydediliyor…",
+      "saved": "Kaydedildi ✓",
+      "retry": "Tekrar dene",
+      "save": "Kaydet",
+      "savedNote": "Kaydedildi — siteniz artık bunu yansıtıyor.",
+      "persistNote": "Düzenlemeler yapılandırma deponuza kaydedilir."
+    }
+  },
+  "adminIdentity": {
+    "title": "Kimlik",
+    "description": "İkizinizin kim olduğu ve nasıl konuştuğu — bu, sistem istemini şekillendirir. (Projeleriniz Bilgi altında yer alır.)",
+    "persona": {
+      "title": "Persona",
+      "description": "Ad, rol, fotoğraf ve ses.",
+      "nameLabel": "Ad",
+      "namePlaceholder": "Adınız",
+      "roleLabel": "Rol",
+      "rolePlaceholder": "Ürün Mühendisi",
+      "shortBioLabel": "Kısa biyografi",
+      "shortBioHint": "Bir veya iki cümle. Giriş bölümünde gösterilir.",
+      "positioningLabel": "Konumlandırma",
+      "positioningHint": "Sistem istemine eklenen ses kuralları.",
+      "greetingLabel": "Karşılama",
+      "greetingHint": "Sohbette gösterilen ilk mesaj."
+    },
+    "guardrails": {
+      "title": "Koruma kuralları",
+      "description": "İkizin uyması gereken katı kurallar. Her satıra bir tane.",
+      "remove": "Koruma kuralını kaldır",
+      "add": "Koruma kuralı ekle"
+    },
+    "site": {
+      "title": "Site",
+      "description": "Ad, açıklama ve sosyal bağlantılar.",
+      "nameLabel": "Site adı",
+      "taglineLabel": "Slogan",
+      "descriptionLabel": "Açıklama",
+      "descriptionHint": "SEO ve bağlantı önizlemeleri için kullanılır.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "E-posta"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "Katalog kullanılamıyor",
+    "loadingCatalog": "Katalog yükleniyor…",
+    "models": {
+      "title": "Modeller",
+      "description": "İkizinizin üzerinde çalıştığı beyin. Canlı OpenRouter kataloğundan seçin."
+    },
+    "defaultModel": {
+      "label": "Varsayılan model",
+      "placeholder": "Varsayılan modeli seçin…",
+      "freeHeadline": "Ücretsiz modeller burada harika çalışır.",
+      "freeBody": "OpenRouter'ın 0 ABD doları maliyetli modelleri aynı sohbet API'si üzerinden çalışır (hız sınırlı). Getirme her durumda Gemini File Search üzerinde çalışır, dolayısıyla ücretsiz bir model ikizinizin hafızasını etkilemez."
+    },
+    "interviewModel": {
+      "label": "Röportaj modeli",
+      "placeholder": "Varsayılan modeli devralır",
+      "placeholderRaw": "saglayici/model-id (boş = varsayılanı devralır)",
+      "helpBefore": "Metin röportaj beyni. Şu rozete sahip bir model seçin:",
+      "toolsBadge": "araçlar",
+      "helpAfter": "böylece paylaştığınız bağlantıları okuyabilir. Boş bırakılırsa Varsayılan'ı devralır.",
+      "reset": "Varsayılana sıfırla"
+    },
+    "fallbacks": {
+      "title": "Yedekler ve yönlendirme",
+      "description": "Varsayılan modeliniz hız sınırına takıldığında ya da kullanılamadığında ne olur.",
+      "allowLabel": "Yedeklere izin ver",
+      "allowDescription": "Varsayılan model yanıt veremediğinde isteklerin aşağıdaki zincire düşmesine izin verin.",
+      "freeBannerBefore": "Varsayılanınız bir",
+      "freeBannerFreeWord": "ücretsiz",
+      "freeBannerMid": "model, dolayısıyla yedekler ücretsiz modellerle sınırlıdır — yukarıdaki anahtar açık olsun olmasın",
+      "freeBannerNoRisk": "sıfır faturalandırma riski",
+      "freeBannerAfter": " ile dayanıklılık katarlar. Aşağıdaki ücretli modeller atlanır.",
+      "paidBanner": "Yedekler para gerektirebilir — varsayılanınız hız sınırına takılırsa veya devre dışı kalırsa, istekler aşağıdaki modellere düşer (OpenRouter BYOK anahtarınızla kapsanmadıkça ücretli).",
+      "offBanner": "Kapalı (önerilen): yalnızca varsayılan modeliniz kullanılır; kullanılamıyorsa tur, ücretli bir yedeği faturalandırmak yerine nazikçe başarısız olur.",
+      "listLabel": "Yedek modeller — sırayla denenir",
+      "suggested": "Önerilen",
+      "emptyBefore": "Yedek yok — varsayılanınız tek başına kullanılır. Bir tane ekleyin ya da",
+      "emptyAfter": " kullanın.",
+      "fallbackModelN": "Yedek model {n}",
+      "pickPlaceholder": "Bir yedek model seçin…",
+      "removeFallbackN": "Yedek {n} öğesini kaldır",
+      "addFallback": "Yedek ekle",
+      "maxNote": "OpenRouter en fazla {max} model üzerinden yönlendirir — varsayılanınız artı {fallbacks}."
+    },
+    "voice": {
+      "title": "Sesli röportaj",
+      "description": "İkizinizin sizi sesle röportaj yaparken konuştuğu varsayılan dil. Bunu yine de başlangıç ekranında her oturum için değiştirebilirsiniz.",
+      "languageLabel": "Varsayılan dil",
+      "languageHelp": "Bazı diller (ör. Japonca) yalnızca konuşma motoruna değil, röportajcı istemine de yazılır — böylece tüm konuşma o dilde kalır. Uygulamak için aşağıdan kaydedin."
+    },
+    "tabs": {
+      "models": "Modeller",
+      "usage": "Kullanım",
+      "keysAndRetrieval": "Anahtarlar ve getirme"
+    },
+    "heading": "Ayarlar",
+    "subheading": "İkizinizin üzerinde çalıştığı beyin, harcama sınırlarınız ve arkasındaki anahtarlar + getirme motoru.",
+    "sectionsNavLabel": "Ayarlar bölümleri",
+    "keys": {
+      "connectionsTitle": "Bağlantılar",
+      "connectionsDescription": "İkizinizin üzerinde çalıştığı API anahtarları.",
+      "retrievalTitle": "Getirme",
+      "retrievalDescription": "İkizinizin sohbet sırasında bilginizi nasıl hatırladığı.",
+      "indexed": "Dizinlendi",
+      "notIndexed": "Dizinlenmedi",
+      "localVectorIndexTitle": "Yerel vektör dizini",
+      "localVectorIndexDetail": "{chunks} parça · {kb} KB · {source}{built}",
+      "builtSuffix": " · oluşturulma {date}",
+      "localVectorIndexEmpty": "Bilgi altına dosya ekleyin, ardından vektör dosyasını oluşturmak için dizinleyin.",
+      "missingOpenRouterKeyHint": "Getirme dizinini oluşturmak için bir OpenRouter anahtarı ekleyin (yukarıdaki Bağlantılar'da).",
+      "imageCaptionNote": "Görseller burada yapay zekâ alt yazısıyla dizinlenir — bir yaklaşımdır. Gerçek görsel gömmeleri için yukarıdaki arka ucu File Search olarak değiştirin.",
+      "set": "Ayarlı",
+      "notProvisioned": "Hazırlanmadı",
+      "fileSearchStoreTitle": "File Search deposu",
+      "fileSearchStoreEmpty": "Depoyu oluşturmak + doldurmak için aşağıda dizinleyin (ya da provision-store çalıştırın).",
+      "missingGeminiKeyHint": "File Search deposunu oluşturmak için bir Gemini anahtarı ekleyin (yukarıdaki Bağlantılar'da).",
+      "retrievalOff": "Getirme kapalı — ikiz yalnızca personasından yanıt verir.",
+      "howKeysStoredLabel": "Anahtarlar nasıl saklanır",
+      "howKeysStoredTooltip": "Geliştirme ortamında <code>.env.local</code> dosyasına (üretimde sunucu ortam değişkenlerine) kaydedilir. Bağlantı kesmek bir anahtarı iptal eder. Anahtar olmadan da ikiz çalışır — bir demo yanıtı artı yalnızca personaya dayalı yanıtlar.",
+      "openRouterKeyLabel": "OpenRouter API anahtarı",
+      "geminiKeyLabel": "Gemini API anahtarı",
+      "required": "Gerekli",
+      "optional": "İsteğe bağlı",
+      "powers": "şunu çalıştırır:",
+      "capabilities": {
+        "chat": "Sohbet",
+        "interview": "Röportaj",
+        "memory": "Hafıza",
+        "fileSearch": "File Search",
+        "voiceInterview": "Sesli röportaj"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Günlük üst sınırlar",
+      "dailyCapsDescription": "Her gün sıfırlanır. Cömertçe ayarlayın, gerekirse kısın.",
+      "siteTokensPerDayLabel": "Site tokenı / gün",
+      "siteTokensPerDayHint": "Tüm ziyaretçiler genelindeki toplam token.",
+      "siteTurnsPerDayLabel": "Site turu / gün",
+      "siteTurnsPerDayHint": "Site genelindeki toplam sohbet mesajı.",
+      "perVisitorTurnsPerDayLabel": "Ziyaretçi başına tur / gün",
+      "perVisitorTurnsPerDayHint": "IP başına mesaj bütçesi.",
+      "perTurnEstimateTitle": "Tur başına tahmin",
+      "perTurnEstimateDescription": "Bir model yanıt vermeden önce token bütçesini peşinen düşmek için kullanılır.",
+      "simpleTurnLabel": "Basit tur (token)",
+      "complexTurnLabel": "Karmaşık tur (token)",
+      "limitMessageTitle": "Sınır mesajı",
+      "limitMessageDescription": "Bir üst sınıra ulaşıldığında ziyaretçilere gösterilir.",
+      "spendTitle": "Harcama (OpenRouter'dan canlı)",
+      "spendDescription": "Gerçek yapay zekâ faturanız, doğrudan OpenRouter'dan — para konusunda doğruluk kaynağı.",
+      "loadingSpend": "Harcama yükleniyor…",
+      "spendLoadFailed": "Harcama şu anda yüklenemedi.",
+      "spendToday": "Bugün",
+      "spendWeek": "Bu hafta",
+      "spendMonth": "Bu ay",
+      "spendTotal": "Toplam",
+      "noSpendLimit": "<strong>Harcama sınırı ayarlanmadı — faturanız sınırsız.</strong> Sabit bir üst sınır koymak için birini ayarlayın →",
+      "spendOfLimit": "{limit} sınırından {used}",
+      "spendRemaining": "{remaining} kaldı",
+      "openRouterActivity": "OpenRouter Etkinliği",
+      "requestLogs": "İstek günlükleri",
+      "perModelBreakdownNote": "model bazında dağılım ve günlükler OpenRouter'da bulunur.",
+      "connectKeyForSpend": "Gerçek harcamayı görmek için bir OpenRouter anahtarı bağlayın.",
+      "inAppCounters": "Uygulama içi sayaçlar",
+      "limitsOff": "sınırlar kapalı",
+      "siteWideToday": "Bugün site geneli: {turnsCap} turdan {turns} · {tokensCap} tokenden {tokens}",
+      "perInstanceNote": "Üretimde örnekler arasında yaklaşıktır — sunucusuz örnek başına sayılır, dolayısıyla yukarıdaki gerçek para doğruluğu OpenRouter'dadır.",
+      "protectionTitle": "Koruma",
+      "protectionDescription": "Yukarıdaki her üst sınırın ana anahtarı. Devre dışı bırakmak maliyet frenlerinizi kaldırır.",
+      "capHitNote": "Bir üst sınıra ulaşıldığında, ziyaretçiler gerçek bir model çağrısı yerine dostane sınır mesajınızı görür. Üst sınırın ötesinde hiçbir şey faturalandırılmaz.",
+      "enforceUsageLimits": "Kullanım sınırlarını uygula",
+      "protectionOnHint": "Açık — üst sınırlar yapay zekâ bütçenizi korur.",
+      "protectionOffHint": "Kapalı — uygulama içi üst sınır yok. Kontrolden çıkan bir faturayı yalnızca OpenRouter kredi limitiniz durdurabilir.",
+      "turnOffProtectionConfirm": "Kullanım koruması kapatılsın mı?",
+      "turnOffProtectionBody": "Her ziyaretçi <strong>ziyaretçi başına ya da site geneli üst sınır olmadan</strong> sohbet edebilecek. Bir trafik artışı ya da kötüye kullanım OpenRouter faturanızı kabartabilir — bunu durduracak tek şey OpenRouter kredi limitinizdir. Bir tane ayarladığınızdan emin olun.",
+      "yesDisableProtection": "Evet, korumayı devre dışı bırak",
+      "cancel": "İptal",
+      "setCreditLimit": "Bir kredi limiti ayarla →"
+    },
+    "retrievalModel": {
+      "loading": "Yükleniyor…",
+      "label": "Hafıza getirme modeli · Gemini",
+      "separateModelLabel": "Bunun neden ayrı bir Gemini modeli olduğu",
+      "separateModelTooltip": "File Search yalnızca Gemini'ye özgüdür, dolayısıyla sohbetiniz OpenRouter üzerinde çalışsa bile bu Gemini olarak kalır. Eşleşen pasajları bulur; sohbet modeliniz onları kullanarak yanıt verir.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (en son)",
+        "flash": "Gemini Flash (en son)",
+        "pro": "Gemini Pro (en son)"
+      },
+      "modelHints": {
+        "flashLite": "Getirme için önerilir — en hızlı + en ucuz (cilalı bir yanıt değil, yalnızca eşleşen pasajlar gerekir)",
+        "flash": "Daha yüksek kalite, ancak yük altında daha yavaş olabilir",
+        "pro": "En yüksek kalite, en yavaş"
+      },
+      "custom": "Özel…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Kaydediliyor",
+      "saved": "Kaydedildi",
+      "save": "Kaydet",
+      "latestAliasLabel": "-latest takma adları neden",
+      "latestAliasTooltip": "<code>-latest</code> takma adları Google'ın geçerli modelini otomatik olarak izler, dolayısıyla tarihli bir kimlik (<code>gemini-2.5-flash</code> gibi) emekliye ayrıldığında bozulmazlar."
+    },
+    "backend": {
+      "loading": "Yükleniyor…",
+      "label": "Getirme arka ucu",
+      "labels": {
+        "local": "Yerel vektörler (hızlı)",
+        "filesearch": "Gemini File Search (yönetilen)",
+        "none": "Kapalı (yalnızca persona)"
+      },
+      "hints": {
+        "local": "1 sn'nin altında · gömmeler content/.vectors.json içinde · veritabanı yok. Portfolyo boyutunda bir külliyat için en iyisi.",
+        "filesearch": "Sıfır altyapı · PDF'leri + büyük külliyatları işler · daha yavaş (her arama için bir LLM üretimi çalıştırır).",
+        "none": "Getirme yok — ikiz yalnızca personasından yanıt verir."
+      },
+      "saving": "Kaydediliyor",
+      "saved": "Kaydedildi",
+      "save": "Kaydet",
+      "saveThenReindex": "Kaydedin, ardından yeni arka ucun verisi olması için aşağıdan Yeniden dizinleyin."
+    },
+    "showSources": {
+      "loading": "Yükleniyor…",
+      "label": "Sohbette kaynakları göster",
+      "description": "Ziyaretçilerin her yanıtın dayandığı numaralı kaynak makbuzlarını görmesine izin verin (eşleşen pasajları açmak için bir numaraya tıklayın). Gizlilik için kapatın — ikiziniz yine de külliyatınızı kullanır, sadece neyi çektiğini göstermez."
+    }
+  },
+  "adminDeploy": {
+    "title": "Yayına al",
+    "subtitle": "İkizinizi dünyaya açın. Şu anda <strong>{store}</strong> konumuna kaydediliyor.",
+    "preflight": {
+      "cardTitle": "Ön kontrol",
+      "allPass": "Gerekli tüm kontroller geçti. Güvenle yayına alabilirsiniz.",
+      "needAttention": "{count, plural, one {# gerekli öğe dikkat gerektiriyor.} other {# gerekli öğe dikkat gerektiriyor.}}",
+      "statusReady": "Hazır",
+      "statusActionNeeded": "Eylem gerekli",
+      "tagRequired": "gerekli",
+      "tagOptional": "isteğe bağlı",
+      "openrouter": {
+        "on": "Sohbet canlı modelleri kullanacak.",
+        "off": "Bu olmadan sohbet demo modunda çalışır."
+      },
+      "gemini": {
+        "label": "Gemini API anahtarı",
+        "on": "Getirme kullanılabilir.",
+        "off": "Bu olmadan sohbet yalnızca personadan yanıt verir."
+      },
+      "store": {
+        "off": "Alıntıları etkinleştirmek için bir depo hazırlayın."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (yönetici geçidi)",
+        "on": "Yayına alınan Stüdyo korunur — eşleşen bir tw_admin çerezi ile kilidini açın.",
+        "off": "Yayına almadan önce ADMIN_TOKEN değerini ayarlayın, yoksa /admin üretimde kilitli kalır. (OWNER_EMAIL yönetici geçidini açmaz — yalnızca kullanım üst sınırlarını atlar.)"
+      },
+      "gitMode": {
+        "label": "Git modu yönetici (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "Kayıtlar deponuza işlenecek.",
+        "onIncomplete": "CONFIG_STORE=github ancak GITHUB_* eksik — kayıtlar yerel dosyalara geri düşecek.",
+        "off": "İsteğe bağlı: yayına alınan siteyi veritabanı olmadan düzenlemek için CONFIG_STORE=github değerini ayarlayın."
+      }
+    },
+    "vercel": {
+      "cardTitle": "Vercel'e yayına al",
+      "cardDescription": "Canlı bir URL'ye en hızlı yol.",
+      "step1": "Bu depoyu GitHub'a gönderin.",
+      "step2": "Vercel'de <strong>Add New → Project</strong> yapın ve depoyu içe aktarın (çerçeve otomatik olarak Next.js olarak algılanır).",
+      "step3": "Aşağıdaki ortam değişkenlerini Project → Settings → Environment Variables altına ekleyin.",
+      "step4": "Yayına alın. İkiziniz canlı.",
+      "openButton": "Vercel'i aç"
+    },
+    "env": {
+      "cardTitle": "Ortam değişkenleri",
+      "cardDescription": "Vercel'e yapıştırın ve gizli değerleri doldurun.",
+      "copyButton": "Ortamı kopyala"
+    },
+    "domain": {
+      "cardTitle": "Özel alan adı",
+      "cardDescription": "Onu kendinize özgü kılın.",
+      "body": "Vercel → Project → Settings → Domains bölümünde alan adınızı ekleyin ve DNS talimatlarını izleyin. Ardından meta veriler ve bağlantı önizlemeleri doğru çözümlensin diye <code>NEXT_PUBLIC_SITE_URL</code> değerini son URL'ye güncelleyin."
+    },
+    "copyButton": {
+      "copy": "Kopyala",
+      "copied": "Kopyalandı"
+    }
+  },
+  "adminKnowledge": {
+    "title": "Bilgi",
+    "subtitle": "İkizinizin yararlandığı her şey — dayandığı belgeler ve notlar ile portfolyonuzda gösterilen projeler.",
+    "explore": "Keşfet",
+    "add": "Ekle",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "sectionsNav": "Bilgi bölümleri",
+    "untitledProject": "Başlıksız proje",
+    "projectNamePlaceholder": "Proje adı",
+    "filterPlaceholder": "Filtrele…",
+    "readOnlyHere": " · burada salt okunur",
+    "itemCount": "{count, plural, =0 {Öğe yok} one {# öğe} other {# öğe}}",
+    "noMatches": "“{filter}” için eşleşme yok.",
+    "renameAria": "{name} öğesini yeniden adlandır",
+    "actionsForAria": "{name} için eylemler",
+    "deleteProjectAria": "Projeyi sil",
+    "backToProjects": "Projelere dön",
+    "tabs": {
+      "documents": "Belgeler",
+      "projects": "Projeler"
+    },
+    "documentsFootnote": {
+      "lead": "Yüklemeler ve düzenlemeler otomatik olarak yeniden dizinlenir. Stüdyo dışında dosyaları toplu mu değiştirdiniz?",
+      "link": "Ayarlar'da yeniden dizinleyin",
+      "tail": "böylece ikizinizin hafızasını tazeleyin."
+    },
+    "toast": {
+      "deleteFailed": "Dosya silinemedi.",
+      "removed": "{name} kaldırıldı",
+      "networkError": "Ağ hatası — silinemedi."
+    },
+    "addMenu": {
+      "uploadFiles": "Dosya yükle",
+      "importFromUrl": "URL'den içe aktar",
+      "writeNote": "Not yaz",
+      "add": "Ekle",
+      "cancel": "İptal",
+      "fetchAndSave": "Getir ve kaydet"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "Getir ve kaydet"
+    },
+    "emptyState": {
+      "title": "Henüz hafıza yok",
+      "writable": "Bir belge ekleyin, bir URL içe aktarın ya da ikizinizle sesli röportaj yapın — buradaki her şey yanıtlarına temel oluşturur.",
+      "readOnly": "İkizinize dayanacağı bir şey vermek için depodaki content/ klasörüne belgeler (.md / .txt / .pdf / .docx / görseller …) ekleyin."
+    },
+    "table": {
+      "caption": "Bilgi belgeleri",
+      "name": "Ad",
+      "type": "Tür",
+      "size": "Boyut",
+      "actions": "Eylemler"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "Yapay zekâ alt yazısı",
+        "tip": "Görselin bir yapay zekâ alt yazısı üzerinden aranabilir — bir yaklaşımdır. Gerçek görsel gömmeleri için getirme arka ucunu File Search olarak değiştirin."
+      },
+      "notIndexed": {
+        "label": "Dizinlenmedi",
+        "tip": "Bu biçim yalnızca File Search arka ucu altında temel oluşturur."
+      }
+    },
+    "rowActions": {
+      "view": "Görüntüle",
+      "actions": "Eylemler",
+      "open": "Aç",
+      "rename": "Yeniden adlandır",
+      "autoManaged": "Otomatik yönetilir",
+      "delete": "Sil"
+    },
+    "deleteDocument": {
+      "title": "Bu belge silinsin mi?",
+      "description": "<name></name> külliyatınızdan kaldırılacak ve ikizinizin hafızası o olmadan yeniden dizinlenecek. Bu geri alınamaz."
+    },
+    "deleteProject": {
+      "title": "Bu proje silinsin mi?",
+      "description": "<name></name> portfolyonuzdan kaldırılacak. Sahip olduğu dosyalar ve notlar külliyatınızda kalır. Bu geri alınamaz.",
+      "fallbackName": "Bu proje",
+      "confirmLabel": "Projeyi sil"
+    },
+    "projectsEmpty": "Henüz proje yok — yukarıdaki <add>Ekle</add> öğesini kullanın.",
+    "status": {
+      "live": "Canlı",
+      "wip": "Devam ediyor",
+      "archived": "Arşivlendi"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "Canlı",
+      "wip": "Devam ediyor",
+      "archived": "Arşivlendi"
+    },
+    "notFound": {
+      "title": "Proje bulunamadı",
+      "description": "<slug></slug> ile eşleşen proje yok. Yeniden adlandırılmış ya da kaldırılmış olabilir."
+    },
+    "fields": {
+      "name": "Ad",
+      "slug": "Kısa ad",
+      "slugHint": "URL'ye uygun, kebab-case.",
+      "slugHintLocked": "Kilitli — bu projenin ekli içeriği var (README/yüklemeler), dolayısıyla URL'si değişemez.",
+      "description": "Açıklama",
+      "tags": "Etiketler",
+      "tagsHint": "Virgülle ayrılmış.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "Yıl",
+      "yearPlaceholder": "2025",
+      "status": "Durum",
+      "statusHint": "Kartta bir rozet olarak gösterilir.",
+      "icon": "Simge",
+      "iconHint": "İsteğe bağlı. Baş harfler çipinin yerine geçer.",
+      "liveUrl": "Canlı URL",
+      "liveUrlHint": "Yayına alınan uygulama (isteğe bağlı).",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "Depo URL'si",
+      "repoUrlHint": "GitHub veya kaynak (isteğe bağlı).",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "Vaka İncelemesi (İsteğe bağlı)",
+      "description": "Proje detay sayfası için daha derin bir anlatı ekleyin.",
+      "problem": "Sorun",
+      "approach": "Yaklaşım",
+      "outcome": "Sonuç",
+      "learning": "Öğrenme",
+      "learningHint": "Ne öğrendiniz? (isteğe bağlı)"
+    },
+    "dropzone": {
+      "prompt": "<md></md> / <txt></txt> dosyalarını buraya bırakın ya da",
+      "uploadFiles": "Dosya yükle",
+      "savedAs": "<pattern></pattern> olarak kaydedildi ve külliyatınızla dizinlendi.",
+      "noFiles": "Bu proje için henüz dosya yüklenmedi."
+    },
+    "docEditor": {
+      "newNoteTitle": "Yeni not",
+      "backToKnowledge": "Bilgi'ye dön",
+      "deleteAria": "{name} öğesini sil",
+      "confirmDeleteAria": "{name} öğesini silmeyi onayla — kalıcı",
+      "delete": "Sil",
+      "confirmDelete": "Silmeyi onayla",
+      "confirmDeleteStatus": "Bu belgeyi kalıcı olarak kaldırmak için silmeyi onayla'ya tekrar basın.",
+      "fileNameLabel": "Dosya adı",
+      "fileNameHint": ".md, .mdx veya .txt — uzantıyı atlarsanız varsayılan .md olur.",
+      "tabSource": "Kaynak",
+      "tabEdit": "Düzenle",
+      "tabPreview": "Önizleme",
+      "textareaSourceAria": "Belge kaynağı",
+      "textareaContentAria": "Belge içeriği (markdown)",
+      "textareaPlaceholder": "# Başlık\n\nMarkdown ile yazın — gerçekler, hikâyeler, projeler, görüşler…",
+      "nothingToPreview": "Önizlenecek bir şey yok.",
+      "reindexAfterSaving": "Kaydettikten sonra yeniden dizinle",
+      "reindexNeedsKey": "Yeniden dizinlemek için bir Gemini anahtarı ekleyin",
+      "createNote": "Not oluştur",
+      "save": "Kaydet",
+      "binary": {
+        "imageTitle": "Bu bir görsel",
+        "binaryTitle": "Bu bir ikili belge",
+        "imageBody": "Görseller Gemini File Search (çok kipli) üzerinden dizinlenir ancak burada önizlenemez veya düzenlenemez.",
+        "binaryBody": "Bu dosya Gemini File Search üzerinden dizinlenir ancak burada metin olarak önizlenemez veya düzenlenemez.",
+        "replaceHint": "Değiştirmek için silip yeniden yükleyin."
+      },
+      "toast": {
+        "nameRequired": "Nota bir ad verin (ör. notes.md).",
+        "saveFailed": "Kaydedilemedi.",
+        "reindexFailed": "Kaydedildi, ancak yeniden dizinleme başarısız — Ayarlar'dan tekrar deneyin.",
+        "created": "{name} oluşturuldu",
+        "saved": "{name} kaydedildi",
+        "reindexedDescription": "İkizinizin hafızasına yeniden dizinlendi.",
+        "reindexHintDescription": "İkizinizin hafızasını güncellemek için Ayarlar'da yeniden dizinleyin.",
+        "saveNetworkError": "Ağ hatası — kaydedilemedi.",
+        "deleteFailed": "Silinemedi.",
+        "removed": "{name} kaldırıldı",
+        "deleteNetworkError": "Ağ hatası — silinemedi."
+      }
+    },
+    "reindex": {
+      "indexing": "Dizinleniyor…",
+      "reindex": "Yeniden dizinle",
+      "indexNow": "Şimdi dizinle",
+      "rebuildHint": "Dizini mevcut külliyatınızdan yeniden oluşturur.",
+      "firstTimeHint": "Dizini ilk kez oluşturur.",
+      "toast": {
+        "indexFailed": "Dizinlenemedi.",
+        "reindexed": "Külliyatınız yeniden dizinlendi",
+        "freshIndex": "Yeni bir dizin oluşturuldu",
+        "itemCount": "{count, plural, one {# öğe.} other {# öğe.}}",
+        "networkError": "Ağ hatası — dizinlenemedi."
+      }
+    },
+    "graph": {
+      "canvasAria": "Bilgi grafiği: {docCount, plural, one {# belge} other {# belge}}, proje, konu ve etiket genelinde {nodeCount} bağlı düğüm. Kaydırmak için ok tuşlarını, yakınlaştırmak için artı ve eksi tuşlarını kullanın.",
+      "zoomIn": "Yakınlaştır",
+      "zoomOut": "Uzaklaştır",
+      "resetView": "Görünümü sıfırla",
+      "closeDetails": "Ayrıntıları kapat",
+      "detailsAria": "{kind} ayrıntıları: {label}",
+      "openDocument": "Belgeyi aç",
+      "open": "Aç",
+      "linkedTo": "{list} ile bağlantılı.",
+      "standalone": "Henüz başka konulara veya projelere bağlı değil — bağımsız bir kaynak.",
+      "kind": {
+        "self": {
+          "label": "Sen",
+          "blurb": "İkizinizin merkezi — her şey buraya bağlanır."
+        },
+        "document": {
+          "label": "Belge",
+          "blurb": "İkizinizin yararlandığı bir kaynak dosya."
+        },
+        "topic": {
+          "label": "Konu",
+          "blurb": "Belgeleriniz arasında paylaşılan bir bölüm başlığı."
+        },
+        "project": {
+          "label": "Proje",
+          "blurb": "İnşa ettiğiniz bir şey."
+        },
+        "tag": {
+          "label": "Etiket",
+          "blurb": "Projeler arasında paylaşılan bir tema."
+        }
+      },
+      "legend": {
+        "self": "Sen",
+        "documents": "Belgeler",
+        "topics": "Konular",
+        "projects": "Projeler",
+        "tags": "Etiketler"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# belge} other {# belge}}",
+        "topic": "{count, plural, one {# konu} other {# konu}}",
+        "project": "{count, plural, one {# proje} other {# proje}}",
+        "tag": "{count, plural, one {# etiket} other {# etiket}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {Belge} other {Belgeler}}",
+        "topic": "{count, plural, one {Konu} other {Konular}}",
+        "project": "{count, plural, one {Proje} other {Projeler}}",
+        "tag": "{count, plural, one {Etiket} other {Etiketler}}"
+      }
+    },
+    "map": {
+      "closeMap": "Haritayı kapat",
+      "close": "Kapat",
+      "emptyTitle": "Haritanız hafıza ekledikçe büyür",
+      "emptyBody": "Bir belge ekleyin ya da ikizinizle röportaj yapın; sizin hakkınızda öğrendiğimiz bağlantılar burada çizilecek."
+    },
+    "projectIcon": {
+      "uploadAria": "Bir proje simgesi yükle",
+      "remove": "Kaldır",
+      "hint": "Kare PNG/SVG. Baş harflere geri döner.",
+      "toast": {
+        "notImage": "Lütfen bir görsel dosyası seçin.",
+        "tooLarge": "O görsel çok büyük (en fazla 8MB).",
+        "readFailed": "O görsel okunamadı — başka birini deneyin."
+      }
+    },
+    "interviewAbout": "{name} hakkında röportaj",
+    "interviewAboutThis": "Bu konuda röportaj"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "Erişilebilirlik puanı 100 üzerinden {score}",
+    "a11yBadgeTitle": "WCAG AA puanı {score}/100 (açık/koyu modun en kötüsü)",
+    "add": "Ekle",
+    "appIconsNote": "Uygulama simgeleri logonuzu otomatik olarak kullanır.",
+    "applyAndSave": "Uygula ve Kaydet",
+    "attachScreenshot": "Ekran görüntüsü ekle",
+    "autoFixToAA": "AA'ya otomatik düzelt",
+    "borderRadius": "Kenar yuvarlaklığı",
+    "brandBasics": "Marka temelleri",
+    "brandBasicsDescription": "Logonuz ve alt bilgideki katkı rozeti. Ad ve slogan Kimlik'te yer alır.",
+    "brandLoading": "Marka yükleniyor…",
+    "brandSaved": "Kaydedildi ✓",
+    "colorsEditingPrefix": "Şu modun paleti düzenleniyor:",
+    "colorsEditingSuffix": " diğer tarafı düzenlemek için üst çubuktan modları değiştirin.",
+    "copied": "Kopyalandı",
+    "copyCss": "CSS'i kopyala",
+    "describeTheVibe": "Atmosferi tanımla",
+    "failingPairs": "Başarısız çiftler · {count}",
+    "fontCustomCurrent": "geçerli",
+    "fontCustomOption": "Özel — {family}",
+    "fontFallbackNote": "Yığınlar bir sistem ailesine geri döner, dolayısıyla bir web yazı tipi yerel olarak yüklü olmasa bile önizleme her zaman görüntülenir.",
+    "fontFamily": "Yazı tipi ailesi",
+    "fontMono": "Eşaralıklı",
+    "fontMonoPlaceholder": "Bir eşaralıklı seçin…",
+    "fontPickPlaceholder": "Bir yazı tipi seçin…",
+    "fontSans": "Sans-serif",
+    "fontSansPlaceholder": "Bir sans-serif seçin…",
+    "fontSerif": "Serif",
+    "fontSerifPlaceholder": "Bir serif seçin…",
+    "footNote": "WCAG 2.1 · metin 4.5:1 (AA) / 7:1 (AAA), arayüz öğeleri 3:1 (1.4.11). Dekoratif kenarlıklar tavsiye niteliğindedir — puana karşı sayılmazlar. Yarı saydam değerler arka planları üzerine birleştirilir.",
+    "generate": "Üret",
+    "generateSubtitle": "Bir atmosfer tanımlayın, bir ekran görüntüsü bırakın ya da bir URL yapıştırın.",
+    "generateTitle": "Bir tema üret",
+    "groupDecorative": "Dekoratif",
+    "groupText": "Metin",
+    "groupUiElements": "Arayüz öğeleri",
+    "keyGateAddOneIn": "Şuradan bir tane ekleyin:",
+    "keyGatePrefix": "Yapay zekâ üretimi için gerekli:",
+    "keyGateSettingsLink": "Ayarlar → Anahtarlar",
+    "keyGateSuffix": "— ya da Beni şaşırt'ı kullanın, bir hazır ayar seçin veya tokenleri doğrudan düzenleyin.",
+    "letterSpacing": "Harf aralığı",
+    "letterSpacingNotePrefix": "Önizleme yüzeyi için varsayılan aralık. Her bileşen için şu yardımcılarla geçersiz kılın:",
+    "letterSpacingNoteSuffix": " yardımcıları.",
+    "levelLarge": "Büyük",
+    "levelSubtle": "Hafif",
+    "logoStyle": "Logo stili",
+    "logoStyleMonogram": "Monogram (baş harflerim)",
+    "logoStylePhoto": "Kişisel fotoğrafımı yeniden kullan",
+    "logoStyleUpload": "Logo yükle",
+    "logoStyleWordmark": "Site adı (metin)",
+    "logoUpload": {
+      "errorNotImage": "Lütfen bir görsel dosyası seçin.",
+      "errorTooLarge": "O görsel çok büyük (en fazla 8MB).",
+      "errorReadFailed": "O görsel okunamadı — başka birini deneyin.",
+      "uploadAriaLabel": "Logo yükle",
+      "description": "Saydam arka planlı PNG veya SVG en iyi sonucu verir. Ayarlandığında, başlıktaki site adınızın yerine geçer.",
+      "remove": "Logoyu kaldır"
+    },
+    "modeDark": "koyu",
+    "modeDarkLabel": "Koyu",
+    "modeLight": "açık",
+    "modeLightLabel": "Açık",
+    "modeSwitch": {
+      "switchToDark": "Koyu moda geç",
+      "switchToLight": "Açık moda geç",
+      "colorMode": "Renk modu",
+      "lightMode": "Açık mod",
+      "darkMode": "Koyu mod"
+    },
+    "openColorPicker": "{token} için renk seçiciyi aç",
+    "outOf100": "/100",
+    "pasteUrl": "Bir URL yapıştır",
+    "photoHint": "Kimlik'teki kişisel fotoğrafınızı kullanır.",
+    "photoHintNoAvatar": "Kimlik'teki kişisel fotoğrafınızı kullanır — önce Kimlik'te bir tane ekleyin.",
+    "poweredByLabel": "\"Powered by\" rozetini göster",
+    "presetCurrentTheme": "Geçerli tema",
+    "presetCustom": "Özel",
+    "presetCustomAaFixed": "Özel (AA düzeltildi)",
+    "presetFromScreenshot": "Ekran görüntüsünden",
+    "presetFromUrl": "{host} kaynağından",
+    "presetFromVibe": "Atmosfer: {vibe}",
+    "presets": "Hazır ayarlar",
+    "previewCards": "Kartlar",
+    "previewDashboard": "Panel",
+    "previewPalette": "Palet",
+    "previewSite": "Site",
+    "previewTypography": "Tipografi",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "Yok",
+    "radiusNote": "Tek kaynak — sm/md/lg/xl dışa aktarımda türetilir.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "Temayı rastgele yap",
+    "randomizeTitle": "Rastgele yap",
+    "removeImage": "Görseli kaldır",
+    "removeUrl": "URL'yi kaldır",
+    "requirementAdvisory": "tavsiye niteliğinde",
+    "save": "Kaydet",
+    "saveBrand": "Markayı kaydet",
+    "saving": "Kaydediliyor…",
+    "shadow": "Gölge",
+    "shadowBold": "Daha güçlü yükselti, ~2× varsayılan opaklık.",
+    "shadowBrutal": "Sert kaymalar, bulanıklık yok — brutalizm / neobrutalizm için.",
+    "shadowDefault": "shadcn varsayılanları — yumuşak yükselti.",
+    "shadowNone": "Düz — hiçbir yerde gölge yok.",
+    "shadowSoft": "Hafif ortam derinliği, düşük kontrast.",
+    "subtitleAllPairsAA": "Tüm çiftler AA'ya ulaşıyor.",
+    "subtitleFailingAA": "{count, plural, one {# çift} other {# çift}} AA'da başarısız.",
+    "subtitleNoHardFailures": "Kesin başarısızlık yok.",
+    "surpriseMe": "Beni şaşırt",
+    "tabA11y": "Erişim",
+    "tabBrand": "Marka",
+    "tabColors": "Renkler",
+    "tabControls": "Denetimler",
+    "tabGenerate": "Üret",
+    "tabOther": "Diğer",
+    "tabPreview": "Önizleme",
+    "tabType": "Tip",
+    "themeSuggestionsAriaLabel": "Tema önerileri",
+    "themeToggle": {
+      "toggleDarkMode": "Koyu modu değiştir"
+    },
+    "toastAlreadyAA": "Zaten AA — düzeltilecek bir şey yok.",
+    "toastAutoFixedToAA": "AA'ya otomatik düzeltildi.",
+    "toastChooseImage": "Lütfen bir görsel dosyası seçin.",
+    "toastClipboardBlocked": "Pano engellendi — kopyalanamadı.",
+    "toastCopied": "globals.css panoya kopyalandı",
+    "toastFixedToAA": "{count, plural, one {# çift} other {# çift}} AA'ya düzeltildi",
+    "toastFixedToAADescription": "Ton + kroma korundu.",
+    "toastGenerateFailed": "Tema üretilemedi — tekrar deneyin.",
+    "toastGenerateNetworkError": "Ağ hatası — üretilemedi.",
+    "toastImageReadFailed": "O görsel okunamadı — başka birini deneyin.",
+    "toastImageTooLarge": "O görsel çok büyük (en fazla 8MB).",
+    "toastRandomized": "Rastgele yapıldı · {label}",
+    "toastSaveFailed": "Tema kaydedilemedi.",
+    "toastSaveNetworkError": "Ağ hatası — kaydedilemedi.",
+    "toastSaved": "app/theme.css dosyasına kaydedildi — site genelinde görmek için yeniden yükleyin",
+    "toastSurprise": "Sürpriz · {label}",
+    "toastThemeGenerated": "Tema üretildi",
+    "tokenOnToken": "{bg} üzerinde {fg}",
+    "trackingNormal": "Normal",
+    "trackingTight": "Dar",
+    "trackingTighter": "Daha dar",
+    "trackingWide": "Geniş",
+    "trackingWider": "Daha geniş",
+    "trackingWidest": "En geniş",
+    "typeYourOwnVibePrefix": "Ya da kendi atmosferinizi aşağıya yazın. · karıştırmak için",
+    "typeYourOwnVibeSuffix": "tuşuna basın",
+    "urlPlaceholder": "Bir URL yapıştırın — ör. linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "İlk çalıştırma kurulumu"
+    },
+    "nav": {
+      "back": "Geri",
+      "next": "İleri",
+      "saving": "Kaydediliyor…",
+      "saved": "Kaydedildi",
+      "finishAndSave": "Bitir ve kaydet"
+    },
+    "preview": {
+      "show": "Sitenizi önizleyin",
+      "hide": "Önizlemeyi gizle",
+      "liveLabel": "Canlı önizleme",
+      "defaultName": "Adınız",
+      "defaultRole": "Rolünüz",
+      "defaultHeroSubtitle": "Bana işim, zevklerim ya da neler inşa ettiğim hakkında soru sor.",
+      "defaultCtaLabel": "İletişime geç",
+      "defaultComposerPlaceholder": "Bana her şeyi sorabilirsin…",
+      "portfolio": "Portfolyo",
+      "newChat": "Yeni sohbet",
+      "searchChats": "Sohbetlerde ara",
+      "projects": "Projeler",
+      "recent": "Son kullanılanlar",
+      "recentChatExample": "Son zamanlarda neler inşa ettin?",
+      "heroGreeting": "Merhaba, ben {firstName}."
+    },
+    "previewMode": {
+      "light": "Açık",
+      "system": "Sistem",
+      "dark": "Koyu",
+      "ariaLabel": "{mode} modunda önizle"
+    },
+    "interview": {
+      "defaultName": "ikiziniz"
+    },
+    "save": {
+      "configFailed": "Yapılandırma kaydedilemedi ({status})",
+      "themeFailed": "Tema kaydedilemedi ({status})",
+      "genericError": "Kaydetme sırasında bir şeyler ters gitti.",
+      "defaultHeroSubtitle": "Bana işim, zevklerim ya da neler inşa ettiğim hakkında soru sor.",
+      "defaultComposerPlaceholder": "Ne öğrenmek istersin?"
+    },
+    "steps": {
+      "identity": {
+        "label": "Kimlik",
+        "title": "İkiziniz kim?",
+        "blurb": "Sadece adınız ve rolünüz — gerisini ikiziniz doldurur."
+      },
+      "brand": {
+        "label": "Marka",
+        "title": "Onu kendinize özgü kılın",
+        "blurb": "Bir görünüm seçin — tüm sayfada önizlenir. Bağlantılar isteğe bağlıdır."
+      },
+      "models": {
+        "label": "Modeller",
+        "title": "Beyni seçin",
+        "blurb": "İkizinizin yanıt verdiği modeli seçin."
+      },
+      "usage": {
+        "label": "Kullanım",
+        "title": "Koruma kurallarınızı belirleyin",
+        "blurb": "Yapay zekâ bütçeniz kontrolünüzde kalsın diye günlük üst sınırlar."
+      },
+      "corpus": {
+        "label": "Hafıza",
+        "title": "Ona hikâyenizi verin",
+        "blurb": "İkizinizin sizinle röportaj yapmasına izin verin — ya da birkaç şey yapıştırın / yükleyin. Bunu atlayabilirsiniz."
+      },
+      "review": {
+        "label": "Gözden geçir",
+        "title": "Gözden geçir ve başlat",
+        "blurb": "Her şeyi onaylayın, ardından kaydedip yayına geçin."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "Adınız",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "Rol veya uzmanlık",
+        "placeholder": "Uygulamalı YZ, UX Lideri"
+      },
+      "derivedHint": "İhtiyacımız olan tek şey bu — ikizinizin karşılaması, başlığı ve giriş metni bundan doldurulur. Aşağıdakileri şimdi ince ayarlayın ya da daha sonra yönetici alanında, Theme Studio'da veya ikizinizin sizinle <interview>röportaj yapmasına</interview> izin vererek geliştirin.",
+      "voiceSection": {
+        "title": "Ses ve ayrıntılarda ince ayar yapın",
+        "description": "Karşılama, başlık, biyografi ve koruma kuralları — hepsi isteğe bağlı."
+      },
+      "shortBio": {
+        "label": "Kısa biyografi",
+        "placeholder": "Kim olduğunuz ve ne inşa ettiğiniz hakkında bir iki cümle.",
+        "hint": "Temel oluşturan bir özet. Tam hikâyeniz, daha sonra senkronlayacağınız külliyatta yer alır."
+      },
+      "headline": {
+        "label": "Başlık manşeti",
+        "placeholder": "Acme'de Uygulamalı YZ, UX Lideri"
+      },
+      "subheadline": {
+        "label": "Başlık alt satırı",
+        "placeholder": "Kısa bir slogan (isteğe bağlı)"
+      },
+      "greeting": {
+        "label": "Sohbet karşılaması",
+        "placeholder": "Merhaba — ben {name} kişisinin yapay zekâ versiyonuyum. Bana işim, projelerim ya da geçmişim hakkında sorabilirsin.",
+        "hint": "Sohbet açıldığında ziyaretçinin gördüğü ilk mesaj."
+      },
+      "positioning": {
+        "label": "Ses ve konumlandırma",
+        "placeholder": "Birinci tekil şahısla, sıcak ve özlü yanıt ver. Getirilen bağlama bağlı kal — asla gerçek uydurma.",
+        "hint": "Sistem istemine eklenen serbest metin kuralları — ton, çerçeveleme ve bilinmeyenlerin nasıl ele alınacağı."
+      },
+      "guardrails": {
+        "label": "Koruma kuralları",
+        "placeholder": "Yalnızca getirilen BAĞLAM tarafından desteklenen gerçekleri belirt.\nAsla işveren, tarih ya da metrik uydurma.\nEmin değilsen, öyle söyle ve bağlantı kurmayı teklif et.",
+        "hint": "Her satıra bir katı kural. Sistem isteminde sıkıca uygulanır."
+      },
+      "linksSection": {
+        "title": "Size nasıl ulaşılır",
+        "description": "Sitenizde gösterilen bağlantılar — ve ikiziniz için yararlı bağlam. Hepsi isteğe bağlı."
+      },
+      "email": {
+        "label": "E-posta"
+      },
+      "derived": {
+        "whoNamed": "{first} kişisinin yapay zekâ ikizi",
+        "whoUnnamed": "bir yapay zekâ ikizi",
+        "greeting": "Merhaba — ben {who}. Bana işim, nasıl düşündüğüm ya da neler inşa ettiğim hakkında sorabilirsin.",
+        "shortBio": "{role}. Bana işim, nasıl düşündüğüm ve neler inşa ettiğim hakkında sorabilirsin.",
+        "positioningWithRole": "Birinci tekil şahısla, sıcak ve özlü, düşünceli ve deneyimli bir {role} gibi yanıt ver. Getirilen bağlama bağlı kal — asla gerçek, unvan, tarih ya da sayı uydurma. Önce sonuçla, sonra nasıl yapıldığıyla başla. Bilmiyorsan, öyle söyle ve bağlantı kurmayı teklif et.",
+        "positioning": "Birinci tekil şahısla, sıcak ve özlü yanıt ver. Getirilen bağlama bağlı kal — asla gerçek, unvan, tarih ya da sayı uydurma. Önce sonuçla, sonra nasıl yapıldığıyla başla. Bilmiyorsan, öyle söyle ve bağlantı kurmayı teklif et."
+      }
+    },
+    "brand": {
+      "themeLabel": "Tema",
+      "themeDescription": "Zarları atın ya da bir başlangıç paleti seçin — tüm sayfa (renkler, köşeler, gölgeler, yazı tipleri) anında güncellenir. Geçerli temayı korumak için dokunmadan bırakın.",
+      "ctaSection": {
+        "title": "Harekete geçirici ifade ve alt bilgi",
+        "description": "Başlık düğmeniz ve “powered by” katkısı — hepsi isteğe bağlı."
+      },
+      "ctaLabel": {
+        "label": "Başlık düğmesi etiketi",
+        "placeholder": "İletişime geç"
+      },
+      "ctaHref": {
+        "label": "Başlık düğmesi bağlantısı"
+      },
+      "poweredBy": {
+        "label": "“Powered by Twinfolio” göster",
+        "description": "Küçük bir alt bilgi katkısı. Tamamen beyaz etiketli bir site için kapatın."
+      }
+    },
+    "models": {
+      "defaultLabel": "Varsayılan model",
+      "loadingCatalog": "Katalog yükleniyor…",
+      "catalogFailed": "Canlı katalog yüklenemedi — bir OpenRouter model kimliğini doğrudan girin.",
+      "pickerPlaceholder": "Varsayılan modeli seçin…",
+      "freeNote": "<strong>Ücretsiz modeller burada harika çalışır.</strong> OpenRouter'ın 0 ABD doları maliyetli modelleri aynı sohbet API'si üzerinden çalışır (hız sınırlı — kabaca dakikada 20 ve günde 50, 10 ABD doları kredi ekledikten sonra günde ~1.000). İkizinizin hafızası her durumda Gemini File Search üzerinde çalışır, dolayısıyla ücretsiz bir modelin getirme üzerinde etkisi yoktur."
+    },
+    "usage": {
+      "intro": "İkiziniz <your>sizin</your> yapay zekâ bütçenizle çalışır. Bu üst sınırlar, tek bir ziyaretçinin — ya da yoğun bir günün — onu tüketmesini engeller.",
+      "enforce": {
+        "label": "Kullanım sınırlarını uygula",
+        "description": "Kapalıyken, aşağıdaki üst sınırlar yok sayılır ve sohbet ölçülmez."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "Ziyaretçi başına / gün",
+          "hint": "Bir ziyaretçinin günde aldığı tur sayısı."
+        },
+        "siteTurns": {
+          "label": "Site turu / gün",
+          "hint": "Tüm ziyaretçiler genelindeki toplam tur."
+        },
+        "siteTokens": {
+          "label": "Site tokenı / gün",
+          "hint": "Günlük toplam token bütçesi."
+        }
+      },
+      "cost": {
+        "title": "Bu üst sınırlardaki tahmini maliyet",
+        "freeModel": "Ücretsiz model",
+        "perDay": "/gün",
+        "perVisitorCaption": "Ziyaretçi başına, üst sınırında",
+        "siteWideCaption": "Site geneli tavan",
+        "footnote": "Tur başına ~{tokens} token ile <model></model> kullanan kaba bir tahmin — gerçek maliyet mesaj uzunluğuna göre değişir."
+      },
+      "limitMessage": {
+        "label": "Sınıra ulaşıldı mesajı",
+        "placeholder": "Bu demo, sahibin kendi yapay zekâ bütçesiyle çalışır ve bugünlük tükenmiştir. Lütfen yarın tekrar uğrayın.",
+        "hint": "Herhangi bir üst sınıra ulaşıldığında ziyaretçiye gösterilir."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "Anahtarlarınızı bağlayın",
+        "description": "Röportaj, sohbet ve hafıza için gereklidir — ortamınıza kaydedilir, bir daha asla gösterilmez.",
+        "intro": "İkiziniz OpenRouter üzerinden <talks>konuşur</talks> ve Gemini File Search üzerinden <remembers>hatırlar</remembers> — yönetilen, veritabanı gerektirmeyen bir depo.",
+        "openrouterLabel": "OpenRouter API anahtarı",
+        "geminiLabel": "Gemini API anahtarı"
+      },
+      "interview": {
+        "title": "İkizinizin sizinle röportaj yapmasına izin verin",
+        "recommended": "Önerilen",
+        "descriptionVoice": "Gerçek zamanlı bir sesli sohbet (ya da bunun yerine yazın) — işiniz hakkında sorular sorar ve yanıtlarınızı zengin külliyat girdilerine dönüştürür, tam burada birkaç dakikada.",
+        "descriptionText": "İşiniz hakkında sorular sorar ve yanıtlarınızı zengin külliyat girdilerine dönüştürür — ona verebileceğiniz en fazla bağlam, birkaç dakikada.",
+        "startButton": "Röportajı başlat",
+        "needKey": "Etkinleştirmek için yukarıya bir OpenRouter anahtarı (metin) veya bir Gemini anahtarı (ses) ekleyin.",
+        "textReady": "Metin röportajı hazır. Gerçek zamanlı ses için yukarıya bir Gemini anahtarı ekleyin."
+      },
+      "manual": {
+        "title": "Ya da kendiniz ekleyin",
+        "description": "Birkaç satır ya da bir özgeçmiş / LinkedIn dışa aktarımı.",
+        "storyLabel": "Hikâyeniz",
+        "storyPlaceholder": "Bir iki satır — kim olduğunuz, ne yaptığınız, gurur duyduğunuz birkaç proje.",
+        "storeReady": "Dizinlendi — depo hazır",
+        "indexing": "Dizinleniyor…",
+        "indexButton": "Eklediklerimi dizinle",
+        "indexHint": "Yapıştırdığınız hikâyeyi + yüklenen dosyaları dizinler.",
+        "indexNeedKey": "Dizinlemek için yukarıya bir Gemini anahtarı ekleyin."
+      },
+      "toast": {
+        "indexFailed": "Hikâyeniz dizinlenemedi.",
+        "indexed": "Dizinlendi — ikiziniz artık ondan yararlanabilir",
+        "indexedCount": "Depoda {count, plural, one {# öğe} other {# öğe}}.",
+        "indexNetworkError": "Ağ hatası — dizinlenemedi."
+      },
+      "upload": {
+        "addFailed": "O dosyalar eklenemedi.",
+        "added": "Külliyatınıza {count, plural, one {# dosya} other {# dosya}} eklendi.",
+        "networkError": "Ağ hatası — yüklenemedi.",
+        "uploading": "Yükleniyor…",
+        "dropzone": "Bir özgeçmiş ya da belge bırakın — veya göz atmak için tıklayın",
+        "inCorpus": "külliyatta {count}"
+      }
+    },
+    "review": {
+      "customTheme": "Özel tema",
+      "unchangedTheme": "Değişmedi (geçerli tema)",
+      "sections": {
+        "identity": "Kimlik",
+        "look": "Görünüm",
+        "models": "Modeller",
+        "memoryAndKeys": "Hafıza ve anahtarlar"
+      },
+      "rows": {
+        "name": "Ad",
+        "role": "Rol",
+        "theme": "Tema",
+        "poweredBy": "Powered-by katkısı",
+        "default": "Varsayılan",
+        "openrouterKey": "OpenRouter anahtarı",
+        "geminiKey": "Gemini anahtarı",
+        "fileSearchStore": "File Search deposu",
+        "contentSource": "İçerik kaynağı",
+        "indexableFiles": "Dizinlenebilir dosyalar"
+      },
+      "values": {
+        "shown": "Gösteriliyor",
+        "hidden": "Gizli",
+        "notProvisioned": "Hazırlanmadı",
+        "localFiles": "Yerel dosyalar",
+        "fileCount": "{count, plural, one {# dosya} other {# dosya}}"
+      },
+      "status": {
+        "ready": "Hazır",
+        "missing": "Eksik"
+      },
+      "reassurance": {
+        "withTheme": "Kaydetmek yapılandırmanızı yazar ve seçilen temayı uygular, ardından sizi canlı sitenize götürür. Siz kaydedene kadar hiçbir şey yayımlanmaz ve bu kurulumu daha sonra yönetici alanından yeniden çalıştırabilir ya da herhangi bir şeyi ince ayarlayabilirsiniz.",
+        "noTheme": "Kaydetmek yapılandırmanızı yazar ve sizi canlı sitenize götürür. Siz kaydedene kadar hiçbir şey yayımlanmaz ve bu kurulumu daha sonra yönetici alanından yeniden çalıştırabilir ya da herhangi bir şeyi ince ayarlayabilirsiniz."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Lütfen bir görsel dosyası seçin.",
+      "errorTooLarge": "O görsel çok büyük (en fazla 8MB).",
+      "errorReadFailed": "O görsel okunamadı — başka birini deneyin.",
+      "uploadAriaLabel": "Bir avatar yükle",
+      "label": "Avatar",
+      "hint": "Sürükleyip bırakın ya da yüklemek için tıklayın. O zamana kadar baş harflerinizi kullanacağız.",
+      "remove": "Kaldır"
+    },
+    "stepSwitcher": {
+      "stepCount": "Adım {current} / {total}",
+      "title": "Bir adıma atla",
+      "description": "Kurulum adımları arasında gezinin."
+    },
+    "themePicker": {
+      "surpriseToast": "Sürpriz — {label}",
+      "surpriseMe": "Beni şaşırt",
+      "fullControl": "Renkler, yazı tipleri, köşe yuvarlaklığı ve gölgeler üzerinde tam denetim mi istiyorsunuz? Kurulumdan sonra <studioLink>Theme Studio'yu açın</studioLink>."
+    },
+    "keyField": {
+      "connected": "Bağlandı",
+      "disconnect": "Bağlantıyı kes",
+      "removing": "Kaldırılıyor…",
+      "replace": "Değiştir",
+      "replacePlaceholder": "Yeni anahtarı yapıştırın",
+      "showKey": "Anahtarı göster",
+      "hideKey": "Anahtarı gizle",
+      "cancel": "İptal",
+      "test": "Test et",
+      "testing": "Test ediliyor",
+      "save": "Kaydet",
+      "saving": "Kaydediliyor",
+      "valid": "Geçerli",
+      "keySaved": "Bir anahtar kaydedildi.",
+      "saved": "{label} kaydedildi.",
+      "removed": "{label} kaldırıldı.",
+      "validationFailed": "Doğrulama başarısız.",
+      "validatorUnreachable": "Doğrulayıcıya ulaşılamadı. Tekrar deneyin.",
+      "saveFailed": "Kaydetme başarısız.",
+      "removeFailed": "Anahtar kaldırılamadı.",
+      "serverUnreachable": "Sunucuya ulaşılamadı. Tekrar deneyin."
+    }
+  },
+  "interview": {
+    "title": "Röportaj",
+    "endAndReview": "Bitir ve gözden geçir",
+    "backToSetup": "Kuruluma dön",
+    "closeInterview": "Röportajı kapat",
+    "back": "Geri",
+    "projectLabel": "Proje · {name}",
+    "voiceOffReason": "Ses ayarlarda kapalı.",
+    "voiceNoGeminiReason": "Sesi etkinleştirmek için bir Gemini anahtarı ekleyin.",
+    "chooser": {
+      "title": "İkizinize hikâyenizi anlatın",
+      "titleProject": "İkizinize {name} hakkında anlatın",
+      "description": "İkiziniz sizin yerinize yanıt verir, dolayısıyla hikâyenizi bilmesi yardımcı olur. Birkaç soruyu yanıtlayın; verdiğiniz cevaplar, ziyaretçiler sohbet ettiğinde hatırlayabileceği notlara dönüşür. Yüksek sesle anlatın ya da kendi temponuzda yazın.",
+      "descriptionProject": "{name} hakkında birkaç kısa soru — sorun, nasıl inşa ettiğiniz, nasıl gittiği. Yanıtlarınız, ziyaretçiler bunu sorduğunda ikizinizin yararlanabileceği notlara dönüşür. Anlatın ya da yazın — hangisi kolaysa.",
+      "voiceTitle": "Ses",
+      "voiceBadge": "En doğal",
+      "voiceDescription": "Gemini Live ile gerçek zamanlı sözlü bir konuşma. Sadece konuşun — o sorar ve dinler.",
+      "textTitle": "Metin",
+      "textDescription": "Yanıtlarınızı kendi temponuzda yazın. Her yerde çalışır — mikrofon gerekmez.",
+      "textNoOpenRouterReason": "Gerçek bir röportaj için OpenRouter'ı bağlayın"
+    },
+    "voice": {
+      "splashTitle": "{name} ile anlatarak ilerleyin",
+      "splashDescription": "Yüksek sesle yanıtlayın; sözleriniz ikizinizin hafızası olsun — yalnızca mikrofonunuz ve yalnızca transkript saklanır.",
+      "start": "Sesli röportajı başlat",
+      "preferToType": "Bunun yerine yazmayı mı tercih edersiniz?",
+      "errorTitle": "Sesli oturum durdu",
+      "errorFallback": "Bir şey çağrıyı kesti.",
+      "tryAgain": "Tekrar dene",
+      "reviewCaptured": "Yakaladıklarımızı gözden geçir",
+      "statusConnecting": "Bağlanıyor…",
+      "statusPaused": "Duraklatıldı — hazır olduğunuzda devam edin",
+      "statusMuted": "Sessize alındı — devam etmek için mikrofona dokunun",
+      "statusListening": "Dinleniyor — sadece {name} ile konuşun",
+      "statusEnded": "Çağrı sonlandı",
+      "costSoFar": "şu ana kadar ~{amount}",
+      "transcriptLabel": "Röportaj transkripti",
+      "mute": "Mikrofonu sessize al",
+      "unmute": "Mikrofonun sesini aç",
+      "pause": "Röportajı duraklat",
+      "resume": "Röportaja devam et"
+    },
+    "text": {
+      "placeholder": "Yanıtınızı yazın…"
+    },
+    "review": {
+      "heading": "Röportaj tamamlandı",
+      "captured": "Konuşma boyunca {count} satır yakalandı.",
+      "nothingCaptured": "Bu sefer hiç yanıt yakalanmadı."
+    },
+    "cost": {
+      "heading": "Bunun maliyeti",
+      "conversationTitle": "Konuşma (Gemini Live)",
+      "noUsage": "Bu oturum için kullanım raporlanmadı.",
+      "tokens": "{count, number} token",
+      "textNote": "Metin röportajı OpenRouter sohbet modelinizde çalışır ve o modelin token başına ücretiyle OpenRouter tarafından faturalandırılır (kısa bir konuşma için genellikle bir kuruşun çok altında).",
+      "savingTitle": "Hafızaya kaydetme",
+      "noteActual": "Kaydedilen notlarınızdan gerçek maliyet.",
+      "noteNotIndexed": "Kaydedildi, henüz hafızaya eklenmedi — ücret yok.",
+      "noteEstimated": "Konuşmadan tahmin edildi — kaydedildiğinde genellikle biraz daha az.",
+      "addNotesLabel": "Notlarınızı hafızaya ekleyin",
+      "tokensOneTime": "{count, number} token · tek seferlik",
+      "storageLabel": "Depolama + gelecekteki her soru",
+      "disclaimer": "Yalnızca tahmin · ücretler son olarak {date} tarihinde doğrulandı · ses tokenları metinden daha yüksek faturalandırılır.",
+      "free": "ücretsiz"
+    },
+    "result": {
+      "indexedTitle": "İkizinizin hafızasına eklendi",
+      "savedTitle": "Kaydedildi",
+      "indexedNote": "İkiziniz gelecekteki konuşmalarda bundan yararlanacak.",
+      "downloadDistilled": "Damıtılmış notları indir"
+    },
+    "download": {
+      "transcriptHeading": "Röportaj transkripti",
+      "youLabel": "Sen"
+    },
+    "save": {
+      "addThisTo": "Bunu şuraya ekle",
+      "projectPrefix": "Proje ·",
+      "lockedToProject": "Bu röportaj {name} hakkındaydı, dolayısıyla o projeye kaydedilir.",
+      "optionProfile": "Profilim — genel hakkımda",
+      "optionProject": "Proje · {name}",
+      "optionNew": "+ Yeni proje…",
+      "newNamePlaceholder": "Proje adı (ör. Twinfolio)",
+      "suggestedHint": "Sizin için önerildi — başka bir şey hakkındaysa değiştirin.",
+      "findingHint": "Bunun için en iyi yer bulunuyor…"
+    },
+    "profile": {
+      "heading": "Profiliniz güncellensin mi?",
+      "description": "Bu röportaj şu kimlik değişikliklerini öneriyor. Kaydettiğinizde uygulanması için açık bırakın.",
+      "applyAria": "{label} güncellemesini uygula"
+    },
+    "actions": {
+      "startAnother": "Bir tane daha başlat",
+      "downloadTranscript": "Transkripti indir",
+      "done": "Bitti",
+      "saving": "Kaydediliyor…",
+      "saveToMemory": "Hafızaya kaydet",
+      "discard": "Sil",
+      "close": "Kapat"
+    },
+    "toast": {
+      "saveError": "İkizinizin hafızasına kaydedilemedi.",
+      "saved": "İkizinizin hafızasına kaydedildi.",
+      "savedNoGemini": "Kaydedildi — ikizinizin kullanabilmesi için bir Gemini anahtarı ekleyin.",
+      "networkError": "Ağ hatası — kaydedilemedi."
+    },
+    "noGeminiNote": "Kaydetmek bu konuşmayı ikiziniz için notlara dönüştürür. Sohbette de hatırlayabilmesi için bir Gemini anahtarı ekleyin.",
+    "languageSelect": {
+      "label": "Röportaj dili",
+      "placeholder": "İngilizce"
+    },
+    "disabled": {
+      "heading": "Röportaj kapalı",
+      "description": "İkizinizin sizinle röportaj yapabilmesi için yapılandırmanızda (<code>interview.enabled</code>) etkinleştirin.",
+      "backToSite": "Siteye dön"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "Kullanım",
+      "intro": "Bu sohbet sahibin kendi yapay zekâ bütçesiyle çalışır. Herkes için ücretsiz ve hızlı kalması adına nazik günlük sınırlar var — işte nasıl çalıştıkları ve bu cihazda ne kadar kullandığınız."
+    },
+    "midnight": "gece yarısı",
+    "usedOfCap": "{cap} üzerinden {used}",
+    "tabs": {
+      "personal": "Kişisel",
+      "siteWide": "Site geneli"
+    },
+    "badge": {
+      "reached": "Üst sınıra ulaşıldı",
+      "approaching": "Üst sınıra yaklaşılıyor"
+    },
+    "personal": {
+      "activityTitle": "Etkinliğiniz",
+      "activityScopeVisitor": "· bu ziyaretçi",
+      "activityScopeDevice": "· bu cihaz",
+      "activityInfoLive": "Bugünkü gerçek sunucu tarafı sayınız, sohbet rotası tarafından uygulandığı gibi. Canlı sayı kullanılamıyorsa bu tarayıcının yerel toplamına geri döner.",
+      "activityInfoLocal": "Bu tarayıcıda saklanan konuşmalardan sayılır. Diğer cihazların ve gizli pencerelerin kendi sayıları vardır.",
+      "messagesTodayLabel": "Bugünkü mesajlar",
+      "resetsAtLocal": "Yerel saatinizle {time} itibarıyla sıfırlanır.",
+      "resetsAtMidnightLocal": "Yerel saatinizle gece yarısı sıfırlanır.",
+      "limitsOff": "Bu site için sınırlar şu anda kapalı.",
+      "notMetered": "<strong>Ölçülmüyorsunuz.</strong> Sahip ve güvenilir IP istekleri bütçeye karşı sayılmaz — ve yerel geliştirmede herkes sahip gibi davranılır, dolayısıyla bu sıfırda kalır. Ayarlı bir <code>ADMIN_TOKEN</code> ile yayına alın; o zaman gerçek ziyaretçiler burada sayılır.",
+      "conversations": "Konuşmalar",
+      "totalMessages": "Toplam mesaj",
+      "localStorageNote": "Konuşmalar yalnızca bu tarayıcıda saklanır (localStorage) — sizi izlemek için bir sunucuya hiçbir şey gönderilmez ve site verilerinizi temizlemek bu sayıları sıfırlar."
+    },
+    "callout": {
+      "reachedTitle": "Site geneli üst sınıra ulaşıldı",
+      "consumedTitle": "Bugünkü site geneli bütçenin %{pct} kadarı tüketildi",
+      "body": "Her ziyaretçi arasında paylaşılan kötüye kullanım önleyici tavanlar. Herhangi bir günlük üst sınır tetiklendiğinde, kayan 24 saatlik pencere onu geçene kadar sohbet <everyone>herkes</everyone> için çevrimdışı olur{resetSuffix} — kişisel kotanız site geneli olanı geçersiz kılmaz.",
+      "resetSuffix": " ({time} itibarıyla sıfırlanır)"
+    },
+    "site": {
+      "title": "Bugün site geneli",
+      "titleInfo": "Kayan 24 saatlik pencerede her ziyaretçi arasında paylaşılır, sahibin günlük bütçesine karşı. Sohbet rotasında sunucu tarafında uygulanır.",
+      "messagesLabel": "Mesajlar",
+      "messagesTooltip": "Bugün site genelindeki toplam sohbet mesajı, üst sınıra karşı.",
+      "messagesPerDayLabel": "Mesaj / gün",
+      "messagesPerDayTooltip": "Site genelindeki toplam sohbet mesajı, üst sınıra karşı.",
+      "tokensLabel": "Token",
+      "tokensTooltip": "Gerçek maliyet tavanı — bugün tüm ziyaretçiler genelinde harcanan token, sahibin günlük bütçesine karşı.",
+      "tokensPerDayLabel": "Token / gün",
+      "tokensPerDayTooltip": "Gerçek maliyet tavanı — sahibin tüm ziyaretçiler genelindeki günlük token bütçesi.",
+      "resetsAt": "{time} itibarıyla sıfırlanır.",
+      "notMeteredNote": "Şu anda kendi istekleriniz ölçülmüyor (sahip / yerel geliştirme), dolayısıyla gerçek ziyaretçiler gelene kadar bunlar sıfır okunabilir. ",
+      "perInstanceNote": "Üretimde bu sayılar sunucu örneği başına izlenir, dolayısıyla tüm örnekler genelindeki gerçek toplam daha yüksek olabilir — sahip, panelinde tam harcamayı görür. ",
+      "noHistoryNote": "Kayan 30 günlük bir geçmiş kalıcı bir depo gerektirirdi; bu, bu yayında etkin değil — bu yüzden bir grafik yerine canlı toplamları gösteririz.",
+      "limitingDisabled": "Kullanım sınırlaması bu site için şu anda devre dışı.",
+      "budgetNote": "Bu sohbet sahibin kendi yapay zekâ bütçesiyle çalışır. Yukarıdaki üst sınırlar onu herkes için ücretsiz ve hızlı tutar — bir üst sınır tetiklendiğinde, pencere sıfırlanana kadar sohbet herkes için duraklar ve ziyaretçiler şunu görür: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {cap} üzerinden {used}",
+      "ofCap": "{cap} üzerinden",
+      "messagesLeft": "Bugün <value>{count}</value> {count, plural, one {mesaj} other {mesaj}} kaldı",
+      "noCap": "Günlük üst sınır ayarlanmadı"
+    }
+  },
+  "models": {
+    "free": "Ücretsiz",
+    "searchPlaceholder": "Model ara…",
+    "searchLabel": "Model ara",
+    "noMatches": "“{query}” ile eşleşen model yok.",
+    "supportsTools": "Araçları destekler",
+    "drawerTitle": "Bir model seçin",
+    "drawerDescription": "Bir yapay zekâ modeli arayın ve seçin.",
+    "triggerPlaceholder": "Bir model seçin…"
+  }
+}

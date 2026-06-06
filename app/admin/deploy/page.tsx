@@ -155,7 +155,7 @@ export default function DeployPage() {
           <CardDescription>{t("vercel.cardDescription")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
-          <ol className="list-decimal space-y-2 pl-5 text-muted-foreground">
+          <ol className="list-decimal space-y-2 ps-5 text-muted-foreground">
             <li>{t("vercel.step1")}</li>
             <li>
               {t.rich("vercel.step2", {

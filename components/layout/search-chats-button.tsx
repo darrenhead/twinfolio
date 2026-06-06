@@ -84,7 +84,7 @@ export function SearchChatsButton() {
                     <button
                       type="button"
                       onClick={() => go(c.id)}
-                      className="hover:bg-accent hover:text-accent-foreground flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors"
+                      className="hover:bg-accent hover:text-accent-foreground flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start text-sm transition-colors"
                     >
                       <HugeiconsIcon
                         icon={BubbleChatIcon}

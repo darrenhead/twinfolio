@@ -20,7 +20,9 @@
     "trigger": "भाषा",
     "title": "एक भाषा चुनें",
     "description": "इंटरफ़ेस की भाषा सेट करें। आपकी पोर्टफ़ोलियो सामग्री जैसी लिखी है वैसी ही रहती है।",
-    "current": "वर्तमान भाषा"
+    "current": "वर्तमान भाषा",
+    "searchPlaceholder": "भाषाएँ खोजें…",
+    "noResults": "आपकी खोज से कोई भाषा मेल नहीं खाती।"
   },
   "chat": {
     "composer": {
@@ -112,7 +114,8 @@
       "lightMode": "लाइट मोड"
     },
     "openSidebar": "साइडबार खोलें",
-    "closeSidebar": "साइडबार बंद करें"
+    "closeSidebar": "साइडबार बंद करें",
+    "getInTouch": "संपर्क करें"
   },
   "adminNav": {
     "dashboard": "डैशबोर्ड",
@@ -157,7 +160,7 @@
     "lockStudio": "स्टूडियो लॉक करें",
     "incorrectPassword": "गलत पासवर्ड।",
     "serverUnreachable": "सर्वर तक नहीं पहुँच सके। फिर से प्रयास करें।",
-    "adminStudio": "एडमिन स्टूडियो",
+    "adminStudio": "Admin Studio",
     "enterPasswordPrompt": "जारी रखने के लिए अपना एडमिन पासवर्ड दर्ज करें।",
     "noPasswordSet": "इस परिनियोजन में कोई एडमिन पासवर्ड सेट नहीं है।",
     "passwordPlaceholder": "एडमिन पासवर्ड",
@@ -177,7 +180,9 @@
     },
     "setupTokenPlaceholder": "एक लंबी यादृच्छिक स्ट्रिंग"
   },
-  "home": {},
+  "home": {
+    "defaultHeroSubtitle": "मुझसे मेरे काम, मेरी पसंद, या मैं जो बना रहा हूँ उसके बारे में पूछें।"
+  },
   "projects": {
     "heading": "प्रोजेक्ट",
     "intro": "वे चीज़ें जो मैंने बनाई और शिप कीं। किसी के बारे में चैट करने के लिए उसे खोलें — समस्या, दृष्टिकोण या तकनीक के बारे में पूछें।",
@@ -364,7 +369,7 @@
         "body": "नाम, भूमिका, परिचय, स्थिति और सुरक्षा-नियम।"
       },
       "theme": {
-        "title": "थीम स्टूडियो",
+        "title": "Theme Studio",
         "body": "रंग, त्रिज्या, फ़ॉन्ट और छायाएँ — लाइव पूर्वावलोकन।"
       },
       "deploy": {
@@ -1021,7 +1026,7 @@
     "toastThemeGenerated": "थीम जनरेट की गई",
     "toastAutoFixedToAA": "AA पर स्वतः-ठीक किया गया।",
     "toastGenerateNetworkError": "नेटवर्क त्रुटि — जनरेट नहीं कर सके।",
-    "toastSurprise": "आश्चर्य · {label}",
+    "toastSurprise": "सरप्राइज़ · {label}",
     "toastChooseImage": "कृपया एक छवि फ़ाइल चुनें।",
     "toastImageTooLarge": "वह छवि बहुत बड़ी है (अधिकतम 8MB)।",
     "toastImageReadFailed": "वह छवि नहीं पढ़ सके — दूसरी आज़माएँ।",
@@ -1375,7 +1380,7 @@
       "description": "सेटअप चरणों के बीच नेविगेट करें।"
     },
     "themePicker": {
-      "surpriseToast": "आश्चर्य — {label}",
+      "surpriseToast": "सरप्राइज़ — {label}",
       "surpriseMe": "मुझे चौंकाएँ",
       "fullControl": "रंग, फ़ॉन्ट, रेडियस और शैडो पर पूरा नियंत्रण चाहते हैं? सेटअप के बाद <studioLink>Theme Studio खोलें</studioLink>।"
     },

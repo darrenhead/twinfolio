@@ -70,7 +70,7 @@ export function StepSwitcher({
               onClick={() => pick(step.id)}
               aria-current={isCurrent ? "step" : undefined}
               className={cn(
-                "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors",
+                "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start transition-colors",
                 isCurrent
                   ? "bg-primary/10 text-foreground"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground",

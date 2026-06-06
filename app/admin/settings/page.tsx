@@ -245,7 +245,7 @@ export default function SettingsModelsPage() {
                       </span>
                       <span
                         aria-hidden
-                        className="text-muted-foreground w-4 shrink-0 text-right text-xs tabular-nums"
+                        className="text-muted-foreground w-4 shrink-0 text-end text-xs tabular-nums"
                       >
                         {i + 1}
                       </span>

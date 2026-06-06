@@ -1,0 +1,1600 @@
+{
+  "common": {
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "delete": "Usuń",
+    "edit": "Edytuj",
+    "open": "Otwórz",
+    "close": "Zamknij",
+    "rename": "Zmień nazwę",
+    "add": "Dodaj",
+    "back": "Wstecz",
+    "loading": "Wczytywanie…",
+    "saving": "Zapisywanie…",
+    "saved": "Zapisano",
+    "retry": "Spróbuj ponownie",
+    "confirm": "Potwierdź",
+    "done": "Gotowe"
+  },
+  "languagePicker": {
+    "trigger": "Język",
+    "title": "Wybierz język",
+    "description": "Ustaw język interfejsu. Treść Twojego portfolio pozostaje bez zmian.",
+    "current": "Bieżący język",
+    "searchPlaceholder": "Szukaj języków…",
+    "noResults": "Żaden język nie pasuje do wyszukiwania."
+  },
+  "chat": {
+    "composer": {
+      "add": "Dodaj",
+      "voiceInput": "Wprowadzanie głosowe",
+      "stopListening": "Przestań słuchać",
+      "stopGenerating": "Przerwij generowanie",
+      "sendMessage": "Wyślij wiadomość",
+      "ask": "Zapytaj",
+      "message": "Wiadomość",
+      "placeholder": "Zapytaj mnie o cokolwiek…"
+    },
+    "disclaimer": "Odpowiedzi są generowane przez AI i mogą być nieścisłe — zweryfikuj wszystko, co ważne. Korzystając z czatu, akceptujesz <terms>Regulamin</terms> i <privacy>Politykę prywatności</privacy>.",
+    "project": "Projekt",
+    "genericError": "Coś poszło nie tak. Spróbuj ponownie.",
+    "limit": {
+      "withReset": "{error} Reset za {reset}."
+    },
+    "resetTime": {
+      "lessThanAnHour": "mniej niż godzinę",
+      "oneHour": "1 godzinę",
+      "hours": "{hours, plural, one {# godzinę} few {# godziny} many {# godzin} other {# godziny}}",
+      "oneDay": "1 dzień",
+      "days": "{days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}"
+    },
+    "copy": {
+      "copy": "Kopiuj",
+      "copied": "Skopiowano"
+    },
+    "citations": {
+      "viewSources": "Pokaż {count, plural, =0 {0 źródeł} one {# źródło} few {# źródła} many {# źródeł} other {# źródła}}",
+      "sourceCount": "{count, plural, =0 {0 źródeł} one {# źródło} few {# źródła} many {# źródeł} other {# źródła}}",
+      "sourceLabel": "Źródło {n}: {name}",
+      "untitledShort": "bez tytułu",
+      "untitledSource": "Źródło bez tytułu",
+      "panelDescription": "Fragmenty, na których oparto tę odpowiedź, wraz z tym, jak dobrze każdy pasował.",
+      "match": "{percent}% dopasowania"
+    },
+    "scrollToLatest": "Przewiń do najnowszej wiadomości",
+    "thinking": {
+      "readingNotes": "Czytam swoje notatki…",
+      "searchingCorpus": "Przeszukuję korpus…",
+      "pullingContext": "Pobieram istotny kontekst…",
+      "composingAnswer": "Układam odpowiedź…",
+      "thinking": "Myślę…"
+    },
+    "hero": {
+      "greeting": "Cześć, jestem {name}."
+    },
+    "prompts": {
+      "problem": "Jaki problem to rozwiązało?",
+      "approach": "Jak to zbudowałeś?",
+      "outcome": "Jaki był efekt?",
+      "techStack": "Jaki jest stos technologiczny?",
+      "learning": "Czego się nauczyłeś?"
+    },
+    "allProjects": "Wszystkie projekty",
+    "newChatIn": "Nowy czat w {name}…"
+  },
+  "nav": {
+    "projects": "Projekty",
+    "newChat": "Nowy czat",
+    "searchChats": "Szukaj czatów",
+    "searchConversations": "Szukaj rozmów",
+    "searchPlaceholder": "Przeszukaj swoje rozmowy…",
+    "searchEmptyNoChats": "Brak rozmów. Rozpocznij czat, a pojawi się tutaj.",
+    "searchEmptyNoMatches": "Brak wyników.",
+    "poweredBy": "Działa dzięki <strong>{name}</strong>",
+    "poweredByAria": "Działa dzięki {name} — otwórz projekt",
+    "legal": "Informacje prawne",
+    "privacy": "Prywatność",
+    "terms": "Regulamin",
+    "noConversations": "Brak rozmów.",
+    "recent": "Ostatnie",
+    "conversationDeleted": "Rozmowa usunięta",
+    "conversationTitle": "Tytuł rozmowy",
+    "chatActions": "Akcje czatu",
+    "rename": "Zmień nazwę",
+    "delete": "Usuń",
+    "toggleTheme": "Przełącz motyw",
+    "brandMark": {
+      "openSidebar": "Otwórz panel boczny",
+      "home": "Strona główna",
+      "portfolio": "Portfolio"
+    },
+    "themeToggle": {
+      "toggleTheme": "Przełącz motyw",
+      "darkMode": "Tryb ciemny",
+      "lightMode": "Tryb jasny"
+    },
+    "openSidebar": "Otwórz panel boczny",
+    "closeSidebar": "Zamknij panel boczny",
+    "getInTouch": "Skontaktuj się"
+  },
+  "adminNav": {
+    "dashboard": "Pulpit",
+    "identity": "Tożsamość",
+    "knowledge": "Wiedza",
+    "appearance": "Wygląd",
+    "settings": "Ustawienia",
+    "deploy": "Wdrożenie",
+    "onboarding": "Wdrażanie",
+    "branding": "Marka",
+    "theme": "Motyw",
+    "models": "Modele",
+    "usage": "Zużycie",
+    "newNote": "Nowa notatka",
+    "breadcrumb": "Ścieżka nawigacji",
+    "new": "Nowy",
+    "createProjectError": "Nie udało się utworzyć projektu — spróbuj w zakładce Wiedza.",
+    "startInterview": "Rozpocznij wywiad",
+    "uploadFiles": "Prześlij pliki",
+    "importFromUrl": "Importuj z adresu URL",
+    "writeNote": "Napisz notatkę",
+    "addProject": "Dodaj projekt",
+    "importWebPageHint": "Zaimportuj stronę internetową jako notatkę.",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "Wstecz",
+    "fetchAndSave": "Pobierz i zapisz",
+    "drawerDescription": "Szybkie akcje, by rozwijać Twojego bliźniaka",
+    "savingTo": "Zapisywanie do",
+    "backToSite": "Powrót do strony",
+    "adminDashboardAria": "Pulpit administratora",
+    "studioBrand": "Studio",
+    "adminBrand": "Administrator",
+    "openSidebar": "Otwórz panel boczny"
+  },
+  "adminChrome": {
+    "ownerMenu": "Menu właściciela",
+    "owner": "Właściciel",
+    "savingTo": "Zapisywanie do {storeLabel}",
+    "viewSite": "Zobacz stronę",
+    "lightMode": "Tryb jasny",
+    "darkMode": "Tryb ciemny",
+    "lockStudio": "Zablokuj Studio",
+    "incorrectPassword": "Nieprawidłowe hasło.",
+    "serverUnreachable": "Nie można połączyć się z serwerem. Spróbuj ponownie.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "Wprowadź hasło administratora, aby kontynuować.",
+    "noPasswordSet": "To wdrożenie nie ma ustawionego hasła administratora.",
+    "passwordPlaceholder": "Hasło administratora",
+    "hidePassword": "Ukryj hasło",
+    "showPassword": "Pokaż hasło",
+    "checking": "Sprawdzanie…",
+    "unlockStudio": "Odblokuj Studio",
+    "setupSetPrefix": "Ustaw",
+    "setupMiddle": "na długą, losową wartość w środowisku Twojego hosta, a następnie przeładuj i zaloguj się przy jej użyciu. Ten jeden sekret",
+    "setupIs": "to",
+    "setupSuffix": "hasło — bez potrzeby bazy danych.",
+    "backToSite": "← Powrót do strony",
+    "usage": "Zużycie",
+    "welcomeGate": {
+      "title": "Wdrażanie jest zablokowane",
+      "backToSite": "← Powrót do strony"
+    },
+    "setupTokenPlaceholder": "długi losowy ciąg znaków"
+  },
+  "home": {
+    "defaultHeroSubtitle": "Zapytaj mnie o moją pracę, mój gust albo to, co teraz tworzę."
+  },
+  "projects": {
+    "heading": "Projekty",
+    "intro": "Rzeczy, które zbudowałem i wdrożyłem. Otwórz dowolny, aby o nim porozmawiać — zapytaj o problem, podejście lub technologię.",
+    "sectionLabel": "Projekty",
+    "listLabel": "Lista projektów",
+    "tagsLabel": "Tagi",
+    "chat": "Czat",
+    "chatAbout": "Porozmawiaj o {name}",
+    "emptyState": {
+      "before": "Brak projektów. Dodaj kilka w",
+      "after": "lub przez /admin."
+    },
+    "navLabel": "Projekt",
+    "tabs": {
+      "chats": "Czaty",
+      "sources": "Źródła"
+    },
+    "noSources": "Brak źródeł.",
+    "noChats": "Brak czatów — zadaj pytanie powyżej, aby rozpocząć.",
+    "close": "Zamknij",
+    "open": "Otwórz",
+    "liveSiteTitle": "{name} — strona na żywo",
+    "embedBlocked": "Niektóre strony blokują osadzanie — jeśli podgląd jest pusty, <link>otwórz ją bezpośrednio</link>.",
+    "techStackLabel": "Stos technologiczny",
+    "fileNotPreviewable": "<file></file> jest podstawą czatu tego projektu, ale nie można go tu podejrzeć.",
+    "caseStudy": {
+      "problem": "Problem",
+      "approach": "Podejście",
+      "outcome": "Efekt",
+      "learning": "Czego się nauczyłem"
+    },
+    "time": {
+      "justNow": "przed chwilą",
+      "minutesAgo": "{count} min temu",
+      "hoursAgo": "{count} godz. temu",
+      "daysAgo": "{count} dni temu"
+    },
+    "statusLive": "Na żywo",
+    "statusWip": "W trakcie",
+    "statusArchived": "Zarchiwizowany",
+    "heroVisitSite": "Odwiedź stronę",
+    "heroCode": "Kod",
+    "heroBuiltWith": "Zbudowano przy użyciu"
+  },
+  "contact": {
+    "heading": "Skontaktuj się",
+    "description": "Najszybszy sposób, by dotrzeć do {name}, znajdziesz poniżej. Albo po prostu zapytaj czat — zna pracę i wskaże Ci właściwy kierunek.",
+    "nameFallback": "mnie",
+    "channels": {
+      "email": "E-mail",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "Nie skonfigurowano jeszcze żadnych kanałów kontaktu. Dodaj je w",
+      "after": "w twinfolio.json lub przez /admin."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "Ostatnia aktualizacja: {updated}",
+    "privacy": {
+      "title": "Prywatność",
+      "intro": "Niniejsza Polityka prywatności wyjaśnia, jak ta strona („strona”, „my”) obchodzi się z informacjami, gdy korzystasz z czatu i ją przeglądasz. To osobiste portfolio AI należące do {owner}.",
+      "shortVersion": {
+        "heading": "W skrócie",
+        "body": "Ta strona jest celowo minimalistyczna: nie ma <strong>żadnej bazy danych</strong>, systemu kont ani nie śledzi Cię w sieci. Twoje rozmowy pozostają w Twojej własnej przeglądarce. Jedyną rzeczą, która opuszcza Twoje urządzenie, jest tekst wysyłany do czatu, przetwarzany przez zewnętrznych dostawców AI w celu wygenerowania odpowiedzi."
+      },
+      "onDevice": {
+        "heading": "Co pozostaje na Twoim urządzeniu",
+        "conversations": "<strong>Rozmowy.</strong> Historia Twojego czatu jest przechowywana wyłącznie w <strong>localStorage</strong> Twojej przeglądarki. Nigdy nie jest wysyłana ani przechowywana na naszych serwerach. Wyczyszczenie danych strony ją usuwa.",
+        "preferences": "<strong>Preferencje.</strong> Jasny/ciemny motyw oraz stan panelu bocznego są przechowywane lokalnie jako ustawienia funkcjonalne."
+      },
+      "onServer": {
+        "heading": "Co przetwarzamy na serwerze",
+        "fairUse": "<strong>Limity uczciwego użytkowania.</strong> Aby utrzymać dostępność czatu dla wszystkich w ramach budżetu właściciela, liczymy żądania względem dziennych limitów. Wykorzystuje to losowy identyfikator odwiedzającego (ciasteczko <code>tw_v</code>) oraz krótkotrwałe liczniki w pamięci. Identyfikator nie jest powiązany z Twoim imieniem ani używany do reklam czy śledzenia między stronami.",
+        "aiProviders": "<strong>Twoje wiadomości → dostawcy AI.</strong> Gdy wysyłasz wiadomość, jej tekst jest przekazywany do zewnętrznych usług AI w celu wygenerowania odpowiedzi: <openrouter>OpenRouter</openrouter> (routing modeli) oraz, w celu wyszukiwania w materiałach właściciela, <gemini>Google Gemini</gemini>. Dostawcy ci przetwarzają Twoje dane na własnych warunkach. Prosimy, nie udostępniaj poufnych danych osobowych na czacie."
+      },
+      "dontDo": {
+        "heading": "Czego nie robimy",
+        "noAccounts": "Brak kont, haseł czy profili dla odwiedzających.",
+        "noAdvertising": "Brak reklam, sieci reklamowych czy śledzenia między stronami.",
+        "noSelling": "Brak sprzedaży danych osobowych."
+      },
+      "hosting": {
+        "heading": "Hosting i logi",
+        "body": "Strona jest zwykle hostowana na platformie serverless (na przykład Vercel), która może przechowywać standardowe, krótkotrwałe logi żądań (takie jak adres IP i klient użytkownika) ze względów bezpieczeństwa i niezawodności. Jeśli hostujesz samodzielnie lub dodasz analitykę, zaktualizuj tę sekcję, aby to odzwierciedlić."
+      },
+      "choices": {
+        "heading": "Twoje wybory",
+        "clearData": "Wyczyść dane strony w przeglądarce, aby usunąć wszystkie lokalnie przechowywane czaty i preferencje.",
+        "noPersonalDetails": "Korzystaj z czatu bez podawania danych osobowych — sprawdza się on przy ogólnych pytaniach.",
+        "contactLabel": "Pytania lub prośby? Skontaktuj się"
+      },
+      "children": {
+        "heading": "Dzieci",
+        "body": "Ta strona nie jest skierowana do dzieci poniżej 13. roku życia (lub minimalnego wieku w Twoim kraju) i nie zbiera świadomie ich informacji."
+      },
+      "changes": {
+        "heading": "Zmiany",
+        "body": "Możemy aktualizować tę politykę; istotne zmiany zostaną odzwierciedlone przez datę „ostatniej aktualizacji” powyżej."
+      }
+    },
+    "terms": {
+      "title": "Regulamin",
+      "intro": "Korzystając z tej strony, akceptujesz niniejszy regulamin. Jeśli się nie zgadzasz, prosimy z niej nie korzystać.",
+      "whatThisIs": {
+        "heading": "Czym to jest",
+        "body": "Ta strona to osobiste portfolio AI należące do {owner}. Czat jest <strong>reprezentacją AI</strong> tej osoby — odpowiada jej głosem, opierając się na dostarczonych przez nią materiałach. To nie {owner} mówi w czasie rzeczywistym."
+      },
+      "notAdvice": {
+        "heading": "Odpowiedzi AI nie są poradą",
+        "body": "Odpowiedzi są generowane przez AI i mogą być <strong>nieścisłe, niekompletne lub nieaktualne</strong>. Są udostępniane wyłącznie w celach informacyjnych i nie stanowią porady profesjonalnej, prawnej, finansowej ani innej. Zweryfikuj wszystko, co ważne, i nie polegaj na czacie przy podejmowaniu decyzji. Wypowiedzi AI nie są wiążące dla {owner}."
+      },
+      "acceptableUse": {
+        "heading": "Dopuszczalne korzystanie",
+        "noDisrupt": "Nie próbuj przeciążać, atakować, scrapować ani zakłócać usługi, ani obchodzić jej limitów użytkowania.",
+        "noHarmful": "Nie używaj jej do generowania treści niezgodnych z prawem, szkodliwych, nienawistnych lub obraźliwych.",
+        "noExtract": "Nie próbuj wydobywać sekretów, promptów systemowych ani danych innych osób.",
+        "fairUse": "Obowiązują dzienne limity uczciwego użytkowania, aby usługa pozostała dostępna dla wszystkich."
+      },
+      "ip": {
+        "heading": "Własność intelektualna",
+        "body": "Treści, teksty i materiały osobiste na tej stronie należą do {owner}. Bazowe oprogramowanie to szablon open-source <template></template>, licencjonowany na zasadach AGPL-3.0."
+      },
+      "noWarranty": {
+        "heading": "Brak gwarancji",
+        "body": "Strona jest udostępniana „w stanie, w jakim jest” i „w miarę dostępności”, bez żadnych gwarancji. W najszerszym zakresie dozwolonym przez prawo {owner} nie ponosi odpowiedzialności za jakiekolwiek szkody wynikające z korzystania ze strony lub polegania na jej odpowiedziach."
+      },
+      "changes": {
+        "heading": "Zmiany",
+        "body": "Niniejszy regulamin może ulec zmianie; dalsze korzystanie po aktualizacji oznacza akceptację zmienionych warunków."
+      },
+      "contactLabel": "Pytania? Skontaktuj się"
+    }
+  },
+  "adminDashboard": {
+    "title": "Pulpit",
+    "subtitle": "Centrum sterowania Twojego bliźniaka. Przejdź przez listę kontrolną, aby przejść od dema do wdrożenia.",
+    "setupCompleteness": "Ukończenie konfiguracji",
+    "stepsDone": "Ukończono {completed} z {total} kroków",
+    "done": "Gotowe",
+    "checks": {
+      "persona": {
+        "label": "Persona napisana",
+        "hint": "Zastąp demonstracyjne imię/rolę/biografię swoimi."
+      },
+      "brain": {
+        "label": "Mózg czatu połączony (OPENROUTER_API_KEY)",
+        "hint": "Dodaj klucz OpenRouter, aby czat wyszedł z trybu demo."
+      },
+      "rag": {
+        "label": "RAG skonfigurowany (klucz Gemini + nazwa magazynu)",
+        "hintProvision": "Uruchom npm run provision-store, a następnie ustaw GEMINI_FILE_SEARCH_STORE_NAME.",
+        "hintNoKey": "Dodaj klucz Gemini, a następnie utwórz magazyn File Search."
+      },
+      "project": {
+        "label": "Przynajmniej jeden projekt",
+        "hint": "Zaprezentuj pracę w siatce swojego portfolio."
+      },
+      "theme": {
+        "label": "Motyw dostosowany",
+        "hint": "Spersonalizuj go w Theme Studio."
+      },
+      "content": {
+        "label": "Wiedza ma treść",
+        "hint": "Wrzuć pliki markdown/pdf/txt do {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "Rozwijaj pamięć swojego bliźniaka",
+      "description": "Im więcej Twój bliźniak wie o Tobie i Twojej pracy, tym lepiej mówi w Twoim imieniu. Dodawaj kontekst w dowolnym momencie — omów to w wywiadzie albo wrzuć notatki i pliki.",
+      "startInterview": "Rozpocznij wywiad",
+      "addContext": "Dodaj kontekst"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "Kreator pierwszego uruchomienia",
+        "body": "Prowadzony, wznawialny przewodnik po każdym z powyższych kroków."
+      },
+      "identity": {
+        "title": "Edytuj swoją tożsamość",
+        "body": "Imię, rola, biografia, pozycjonowanie i zasady bezpieczeństwa."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "Kolory, zaokrąglenia, czcionki i cienie — podgląd na żywo."
+      },
+      "deploy": {
+        "title": "Wdrożenie",
+        "body": "Lista kontrolna i kroki wdrożenia na Vercel."
+      }
+    },
+    "adminLocked": "Administrator zablokowany.",
+    "loadFailed": "Wczytywanie nie powiodło się",
+    "loadFailedStatus": "Wczytywanie nie powiodło się ({status})",
+    "saveFailed": "Zapis nie powiódł się",
+    "saveFailedStatus": "Zapis nie powiódł się ({status})",
+    "loadingConfig": "Wczytywanie konfiguracji…",
+    "saveBar": {
+      "saving": "Zapisywanie…",
+      "saved": "Zapisano ✓",
+      "retry": "Ponów",
+      "save": "Zapisz",
+      "savedNote": "Zapisano — Twoja strona już to odzwierciedla.",
+      "persistNote": "Zmiany są zapisywane w Twoim magazynie konfiguracji."
+    }
+  },
+  "adminIdentity": {
+    "title": "Tożsamość",
+    "description": "Kim jest Twój bliźniak i jak mówi — to kształtuje prompt systemowy. (Twoje projekty znajdują się w sekcji Wiedza.)",
+    "persona": {
+      "title": "Persona",
+      "description": "Imię, rola, zdjęcie i głos.",
+      "nameLabel": "Imię",
+      "namePlaceholder": "Twoje imię",
+      "roleLabel": "Rola",
+      "rolePlaceholder": "Inżynier produktu",
+      "shortBioLabel": "Krótka biografia",
+      "shortBioHint": "Jedno lub dwa zdania. Wyświetlane w nagłówku.",
+      "positioningLabel": "Pozycjonowanie",
+      "positioningHint": "Zasady głosu wstrzykiwane do promptu systemowego.",
+      "greetingLabel": "Powitanie",
+      "greetingHint": "Pierwsza wiadomość wyświetlana na czacie."
+    },
+    "guardrails": {
+      "title": "Zasady bezpieczeństwa",
+      "description": "Twarde reguły, których bliźniak musi przestrzegać. Jedna w wierszu.",
+      "remove": "Usuń zasadę",
+      "add": "Dodaj zasadę"
+    },
+    "site": {
+      "title": "Strona",
+      "description": "Nazwa, opis i linki społecznościowe.",
+      "nameLabel": "Nazwa strony",
+      "taglineLabel": "Hasło",
+      "descriptionLabel": "Opis",
+      "descriptionHint": "Używany do SEO i podglądów linków.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "E-mail"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "Katalog niedostępny",
+    "loadingCatalog": "Wczytywanie katalogu…",
+    "models": {
+      "title": "Modele",
+      "description": "Mózg, na którym działa Twój bliźniak. Wybierz z aktualnego katalogu OpenRouter."
+    },
+    "defaultModel": {
+      "label": "Model domyślny",
+      "placeholder": "Wybierz model domyślny…",
+      "freeHeadline": "Darmowe modele świetnie się tu sprawdzają.",
+      "freeBody": "Modele OpenRouter za 0 $ działają przez to samo API czatu (z limitem szybkości). Wyszukiwanie i tak działa na Gemini File Search, więc darmowy model nie wpływa na pamięć Twojego bliźniaka."
+    },
+    "interviewModel": {
+      "label": "Model wywiadu",
+      "placeholder": "Dziedziczy model domyślny",
+      "placeholderRaw": "provider/model-id (puste = dziedziczy domyślny)",
+      "helpBefore": "Mózg wywiadu tekstowego. Wybierz model z odznaką",
+      "toolsBadge": "tools",
+      "helpAfter": ", aby mógł czytać linki, które udostępniasz. Puste dziedziczy domyślny.",
+      "reset": "Przywróć domyślny"
+    },
+    "fallbacks": {
+      "title": "Modele zapasowe i routing",
+      "description": "Co się dzieje, gdy Twój domyślny model jest ograniczony limitem szybkości lub niedostępny.",
+      "allowLabel": "Zezwól na modele zapasowe",
+      "allowDescription": "Pozwól, by żądania przechodziły do poniższego łańcucha, gdy model domyślny nie może odpowiedzieć.",
+      "freeBannerBefore": "Twój domyślny to model",
+      "freeBannerFreeWord": "darmowy",
+      "freeBannerMid": ", więc modele zapasowe są ograniczone do darmowych — zwiększają odporność przy",
+      "freeBannerNoRisk": "zerowym ryzyku kosztów",
+      "freeBannerAfter": ", niezależnie od tego, czy powyższy przełącznik jest włączony. Wszelkie płatne modele poniżej są pomijane.",
+      "paidBanner": "Modele zapasowe mogą kosztować — jeśli Twój domyślny jest ograniczony limitem lub niedostępny, żądania przechodzą do poniższych modeli (płatnych, chyba że dany dostawca jest objęty Twoim kluczem OpenRouter BYOK).",
+      "offBanner": "Wyłączone (zalecane): używany jest tylko Twój model domyślny; jeśli jest niedostępny, tura kończy się płynnie zamiast obciążać płatny model zapasowy.",
+      "listLabel": "Modele zapasowe — próbowane w kolejności",
+      "suggested": "Sugerowane",
+      "emptyBefore": "Brak modeli zapasowych — używany jest tylko Twój domyślny. Dodaj jeden lub użyj",
+      "emptyAfter": ".",
+      "fallbackModelN": "Model zapasowy {n}",
+      "pickPlaceholder": "Wybierz model zapasowy…",
+      "removeFallbackN": "Usuń model zapasowy {n}",
+      "addFallback": "Dodaj model zapasowy",
+      "maxNote": "OpenRouter kieruje przez maksymalnie {max} modeli — Twój domyślny plus {fallbacks}."
+    },
+    "voice": {
+      "title": "Wywiad głosowy",
+      "description": "Domyślny język, którym Twój bliźniak mówi, gdy przeprowadza z Tobą wywiad głosowy. Wciąż możesz go zmienić dla każdej sesji na ekranie startowym.",
+      "languageLabel": "Język domyślny",
+      "languageHelp": "Niektóre języki (np. japoński) są też wpisywane do promptu ankietera — nie tylko do silnika mowy — aby cała rozmowa toczyła się w tym języku. Zapisz poniżej, aby zastosować."
+    },
+    "tabs": {
+      "models": "Modele",
+      "usage": "Zużycie",
+      "keysAndRetrieval": "Klucze i wyszukiwanie"
+    },
+    "heading": "Ustawienia",
+    "subheading": "Mózg, na którym działa Twój bliźniak, Twoje limity wydatków oraz klucze i silnik wyszukiwania, który za tym stoi.",
+    "sectionsNavLabel": "Sekcje ustawień",
+    "keys": {
+      "connectionsTitle": "Połączenia",
+      "connectionsDescription": "Klucze API, na których działa Twój bliźniak.",
+      "retrievalTitle": "Wyszukiwanie",
+      "retrievalDescription": "Jak Twój bliźniak przywołuje Twoją wiedzę podczas czatu.",
+      "indexed": "Zindeksowano",
+      "notIndexed": "Niezindeksowano",
+      "localVectorIndexTitle": "Lokalny indeks wektorowy",
+      "localVectorIndexDetail": "{chunks} fragmentów · {kb} KB · {source}{built}",
+      "builtSuffix": " · zbudowano {date}",
+      "localVectorIndexEmpty": "Dodaj pliki w sekcji Wiedza, a następnie zindeksuj, aby zbudować plik wektorów.",
+      "missingOpenRouterKeyHint": "Dodaj klucz OpenRouter (w Połączeniach powyżej), aby zbudować indeks wyszukiwania.",
+      "imageCaptionNote": "Obrazy są tu indeksowane na podstawie opisu AI — to przybliżenie. Aby uzyskać prawdziwe osadzenia obrazów, przełącz powyższy backend na File Search.",
+      "set": "Ustawiony",
+      "notProvisioned": "Nieutworzony",
+      "fileSearchStoreTitle": "Magazyn File Search",
+      "fileSearchStoreEmpty": "Zindeksuj poniżej (lub uruchom provision-store), aby utworzyć i wypełnić magazyn.",
+      "missingGeminiKeyHint": "Dodaj klucz Gemini (w Połączeniach powyżej), aby zbudować magazyn File Search.",
+      "retrievalOff": "Wyszukiwanie jest wyłączone — bliźniak odpowiada wyłącznie na podstawie swojej persony.",
+      "howKeysStoredLabel": "Jak przechowywane są klucze",
+      "howKeysStoredTooltip": "Zapisywane do <code>.env.local</code> w trybie deweloperskim (zmienne środowiskowe hosta w produkcji). Rozłączenie unieważnia klucz. Bez kluczy bliźniak nadal działa — odpowiedź demo plus odpowiedzi wyłącznie z persony.",
+      "openRouterKeyLabel": "Klucz API OpenRouter",
+      "geminiKeyLabel": "Klucz API Gemini",
+      "required": "Wymagany",
+      "optional": "Opcjonalny",
+      "powers": "zasila",
+      "capabilities": {
+        "chat": "Czat",
+        "interview": "Wywiad",
+        "memory": "Pamięć",
+        "fileSearch": "File Search",
+        "voiceInterview": "Wywiad głosowy"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Limity dzienne",
+      "dailyCapsDescription": "Resetują się każdego dnia. Ustaw je hojnie, a potem zaciśnij w razie potrzeby.",
+      "siteTokensPerDayLabel": "Tokeny strony / dzień",
+      "siteTokensPerDayHint": "Łączna liczba tokenów dla wszystkich odwiedzających.",
+      "siteTurnsPerDayLabel": "Tury strony / dzień",
+      "siteTurnsPerDayHint": "Łączna liczba wiadomości czatu w całej witrynie.",
+      "perVisitorTurnsPerDayLabel": "Tury na odwiedzającego / dzień",
+      "perVisitorTurnsPerDayHint": "Budżet wiadomości na adres IP.",
+      "perTurnEstimateTitle": "Szacunek na turę",
+      "perTurnEstimateDescription": "Używany do wstępnego naliczenia budżetu tokenów, zanim model odpowie.",
+      "simpleTurnLabel": "Prosta tura (tokeny)",
+      "complexTurnLabel": "Złożona tura (tokeny)",
+      "limitMessageTitle": "Komunikat o limicie",
+      "limitMessageDescription": "Wyświetlany odwiedzającym po osiągnięciu limitu.",
+      "spendTitle": "Wydatki (na żywo z OpenRouter)",
+      "spendDescription": "Twój prawdziwy rachunek za AI, prosto z OpenRouter — źródło prawdy o pieniądzach.",
+      "loadingSpend": "Wczytywanie wydatków…",
+      "spendLoadFailed": "Nie udało się teraz wczytać wydatków.",
+      "spendToday": "Dzisiaj",
+      "spendWeek": "W tym tygodniu",
+      "spendMonth": "W tym miesiącu",
+      "spendTotal": "Łącznie",
+      "noSpendLimit": "<strong>Nie ustawiono limitu wydatków — Twój rachunek jest nieograniczony.</strong> Ustaw go, aby twardo go ograniczyć →",
+      "spendOfLimit": "{used} z limitu {limit}",
+      "spendRemaining": "Pozostało {remaining}",
+      "openRouterActivity": "Aktywność OpenRouter",
+      "requestLogs": "Logi żądań",
+      "perModelBreakdownNote": "podział na modele i logi znajdują się w OpenRouter.",
+      "connectKeyForSpend": "Połącz klucz OpenRouter, aby zobaczyć rzeczywiste wydatki.",
+      "inAppCounters": "Liczniki w aplikacji",
+      "limitsOff": "limity wyłączone",
+      "siteWideToday": "W całej witrynie dzisiaj: {turns} z {turnsCap} tur · {tokens} z {tokensCap} tokenów",
+      "perInstanceNote": "Przybliżone w produkcji w różnych instancjach — liczone na instancję serverless, więc prawdą o pieniądzach powyżej jest OpenRouter.",
+      "protectionTitle": "Ochrona",
+      "protectionDescription": "Główny przełącznik dla każdego z powyższych limitów. Jego wyłączenie usuwa Twoje hamulce kosztów.",
+      "capHitNote": "Po osiągnięciu limitu odwiedzający widzą Twój przyjazny komunikat o limicie zamiast prawdziwego wywołania modelu. Nic nie jest naliczane po przekroczeniu limitu.",
+      "enforceUsageLimits": "Egzekwuj limity użytkowania",
+      "protectionOnHint": "Włączone — limity chronią Twój budżet na AI.",
+      "protectionOffHint": "Wyłączone — brak limitu w aplikacji. Tylko Twój limit kredytów OpenRouter może powstrzymać wymykający się spod kontroli rachunek.",
+      "turnOffProtectionConfirm": "Wyłączyć ochronę użytkowania?",
+      "turnOffProtectionBody": "Każdy odwiedzający będzie mógł czatować <strong>bez limitu na odwiedzającego ani limitu dla całej witryny</strong>. Skok ruchu lub nadużycie mogą podbić Twój rachunek w OpenRouter — jedyne, co go powstrzyma, to Twój limit kredytów OpenRouter. Upewnij się, że go ustawiłeś.",
+      "yesDisableProtection": "Tak, wyłącz ochronę",
+      "cancel": "Anuluj",
+      "setCreditLimit": "Ustaw limit kredytów →"
+    },
+    "retrievalModel": {
+      "loading": "Wczytywanie…",
+      "label": "Model wyszukiwania pamięci · Gemini",
+      "separateModelLabel": "Dlaczego to osobny model Gemini",
+      "separateModelTooltip": "File Search działa wyłącznie z Gemini, więc pozostaje to Gemini, mimo że Twój czat działa na OpenRouter. Znajduje pasujące fragmenty; Twój model czatu odpowiada, korzystając z nich.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (najnowszy)",
+        "flash": "Gemini Flash (najnowszy)",
+        "pro": "Gemini Pro (najnowszy)"
+      },
+      "modelHints": {
+        "flashLite": "Zalecany do wyszukiwania — najszybszy i najtańszy (potrzebujemy tylko pasujących fragmentów, a nie dopracowanej odpowiedzi)",
+        "flash": "Wyższa jakość, ale może być wolniejszy pod obciążeniem",
+        "pro": "Najwyższa jakość, najwolniejszy"
+      },
+      "custom": "Niestandardowy…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Zapisywanie",
+      "saved": "Zapisano",
+      "save": "Zapisz",
+      "latestAliasLabel": "Dlaczego aliasy -latest",
+      "latestAliasTooltip": "Aliasy <code>-latest</code> automatycznie śledzą bieżący model Google, więc nie przestaną działać, gdy datowany identyfikator (jak <code>gemini-2.5-flash</code>) zostanie wycofany."
+    },
+    "backend": {
+      "loading": "Wczytywanie…",
+      "label": "Backend wyszukiwania",
+      "labels": {
+        "local": "Lokalne wektory (szybkie)",
+        "filesearch": "Gemini File Search (zarządzane)",
+        "none": "Wyłączone (tylko persona)"
+      },
+      "hints": {
+        "local": "Poniżej 1 s · osadzenia w content/.vectors.json · bez bazy danych. Najlepsze dla korpusu wielkości portfolio.",
+        "filesearch": "Zero infrastruktury · obsługuje pliki PDF i duże korpusy · wolniejsze (uruchamia generowanie LLM przy każdym wyszukiwaniu).",
+        "none": "Brak wyszukiwania — bliźniak odpowiada wyłącznie na podstawie swojej persony."
+      },
+      "saving": "Zapisywanie",
+      "saved": "Zapisano",
+      "save": "Zapisz",
+      "saveThenReindex": "Zapisz, a następnie zindeksuj ponownie poniżej, aby nowy backend miał dane."
+    },
+    "showSources": {
+      "loading": "Wczytywanie…",
+      "label": "Pokaż źródła na czacie",
+      "description": "Pozwól odwiedzającym zobaczyć numerowane potwierdzenia źródeł, na których oparta jest każda odpowiedź (kliknij numer, aby otworzyć pasujące fragmenty). Wyłącz dla prywatności — Twój bliźniak nadal korzysta z Twojego korpusu, po prostu nie ujawni, z czego skorzystał."
+    }
+  },
+  "adminDeploy": {
+    "title": "Wdrożenie",
+    "subtitle": "Wypuść swojego bliźniaka w świat. Obecnie zapisujesz do <strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "Sprawdzenie przed startem",
+      "allPass": "Wszystkie wymagane sprawdzenia przeszły pomyślnie. Możesz bezpiecznie wdrożyć.",
+      "needAttention": "{count, plural, one {# wymagany element wymaga uwagi.} few {# wymagane elementy wymagają uwagi.} many {# wymaganych elementów wymaga uwagi.} other {# wymaganego elementu wymaga uwagi.}}",
+      "statusReady": "Gotowe",
+      "statusActionNeeded": "Wymagane działanie",
+      "tagRequired": "wymagane",
+      "tagOptional": "opcjonalne",
+      "openrouter": {
+        "on": "Czat będzie korzystać z modeli na żywo.",
+        "off": "Bez tego czat działa w trybie demo."
+      },
+      "gemini": {
+        "label": "Klucz API Gemini",
+        "on": "Wyszukiwanie jest dostępne.",
+        "off": "Bez tego czat odpowiada wyłącznie na podstawie persony."
+      },
+      "store": {
+        "off": "Utwórz magazyn, aby włączyć cytowania."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (bramka administratora)",
+        "on": "Wdrożone Studio jest chronione — odblokuj je pasującym ciasteczkiem tw_admin.",
+        "off": "Ustaw ADMIN_TOKEN przed wdrożeniem, w przeciwnym razie /admin pozostanie zablokowany w produkcji. (OWNER_EMAIL NIE chroni administratora — jedynie omija limity użytkowania.)"
+      },
+      "gitMode": {
+        "label": "Administrator w trybie Git (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "Zapisy będą commitowane do Twojego repozytorium.",
+        "onIncomplete": "CONFIG_STORE=github, ale GITHUB_* jest niekompletne — zapisy wrócą do plików lokalnych.",
+        "off": "Opcjonalnie: ustaw CONFIG_STORE=github, aby edytować wdrożoną stronę bez bazy danych."
+      }
+    },
+    "vercel": {
+      "cardTitle": "Wdróż na Vercel",
+      "cardDescription": "Najszybsza droga do działającego adresu URL.",
+      "step1": "Wypchnij to repozytorium na GitHub.",
+      "step2": "W Vercel kliknij <strong>Add New → Project</strong> i zaimportuj repozytorium (framework zostanie automatycznie wykryty jako Next.js).",
+      "step3": "Dodaj poniższe zmienne środowiskowe w Project → Settings → Environment Variables.",
+      "step4": "Wdróż. Twój bliźniak jest na żywo.",
+      "openButton": "Otwórz Vercel"
+    },
+    "env": {
+      "cardTitle": "Zmienne środowiskowe",
+      "cardDescription": "Wklej do Vercel i uzupełnij sekrety.",
+      "copyButton": "Kopiuj env"
+    },
+    "domain": {
+      "cardTitle": "Domena niestandardowa",
+      "cardDescription": "Spersonalizuj ją.",
+      "body": "W Vercel → Project → Settings → Domains dodaj swoją domenę i postępuj zgodnie z instrukcjami DNS. Następnie zaktualizuj <code>NEXT_PUBLIC_SITE_URL</code> na docelowy adres URL, aby metadane i podglądy linków rozwiązywały się poprawnie."
+    },
+    "copyButton": {
+      "copy": "Kopiuj",
+      "copied": "Skopiowano"
+    }
+  },
+  "adminKnowledge": {
+    "title": "Wiedza",
+    "subtitle": "Wszystko, z czego czerpie Twój bliźniak — dokumenty i notatki, na których się opiera, oraz projekty pokazywane w Twoim portfolio.",
+    "explore": "Przeglądaj",
+    "add": "Dodaj",
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "delete": "Usuń",
+    "sectionsNav": "Sekcje wiedzy",
+    "untitledProject": "Projekt bez tytułu",
+    "projectNamePlaceholder": "Nazwa projektu",
+    "filterPlaceholder": "Filtruj…",
+    "readOnlyHere": " · tylko do odczytu tutaj",
+    "itemCount": "{count, plural, =0 {Brak elementów} one {# element} few {# elementy} many {# elementów} other {# elementu}}",
+    "noMatches": "Brak wyników dla „{filter}”.",
+    "renameAria": "Zmień nazwę {name}",
+    "actionsForAria": "Akcje dla {name}",
+    "deleteProjectAria": "Usuń projekt",
+    "backToProjects": "Powrót do Projektów",
+    "tabs": {
+      "documents": "Dokumenty",
+      "projects": "Projekty"
+    },
+    "documentsFootnote": {
+      "lead": "Przesłane pliki i edycje są reindeksowane automatycznie. Zmieniłeś masowo pliki poza Studio?",
+      "link": "Zindeksuj ponownie w Ustawieniach",
+      "tail": "aby odświeżyć pamięć Twojego bliźniaka."
+    },
+    "toast": {
+      "deleteFailed": "Nie udało się usunąć pliku.",
+      "removed": "Usunięto {name}",
+      "networkError": "Błąd sieci — nie udało się usunąć."
+    },
+    "addMenu": {
+      "uploadFiles": "Prześlij pliki",
+      "importFromUrl": "Importuj z adresu URL",
+      "writeNote": "Napisz notatkę",
+      "add": "Dodaj",
+      "cancel": "Anuluj",
+      "fetchAndSave": "Pobierz i zapisz"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "Pobierz i zapisz"
+    },
+    "emptyState": {
+      "title": "Brak wspomnień",
+      "writable": "Dodaj dokument, zaimportuj adres URL lub przeprowadź wywiad głosowy ze swoim bliźniakiem — wszystko tutaj jest podstawą jego odpowiedzi.",
+      "readOnly": "Dodaj dokumenty (.md / .txt / .pdf / .docx / obrazy …) do content/ w repozytorium, aby dać bliźniakowi coś, na czym może się oprzeć."
+    },
+    "table": {
+      "caption": "Dokumenty wiedzy",
+      "name": "Nazwa",
+      "type": "Typ",
+      "size": "Rozmiar",
+      "actions": "Akcje"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "Opis AI",
+        "tip": "Wyszukiwalny przez opis obrazu wygenerowany przez AI — to przybliżenie. Aby uzyskać prawdziwe osadzenia obrazów, przełącz backend wyszukiwania na File Search."
+      },
+      "notIndexed": {
+        "label": "Niezindeksowano",
+        "tip": "Ten format jest podstawą odpowiedzi tylko w backendzie File Search."
+      }
+    },
+    "rowActions": {
+      "view": "Zobacz",
+      "actions": "Akcje",
+      "open": "Otwórz",
+      "rename": "Zmień nazwę",
+      "autoManaged": "Zarządzane automatycznie",
+      "delete": "Usuń"
+    },
+    "deleteDocument": {
+      "title": "Usunąć ten dokument?",
+      "description": "<name></name> zostanie usunięty z Twojego korpusu, a pamięć Twojego bliźniaka zostanie zreindeksowana bez niego. Tej operacji nie można cofnąć."
+    },
+    "deleteProject": {
+      "title": "Usunąć ten projekt?",
+      "description": "<name></name> zostanie usunięty z Twojego portfolio. Wszystkie powiązane z nim pliki i notatki pozostaną w Twoim korpusie. Tej operacji nie można cofnąć.",
+      "fallbackName": "Ten projekt",
+      "confirmLabel": "Usuń projekt"
+    },
+    "projectsEmpty": "Brak projektów — użyj <add>Dodaj</add> powyżej.",
+    "status": {
+      "live": "Na żywo",
+      "wip": "W trakcie",
+      "archived": "Zarchiwizowany"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "Na żywo",
+      "wip": "W trakcie",
+      "archived": "Zarchiwizowany"
+    },
+    "notFound": {
+      "title": "Nie znaleziono projektu",
+      "description": "Żaden projekt nie pasuje do <slug></slug>. Mógł zostać przemianowany lub usunięty."
+    },
+    "fields": {
+      "name": "Nazwa",
+      "slug": "Slug",
+      "slugHint": "Bezpieczny dla URL, w formacie kebab-case.",
+      "slugHintLocked": "Zablokowany — ten projekt ma dołączoną treść (README/przesłane pliki), więc jego adres URL nie może się zmienić.",
+      "description": "Opis",
+      "tags": "Tagi",
+      "tagsHint": "Oddzielone przecinkami.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "Rok",
+      "yearPlaceholder": "2025",
+      "status": "Status",
+      "statusHint": "Wyświetlany jako odznaka na karcie.",
+      "icon": "Ikona",
+      "iconHint": "Opcjonalna. Zastępuje plakietkę z inicjałami.",
+      "liveUrl": "Adres URL działającej wersji",
+      "liveUrlHint": "Wdrożona aplikacja (opcjonalnie).",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "Adres URL repozytorium",
+      "repoUrlHint": "GitHub lub źródło (opcjonalnie).",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "Studium przypadku (opcjonalnie)",
+      "description": "Dodaj głębszą narrację na stronie szczegółów projektu.",
+      "problem": "Problem",
+      "approach": "Podejście",
+      "outcome": "Efekt",
+      "learning": "Wnioski",
+      "learningHint": "Czego się nauczyłeś? (opcjonalnie)"
+    },
+    "dropzone": {
+      "prompt": "Upuść tutaj pliki <md></md> / <txt></txt> lub",
+      "uploadFiles": "Prześlij pliki",
+      "savedAs": "Zapisano jako <pattern></pattern> i zindeksowano z Twoim korpusem.",
+      "noFiles": "Nie przesłano jeszcze plików do tego projektu."
+    },
+    "docEditor": {
+      "newNoteTitle": "Nowa notatka",
+      "backToKnowledge": "Powrót do Wiedzy",
+      "deleteAria": "Usuń {name}",
+      "confirmDeleteAria": "Potwierdź usunięcie {name} — trwałe",
+      "delete": "Usuń",
+      "confirmDelete": "Potwierdź usunięcie",
+      "confirmDeleteStatus": "Naciśnij ponownie „Potwierdź usunięcie”, aby trwale usunąć ten dokument.",
+      "fileNameLabel": "Nazwa pliku",
+      "fileNameHint": ".md, .mdx lub .txt — domyślnie .md, jeśli pominiesz rozszerzenie.",
+      "tabSource": "Źródło",
+      "tabEdit": "Edytuj",
+      "tabPreview": "Podgląd",
+      "textareaSourceAria": "Źródło dokumentu",
+      "textareaContentAria": "Treść dokumentu (markdown)",
+      "textareaPlaceholder": "# Tytuł\n\nPisz w markdown — fakty, historie, projekty, opinie…",
+      "nothingToPreview": "Nie ma jeszcze czego podejrzeć.",
+      "reindexAfterSaving": "Zindeksuj ponownie po zapisaniu",
+      "reindexNeedsKey": "Dodaj klucz Gemini, aby zindeksować ponownie",
+      "createNote": "Utwórz notatkę",
+      "save": "Zapisz",
+      "binary": {
+        "imageTitle": "To jest obraz",
+        "binaryTitle": "To jest dokument binarny",
+        "imageBody": "Obrazy są indeksowane przez Gemini File Search (multimodalnie), ale nie można ich tu podejrzeć ani edytować.",
+        "binaryBody": "Ten plik jest indeksowany przez Gemini File Search, ale nie można go tu podejrzeć ani edytować jako tekst.",
+        "replaceHint": "Usuń i prześlij ponownie, aby go zastąpić."
+      },
+      "toast": {
+        "nameRequired": "Nadaj notatce nazwę (np. notes.md).",
+        "saveFailed": "Nie udało się zapisać.",
+        "reindexFailed": "Zapisano, ale reindeksacja nie powiodła się — spróbuj ponownie z Ustawień.",
+        "created": "Utworzono {name}",
+        "saved": "Zapisano {name}",
+        "reindexedDescription": "Zreindeksowano do pamięci Twojego bliźniaka.",
+        "reindexHintDescription": "Zindeksuj ponownie w Ustawieniach, aby zaktualizować pamięć Twojego bliźniaka.",
+        "saveNetworkError": "Błąd sieci — nie udało się zapisać.",
+        "deleteFailed": "Nie udało się usunąć.",
+        "removed": "Usunięto {name}",
+        "deleteNetworkError": "Błąd sieci — nie udało się usunąć."
+      }
+    },
+    "reindex": {
+      "indexing": "Indeksowanie…",
+      "reindex": "Zindeksuj ponownie",
+      "indexNow": "Zindeksuj teraz",
+      "rebuildHint": "Przebudowuje indeks na podstawie Twojego bieżącego korpusu.",
+      "firstTimeHint": "Buduje indeks po raz pierwszy.",
+      "toast": {
+        "indexFailed": "Nie udało się zindeksować.",
+        "reindexed": "Zreindeksowano Twój korpus",
+        "freshIndex": "Zbudowano nowy indeks",
+        "itemCount": "{count, plural, one {# element.} few {# elementy.} many {# elementów.} other {# elementu.}}",
+        "networkError": "Błąd sieci — nie udało się zindeksować."
+      }
+    },
+    "graph": {
+      "canvasAria": "Graf wiedzy: {nodeCount} połączonych węzłów obejmujących {docCount, plural, one {# dokument} few {# dokumenty} many {# dokumentów} other {# dokumentu}}, projekty, tematy i tagi. Użyj strzałek, aby przesuwać, a plusa i minusa, aby przybliżać.",
+      "zoomIn": "Przybliż",
+      "zoomOut": "Oddal",
+      "resetView": "Zresetuj widok",
+      "closeDetails": "Zamknij szczegóły",
+      "detailsAria": "Szczegóły {kind}: {label}",
+      "openDocument": "Otwórz dokument",
+      "open": "Otwórz",
+      "linkedTo": "Powiązane z {list}.",
+      "standalone": "Niepowiązane jeszcze z innymi tematami ani projektami — samodzielne źródło.",
+      "kind": {
+        "self": {
+          "label": "Ty",
+          "blurb": "Centrum Twojego bliźniaka — wszystko łączy się tutaj."
+        },
+        "document": {
+          "label": "Dokument",
+          "blurb": "Plik źródłowy, z którego czerpie Twój bliźniak."
+        },
+        "topic": {
+          "label": "Temat",
+          "blurb": "Nagłówek sekcji wspólny dla Twoich dokumentów."
+        },
+        "project": {
+          "label": "Projekt",
+          "blurb": "Coś, co zbudowałeś."
+        },
+        "tag": {
+          "label": "Tag",
+          "blurb": "Motyw wspólny dla projektów."
+        }
+      },
+      "legend": {
+        "self": "Ty",
+        "documents": "Dokumenty",
+        "topics": "Tematy",
+        "projects": "Projekty",
+        "tags": "Tagi"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# dokument} few {# dokumenty} many {# dokumentów} other {# dokumentu}}",
+        "topic": "{count, plural, one {# temat} few {# tematy} many {# tematów} other {# tematu}}",
+        "project": "{count, plural, one {# projekt} few {# projekty} many {# projektów} other {# projektu}}",
+        "tag": "{count, plural, one {# tag} few {# tagi} many {# tagów} other {# tagu}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {Dokument} few {Dokumenty} many {Dokumenty} other {Dokumenty}}",
+        "topic": "{count, plural, one {Temat} few {Tematy} many {Tematy} other {Tematy}}",
+        "project": "{count, plural, one {Projekt} few {Projekty} many {Projekty} other {Projekty}}",
+        "tag": "{count, plural, one {Tag} few {Tagi} many {Tagi} other {Tagi}}"
+      }
+    },
+    "map": {
+      "closeMap": "Zamknij mapę",
+      "close": "Zamknij",
+      "emptyTitle": "Twoja mapa rośnie, gdy dodajesz wspomnienia",
+      "emptyBody": "Dodaj dokument lub przeprowadź wywiad ze swoim bliźniakiem, a połączenia, których się o Tobie dowiemy, zostaną tu narysowane."
+    },
+    "projectIcon": {
+      "uploadAria": "Prześlij ikonę projektu",
+      "remove": "Usuń",
+      "hint": "Kwadratowy PNG/SVG. W razie braku używa inicjałów.",
+      "toast": {
+        "notImage": "Wybierz plik obrazu.",
+        "tooLarge": "Ten obraz jest za duży (maks. 8 MB).",
+        "readFailed": "Nie udało się odczytać tego obrazu — spróbuj innego."
+      }
+    },
+    "interviewAbout": "Wywiad o {name}",
+    "interviewAboutThis": "Wywiad o tym"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "Wynik dostępności {score} na 100",
+    "a11yBadgeTitle": "Wynik WCAG AA {score}/100 (gorszy z trybu jasnego/ciemnego)",
+    "add": "Dodaj",
+    "appIconsNote": "Ikony aplikacji automatycznie korzystają z Twojego logo.",
+    "applyAndSave": "Zastosuj i zapisz",
+    "attachScreenshot": "Dołącz zrzut ekranu",
+    "autoFixToAA": "Auto-popraw do AA",
+    "borderRadius": "Promień zaokrąglenia",
+    "brandBasics": "Podstawy marki",
+    "brandBasicsDescription": "Twoje logo i odznaka kredytu w stopce. Nazwa i hasło znajdują się w Tożsamości.",
+    "brandLoading": "Wczytywanie marki…",
+    "brandSaved": "Zapisano ✓",
+    "colorsEditingPrefix": "Edytujesz paletę trybu",
+    "colorsEditingSuffix": ". Przełącz tryby z górnego paska, aby edytować drugą stronę.",
+    "copied": "Skopiowano",
+    "copyCss": "Kopiuj CSS",
+    "describeTheVibe": "Opisz klimat",
+    "failingPairs": "Niezaliczone pary · {count}",
+    "fontCustomCurrent": "bieżąca",
+    "fontCustomOption": "Niestandardowa — {family}",
+    "fontFallbackNote": "Stosy czcionek wracają do rodziny systemowej, więc podgląd zawsze się renderuje, nawet jeśli czcionka webowa nie jest zainstalowana lokalnie.",
+    "fontFamily": "Rodzina czcionek",
+    "fontMono": "Mono",
+    "fontMonoPlaceholder": "Wybierz czcionkę monospace…",
+    "fontPickPlaceholder": "Wybierz czcionkę…",
+    "fontSans": "Bezszeryfowa",
+    "fontSansPlaceholder": "Wybierz czcionkę bezszeryfową…",
+    "fontSerif": "Szeryfowa",
+    "fontSerifPlaceholder": "Wybierz czcionkę szeryfową…",
+    "footNote": "WCAG 2.1 · tekst 4,5:1 (AA) / 7:1 (AAA), elementy UI 3:1 (1.4.11). Dekoracyjne obramowania są orientacyjne — nie wpływają na wynik. Przezroczyste wartości są nakładane na ich tło.",
+    "generate": "Generuj",
+    "generateSubtitle": "Opisz klimat, upuść zrzut ekranu lub wklej adres URL.",
+    "generateTitle": "Wygeneruj motyw",
+    "groupDecorative": "Dekoracyjne",
+    "groupText": "Tekst",
+    "groupUiElements": "Elementy UI",
+    "keyGateAddOneIn": "Dodaj go w",
+    "keyGatePrefix": "Generowanie przez AI wymaga klucza",
+    "keyGateSettingsLink": "Ustawienia → Klucze",
+    "keyGateSuffix": "— albo użyj „Zaskocz mnie”, wybierz gotowy zestaw lub edytuj tokeny bezpośrednio.",
+    "letterSpacing": "Odstępy między literami",
+    "letterSpacingNotePrefix": "Domyślny tracking dla powierzchni podglądu. Nadpisz dla poszczególnych komponentów za pomocą narzędzi",
+    "letterSpacingNoteSuffix": ".",
+    "levelLarge": "Duży",
+    "levelSubtle": "Subtelny",
+    "logoStyle": "Styl logo",
+    "logoStyleMonogram": "Monogram (moje inicjały)",
+    "logoStylePhoto": "Użyj ponownie mojego zdjęcia",
+    "logoStyleUpload": "Prześlij logo",
+    "logoStyleWordmark": "Nazwa strony (tekst)",
+    "logoUpload": {
+      "errorNotImage": "Wybierz plik obrazu.",
+      "errorTooLarge": "Ten obraz jest za duży (maks. 8 MB).",
+      "errorReadFailed": "Nie udało się odczytać tego obrazu — spróbuj innego.",
+      "uploadAriaLabel": "Prześlij logo",
+      "description": "Najlepiej sprawdza się PNG lub SVG z przezroczystym tłem. Po ustawieniu zastępuje nazwę strony w nagłówku.",
+      "remove": "Usuń logo"
+    },
+    "modeDark": "ciemnego",
+    "modeDarkLabel": "Ciemny",
+    "modeLight": "jasnego",
+    "modeLightLabel": "Jasny",
+    "modeSwitch": {
+      "switchToDark": "Przełącz na tryb ciemny",
+      "switchToLight": "Przełącz na tryb jasny",
+      "colorMode": "Tryb kolorów",
+      "lightMode": "Tryb jasny",
+      "darkMode": "Tryb ciemny"
+    },
+    "openColorPicker": "Otwórz próbnik kolorów dla {token}",
+    "outOf100": "/100",
+    "pasteUrl": "Wklej adres URL",
+    "photoHint": "Używa Twojego zdjęcia z Tożsamości.",
+    "photoHintNoAvatar": "Używa Twojego zdjęcia z Tożsamości — najpierw dodaj je w Tożsamości.",
+    "poweredByLabel": "Pokaż odznakę „Powered by”",
+    "presetCurrentTheme": "Bieżący motyw",
+    "presetCustom": "Niestandardowy",
+    "presetCustomAaFixed": "Niestandardowy (poprawiony do AA)",
+    "presetFromScreenshot": "Ze zrzutu ekranu",
+    "presetFromUrl": "Z {host}",
+    "presetFromVibe": "Klimat: {vibe}",
+    "presets": "Gotowe zestawy",
+    "previewCards": "Karty",
+    "previewDashboard": "Pulpit",
+    "previewPalette": "Paleta",
+    "previewSite": "Strona",
+    "previewTypography": "Typografia",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "Brak",
+    "radiusNote": "Pojedyncze źródło — sm/md/lg/xl wyliczają się przy eksporcie.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "Losuj motyw",
+    "randomizeTitle": "Losuj",
+    "removeImage": "Usuń obraz",
+    "removeUrl": "Usuń adres URL",
+    "requirementAdvisory": "orientacyjne",
+    "save": "Zapisz",
+    "saveBrand": "Zapisz markę",
+    "saving": "Zapisywanie…",
+    "shadow": "Cień",
+    "shadowBold": "Mocniejsze uniesienie, ~2× domyślnej krycia.",
+    "shadowBrutal": "Twarde przesunięcia, bez rozmycia — dla brutalizmu / neobrutalizmu.",
+    "shadowDefault": "Domyślne shadcn — delikatne uniesienie.",
+    "shadowNone": "Płaskie — żadnych cieni.",
+    "shadowSoft": "Subtelna głębia otoczenia, niski kontrast.",
+    "subtitleAllPairsAA": "Wszystkie pary osiągają AA.",
+    "subtitleFailingAA": "{count, plural, one {# para nie spełnia} few {# pary nie spełniają} many {# par nie spełnia} other {# pary nie spełnia}} AA.",
+    "subtitleNoHardFailures": "Brak poważnych niepowodzeń.",
+    "surpriseMe": "Zaskocz mnie",
+    "tabA11y": "Dostępność",
+    "tabBrand": "Marka",
+    "tabColors": "Kolory",
+    "tabControls": "Elementy sterujące",
+    "tabGenerate": "Generuj",
+    "tabOther": "Inne",
+    "tabPreview": "Podgląd",
+    "tabType": "Typografia",
+    "themeSuggestionsAriaLabel": "Sugestie motywów",
+    "themeToggle": {
+      "toggleDarkMode": "Przełącz tryb ciemny"
+    },
+    "toastAlreadyAA": "Już AA — nic do poprawy.",
+    "toastAutoFixedToAA": "Auto-poprawiono do AA.",
+    "toastChooseImage": "Wybierz plik obrazu.",
+    "toastClipboardBlocked": "Schowek zablokowany — nie udało się skopiować.",
+    "toastCopied": "Skopiowano globals.css do schowka",
+    "toastFixedToAA": "Poprawiono {count, plural, one {# parę} few {# pary} many {# par} other {# pary}} do AA",
+    "toastFixedToAADescription": "Odcień i nasycenie zachowane.",
+    "toastGenerateFailed": "Nie udało się wygenerować motywu — spróbuj ponownie.",
+    "toastGenerateNetworkError": "Błąd sieci — nie udało się wygenerować.",
+    "toastImageReadFailed": "Nie udało się odczytać tego obrazu — spróbuj innego.",
+    "toastImageTooLarge": "Ten obraz jest za duży (maks. 8 MB).",
+    "toastRandomized": "Wylosowano · {label}",
+    "toastSaveFailed": "Nie udało się zapisać motywu.",
+    "toastSaveNetworkError": "Błąd sieci — nie udało się zapisać.",
+    "toastSaved": "Zapisano do app/theme.css — przeładuj, aby zobaczyć to w całej witrynie",
+    "toastSurprise": "Niespodzianka · {label}",
+    "toastThemeGenerated": "Motyw wygenerowany",
+    "tokenOnToken": "{fg} na {bg}",
+    "trackingNormal": "Normalny",
+    "trackingTight": "Ciasny",
+    "trackingTighter": "Ciaśniejszy",
+    "trackingWide": "Szeroki",
+    "trackingWider": "Szerszy",
+    "trackingWidest": "Najszerszy",
+    "typeYourOwnVibePrefix": "Albo wpisz własny klimat poniżej. · naciśnij",
+    "typeYourOwnVibeSuffix": "aby przetasować",
+    "urlPlaceholder": "Wklej adres URL — np. linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "Konfiguracja przy pierwszym uruchomieniu"
+    },
+    "nav": {
+      "back": "Wstecz",
+      "next": "Dalej",
+      "saving": "Zapisywanie…",
+      "saved": "Zapisano",
+      "finishAndSave": "Zakończ i zapisz"
+    },
+    "preview": {
+      "show": "Podejrzyj swoją stronę",
+      "hide": "Ukryj podgląd",
+      "liveLabel": "Podgląd na żywo",
+      "defaultName": "Twoje imię",
+      "defaultRole": "Twoja rola",
+      "defaultHeroSubtitle": "Zapytaj mnie o moją pracę, mój gust albo to, co teraz tworzę.",
+      "defaultCtaLabel": "Skontaktuj się",
+      "defaultComposerPlaceholder": "Zapytaj mnie o cokolwiek…",
+      "portfolio": "Portfolio",
+      "newChat": "Nowy czat",
+      "searchChats": "Szukaj czatów",
+      "projects": "Projekty",
+      "recent": "Ostatnie",
+      "recentChatExample": "Co ostatnio zbudowałeś?",
+      "heroGreeting": "Cześć, jestem {firstName}."
+    },
+    "previewMode": {
+      "light": "Jasny",
+      "system": "Systemowy",
+      "dark": "Ciemny",
+      "ariaLabel": "Podgląd w trybie {mode}"
+    },
+    "interview": {
+      "defaultName": "Twój bliźniak"
+    },
+    "save": {
+      "configFailed": "Zapisanie konfiguracji nie powiodło się ({status})",
+      "themeFailed": "Zapisanie motywu nie powiodło się ({status})",
+      "genericError": "Coś poszło nie tak podczas zapisywania.",
+      "defaultHeroSubtitle": "Zapytaj mnie o moją pracę, mój gust albo to, co teraz tworzę.",
+      "defaultComposerPlaceholder": "Co chciałbyś wiedzieć?"
+    },
+    "steps": {
+      "identity": {
+        "label": "Tożsamość",
+        "title": "Kim jest Twój bliźniak?",
+        "blurb": "Tylko Twoje imię i rola — resztę uzupełni Twój bliźniak."
+      },
+      "brand": {
+        "label": "Marka",
+        "title": "Spersonalizuj to",
+        "blurb": "Wybierz wygląd — podgląd obejmuje całą stronę. Linki są opcjonalne."
+      },
+      "models": {
+        "label": "Modele",
+        "title": "Wybierz mózg",
+        "blurb": "Wybierz model, którym odpowiada Twój bliźniak."
+      },
+      "usage": {
+        "label": "Zużycie",
+        "title": "Ustaw zasady bezpieczeństwa",
+        "blurb": "Dzienne limity, dzięki którym Twój budżet na AI pozostaje pod Twoją kontrolą."
+      },
+      "corpus": {
+        "label": "Pamięć",
+        "title": "Opowiedz mu swoją historię",
+        "blurb": "Pozwól bliźniakowi przeprowadzić z Tobą wywiad — albo wklej / prześlij kilka rzeczy. Możesz to pominąć."
+      },
+      "review": {
+        "label": "Przegląd",
+        "title": "Przegląd i uruchomienie",
+        "blurb": "Potwierdź wszystko, a następnie zapisz i wejdź na żywo."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "Twoje imię",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "Rola lub fach",
+        "placeholder": "Applied AI, UX Lead"
+      },
+      "derivedHint": "To wszystko, czego potrzebujemy — powitanie, nagłówek i tekst hero Twojego bliźniaka są uzupełniane na tej podstawie. Dostosuj cokolwiek poniżej teraz albo dopracuj to później w panelu administracyjnym, w Theme Studio lub pozwalając bliźniakowi <interview>przeprowadzić z Tobą wywiad</interview>.",
+      "voiceSection": {
+        "title": "Dostrój głos i szczegóły",
+        "description": "Powitanie, nagłówek, biografia i zasady bezpieczeństwa — wszystko opcjonalne."
+      },
+      "shortBio": {
+        "label": "Krótka biografia",
+        "placeholder": "Zdanie lub dwa o tym, kim jesteś i co budujesz.",
+        "hint": "Podsumowanie stanowiące podstawę. Twoja pełna historia żyje w korpusie, który zsynchronizujesz później."
+      },
+      "headline": {
+        "label": "Nagłówek w nagłówku strony",
+        "placeholder": "Applied AI, UX Lead w Acme"
+      },
+      "subheadline": {
+        "label": "Podtytuł w nagłówku strony",
+        "placeholder": "Krótkie hasło (opcjonalnie)"
+      },
+      "greeting": {
+        "label": "Powitanie na czacie",
+        "placeholder": "Cześć — jestem wersją AI {name}. Zapytaj mnie o moją pracę, projekty lub doświadczenie.",
+        "hint": "Pierwsza wiadomość, którą widzi odwiedzający po otwarciu czatu."
+      },
+      "positioning": {
+        "label": "Głos i pozycjonowanie",
+        "placeholder": "Odpowiadaj w pierwszej osobie, ciepło i zwięźle. Trzymaj się pobranego kontekstu — nigdy nie wymyślaj faktów.",
+        "hint": "Reguły w formie dowolnego tekstu wstrzykiwane do promptu systemowego — ton, ujęcie i sposób radzenia sobie z nieznanym."
+      },
+      "guardrails": {
+        "label": "Zasady bezpieczeństwa",
+        "placeholder": "Podawaj tylko fakty poparte pobranym KONTEKSTEM.\nNigdy nie wymyślaj pracodawców, dat ani metryk.\nJeśli nie masz pewności, powiedz o tym i zaproponuj kontakt.",
+        "hint": "Jedna twarda reguła w wierszu. Egzekwowana ściśle w prompcie systemowym."
+      },
+      "linksSection": {
+        "title": "Gdzie Cię znaleźć",
+        "description": "Linki pokazywane na Twojej stronie — i przydatny kontekst dla Twojego bliźniaka. Wszystkie opcjonalne."
+      },
+      "email": {
+        "label": "E-mail"
+      },
+      "derived": {
+        "whoNamed": "Bliźniak AI {first}",
+        "whoUnnamed": "bliźniak AI",
+        "greeting": "Cześć — jestem {who}. Zapytaj mnie o moją pracę, jak myślę albo co teraz tworzę.",
+        "shortBio": "{role}. Zapytaj mnie o moją pracę, jak myślę i co teraz tworzę.",
+        "positioningWithRole": "Odpowiadaj w pierwszej osobie, ciepło i zwięźle, jak rozważny, doświadczony {role}. Trzymaj się pobranego kontekstu — nigdy nie wymyślaj faktów, tytułów, dat ani liczb. Zaczynaj od efektu, potem od tego, jak. Jeśli nie wiesz, powiedz o tym i zaproponuj kontakt.",
+        "positioning": "Odpowiadaj w pierwszej osobie, ciepło i zwięźle. Trzymaj się pobranego kontekstu — nigdy nie wymyślaj faktów, tytułów, dat ani liczb. Zaczynaj od efektu, potem od tego, jak. Jeśli nie wiesz, powiedz o tym i zaproponuj kontakt."
+      }
+    },
+    "brand": {
+      "themeLabel": "Motyw",
+      "themeDescription": "Rzuć kostką lub wybierz startową paletę — cała strona (kolory, narożniki, cienie, czcionki) aktualizuje się natychmiast. Zostaw bez zmian, aby zachować bieżący motyw.",
+      "ctaSection": {
+        "title": "Wezwanie do działania i stopka",
+        "description": "Twój przycisk w nagłówku i kredyt „powered by” — wszystko opcjonalne."
+      },
+      "ctaLabel": {
+        "label": "Etykieta przycisku w nagłówku",
+        "placeholder": "Skontaktuj się"
+      },
+      "ctaHref": {
+        "label": "Link przycisku w nagłówku"
+      },
+      "poweredBy": {
+        "label": "Pokaż „Powered by Twinfolio”",
+        "description": "Mały kredyt w stopce. Wyłącz go, aby uzyskać w pełni white-label stronę."
+      }
+    },
+    "models": {
+      "defaultLabel": "Model domyślny",
+      "loadingCatalog": "Wczytywanie katalogu…",
+      "catalogFailed": "Nie udało się wczytać aktualnego katalogu — wprowadź identyfikator modelu OpenRouter bezpośrednio.",
+      "pickerPlaceholder": "Wybierz model domyślny…",
+      "freeNote": "<strong>Darmowe modele świetnie się tu sprawdzają.</strong> Modele OpenRouter za 0 $ działają przez to samo API czatu (z limitem szybkości — mniej więcej 20/min i 50/dzień, ~1000/dzień, gdy dodasz 10 $ kredytów). Pamięć Twojego bliźniaka i tak działa na Gemini File Search, więc darmowy model nie wpływa na wyszukiwanie."
+    },
+    "usage": {
+      "intro": "Twój bliźniak działa na <your>Twoim</your> budżecie na AI. Te limity powstrzymują pojedynczego odwiedzającego — albo ruchliwy dzień — przed wyczerpaniem go.",
+      "enforce": {
+        "label": "Egzekwuj limity użytkowania",
+        "description": "Gdy wyłączone, poniższe limity są ignorowane, a czat jest nielimitowany."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "Na odwiedzającego / dzień",
+          "hint": "Tury, jakie jeden odwiedzający otrzymuje dziennie."
+        },
+        "siteTurns": {
+          "label": "Tury strony / dzień",
+          "hint": "Łączna liczba tur dla wszystkich odwiedzających."
+        },
+        "siteTokens": {
+          "label": "Tokeny strony / dzień",
+          "hint": "Łączny budżet tokenów na dzień."
+        }
+      },
+      "cost": {
+        "title": "Szacowany koszt przy tych limitach",
+        "freeModel": "Darmowy model",
+        "perDay": "/dzień",
+        "perVisitorCaption": "Na odwiedzającego, przy jego limicie",
+        "siteWideCaption": "Pułap dla całej witryny",
+        "footnote": "Zgrubny szacunek przy użyciu <model></model> przy ~{tokens} tokenach/turę — rzeczywisty koszt zależy od długości wiadomości."
+      },
+      "limitMessage": {
+        "label": "Komunikat o osiągnięciu limitu",
+        "placeholder": "To demo działa na własnym budżecie właściciela na AI, który na dziś został wyczerpany. Zajrzyj ponownie jutro.",
+        "hint": "Wyświetlany odwiedzającemu po osiągnięciu dowolnego limitu."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "Połącz swoje klucze",
+        "description": "Potrzebne do wywiadu, czatu i pamięci — zapisywane w Twoim środowisku, nigdy nie pokazywane ponownie.",
+        "intro": "Twój bliźniak <talks>mówi</talks> przez OpenRouter i <remembers>pamięta</remembers> przez Gemini File Search — zarządzany magazyn bez bazy danych.",
+        "openrouterLabel": "Klucz API OpenRouter",
+        "geminiLabel": "Klucz API Gemini"
+      },
+      "interview": {
+        "title": "Pozwól bliźniakowi przeprowadzić z Tobą wywiad",
+        "recommended": "Zalecane",
+        "descriptionVoice": "Rozmowa głosowa w czasie rzeczywistym (lub pisanie zamiast tego) — pyta o Twoją pracę i zamienia Twoje odpowiedzi w bogate wpisy do korpusu, tu i teraz, w kilka minut.",
+        "descriptionText": "Pyta o Twoją pracę i zamienia Twoje odpowiedzi w bogate wpisy do korpusu — to najwięcej kontekstu, jaki możesz mu dać, w kilka minut.",
+        "startButton": "Rozpocznij wywiad",
+        "needKey": "Dodaj powyżej klucz OpenRouter (tekst) lub klucz Gemini (głos), aby to włączyć.",
+        "textReady": "Wywiad tekstowy gotowy. Dodaj powyżej klucz Gemini, aby uzyskać głos w czasie rzeczywistym."
+      },
+      "manual": {
+        "title": "Albo dodaj to samodzielnie",
+        "description": "Kilka linijek albo eksport CV / LinkedIn.",
+        "storyLabel": "Twoja historia",
+        "storyPlaceholder": "Linijka lub dwie — kto jesteś, czym się zajmujesz, kilka projektów, z których jesteś dumny.",
+        "storeReady": "Zindeksowano — magazyn gotowy",
+        "indexing": "Indeksowanie…",
+        "indexButton": "Zindeksuj to, co dodałem",
+        "indexHint": "Indeksuje Twoją wklejoną historię + wszelkie przesłane pliki.",
+        "indexNeedKey": "Dodaj powyżej klucz Gemini, aby zindeksować."
+      },
+      "toast": {
+        "indexFailed": "Nie udało się zindeksować Twojej historii.",
+        "indexed": "Zindeksowano — Twój bliźniak może już z tego korzystać",
+        "indexedCount": "{count, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}} w magazynie.",
+        "indexNetworkError": "Błąd sieci — nie udało się zindeksować."
+      },
+      "upload": {
+        "addFailed": "Nie udało się dodać tych plików.",
+        "added": "Dodano {count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}} do Twojego korpusu.",
+        "networkError": "Błąd sieci — nie udało się przesłać.",
+        "uploading": "Przesyłanie…",
+        "dropzone": "Upuść CV lub dokument — albo kliknij, aby przeglądać",
+        "inCorpus": "{count} w korpusie"
+      }
+    },
+    "review": {
+      "customTheme": "Motyw niestandardowy",
+      "unchangedTheme": "Bez zmian (bieżący motyw)",
+      "sections": {
+        "identity": "Tożsamość",
+        "look": "Wygląd",
+        "models": "Modele",
+        "memoryAndKeys": "Pamięć i klucze"
+      },
+      "rows": {
+        "name": "Imię",
+        "role": "Rola",
+        "theme": "Motyw",
+        "poweredBy": "Kredyt „powered by”",
+        "default": "Domyślny",
+        "openrouterKey": "Klucz OpenRouter",
+        "geminiKey": "Klucz Gemini",
+        "fileSearchStore": "Magazyn File Search",
+        "contentSource": "Źródło treści",
+        "indexableFiles": "Pliki do zindeksowania"
+      },
+      "values": {
+        "shown": "Pokazany",
+        "hidden": "Ukryty",
+        "notProvisioned": "Nieutworzony",
+        "localFiles": "Pliki lokalne",
+        "fileCount": "{count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}"
+      },
+      "status": {
+        "ready": "Gotowe",
+        "missing": "Brak"
+      },
+      "reassurance": {
+        "withTheme": "Zapisanie zapisuje Twoją konfigurację i stosuje wybrany motyw, a następnie przenosi Cię na Twoją stronę na żywo. Nic nie jest publikowane, dopóki nie zapiszesz, a tę konfigurację możesz później ponownie uruchomić lub dostosować cokolwiek w panelu administracyjnym.",
+        "noTheme": "Zapisanie zapisuje Twoją konfigurację i przenosi Cię na Twoją stronę na żywo. Nic nie jest publikowane, dopóki nie zapiszesz, a tę konfigurację możesz później ponownie uruchomić lub dostosować cokolwiek w panelu administracyjnym."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Wybierz plik obrazu.",
+      "errorTooLarge": "Ten obraz jest za duży (maks. 8 MB).",
+      "errorReadFailed": "Nie udało się odczytać tego obrazu — spróbuj innego.",
+      "uploadAriaLabel": "Prześlij awatar",
+      "label": "Awatar",
+      "hint": "Przeciągnij i upuść lub kliknij, aby przesłać. Do tego czasu użyjemy Twoich inicjałów.",
+      "remove": "Usuń"
+    },
+    "stepSwitcher": {
+      "stepCount": "Krok {current} z {total}",
+      "title": "Przejdź do kroku",
+      "description": "Poruszaj się między krokami konfiguracji."
+    },
+    "themePicker": {
+      "surpriseToast": "Niespodzianka — {label}",
+      "surpriseMe": "Zaskocz mnie",
+      "fullControl": "Chcesz pełnej kontroli nad kolorami, czcionkami, zaokrągleniami i cieniami? <studioLink>Otwórz Theme Studio</studioLink> po konfiguracji."
+    },
+    "keyField": {
+      "connected": "Połączono",
+      "disconnect": "Rozłącz",
+      "removing": "Usuwanie…",
+      "replace": "Zastąp",
+      "replacePlaceholder": "Wklej klucz zastępczy",
+      "showKey": "Pokaż klucz",
+      "hideKey": "Ukryj klucz",
+      "cancel": "Anuluj",
+      "test": "Testuj",
+      "testing": "Testowanie",
+      "save": "Zapisz",
+      "saving": "Zapisywanie",
+      "valid": "Prawidłowy",
+      "keySaved": "Klucz jest zapisany.",
+      "saved": "Zapisano {label}.",
+      "removed": "Usunięto {label}.",
+      "validationFailed": "Walidacja nie powiodła się.",
+      "validatorUnreachable": "Nie można połączyć się z walidatorem. Spróbuj ponownie.",
+      "saveFailed": "Zapis nie powiódł się.",
+      "removeFailed": "Nie udało się usunąć klucza.",
+      "serverUnreachable": "Nie można połączyć się z serwerem. Spróbuj ponownie."
+    }
+  },
+  "interview": {
+    "title": "Wywiad",
+    "endAndReview": "Zakończ i przejrzyj",
+    "backToSetup": "Powrót do konfiguracji",
+    "closeInterview": "Zamknij wywiad",
+    "back": "Wstecz",
+    "projectLabel": "Projekt · {name}",
+    "voiceOffReason": "Głos jest wyłączony w ustawieniach.",
+    "voiceNoGeminiReason": "Dodaj klucz Gemini, aby włączyć głos.",
+    "chooser": {
+      "title": "Opowiedz bliźniakowi swoją historię",
+      "titleProject": "Opowiedz bliźniakowi o {name}",
+      "description": "Twój bliźniak odpowiada jako Ty, więc warto, by znał Twoją historię. Przejdź przez kilka pytań, a Twoje odpowiedzi staną się notatkami, które przywoła, gdy odwiedzający będą czatować. Omów to na głos albo pisz we własnym tempie.",
+      "descriptionProject": "Kilka szybkich pytań o {name} — problem, jak to zbudowałeś, jak poszło. Twoje odpowiedzi staną się notatkami, z których Twój bliźniak skorzysta, gdy odwiedzający o to zapytają. Omów to albo pisz — jak Ci wygodniej.",
+      "voiceTitle": "Głos",
+      "voiceBadge": "Najbardziej naturalne",
+      "voiceDescription": "Rozmowa głosowa w czasie rzeczywistym z Gemini Live. Po prostu mów — pyta i słucha.",
+      "textTitle": "Tekst",
+      "textDescription": "Pisz odpowiedzi we własnym tempie. Działa wszędzie — bez potrzeby mikrofonu.",
+      "textNoOpenRouterReason": "Połącz OpenRouter, aby uzyskać prawdziwy wywiad"
+    },
+    "voice": {
+      "splashTitle": "Omów to z {name}",
+      "splashDescription": "Odpowiadaj na głos, a Twoje słowa staną się pamięcią Twojego bliźniaka — tylko Twój mikrofon, a zachowywany jest jedynie transkrypt.",
+      "start": "Rozpocznij wywiad głosowy",
+      "preferToType": "Wolisz pisać?",
+      "errorTitle": "Sesja głosowa została zatrzymana",
+      "errorFallback": "Coś przerwało połączenie.",
+      "tryAgain": "Spróbuj ponownie",
+      "reviewCaptured": "Przejrzyj to, co zarejestrowaliśmy",
+      "statusConnecting": "Łączenie…",
+      "statusPaused": "Wstrzymano — wznów, gdy będziesz gotów",
+      "statusMuted": "Wyciszono — dotknij mikrofonu, aby wznowić",
+      "statusListening": "Słucham — po prostu mów do {name}",
+      "statusEnded": "Połączenie zakończone",
+      "costSoFar": "~{amount} jak dotąd",
+      "transcriptLabel": "Transkrypt wywiadu",
+      "mute": "Wycisz mikrofon",
+      "unmute": "Wyłącz wyciszenie mikrofonu",
+      "pause": "Wstrzymaj wywiad",
+      "resume": "Wznów wywiad"
+    },
+    "text": {
+      "placeholder": "Wpisz swoją odpowiedź…"
+    },
+    "review": {
+      "heading": "Wywiad zakończony",
+      "captured": "Zarejestrowano {count} linii w trakcie rozmowy.",
+      "nothingCaptured": "Tym razem nie zarejestrowano żadnych odpowiedzi."
+    },
+    "cost": {
+      "heading": "Ile to kosztowało",
+      "conversationTitle": "Rozmowa (Gemini Live)",
+      "noUsage": "Dla tej sesji nie zgłoszono żadnego zużycia.",
+      "tokens": "{count, number} tokenów",
+      "textNote": "Wywiad tekstowy działa na Twoim modelu czatu OpenRouter i jest rozliczany przez OpenRouter według stawki za token tego modelu (zwykle ułamek centa za krótką rozmowę).",
+      "savingTitle": "Zapisywanie do pamięci",
+      "noteActual": "Rzeczywisty koszt na podstawie Twoich zapisanych notatek.",
+      "noteNotIndexed": "Zapisano, jeszcze nie dodano do pamięci — bez opłat.",
+      "noteEstimated": "Oszacowane na podstawie rozmowy — zwykle nieco mniej po zapisaniu.",
+      "addNotesLabel": "Dodaj swoje notatki do pamięci",
+      "tokensOneTime": "{count, number} tokenów · jednorazowo",
+      "storageLabel": "Przechowywanie + każde przyszłe pytanie",
+      "disclaimer": "Tylko szacunki · stawki ostatnio zweryfikowane {date} · tokeny audio są rozliczane wyżej niż tekst.",
+      "free": "za darmo"
+    },
+    "result": {
+      "indexedTitle": "Dodano do pamięci Twojego bliźniaka",
+      "savedTitle": "Zapisano",
+      "indexedNote": "Twój bliźniak skorzysta z tego w przyszłych rozmowach.",
+      "downloadDistilled": "Pobierz wydestylowane notatki"
+    },
+    "download": {
+      "transcriptHeading": "Transkrypt wywiadu",
+      "youLabel": "Ty"
+    },
+    "save": {
+      "addThisTo": "Dodaj to do",
+      "projectPrefix": "Projekt ·",
+      "lockedToProject": "Ten wywiad dotyczył {name}, więc zapisuje się do tego projektu.",
+      "optionProfile": "Mój profil — ogólne o mnie",
+      "optionProject": "Projekt · {name}",
+      "optionNew": "+ Nowy projekt…",
+      "newNamePlaceholder": "Nazwa projektu (np. Twinfolio)",
+      "suggestedHint": "Sugerowane dla Ciebie — zmień, jeśli dotyczyło to czegoś innego.",
+      "findingHint": "Szukam najlepszego miejsca na to…"
+    },
+    "profile": {
+      "heading": "Zaktualizować Twój profil?",
+      "description": "Ten wywiad sugeruje te zmiany w tożsamości. Pozostaw włączone, aby zastosować przy zapisie.",
+      "applyAria": "Zastosuj aktualizację {label}"
+    },
+    "actions": {
+      "startAnother": "Rozpocznij kolejny",
+      "downloadTranscript": "Pobierz transkrypt",
+      "done": "Gotowe",
+      "saving": "Zapisywanie…",
+      "saveToMemory": "Zapisz do pamięci",
+      "discard": "Odrzuć",
+      "close": "Zamknij"
+    },
+    "toast": {
+      "saveError": "Nie udało się zapisać do pamięci Twojego bliźniaka.",
+      "saved": "Zapisano do pamięci Twojego bliźniaka.",
+      "savedNoGemini": "Zapisano — dodaj klucz Gemini, aby Twój bliźniak mógł z tego skorzystać.",
+      "networkError": "Błąd sieci — nie udało się zapisać."
+    },
+    "noGeminiNote": "Zapisanie zamienia tę rozmowę w notatki dla Twojego bliźniaka. Dodaj klucz Gemini, aby mógł je też przywoływać na czacie.",
+    "languageSelect": {
+      "label": "Język wywiadu",
+      "placeholder": "Angielski"
+    },
+    "disabled": {
+      "heading": "Wywiad jest wyłączony",
+      "description": "Włącz go w swojej konfiguracji (<code>interview.enabled</code>), aby pozwolić bliźniakowi przeprowadzić z Tobą wywiad.",
+      "backToSite": "Powrót do strony"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "Zużycie",
+      "intro": "Ten czat działa na własnym budżecie właściciela na AI. Aby pozostał darmowy i szybki dla wszystkich, obowiązują łagodne limity dzienne — oto jak działają i ile zużyłeś na tym urządzeniu."
+    },
+    "midnight": "północy",
+    "usedOfCap": "{used} z {cap}",
+    "tabs": {
+      "personal": "Osobiste",
+      "siteWide": "Cała witryna"
+    },
+    "badge": {
+      "reached": "Osiągnięto limit",
+      "approaching": "Limit się zbliża"
+    },
+    "personal": {
+      "activityTitle": "Twoja aktywność",
+      "activityScopeVisitor": "· ten odwiedzający",
+      "activityScopeDevice": "· to urządzenie",
+      "activityInfoLive": "Twój rzeczywisty serwerowy licznik na dziś, egzekwowany przez trasę czatu. W razie niedostępności licznika na żywo wraca do lokalnego zliczania w tej przeglądarce.",
+      "activityInfoLocal": "Liczone z rozmów przechowywanych w tej przeglądarce. Inne urządzenia i okna incognito mają własny licznik.",
+      "messagesTodayLabel": "Wiadomości dzisiaj",
+      "resetsAtLocal": "Resetuje się o {time}, Twojego czasu lokalnego.",
+      "resetsAtMidnightLocal": "Resetuje się o północy, Twojego czasu lokalnego.",
+      "limitsOff": "Limity są obecnie wyłączone dla tej witryny.",
+      "notMetered": "<strong>Nie jesteś liczony.</strong> Żądania właściciela i zaufanych adresów IP nie wliczają się do budżetu — a w lokalnym środowisku deweloperskim każdy jest traktowany jak właściciel, więc to pozostaje zerowe. Wdróż z ustawionym <code>ADMIN_TOKEN</code>, a prawdziwi odwiedzający zaczną się tu liczyć.",
+      "conversations": "Rozmowy",
+      "totalMessages": "Łączna liczba wiadomości",
+      "localStorageNote": "Rozmowy są przechowywane wyłącznie w tej przeglądarce (localStorage) — nic nie jest wysyłane na serwer, by Cię śledzić, a wyczyszczenie danych strony resetuje te liczby."
+    },
+    "callout": {
+      "reachedTitle": "Osiągnięto limit całej witryny",
+      "consumedTitle": "Zużyto {pct}% dzisiejszego budżetu całej witryny",
+      "body": "Pułapy antynadużyciowe wspólne dla wszystkich odwiedzających. Gdy którykolwiek limit dzienny zostanie przekroczony, czat przechodzi w tryb offline dla <everyone>wszystkich</everyone>, dopóki kroczące okno 24 h go nie przesunie{resetSuffix} — Twój osobisty limit nie nadpisuje limitu całej witryny.",
+      "resetSuffix": " (reset o {time})"
+    },
+    "site": {
+      "title": "Cała witryna dzisiaj",
+      "titleInfo": "Wspólny dla wszystkich odwiedzających w kroczącym oknie 24 h, względem dziennego budżetu właściciela. Egzekwowany po stronie serwera w trasie czatu.",
+      "messagesLabel": "Wiadomości",
+      "messagesTooltip": "Łączna liczba wiadomości czatu w całej witrynie dzisiaj, względem limitu.",
+      "messagesPerDayLabel": "Wiadomości / dzień",
+      "messagesPerDayTooltip": "Łączna liczba wiadomości czatu w całej witrynie, względem limitu.",
+      "tokensLabel": "Tokeny",
+      "tokensTooltip": "Rzeczywisty pułap kosztów — tokeny wydane przez wszystkich odwiedzających dzisiaj, względem dziennego budżetu właściciela.",
+      "tokensPerDayLabel": "Tokeny / dzień",
+      "tokensPerDayTooltip": "Rzeczywisty pułap kosztów — dzienny budżet tokenów właściciela dla wszystkich odwiedzających.",
+      "resetsAt": "Resetuje się o {time}.",
+      "notMeteredNote": "Obecnie Twoje własne żądania nie są liczone (właściciel / lokalny dev), więc mogą pokazywać zero, dopóki nie pojawią się prawdziwi odwiedzający. ",
+      "perInstanceNote": "W produkcji te liczniki są śledzone na instancję serwera, więc rzeczywisty łączny wynik we wszystkich instancjach może być wyższy — właściciel widzi dokładne wydatki na swoim pulpicie. ",
+      "noHistoryNote": "Krocząca 30-dniowa historia wymagałaby trwałego magazynu, który nie jest włączony w tym wdrożeniu — dlatego pokazujemy łączne dane na żywo zamiast wykresu.",
+      "limitingDisabled": "Limitowanie zużycia jest obecnie wyłączone dla tej witryny.",
+      "budgetNote": "Ten czat działa na własnym budżecie właściciela na AI. Powyższe limity utrzymują go darmowym i szybkim dla wszystkich — gdy limit zostanie przekroczony, czat wstrzymuje się dla wszystkich, dopóki okno się nie zresetuje, a odwiedzający widzą: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {used} z {cap}",
+      "ofCap": "z {cap}",
+      "messagesLeft": "<value>{count}</value> {count, plural, one {wiadomość} few {wiadomości} many {wiadomości} other {wiadomości}} pozostało dzisiaj",
+      "noCap": "Nie ustawiono limitu dziennego"
+    }
+  },
+  "models": {
+    "free": "Darmowy",
+    "searchPlaceholder": "Szukaj modeli…",
+    "searchLabel": "Szukaj modeli",
+    "noMatches": "Żaden model nie pasuje do „{query}”.",
+    "supportsTools": "Obsługuje narzędzia",
+    "drawerTitle": "Wybierz model",
+    "drawerDescription": "Wyszukaj i wybierz model AI.",
+    "triggerPlaceholder": "Wybierz model…"
+  }
+}

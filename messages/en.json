@@ -20,7 +20,9 @@
     "trigger": "Language",
     "title": "Choose a language",
     "description": "Set the language for the interface. Your portfolio content stays as written.",
-    "current": "Current language"
+    "current": "Current language",
+    "searchPlaceholder": "Search languages…",
+    "noResults": "No languages match your search."
   },
   "chat": {
     "composer": {
@@ -112,7 +114,8 @@
       "lightMode": "Light mode"
     },
     "openSidebar": "Open sidebar",
-    "closeSidebar": "Close sidebar"
+    "closeSidebar": "Close sidebar",
+    "getInTouch": "Get in touch"
   },
   "adminNav": {
     "dashboard": "Dashboard",
@@ -177,7 +180,9 @@
     },
     "setupTokenPlaceholder": "a long random string"
   },
-  "home": {},
+  "home": {
+    "defaultHeroSubtitle": "Ask me about my work, my taste, or what I’m building."
+  },
   "projects": {
     "heading": "Projects",
     "intro": "Things I've built and shipped. Open any one to chat about it — ask about the problem, the approach, or the tech.",

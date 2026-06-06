@@ -353,7 +353,7 @@ function ProtectionSection({
                 href="https://openrouter.ai/settings/credits"
                 target="_blank"
                 rel="noreferrer"
-                className="ml-auto text-xs text-muted-foreground underline-offset-2 hover:underline"
+                className="ms-auto text-xs text-muted-foreground underline-offset-2 hover:underline"
               >
                 {t("usage.setCreditLimit")}
               </a>

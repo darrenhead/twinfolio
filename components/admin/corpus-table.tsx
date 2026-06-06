@@ -235,7 +235,7 @@ export function CorpusTable({
                 >
                   <Upload className="size-4" aria-hidden />
                   {t("addMenu.uploadFiles")}
-                  <span className="text-muted-foreground/70 ml-auto text-[11px]">
+                  <span className="text-muted-foreground/70 ms-auto text-[11px]">
                     {upload.hint}
                   </span>
                 </DropdownMenuItem>
@@ -307,10 +307,10 @@ export function CorpusTable({
           <table className="w-full border-collapse text-sm">
             <caption className="sr-only">{t("table.caption")}</caption>
             <thead>
-              <tr className="border-b border-border bg-muted/30 text-left">
+              <tr className="border-b border-border bg-muted/30 text-start">
                 <th scope="col" className="text-muted-foreground px-4 py-2.5 font-medium">{t("table.name")}</th>
                 <th scope="col" className="text-muted-foreground hidden px-3 py-2.5 font-medium sm:table-cell">{t("table.type")}</th>
-                <th scope="col" className="text-muted-foreground px-3 py-2.5 text-right font-medium">{t("table.size")}</th>
+                <th scope="col" className="text-muted-foreground px-3 py-2.5 text-end font-medium">{t("table.size")}</th>
                 <th scope="col" className="w-10 px-2 py-2.5"><span className="sr-only">{t("table.actions")}</span></th>
               </tr>
             </thead>
@@ -400,8 +400,8 @@ export function CorpusTable({
                         {f.ext.replace(/^\./, "") || "—"}
                       </Badge>
                     </td>
-                    <td className="text-muted-foreground px-3 py-2.5 text-right tabular-nums">{f.sizeKb} KB</td>
-                    <td className="px-2 py-2.5 text-right">
+                    <td className="text-muted-foreground px-3 py-2.5 text-end tabular-nums">{f.sizeKb} KB</td>
+                    <td className="px-2 py-2.5 text-end">
                       <RowActions
                         href={href}
                         canWrite={canWrite}
@@ -509,7 +509,7 @@ function RowActions({
           <PenLine className="size-4" aria-hidden />
           {t("rowActions.rename")}
           {canRename ? null : (
-            <span className="text-muted-foreground/70 ml-auto text-[11px]">{t("rowActions.autoManaged")}</span>
+            <span className="text-muted-foreground/70 ms-auto text-[11px]">{t("rowActions.autoManaged")}</span>
           )}
         </DropdownMenuItem>
         <DropdownMenuSeparator />

@@ -400,7 +400,7 @@ export function CostSummary({
               <Download className="size-4" aria-hidden />
               {t("actions.downloadTranscript")}
             </Button>
-            <Button type="button" onClick={onClose} className="ml-auto">
+            <Button type="button" onClick={onClose} className="ms-auto">
               {t("actions.done")}
               <ArrowRight className="size-4" aria-hidden />
             </Button>
@@ -433,7 +433,7 @@ export function CostSummary({
               variant="ghost"
               onClick={onClose}
               disabled={saving}
-              className="text-muted-foreground ml-auto"
+              className="text-muted-foreground ms-auto"
             >
               {t("actions.discard")}
             </Button>
@@ -446,7 +446,7 @@ export function CostSummary({
                 {t("actions.downloadTranscript")}
               </Button>
             ) : null}
-            <Button type="button" variant="ghost" onClick={onClose} className="ml-auto">
+            <Button type="button" variant="ghost" onClick={onClose} className="ms-auto">
               {t("actions.close")}
               <ArrowRight className="size-4" aria-hidden />
             </Button>

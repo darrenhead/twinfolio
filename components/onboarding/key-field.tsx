@@ -153,7 +153,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
       <div className="flex items-center justify-between gap-3">
         <Label htmlFor={inputId}>
           {label}
-          {hint ? <span className="ml-1 font-normal text-muted-foreground">· {hint}</span> : null}
+          {hint ? <span className="ms-1 font-normal text-muted-foreground">· {hint}</span> : null}
         </Label>
         {present ? (
           <span className="flex items-center gap-2.5">
@@ -186,7 +186,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
                 autoComplete="off"
                 spellCheck={false}
                 autoFocus={replacing}
-                className={cn(fieldControlClass, "h-11 pl-3.5 pr-10 font-mono text-xs")}
+                className={cn(fieldControlClass, "h-11 ps-3.5 pe-10 font-mono text-xs")}
               />
               <button
                 type="button"
@@ -255,7 +255,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
         <div
           className={cn(
             fieldControlClass,
-            "flex h-11 items-center justify-between gap-3 pl-3.5 pr-2",
+            "flex h-11 items-center justify-between gap-3 ps-3.5 pe-2",
           )}
         >
           <span className="text-muted-foreground flex items-center gap-2">

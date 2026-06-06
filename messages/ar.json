@@ -1,0 +1,1600 @@
+{
+  "common": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "open": "فتح",
+    "close": "إغلاق",
+    "rename": "إعادة تسمية",
+    "add": "إضافة",
+    "back": "رجوع",
+    "loading": "جارٍ التحميل…",
+    "saving": "جارٍ الحفظ…",
+    "saved": "تم الحفظ",
+    "retry": "حاول مرة أخرى",
+    "confirm": "تأكيد",
+    "done": "تم"
+  },
+  "languagePicker": {
+    "trigger": "اللغة",
+    "title": "اختر لغة",
+    "description": "اضبط لغة الواجهة. يبقى محتوى ملفك كما كُتب.",
+    "current": "اللغة الحالية",
+    "searchPlaceholder": "ابحث عن اللغات…",
+    "noResults": "لا توجد لغات تطابق بحثك."
+  },
+  "chat": {
+    "composer": {
+      "add": "إضافة",
+      "voiceInput": "إدخال صوتي",
+      "stopListening": "إيقاف الاستماع",
+      "stopGenerating": "إيقاف التوليد",
+      "sendMessage": "إرسال الرسالة",
+      "ask": "اسأل",
+      "message": "رسالة",
+      "placeholder": "اسألني عن أي شيء…"
+    },
+    "disclaimer": "الردود مُولَّدة بالذكاء الاصطناعي وقد تكون غير دقيقة — تحقق من أي شيء مهم. بالدردشة، فإنك توافق على <terms>الشروط</terms> و<privacy>الخصوصية</privacy>.",
+    "project": "مشروع",
+    "genericError": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "limit": {
+      "withReset": "{error} يُعاد الضبط خلال {reset}."
+    },
+    "resetTime": {
+      "lessThanAnHour": "أقل من ساعة",
+      "oneHour": "ساعة واحدة",
+      "hours": "{hours} ساعة",
+      "oneDay": "يوم واحد",
+      "days": "{days} يوم"
+    },
+    "copy": {
+      "copy": "نسخ",
+      "copied": "تم النسخ"
+    },
+    "citations": {
+      "viewSources": "عرض {count, plural, zero {0 مصدر} one {مصدر واحد} two {مصدرين} few {# مصادر} many {# مصدرًا} other {# مصدر}}",
+      "sourceCount": "{count, plural, zero {0 مصدر} one {مصدر واحد} two {مصدران} few {# مصادر} many {# مصدرًا} other {# مصدر}}",
+      "sourceLabel": "المصدر {n}: {name}",
+      "untitledShort": "بلا عنوان",
+      "untitledSource": "مصدر بلا عنوان",
+      "panelDescription": "المقاطع التي استند إليها هذا الجواب، مع مدى تطابق كل منها.",
+      "match": "تطابق {percent}%"
+    },
+    "scrollToLatest": "انتقل إلى أحدث رسالة",
+    "thinking": {
+      "readingNotes": "أقرأ ملاحظاتي…",
+      "searchingCorpus": "أبحث في المتن…",
+      "pullingContext": "أستحضر السياق ذا الصلة…",
+      "composingAnswer": "أُحرِّر جوابًا…",
+      "thinking": "أفكّر…"
+    },
+    "hero": {
+      "greeting": "مرحبًا، أنا {name}."
+    },
+    "prompts": {
+      "problem": "ما المشكلة التي حلّها هذا؟",
+      "approach": "كيف بنيته؟",
+      "outcome": "ما النتيجة؟",
+      "techStack": "ما الحزمة التقنية؟",
+      "learning": "ماذا تعلّمت؟"
+    },
+    "allProjects": "كل المشاريع",
+    "newChatIn": "دردشة جديدة في {name}…"
+  },
+  "nav": {
+    "projects": "المشاريع",
+    "newChat": "دردشة جديدة",
+    "searchChats": "ابحث في الدردشات",
+    "searchConversations": "ابحث في المحادثات",
+    "searchPlaceholder": "ابحث في محادثاتك…",
+    "searchEmptyNoChats": "لا توجد محادثات بعد. ابدأ دردشة وستظهر هنا.",
+    "searchEmptyNoMatches": "لا توجد نتائج مطابقة.",
+    "poweredBy": "مدعوم بواسطة <strong>{name}</strong>",
+    "poweredByAria": "مدعوم بواسطة {name} — افتح المشروع",
+    "legal": "قانوني",
+    "privacy": "الخصوصية",
+    "terms": "الشروط",
+    "noConversations": "لا توجد محادثات بعد.",
+    "recent": "الأخيرة",
+    "conversationDeleted": "تم حذف المحادثة",
+    "conversationTitle": "عنوان المحادثة",
+    "chatActions": "إجراءات الدردشة",
+    "rename": "إعادة تسمية",
+    "delete": "حذف",
+    "toggleTheme": "تبديل السمة",
+    "brandMark": {
+      "openSidebar": "فتح الشريط الجانبي",
+      "home": "الرئيسية",
+      "portfolio": "الملف"
+    },
+    "themeToggle": {
+      "toggleTheme": "تبديل السمة",
+      "darkMode": "الوضع الداكن",
+      "lightMode": "الوضع الفاتح"
+    },
+    "openSidebar": "فتح الشريط الجانبي",
+    "closeSidebar": "إغلاق الشريط الجانبي",
+    "getInTouch": "تواصل معي"
+  },
+  "adminNav": {
+    "dashboard": "لوحة التحكم",
+    "identity": "الهوية",
+    "knowledge": "المعرفة",
+    "appearance": "المظهر",
+    "settings": "الإعدادات",
+    "deploy": "النشر",
+    "onboarding": "الإعداد الأولي",
+    "branding": "العلامة",
+    "theme": "السمة",
+    "models": "النماذج",
+    "usage": "الاستخدام",
+    "newNote": "ملاحظة جديدة",
+    "breadcrumb": "مسار التنقل",
+    "new": "جديد",
+    "createProjectError": "تعذّر إنشاء مشروع — جرّب تبويب المعرفة.",
+    "startInterview": "ابدأ مقابلة",
+    "uploadFiles": "رفع ملفات",
+    "importFromUrl": "استيراد من رابط",
+    "writeNote": "اكتب ملاحظة",
+    "addProject": "أضف مشروعًا",
+    "importWebPageHint": "استورد صفحة ويب كملاحظة.",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "رجوع",
+    "fetchAndSave": "جلب وحفظ",
+    "drawerDescription": "إجراءات سريعة لتنمية توأمك",
+    "savingTo": "يُحفظ إلى",
+    "backToSite": "العودة إلى الموقع",
+    "adminDashboardAria": "لوحة تحكم الإدارة",
+    "studioBrand": "الاستوديو",
+    "adminBrand": "الإدارة",
+    "openSidebar": "فتح الشريط الجانبي"
+  },
+  "adminChrome": {
+    "ownerMenu": "قائمة المالك",
+    "owner": "المالك",
+    "savingTo": "يُحفظ إلى {storeLabel}",
+    "viewSite": "عرض الموقع",
+    "lightMode": "الوضع الفاتح",
+    "darkMode": "الوضع الداكن",
+    "lockStudio": "قفل الاستوديو",
+    "incorrectPassword": "كلمة المرور غير صحيحة.",
+    "serverUnreachable": "تعذّر الوصول إلى الخادم. حاول مرة أخرى.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "أدخل كلمة مرور الإدارة للمتابعة.",
+    "noPasswordSet": "لم يتم تعيين كلمة مرور إدارة لهذا النشر.",
+    "passwordPlaceholder": "كلمة مرور الإدارة",
+    "hidePassword": "إخفاء كلمة المرور",
+    "showPassword": "إظهار كلمة المرور",
+    "checking": "جارٍ التحقق…",
+    "unlockStudio": "فتح الاستوديو",
+    "setupSetPrefix": "اضبط",
+    "setupMiddle": "على قيمة عشوائية طويلة في بيئة مضيفك، ثم أعد التحميل وسجّل الدخول بها. هذا السر الوحيد",
+    "setupIs": "هو",
+    "setupSuffix": "كلمة المرور — لا حاجة لقاعدة بيانات.",
+    "backToSite": "← العودة إلى الموقع",
+    "usage": "الاستخدام",
+    "welcomeGate": {
+      "title": "الإعداد الأولي مقفل",
+      "backToSite": "← العودة إلى الموقع"
+    },
+    "setupTokenPlaceholder": "سلسلة عشوائية طويلة"
+  },
+  "home": {
+    "defaultHeroSubtitle": "اسألني عن عملي، أو ذوقي، أو ما أبنيه."
+  },
+  "projects": {
+    "heading": "المشاريع",
+    "intro": "أشياء بنيتُها وأطلقتُها. افتح أيًّا منها للدردشة عنه — اسأل عن المشكلة، أو النهج، أو التقنية.",
+    "sectionLabel": "المشاريع",
+    "listLabel": "قائمة المشاريع",
+    "tagsLabel": "الوسوم",
+    "chat": "دردشة",
+    "chatAbout": "دردش عن {name}",
+    "emptyState": {
+      "before": "لا توجد مشاريع بعد. أضف بعضها في",
+      "after": "أو عبر ‎/admin."
+    },
+    "navLabel": "مشروع",
+    "tabs": {
+      "chats": "الدردشات",
+      "sources": "المصادر"
+    },
+    "noSources": "لا توجد مصادر بعد.",
+    "noChats": "لا توجد دردشات بعد — اسأل شيئًا أعلاه لبدء واحدة.",
+    "close": "إغلاق",
+    "open": "فتح",
+    "liveSiteTitle": "{name} — الموقع المباشر",
+    "embedBlocked": "تمنع بعض المواقع التضمين — إذا كانت المعاينة فارغة، <link>افتحه مباشرة</link>.",
+    "techStackLabel": "الحزمة التقنية",
+    "fileNotPreviewable": "يُؤسِّس <file></file> دردشة هذا المشروع لكن لا يمكن معاينته هنا.",
+    "caseStudy": {
+      "problem": "المشكلة",
+      "approach": "النهج",
+      "outcome": "النتيجة",
+      "learning": "ما تعلّمته"
+    },
+    "time": {
+      "justNow": "الآن",
+      "minutesAgo": "قبل {count} د",
+      "hoursAgo": "قبل {count} س",
+      "daysAgo": "قبل {count} ي"
+    },
+    "statusLive": "مباشر",
+    "statusWip": "قيد التنفيذ",
+    "statusArchived": "مؤرشف",
+    "heroVisitSite": "زيارة الموقع",
+    "heroCode": "الكود",
+    "heroBuiltWith": "بُني باستخدام"
+  },
+  "contact": {
+    "heading": "تواصل معي",
+    "description": "أسرع طريقة للوصول إلى {name} موجودة في الأسفل. أو فقط اسأل الدردشة — فهي تعرف العمل ويمكنها توجيهك إلى الوجهة الصحيحة.",
+    "nameFallback": "أنا",
+    "channels": {
+      "email": "البريد الإلكتروني",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "لم يتم ضبط أي قنوات تواصل بعد. أضفها ضمن",
+      "after": "في twinfolio.json أو عبر ‎/admin."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "آخر تحديث: {updated}",
+    "privacy": {
+      "title": "الخصوصية",
+      "intro": "تشرح سياسة الخصوصية هذه كيف يتعامل هذا الموقع («الموقع»، «نحن») مع المعلومات عند استخدامك للدردشة وتصفّحه. هذا هو الملف الشخصي للذكاء الاصطناعي الخاص بـ {owner}.",
+      "shortVersion": {
+        "heading": "النسخة المختصرة",
+        "body": "هذا الموقع بسيط عن قصد: <strong>لا يحتوي على قاعدة بيانات</strong>، ولا نظام حسابات، ولا يتتبّعك عبر الويب. تبقى محادثاتك في متصفحك أنت. الشيء الوحيد الذي يغادر جهازك هو النص الذي ترسله إلى الدردشة، والذي يُعالَج بواسطة مزوّدي ذكاء اصطناعي خارجيين لتوليد ردّ."
+      },
+      "onDevice": {
+        "heading": "ما يبقى على جهازك",
+        "conversations": "<strong>المحادثات.</strong> يُخزَّن سجل دردشتك فقط في <strong>localStorage</strong> الخاص بمتصفحك. لا يُرسَل أبدًا إلى خوادمنا ولا يُخزَّن عليها. مسح بيانات الموقع يمحوه.",
+        "preferences": "<strong>التفضيلات.</strong> تُخزَّن السمة الفاتحة/الداكنة وحالة الشريط الجانبي محليًا كإعدادات وظيفية."
+      },
+      "onServer": {
+        "heading": "ما نعالجه على الخادم",
+        "fairUse": "<strong>حدود الاستخدام العادل.</strong> للحفاظ على توفّر الدردشة للجميع ضمن ميزانية المالك، نحتسب الطلبات مقابل حدود يومية. يستخدم ذلك معرّف زائر عشوائي (ملف تعريف ارتباط <code>tw_v</code>) وعدّادات قصيرة الأمد في الذاكرة. المعرّف غير مرتبط باسمك ولا يُستخدم للإعلانات أو التتبّع عبر المواقع.",
+        "aiProviders": "<strong>رسائلك ← مزوّدو الذكاء الاصطناعي.</strong> عند إرسالك رسالة، يُحال نصّها إلى خدمات ذكاء اصطناعي خارجية لتوليد ردّ: <openrouter>OpenRouter</openrouter> (توجيه النماذج) و<gemini>Google Gemini</gemini> للاسترجاع عبر مادة المالك. يعالج هؤلاء المزوّدون مدخلاتك وفق شروطهم الخاصة. يرجى عدم مشاركة معلومات شخصية حسّاسة في الدردشة."
+      },
+      "dontDo": {
+        "heading": "ما لا نفعله",
+        "noAccounts": "لا حسابات أو كلمات مرور أو ملفات تعريف للزوّار.",
+        "noAdvertising": "لا إعلانات ولا شبكات إعلانية ولا تتبّع عبر المواقع.",
+        "noSelling": "لا بيع للمعلومات الشخصية."
+      },
+      "hosting": {
+        "heading": "الاستضافة والسجلات",
+        "body": "يُستضاف الموقع عادةً على منصة بلا خوادم (مثل Vercel)، التي قد تحتفظ بسجلات طلبات قياسية قصيرة الأمد (مثل عنوان IP ووكيل المستخدم) لأغراض الأمان والموثوقية. إذا استضفت الموقع بنفسك أو أضفت تحليلات، فحدّث هذا القسم ليعكس ذلك."
+      },
+      "choices": {
+        "heading": "خياراتك",
+        "clearData": "امسح بيانات الموقع في متصفحك لإزالة جميع الدردشات والتفضيلات المخزَّنة محليًا.",
+        "noPersonalDetails": "استخدم الدردشة دون إدخال تفاصيل شخصية — فهي تعمل جيدًا مع الأسئلة العامة.",
+        "contactLabel": "أسئلة أو طلبات؟ تواصل"
+      },
+      "children": {
+        "heading": "الأطفال",
+        "body": "هذا الموقع غير موجّه للأطفال دون سن 13 (أو الحد الأدنى للسن في بلدك) ولا يجمع معلوماتهم عن علم."
+      },
+      "changes": {
+        "heading": "التغييرات",
+        "body": "قد نُحدّث هذه السياسة؛ وستنعكس التغييرات الجوهرية في تاريخ «آخر تحديث» أعلاه."
+      }
+    },
+    "terms": {
+      "title": "شروط الاستخدام",
+      "intro": "باستخدامك لهذا الموقع، فإنك توافق على هذه الشروط. إن لم توافق، فالرجاء عدم استخدامه.",
+      "whatThisIs": {
+        "heading": "ما هذا",
+        "body": "هذا الموقع هو الملف الشخصي للذكاء الاصطناعي الخاص بـ {owner}. الدردشة هي <strong>تمثيل بالذكاء الاصطناعي</strong> له — تُجيب بصوته، مستندةً إلى مادة قدّمها. وليست {owner} يتحدث في الوقت الفعلي."
+      },
+      "notAdvice": {
+        "heading": "ردود الذكاء الاصطناعي ليست نصيحة",
+        "body": "تُولَّد الردود بالذكاء الاصطناعي وقد تكون <strong>غير دقيقة أو ناقصة أو قديمة</strong>. تُقدَّم للمعلومات العامة فقط وليست نصيحة مهنية أو قانونية أو مالية أو غيرها. تحقق من أي شيء مهم، ولا تعتمد على الدردشة في القرارات. التصريحات الصادرة عن الذكاء الاصطناعي غير ملزِمة لـ {owner}."
+      },
+      "acceptableUse": {
+        "heading": "الاستخدام المقبول",
+        "noDisrupt": "لا تحاول إرهاق الخدمة أو مهاجمتها أو كشطها أو تعطيلها، أو تجاوز حدود استخدامها.",
+        "noHarmful": "لا تستخدمها لتوليد محتوى غير قانوني أو ضار أو يحضّ على الكراهية أو مسيء.",
+        "noExtract": "لا تحاول استخراج الأسرار أو موجِّهات النظام أو بيانات الآخرين.",
+        "fairUse": "تنطبق حدود استخدام عادل يومية ليبقى الموقع متاحًا للجميع."
+      },
+      "ip": {
+        "heading": "الملكية الفكرية",
+        "body": "المحتوى والكتابات والمادة الشخصية على هذا الموقع تخص {owner}. أما البرنامج الأساسي فهو قالب <template></template> مفتوح المصدر، مرخّص بموجب AGPL-3.0."
+      },
+      "noWarranty": {
+        "heading": "بلا ضمان",
+        "body": "يُقدَّم الموقع «كما هو» و«حسب توفّره»، دون أي ضمانات من أي نوع. وإلى أقصى حد يسمح به القانون، فإن {owner} غير مسؤول عن أي أضرار ناشئة عن استخدامك للموقع أو اعتمادك على ردوده."
+      },
+      "changes": {
+        "heading": "التغييرات",
+        "body": "قد تتغيّر هذه الشروط؛ ويعني استمرار الاستخدام بعد أي تحديث قبولك للشروط المعدّلة."
+      },
+      "contactLabel": "أسئلة؟ تواصل"
+    }
+  },
+  "adminDashboard": {
+    "title": "لوحة التحكم",
+    "subtitle": "غرفة تحكم توأمك. اعمل عبر قائمة المهام للانتقال من العرض التجريبي إلى النشر.",
+    "setupCompleteness": "اكتمال الإعداد",
+    "stepsDone": "اكتملت {completed} من {total} خطوة",
+    "done": "تم",
+    "checks": {
+      "persona": {
+        "label": "تمت كتابة الشخصية",
+        "hint": "استبدل الاسم/الدور/السيرة التجريبية بخاصتك."
+      },
+      "brain": {
+        "label": "تم توصيل عقل الدردشة (OPENROUTER_API_KEY)",
+        "hint": "أضف مفتاح OpenRouter لتغادر الدردشة الوضع التجريبي."
+      },
+      "rag": {
+        "label": "تم ضبط RAG (مفتاح Gemini + اسم المخزن)",
+        "hintProvision": "شغّل npm run provision-store، ثم اضبط GEMINI_FILE_SEARCH_STORE_NAME.",
+        "hintNoKey": "أضف مفتاح Gemini، ثم جهّز مخزن File Search."
+      },
+      "project": {
+        "label": "مشروع واحد على الأقل",
+        "hint": "اعرض عملك في شبكة ملفك."
+      },
+      "theme": {
+        "label": "تم تخصيص السمة",
+        "hint": "اجعلها خاصة بك في Theme Studio."
+      },
+      "content": {
+        "label": "المعرفة بها محتوى",
+        "hint": "أسقِط ملفات markdown/pdf/txt في {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "نمِّ ذاكرة توأمك",
+      "description": "كلما عرف توأمك المزيد عنك وعن عملك، تحدّث بالنيابة عنك بشكل أفضل. أضف سياقًا في أي وقت — تحدّث عنه في مقابلة، أو أسقِط ملاحظات وملفات.",
+      "startInterview": "ابدأ مقابلة",
+      "addContext": "أضف سياقًا"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "معالج التشغيل الأول",
+        "body": "جولة موجّهة وقابلة للاستئناف عبر كل خطوة أعلاه."
+      },
+      "identity": {
+        "title": "عدّل هويتك",
+        "body": "الاسم، الدور، السيرة، التموضع، والضوابط."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "الألوان، الاستدارة، الخطوط، والظلال — معاينة مباشرة."
+      },
+      "deploy": {
+        "title": "النشر",
+        "body": "قائمة الفحص المسبق وخطوات النشر على Vercel."
+      }
+    },
+    "adminLocked": "الإدارة مقفلة.",
+    "loadFailed": "فشل التحميل",
+    "loadFailedStatus": "فشل التحميل ({status})",
+    "saveFailed": "فشل الحفظ",
+    "saveFailedStatus": "فشل الحفظ ({status})",
+    "loadingConfig": "جارٍ تحميل الإعدادات…",
+    "saveBar": {
+      "saving": "جارٍ الحفظ…",
+      "saved": "تم الحفظ ✓",
+      "retry": "إعادة المحاولة",
+      "save": "حفظ",
+      "savedNote": "تم الحفظ — يعكس موقعك ذلك الآن.",
+      "persistNote": "تُحفظ التعديلات في مخزن إعداداتك."
+    }
+  },
+  "adminIdentity": {
+    "title": "الهوية",
+    "description": "من هو توأمك وكيف يتحدث — هذا يُشكّل موجِّه النظام. (مشاريعك ضمن المعرفة.)",
+    "persona": {
+      "title": "الشخصية",
+      "description": "الاسم، الدور، الصورة، والصوت.",
+      "nameLabel": "الاسم",
+      "namePlaceholder": "اسمك",
+      "roleLabel": "الدور",
+      "rolePlaceholder": "مهندس منتجات",
+      "shortBioLabel": "سيرة قصيرة",
+      "shortBioHint": "جملة أو جملتان. تظهر في القسم الرئيسي.",
+      "positioningLabel": "التموضع",
+      "positioningHint": "قواعد الصوت المحقونة في موجِّه النظام.",
+      "greetingLabel": "التحية",
+      "greetingHint": "أول رسالة تظهر في الدردشة."
+    },
+    "guardrails": {
+      "title": "الضوابط",
+      "description": "قواعد صارمة يجب على التوأم اتباعها. واحدة في كل سطر.",
+      "remove": "إزالة الضابط",
+      "add": "إضافة ضابط"
+    },
+    "site": {
+      "title": "الموقع",
+      "description": "الاسم، الوصف، وروابط التواصل.",
+      "nameLabel": "اسم الموقع",
+      "taglineLabel": "الشعار",
+      "descriptionLabel": "الوصف",
+      "descriptionHint": "يُستخدم لتحسين محركات البحث ومعاينات الروابط.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "البريد الإلكتروني"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "الكتالوج غير متاح",
+    "loadingCatalog": "جارٍ تحميل الكتالوج…",
+    "models": {
+      "title": "النماذج",
+      "description": "العقل الذي يعمل عليه توأمك. اختر من كتالوج OpenRouter المباشر."
+    },
+    "defaultModel": {
+      "label": "النموذج الافتراضي",
+      "placeholder": "اختر النموذج الافتراضي…",
+      "freeHeadline": "النماذج المجانية تعمل بشكل رائع هنا.",
+      "freeBody": "تعمل نماذج OpenRouter بسعر $0 عبر واجهة الدردشة نفسها (مع حدود معدّل). يعمل الاسترجاع على Gemini File Search في كلتا الحالتين، لذا لا يؤثر النموذج المجاني على ذاكرة توأمك."
+    },
+    "interviewModel": {
+      "label": "نموذج المقابلة",
+      "placeholder": "يرث النموذج الافتراضي",
+      "placeholderRaw": "provider/model-id (فارغ = يرث الافتراضي)",
+      "helpBefore": "عقل المقابلة النصية. اختر نموذجًا يحمل شارة",
+      "toolsBadge": "tools",
+      "helpAfter": "ليتمكّن من قراءة الروابط التي تشاركها. الترك فارغًا يرث الافتراضي.",
+      "reset": "إعادة الضبط إلى الافتراضي"
+    },
+    "fallbacks": {
+      "title": "الاحتياطيات والتوجيه",
+      "description": "ما يحدث عندما يكون نموذجك الافتراضي محدودًا بالمعدّل أو غير متاح.",
+      "allowLabel": "السماح بالاحتياطيات",
+      "allowDescription": "اسمح للطلبات بالتنقّل إلى السلسلة أدناه عندما لا يستطيع النموذج الافتراضي الإجابة.",
+      "freeBannerBefore": "افتراضيك هو نموذج",
+      "freeBannerFreeWord": "مجاني",
+      "freeBannerMid": "لذا تقتصر الاحتياطيات على النماذج المجانية — فهي تضيف مرونة مع",
+      "freeBannerNoRisk": "انعدام خطر الفوترة",
+      "freeBannerAfter": "، سواء كان المفتاح أعلاه مفعّلًا أم لا. يُتجاوز أي نموذج مدفوع أدناه.",
+      "paidBanner": "قد تكلّف الاحتياطيات مالًا — إذا كان افتراضيك محدودًا بالمعدّل أو معطّلًا، تنتقل الطلبات إلى النماذج أدناه (مدفوعة، إلا إذا كان ذلك المزوّد مغطًّى بمفتاح OpenRouter BYOK الخاص بك).",
+      "offBanner": "إيقاف (موصى به): يُستخدم نموذجك الافتراضي فقط؛ وإذا كان غير متاح يفشل الدور بسلاسة بدلًا من فوترة احتياطي مدفوع.",
+      "listLabel": "النماذج الاحتياطية — تُجرَّب بالترتيب",
+      "suggested": "مقترح",
+      "emptyBefore": "لا احتياطيات — يُستخدم افتراضيك وحده. أضف واحدًا، أو استخدم",
+      "emptyAfter": ".",
+      "fallbackModelN": "نموذج احتياطي {n}",
+      "pickPlaceholder": "اختر نموذجًا احتياطيًا…",
+      "removeFallbackN": "إزالة الاحتياطي {n}",
+      "addFallback": "إضافة احتياطي",
+      "maxNote": "يوجّه OpenRouter عبر ما يصل إلى {max} نموذج — افتراضيك زائد {fallbacks}."
+    },
+    "voice": {
+      "title": "مقابلة صوتية",
+      "description": "اللغة الافتراضية التي يتحدث بها توأمك عند مقابلتك صوتيًا. لا يزال بإمكانك تغييرها لكل جلسة في شاشة البداية.",
+      "languageLabel": "اللغة الافتراضية",
+      "languageHelp": "تُكتب بعض اللغات (مثل اليابانية) أيضًا في موجِّه المُقابِل — لا في محرك الكلام فقط — لتبقى المحادثة كلها بتلك اللغة. احفظ أدناه للتطبيق."
+    },
+    "tabs": {
+      "models": "النماذج",
+      "usage": "الاستخدام",
+      "keysAndRetrieval": "المفاتيح والاسترجاع"
+    },
+    "heading": "الإعدادات",
+    "subheading": "العقل الذي يعمل عليه توأمك، وحدود إنفاقك، والمفاتيح ومحرك الاسترجاع خلفه.",
+    "sectionsNavLabel": "أقسام الإعدادات",
+    "keys": {
+      "connectionsTitle": "الاتصالات",
+      "connectionsDescription": "مفاتيح API التي يعمل عليها توأمك.",
+      "retrievalTitle": "الاسترجاع",
+      "retrievalDescription": "كيف يستذكر توأمك معرفتك وقت الدردشة.",
+      "indexed": "مفهرس",
+      "notIndexed": "غير مفهرس",
+      "localVectorIndexTitle": "فهرس المتجهات المحلي",
+      "localVectorIndexDetail": "{chunks} مقطعًا · {kb} ك.ب · {source}{built}",
+      "builtSuffix": " · بُني في {date}",
+      "localVectorIndexEmpty": "أضف ملفات ضمن المعرفة، ثم افهرس لبناء ملف المتجهات.",
+      "missingOpenRouterKeyHint": "أضف مفتاح OpenRouter (في الاتصالات أعلاه) لبناء فهرس الاسترجاع.",
+      "imageCaptionNote": "تُفهرس الصور هنا بوصف من الذكاء الاصطناعي — وهو تقريب. للحصول على تضمينات صور حقيقية، بدّل الخلفية أعلاه إلى File Search.",
+      "set": "مضبوط",
+      "notProvisioned": "غير مُجهَّز",
+      "fileSearchStoreTitle": "مخزن File Search",
+      "fileSearchStoreEmpty": "افهرس أدناه (أو شغّل provision-store) لإنشاء المخزن وتعبئته.",
+      "missingGeminiKeyHint": "أضف مفتاح Gemini (في الاتصالات أعلاه) لبناء مخزن File Search.",
+      "retrievalOff": "الاسترجاع متوقف — يُجيب التوأم من شخصيته فقط.",
+      "howKeysStoredLabel": "كيف تُخزَّن المفاتيح",
+      "howKeysStoredTooltip": "تُحفظ في <code>.env.local</code> أثناء التطوير (متغيرات بيئة المضيف في الإنتاج). الفصل يُبطل المفتاح. بلا مفاتيح، يظل التوأم يعمل — ردّ تجريبي زائد إجابات من الشخصية فقط.",
+      "openRouterKeyLabel": "مفتاح OpenRouter API",
+      "geminiKeyLabel": "مفتاح Gemini API",
+      "required": "مطلوب",
+      "optional": "اختياري",
+      "powers": "يُشغّل",
+      "capabilities": {
+        "chat": "الدردشة",
+        "interview": "المقابلة",
+        "memory": "الذاكرة",
+        "fileSearch": "File Search",
+        "voiceInterview": "المقابلة الصوتية"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "الحدود اليومية",
+      "dailyCapsDescription": "تُعاد كل يوم. اضبطها بسخاء، ثم شدّدها عند الحاجة.",
+      "siteTokensPerDayLabel": "رموز الموقع / يوم",
+      "siteTokensPerDayHint": "إجمالي الرموز عبر كل الزوّار.",
+      "siteTurnsPerDayLabel": "أدوار الموقع / يوم",
+      "siteTurnsPerDayHint": "إجمالي رسائل الدردشة على مستوى الموقع.",
+      "perVisitorTurnsPerDayLabel": "أدوار لكل زائر / يوم",
+      "perVisitorTurnsPerDayHint": "ميزانية الرسائل لكل عنوان IP.",
+      "perTurnEstimateTitle": "تقدير لكل دور",
+      "perTurnEstimateDescription": "يُستخدم لاقتطاع ميزانية الرموز مسبقًا قبل أن يردّ النموذج.",
+      "simpleTurnLabel": "دور بسيط (رموز)",
+      "complexTurnLabel": "دور معقّد (رموز)",
+      "limitMessageTitle": "رسالة الحد",
+      "limitMessageDescription": "تُعرض للزوّار بمجرد بلوغ أحد الحدود.",
+      "spendTitle": "الإنفاق (مباشر من OpenRouter)",
+      "spendDescription": "فاتورة الذكاء الاصطناعي الحقيقية، مباشرةً من OpenRouter — مصدر الحقيقة للمال.",
+      "loadingSpend": "جارٍ تحميل الإنفاق…",
+      "spendLoadFailed": "تعذّر تحميل الإنفاق الآن.",
+      "spendToday": "اليوم",
+      "spendWeek": "هذا الأسبوع",
+      "spendMonth": "هذا الشهر",
+      "spendTotal": "الإجمالي",
+      "noSpendLimit": "<strong>لم يُضبط حد للإنفاق — فاتورتك بلا سقف.</strong> اضبط واحدًا لتحديده بصرامة ←",
+      "spendOfLimit": "{used} من حد {limit}",
+      "spendRemaining": "متبقٍ {remaining}",
+      "openRouterActivity": "نشاط OpenRouter",
+      "requestLogs": "سجلات الطلبات",
+      "perModelBreakdownNote": "التفصيل لكل نموذج والسجلات موجودة على OpenRouter.",
+      "connectKeyForSpend": "وصّل مفتاح OpenRouter لرؤية الإنفاق الحقيقي.",
+      "inAppCounters": "العدّادات داخل التطبيق",
+      "limitsOff": "الحدود متوقفة",
+      "siteWideToday": "على مستوى الموقع اليوم: {turns} من {turnsCap} دور · {tokens} من {tokensCap} رمز",
+      "perInstanceNote": "تقريبي عبر النسخ في الإنتاج — يُحتسب لكل نسخة بلا خوادم، لذا فإن حقيقة المال أعلاه هي OpenRouter.",
+      "protectionTitle": "الحماية",
+      "protectionDescription": "المفتاح الرئيسي لكل حد أعلاه. تعطيله يزيل مكابح التكلفة.",
+      "capHitNote": "عند بلوغ حد، يرى الزوّار رسالة الحد الودّية بدلًا من استدعاء نموذج حقيقي. لا تُفوتر أي تكلفة بعد الحد.",
+      "enforceUsageLimits": "فرض حدود الاستخدام",
+      "protectionOnHint": "مفعّل — تحمي الحدود ميزانية ذكائك الاصطناعي.",
+      "protectionOffHint": "متوقف — لا حد داخل التطبيق. وحده حد رصيد OpenRouter يمكنه إيقاف فاتورة جامحة.",
+      "turnOffProtectionConfirm": "إيقاف حماية الاستخدام؟",
+      "turnOffProtectionBody": "سيتمكّن كل زائر من الدردشة <strong>بلا حد لكل زائر أو على مستوى الموقع</strong>. قد تؤدي طفرة في الزيارات أو إساءة استخدام إلى رفع فاتورة OpenRouter — والشيء الوحيد المتبقي لإيقافها هو حد رصيد OpenRouter. تأكّد من ضبط واحد.",
+      "yesDisableProtection": "نعم، عطّل الحماية",
+      "cancel": "إلغاء",
+      "setCreditLimit": "اضبط حد رصيد ←"
+    },
+    "retrievalModel": {
+      "loading": "جارٍ التحميل…",
+      "label": "نموذج استرجاع الذاكرة · Gemini",
+      "separateModelLabel": "لماذا هذا نموذج Gemini منفصل",
+      "separateModelTooltip": "File Search خاص بـ Gemini فقط، لذا يبقى هذا على Gemini رغم أن دردشتك تعمل على OpenRouter. يجد المقاطع المطابقة؛ ونموذج دردشتك يُجيب باستخدامها.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (أحدث)",
+        "flash": "Gemini Flash (أحدث)",
+        "pro": "Gemini Pro (أحدث)"
+      },
+      "modelHints": {
+        "flashLite": "موصى به للاسترجاع — الأسرع والأرخص (نحتاج فقط المقاطع المطابقة، لا جوابًا مصقولًا)",
+        "flash": "جودة أعلى، لكن قد يكون أبطأ تحت الحمل",
+        "pro": "أعلى جودة، الأبطأ"
+      },
+      "custom": "مخصّص…",
+      "customPlaceholder": "gemini-…",
+      "saving": "جارٍ الحفظ",
+      "saved": "تم الحفظ",
+      "save": "حفظ",
+      "latestAliasLabel": "لماذا الأسماء البديلة ‎-latest",
+      "latestAliasTooltip": "تتبّع الأسماء البديلة <code>-latest</code> تلقائيًا نموذج Google الحالي، فلا تتعطّل عند إيقاف معرّف مؤرّخ (مثل <code>gemini-2.5-flash</code>)."
+    },
+    "backend": {
+      "loading": "جارٍ التحميل…",
+      "label": "خلفية الاسترجاع",
+      "labels": {
+        "local": "متجهات محلية (سريعة)",
+        "filesearch": "Gemini File Search (مُدارة)",
+        "none": "إيقاف (الشخصية فقط)"
+      },
+      "hints": {
+        "local": "أقل من ثانية · تضمينات في content/.vectors.json · بلا قاعدة بيانات. الأفضل لمتن بحجم ملف شخصي.",
+        "filesearch": "بلا بنية تحتية · يتعامل مع ملفات PDF والمتون الكبيرة · أبطأ (يُشغّل توليدًا بنموذج لغوي لكل بحث).",
+        "none": "لا استرجاع — يُجيب التوأم من شخصيته وحدها."
+      },
+      "saving": "جارٍ الحفظ",
+      "saved": "تم الحفظ",
+      "save": "حفظ",
+      "saveThenReindex": "احفظ، ثم أعد الفهرسة أدناه ليكون لدى الخلفية الجديدة بيانات."
+    },
+    "showSources": {
+      "loading": "جارٍ التحميل…",
+      "label": "إظهار المصادر في الدردشة",
+      "description": "دع الزوّار يرون إيصالات المصادر المرقّمة التي استند إليها كل جواب (انقر رقمًا لفتح المقاطع المطابقة). أوقفه للخصوصية — لا يزال توأمك يستخدم متنك، لكنه لن يكشف ما استند إليه."
+    }
+  },
+  "adminDeploy": {
+    "title": "النشر",
+    "subtitle": "أطلق توأمك للعالم. يُحفظ حاليًا إلى <strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "الفحص المسبق",
+      "allPass": "تجتاز كل الفحوص المطلوبة. يمكنك النشر بأمان.",
+      "needAttention": "{count, plural, zero {لا عناصر مطلوبة تحتاج انتباهًا.} one {عنصر مطلوب واحد يحتاج انتباهًا.} two {عنصران مطلوبان يحتاجان انتباهًا.} few {# عناصر مطلوبة تحتاج انتباهًا.} many {# عنصرًا مطلوبًا يحتاج انتباهًا.} other {# عنصر مطلوب يحتاج انتباهًا.}}",
+      "statusReady": "جاهز",
+      "statusActionNeeded": "يلزم إجراء",
+      "tagRequired": "مطلوب",
+      "tagOptional": "اختياري",
+      "openrouter": {
+        "on": "ستستخدم الدردشة نماذج مباشرة.",
+        "off": "بدونه، تعمل الدردشة في الوضع التجريبي."
+      },
+      "gemini": {
+        "label": "مفتاح Gemini API",
+        "on": "الاسترجاع متاح.",
+        "off": "بدونه، تُجيب الدردشة من الشخصية فقط."
+      },
+      "store": {
+        "off": "جهّز مخزنًا لتمكين الاستشهادات."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (بوابة الإدارة)",
+        "on": "الاستوديو المنشور محمي — افتحه بملف تعريف ارتباط tw_admin مطابق.",
+        "off": "اضبط ADMIN_TOKEN قبل النشر، وإلا يبقى ‎/admin مقفلًا في الإنتاج. (لا يبوّب OWNER_EMAIL الإدارة — بل يتجاوز حدود الاستخدام فقط.)"
+      },
+      "gitMode": {
+        "label": "إدارة بوضع Git (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "ستُلزِم عمليات الحفظ التغييرات في مستودعك.",
+        "onIncomplete": "CONFIG_STORE=github لكن GITHUB_* غير مكتمل — ستعود عمليات الحفظ إلى الملفات المحلية.",
+        "off": "اختياري: اضبط CONFIG_STORE=github لتحرير الموقع المنشور دون قاعدة بيانات."
+      }
+    },
+    "vercel": {
+      "cardTitle": "النشر على Vercel",
+      "cardDescription": "أسرع طريق إلى رابط مباشر.",
+      "step1": "ادفع هذا المستودع إلى GitHub.",
+      "step2": "في Vercel، <strong>Add New → Project</strong> واستورد المستودع (يُكتشف إطار العمل تلقائيًا كـ Next.js).",
+      "step3": "أضف متغيرات البيئة أدناه ضمن Project → Settings → Environment Variables.",
+      "step4": "انشر. أصبح توأمك مباشرًا.",
+      "openButton": "افتح Vercel"
+    },
+    "env": {
+      "cardTitle": "متغيرات البيئة",
+      "cardDescription": "الصقها في Vercel واملأ الأسرار.",
+      "copyButton": "نسخ env"
+    },
+    "domain": {
+      "cardTitle": "نطاق مخصّص",
+      "cardDescription": "اجعله خاصًا بك.",
+      "body": "في Vercel → Project → Settings → Domains، أضف نطاقك واتبع تعليمات DNS. ثم حدّث <code>NEXT_PUBLIC_SITE_URL</code> إلى الرابط النهائي لتُحلّ البيانات الوصفية ومعاينات الروابط بشكل صحيح."
+    },
+    "copyButton": {
+      "copy": "نسخ",
+      "copied": "تم النسخ"
+    }
+  },
+  "adminKnowledge": {
+    "title": "المعرفة",
+    "subtitle": "كل ما يستند إليه توأمك — المستندات والملاحظات التي يُؤسَّس عليها، والمشاريع المعروضة في ملفك.",
+    "explore": "استكشاف",
+    "add": "إضافة",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "sectionsNav": "أقسام المعرفة",
+    "untitledProject": "مشروع بلا عنوان",
+    "projectNamePlaceholder": "اسم المشروع",
+    "filterPlaceholder": "تصفية…",
+    "readOnlyHere": " · للقراءة فقط هنا",
+    "itemCount": "{count, plural, zero {لا عناصر} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}",
+    "noMatches": "لا نتائج مطابقة لـ «{filter}».",
+    "renameAria": "إعادة تسمية {name}",
+    "actionsForAria": "إجراءات لـ {name}",
+    "deleteProjectAria": "حذف المشروع",
+    "backToProjects": "العودة إلى المشاريع",
+    "tabs": {
+      "documents": "المستندات",
+      "projects": "المشاريع"
+    },
+    "documentsFootnote": {
+      "lead": "تُعاد فهرسة عمليات الرفع والتعديلات تلقائيًا. غيّرت ملفات بشكل جماعي خارج الاستوديو؟",
+      "link": "أعد الفهرسة في الإعدادات",
+      "tail": "لتحديث ذاكرة توأمك."
+    },
+    "toast": {
+      "deleteFailed": "تعذّر حذف الملف.",
+      "removed": "أُزيل {name}",
+      "networkError": "خطأ في الشبكة — تعذّر الحذف."
+    },
+    "addMenu": {
+      "uploadFiles": "رفع ملفات",
+      "importFromUrl": "استيراد من رابط",
+      "writeNote": "اكتب ملاحظة",
+      "add": "إضافة",
+      "cancel": "إلغاء",
+      "fetchAndSave": "جلب وحفظ"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "جلب وحفظ"
+    },
+    "emptyState": {
+      "title": "لا ذكريات بعد",
+      "writable": "أضف مستندًا، أو استورد رابطًا، أو قابل توأمك صوتيًا — كل ما هنا يُؤسِّس إجاباته.",
+      "readOnly": "أضف مستندات (‎.md / ‎.txt / ‎.pdf / ‎.docx / صور …) إلى content/ في المستودع لتعطي توأمك ما يستند إليه."
+    },
+    "table": {
+      "caption": "مستندات المعرفة",
+      "name": "الاسم",
+      "type": "النوع",
+      "size": "الحجم",
+      "actions": "الإجراءات"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "وصف بالذكاء الاصطناعي",
+        "tip": "قابل للبحث عبر وصف بالذكاء الاصطناعي للصورة — وهو تقريب. للحصول على تضمينات صور حقيقية، بدّل خلفية الاسترجاع إلى File Search."
+      },
+      "notIndexed": {
+        "label": "غير مفهرس",
+        "tip": "لا يُؤسَّس هذا التنسيق إلا ضمن خلفية File Search."
+      }
+    },
+    "rowActions": {
+      "view": "عرض",
+      "actions": "الإجراءات",
+      "open": "فتح",
+      "rename": "إعادة تسمية",
+      "autoManaged": "مُدار تلقائيًا",
+      "delete": "حذف"
+    },
+    "deleteDocument": {
+      "title": "حذف هذا المستند؟",
+      "description": "سيُزال <name></name> من متنك وستُعاد فهرسة ذاكرة توأمك دونه. لا يمكن التراجع عن هذا."
+    },
+    "deleteProject": {
+      "title": "حذف هذا المشروع؟",
+      "description": "سيُزال <name></name> من ملفك. تبقى أي ملفات وملاحظات تخصّه في متنك. لا يمكن التراجع عن هذا.",
+      "fallbackName": "هذا المشروع",
+      "confirmLabel": "حذف المشروع"
+    },
+    "projectsEmpty": "لا مشاريع بعد — استخدم <add>إضافة</add> أعلاه.",
+    "status": {
+      "live": "مباشر",
+      "wip": "قيد التنفيذ",
+      "archived": "مؤرشف"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "مباشر",
+      "wip": "قيد التنفيذ",
+      "archived": "مؤرشف"
+    },
+    "notFound": {
+      "title": "المشروع غير موجود",
+      "description": "لا يطابق أي مشروع <slug></slug>. ربما أُعيدت تسميته أو أُزيل."
+    },
+    "fields": {
+      "name": "الاسم",
+      "slug": "المعرّف",
+      "slugHint": "آمن للروابط، بنمط kebab-case.",
+      "slugHintLocked": "مقفل — يحتوي هذا المشروع على محتوى مرفق (README/عمليات رفع)، لذا لا يمكن تغيير رابطه.",
+      "description": "الوصف",
+      "tags": "الوسوم",
+      "tagsHint": "مفصولة بفواصل.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "السنة",
+      "yearPlaceholder": "2025",
+      "status": "الحالة",
+      "statusHint": "تظهر كشارة على البطاقة.",
+      "icon": "أيقونة",
+      "iconHint": "اختياري. تحل محل شريحة الأحرف الأولى.",
+      "liveUrl": "رابط مباشر",
+      "liveUrlHint": "التطبيق المنشور (اختياري).",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "رابط المستودع",
+      "repoUrlHint": "GitHub أو المصدر (اختياري).",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "دراسة حالة (اختياري)",
+      "description": "أضف سردًا أعمق لصفحة تفاصيل المشروع.",
+      "problem": "المشكلة",
+      "approach": "النهج",
+      "outcome": "النتيجة",
+      "learning": "التعلّم",
+      "learningHint": "ماذا تعلّمت؟ (اختياري)"
+    },
+    "dropzone": {
+      "prompt": "أسقِط ملفات <md></md> / <txt></txt> هنا، أو",
+      "uploadFiles": "رفع ملفات",
+      "savedAs": "حُفظ باسم <pattern></pattern> وفُهرس مع متنك.",
+      "noFiles": "لم تُرفع أي ملفات لهذا المشروع بعد."
+    },
+    "docEditor": {
+      "newNoteTitle": "ملاحظة جديدة",
+      "backToKnowledge": "العودة إلى المعرفة",
+      "deleteAria": "حذف {name}",
+      "confirmDeleteAria": "تأكيد حذف {name} — دائم",
+      "delete": "حذف",
+      "confirmDelete": "تأكيد الحذف",
+      "confirmDeleteStatus": "اضغط تأكيد الحذف مرة أخرى لإزالة هذا المستند نهائيًا.",
+      "fileNameLabel": "اسم الملف",
+      "fileNameHint": "‎.md أو ‎.mdx أو ‎.txt — يكون افتراضيًا ‎.md إذا أغفلت الامتداد.",
+      "tabSource": "المصدر",
+      "tabEdit": "تعديل",
+      "tabPreview": "معاينة",
+      "textareaSourceAria": "مصدر المستند",
+      "textareaContentAria": "محتوى المستند (markdown)",
+      "textareaPlaceholder": "# العنوان\n\nاكتب بصيغة markdown — حقائق، قصص، مشاريع، آراء…",
+      "nothingToPreview": "لا شيء لمعاينته بعد.",
+      "reindexAfterSaving": "أعد الفهرسة بعد الحفظ",
+      "reindexNeedsKey": "أضف مفتاح Gemini لإعادة الفهرسة",
+      "createNote": "إنشاء ملاحظة",
+      "save": "حفظ",
+      "binary": {
+        "imageTitle": "هذه صورة",
+        "binaryTitle": "هذا مستند ثنائي",
+        "imageBody": "تُفهرس الصور عبر Gemini File Search (متعدد الوسائط) لكن لا يمكن معاينتها أو تعديلها هنا.",
+        "binaryBody": "يُفهرس هذا الملف عبر Gemini File Search لكن لا يمكن معاينته أو تعديله كنص هنا.",
+        "replaceHint": "احذف وأعد الرفع لاستبداله."
+      },
+      "toast": {
+        "nameRequired": "أعطِ الملاحظة اسمًا (مثل notes.md).",
+        "saveFailed": "تعذّر الحفظ.",
+        "reindexFailed": "حُفظ، لكن فشلت إعادة الفهرسة — حاول مرة أخرى من الإعدادات.",
+        "created": "أُنشئ {name}",
+        "saved": "حُفظ {name}",
+        "reindexedDescription": "أُعيدت فهرسته في ذاكرة توأمك.",
+        "reindexHintDescription": "أعد الفهرسة في الإعدادات لتحديث ذاكرة توأمك.",
+        "saveNetworkError": "خطأ في الشبكة — تعذّر الحفظ.",
+        "deleteFailed": "تعذّر الحذف.",
+        "removed": "أُزيل {name}",
+        "deleteNetworkError": "خطأ في الشبكة — تعذّر الحذف."
+      }
+    },
+    "reindex": {
+      "indexing": "جارٍ الفهرسة…",
+      "reindex": "إعادة الفهرسة",
+      "indexNow": "افهرس الآن",
+      "rebuildHint": "يعيد بناء الفهرس من متنك الحالي.",
+      "firstTimeHint": "يبني الفهرس لأول مرة.",
+      "toast": {
+        "indexFailed": "تعذّرت الفهرسة.",
+        "reindexed": "أُعيدت فهرسة متنك",
+        "freshIndex": "بُني فهرس جديد",
+        "itemCount": "{count, plural, zero {لا عناصر.} one {عنصر واحد.} two {عنصران.} few {# عناصر.} many {# عنصرًا.} other {# عنصر.}}",
+        "networkError": "خطأ في الشبكة — تعذّرت الفهرسة."
+      }
+    },
+    "graph": {
+      "canvasAria": "رسم المعرفة البياني: {nodeCount} عقدة متصلة عبر {docCount, plural, zero {لا مستندات} one {مستند واحد} two {مستندين} few {# مستندات} many {# مستندًا} other {# مستند}}، ومشاريع، ومواضيع، ووسوم. استخدم مفاتيح الأسهم للتحريك، وزائد وناقص للتكبير.",
+      "zoomIn": "تكبير",
+      "zoomOut": "تصغير",
+      "resetView": "إعادة ضبط العرض",
+      "closeDetails": "إغلاق التفاصيل",
+      "detailsAria": "تفاصيل {kind}: {label}",
+      "openDocument": "فتح المستند",
+      "open": "فتح",
+      "linkedTo": "مرتبط بـ {list}.",
+      "standalone": "غير مرتبط بعد بمواضيع أو مشاريع أخرى — مصدر قائم بذاته.",
+      "kind": {
+        "self": {
+          "label": "أنت",
+          "blurb": "مركز توأمك — كل شيء يعود هنا."
+        },
+        "document": {
+          "label": "مستند",
+          "blurb": "ملف مصدر يسترجع منه توأمك."
+        },
+        "topic": {
+          "label": "موضوع",
+          "blurb": "عنوان قسم مشترك عبر مستنداتك."
+        },
+        "project": {
+          "label": "مشروع",
+          "blurb": "شيء بنيته."
+        },
+        "tag": {
+          "label": "وسم",
+          "blurb": "ثيمة مشتركة عبر المشاريع."
+        }
+      },
+      "legend": {
+        "self": "أنت",
+        "documents": "المستندات",
+        "topics": "المواضيع",
+        "projects": "المشاريع",
+        "tags": "الوسوم"
+      },
+      "countLabel": {
+        "document": "{count, plural, zero {لا مستندات} one {مستند واحد} two {مستندان} few {# مستندات} many {# مستندًا} other {# مستند}}",
+        "topic": "{count, plural, zero {لا مواضيع} one {موضوع واحد} two {موضوعان} few {# مواضيع} many {# موضوعًا} other {# موضوع}}",
+        "project": "{count, plural, zero {لا مشاريع} one {مشروع واحد} two {مشروعان} few {# مشاريع} many {# مشروعًا} other {# مشروع}}",
+        "tag": "{count, plural, zero {لا وسوم} one {وسم واحد} two {وسمان} few {# وسوم} many {# وسمًا} other {# وسم}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, zero {مستندات} one {مستند} two {مستندان} few {مستندات} many {مستندات} other {مستندات}}",
+        "topic": "{count, plural, zero {مواضيع} one {موضوع} two {موضوعان} few {مواضيع} many {مواضيع} other {مواضيع}}",
+        "project": "{count, plural, zero {مشاريع} one {مشروع} two {مشروعان} few {مشاريع} many {مشاريع} other {مشاريع}}",
+        "tag": "{count, plural, zero {وسوم} one {وسم} two {وسمان} few {وسوم} many {وسوم} other {وسوم}}"
+      }
+    },
+    "map": {
+      "closeMap": "إغلاق الخريطة",
+      "close": "إغلاق",
+      "emptyTitle": "تنمو خريطتك كلما أضفت ذكريات",
+      "emptyBody": "أضف مستندًا أو قابل توأمك، وستُرسم هنا الروابط التي نتعرّفها عنك."
+    },
+    "projectIcon": {
+      "uploadAria": "رفع أيقونة مشروع",
+      "remove": "إزالة",
+      "hint": "PNG/SVG مربعة. تعود إلى الأحرف الأولى.",
+      "toast": {
+        "notImage": "يرجى اختيار ملف صورة.",
+        "tooLarge": "تلك الصورة كبيرة جدًا (الحد الأقصى 8 م.ب).",
+        "readFailed": "تعذّر قراءة تلك الصورة — جرّب أخرى."
+      }
+    },
+    "interviewAbout": "مقابلة عن {name}",
+    "interviewAboutThis": "مقابلة عن هذا"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "درجة الوصولية {score} من 100",
+    "a11yBadgeTitle": "درجة WCAG AA‏ {score}/100 (الأسوأ بين الفاتح/الداكن)",
+    "add": "إضافة",
+    "appIconsNote": "تستخدم أيقونات التطبيق شعارك تلقائيًا.",
+    "applyAndSave": "تطبيق وحفظ",
+    "attachScreenshot": "أرفق لقطة شاشة",
+    "autoFixToAA": "إصلاح تلقائي إلى AA",
+    "borderRadius": "نصف قطر الحدود",
+    "brandBasics": "أساسيات العلامة",
+    "brandBasicsDescription": "شعارك وشارة اعتماد التذييل. الاسم والشعار يعيشان في الهوية.",
+    "brandLoading": "جارٍ تحميل العلامة…",
+    "brandSaved": "تم الحفظ ✓",
+    "colorsEditingPrefix": "تحرير لوحة الوضع",
+    "colorsEditingSuffix": "‏. بدّل الأوضاع من الشريط العلوي لتحرير الجانب الآخر.",
+    "copied": "تم النسخ",
+    "copyCss": "نسخ CSS",
+    "describeTheVibe": "صف الأجواء",
+    "failingPairs": "أزواج فاشلة · {count}",
+    "fontCustomCurrent": "الحالي",
+    "fontCustomOption": "مخصّص — {family}",
+    "fontFallbackNote": "تعود الحزم إلى عائلة من النظام، فتُعرض المعاينة دائمًا حتى لو لم يكن خط الويب مثبتًا محليًا.",
+    "fontFamily": "عائلة الخط",
+    "fontMono": "أحادي المسافة",
+    "fontMonoPlaceholder": "اختر خطًا أحادي المسافة…",
+    "fontPickPlaceholder": "اختر خطًا…",
+    "fontSans": "بلا زخرفة",
+    "fontSansPlaceholder": "اختر خطًا بلا زخرفة…",
+    "fontSerif": "مزخرف",
+    "fontSerifPlaceholder": "اختر خطًا مزخرفًا…",
+    "footNote": "WCAG 2.1 · النص 4.5:1 (AA) / 7:1 (AAA)، عناصر الواجهة 3:1 (1.4.11). الحدود الزخرفية إرشادية — لا تُحتسب ضد الدرجة. تُركَّب القيم الشفافة فوق خلفيتها.",
+    "generate": "توليد",
+    "generateSubtitle": "صف أجواء، أو أسقِط لقطة شاشة، أو الصق رابطًا.",
+    "generateTitle": "توليد سمة",
+    "groupDecorative": "زخرفي",
+    "groupText": "نص",
+    "groupUiElements": "عناصر الواجهة",
+    "keyGateAddOneIn": "أضف واحدًا في",
+    "keyGatePrefix": "يحتاج التوليد بالذكاء الاصطناعي إلى",
+    "keyGateSettingsLink": "الإعدادات ← المفاتيح",
+    "keyGateSuffix": "— أو استخدم «فاجئني»، اختر إعدادًا مسبقًا، أو حرّر الرموز مباشرة.",
+    "letterSpacing": "تباعد الأحرف",
+    "letterSpacingNotePrefix": "التتبّع الافتراضي لسطح المعاينة. تجاوزه لكل مكوّن باستخدام أدوات",
+    "letterSpacingNoteSuffix": ".",
+    "levelLarge": "كبير",
+    "levelSubtle": "خفيف",
+    "logoStyle": "نمط الشعار",
+    "logoStyleMonogram": "حرف مركّب (أحرفي الأولى)",
+    "logoStylePhoto": "إعادة استخدام صورتي الشخصية",
+    "logoStyleUpload": "رفع شعار",
+    "logoStyleWordmark": "اسم الموقع (نص)",
+    "logoUpload": {
+      "errorNotImage": "يرجى اختيار ملف صورة.",
+      "errorTooLarge": "تلك الصورة كبيرة جدًا (الحد الأقصى 8 م.ب).",
+      "errorReadFailed": "تعذّر قراءة تلك الصورة — جرّب أخرى.",
+      "uploadAriaLabel": "رفع شعار",
+      "description": "تعمل صيغة PNG أو SVG بخلفية شفافة بأفضل شكل. عند تعيينه، يحل محل اسم موقعك في الرأس.",
+      "remove": "إزالة الشعار"
+    },
+    "modeDark": "داكن",
+    "modeDarkLabel": "داكن",
+    "modeLight": "فاتح",
+    "modeLightLabel": "فاتح",
+    "modeSwitch": {
+      "switchToDark": "التبديل إلى الوضع الداكن",
+      "switchToLight": "التبديل إلى الوضع الفاتح",
+      "colorMode": "وضع الألوان",
+      "lightMode": "الوضع الفاتح",
+      "darkMode": "الوضع الداكن"
+    },
+    "openColorPicker": "فتح منتقي الألوان لـ {token}",
+    "outOf100": "/100",
+    "pasteUrl": "الصق رابطًا",
+    "photoHint": "يستخدم صورتك الشخصية من الهوية.",
+    "photoHintNoAvatar": "يستخدم صورتك الشخصية من الهوية — أضف واحدة في الهوية أولًا.",
+    "poweredByLabel": "إظهار شارة \"مدعوم بواسطة\"",
+    "presetCurrentTheme": "السمة الحالية",
+    "presetCustom": "مخصّص",
+    "presetCustomAaFixed": "مخصّص (مُصلَح إلى AA)",
+    "presetFromScreenshot": "من لقطة شاشة",
+    "presetFromUrl": "من {host}",
+    "presetFromVibe": "أجواء: {vibe}",
+    "presets": "إعدادات مسبقة",
+    "previewCards": "بطاقات",
+    "previewDashboard": "لوحة تحكم",
+    "previewPalette": "لوحة الألوان",
+    "previewSite": "الموقع",
+    "previewTypography": "الطباعة",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "بلا",
+    "radiusNote": "مصدر واحد — تُشتق sm/md/lg/xl عند التصدير.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "عشوَئة السمة",
+    "randomizeTitle": "عشوَئة",
+    "removeImage": "إزالة الصورة",
+    "removeUrl": "إزالة الرابط",
+    "requirementAdvisory": "إرشادي",
+    "save": "حفظ",
+    "saveBrand": "حفظ العلامة",
+    "saving": "جارٍ الحفظ…",
+    "shadow": "ظل",
+    "shadowBold": "ارتفاع أقوى، ~ضعف العتامة الافتراضية.",
+    "shadowBrutal": "إزاحات حادة، بلا تمويه — للأسلوب البروتالي / النيوبروتالي.",
+    "shadowDefault": "افتراضيات shadcn — ارتفاع لطيف.",
+    "shadowNone": "مسطّح — لا ظلال في أي مكان.",
+    "shadowSoft": "عمق محيط خفيف، تباين منخفض.",
+    "subtitleAllPairsAA": "كل الأزواج تحقق AA.",
+    "subtitleFailingAA": "{count, plural, zero {لا أزواج} one {زوج واحد} two {زوجان} few {# أزواج} many {# زوجًا} other {# زوج}} يفشل في AA.",
+    "subtitleNoHardFailures": "لا إخفاقات صارمة.",
+    "surpriseMe": "فاجئني",
+    "tabA11y": "الوصولية",
+    "tabBrand": "العلامة",
+    "tabColors": "الألوان",
+    "tabControls": "عناصر التحكم",
+    "tabGenerate": "توليد",
+    "tabOther": "أخرى",
+    "tabPreview": "معاينة",
+    "tabType": "الطباعة",
+    "themeSuggestionsAriaLabel": "اقتراحات السمة",
+    "themeToggle": {
+      "toggleDarkMode": "تبديل الوضع الداكن"
+    },
+    "toastAlreadyAA": "بالفعل AA — لا شيء لإصلاحه.",
+    "toastAutoFixedToAA": "أُصلح تلقائيًا إلى AA.",
+    "toastChooseImage": "يرجى اختيار ملف صورة.",
+    "toastClipboardBlocked": "الحافظة محظورة — تعذّر النسخ.",
+    "toastCopied": "نُسخ globals.css إلى الحافظة",
+    "toastFixedToAA": "أُصلح {count, plural, zero {لا أزواج} one {زوج واحد} two {زوجان} few {# أزواج} many {# زوجًا} other {# زوج}} إلى AA",
+    "toastFixedToAADescription": "تم الحفاظ على الصبغة والإشباع.",
+    "toastGenerateFailed": "تعذّر توليد سمة — حاول مرة أخرى.",
+    "toastGenerateNetworkError": "خطأ في الشبكة — تعذّر التوليد.",
+    "toastImageReadFailed": "تعذّر قراءة تلك الصورة — جرّب أخرى.",
+    "toastImageTooLarge": "تلك الصورة كبيرة جدًا (الحد الأقصى 8 م.ب).",
+    "toastRandomized": "مُعشوَأة · {label}",
+    "toastSaveFailed": "تعذّر حفظ السمة.",
+    "toastSaveNetworkError": "خطأ في الشبكة — تعذّر الحفظ.",
+    "toastSaved": "حُفظ في app/theme.css — أعد التحميل لرؤيته عبر الموقع",
+    "toastSurprise": "مفاجأة · {label}",
+    "toastThemeGenerated": "تم توليد السمة",
+    "tokenOnToken": "{fg} على {bg}",
+    "trackingNormal": "عادي",
+    "trackingTight": "ضيّق",
+    "trackingTighter": "أضيق",
+    "trackingWide": "واسع",
+    "trackingWider": "أوسع",
+    "trackingWidest": "الأوسع",
+    "typeYourOwnVibePrefix": "أو اكتب أجواءك الخاصة أدناه. · اضغط",
+    "typeYourOwnVibeSuffix": "للخلط",
+    "urlPlaceholder": "الصق رابطًا — مثل linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "إعداد التشغيل الأول"
+    },
+    "nav": {
+      "back": "رجوع",
+      "next": "التالي",
+      "saving": "جارٍ الحفظ…",
+      "saved": "تم الحفظ",
+      "finishAndSave": "إنهاء وحفظ"
+    },
+    "preview": {
+      "show": "معاينة موقعك",
+      "hide": "إخفاء المعاينة",
+      "liveLabel": "معاينة مباشرة",
+      "defaultName": "اسمك",
+      "defaultRole": "دورك",
+      "defaultHeroSubtitle": "اسألني عن عملي، أو ذوقي، أو ما أبنيه.",
+      "defaultCtaLabel": "تواصل معي",
+      "defaultComposerPlaceholder": "اسألني عن أي شيء…",
+      "portfolio": "الملف",
+      "newChat": "دردشة جديدة",
+      "searchChats": "ابحث في الدردشات",
+      "projects": "المشاريع",
+      "recent": "الأخيرة",
+      "recentChatExample": "ماذا بنيت مؤخرًا؟",
+      "heroGreeting": "مرحبًا، أنا {firstName}."
+    },
+    "previewMode": {
+      "light": "فاتح",
+      "system": "النظام",
+      "dark": "داكن",
+      "ariaLabel": "معاينة في وضع {mode}"
+    },
+    "interview": {
+      "defaultName": "توأمك"
+    },
+    "save": {
+      "configFailed": "فشل حفظ الإعدادات ({status})",
+      "themeFailed": "فشل حفظ السمة ({status})",
+      "genericError": "حدث خطأ ما أثناء الحفظ.",
+      "defaultHeroSubtitle": "اسألني عن عملي، أو ذوقي، أو ما أبنيه.",
+      "defaultComposerPlaceholder": "ماذا تودّ أن تعرف؟"
+    },
+    "steps": {
+      "identity": {
+        "label": "الهوية",
+        "title": "من هو توأمك؟",
+        "blurb": "فقط اسمك ودورك — يُكمل توأمك البقية."
+      },
+      "brand": {
+        "label": "العلامة",
+        "title": "اجعله خاصًا بك",
+        "blurb": "اختر مظهرًا — يُعاين عبر الصفحة كلها. الروابط اختيارية."
+      },
+      "models": {
+        "label": "النماذج",
+        "title": "اختر العقل",
+        "blurb": "اختر النموذج الذي يردّ به توأمك."
+      },
+      "usage": {
+        "label": "الاستخدام",
+        "title": "اضبط ضوابطك",
+        "blurb": "حدود يومية لتبقى ميزانية ذكائك الاصطناعي تحت سيطرتك."
+      },
+      "corpus": {
+        "label": "الذاكرة",
+        "title": "أعطه قصتك",
+        "blurb": "دع توأمك يقابلك — أو الصق / ارفع بضعة أشياء. يمكنك تخطّي هذا."
+      },
+      "review": {
+        "label": "مراجعة",
+        "title": "مراجعة وإطلاق",
+        "blurb": "أكّد كل شيء، ثم احفظ وانطلق مباشرًا."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "اسمك",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "الدور أو الحرفة",
+        "placeholder": "ذكاء اصطناعي تطبيقي، قائد تجربة مستخدم"
+      },
+      "derivedHint": "هذا كل ما نحتاجه — تُملأ تحية توأمك وعنوانه الرئيسي ونص القسم الرئيسي من هذا. عدّل أي شيء أدناه الآن، أو حسّنه لاحقًا في الإدارة، أو في Theme Studio، أو بأن تدع توأمك <interview>يقابلك</interview>.",
+      "voiceSection": {
+        "title": "اضبط الصوت والتفاصيل بدقة",
+        "description": "التحية، العنوان الرئيسي، السيرة، والضوابط — كلها اختيارية."
+      },
+      "shortBio": {
+        "label": "سيرة قصيرة",
+        "placeholder": "جملة أو جملتان عن من أنت وما تبنيه.",
+        "hint": "ملخّص تأسيسي. قصتك الكاملة تعيش في المتن الذي تزامنه لاحقًا."
+      },
+      "headline": {
+        "label": "العنوان الرئيسي للرأس",
+        "placeholder": "ذكاء اصطناعي تطبيقي، قائد تجربة مستخدم في Acme"
+      },
+      "subheadline": {
+        "label": "السطر الفرعي للرأس",
+        "placeholder": "شعار قصير (اختياري)"
+      },
+      "greeting": {
+        "label": "تحية الدردشة",
+        "placeholder": "مرحبًا — أنا نسخة بالذكاء الاصطناعي من {name}. اسألني عن عملي، أو مشاريعي، أو خلفيتي.",
+        "hint": "أول رسالة يراها الزائر عند فتح الدردشة."
+      },
+      "positioning": {
+        "label": "الصوت والتموضع",
+        "placeholder": "أجِب بصيغة المتكلم، بدفء وإيجاز. ابقَ مستندًا إلى السياق المسترجَع — لا تختلق الحقائق أبدًا.",
+        "hint": "قواعد نصية حرة تُحقن في موجِّه النظام — النبرة، والتأطير، وكيفية التعامل مع المجهول."
+      },
+      "guardrails": {
+        "label": "الضوابط",
+        "placeholder": "اذكر فقط الحقائق المدعومة بالسياق المسترجَع.\nلا تختلق أبدًا أرباب عمل أو تواريخ أو مقاييس.\nإن لم تكن متأكدًا، فقل ذلك واعرض التواصل.",
+        "hint": "قاعدة صارمة واحدة في كل سطر. تُفرَض بصرامة في موجِّه النظام."
+      },
+      "linksSection": {
+        "title": "أين تجدني",
+        "description": "روابط تظهر على موقعك — وسياق مفيد لتوأمك. كلها اختيارية."
+      },
+      "email": {
+        "label": "البريد الإلكتروني"
+      },
+      "derived": {
+        "whoNamed": "توأم {first} بالذكاء الاصطناعي",
+        "whoUnnamed": "توأم بالذكاء الاصطناعي",
+        "greeting": "مرحبًا — أنا {who}. اسألني عن عملي، أو كيف أفكّر، أو ما أبنيه.",
+        "shortBio": "{role}. اسألني عن عملي، وكيف أفكّر، وما أبنيه.",
+        "positioningWithRole": "أجِب بصيغة المتكلم، بدفء وإيجاز، كـ {role} متبصّر وذي خبرة. ابقَ مستندًا إلى السياق المسترجَع — لا تختلق حقائق أو ألقابًا أو تواريخ أو أرقامًا. ابدأ بالنتيجة، ثم الكيفية. إن لم تعرف، فقل ذلك واعرض التواصل.",
+        "positioning": "أجِب بصيغة المتكلم، بدفء وإيجاز. ابقَ مستندًا إلى السياق المسترجَع — لا تختلق حقائق أو ألقابًا أو تواريخ أو أرقامًا. ابدأ بالنتيجة، ثم الكيفية. إن لم تعرف، فقل ذلك واعرض التواصل."
+      }
+    },
+    "brand": {
+      "themeLabel": "السمة",
+      "themeDescription": "ارمِ النرد أو اختر لوحة بداية — تُحدَّث الصفحة كاملةً (الألوان، الزوايا، الظلال، الخطوط) فورًا. اتركها دون مساس للاحتفاظ بالسمة الحالية.",
+      "ctaSection": {
+        "title": "نداء إلى الفعل والتذييل",
+        "description": "زر رأسك واعتماد «مدعوم بواسطة» — كلها اختيارية."
+      },
+      "ctaLabel": {
+        "label": "نص زر الرأس",
+        "placeholder": "تواصل معي"
+      },
+      "ctaHref": {
+        "label": "رابط زر الرأس"
+      },
+      "poweredBy": {
+        "label": "إظهار «مدعوم بواسطة Twinfolio»",
+        "description": "اعتماد صغير في التذييل. أوقفه للحصول على موقع بعلامة بيضاء بالكامل."
+      }
+    },
+    "models": {
+      "defaultLabel": "النموذج الافتراضي",
+      "loadingCatalog": "جارٍ تحميل الكتالوج…",
+      "catalogFailed": "تعذّر تحميل الكتالوج المباشر — أدخل معرّف نموذج OpenRouter مباشرة.",
+      "pickerPlaceholder": "اختر النموذج الافتراضي…",
+      "freeNote": "<strong>النماذج المجانية تعمل بشكل رائع هنا.</strong> تعمل نماذج OpenRouter بسعر $0 عبر واجهة الدردشة نفسها (مع حدود معدّل — نحو 20/دقيقة و50/يوم، و~1,000/يوم بمجرد إضافتك رصيدًا بقيمة $10). تعمل ذاكرة توأمك على Gemini File Search في كلتا الحالتين، لذا لا تأثير للنموذج المجاني على الاسترجاع."
+    },
+    "usage": {
+      "intro": "يعمل توأمك على <your>ميزانيتك</your> للذكاء الاصطناعي. هذه الحدود تمنع زائرًا واحدًا — أو يومًا مزدحمًا — من استنزافها.",
+      "enforce": {
+        "label": "فرض حدود الاستخدام",
+        "description": "عند الإيقاف، تُتجاهل الحدود أدناه وتكون الدردشة بلا قياس."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "لكل زائر / يوم",
+          "hint": "الأدوار التي يحصل عليها زائر واحد يوميًا."
+        },
+        "siteTurns": {
+          "label": "أدوار الموقع / يوم",
+          "hint": "إجمالي الأدوار عبر كل الزوّار."
+        },
+        "siteTokens": {
+          "label": "رموز الموقع / يوم",
+          "hint": "إجمالي ميزانية الرموز في اليوم."
+        }
+      },
+      "cost": {
+        "title": "التكلفة المقدّرة عند هذه الحدود",
+        "freeModel": "نموذج مجاني",
+        "perDay": "/يوم",
+        "perVisitorCaption": "لكل زائر، عند حدّه",
+        "siteWideCaption": "السقف على مستوى الموقع",
+        "footnote": "تقدير تقريبي باستخدام <model></model> عند ~{tokens} رمز/دور — تختلف التكلفة الفعلية بطول الرسالة."
+      },
+      "limitMessage": {
+        "label": "رسالة بلوغ الحد",
+        "placeholder": "يعمل هذا العرض التجريبي على ميزانية الذكاء الاصطناعي الخاصة بالمالك، وقد نفدت لليوم. يرجى العودة غدًا.",
+        "hint": "تُعرض للزائر عند بلوغ أي حد."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "وصّل مفاتيحك",
+        "description": "لازمة للمقابلة والدردشة والذاكرة — تُحفظ في بيئتك، ولا تُعرض مجددًا أبدًا.",
+        "intro": "<talks>يتحدث</talks> توأمك عبر OpenRouter و<remembers>يتذكّر</remembers> عبر Gemini File Search — مخزن مُدار بلا قاعدة بيانات.",
+        "openrouterLabel": "مفتاح OpenRouter API",
+        "geminiLabel": "مفتاح Gemini API"
+      },
+      "interview": {
+        "title": "دع توأمك يقابلك",
+        "recommended": "موصى به",
+        "descriptionVoice": "محادثة صوتية في الوقت الفعلي (أو اكتب بدلًا من ذلك) — يسأل عن عملك ويحوّل إجاباتك إلى مدخلات متن ثرية، هنا في دقائق معدودة.",
+        "descriptionText": "يسأل عن عملك ويحوّل إجاباتك إلى مدخلات متن ثرية — أكثر سياق يمكنك منحه، في دقائق معدودة.",
+        "startButton": "ابدأ المقابلة",
+        "needKey": "أضف مفتاح OpenRouter (نص) أو مفتاح Gemini (صوت) أعلاه لتمكينه.",
+        "textReady": "المقابلة النصية جاهزة. أضف مفتاح Gemini أعلاه للصوت في الوقت الفعلي."
+      },
+      "manual": {
+        "title": "أو أضفه بنفسك",
+        "description": "بضعة أسطر، أو سيرة ذاتية / تصدير من LinkedIn.",
+        "storyLabel": "قصتك",
+        "storyPlaceholder": "سطر أو سطران — من أنت، وماذا تفعل، وبضعة مشاريع تفخر بها.",
+        "storeReady": "مفهرس — المخزن جاهز",
+        "indexing": "جارٍ الفهرسة…",
+        "indexButton": "افهرس ما أضفته",
+        "indexHint": "يفهرس قصتك الملصقة + أي ملفات مرفوعة.",
+        "indexNeedKey": "أضف مفتاح Gemini أعلاه للفهرسة."
+      },
+      "toast": {
+        "indexFailed": "تعذّرت فهرسة قصتك.",
+        "indexed": "مفهرس — يمكن لتوأمك الاعتماد عليه الآن",
+        "indexedCount": "{count, plural, zero {لا عناصر} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}} في المخزن.",
+        "indexNetworkError": "خطأ في الشبكة — تعذّرت الفهرسة."
+      },
+      "upload": {
+        "addFailed": "تعذّر إضافة تلك الملفات.",
+        "added": "أُضيف {count, plural, zero {لا ملفات} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}} إلى متنك.",
+        "networkError": "خطأ في الشبكة — تعذّر الرفع.",
+        "uploading": "جارٍ الرفع…",
+        "dropzone": "أسقِط سيرة ذاتية أو مستندًا — أو انقر للتصفّح",
+        "inCorpus": "{count} في المتن"
+      }
+    },
+    "review": {
+      "customTheme": "سمة مخصّصة",
+      "unchangedTheme": "دون تغيير (السمة الحالية)",
+      "sections": {
+        "identity": "الهوية",
+        "look": "المظهر",
+        "models": "النماذج",
+        "memoryAndKeys": "الذاكرة والمفاتيح"
+      },
+      "rows": {
+        "name": "الاسم",
+        "role": "الدور",
+        "theme": "السمة",
+        "poweredBy": "اعتماد «مدعوم بواسطة»",
+        "default": "افتراضي",
+        "openrouterKey": "مفتاح OpenRouter",
+        "geminiKey": "مفتاح Gemini",
+        "fileSearchStore": "مخزن File Search",
+        "contentSource": "مصدر المحتوى",
+        "indexableFiles": "الملفات القابلة للفهرسة"
+      },
+      "values": {
+        "shown": "مُظهَر",
+        "hidden": "مخفي",
+        "notProvisioned": "غير مُجهَّز",
+        "localFiles": "ملفات محلية",
+        "fileCount": "{count, plural, zero {لا ملفات} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}"
+      },
+      "status": {
+        "ready": "جاهز",
+        "missing": "مفقود"
+      },
+      "reassurance": {
+        "withTheme": "يكتب الحفظ إعداداتك ويطبّق السمة المختارة، ثم ينقلك إلى موقعك المباشر. لا شيء يُنشَر حتى تحفظ، ويمكنك إعادة تشغيل هذا الإعداد أو تعديل أي شيء لاحقًا من منطقة الإدارة.",
+        "noTheme": "يكتب الحفظ إعداداتك وينقلك إلى موقعك المباشر. لا شيء يُنشَر حتى تحفظ، ويمكنك إعادة تشغيل هذا الإعداد أو تعديل أي شيء لاحقًا من منطقة الإدارة."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "يرجى اختيار ملف صورة.",
+      "errorTooLarge": "تلك الصورة كبيرة جدًا (الحد الأقصى 8 م.ب).",
+      "errorReadFailed": "تعذّر قراءة تلك الصورة — جرّب أخرى.",
+      "uploadAriaLabel": "رفع صورة رمزية",
+      "label": "الصورة الرمزية",
+      "hint": "اسحب وأفلِت أو انقر للرفع. سنستخدم أحرفك الأولى حتى ذلك الحين.",
+      "remove": "إزالة"
+    },
+    "stepSwitcher": {
+      "stepCount": "الخطوة {current} من {total}",
+      "title": "انتقل إلى خطوة",
+      "description": "تنقّل بين خطوات الإعداد."
+    },
+    "themePicker": {
+      "surpriseToast": "مفاجأة — {label}",
+      "surpriseMe": "فاجئني",
+      "fullControl": "تريد تحكمًا كاملًا في الألوان والخطوط والاستدارة والظلال؟ <studioLink>افتح Theme Studio</studioLink> بعد الإعداد."
+    },
+    "keyField": {
+      "connected": "متصل",
+      "disconnect": "فصل",
+      "removing": "جارٍ الإزالة…",
+      "replace": "استبدال",
+      "replacePlaceholder": "الصق المفتاح البديل",
+      "showKey": "إظهار المفتاح",
+      "hideKey": "إخفاء المفتاح",
+      "cancel": "إلغاء",
+      "test": "اختبار",
+      "testing": "جارٍ الاختبار",
+      "save": "حفظ",
+      "saving": "جارٍ الحفظ",
+      "valid": "صالح",
+      "keySaved": "تم حفظ مفتاح.",
+      "saved": "تم حفظ {label}.",
+      "removed": "تمت إزالة {label}.",
+      "validationFailed": "فشل التحقق.",
+      "validatorUnreachable": "تعذّر الوصول إلى أداة التحقق. حاول مرة أخرى.",
+      "saveFailed": "فشل الحفظ.",
+      "removeFailed": "تعذّرت إزالة المفتاح.",
+      "serverUnreachable": "تعذّر الوصول إلى الخادم. حاول مرة أخرى."
+    }
+  },
+  "interview": {
+    "title": "المقابلة",
+    "endAndReview": "إنهاء ومراجعة",
+    "backToSetup": "العودة إلى الإعداد",
+    "closeInterview": "إغلاق المقابلة",
+    "back": "رجوع",
+    "projectLabel": "مشروع · {name}",
+    "voiceOffReason": "الصوت متوقف في الإعدادات.",
+    "voiceNoGeminiReason": "أضف مفتاح Gemini لتمكين الصوت.",
+    "chooser": {
+      "title": "احكِ قصتك لتوأمك",
+      "titleProject": "أخبر توأمك عن {name}",
+      "description": "يُجيب توأمك بصفتك، لذا يفيده أن يعرف قصتك. تنقّل عبر بضعة أسئلة وتصبح إجاباتك ملاحظات يمكنه استذكارها عندما يدردش الزوّار. تحدّث عنها بصوت عالٍ، أو اكتب بوتيرتك الخاصة.",
+      "descriptionProject": "بضعة أسئلة سريعة عن {name} — المشكلة، وكيف بنيته، وكيف سار. تصبح إجاباتك ملاحظات يمكن لتوأمك الاعتماد عليها عندما يسأل الزوّار عنه. تحدّث عنها، أو اكتب — أيهما أسهل.",
+      "voiceTitle": "صوت",
+      "voiceBadge": "الأكثر طبيعية",
+      "voiceDescription": "محادثة منطوقة في الوقت الفعلي مع Gemini Live. فقط تحدّث — هو يسأل ويستمع.",
+      "textTitle": "نص",
+      "textDescription": "اكتب إجاباتك بوتيرتك الخاصة. يعمل في أي مكان — لا حاجة لميكروفون.",
+      "textNoOpenRouterReason": "وصّل OpenRouter لمقابلة حقيقية"
+    },
+    "voice": {
+      "splashTitle": "تحدّث عنها مع {name}",
+      "splashDescription": "أجِب بصوت عالٍ وتصبح كلماتك ذاكرة توأمك — فقط ميكروفونك، ويُحفظ النص فقط.",
+      "start": "ابدأ المقابلة الصوتية",
+      "preferToType": "تفضّل الكتابة بدلًا من ذلك؟",
+      "errorTitle": "توقّفت الجلسة الصوتية",
+      "errorFallback": "قاطع شيء ما المكالمة.",
+      "tryAgain": "حاول مرة أخرى",
+      "reviewCaptured": "راجع ما التقطناه",
+      "statusConnecting": "جارٍ الاتصال…",
+      "statusPaused": "متوقف مؤقتًا — استأنف عندما تكون جاهزًا",
+      "statusMuted": "مكتوم — انقر الميكروفون للاستئناف",
+      "statusListening": "يستمع — فقط تحدّث إلى {name}",
+      "statusEnded": "انتهت المكالمة",
+      "costSoFar": "~{amount} حتى الآن",
+      "transcriptLabel": "نص المقابلة",
+      "mute": "كتم الميكروفون",
+      "unmute": "إلغاء كتم الميكروفون",
+      "pause": "إيقاف المقابلة مؤقتًا",
+      "resume": "استئناف المقابلة"
+    },
+    "text": {
+      "placeholder": "اكتب إجابتك…"
+    },
+    "review": {
+      "heading": "اكتملت المقابلة",
+      "captured": "تم التقاط {count} سطر عبر المحادثة.",
+      "nothingCaptured": "لم تُلتقط أي إجابات هذه المرة."
+    },
+    "cost": {
+      "heading": "ما كلّفه هذا",
+      "conversationTitle": "المحادثة (Gemini Live)",
+      "noUsage": "لم يُبلَّغ عن أي استخدام لهذه الجلسة.",
+      "tokens": "{count, number} رمز",
+      "textNote": "تعمل المقابلة النصية على نموذج دردشة OpenRouter الخاص بك وتُفوتر من OpenRouter بمعدل ذلك النموذج لكل رمز (عادةً جزء من سنت لمحادثة قصيرة).",
+      "savingTitle": "الحفظ في الذاكرة",
+      "noteActual": "التكلفة الفعلية، من ملاحظاتك المحفوظة.",
+      "noteNotIndexed": "مُحفظ، لم يُضف إلى الذاكرة بعد — بلا رسوم.",
+      "noteEstimated": "مُقدَّر من المحادثة — عادةً أقل بقليل بمجرد الحفظ.",
+      "addNotesLabel": "أضف ملاحظاتك إلى الذاكرة",
+      "tokensOneTime": "{count, number} رمز · لمرة واحدة",
+      "storageLabel": "التخزين + كل سؤال مستقبلي",
+      "disclaimer": "تقديرات فقط · آخر تحقّق من المعدّلات {date} · تُفوتر رموز الصوت أعلى من النص.",
+      "free": "مجاني"
+    },
+    "result": {
+      "indexedTitle": "أُضيف إلى ذاكرة توأمك",
+      "savedTitle": "تم الحفظ",
+      "indexedNote": "سيعتمد توأمك على هذا في المحادثات المستقبلية.",
+      "downloadDistilled": "نزّل الملاحظات المُلخّصة"
+    },
+    "download": {
+      "transcriptHeading": "نص المقابلة",
+      "youLabel": "أنت"
+    },
+    "save": {
+      "addThisTo": "أضف هذا إلى",
+      "projectPrefix": "مشروع ·",
+      "lockedToProject": "كانت هذه المقابلة عن {name}، لذا تُحفظ في ذلك المشروع.",
+      "optionProfile": "ملفي الشخصي — معلومات عامة عني",
+      "optionProject": "مشروع · {name}",
+      "optionNew": "+ مشروع جديد…",
+      "newNamePlaceholder": "اسم المشروع (مثل Twinfolio)",
+      "suggestedHint": "مقترح لك — غيّره إذا كان هذا عن شيء آخر.",
+      "findingHint": "نبحث عن أفضل مكان لهذا…"
+    },
+    "profile": {
+      "heading": "تحديث ملفك الشخصي؟",
+      "description": "تقترح هذه المقابلة تغييرات الهوية هذه. اتركها مفعّلة لتطبيقها عند الحفظ.",
+      "applyAria": "تطبيق تحديث {label}"
+    },
+    "actions": {
+      "startAnother": "ابدأ أخرى",
+      "downloadTranscript": "نزّل النص",
+      "done": "تم",
+      "saving": "جارٍ الحفظ…",
+      "saveToMemory": "احفظ في الذاكرة",
+      "discard": "تجاهل",
+      "close": "إغلاق"
+    },
+    "toast": {
+      "saveError": "تعذّر الحفظ في ذاكرة توأمك.",
+      "saved": "حُفظ في ذاكرة توأمك.",
+      "savedNoGemini": "حُفظ — أضف مفتاح Gemini ليتمكّن توأمك من استخدامه.",
+      "networkError": "خطأ في الشبكة — تعذّر الحفظ."
+    },
+    "noGeminiNote": "يحوّل الحفظ هذه المحادثة إلى ملاحظات لتوأمك. أضف مفتاح Gemini ليتمكّن من استذكارها في الدردشة أيضًا.",
+    "languageSelect": {
+      "label": "لغة المقابلة",
+      "placeholder": "الإنجليزية"
+    },
+    "disabled": {
+      "heading": "المقابلة متوقفة",
+      "description": "مكّنها في إعداداتك (<code>interview.enabled</code>) لتدع توأمك يقابلك.",
+      "backToSite": "العودة إلى الموقع"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "الاستخدام",
+      "intro": "تعمل هذه الدردشة على ميزانية الذكاء الاصطناعي الخاصة بالمالك. لإبقائها مجانية وسريعة للجميع، توجد حدود يومية لطيفة — إليك كيف تعمل وما استخدمته على هذا الجهاز."
+    },
+    "midnight": "منتصف الليل",
+    "usedOfCap": "{used} من {cap}",
+    "tabs": {
+      "personal": "شخصي",
+      "siteWide": "على مستوى الموقع"
+    },
+    "badge": {
+      "reached": "بُلغ الحد",
+      "approaching": "يقترب الحد"
+    },
+    "personal": {
+      "activityTitle": "نشاطك",
+      "activityScopeVisitor": "· هذا الزائر",
+      "activityScopeDevice": "· هذا الجهاز",
+      "activityInfoLive": "عددك الحقيقي على الخادم اليوم، كما يفرضه مسار الدردشة. يعود إلى الإحصاء المحلي لهذا المتصفح إذا كان العدد المباشر غير متاح.",
+      "activityInfoLocal": "محسوب من المحادثات المخزَّنة في هذا المتصفح. للأجهزة الأخرى ونوافذ التصفّح الخفي عددها الخاص.",
+      "messagesTodayLabel": "رسائل اليوم",
+      "resetsAtLocal": "يُعاد الضبط في {time}، بتوقيتك المحلي.",
+      "resetsAtMidnightLocal": "يُعاد الضبط عند منتصف الليل، بتوقيتك المحلي.",
+      "limitsOff": "الحدود متوقفة حاليًا لهذا الموقع.",
+      "notMetered": "<strong>لست خاضعًا للقياس.</strong> لا تُحتسب طلبات المالك وعناوين IP الموثوقة مقابل الميزانية — وفي التطوير المحلي يُعامَل الجميع كالمالك، فيبقى هذا عند الصفر. انشر مع ضبط <code>ADMIN_TOKEN</code> وسيُحتسب الزوّار الحقيقيون هنا.",
+      "conversations": "المحادثات",
+      "totalMessages": "إجمالي الرسائل",
+      "localStorageNote": "تُخزَّن المحادثات فقط في هذا المتصفح (localStorage) — لا شيء يُرسَل إلى خادم لتتبّعك، ومسح بيانات الموقع يعيد ضبط هذه الأرقام."
+    },
+    "callout": {
+      "reachedTitle": "بُلغ الحد على مستوى الموقع",
+      "consumedTitle": "استُهلك {pct}% من ميزانية اليوم على مستوى الموقع",
+      "body": "سقوف مكافحة إساءة الاستخدام مشتركة عبر كل زائر. عند تجاوز أي حد يومي، تنتقل الدردشة دون اتصال <everyone>للجميع</everyone> حتى تنزلق نافذة الـ 24 ساعة المتحركة بعده{resetSuffix} — لا تتجاوز حصتك الشخصية تلك على مستوى الموقع.",
+      "resetSuffix": " (يُعاد الضبط في {time})"
+    },
+    "site": {
+      "title": "على مستوى الموقع اليوم",
+      "titleInfo": "مشترك عبر كل زائر على نافذة 24 ساعة متحركة، مقابل ميزانية المالك اليومية. يُفرَض على الخادم في مسار الدردشة.",
+      "messagesLabel": "الرسائل",
+      "messagesTooltip": "إجمالي رسائل الدردشة على مستوى الموقع اليوم، مقابل الحد.",
+      "messagesPerDayLabel": "رسائل / يوم",
+      "messagesPerDayTooltip": "إجمالي رسائل الدردشة على مستوى الموقع، مقابل الحد.",
+      "tokensLabel": "الرموز",
+      "tokensTooltip": "سقف التكلفة الحقيقي — الرموز المنفقة عبر كل الزوّار اليوم، مقابل ميزانية المالك اليومية.",
+      "tokensPerDayLabel": "رموز / يوم",
+      "tokensPerDayTooltip": "سقف التكلفة الحقيقي — ميزانية رموز المالك اليومية عبر كل الزوّار.",
+      "resetsAt": "يُعاد الضبط في {time}.",
+      "notMeteredNote": "في الوقت الحالي طلباتك أنت غير خاضعة للقياس (مالك / تطوير محلي)، لذا قد تظل هذه عند الصفر حتى يصل زوّار حقيقيون. ",
+      "perInstanceNote": "في الإنتاج تُتتبّع هذه الأعداد لكل نسخة خادم، لذا قد يكون الإجمالي الحقيقي عبر كل النسخ أعلى — يرى المالك الإنفاق الدقيق في لوحته. ",
+      "noHistoryNote": "يحتاج سجل متحرك مدته 30 يومًا إلى مخزن دائم، وهو غير مُمكَّن على هذا النشر — لذا نعرض إجماليات مباشرة بدلًا من رسم بياني.",
+      "limitingDisabled": "تحديد الاستخدام معطّل حاليًا لهذا الموقع.",
+      "budgetNote": "تعمل هذه الدردشة على ميزانية الذكاء الاصطناعي الخاصة بالمالك. تُبقي الحدود أعلاه عليها مجانية وسريعة للجميع — عند تجاوز حد، تتوقف الدردشة مؤقتًا للجميع حتى تُعاد ضبط النافذة، ويرى الزوّار: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {used} من {cap}",
+      "ofCap": "من {cap}",
+      "messagesLeft": "<value>{count}</value> {count, plural, zero {رسالة} one {رسالة} two {رسالتان} few {رسائل} many {رسالة} other {رسالة}} متبقية اليوم",
+      "noCap": "لم يُضبط حد يومي"
+    }
+  },
+  "models": {
+    "free": "مجاني",
+    "searchPlaceholder": "ابحث في النماذج…",
+    "searchLabel": "ابحث في النماذج",
+    "noMatches": "لا نماذج تطابق «{query}».",
+    "supportsTools": "يدعم الأدوات",
+    "drawerTitle": "اختر نموذجًا",
+    "drawerDescription": "ابحث واختر نموذج ذكاء اصطناعي.",
+    "triggerPlaceholder": "اختر نموذجًا…"
+  }
+}

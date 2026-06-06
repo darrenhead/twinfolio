@@ -97,7 +97,7 @@ export function BudgetRing({
         </div>
       </div>
 
-      <div className="flex flex-col items-center gap-1 text-center sm:items-start sm:text-left">
+      <div className="flex flex-col items-center gap-1 text-center sm:items-start sm:text-start">
         <span className="text-foreground text-sm font-medium">{label}</span>
         {hasCap ? (
           <span className="text-muted-foreground text-sm">

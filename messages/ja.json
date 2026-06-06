@@ -20,7 +20,9 @@
     "trigger": "言語",
     "title": "言語を選択",
     "description": "インターフェースの言語を設定します。ポートフォリオの内容は記載したまま変わりません。",
-    "current": "現在の言語"
+    "current": "現在の言語",
+    "searchPlaceholder": "言語を検索…",
+    "noResults": "検索条件に一致する言語がありません。"
   },
   "chat": {
     "composer": {
@@ -88,7 +90,7 @@
     "searchPlaceholder": "会話を検索…",
     "searchEmptyNoChats": "まだ会話がありません。チャットを始めるとここに表示されます。",
     "searchEmptyNoMatches": "一致するものがありません。",
-    "poweredBy": "Powered by <strong>{name}</strong>",
+    "poweredBy": "<strong>{name}</strong> によって提供",
     "poweredByAria": "Powered by {name} — プロジェクトを開く",
     "legal": "法的事項",
     "privacy": "プライバシー",
@@ -112,7 +114,8 @@
       "lightMode": "ライトモード"
     },
     "openSidebar": "サイドバーを開く",
-    "closeSidebar": "サイドバーを閉じる"
+    "closeSidebar": "サイドバーを閉じる",
+    "getInTouch": "お問い合わせ"
   },
   "adminNav": {
     "dashboard": "ダッシュボード",
@@ -157,7 +160,7 @@
     "lockStudio": "スタジオをロック",
     "incorrectPassword": "パスワードが正しくありません。",
     "serverUnreachable": "サーバーに接続できませんでした。もう一度お試しください。",
-    "adminStudio": "管理スタジオ",
+    "adminStudio": "Admin Studio",
     "enterPasswordPrompt": "続行するには管理パスワードを入力してください。",
     "noPasswordSet": "このデプロイには管理パスワードが設定されていません。",
     "passwordPlaceholder": "管理パスワード",
@@ -167,7 +170,7 @@
     "unlockStudio": "スタジオのロックを解除",
     "setupSetPrefix": "ホストの環境で",
     "setupMiddle": "を長いランダムな値に設定し、再読み込みしてその値でサインインしてください。その1つのシークレットが",
-    "setupIs": "",
+    "setupIs": "is",
     "setupSuffix": "パスワードになります — データベースは不要です。",
     "backToSite": "← サイトに戻る",
     "usage": "使用状況",
@@ -177,7 +180,9 @@
     },
     "setupTokenPlaceholder": "長いランダムな文字列"
   },
-  "home": {},
+  "home": {
+    "defaultHeroSubtitle": "私の仕事、好み、いま作っているものについて、何でも聞いてください。"
+  },
   "projects": {
     "heading": "プロジェクト",
     "intro": "これまでに作って公開したものです。気になるものを開いてチャットしてください — 課題、アプローチ、技術について質問できます。",
@@ -364,7 +369,7 @@
         "body": "名前、役割、経歴、ポジショニング、ガードレール。"
       },
       "theme": {
-        "title": "テーマスタジオ",
+        "title": "Theme Studio",
         "body": "色、角丸、フォント、影 — ライブプレビュー付き。"
       },
       "deploy": {
@@ -977,7 +982,7 @@
     "previewCards": "カード",
     "previewDashboard": "ダッシュボード",
     "previewTypography": "タイポグラフィ",
-    "colorsEditingPrefix": "",
+    "colorsEditingPrefix": "Editing the",
     "colorsEditingSuffix": "モードのパレットを編集しています。反対側を編集するには、上部バーからモードを切り替えてください。",
     "modeLight": "ライト",
     "modeDark": "ダーク",
@@ -1457,7 +1462,7 @@
       "heading": "かかった費用",
       "conversationTitle": "会話（Gemini Live）",
       "noUsage": "このセッションでは使用量が報告されませんでした。",
-      "tokens": "{count, number}トークン",
+      "tokens": "{count, number} トークン",
       "textNote": "テキストインタビューはあなたのOpenRouterチャットモデルで動作し、そのモデルのトークン単価でOpenRouterから課金されます（短い会話なら通常1セントの数分の一程度）。",
       "savingTitle": "記憶に保存中",
       "noteActual": "実際のコスト、保存したメモから。",

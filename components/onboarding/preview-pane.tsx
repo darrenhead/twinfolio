@@ -100,7 +100,7 @@ export function PreviewPane({ draft }: PreviewPaneProps) {
       className="flex h-full min-h-0 w-full overflow-hidden rounded-xl"
     >
       {/* Sidebar */}
-      <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex w-52 shrink-0 flex-col gap-1 border-r p-2">
+      <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex w-52 shrink-0 flex-col gap-1 border-e p-2">
         <div className="flex items-center gap-2 px-2 py-2">
           <Avatar avatar={avatar} monogram={monogram} className="size-7 text-[11px]" />
           <div className="min-w-0 leading-tight">

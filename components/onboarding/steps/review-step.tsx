@@ -96,7 +96,7 @@ function Row({
       <dt className="text-sm text-muted-foreground">{label}</dt>
       <dd
         className={cn(
-          "min-w-0 truncate text-right text-sm font-medium",
+          "min-w-0 truncate text-end text-sm font-medium",
           mono && "font-mono text-xs",
         )}
       >
@@ -121,7 +121,7 @@ function StatusRow({
   return (
     <div className="flex items-center justify-between gap-4 py-2.5">
       <dt className="text-sm text-muted-foreground">{label}</dt>
-      <dd className="flex min-w-0 items-center gap-2 text-right">
+      <dd className="flex min-w-0 items-center gap-2 text-end">
         {detail ? (
           <span
             className={cn("min-w-0 truncate text-sm font-medium", mono && "font-mono text-xs")}

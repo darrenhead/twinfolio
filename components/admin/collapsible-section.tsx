@@ -36,7 +36,7 @@ export function CollapsibleSection({
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className="hover:bg-accent/40 focus-visible:ring-ring/40 flex flex-1 cursor-pointer items-center justify-between gap-3 rounded-t-xl px-6 py-6 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset"
+          className="hover:bg-accent/40 focus-visible:ring-ring/40 flex flex-1 cursor-pointer items-center justify-between gap-3 rounded-t-xl px-6 py-6 text-start outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset"
         >
           <span className="flex flex-col gap-1.5">
             <span className="font-semibold leading-none tracking-tight">{title}</span>
@@ -52,7 +52,7 @@ export function CollapsibleSection({
             )}
           />
         </button>
-        {action ? <div className="pr-6">{action}</div> : null}
+        {action ? <div className="pe-6">{action}</div> : null}
       </CardHeader>
       {open ? <CardContent>{children}</CardContent> : null}
     </Card>

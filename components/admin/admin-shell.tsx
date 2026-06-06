@@ -164,7 +164,7 @@ function AdminSidebar({
 }) {
   const t = useTranslations("adminNav")
   return (
-    <Sidebar collapsible="icon" className="border-r-0">
+    <Sidebar collapsible="icon" className="border-e-0">
       <SidebarHeader>
         {/* EXPANDED: Studio brand on the left, collapse toggle on the right.
             A set logo/photo image replaces the Studio wordmark lockup. */}

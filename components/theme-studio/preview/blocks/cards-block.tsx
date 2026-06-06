@@ -282,7 +282,7 @@ function PlanCard({
         </span>
         {title}
       </div>
-      <span className="pl-5 text-xs" style={{ color: "var(--muted-foreground)" }}>
+      <span className="ps-5 text-xs" style={{ color: "var(--muted-foreground)" }}>
         {subtitle}
       </span>
     </div>

@@ -68,7 +68,7 @@ export function CorpusAddMenu({ upload }: { upload: UploadAccept }) {
           <DropdownMenuItem onSelect={() => setTimeout(() => fileInputRef.current?.click(), 0)}>
             <Upload className="size-4" aria-hidden />
             {t("addMenu.uploadFiles")}
-            <span className="text-muted-foreground/70 ml-auto text-[11px]">
+            <span className="text-muted-foreground/70 ms-auto text-[11px]">
               {upload.hint}
             </span>
           </DropdownMenuItem>

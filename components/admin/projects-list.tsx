@@ -283,7 +283,7 @@ function ProjectRow({
           <button
             type="button"
             aria-label={t("actionsForAria", { name })}
-            className="text-muted-foreground hover:text-foreground hover:bg-accent mr-2 inline-flex size-8 shrink-0 items-center justify-center rounded-md transition-colors"
+            className="text-muted-foreground hover:text-foreground hover:bg-accent me-2 inline-flex size-8 shrink-0 items-center justify-center rounded-md transition-colors"
           >
             <MoreHorizontal className="size-4" aria-hidden />
           </button>

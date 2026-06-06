@@ -125,7 +125,7 @@ export function LanguageSelect({
                         type="button"
                         onClick={() => onValueChange(l.code)}
                         className={cn(
-                          "flex w-full items-center justify-between gap-3 rounded-lg px-4 py-3 text-left text-[15px] transition-colors active:bg-accent",
+                          "flex w-full items-center justify-between gap-3 rounded-lg px-4 py-3 text-start text-[15px] transition-colors active:bg-accent",
                           selected ? "bg-accent/60 font-medium" : "hover:bg-accent/40",
                         )}
                       >

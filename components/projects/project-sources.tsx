@@ -191,7 +191,7 @@ function SourceRow({ source, onOpen }: { source: DerivedSource; onOpen: () => vo
     </>
   );
 
-  const cls = "hover:bg-accent/50 flex w-full items-center gap-3 px-4 py-3 text-left transition-colors";
+  const cls = "hover:bg-accent/50 flex w-full items-center gap-3 px-4 py-3 text-start transition-colors";
 
   // GitHub refuses framing — open it directly. Everything else previews in the sheet.
   if (source.kind === "repo" && source.url) {
@@ -269,7 +269,7 @@ function SourceSheet({
             className="bg-foreground/20 absolute inset-0 backdrop-blur-[1px]"
           />
           <motion.aside
-            className="bg-background border-border relative flex h-full w-full flex-col border-l shadow-xl sm:max-w-lg"
+            className="bg-background border-border relative flex h-full w-full flex-col border-s shadow-xl sm:max-w-lg"
             initial={reduce ? false : { x: "100%" }}
             animate={{ x: 0 }}
             exit={reduce ? undefined : { x: "100%" }}

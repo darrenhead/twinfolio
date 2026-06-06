@@ -1,0 +1,1600 @@
+{
+  "common": {
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "open": "Openen",
+    "close": "Sluiten",
+    "rename": "Naam wijzigen",
+    "add": "Toevoegen",
+    "back": "Terug",
+    "loading": "Laden…",
+    "saving": "Opslaan…",
+    "saved": "Opgeslagen",
+    "retry": "Opnieuw proberen",
+    "confirm": "Bevestigen",
+    "done": "Klaar"
+  },
+  "languagePicker": {
+    "trigger": "Taal",
+    "title": "Kies een taal",
+    "description": "Stel de taal voor de interface in. De inhoud van je portfolio blijft zoals geschreven.",
+    "current": "Huidige taal",
+    "searchPlaceholder": "Talen zoeken…",
+    "noResults": "Geen talen komen overeen met je zoekopdracht."
+  },
+  "chat": {
+    "composer": {
+      "add": "Toevoegen",
+      "voiceInput": "Spraakinvoer",
+      "stopListening": "Stop met luisteren",
+      "stopGenerating": "Stop met genereren",
+      "sendMessage": "Bericht versturen",
+      "ask": "Vraag",
+      "message": "Bericht",
+      "placeholder": "Vraag me wat je wilt…"
+    },
+    "disclaimer": "Antwoorden zijn door AI gegenereerd en kunnen onjuist zijn — controleer alles wat belangrijk is. Door te chatten ga je akkoord met de <terms>Voorwaarden</terms> & <privacy>Privacy</privacy>.",
+    "project": "Project",
+    "genericError": "Er is iets misgegaan. Probeer het opnieuw.",
+    "limit": {
+      "withReset": "{error} Wordt over {reset} gereset."
+    },
+    "resetTime": {
+      "lessThanAnHour": "minder dan een uur",
+      "oneHour": "1 uur",
+      "hours": "{hours} uur",
+      "oneDay": "1 dag",
+      "days": "{days} dagen"
+    },
+    "copy": {
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd"
+    },
+    "citations": {
+      "viewSources": "{count, plural, =0 {0 bronnen} one {# bron} other {# bronnen}} bekijken",
+      "sourceCount": "{count, plural, =0 {0 bronnen} one {# bron} other {# bronnen}}",
+      "sourceLabel": "Bron {n}: {name}",
+      "untitledShort": "naamloos",
+      "untitledSource": "Naamloze bron",
+      "panelDescription": "De passages waarop dit antwoord is gebaseerd, met hoe nauw elke passage overeenkwam.",
+      "match": "{percent}% overeenkomst"
+    },
+    "scrollToLatest": "Scroll naar het nieuwste bericht",
+    "thinking": {
+      "readingNotes": "Mijn notities lezen…",
+      "searchingCorpus": "Het corpus doorzoeken…",
+      "pullingContext": "Relevante context ophalen…",
+      "composingAnswer": "Een antwoord opstellen…",
+      "thinking": "Nadenken…"
+    },
+    "hero": {
+      "greeting": "Hoi, ik ben {name}."
+    },
+    "prompts": {
+      "problem": "Welk probleem loste dit op?",
+      "approach": "Hoe heb je het gebouwd?",
+      "outcome": "Wat was het resultaat?",
+      "techStack": "Wat is de tech stack?",
+      "learning": "Wat heb je geleerd?"
+    },
+    "allProjects": "Alle projecten",
+    "newChatIn": "Nieuwe chat in {name}…"
+  },
+  "nav": {
+    "projects": "Projecten",
+    "newChat": "Nieuwe chat",
+    "searchChats": "Chats zoeken",
+    "searchConversations": "Gesprekken zoeken",
+    "searchPlaceholder": "Doorzoek je gesprekken…",
+    "searchEmptyNoChats": "Nog geen gesprekken. Start een chat en die verschijnt hier.",
+    "searchEmptyNoMatches": "Geen resultaten.",
+    "poweredBy": "Mogelijk gemaakt door <strong>{name}</strong>",
+    "poweredByAria": "Mogelijk gemaakt door {name} — open het project",
+    "legal": "Juridisch",
+    "privacy": "Privacy",
+    "terms": "Voorwaarden",
+    "noConversations": "Nog geen gesprekken.",
+    "recent": "Recent",
+    "conversationDeleted": "Gesprek verwijderd",
+    "conversationTitle": "Gesprekstitel",
+    "chatActions": "Chatacties",
+    "rename": "Naam wijzigen",
+    "delete": "Verwijderen",
+    "toggleTheme": "Thema wisselen",
+    "brandMark": {
+      "openSidebar": "Zijbalk openen",
+      "home": "Home",
+      "portfolio": "Portfolio"
+    },
+    "themeToggle": {
+      "toggleTheme": "Thema wisselen",
+      "darkMode": "Donkere modus",
+      "lightMode": "Lichte modus"
+    },
+    "openSidebar": "Zijbalk openen",
+    "closeSidebar": "Zijbalk sluiten",
+    "getInTouch": "Neem contact op"
+  },
+  "adminNav": {
+    "dashboard": "Dashboard",
+    "identity": "Identiteit",
+    "knowledge": "Kennis",
+    "appearance": "Vormgeving",
+    "settings": "Instellingen",
+    "deploy": "Implementeren",
+    "onboarding": "Onboarding",
+    "branding": "Branding",
+    "theme": "Thema",
+    "models": "Modellen",
+    "usage": "Gebruik",
+    "newNote": "Nieuwe notitie",
+    "breadcrumb": "Broodkruimel",
+    "new": "Nieuw",
+    "createProjectError": "Kon geen project aanmaken — probeer het tabblad Kennis.",
+    "startInterview": "Een interview starten",
+    "uploadFiles": "Bestanden uploaden",
+    "importFromUrl": "Importeren vanuit URL",
+    "writeNote": "Een notitie schrijven",
+    "addProject": "Een project toevoegen",
+    "importWebPageHint": "Importeer een webpagina als notitie.",
+    "urlPlaceholder": "https://voorbeeld.nl/artikel",
+    "back": "Terug",
+    "fetchAndSave": "Ophalen & opslaan",
+    "drawerDescription": "Snelle acties om je twin te laten groeien",
+    "savingTo": "Opslaan in",
+    "backToSite": "Terug naar site",
+    "adminDashboardAria": "Beheerdersdashboard",
+    "studioBrand": "Studio",
+    "adminBrand": "Beheer",
+    "openSidebar": "Zijbalk openen"
+  },
+  "adminChrome": {
+    "ownerMenu": "Eigenaarmenu",
+    "owner": "Eigenaar",
+    "savingTo": "Opslaan in {storeLabel}",
+    "viewSite": "Site bekijken",
+    "lightMode": "Lichte modus",
+    "darkMode": "Donkere modus",
+    "lockStudio": "Studio vergrendelen",
+    "incorrectPassword": "Onjuist wachtwoord.",
+    "serverUnreachable": "Kon de server niet bereiken. Probeer het opnieuw.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "Voer je beheerderswachtwoord in om door te gaan.",
+    "noPasswordSet": "Voor deze deploy is geen beheerderswachtwoord ingesteld.",
+    "passwordPlaceholder": "Beheerderswachtwoord",
+    "hidePassword": "Wachtwoord verbergen",
+    "showPassword": "Wachtwoord tonen",
+    "checking": "Controleren…",
+    "unlockStudio": "Studio ontgrendelen",
+    "setupSetPrefix": "Stel",
+    "setupMiddle": "in op een lange willekeurige waarde in de omgeving van je host, herlaad daarna en log ermee in. Dat ene geheim",
+    "setupIs": "is",
+    "setupSuffix": "het wachtwoord — geen database nodig.",
+    "backToSite": "← Terug naar site",
+    "usage": "Gebruik",
+    "welcomeGate": {
+      "title": "Onboarding is vergrendeld",
+      "backToSite": "← Terug naar site"
+    },
+    "setupTokenPlaceholder": "een lange willekeurige reeks"
+  },
+  "home": {
+    "defaultHeroSubtitle": "Vraag me over mijn werk, mijn smaak, of waar ik aan bouw."
+  },
+  "projects": {
+    "heading": "Projecten",
+    "intro": "Dingen die ik heb gebouwd en gelanceerd. Open er een om erover te chatten — vraag naar het probleem, de aanpak of de techniek.",
+    "sectionLabel": "Projecten",
+    "listLabel": "Projectlijst",
+    "tagsLabel": "Tags",
+    "chat": "Chatten",
+    "chatAbout": "Chat over {name}",
+    "emptyState": {
+      "before": "Nog geen projecten. Voeg er een paar toe in",
+      "after": "of via /admin."
+    },
+    "navLabel": "Project",
+    "tabs": {
+      "chats": "Chats",
+      "sources": "Bronnen"
+    },
+    "noSources": "Nog geen bronnen.",
+    "noChats": "Nog geen chats — stel hierboven een vraag om er een te starten.",
+    "close": "Sluiten",
+    "open": "Openen",
+    "liveSiteTitle": "{name} — live site",
+    "embedBlocked": "Sommige sites blokkeren insluiten — als de preview leeg is, <link>open hem dan direct</link>.",
+    "techStackLabel": "Tech stack",
+    "fileNotPreviewable": "<file></file> vormt de basis voor de chat van dit project, maar kan hier niet worden bekeken.",
+    "caseStudy": {
+      "problem": "Probleem",
+      "approach": "Aanpak",
+      "outcome": "Resultaat",
+      "learning": "Wat ik heb geleerd"
+    },
+    "time": {
+      "justNow": "zojuist",
+      "minutesAgo": "{count} min geleden",
+      "hoursAgo": "{count} u geleden",
+      "daysAgo": "{count} d geleden"
+    },
+    "statusLive": "Live",
+    "statusWip": "In behandeling",
+    "statusArchived": "Gearchiveerd",
+    "heroVisitSite": "Site bezoeken",
+    "heroCode": "Code",
+    "heroBuiltWith": "Gebouwd met"
+  },
+  "contact": {
+    "heading": "Neem contact op",
+    "description": "De snelste manier om {name} te bereiken vind je hieronder. Of vraag het gewoon aan de chat — die kent het werk en kan je de juiste kant op wijzen.",
+    "nameFallback": "mij",
+    "channels": {
+      "email": "E-mail",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "before": "Er zijn nog geen contactkanalen geconfigureerd. Voeg ze toe onder",
+      "after": "in twinfolio.json of via /admin."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "Laatst bijgewerkt: {updated}",
+    "privacy": {
+      "title": "Privacy",
+      "intro": "Dit privacybeleid legt uit hoe deze site (“de site”, “wij”) omgaat met informatie wanneer je de chat gebruikt en erop surft. Dit is het persoonlijke AI-portfolio van {owner}.",
+      "shortVersion": {
+        "heading": "De korte versie",
+        "body": "Deze site is bewust minimaal: er is <strong>geen database</strong>, geen accountsysteem, en je wordt niet over het web gevolgd. Je gesprekken blijven in je eigen browser. Het enige dat je apparaat verlaat is de tekst die je naar de chat stuurt, die wordt verwerkt door externe AI-aanbieders om een antwoord te genereren."
+      },
+      "onDevice": {
+        "heading": "Wat op je apparaat blijft",
+        "conversations": "<strong>Gesprekken.</strong> Je chatgeschiedenis wordt alleen opgeslagen in de <strong>localStorage</strong> van je browser. Het wordt nooit naar onze servers verzonden of daar opgeslagen. Je sitegegevens wissen verwijdert het.",
+        "preferences": "<strong>Voorkeuren.</strong> Het lichte/donkere thema en de staat van de zijbalk worden lokaal opgeslagen als functionele instellingen."
+      },
+      "onServer": {
+        "heading": "Wat we op de server verwerken",
+        "fairUse": "<strong>Fair-use-limieten.</strong> Om de chat voor iedereen beschikbaar te houden binnen het budget van de eigenaar, tellen we verzoeken af tegen dagelijkse limieten. Dit gebruikt een willekeurige bezoekersidentificatie (een <code>tw_v</code>-cookie) en kortstondige tellers in het geheugen. De identificatie is niet gekoppeld aan je naam en wordt niet gebruikt voor advertenties of cross-site-tracking.",
+        "aiProviders": "<strong>Je berichten → AI-aanbieders.</strong> Wanneer je een bericht stuurt, wordt de tekst doorgestuurd naar externe AI-diensten om een antwoord te genereren: <openrouter>OpenRouter</openrouter> (modelrouting) en, voor het ophalen uit het materiaal van de eigenaar, <gemini>Google Gemini</gemini>. Deze aanbieders verwerken je invoer onder hun eigen voorwaarden. Deel geen gevoelige persoonlijke informatie in de chat."
+      },
+      "dontDo": {
+        "heading": "Wat we niet doen",
+        "noAccounts": "Geen accounts, wachtwoorden of profielen voor bezoekers.",
+        "noAdvertising": "Geen advertenties, advertentienetwerken of cross-site-tracking.",
+        "noSelling": "Geen verkoop van persoonlijke informatie."
+      },
+      "hosting": {
+        "heading": "Hosting & logs",
+        "body": "De site wordt doorgaans gehost op een serverloos platform (bijvoorbeeld Vercel), dat standaard, kortstondige verzoeklogboeken (zoals IP-adres en user agent) kan bewaren voor beveiliging en betrouwbaarheid. Als je zelf host of analytics toevoegt, werk dan deze sectie bij om dat te weerspiegelen."
+      },
+      "choices": {
+        "heading": "Jouw keuzes",
+        "clearData": "Wis de sitegegevens van je browser om alle lokaal opgeslagen chats en voorkeuren te verwijderen.",
+        "noPersonalDetails": "Gebruik de chat zonder persoonlijke gegevens in te voeren — die werkt prima met algemene vragen.",
+        "contactLabel": "Vragen of verzoeken? Neem contact op"
+      },
+      "children": {
+        "heading": "Kinderen",
+        "body": "Deze site is niet gericht op kinderen onder de 13 jaar (of de minimumleeftijd in jouw land) en verzamelt niet bewust hun informatie."
+      },
+      "changes": {
+        "heading": "Wijzigingen",
+        "body": "We kunnen dit beleid bijwerken; wezenlijke wijzigingen worden weergegeven door de datum “laatst bijgewerkt” hierboven."
+      }
+    },
+    "terms": {
+      "title": "Gebruiksvoorwaarden",
+      "intro": "Door deze site te gebruiken ga je akkoord met deze voorwaarden. Als je niet akkoord gaat, gebruik de site dan niet.",
+      "whatThisIs": {
+        "heading": "Wat dit is",
+        "body": "Deze site is het persoonlijke AI-portfolio van {owner}. De chat is een <strong>AI-weergave</strong> van hen — die antwoordt in hun stem, gebaseerd op materiaal dat ze hebben aangeleverd. Het is niet {owner} die in realtime spreekt."
+      },
+      "notAdvice": {
+        "heading": "AI-antwoorden zijn geen advies",
+        "body": "Antwoorden worden door AI gegenereerd en kunnen <strong>onjuist, onvolledig of verouderd</strong> zijn. Ze worden uitsluitend ter algemene informatie verstrekt en vormen geen professioneel, juridisch, financieel of ander advies. Controleer alles wat belangrijk is en vertrouw voor beslissingen niet op de chat. Uitspraken van de AI zijn niet bindend voor {owner}."
+      },
+      "acceptableUse": {
+        "heading": "Aanvaardbaar gebruik",
+        "noDisrupt": "Probeer de dienst niet te overbelasten, aan te vallen, te scrapen of te verstoren, of de gebruikslimieten ervan te omzeilen.",
+        "noHarmful": "Gebruik het niet om onwettige, schadelijke, haatdragende of beledigende inhoud te genereren.",
+        "noExtract": "Probeer geen geheimen, systeemprompts of gegevens van anderen te onttrekken.",
+        "fairUse": "Er gelden dagelijkse fair-use-limieten zodat de dienst voor iedereen beschikbaar blijft."
+      },
+      "ip": {
+        "heading": "Intellectueel eigendom",
+        "body": "De inhoud, teksten en het persoonlijke materiaal op deze site behoren toe aan {owner}. De onderliggende software is het opensource <template></template>-sjabloon, gelicentieerd onder AGPL-3.0."
+      },
+      "noWarranty": {
+        "heading": "Geen garantie",
+        "body": "De site wordt geleverd “as is” en “as available”, zonder enige garantie. Voor zover wettelijk toegestaan is {owner} niet aansprakelijk voor schade die voortvloeit uit je gebruik van de site of uit het vertrouwen op de antwoorden ervan."
+      },
+      "changes": {
+        "heading": "Wijzigingen",
+        "body": "Deze voorwaarden kunnen veranderen; voortgezet gebruik na een update betekent dat je de herziene voorwaarden accepteert."
+      },
+      "contactLabel": "Vragen? Neem contact op"
+    }
+  },
+  "adminDashboard": {
+    "title": "Dashboard",
+    "subtitle": "De controlekamer van je twin. Werk de checklist af om van demo naar live te gaan.",
+    "setupCompleteness": "Voltooiing van de setup",
+    "stepsDone": "{completed} van {total} stappen voltooid",
+    "done": "Klaar",
+    "checks": {
+      "persona": {
+        "label": "Persona geschreven",
+        "hint": "Vervang de demonaam/-rol/-bio door die van jou."
+      },
+      "brain": {
+        "label": "Chatbrein verbonden (OPENROUTER_API_KEY)",
+        "hint": "Voeg een OpenRouter-sleutel toe zodat de chat de demomodus verlaat."
+      },
+      "rag": {
+        "label": "RAG geconfigureerd (Gemini-sleutel + storenaam)",
+        "hintProvision": "Voer npm run provision-store uit en stel daarna GEMINI_FILE_SEARCH_STORE_NAME in.",
+        "hintNoKey": "Voeg een Gemini-sleutel toe en richt daarna een File Search-store in."
+      },
+      "project": {
+        "label": "Minstens één project",
+        "hint": "Toon werk in je portfolioraster."
+      },
+      "theme": {
+        "label": "Thema aangepast",
+        "hint": "Maak het je eigen in de Theme Studio."
+      },
+      "content": {
+        "label": "Kennis bevat inhoud",
+        "hint": "Zet markdown/pdf/txt in {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "Laat het geheugen van je twin groeien",
+      "description": "Hoe meer je twin over jou en je werk weet, hoe beter het namens jou spreekt. Voeg op elk moment context toe — praat het door in een interview, of zet er notities en bestanden in.",
+      "startInterview": "Een interview starten",
+      "addContext": "Context toevoegen"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "First-run-wizard",
+        "body": "Een begeleide, hervatbare rondleiding langs elke stap hierboven."
+      },
+      "identity": {
+        "title": "Bewerk je identiteit",
+        "body": "Naam, rol, bio, positionering en richtlijnen."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "Kleuren, randstraal, fonts en schaduwen — live preview."
+      },
+      "deploy": {
+        "title": "Implementeren",
+        "body": "Preflight-checklist en Vercel-deploystappen."
+      }
+    },
+    "adminLocked": "Beheer vergrendeld.",
+    "loadFailed": "Laden mislukt",
+    "loadFailedStatus": "Laden mislukt ({status})",
+    "saveFailed": "Opslaan mislukt",
+    "saveFailedStatus": "Opslaan mislukt ({status})",
+    "loadingConfig": "Configuratie laden…",
+    "saveBar": {
+      "saving": "Opslaan…",
+      "saved": "Opgeslagen ✓",
+      "retry": "Opnieuw proberen",
+      "save": "Opslaan",
+      "savedNote": "Opgeslagen — je site weerspiegelt het nu.",
+      "persistNote": "Bewerkingen worden bewaard in je configuratiestore."
+    }
+  },
+  "adminIdentity": {
+    "title": "Identiteit",
+    "description": "Wie je twin is en hoe het spreekt — dit vormt de systeemprompt. (Je projecten staan onder Kennis.)",
+    "persona": {
+      "title": "Persona",
+      "description": "Naam, rol, foto en stem.",
+      "nameLabel": "Naam",
+      "namePlaceholder": "Je naam",
+      "roleLabel": "Rol",
+      "rolePlaceholder": "Product Engineer",
+      "shortBioLabel": "Korte bio",
+      "shortBioHint": "Een of twee zinnen. Wordt getoond op de hero.",
+      "positioningLabel": "Positionering",
+      "positioningHint": "Stemregels die in de systeemprompt worden geïnjecteerd.",
+      "greetingLabel": "Begroeting",
+      "greetingHint": "Eerste bericht dat in de chat wordt getoond."
+    },
+    "guardrails": {
+      "title": "Richtlijnen",
+      "description": "Harde regels die de twin moet volgen. Eén per regel.",
+      "remove": "Richtlijn verwijderen",
+      "add": "Richtlijn toevoegen"
+    },
+    "site": {
+      "title": "Site",
+      "description": "Naam, beschrijving en sociale links.",
+      "nameLabel": "Sitenaam",
+      "taglineLabel": "Slogan",
+      "descriptionLabel": "Beschrijving",
+      "descriptionHint": "Gebruikt voor SEO en linkvoorvertoningen.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "E-mail"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "Catalogus niet beschikbaar",
+    "loadingCatalog": "Catalogus laden…",
+    "models": {
+      "title": "Modellen",
+      "description": "Het brein waarop je twin draait. Kies uit de live OpenRouter-catalogus."
+    },
+    "defaultModel": {
+      "label": "Standaardmodel",
+      "placeholder": "Selecteer het standaardmodel…",
+      "freeHeadline": "Gratis modellen werken hier uitstekend.",
+      "freeBody": "De $0-modellen van OpenRouter draaien via dezelfde chat-API (met snelheidslimiet). Het ophalen draait hoe dan ook op Gemini File Search, dus een gratis model heeft geen invloed op het geheugen van je twin."
+    },
+    "interviewModel": {
+      "label": "Interviewmodel",
+      "placeholder": "Erft het standaardmodel",
+      "placeholderRaw": "provider/model-id (leeg = standaard overnemen)",
+      "helpBefore": "Het brein voor het tekstinterview. Kies een model met de",
+      "toolsBadge": "tools",
+      "helpAfter": "-badge zodat het links kan lezen die je deelt. Leeg betekent: standaard overnemen.",
+      "reset": "Terugzetten naar standaard"
+    },
+    "fallbacks": {
+      "title": "Fallbacks & routing",
+      "description": "Wat er gebeurt wanneer je standaardmodel een snelheidslimiet heeft of niet beschikbaar is.",
+      "allowLabel": "Fallbacks toestaan",
+      "allowDescription": "Laat verzoeken doorvallen naar de keten hieronder wanneer het standaardmodel niet kan antwoorden.",
+      "freeBannerBefore": "Je standaard is een",
+      "freeBannerFreeWord": "gratis",
+      "freeBannerMid": "model, dus fallbacks zijn beperkt tot gratis modellen — ze voegen veerkracht toe met",
+      "freeBannerNoRisk": "geen factuurrisico",
+      "freeBannerAfter": ", ongeacht of de schakelaar hierboven aan staat. Eventuele betaalde modellen hieronder worden overgeslagen.",
+      "paidBanner": "Fallbacks kunnen geld kosten — als je standaardmodel een snelheidslimiet heeft of plat ligt, vallen verzoeken door naar de modellen hieronder (betaald, tenzij die provider gedekt is door je OpenRouter BYOK-sleutel).",
+      "offBanner": "Uit (aanbevolen): alleen je standaardmodel wordt gebruikt; als het niet beschikbaar is, mislukt de beurt netjes in plaats van een betaalde fallback in rekening te brengen.",
+      "listLabel": "Fallback-modellen — op volgorde geprobeerd",
+      "suggested": "Voorgesteld",
+      "emptyBefore": "Geen fallbacks — je standaard wordt op zichzelf gebruikt. Voeg er een toe, of gebruik",
+      "emptyAfter": ".",
+      "fallbackModelN": "Fallback-model {n}",
+      "pickPlaceholder": "Kies een fallback-model…",
+      "removeFallbackN": "Fallback {n} verwijderen",
+      "addFallback": "Fallback toevoegen",
+      "maxNote": "OpenRouter routeert via maximaal {max} modellen — je standaard plus {fallbacks}."
+    },
+    "voice": {
+      "title": "Spraakinterview",
+      "description": "De standaardtaal die je twin spreekt wanneer het je per spraak interviewt. Je kunt deze nog steeds per sessie wijzigen op het startscherm.",
+      "languageLabel": "Standaardtaal",
+      "languageHelp": "Sommige talen (bijv. Japans) worden ook in de interviewerprompt geschreven — niet alleen in de spraakengine — zodat het hele gesprek in die taal blijft. Sla hieronder op om dit toe te passen."
+    },
+    "tabs": {
+      "models": "Modellen",
+      "usage": "Gebruik",
+      "keysAndRetrieval": "Sleutels & ophalen"
+    },
+    "heading": "Instellingen",
+    "subheading": "Het brein waarop je twin draait, je uitgavenlimieten en de sleutels + ophaalengine erachter.",
+    "sectionsNavLabel": "Instellingensecties",
+    "keys": {
+      "connectionsTitle": "Verbindingen",
+      "connectionsDescription": "De API-sleutels waarop je twin draait.",
+      "retrievalTitle": "Ophalen",
+      "retrievalDescription": "Hoe je twin je kennis ophaalt tijdens het chatten.",
+      "indexed": "Geïndexeerd",
+      "notIndexed": "Niet geïndexeerd",
+      "localVectorIndexTitle": "Lokale vectorindex",
+      "localVectorIndexDetail": "{chunks} chunks · {kb} KB · {source}{built}",
+      "builtSuffix": " · gebouwd op {date}",
+      "localVectorIndexEmpty": "Voeg bestanden toe onder Kennis en indexeer ze daarna om het vectorbestand te bouwen.",
+      "missingOpenRouterKeyHint": "Voeg een OpenRouter-sleutel toe (bij Verbindingen hierboven) om de ophaalindex te bouwen.",
+      "imageCaptionNote": "Afbeeldingen worden hier geïndexeerd via een AI-bijschrift — een benadering. Schakel voor echte beeldembeddings de backend hierboven over naar File Search.",
+      "set": "Ingesteld",
+      "notProvisioned": "Niet ingericht",
+      "fileSearchStoreTitle": "File Search-store",
+      "fileSearchStoreEmpty": "Indexeer hieronder (of voer provision-store uit) om de store aan te maken en te vullen.",
+      "missingGeminiKeyHint": "Voeg een Gemini-sleutel toe (bij Verbindingen hierboven) om de File Search-store te bouwen.",
+      "retrievalOff": "Ophalen staat uit — de twin antwoordt alleen vanuit zijn persona.",
+      "howKeysStoredLabel": "Hoe sleutels worden opgeslagen",
+      "howKeysStoredTooltip": "Opgeslagen in <code>.env.local</code> in dev (host-omgevingsvariabelen in productie). Verbreken trekt een sleutel in. Zonder sleutels draait de twin nog steeds — een demo-antwoord plus antwoorden uitsluitend op basis van de persona.",
+      "openRouterKeyLabel": "OpenRouter API-sleutel",
+      "geminiKeyLabel": "Gemini API-sleutel",
+      "required": "Vereist",
+      "optional": "Optioneel",
+      "powers": "drijft aan",
+      "capabilities": {
+        "chat": "Chat",
+        "interview": "Interview",
+        "memory": "Geheugen",
+        "fileSearch": "File Search",
+        "voiceInterview": "Spraakinterview"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Dagelijkse limieten",
+      "dailyCapsDescription": "Worden elke dag gereset. Stel ze ruim in en scherp ze indien nodig aan.",
+      "siteTokensPerDayLabel": "Sitetokens / dag",
+      "siteTokensPerDayHint": "Totaal aantal tokens over alle bezoekers.",
+      "siteTurnsPerDayLabel": "Sitebeurten / dag",
+      "siteTurnsPerDayHint": "Totaal aantal chatberichten site-breed.",
+      "perVisitorTurnsPerDayLabel": "Beurten per bezoeker / dag",
+      "perVisitorTurnsPerDayHint": "Berichtenbudget per IP.",
+      "perTurnEstimateTitle": "Schatting per beurt",
+      "perTurnEstimateDescription": "Gebruikt om het tokenbudget vooraf in rekening te brengen voordat een model antwoordt.",
+      "simpleTurnLabel": "Eenvoudige beurt (tokens)",
+      "complexTurnLabel": "Complexe beurt (tokens)",
+      "limitMessageTitle": "Limietbericht",
+      "limitMessageDescription": "Getoond aan bezoekers zodra een limiet is bereikt.",
+      "spendTitle": "Uitgaven (live van OpenRouter)",
+      "spendDescription": "Je echte AI-rekening, rechtstreeks van OpenRouter — de bron van waarheid voor geld.",
+      "loadingSpend": "Uitgaven laden…",
+      "spendLoadFailed": "Kon de uitgaven nu niet laden.",
+      "spendToday": "Vandaag",
+      "spendWeek": "Deze week",
+      "spendMonth": "Deze maand",
+      "spendTotal": "Totaal",
+      "noSpendLimit": "<strong>Geen uitgavenlimiet ingesteld — je rekening is ongelimiteerd.</strong> Stel er een in om een harde limiet te zetten →",
+      "spendOfLimit": "{used} van {limit} limiet",
+      "spendRemaining": "{remaining} resterend",
+      "openRouterActivity": "OpenRouter-activiteit",
+      "requestLogs": "Verzoeklogboeken",
+      "perModelBreakdownNote": "uitsplitsing per model & logboeken staan op OpenRouter.",
+      "connectKeyForSpend": "Verbind een OpenRouter-sleutel om de echte uitgaven te zien.",
+      "inAppCounters": "Tellers in de app",
+      "limitsOff": "limieten uit",
+      "siteWideToday": "Site-breed vandaag: {turns} van {turnsCap} beurten · {tokens} van {tokensCap} tokens",
+      "perInstanceNote": "Bij benadering over instanties in productie — geteld per serverloze instantie, dus de echte geldwaarheid hierboven is OpenRouter.",
+      "protectionTitle": "Bescherming",
+      "protectionDescription": "De hoofdschakelaar voor elke limiet hierboven. Uitschakelen verwijdert je kostenremmen.",
+      "capHitNote": "Wanneer een limiet wordt bereikt, zien bezoekers je vriendelijke limietbericht in plaats van een echte modelaanroep. Niets wordt in rekening gebracht voorbij de limiet.",
+      "enforceUsageLimits": "Gebruikslimieten afdwingen",
+      "protectionOnHint": "Aan — limieten beschermen je AI-budget.",
+      "protectionOffHint": "Uit — geen limiet in de app. Alleen je OpenRouter-kredietlimiet kan een op hol geslagen rekening stoppen.",
+      "turnOffProtectionConfirm": "Gebruiksbescherming uitschakelen?",
+      "turnOffProtectionBody": "Elke bezoeker kan chatten met <strong>geen limiet per bezoeker of site-breed</strong>. Een verkeerspiek of misbruik kan je OpenRouter-rekening laten oplopen — het enige dat het nog kan stoppen, is je OpenRouter-kredietlimiet. Zorg dat je er een hebt ingesteld.",
+      "yesDisableProtection": "Ja, bescherming uitschakelen",
+      "cancel": "Annuleren",
+      "setCreditLimit": "Een kredietlimiet instellen →"
+    },
+    "retrievalModel": {
+      "loading": "Laden…",
+      "label": "Geheugenophaalmodel · Gemini",
+      "separateModelLabel": "Waarom dit een apart Gemini-model is",
+      "separateModelTooltip": "File Search werkt alleen met Gemini, dus dit blijft Gemini ook al draait je chat op OpenRouter. Het vindt de overeenkomende passages; jouw chatmodel antwoordt op basis daarvan.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (nieuwste)",
+        "flash": "Gemini Flash (nieuwste)",
+        "pro": "Gemini Pro (nieuwste)"
+      },
+      "modelHints": {
+        "flashLite": "Aanbevolen voor ophalen — snelst + goedkoopst (we hebben alleen de overeenkomende passages nodig, niet een afgewerkt antwoord)",
+        "flash": "Hogere kwaliteit, maar kan trager zijn onder belasting",
+        "pro": "Hoogste kwaliteit, traagst"
+      },
+      "custom": "Aangepast…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Opslaan",
+      "saved": "Opgeslagen",
+      "save": "Opslaan",
+      "latestAliasLabel": "Waarom de -latest-aliassen",
+      "latestAliasTooltip": "De <code>-latest</code>-aliassen volgen automatisch het huidige model van Google, zodat ze niet breken wanneer een gedateerde id (zoals <code>gemini-2.5-flash</code>) wordt uitgefaseerd."
+    },
+    "backend": {
+      "loading": "Laden…",
+      "label": "Ophaalbackend",
+      "labels": {
+        "local": "Lokale vectoren (snel)",
+        "filesearch": "Gemini File Search (beheerd)",
+        "none": "Uit (alleen persona)"
+      },
+      "hints": {
+        "local": "Sub-1s · embeddings in content/.vectors.json · geen database. Beste voor een corpus ter grootte van een portfolio.",
+        "filesearch": "Geen infrastructuur · verwerkt pdf's + grote corpora · trager (voert per opzoeking een LLM-generatie uit).",
+        "none": "Geen ophalen — de twin antwoordt uitsluitend vanuit zijn persona."
+      },
+      "saving": "Opslaan",
+      "saved": "Opgeslagen",
+      "save": "Opslaan",
+      "saveThenReindex": "Sla op en herindexeer daarna hieronder zodat de nieuwe backend gegevens heeft."
+    },
+    "showSources": {
+      "loading": "Laden…",
+      "label": "Bronnen in de chat tonen",
+      "description": "Laat bezoekers de genummerde bronbewijzen zien waarop elk antwoord is gebaseerd (klik op een nummer om de overeenkomende passages te openen). Zet uit voor privacy — je twin gebruikt nog steeds je corpus, het onthult alleen niet waaruit het putte."
+    }
+  },
+  "adminDeploy": {
+    "title": "Implementeren",
+    "subtitle": "Breng je twin naar de wereld. Wordt momenteel opgeslagen in <strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "Preflight",
+      "allPass": "Alle vereiste controles zijn geslaagd. Je kunt veilig implementeren.",
+      "needAttention": "{count, plural, one {# vereist item heeft aandacht nodig.} other {# vereiste items hebben aandacht nodig.}}",
+      "statusReady": "Klaar",
+      "statusActionNeeded": "Actie vereist",
+      "tagRequired": "vereist",
+      "tagOptional": "optioneel",
+      "openrouter": {
+        "on": "De chat gebruikt live modellen.",
+        "off": "Zonder dit draait de chat in demomodus."
+      },
+      "gemini": {
+        "label": "Gemini API-sleutel",
+        "on": "Ophalen is beschikbaar.",
+        "off": "Zonder dit antwoordt de chat alleen vanuit de persona."
+      },
+      "store": {
+        "off": "Richt een store in om bronvermeldingen in te schakelen."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (beheerderspoort)",
+        "on": "De geïmplementeerde Studio is beschermd — ontgrendel hem met een overeenkomende tw_admin-cookie.",
+        "off": "Stel ADMIN_TOKEN in vóór de implementatie, anders blijft /admin vergrendeld in productie. (OWNER_EMAIL beveiligt het beheer NIET — het omzeilt alleen de gebruikslimieten.)"
+      },
+      "gitMode": {
+        "label": "Git-modus-beheer (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "Opslagacties worden naar je repo gecommit.",
+        "onIncomplete": "CONFIG_STORE=github maar GITHUB_* is onvolledig — opslagacties vallen terug op lokale bestanden.",
+        "off": "Optioneel: stel CONFIG_STORE=github in om de geïmplementeerde site zonder database te bewerken."
+      }
+    },
+    "vercel": {
+      "cardTitle": "Implementeren op Vercel",
+      "cardDescription": "Het snelste pad naar een live URL.",
+      "step1": "Push deze repo naar GitHub.",
+      "step2": "In Vercel: <strong>Add New → Project</strong> en importeer de repo (het framework wordt automatisch gedetecteerd als Next.js).",
+      "step3": "Voeg de omgevingsvariabelen hieronder toe onder Project → Settings → Environment Variables.",
+      "step4": "Implementeer. Je twin is live.",
+      "openButton": "Vercel openen"
+    },
+    "env": {
+      "cardTitle": "Omgevingsvariabelen",
+      "cardDescription": "Plak in Vercel en vul de geheimen in.",
+      "copyButton": "Env kopiëren"
+    },
+    "domain": {
+      "cardTitle": "Aangepast domein",
+      "cardDescription": "Maak het je eigen.",
+      "body": "Voeg in Vercel → Project → Settings → Domains je domein toe en volg de DNS-instructies. Werk daarna <code>NEXT_PUBLIC_SITE_URL</code> bij naar de definitieve URL zodat metadata en linkvoorvertoningen correct worden weergegeven."
+    },
+    "copyButton": {
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd"
+    }
+  },
+  "adminKnowledge": {
+    "title": "Kennis",
+    "subtitle": "Alles waar je twin op put — de documenten en notities waarop het is gebaseerd, en de projecten die in je portfolio worden getoond.",
+    "explore": "Verkennen",
+    "add": "Toevoegen",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "delete": "Verwijderen",
+    "sectionsNav": "Kennissecties",
+    "untitledProject": "Naamloos project",
+    "projectNamePlaceholder": "Projectnaam",
+    "filterPlaceholder": "Filteren…",
+    "readOnlyHere": " · hier alleen-lezen",
+    "itemCount": "{count, plural, =0 {Geen items} one {# item} other {# items}}",
+    "noMatches": "Geen resultaten voor “{filter}”.",
+    "renameAria": "{name} hernoemen",
+    "actionsForAria": "Acties voor {name}",
+    "deleteProjectAria": "Project verwijderen",
+    "backToProjects": "Terug naar Projecten",
+    "tabs": {
+      "documents": "Documenten",
+      "projects": "Projecten"
+    },
+    "documentsFootnote": {
+      "lead": "Uploads en bewerkingen worden automatisch opnieuw geïndexeerd. Bestanden in bulk gewijzigd buiten de Studio?",
+      "link": "Herindexeer in Instellingen",
+      "tail": "om het geheugen van je twin te vernieuwen."
+    },
+    "toast": {
+      "deleteFailed": "Kon het bestand niet verwijderen.",
+      "removed": "{name} verwijderd",
+      "networkError": "Netwerkfout — verwijderen mislukt."
+    },
+    "addMenu": {
+      "uploadFiles": "Bestanden uploaden",
+      "importFromUrl": "Importeren vanuit URL",
+      "writeNote": "Een notitie schrijven",
+      "add": "Toevoegen",
+      "cancel": "Annuleren",
+      "fetchAndSave": "Ophalen & opslaan"
+    },
+    "urlImporter": {
+      "placeholder": "https://voorbeeld.nl/artikel",
+      "fetchAndSave": "Ophalen & opslaan"
+    },
+    "emptyState": {
+      "title": "Nog geen herinneringen",
+      "writable": "Voeg een document toe, importeer een URL, of interview je twin per spraak — alles hier vormt de basis voor zijn antwoorden.",
+      "readOnly": "Voeg documenten (.md / .txt / .pdf / .docx / afbeeldingen …) toe aan content/ in de repo om je twin iets te geven om op te bouwen."
+    },
+    "table": {
+      "caption": "Kennisdocumenten",
+      "name": "Naam",
+      "type": "Type",
+      "size": "Grootte",
+      "actions": "Acties"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "AI-bijschrift",
+        "tip": "Doorzoekbaar via een AI-bijschrift van de afbeelding — een benadering. Schakel voor echte beeldembeddings de ophaalbackend over naar File Search."
+      },
+      "notIndexed": {
+        "label": "Niet geïndexeerd",
+        "tip": "Dit formaat vormt alleen een basis onder de File Search-backend."
+      }
+    },
+    "rowActions": {
+      "view": "Bekijken",
+      "actions": "Acties",
+      "open": "Openen",
+      "rename": "Naam wijzigen",
+      "autoManaged": "Automatisch beheerd",
+      "delete": "Verwijderen"
+    },
+    "deleteDocument": {
+      "title": "Dit document verwijderen?",
+      "description": "<name></name> wordt uit je corpus verwijderd en het geheugen van je twin wordt zonder dit document opnieuw geïndexeerd. Dit kan niet ongedaan worden gemaakt."
+    },
+    "deleteProject": {
+      "title": "Dit project verwijderen?",
+      "description": "<name></name> wordt uit je portfolio verwijderd. Eventuele bestanden en notities ervan blijven in je corpus. Dit kan niet ongedaan worden gemaakt.",
+      "fallbackName": "Dit project",
+      "confirmLabel": "Project verwijderen"
+    },
+    "projectsEmpty": "Nog geen projecten — gebruik <add>Toevoegen</add> hierboven.",
+    "status": {
+      "live": "Live",
+      "wip": "In behandeling",
+      "archived": "Gearchiveerd"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "Live",
+      "wip": "In behandeling",
+      "archived": "Gearchiveerd"
+    },
+    "notFound": {
+      "title": "Project niet gevonden",
+      "description": "Geen project komt overeen met <slug></slug>. Het is mogelijk hernoemd of verwijderd."
+    },
+    "fields": {
+      "name": "Naam",
+      "slug": "Slug",
+      "slugHint": "URL-veilig, kebab-case.",
+      "slugHintLocked": "Vergrendeld — dit project heeft bijgevoegde inhoud (README/uploads), dus de URL kan niet veranderen.",
+      "description": "Beschrijving",
+      "tags": "Tags",
+      "tagsHint": "Door komma's gescheiden.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "Jaar",
+      "yearPlaceholder": "2025",
+      "status": "Status",
+      "statusHint": "Wordt als badge op de kaart getoond.",
+      "icon": "Pictogram",
+      "iconHint": "Optioneel. Vervangt de initialenchip.",
+      "liveUrl": "Live URL",
+      "liveUrlHint": "De geïmplementeerde app (optioneel).",
+      "liveUrlPlaceholder": "https://voorbeeld.nl",
+      "repoUrl": "Repo-URL",
+      "repoUrlHint": "GitHub of broncode (optioneel).",
+      "repoUrlPlaceholder": "https://github.com/jij/repo"
+    },
+    "caseStudy": {
+      "title": "Case study (optioneel)",
+      "description": "Voeg een dieper verhaal toe voor de detailpagina van het project.",
+      "problem": "Probleem",
+      "approach": "Aanpak",
+      "outcome": "Resultaat",
+      "learning": "Lering",
+      "learningHint": "Wat heb je geleerd? (optioneel)"
+    },
+    "dropzone": {
+      "prompt": "Sleep <md></md>- / <txt></txt>-bestanden hierheen, of",
+      "uploadFiles": "Bestanden uploaden",
+      "savedAs": "Opgeslagen als <pattern></pattern> en geïndexeerd met je corpus.",
+      "noFiles": "Nog geen bestanden geüpload voor dit project."
+    },
+    "docEditor": {
+      "newNoteTitle": "Nieuwe notitie",
+      "backToKnowledge": "Terug naar Kennis",
+      "deleteAria": "{name} verwijderen",
+      "confirmDeleteAria": "Bevestig verwijderen van {name} — permanent",
+      "delete": "Verwijderen",
+      "confirmDelete": "Verwijderen bevestigen",
+      "confirmDeleteStatus": "Druk nogmaals op verwijderen bevestigen om dit document permanent te verwijderen.",
+      "fileNameLabel": "Bestandsnaam",
+      "fileNameHint": ".md, .mdx of .txt — standaard .md als je de extensie weglaat.",
+      "tabSource": "Broncode",
+      "tabEdit": "Bewerken",
+      "tabPreview": "Voorvertoning",
+      "textareaSourceAria": "Documentbroncode",
+      "textareaContentAria": "Documentinhoud (markdown)",
+      "textareaPlaceholder": "# Titel\n\nSchrijf in markdown — feiten, verhalen, projecten, meningen…",
+      "nothingToPreview": "Nog niets om voor te vertonen.",
+      "reindexAfterSaving": "Herindexeren na opslaan",
+      "reindexNeedsKey": "Voeg een Gemini-sleutel toe om te herindexeren",
+      "createNote": "Notitie aanmaken",
+      "save": "Opslaan",
+      "binary": {
+        "imageTitle": "Dit is een afbeelding",
+        "binaryTitle": "Dit is een binair document",
+        "imageBody": "Afbeeldingen worden geïndexeerd via Gemini File Search (multimodaal) maar kunnen hier niet worden bekeken of bewerkt.",
+        "binaryBody": "Dit bestand wordt geïndexeerd via Gemini File Search maar kan hier niet als tekst worden bekeken of bewerkt.",
+        "replaceHint": "Verwijder het en upload het opnieuw om het te vervangen."
+      },
+      "toast": {
+        "nameRequired": "Geef de notitie een naam (bijv. notes.md).",
+        "saveFailed": "Opslaan mislukt.",
+        "reindexFailed": "Opgeslagen, maar herindexeren mislukt — probeer het opnieuw vanuit Instellingen.",
+        "created": "{name} aangemaakt",
+        "saved": "{name} opgeslagen",
+        "reindexedDescription": "Opnieuw geïndexeerd in het geheugen van je twin.",
+        "reindexHintDescription": "Herindexeer in Instellingen om het geheugen van je twin bij te werken.",
+        "saveNetworkError": "Netwerkfout — opslaan mislukt.",
+        "deleteFailed": "Verwijderen mislukt.",
+        "removed": "{name} verwijderd",
+        "deleteNetworkError": "Netwerkfout — verwijderen mislukt."
+      }
+    },
+    "reindex": {
+      "indexing": "Indexeren…",
+      "reindex": "Herindexeren",
+      "indexNow": "Nu indexeren",
+      "rebuildHint": "Herbouwt de index vanuit je huidige corpus.",
+      "firstTimeHint": "Bouwt de index voor de eerste keer.",
+      "toast": {
+        "indexFailed": "Indexeren mislukt.",
+        "reindexed": "Je corpus opnieuw geïndexeerd",
+        "freshIndex": "Een nieuwe index gebouwd",
+        "itemCount": "{count, plural, one {# item.} other {# items.}}",
+        "networkError": "Netwerkfout — indexeren mislukt."
+      }
+    },
+    "graph": {
+      "canvasAria": "Kennisgraaf: {nodeCount} verbonden knooppunten over {docCount, plural, one {# document} other {# documenten}}, projecten, onderwerpen en tags. Gebruik de pijltjestoetsen om te pannen, plus en min om te zoomen.",
+      "zoomIn": "Inzoomen",
+      "zoomOut": "Uitzoomen",
+      "resetView": "Weergave resetten",
+      "closeDetails": "Details sluiten",
+      "detailsAria": "{kind}-details: {label}",
+      "openDocument": "Document openen",
+      "open": "Openen",
+      "linkedTo": "Gekoppeld aan {list}.",
+      "standalone": "Nog niet gekoppeld aan andere onderwerpen of projecten — een losstaande bron.",
+      "kind": {
+        "self": {
+          "label": "Jij",
+          "blurb": "Het centrum van je twin — alles komt hier weer samen."
+        },
+        "document": {
+          "label": "Document",
+          "blurb": "Een bronbestand waaruit je twin ophaalt."
+        },
+        "topic": {
+          "label": "Onderwerp",
+          "blurb": "Een sectiekop die over je documenten wordt gedeeld."
+        },
+        "project": {
+          "label": "Project",
+          "blurb": "Iets wat je hebt gebouwd."
+        },
+        "tag": {
+          "label": "Tag",
+          "blurb": "Een thema dat over projecten wordt gedeeld."
+        }
+      },
+      "legend": {
+        "self": "Jij",
+        "documents": "Documenten",
+        "topics": "Onderwerpen",
+        "projects": "Projecten",
+        "tags": "Tags"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# document} other {# documenten}}",
+        "topic": "{count, plural, one {# onderwerp} other {# onderwerpen}}",
+        "project": "{count, plural, one {# project} other {# projecten}}",
+        "tag": "{count, plural, one {# tag} other {# tags}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {Document} other {Documenten}}",
+        "topic": "{count, plural, one {Onderwerp} other {Onderwerpen}}",
+        "project": "{count, plural, one {Project} other {Projecten}}",
+        "tag": "{count, plural, one {Tag} other {Tags}}"
+      }
+    },
+    "map": {
+      "closeMap": "Kaart sluiten",
+      "close": "Sluiten",
+      "emptyTitle": "Je kaart groeit naarmate je herinneringen toevoegt",
+      "emptyBody": "Voeg een document toe of interview je twin, en de verbanden die we over je leren worden hier getekend."
+    },
+    "projectIcon": {
+      "uploadAria": "Een projectpictogram uploaden",
+      "remove": "Verwijderen",
+      "hint": "Vierkante PNG/SVG. Valt terug op initialen.",
+      "toast": {
+        "notImage": "Kies een afbeeldingsbestand.",
+        "tooLarge": "Die afbeelding is te groot (max 8 MB).",
+        "readFailed": "Kon die afbeelding niet lezen — probeer een andere."
+      }
+    },
+    "interviewAbout": "Interview over {name}",
+    "interviewAboutThis": "Interview hierover"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "Toegankelijkheidsscore {score} van 100",
+    "a11yBadgeTitle": "WCAG AA-score {score}/100 (slechtste van licht/donker)",
+    "add": "Toevoegen",
+    "appIconsNote": "App-pictogrammen gebruiken automatisch je logo.",
+    "applyAndSave": "Toepassen & opslaan",
+    "attachScreenshot": "Een screenshot bijvoegen",
+    "autoFixToAA": "Automatisch corrigeren naar AA",
+    "borderRadius": "Randstraal",
+    "brandBasics": "Merkbasis",
+    "brandBasicsDescription": "Je logo en de creditbadge in de footer. Naam & slogan staan in Identiteit.",
+    "brandLoading": "Merk laden…",
+    "brandSaved": "Opgeslagen ✓",
+    "colorsEditingPrefix": "Je bewerkt het",
+    "colorsEditingSuffix": "moduspalet. Wissel van modus in de bovenbalk om de andere kant te bewerken.",
+    "copied": "Gekopieerd",
+    "copyCss": "CSS kopiëren",
+    "describeTheVibe": "Beschrijf de sfeer",
+    "failingPairs": "Mislukte paren · {count}",
+    "fontCustomCurrent": "huidig",
+    "fontCustomOption": "Aangepast — {family}",
+    "fontFallbackNote": "Stacks vallen terug op een systeemfamilie, zodat de voorvertoning altijd wordt weergegeven, zelfs als een webfont lokaal niet is geïnstalleerd.",
+    "fontFamily": "Lettertypefamilie",
+    "fontMono": "Mono",
+    "fontMonoPlaceholder": "Kies een monospace…",
+    "fontPickPlaceholder": "Kies een lettertype…",
+    "fontSans": "Schreefloos",
+    "fontSansPlaceholder": "Kies een schreefloos lettertype…",
+    "fontSerif": "Schreef",
+    "fontSerifPlaceholder": "Kies een schreeflettertype…",
+    "footNote": "WCAG 2.1 · tekst 4,5:1 (AA) / 7:1 (AAA), UI-elementen 3:1 (1.4.11). Decoratieve randen zijn adviserend — ze tellen niet mee voor de score. Doorschijnende waarden worden over hun achtergrond samengesteld.",
+    "generate": "Genereren",
+    "generateSubtitle": "Beschrijf een sfeer, zet een screenshot neer, of plak een URL.",
+    "generateTitle": "Een thema genereren",
+    "groupDecorative": "Decoratief",
+    "groupText": "Tekst",
+    "groupUiElements": "UI-elementen",
+    "keyGateAddOneIn": "Voeg er een toe in",
+    "keyGatePrefix": "AI-generatie heeft een",
+    "keyGateSettingsLink": "Instellingen → Sleutels",
+    "keyGateSuffix": "— of gebruik Verras me, kies een preset, of bewerk de tokens direct.",
+    "letterSpacing": "Letterafstand",
+    "letterSpacingNotePrefix": "Standaardafstand voor het voorvertoningsvlak. Overschrijf per component met de",
+    "letterSpacingNoteSuffix": "hulpklassen.",
+    "levelLarge": "Groot",
+    "levelSubtle": "Subtiel",
+    "logoStyle": "Logostijl",
+    "logoStyleMonogram": "Monogram (mijn initialen)",
+    "logoStylePhoto": "Mijn persoonlijke foto hergebruiken",
+    "logoStyleUpload": "Een logo uploaden",
+    "logoStyleWordmark": "Sitenaam (tekst)",
+    "logoUpload": {
+      "errorNotImage": "Kies een afbeeldingsbestand.",
+      "errorTooLarge": "Die afbeelding is te groot (max 8 MB).",
+      "errorReadFailed": "Kon die afbeelding niet lezen — probeer een andere.",
+      "uploadAriaLabel": "Een logo uploaden",
+      "description": "Een PNG of SVG met een transparante achtergrond werkt het best. Indien ingesteld vervangt het je sitenaam in de header.",
+      "remove": "Logo verwijderen"
+    },
+    "modeDark": "donker",
+    "modeDarkLabel": "Donker",
+    "modeLight": "licht",
+    "modeLightLabel": "Licht",
+    "modeSwitch": {
+      "switchToDark": "Overschakelen naar donkere modus",
+      "switchToLight": "Overschakelen naar lichte modus",
+      "colorMode": "Kleurmodus",
+      "lightMode": "Lichte modus",
+      "darkMode": "Donkere modus"
+    },
+    "openColorPicker": "Kleurkiezer openen voor {token}",
+    "outOf100": "/100",
+    "pasteUrl": "Een URL plakken",
+    "photoHint": "Gebruikt je persoonlijke foto uit Identiteit.",
+    "photoHintNoAvatar": "Gebruikt je persoonlijke foto uit Identiteit — voeg er eerst een toe in Identiteit.",
+    "poweredByLabel": "“Powered by”-badge tonen",
+    "presetCurrentTheme": "Huidig thema",
+    "presetCustom": "Aangepast",
+    "presetCustomAaFixed": "Aangepast (AA-gecorrigeerd)",
+    "presetFromScreenshot": "Uit screenshot",
+    "presetFromUrl": "Uit {host}",
+    "presetFromVibe": "Sfeer: {vibe}",
+    "presets": "Presets",
+    "previewCards": "Kaarten",
+    "previewDashboard": "Dashboard",
+    "previewPalette": "Palet",
+    "previewSite": "Site",
+    "previewTypography": "Typografie",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "Geen",
+    "radiusNote": "Eén bron — sm/md/lg/xl worden bij export afgeleid.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "Thema willekeurig maken",
+    "randomizeTitle": "Willekeurig",
+    "removeImage": "Afbeelding verwijderen",
+    "removeUrl": "URL verwijderen",
+    "requirementAdvisory": "adviserend",
+    "save": "Opslaan",
+    "saveBrand": "Merk opslaan",
+    "saving": "Opslaan…",
+    "shadow": "Schaduw",
+    "shadowBold": "Sterkere lift, ~2× standaarddekking.",
+    "shadowBrutal": "Harde verschuivingen, geen vervaging — voor brutalisme / neobrutalisme.",
+    "shadowDefault": "shadcn-standaarden — zachte verhoging.",
+    "shadowNone": "Vlak — nergens schaduwen.",
+    "shadowSoft": "Subtiele omgevingsdiepte, laag contrast.",
+    "subtitleAllPairsAA": "Alle paren halen AA.",
+    "subtitleFailingAA": "{count, plural, one {# paar} other {# paren}} haalt AA niet.",
+    "subtitleNoHardFailures": "Geen harde mislukkingen.",
+    "surpriseMe": "Verras me",
+    "tabA11y": "A11y",
+    "tabBrand": "Merk",
+    "tabColors": "Kleuren",
+    "tabControls": "Bedieningselementen",
+    "tabGenerate": "Genereren",
+    "tabOther": "Overig",
+    "tabPreview": "Voorvertoning",
+    "tabType": "Type",
+    "themeSuggestionsAriaLabel": "Themasuggesties",
+    "themeToggle": {
+      "toggleDarkMode": "Donkere modus wisselen"
+    },
+    "toastAlreadyAA": "Al AA — niets te corrigeren.",
+    "toastAutoFixedToAA": "Automatisch gecorrigeerd naar AA.",
+    "toastChooseImage": "Kies een afbeeldingsbestand.",
+    "toastClipboardBlocked": "Klembord geblokkeerd — kopiëren mislukt.",
+    "toastCopied": "globals.css naar klembord gekopieerd",
+    "toastFixedToAA": "{count, plural, one {# paar} other {# paren}} naar AA gecorrigeerd",
+    "toastFixedToAADescription": "Tint + chroma behouden.",
+    "toastGenerateFailed": "Kon geen thema genereren — probeer het opnieuw.",
+    "toastGenerateNetworkError": "Netwerkfout — genereren mislukt.",
+    "toastImageReadFailed": "Kon die afbeelding niet lezen — probeer een andere.",
+    "toastImageTooLarge": "Die afbeelding is te groot (max 8 MB).",
+    "toastRandomized": "Willekeurig · {label}",
+    "toastSaveFailed": "Kon het thema niet opslaan.",
+    "toastSaveNetworkError": "Netwerkfout — opslaan mislukt.",
+    "toastSaved": "Opgeslagen in app/theme.css — herlaad om het over de hele site te zien",
+    "toastSurprise": "Verrassing · {label}",
+    "toastThemeGenerated": "Thema gegenereerd",
+    "tokenOnToken": "{fg} op {bg}",
+    "trackingNormal": "Normaal",
+    "trackingTight": "Krap",
+    "trackingTighter": "Krapper",
+    "trackingWide": "Wijd",
+    "trackingWider": "Wijder",
+    "trackingWidest": "Wijdst",
+    "typeYourOwnVibePrefix": "Of typ hieronder je eigen sfeer. · druk op",
+    "typeYourOwnVibeSuffix": "om te schudden",
+    "urlPlaceholder": "Plak een URL — bijv. linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "First-run-setup"
+    },
+    "nav": {
+      "back": "Terug",
+      "next": "Volgende",
+      "saving": "Opslaan…",
+      "saved": "Opgeslagen",
+      "finishAndSave": "Afronden & opslaan"
+    },
+    "preview": {
+      "show": "Bekijk je site",
+      "hide": "Voorvertoning verbergen",
+      "liveLabel": "Live voorvertoning",
+      "defaultName": "Je naam",
+      "defaultRole": "Je rol",
+      "defaultHeroSubtitle": "Vraag me over mijn werk, mijn smaak, of waar ik aan bouw.",
+      "defaultCtaLabel": "Neem contact op",
+      "defaultComposerPlaceholder": "Vraag me wat je wilt…",
+      "portfolio": "Portfolio",
+      "newChat": "Nieuwe chat",
+      "searchChats": "Chats zoeken",
+      "projects": "Projecten",
+      "recent": "Recent",
+      "recentChatExample": "Wat heb je onlangs gebouwd?",
+      "heroGreeting": "Hoi, ik ben {firstName}."
+    },
+    "previewMode": {
+      "light": "Licht",
+      "system": "Systeem",
+      "dark": "Donker",
+      "ariaLabel": "Voorvertoning in {mode}-modus"
+    },
+    "interview": {
+      "defaultName": "je twin"
+    },
+    "save": {
+      "configFailed": "Opslaan van configuratie mislukt ({status})",
+      "themeFailed": "Opslaan van thema mislukt ({status})",
+      "genericError": "Er is iets misgegaan tijdens het opslaan.",
+      "defaultHeroSubtitle": "Vraag me over mijn werk, mijn smaak, of waar ik aan bouw.",
+      "defaultComposerPlaceholder": "Wat zou je willen weten?"
+    },
+    "steps": {
+      "identity": {
+        "label": "Identiteit",
+        "title": "Wie is je twin?",
+        "blurb": "Alleen je naam en rol — je twin vult de rest in."
+      },
+      "brand": {
+        "label": "Merk",
+        "title": "Maak het je eigen",
+        "blurb": "Kies een look — die wordt over de hele pagina voorvertoond. Links zijn optioneel."
+      },
+      "models": {
+        "label": "Modellen",
+        "title": "Kies het brein",
+        "blurb": "Kies het model waarmee je twin antwoordt."
+      },
+      "usage": {
+        "label": "Gebruik",
+        "title": "Stel je richtlijnen in",
+        "blurb": "Dagelijkse limieten zodat je AI-budget in jouw controle blijft."
+      },
+      "corpus": {
+        "label": "Geheugen",
+        "title": "Geef het je verhaal",
+        "blurb": "Laat je twin je interviewen — of plak / upload een paar dingen. Je kunt dit overslaan."
+      },
+      "review": {
+        "label": "Controle",
+        "title": "Controleren & lanceren",
+        "blurb": "Bevestig alles, sla daarna op en ga live."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "Je naam",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "Rol of vak",
+        "placeholder": "Applied AI, UX Lead"
+      },
+      "derivedHint": "Meer hebben we niet nodig — de begroeting, kop en herotekst van je twin worden hieruit ingevuld. Pas nu hieronder iets aan, of verfijn het later in het beheer, de Theme Studio, of door je twin je te laten <interview>interviewen</interview>.",
+      "voiceSection": {
+        "title": "Stem & details fijnafstemmen",
+        "description": "Begroeting, kop, bio en richtlijnen — allemaal optioneel."
+      },
+      "shortBio": {
+        "label": "Korte bio",
+        "placeholder": "Een zin of twee over wie je bent en wat je bouwt.",
+        "hint": "Een verankerende samenvatting. Je volledige verhaal staat in het corpus dat je later synchroniseert."
+      },
+      "headline": {
+        "label": "Headerkop",
+        "placeholder": "Applied AI, UX Lead bij Acme"
+      },
+      "subheadline": {
+        "label": "Header-subregel",
+        "placeholder": "Een korte slogan (optioneel)"
+      },
+      "greeting": {
+        "label": "Chatbegroeting",
+        "placeholder": "Hoi — ik ben een AI-versie van {name}. Vraag me over mijn werk, projecten of achtergrond.",
+        "hint": "Het eerste bericht dat een bezoeker ziet wanneer de chat opent."
+      },
+      "positioning": {
+        "label": "Stem & positionering",
+        "placeholder": "Antwoord in de eerste persoon, warm en bondig. Blijf gegrond in de opgehaalde context — verzin nooit feiten.",
+        "hint": "Vrije-tekstregels die in de systeemprompt worden geïnjecteerd — toon, framing en hoe je met onbekenden omgaat."
+      },
+      "guardrails": {
+        "label": "Richtlijnen",
+        "placeholder": "Geef alleen feiten weer die door de opgehaalde CONTEXT worden ondersteund.\nVerzin nooit werkgevers, data of cijfers.\nWeet je het niet zeker, zeg dat dan en bied aan om door te verwijzen.",
+        "hint": "Eén harde regel per regel. Strikt afgedwongen in de systeemprompt."
+      },
+      "linksSection": {
+        "title": "Waar je te vinden bent",
+        "description": "Links die op je site worden getoond — en nuttige context voor je twin. Allemaal optioneel."
+      },
+      "email": {
+        "label": "E-mail"
+      },
+      "derived": {
+        "whoNamed": "{first}'s AI-twin",
+        "whoUnnamed": "een AI-twin",
+        "greeting": "Hoi — ik ben {who}. Vraag me over mijn werk, hoe ik denk, of waar ik aan bouw.",
+        "shortBio": "{role}. Vraag me over mijn werk, hoe ik denk, en waar ik aan bouw.",
+        "positioningWithRole": "Antwoord in de eerste persoon, warm en bondig, als een doordachte, ervaren {role}. Blijf gegrond in de opgehaalde context — verzin nooit feiten, titels, data of cijfers. Begin met het resultaat, dan het hoe. Weet je het niet, zeg dat dan en bied aan om door te verwijzen.",
+        "positioning": "Antwoord in de eerste persoon, warm en bondig. Blijf gegrond in de opgehaalde context — verzin nooit feiten, titels, data of cijfers. Begin met het resultaat, dan het hoe. Weet je het niet, zeg dat dan en bied aan om door te verwijzen."
+      }
+    },
+    "brand": {
+      "themeLabel": "Thema",
+      "themeDescription": "Gooi de dobbelsteen of kies een startpalet — de hele pagina (kleuren, hoeken, schaduwen, fonts) wordt direct bijgewerkt. Laat het ongemoeid om het huidige thema te behouden.",
+      "ctaSection": {
+        "title": "Call-to-action & footer",
+        "description": "Je headerknop en de “powered by”-vermelding — allemaal optioneel."
+      },
+      "ctaLabel": {
+        "label": "Label van de headerknop",
+        "placeholder": "Neem contact op"
+      },
+      "ctaHref": {
+        "label": "Link van de headerknop"
+      },
+      "poweredBy": {
+        "label": "“Powered by Twinfolio” tonen",
+        "description": "Een kleine footervermelding. Zet hem uit voor een volledig white-label-site."
+      }
+    },
+    "models": {
+      "defaultLabel": "Standaardmodel",
+      "loadingCatalog": "Catalogus laden…",
+      "catalogFailed": "Kon de live catalogus niet laden — voer direct een OpenRouter-model-id in.",
+      "pickerPlaceholder": "Selecteer het standaardmodel…",
+      "freeNote": "<strong>Gratis modellen werken hier uitstekend.</strong> De $0-modellen van OpenRouter draaien via dezelfde chat-API (met snelheidslimiet — ongeveer 20/min en 50/dag, ~1.000/dag zodra je $10 aan krediet hebt toegevoegd). Het geheugen van je twin draait hoe dan ook op Gemini File Search, dus een gratis model heeft geen effect op het ophalen."
+    },
+    "usage": {
+      "intro": "Je twin draait op <your>jouw</your> AI-budget. Deze limieten voorkomen dat één bezoeker — of een drukke dag — het droogtrekt.",
+      "enforce": {
+        "label": "Gebruikslimieten afdwingen",
+        "description": "Wanneer uit, worden de limieten hieronder genegeerd en is de chat ongemeten."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "Per bezoeker / dag",
+          "hint": "Beurten die één bezoeker per dag krijgt."
+        },
+        "siteTurns": {
+          "label": "Sitebeurten / dag",
+          "hint": "Totaal aantal beurten over alle bezoekers."
+        },
+        "siteTokens": {
+          "label": "Sitetokens / dag",
+          "hint": "Totaal tokenbudget per dag."
+        }
+      },
+      "cost": {
+        "title": "Geschatte kosten bij deze limieten",
+        "freeModel": "Gratis model",
+        "perDay": "/dag",
+        "perVisitorCaption": "Per bezoeker, bij hun limiet",
+        "siteWideCaption": "Site-breed plafond",
+        "footnote": "Ruwe schatting met <model></model> bij ~{tokens} tokens/beurt — de werkelijke kosten variëren met de berichtlengte."
+      },
+      "limitMessage": {
+        "label": "Bericht bij bereikte limiet",
+        "placeholder": "Deze demo draait op het eigen AI-budget van de eigenaar, dat voor vandaag op is. Kom morgen terug.",
+        "hint": "Getoond aan een bezoeker wanneer een limiet wordt bereikt."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "Verbind je sleutels",
+        "description": "Nodig voor het interview, de chat en het geheugen — opgeslagen in je omgeving, nooit meer getoond.",
+        "intro": "Je twin <talks>praat</talks> via OpenRouter en <remembers>onthoudt</remembers> via Gemini File Search — een beheerde store zonder database.",
+        "openrouterLabel": "OpenRouter API-sleutel",
+        "geminiLabel": "Gemini API-sleutel"
+      },
+      "interview": {
+        "title": "Laat je twin je interviewen",
+        "recommended": "Aanbevolen",
+        "descriptionVoice": "Een realtime spraakgesprek (of typ in plaats daarvan) — het vraagt naar je werk en zet je antwoorden om in rijke corpusinvoer, hier in een paar minuten.",
+        "descriptionText": "Het vraagt naar je werk en zet je antwoorden om in rijke corpusinvoer — de meeste context die je het kunt geven, in een paar minuten.",
+        "startButton": "Interview starten",
+        "needKey": "Voeg hierboven een OpenRouter-sleutel (tekst) of een Gemini-sleutel (spraak) toe om het in te schakelen.",
+        "textReady": "Tekstinterview gereed. Voeg hierboven een Gemini-sleutel toe voor realtime spraak."
+      },
+      "manual": {
+        "title": "Of voeg het zelf toe",
+        "description": "Een paar regels, of een cv / LinkedIn-export.",
+        "storyLabel": "Je verhaal",
+        "storyPlaceholder": "Een regel of twee — wie je bent, wat je doet, een paar projecten waar je trots op bent.",
+        "storeReady": "Geïndexeerd — store gereed",
+        "indexing": "Indexeren…",
+        "indexButton": "Indexeer wat ik heb toegevoegd",
+        "indexHint": "Indexeert je geplakte verhaal + eventuele geüploade bestanden.",
+        "indexNeedKey": "Voeg hierboven een Gemini-sleutel toe om te indexeren."
+      },
+      "toast": {
+        "indexFailed": "Kon je verhaal niet indexeren.",
+        "indexed": "Geïndexeerd — je twin kan er nu op putten",
+        "indexedCount": "{count, plural, one {# item} other {# items}} in de store.",
+        "indexNetworkError": "Netwerkfout — indexeren mislukt."
+      },
+      "upload": {
+        "addFailed": "Kon die bestanden niet toevoegen.",
+        "added": "{count, plural, one {# bestand} other {# bestanden}} aan je corpus toegevoegd.",
+        "networkError": "Netwerkfout — uploaden mislukt.",
+        "uploading": "Uploaden…",
+        "dropzone": "Zet een cv of document neer — of klik om te bladeren",
+        "inCorpus": "{count} in corpus"
+      }
+    },
+    "review": {
+      "customTheme": "Aangepast thema",
+      "unchangedTheme": "Ongewijzigd (huidig thema)",
+      "sections": {
+        "identity": "Identiteit",
+        "look": "Look",
+        "models": "Modellen",
+        "memoryAndKeys": "Geheugen & sleutels"
+      },
+      "rows": {
+        "name": "Naam",
+        "role": "Rol",
+        "theme": "Thema",
+        "poweredBy": "Powered-by-vermelding",
+        "default": "Standaard",
+        "openrouterKey": "OpenRouter-sleutel",
+        "geminiKey": "Gemini-sleutel",
+        "fileSearchStore": "File Search-store",
+        "contentSource": "Inhoudsbron",
+        "indexableFiles": "Indexeerbare bestanden"
+      },
+      "values": {
+        "shown": "Getoond",
+        "hidden": "Verborgen",
+        "notProvisioned": "Niet ingericht",
+        "localFiles": "Lokale bestanden",
+        "fileCount": "{count, plural, one {# bestand} other {# bestanden}}"
+      },
+      "status": {
+        "ready": "Gereed",
+        "missing": "Ontbreekt"
+      },
+      "reassurance": {
+        "withTheme": "Opslaan schrijft je configuratie weg en past het gekozen thema toe, en brengt je daarna naar je live site. Er wordt niets gepubliceerd totdat je opslaat, en je kunt deze setup opnieuw uitvoeren of later alles aanpassen vanuit het beheergedeelte.",
+        "noTheme": "Opslaan schrijft je configuratie weg en brengt je naar je live site. Er wordt niets gepubliceerd totdat je opslaat, en je kunt deze setup opnieuw uitvoeren of later alles aanpassen vanuit het beheergedeelte."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Kies een afbeeldingsbestand.",
+      "errorTooLarge": "Die afbeelding is te groot (max 8 MB).",
+      "errorReadFailed": "Kon die afbeelding niet lezen — probeer een andere.",
+      "uploadAriaLabel": "Een avatar uploaden",
+      "label": "Avatar",
+      "hint": "Sleep & zet neer of klik om te uploaden. Tot die tijd gebruiken we je initialen.",
+      "remove": "Verwijderen"
+    },
+    "stepSwitcher": {
+      "stepCount": "Stap {current} van {total}",
+      "title": "Spring naar een stap",
+      "description": "Navigeer tussen de setupstappen."
+    },
+    "themePicker": {
+      "surpriseToast": "Verrassing — {label}",
+      "surpriseMe": "Verras me",
+      "fullControl": "Wil je volledige controle over kleuren, fonts, randstraal en schaduwen? <studioLink>Open de Theme Studio</studioLink> na de setup."
+    },
+    "keyField": {
+      "connected": "Verbonden",
+      "disconnect": "Verbinding verbreken",
+      "removing": "Verwijderen…",
+      "replace": "Vervangen",
+      "replacePlaceholder": "Plak de vervangende sleutel",
+      "showKey": "Sleutel tonen",
+      "hideKey": "Sleutel verbergen",
+      "cancel": "Annuleren",
+      "test": "Testen",
+      "testing": "Testen",
+      "save": "Opslaan",
+      "saving": "Opslaan",
+      "valid": "Geldig",
+      "keySaved": "Er is een sleutel opgeslagen.",
+      "saved": "{label} opgeslagen.",
+      "removed": "{label} verwijderd.",
+      "validationFailed": "Validatie mislukt.",
+      "validatorUnreachable": "Kon de validator niet bereiken. Probeer het opnieuw.",
+      "saveFailed": "Opslaan mislukt.",
+      "removeFailed": "Kon de sleutel niet verwijderen.",
+      "serverUnreachable": "Kon de server niet bereiken. Probeer het opnieuw."
+    }
+  },
+  "interview": {
+    "title": "Interview",
+    "endAndReview": "Beëindigen & controleren",
+    "backToSetup": "Terug naar setup",
+    "closeInterview": "Interview sluiten",
+    "back": "Terug",
+    "projectLabel": "Project · {name}",
+    "voiceOffReason": "Spraak is uitgeschakeld in de instellingen.",
+    "voiceNoGeminiReason": "Voeg een Gemini-sleutel toe om spraak in te schakelen.",
+    "chooser": {
+      "title": "Vertel je twin je verhaal",
+      "titleProject": "Vertel je twin over {name}",
+      "description": "Je twin antwoordt als jou, dus het helpt om je verhaal te kennen. Loop een paar vragen door en je antwoorden worden notities die het kan oproepen wanneer bezoekers chatten. Praat het hardop door, of typ in je eigen tempo.",
+      "descriptionProject": "Een paar snelle vragen over {name} — het probleem, hoe je het hebt gebouwd, hoe het ging. Je antwoorden worden notities waar je twin op kan putten wanneer bezoekers ernaar vragen. Praat het door, of typ — wat het makkelijkst is.",
+      "voiceTitle": "Spraak",
+      "voiceBadge": "Meest natuurlijk",
+      "voiceDescription": "Een realtime gesproken gesprek met Gemini Live. Praat gewoon — het vraagt en luistert.",
+      "textTitle": "Tekst",
+      "textDescription": "Typ je antwoorden in je eigen tempo. Werkt overal — geen microfoon nodig.",
+      "textNoOpenRouterReason": "Verbind OpenRouter voor een echt interview"
+    },
+    "voice": {
+      "splashTitle": "Praat het door met {name}",
+      "splashDescription": "Antwoord hardop en je woorden worden het geheugen van je twin — alleen je microfoon, en alleen de transcriptie wordt bewaard.",
+      "start": "Spraakinterview starten",
+      "preferToType": "Liever typen?",
+      "errorTitle": "De spraaksessie is gestopt",
+      "errorFallback": "Er onderbrak iets het gesprek.",
+      "tryAgain": "Opnieuw proberen",
+      "reviewCaptured": "Bekijk wat we hebben vastgelegd",
+      "statusConnecting": "Verbinden…",
+      "statusPaused": "Gepauzeerd — hervat wanneer je klaar bent",
+      "statusMuted": "Gedempt — tik op de microfoon om te hervatten",
+      "statusListening": "Aan het luisteren — praat gewoon tegen {name}",
+      "statusEnded": "Gesprek beëindigd",
+      "costSoFar": "~{amount} tot nu toe",
+      "transcriptLabel": "Interviewtranscriptie",
+      "mute": "Microfoon dempen",
+      "unmute": "Microfoon ontdempen",
+      "pause": "Interview pauzeren",
+      "resume": "Interview hervatten"
+    },
+    "text": {
+      "placeholder": "Typ je antwoord…"
+    },
+    "review": {
+      "heading": "Interview voltooid",
+      "captured": "{count} regels vastgelegd in het gesprek.",
+      "nothingCaptured": "Er zijn deze keer geen antwoorden vastgelegd."
+    },
+    "cost": {
+      "heading": "Wat dit kostte",
+      "conversationTitle": "Het gesprek (Gemini Live)",
+      "noUsage": "Voor deze sessie is geen gebruik gerapporteerd.",
+      "tokens": "{count, number} tokens",
+      "textNote": "Het tekstinterview draait op je OpenRouter-chatmodel en wordt door OpenRouter gefactureerd tegen het per-token-tarief van dat model (doorgaans een fractie van een cent voor een kort gesprek).",
+      "savingTitle": "Opslaan in geheugen",
+      "noteActual": "Werkelijke kosten, uit je opgeslagen notities.",
+      "noteNotIndexed": "Opgeslagen, nog niet aan het geheugen toegevoegd — geen kosten.",
+      "noteEstimated": "Geschat op basis van het gesprek — meestal iets minder eenmaal opgeslagen.",
+      "addNotesLabel": "Voeg je notities toe aan het geheugen",
+      "tokensOneTime": "{count, number} tokens · eenmalig",
+      "storageLabel": "Opslag + elke toekomstige vraag",
+      "disclaimer": "Alleen schattingen · tarieven laatst geverifieerd op {date} · audiotokens worden hoger gefactureerd dan tekst.",
+      "free": "gratis"
+    },
+    "result": {
+      "indexedTitle": "Toegevoegd aan het geheugen van je twin",
+      "savedTitle": "Opgeslagen",
+      "indexedNote": "Je twin put hier in toekomstige gesprekken op.",
+      "downloadDistilled": "Download de gedistilleerde notities"
+    },
+    "download": {
+      "transcriptHeading": "Interviewtranscriptie",
+      "youLabel": "Jij"
+    },
+    "save": {
+      "addThisTo": "Voeg dit toe aan",
+      "projectPrefix": "Project ·",
+      "lockedToProject": "Dit interview ging over {name}, dus het wordt bij dat project opgeslagen.",
+      "optionProfile": "Mijn profiel — algemeen over mij",
+      "optionProject": "Project · {name}",
+      "optionNew": "+ Nieuw project…",
+      "newNamePlaceholder": "Projectnaam (bijv. Twinfolio)",
+      "suggestedHint": "Voor jou voorgesteld — wijzig het als dit over iets anders ging.",
+      "findingHint": "De beste plek hiervoor zoeken…"
+    },
+    "profile": {
+      "heading": "Je profiel bijwerken?",
+      "description": "Dit interview suggereert deze identiteitswijzigingen. Laat aan staan om ze toe te passen bij het opslaan.",
+      "applyAria": "{label}-update toepassen"
+    },
+    "actions": {
+      "startAnother": "Nog een starten",
+      "downloadTranscript": "Transcriptie downloaden",
+      "done": "Klaar",
+      "saving": "Opslaan…",
+      "saveToMemory": "Opslaan in geheugen",
+      "discard": "Verwerpen",
+      "close": "Sluiten"
+    },
+    "toast": {
+      "saveError": "Kon niet opslaan in het geheugen van je twin.",
+      "saved": "Opgeslagen in het geheugen van je twin.",
+      "savedNoGemini": "Opgeslagen — voeg een Gemini-sleutel toe zodat je twin het kan gebruiken.",
+      "networkError": "Netwerkfout — opslaan mislukt."
+    },
+    "noGeminiNote": "Opslaan zet dit gesprek om in notities voor je twin. Voeg een Gemini-sleutel toe zodat het ze ook in de chat kan oproepen.",
+    "languageSelect": {
+      "label": "Interviewtaal",
+      "placeholder": "Engels"
+    },
+    "disabled": {
+      "heading": "Het interview staat uit",
+      "description": "Schakel het in je configuratie in (<code>interview.enabled</code>) om je twin je te laten interviewen.",
+      "backToSite": "Terug naar site"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "Gebruik",
+      "intro": "Deze chat draait op het eigen AI-budget van de eigenaar. Om het voor iedereen gratis en snel te houden, gelden er zachte dagelijkse limieten — hier lees je hoe ze werken en wat je op dit apparaat hebt gebruikt."
+    },
+    "midnight": "middernacht",
+    "usedOfCap": "{used} van {cap}",
+    "tabs": {
+      "personal": "Persoonlijk",
+      "siteWide": "Site-breed"
+    },
+    "badge": {
+      "reached": "Limiet bereikt",
+      "approaching": "Limiet nadert"
+    },
+    "personal": {
+      "activityTitle": "Je activiteit",
+      "activityScopeVisitor": "· deze bezoeker",
+      "activityScopeDevice": "· dit apparaat",
+      "activityInfoLive": "Je echte server-side telling van vandaag, zoals afgedwongen door de chatroute. Valt terug op de lokale telling van deze browser als de live telling niet beschikbaar is.",
+      "activityInfoLocal": "Geteld op basis van gesprekken die in deze browser zijn opgeslagen. Andere apparaten en incognitovensters hebben hun eigen telling.",
+      "messagesTodayLabel": "Berichten vandaag",
+      "resetsAtLocal": "Wordt om {time} gereset, jouw lokale tijd.",
+      "resetsAtMidnightLocal": "Wordt om middernacht gereset, jouw lokale tijd.",
+      "limitsOff": "Limieten staan momenteel uit voor deze site.",
+      "notMetered": "<strong>Je wordt niet gemeten.</strong> Verzoeken van de eigenaar en vertrouwde IP's tellen niet mee tegen het budget — en in lokale ontwikkeling wordt iedereen als de eigenaar behandeld, dus dit blijft op nul. Implementeer met een ingestelde <code>ADMIN_TOKEN</code> en echte bezoekers tellen hier mee.",
+      "conversations": "Gesprekken",
+      "totalMessages": "Totaal aantal berichten",
+      "localStorageNote": "Gesprekken worden alleen in deze browser opgeslagen (localStorage) — er wordt niets naar een server gestuurd om je te volgen, en je sitegegevens wissen reset deze getallen."
+    },
+    "callout": {
+      "reachedTitle": "Site-brede limiet bereikt",
+      "consumedTitle": "{pct}% van het site-brede budget van vandaag verbruikt",
+      "body": "Antimisbruikplafonds gedeeld over elke bezoeker. Wanneer een dagelijkse limiet wordt geraakt, gaat de chat offline voor <everyone>iedereen</everyone> totdat het rollende venster van 24 u eroverheen schuift{resetSuffix} — je persoonlijke quotum overschrijft het site-brede niet.",
+      "resetSuffix": " (wordt om {time} gereset)"
+    },
+    "site": {
+      "title": "Site-breed vandaag",
+      "titleInfo": "Gedeeld over elke bezoeker op een rollend venster van 24 u, ten opzichte van het dagelijkse budget van de eigenaar. Server-side afgedwongen in de chatroute.",
+      "messagesLabel": "Berichten",
+      "messagesTooltip": "Totaal aantal chatberichten site-breed vandaag, ten opzichte van de limiet.",
+      "messagesPerDayLabel": "Berichten / dag",
+      "messagesPerDayTooltip": "Totaal aantal chatberichten site-breed, ten opzichte van de limiet.",
+      "tokensLabel": "Tokens",
+      "tokensTooltip": "Het echte kostenplafond — tokens besteed over alle bezoekers vandaag, ten opzichte van het dagelijkse budget van de eigenaar.",
+      "tokensPerDayLabel": "Tokens / dag",
+      "tokensPerDayTooltip": "Het echte kostenplafond — het dagelijkse tokenbudget van de eigenaar over alle bezoekers.",
+      "resetsAt": "Wordt om {time} gereset.",
+      "notMeteredNote": "Op dit moment worden je eigen verzoeken niet gemeten (eigenaar / lokale dev), dus deze kunnen op nul staan totdat er echte bezoekers komen. ",
+      "perInstanceNote": "In productie worden deze tellingen per serverinstantie bijgehouden, dus het echte totaal over alle instanties kan hoger zijn — de eigenaar ziet de exacte uitgaven op hun dashboard. ",
+      "noHistoryNote": "Een rollende geschiedenis van 30 dagen zou een persistente store vereisen, die niet is ingeschakeld op deze deployment — daarom tonen we live totalen in plaats van een grafiek.",
+      "limitingDisabled": "Gebruiksbeperking is momenteel uitgeschakeld voor deze site.",
+      "budgetNote": "Deze chat draait op het eigen AI-budget van de eigenaar. De limieten hierboven houden het voor iedereen gratis en snel — wanneer een limiet wordt geraakt, pauzeert de chat voor iedereen totdat het venster reset, en bezoekers zien: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {used} van {cap}",
+      "ofCap": "van {cap}",
+      "messagesLeft": "<value>{count}</value> {count, plural, one {bericht} other {berichten}} over vandaag",
+      "noCap": "Geen dagelijkse limiet ingesteld"
+    }
+  },
+  "models": {
+    "free": "Gratis",
+    "searchPlaceholder": "Modellen zoeken…",
+    "searchLabel": "Modellen zoeken",
+    "noMatches": "Geen modellen komen overeen met “{query}”.",
+    "supportsTools": "Ondersteunt tools",
+    "drawerTitle": "Kies een model",
+    "drawerDescription": "Zoek en selecteer een AI-model.",
+    "triggerPlaceholder": "Selecteer een model…"
+  }
+}

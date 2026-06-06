@@ -20,7 +20,9 @@
     "trigger": "Lingua",
     "title": "Scegli una lingua",
     "description": "Imposta la lingua dell'interfaccia. I contenuti del tuo portfolio restano come li hai scritti.",
-    "current": "Lingua attuale"
+    "current": "Lingua attuale",
+    "searchPlaceholder": "Cerca lingue…",
+    "noResults": "Nessuna lingua corrisponde alla ricerca."
   },
   "chat": {
     "composer": {
@@ -112,7 +114,8 @@
       "lightMode": "Modalità chiara"
     },
     "openSidebar": "Apri barra laterale",
-    "closeSidebar": "Chiudi barra laterale"
+    "closeSidebar": "Chiudi barra laterale",
+    "getInTouch": "Contattami"
   },
   "adminNav": {
     "dashboard": "Dashboard",
@@ -157,7 +160,7 @@
     "lockStudio": "Blocca lo Studio",
     "incorrectPassword": "Password errata.",
     "serverUnreachable": "Impossibile raggiungere il server. Riprova.",
-    "adminStudio": "Studio di amministrazione",
+    "adminStudio": "Admin Studio",
     "enterPasswordPrompt": "Inserisci la tua password di amministratore per continuare.",
     "noPasswordSet": "Questo deploy non ha una password di amministratore impostata.",
     "passwordPlaceholder": "Password di amministratore",
@@ -177,7 +180,9 @@
     },
     "setupTokenPlaceholder": "una lunga stringa casuale"
   },
-  "home": {},
+  "home": {
+    "defaultHeroSubtitle": "Chiedimi del mio lavoro, dei miei gusti o di cosa sto costruendo."
+  },
   "projects": {
     "heading": "Progetti",
     "intro": "Cose che ho costruito e rilasciato. Apri uno qualsiasi per chattarne — chiedi del problema, dell'approccio o della tecnologia.",
@@ -1169,7 +1174,7 @@
       },
       "role": {
         "label": "Ruolo o mestiere",
-        "placeholder": "IA applicata, Responsabile UX"
+        "placeholder": "Applied AI, UX Lead"
       },
       "derivedHint": "È tutto ciò che ci serve — il saluto, il titolo e il testo dell'hero del tuo twin vengono compilati da qui. Modifica qualsiasi cosa qui sotto ora, o affinala più tardi nell'admin, nel Theme Studio, o lasciando che il tuo twin <interview>ti intervisti</interview>.",
       "voiceSection": {

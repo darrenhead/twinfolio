@@ -140,7 +140,7 @@ export function CollapsibleSection({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="-mx-2 flex w-full items-center justify-between gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-muted/50"
+        className="-mx-2 flex w-full items-center justify-between gap-3 rounded-lg px-2 py-2 text-start transition-colors hover:bg-muted/50"
       >
         <span className="space-y-0.5">
           <span className="block text-sm font-medium">{title}</span>

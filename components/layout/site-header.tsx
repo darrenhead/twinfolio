@@ -2,9 +2,12 @@ import Image from "next/image"
 import Link from "next/link"
 import { Menu09Icon } from "@hugeicons/core-free-icons"
 
+import { getTranslations } from "next-intl/server"
+
 import { SidebarToggle } from "@/components/controls/sidebar-trigger"
 import { Button } from "@/components/ui/button"
 import { config } from "@/lib/config"
+import { DEFAULT_CONFIG } from "@/lib/config/schema"
 import { cn } from "@/lib/utils"
 
 /** Up-to-two-letter initials from a display name (e.g. "Darren Head" -> "DH"). */
@@ -26,8 +29,12 @@ function initialsOf(name: string): string {
  * Server component — reads `config` directly and renders static markup. Pads
  * the iOS notch via `env(safe-area-inset-top)`.
  */
-export function SiteHeader() {
+export async function SiteHeader() {
   const { persona, cta } = config
+  const t = await getTranslations("nav")
+  // The contact CTA is owner-editable; localize it only while it's still the
+  // English default ("Get in touch"). A customized label stays as written.
+  const ctaLabel = cta.label === DEFAULT_CONFIG.cta.label ? t("getInTouch") : cta.label
   // Header identity strip = the PERSON (photo + name + title) — the brand/logo
   // lives in the sidebar. Line 1 is the full name, line 2 the role/headline.
   const title = persona.headline || persona.role
@@ -70,8 +77,8 @@ export function SiteHeader() {
           asChild
           className={cn("h-10 shrink-0 rounded-3xl px-4 text-sm font-medium shadow-sm")}
         >
-          <Link href={cta.href} aria-label={cta.label}>
-            {cta.label}
+          <Link href={cta.href} aria-label={ctaLabel}>
+            {ctaLabel}
           </Link>
         </Button>
       </div>

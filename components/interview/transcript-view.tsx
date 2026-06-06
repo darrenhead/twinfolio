@@ -62,7 +62,7 @@ function Line({
         >
           <p className="whitespace-pre-wrap">
             {text}
-            {ghost ? <span className="ml-0.5 inline-block animate-pulse">…</span> : null}
+            {ghost ? <span className="ms-0.5 inline-block animate-pulse">…</span> : null}
           </p>
         </div>
       </div>
@@ -78,7 +78,7 @@ function Line({
         )}
       >
         {text}
-        {ghost ? <span className="ml-0.5 inline-block animate-pulse">…</span> : null}
+        {ghost ? <span className="ms-0.5 inline-block animate-pulse">…</span> : null}
       </div>
     </div>
   );
