@@ -181,7 +181,7 @@ export function CostSummary({
     } finally {
       setSaving(false);
     }
-  }, [transcript, mode, language, selectedTarget, plan, approved, projectScope]);
+  }, [transcript, mode, language, selectedTarget, plan, approved, projectScope, t]);
 
   const downloadTranscript = React.useCallback(() => {
     const md = transcriptToMarkdown(transcript, twinName);

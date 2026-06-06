@@ -157,7 +157,7 @@ export function NewActionLauncher({
     } finally {
       setBusy(false);
     }
-  }, [close, router]);
+  }, [close, router, t]);
 
   // --- Trigger -------------------------------------------------------------
 

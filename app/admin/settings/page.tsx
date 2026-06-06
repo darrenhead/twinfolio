@@ -51,6 +51,9 @@ export default function SettingsModelsPage() {
     return () => {
       alive = false;
     };
+    // Mount-only catalog fetch; `t` is used only for an error message and is
+    // stable, so we don't re-fetch the model list on a locale change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!config) {
