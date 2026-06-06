@@ -44,16 +44,6 @@
       "anthropic/claude-3.5-haiku",
       "openai/gpt-4o-mini"
     ],
-    "presets": {
-      "cheap": "google/gemini-2.0-flash-001",
-      "balanced": "anthropic/claude-3.5-haiku",
-      "best": "anthropic/claude-3.5-sonnet"
-    },
-    "presetsEnabled": {
-      "cheap": true,
-      "balanced": true,
-      "best": true
-    },
     "routing": {
       "sort": "price",
       "allow_fallbacks": true,

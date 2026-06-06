@@ -56,9 +56,6 @@ OpenRouter model selection and routing.
 | --- | --- | --- |
 | `models.default` | string | Default model id (any OpenRouter id). Overridable via `OPENROUTER_MODEL`. |
 | `models.fallbacks` | string[] | Models to fall back to (passed in `providerOptions.openrouter.models`). |
-| `models.presets.cheap` | string | "Cheap" preset model id. |
-| `models.presets.balanced` | string | "Balanced" preset model id. |
-| `models.presets.best` | string | "Best" preset model id. |
 | `models.routing.sort` | `"price" \| "throughput" \| "latency"`? | OpenRouter provider sort preference. |
 | `models.routing.allow_fallbacks` | boolean | Allow OpenRouter to use fallback providers. |
 | `models.routing.require_parameters` | boolean | Require providers to support all requested parameters. |

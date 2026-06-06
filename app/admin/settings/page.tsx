@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Loader2, Plus, Sparkles, Trash2, Wrench } from "lucide-react";
 import { useConfigEditor, SaveBar, EditorStatus } from "../_lib";
-import type { ModelRow, ModelPresets } from "@/app/api/models/route";
+import type { ModelRow } from "@/app/api/models/route";
 import { CollapsibleSection } from "@/components/admin/collapsible-section";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,25 +15,16 @@ import { LanguageSelect } from "@/components/interview/language-select";
 import { MAX_MODELS_IN_CHAIN, SUGGESTED_FALLBACKS, isFreeModel } from "@/lib/ai/model-chain";
 import { cn } from "@/lib/utils";
 
-type PresetKey = "cheap" | "balanced" | "best";
-
-const PRESET_META: { key: PresetKey; label: string; hint: string }[] = [
-  { key: "cheap", label: "Cheap", hint: "Lowest cost, high volume" },
-  { key: "balanced", label: "Balanced", hint: "Everyday default" },
-  { key: "best", label: "Best", hint: "Flagship quality" },
-];
-
 /**
  * Settings → Models. Mirrors the onboarding model step: one branded
  * {@link ModelPicker} per slot (logos, provider grouping, search, tool + price)
- * — Default, the quick-switch presets, and the text-interview brain — plus
- * fallback routing and the voice-interview language. Degrades to plain id
- * inputs if the OpenRouter catalog can't load.
+ * — Default and the text-interview brain — plus fallback routing and the
+ * voice-interview language. Degrades to plain id inputs if the OpenRouter
+ * catalog can't load.
  */
 export default function SettingsModelsPage() {
   const { config, setConfig, state, error, save } = useConfigEditor();
   const [models, setModels] = useState<ModelRow[]>([]);
-  const [suggested, setSuggested] = useState<ModelPresets | null>(null);
   const [catalogError, setCatalogError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -44,12 +35,10 @@ export default function SettingsModelsPage() {
         const res = await fetch("/api/models", { cache: "no-store" });
         const json = (await res.json()) as {
           models: ModelRow[];
-          presets: ModelPresets;
           error?: string;
         };
         if (!alive) return;
         setModels(json.models ?? []);
-        setSuggested(json.presets ?? null);
         if (json.error) setCatalogError(json.error);
       } catch (e) {
         if (alive) setCatalogError(e instanceof Error ? e.message : "Catalog unavailable");
@@ -68,8 +57,6 @@ export default function SettingsModelsPage() {
 
   const m = config.models;
   const failed = Boolean(catalogError) || models.length === 0;
-  const enabled = m.presetsEnabled;
-  const anyPreset = enabled.cheap || enabled.balanced || enabled.best;
   // A free default never routes to paid fallbacks — the chain is restricted to
   // free models (incl. a built-in free chain), so fallbacks add resilience with
   // no billing risk regardless of the toggle below.
@@ -77,12 +64,6 @@ export default function SettingsModelsPage() {
 
   const patchModels = (patch: Partial<typeof m>) =>
     setConfig({ ...config, models: { ...config.models, ...patch } });
-  const setPreset = (key: PresetKey, id: string) =>
-    patchModels({ presets: { ...m.presets, [key]: id } });
-  const setPresetEnabled = (key: PresetKey, on: boolean) =>
-    patchModels({ presetsEnabled: { ...m.presetsEnabled, [key]: on } });
-  const setAllPresets = (on: boolean) =>
-    patchModels({ presetsEnabled: { cheap: on, balanced: on, best: on } });
   const setInterviewModel = (id: string) =>
     setConfig({ ...config, interview: { ...config.interview, textModel: id } });
 
@@ -96,18 +77,6 @@ export default function SettingsModelsPage() {
   const removeFallback = (i: number) =>
     patchModels({ fallbacks: m.fallbacks.filter((_, j) => j !== i) });
   const applySuggestedFallbacks = () => patchModels({ fallbacks: [...SUGGESTED_FALLBACKS] });
-
-  const applySuggested = () => {
-    if (!suggested) return;
-    patchModels({
-      default: suggested.cheap ?? m.default,
-      presets: {
-        cheap: suggested.cheap ?? m.presets.cheap,
-        balanced: suggested.balanced ?? m.presets.balanced,
-        best: suggested.best ?? m.presets.best,
-      },
-    });
-  };
 
   return (
     <>
@@ -195,84 +164,6 @@ export default function SettingsModelsPage() {
                   </button>
                 ) : null}
               </p>
-            </section>
-
-            {/* Presets ------------------------------------------------------ */}
-            <section className="border-border space-y-4 border-t pt-6">
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <h3 className="text-sm font-medium">Quick-switch presets</h3>
-                  <p className="text-muted-foreground text-xs">
-                    Tiers visitors can switch between in the chat.{" "}
-                    <Wrench className="inline size-3" aria-hidden /> indicates tool support.
-                  </p>
-                </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  {suggested && (suggested.cheap || suggested.balanced || suggested.best) ? (
-                    <Button type="button" variant="outline" size="sm" onClick={applySuggested}>
-                      <Sparkles className="h-4 w-4" /> Suggested
-                    </Button>
-                  ) : null}
-                  <Switch
-                    checked={anyPreset}
-                    onCheckedChange={setAllPresets}
-                    aria-label="Offer quick-switch presets"
-                  />
-                </div>
-              </div>
-
-              {!anyPreset ? (
-                <p className="text-muted-foreground text-xs">
-                  Presets are off — your chat offers only the default model.
-                </p>
-              ) : null}
-
-              <div className={cn("divide-border/50 flex flex-col divide-y", !anyPreset && "hidden")}>
-                {PRESET_META.map(({ key, label, hint }) => {
-                  const on = enabled[key];
-                  return (
-                    <div key={key} className="py-4 first:pt-0 last:pb-0">
-                      <label
-                        htmlFor={`preset-${key}-toggle`}
-                        className="flex cursor-pointer items-center justify-between gap-3"
-                      >
-                        <span className="space-y-0.5">
-                          <span id={`preset-${key}-label`} className="block text-sm font-medium">
-                            {label}
-                          </span>
-                          <span className="text-muted-foreground block text-xs">{hint}</span>
-                        </span>
-                        <Switch
-                          id={`preset-${key}-toggle`}
-                          checked={on}
-                          onCheckedChange={(checked) => setPresetEnabled(key, checked)}
-                        />
-                      </label>
-                      {on ? (
-                        <div className="mt-3">
-                          {failed ? (
-                            <Input
-                              aria-labelledby={`preset-${key}-label`}
-                              value={m.presets[key]}
-                              onChange={(e) => setPreset(key, e.target.value)}
-                              placeholder="provider/model-id"
-                              className="font-mono text-xs"
-                            />
-                          ) : (
-                            <ModelPicker
-                              value={m.presets[key]}
-                              onChange={(id) => setPreset(key, id)}
-                              models={models}
-                              placeholder={`Pick ${label.toLowerCase()}…`}
-                              ariaLabelledby={`preset-${key}-label`}
-                            />
-                          )}
-                        </div>
-                      ) : null}
-                    </div>
-                  );
-                })}
-              </div>
             </section>
           </div>
         </CollapsibleSection>

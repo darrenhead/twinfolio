@@ -16,12 +16,6 @@ export type ModelRow = {
   isFree: boolean;
 };
 
-export type ModelPresets = {
-  cheap: string | null;
-  balanced: string | null;
-  best: string | null;
-};
-
 type OpenRouterModel = {
   id?: string;
   name?: string;
@@ -30,44 +24,7 @@ type OpenRouterModel = {
   supported_parameters?: string[];
 };
 
-/** Blended cost ($/1M) used to rank: ~1 prompt token per 3 completion tokens. */
-function blended(row: ModelRow): number {
-  const p = row.promptPerM ?? Infinity;
-  const c = row.completionPerM ?? Infinity;
-  if (!Number.isFinite(p) && !Number.isFinite(c)) return Infinity;
-  return (Number.isFinite(p) ? p : c) * 0.75 + (Number.isFinite(c) ? c : p) * 0.25;
-}
-
-function derivePresets(models: ModelRow[]): ModelPresets {
-  // Only consider priced, tool-capable, real (non-free, non-preview) models.
-  const priced = models
-    .filter((m) => m.promptPerM != null && m.completionPerM != null)
-    .filter((m) => blended(m) > 0); // skip $0 "free" tiers for stable presets
-  if (priced.length === 0) {
-    return { cheap: null, balanced: null, best: null };
-  }
-
-  const byCost = [...priced].sort((a, b) => blended(a) - blended(b));
-  const cheapest = byCost[0];
-  const median = byCost[Math.floor(byCost.length / 2)];
-
-  // "Best": a high-cost, tool-capable, large-context flagship.
-  const flagshipPool = byCost.filter((m) => m.supportsTools);
-  const pool = flagshipPool.length ? flagshipPool : byCost;
-  const flagship = [...pool].sort((a, b) => {
-    const ctx = (b.contextLength ?? 0) - (a.contextLength ?? 0);
-    if (ctx !== 0) return ctx;
-    return blended(b) - blended(a);
-  })[0];
-
-  return {
-    cheap: cheapest?.id ?? null,
-    balanced: median?.id ?? null,
-    best: flagship?.id ?? null,
-  };
-}
-
-/** GET /api/models — normalized OpenRouter catalog + derived presets. */
+/** GET /api/models — normalized OpenRouter catalog for the picker UIs. */
 export async function GET() {
   try {
     const res = await fetch("https://openrouter.ai/api/v1/models", {
@@ -101,12 +58,11 @@ export async function GET() {
       })
       .sort((a, b) => a.id.localeCompare(b.id));
 
-    return NextResponse.json({ models, presets: derivePresets(models) });
+    return NextResponse.json({ models });
   } catch (err) {
     // Degrade: never throw — the picker shows config defaults instead.
     return NextResponse.json({
       models: [] as ModelRow[],
-      presets: { cheap: null, balanced: null, best: null } as ModelPresets,
       error: err instanceof Error ? err.message : "fetch_failed",
     });
   }

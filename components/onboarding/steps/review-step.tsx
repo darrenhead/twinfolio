@@ -37,9 +37,6 @@ export function ReviewStep({ draft, themePayload, serverFlags }: StepProps) {
       {/* Models */}
       <Section title="Models">
         <Row label="Default" value={models.default} mono />
-        <Row label="Cheap" value={models.presets.cheap} mono />
-        <Row label="Balanced" value={models.presets.balanced} mono />
-        <Row label="Best" value={models.presets.best} mono />
       </Section>
 
       {/* Corpus & keys */}

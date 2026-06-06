@@ -78,12 +78,6 @@ export const twinfolioConfigSchema = z.object({
   models: z.object({
     default: z.string(),
     fallbacks: z.array(z.string()),
-    presets: z.object({ cheap: z.string(), balanced: z.string(), best: z.string() }),
-    /** Which preset tiers the chat exposes as a quick-switch. All off → the
-     *  composer offers only the default model. */
-    presetsEnabled: z
-      .object({ cheap: z.boolean(), balanced: z.boolean(), best: z.boolean() })
-      .default({ cheap: true, balanced: true, best: true }),
     routing: z.object({
       sort: z.enum(["price", "throughput", "latency"]).optional(),
       allow_fallbacks: z.boolean(),
@@ -175,12 +169,6 @@ export const DEFAULT_CONFIG: TwinfolioConfig = {
   models: {
     default: "google/gemini-2.0-flash-001",
     fallbacks: ["google/gemini-2.0-flash-001", "anthropic/claude-3.5-haiku", "openai/gpt-4o-mini"],
-    presets: {
-      cheap: "google/gemini-2.0-flash-001",
-      balanced: "anthropic/claude-3.5-haiku",
-      best: "anthropic/claude-3.5-sonnet",
-    },
-    presetsEnabled: { cheap: true, balanced: true, best: true },
     // allow_fallbacks defaults OFF so a free/cheap default can never SILENTLY
     // bill the owner via a paid fallback when it's rate-limited. The admin can
     // opt in (with a cost warning) for resilience.

@@ -77,7 +77,7 @@ const STEPS: StepDef[] = [
     id: "models",
     label: "Models",
     title: "Choose the brain",
-    blurb: "Pick the model your twin replies with — and cheap / balanced / best presets.",
+    blurb: "Pick the model your twin replies with.",
     icon: Cpu,
     preview: false,
     Component: ModelsStep,
