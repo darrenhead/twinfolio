@@ -7,6 +7,7 @@ import { ArrowLeft, Lock, Trash2 } from "lucide-react";
 
 import type { Project, ProjectStatus } from "@/lib/types";
 import { CollapsibleSection } from "@/components/admin/collapsible-section";
+import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { ProjectIconUpload } from "@/components/admin/project-icon-upload";
 import { ProjectInterviewLaunch } from "@/components/admin/project-interview-launch";
 import { ProjectFiles } from "@/components/admin/project-files";
@@ -61,6 +62,7 @@ export function ProjectDetailEditor({
   // Whether the slug still tracks the name (auto-derive) vs. the user having
   // taken manual control of it. Only relevant when !slugLocked.
   const [slugTracksName, setSlugTracksName] = React.useState(true);
+  const [confirmingDelete, setConfirmingDelete] = React.useState(false);
   // Track the project by slug, but follow it through renames. Editing the Name
   // auto-derives the slug; if we kept looking the project up by the immutable
   // ROUTE slug it would vanish the instant a key is pressed (the "Project not
@@ -151,7 +153,7 @@ export function ProjectDetailEditor({
           variant="outline"
           size="sm"
           aria-label="Delete project"
-          onClick={remove}
+          onClick={() => setConfirmingDelete(true)}
           disabled={state === "saving"}
         >
           <Trash2 className="size-4" aria-hidden />
@@ -311,6 +313,22 @@ export function ProjectDetailEditor({
       </div>
 
       <SaveBar state={state} error={error} onSave={() => void onSave()} />
+
+      <ConfirmDialog
+        open={confirmingDelete}
+        onOpenChange={setConfirmingDelete}
+        title="Delete this project?"
+        description={
+          <>
+            <span className="text-foreground font-medium">{proj.name || "This project"}</span>{" "}
+            will be removed from your portfolio. Any files and notes it has stay in your corpus.
+            This can&rsquo;t be undone.
+          </>
+        }
+        confirmLabel="Delete project"
+        busy={state === "saving"}
+        onConfirm={remove}
+      />
     </div>
   );
 }

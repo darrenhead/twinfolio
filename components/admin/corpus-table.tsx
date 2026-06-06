@@ -26,6 +26,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { cn } from "@/lib/utils";
 import { isImageExt, isTextExt, type UploadAccept } from "@/lib/rag/corpus-formats";
 import { uploadCorpusFiles, importCorpusUrl, renameCorpusFile } from "@/lib/corpus/client";
@@ -77,6 +78,8 @@ export function CorpusTable({
   const [busy, setBusy] = React.useState(false);
   const [dragging, setDragging] = React.useState(false);
   const [deleting, setDeleting] = React.useState<string | null>(null);
+  // The file awaiting delete confirmation (drives the AlertDialog); null = closed.
+  const [pendingDelete, setPendingDelete] = React.useState<string | null>(null);
   const [showUrl, setShowUrl] = React.useState(false);
   const [url, setUrl] = React.useState("");
   const [filter, setFilter] = React.useState("");
@@ -130,6 +133,14 @@ export function CorpusTable({
     },
     [refresh],
   );
+
+  // Confirmed deletion: run the delete, then close the dialog (the row's spinner
+  // is driven by `deleting`; success removes the row on refresh).
+  const confirmDelete = React.useCallback(async () => {
+    if (!pendingDelete) return;
+    await remove(pendingDelete);
+    setPendingDelete(null);
+  }, [pendingDelete, remove]);
 
   const startRename = React.useCallback((name: string) => {
     setRenaming(name);
@@ -397,7 +408,7 @@ export function CorpusTable({
                         canRename={canRename}
                         deleting={deleting === f.name}
                         onRename={() => startRename(f.name)}
-                        onDelete={() => void remove(f.name)}
+                        onDelete={() => setPendingDelete(f.name)}
                       />
                     </td>
                   </tr>
@@ -425,6 +436,24 @@ export function CorpusTable({
           void uploadFiles(e.target.files);
           e.target.value = "";
         }}
+      />
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingDelete(null);
+        }}
+        title="Delete this document?"
+        description={
+          <>
+            <span className="text-foreground font-mono">{pendingDelete}</span>{" "}
+            will be removed from your corpus and your twin&rsquo;s memory will be re-indexed without
+            it. This can&rsquo;t be undone.
+          </>
+        }
+        confirmLabel="Delete"
+        busy={deleting !== null}
+        onConfirm={() => void confirmDelete()}
       />
     </div>
   );
