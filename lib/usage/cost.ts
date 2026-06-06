@@ -48,11 +48,26 @@ export function estimateUsageCost(i: CostInputs): CostEstimate {
   return { known: true, isFree, perTurnUsd, perVisitorUsd, siteUsd };
 }
 
-/** Compact USD formatter: $0 free, sub-cent rolls up to "<$0.01". */
-export function formatUsd(n: number): string {
-  if (n <= 0) return "$0";
-  if (n < 0.01) return "<$0.01";
-  if (n < 1) return `$${n.toFixed(2)}`;
-  if (n < 100) return `$${n.toFixed(2)}`;
-  return `$${Math.round(n).toLocaleString()}`;
+/** A next-intl formatter (`useFormatter()`), used to render currency in the
+ *  active locale. Type-only import — no runtime coupling. */
+type MoneyFormatter = ReturnType<typeof import("next-intl").useFormatter>;
+
+/**
+ * Compact USD formatter: $0 free, sub-cent rolls up to "< $0.01". Pass a
+ * next-intl formatter (`useFormatter()`) to localize the symbol + separators.
+ */
+export function formatUsd(n: number, format?: MoneyFormatter): string {
+  const usd = (v: number, frac: number) =>
+    format
+      ? format.number(v, {
+          style: "currency",
+          currency: "USD",
+          minimumFractionDigits: frac,
+          maximumFractionDigits: frac,
+        })
+      : `$${frac === 0 ? Math.round(v).toLocaleString() : v.toFixed(frac)}`;
+  if (n <= 0) return usd(0, 0);
+  if (n < 0.01) return `< ${usd(0.01, 2)}`;
+  if (n < 100) return usd(n, 2);
+  return usd(Math.round(n), 0);
 }

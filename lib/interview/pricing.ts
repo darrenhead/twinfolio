@@ -146,13 +146,29 @@ export function enrichmentCost(distilledChars: number): { tokens: number; usd: n
   return { tokens, usd: usd(tokens, EMBEDDING_INDEX_PER_M) };
 }
 
-/** Format a USD amount, keeping sub-cent precision for the tiny figures here. */
-export function formatUsd(n: number): string {
-  if (!Number.isFinite(n) || n <= 0) return "$0.00";
-  // A real-but-tiny charge that would round to "$0.0000" reads as zero — show a
-  // floor instead so it's clearly nonzero.
-  if (n < 0.00005) return "<$0.0001";
-  if (n < 0.01) return `$${n.toFixed(4)}`;
-  if (n < 1) return `$${n.toFixed(3)}`;
-  return `$${n.toFixed(2)}`;
+/** A next-intl formatter (`useFormatter()`), used to render currency in the
+ *  active locale. Type-only import — no runtime coupling. */
+type MoneyFormatter = ReturnType<typeof import("next-intl").useFormatter>;
+
+/**
+ * Format a USD amount, keeping sub-cent precision for the tiny figures here.
+ * Pass a next-intl formatter (`useFormatter()`) to localize the symbol +
+ * separators (e.g. "US$ 0,05"); without one it falls back to a plain `$`.
+ */
+export function formatUsd(n: number, format?: MoneyFormatter): string {
+  const usd = (v: number, frac: number) =>
+    format
+      ? format.number(v, {
+          style: "currency",
+          currency: "USD",
+          minimumFractionDigits: frac,
+          maximumFractionDigits: frac,
+        })
+      : `$${v.toFixed(frac)}`;
+  if (!Number.isFinite(n) || n <= 0) return usd(0, 2);
+  // A real-but-tiny charge that would round to zero — show a floor instead.
+  if (n < 0.00005) return `< ${usd(0.0001, 4)}`;
+  if (n < 0.01) return usd(n, 4);
+  if (n < 1) return usd(n, 3);
+  return usd(n, 2);
 }

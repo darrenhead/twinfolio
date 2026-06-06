@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { ArrowLeft, Mic, MicOff, Pause, PhoneOff, Play } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -51,6 +51,7 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
     ref,
   ) {
     const t = useTranslations("interview");
+    const format = useFormatter();
     const sessionRef = React.useRef<LiveInterviewSession | null>(null);
     // Stable sampler the orb polls each frame for the live speaking amplitudes.
     // It reads sessionRef lazily, so it keeps working across session restarts.
@@ -309,7 +310,7 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
           </div>
           {liveCost.totalUsd > 0 ? (
             <span className="text-muted-foreground/70 text-xs tabular-nums">
-              {t("voice.costSoFar", { amount: formatUsd(liveCost.totalUsd) })}
+              {t("voice.costSoFar", { amount: formatUsd(liveCost.totalUsd, format) })}
             </span>
           ) : null}
         </div>

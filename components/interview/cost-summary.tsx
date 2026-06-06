@@ -11,7 +11,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { toast } from "sonner";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -66,6 +66,7 @@ export function CostSummary({
   onClose: () => void;
 }) {
   const t = useTranslations("interview");
+  const format = useFormatter();
   const [saving, setSaving] = React.useState(false);
   const [result, setResult] = React.useState<SaveResult | null>(null);
 
@@ -212,7 +213,7 @@ export function CostSummary({
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-semibold">{t("cost.heading")}</h3>
           <span className="text-muted-foreground text-lg font-semibold tabular-nums">
-            {formatUsd(sessionTotal)}
+            {formatUsd(sessionTotal, format)}
           </span>
         </div>
 
@@ -475,13 +476,14 @@ function CostBlock({
   empty?: string;
 }) {
   const t = useTranslations("interview");
+  const format = useFormatter();
   const visible = lines.filter((l) => l.usd > 0 || l.keep);
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <h4 className="text-foreground/90 text-xs font-semibold">{title}</h4>
         <span className="text-foreground/80 text-xs font-semibold tabular-nums">
-          {formatUsd(total)}
+          {formatUsd(total, format)}
         </span>
       </div>
       {visible.length === 0 ? (
@@ -494,7 +496,7 @@ function CostBlock({
                 {l.label} <span className="text-muted-foreground/60">· {l.detail}</span>
               </span>
               <span className="text-foreground/80 shrink-0 tabular-nums">
-                {l.usd > 0 ? formatUsd(l.usd) : t("cost.free")}
+                {l.usd > 0 ? formatUsd(l.usd, format) : t("cost.free")}
               </span>
             </li>
           ))}
