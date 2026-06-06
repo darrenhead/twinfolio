@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Maximize2, Plus } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { nextProjectSlug } from "@/lib/projects/slug";
 import { Button } from "@/components/ui/button";
 import { useConfigEditor } from "@/app/admin/_lib";
 import { CorpusAddMenu } from "@/components/admin/corpus-add-menu";
@@ -77,10 +78,7 @@ function KnowledgeTabShell({
     if (!cfg) return;
     // `project-N` by count, bumped past any existing slug so a prior delete
     // can't make the new project collide with (and shadow) an existing one.
-    const taken = new Set(cfg.projects.map((p) => p.slug));
-    let n = cfg.projects.length + 1;
-    while (taken.has(`project-${n}`)) n += 1;
-    const slug = `project-${n}`;
+    const slug = nextProjectSlug(cfg.projects.map((p) => p.slug));
     const next = {
       ...cfg,
       projects: [...cfg.projects, { slug, name: "", description: "", tags: [] }],

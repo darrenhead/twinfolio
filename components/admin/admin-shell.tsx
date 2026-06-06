@@ -34,6 +34,7 @@ import { cn } from "@/lib/utils"
 import { AdminNav } from "./admin-nav"
 import { AdminBreadcrumbs } from "./admin-breadcrumbs"
 import { AdminUserMenu } from "./admin-user-menu"
+import { NewActionLauncher } from "./new-action-launcher"
 
 const MENU_BUTTON_BASE =
   "h-11 text-sm group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:justify-center"
@@ -61,6 +62,8 @@ export function AdminShell({
   brand,
   avatar,
   ownerName,
+  canWrite = false,
+  allowPdf = false,
   children,
 }: {
   storeLabel: string
@@ -72,6 +75,10 @@ export function AdminShell({
   avatar?: string
   /** Persona name — drives the owner-menu initials fallback. */
   ownerName?: string
+  /** Corpus writable — gates the New launcher's content actions. */
+  canWrite?: boolean
+  /** Backend supports PDFs — drives the launcher's upload accept list. */
+  allowPdf?: boolean
   children: React.ReactNode
 }) {
   const pathname = usePathname()
@@ -84,7 +91,12 @@ export function AdminShell({
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
-      <AdminSidebar storeLabel={storeLabel} brand={brand} />
+      <AdminSidebar
+        storeLabel={storeLabel}
+        brand={brand}
+        canWrite={canWrite}
+        allowPdf={allowPdf}
+      />
       <SidebarInset className="bg-transparent">
         {chromeless ? null : (
           <AdminHeader
@@ -111,7 +123,17 @@ export function AdminShell({
   )
 }
 
-function AdminSidebar({ storeLabel, brand }: { storeLabel: string; brand?: BrandMarkResolved }) {
+function AdminSidebar({
+  storeLabel,
+  brand,
+  canWrite,
+  allowPdf,
+}: {
+  storeLabel: string
+  brand?: BrandMarkResolved
+  canWrite: boolean
+  allowPdf: boolean
+}) {
   return (
     <Sidebar collapsible="icon" className="border-r-0">
       <SidebarHeader>
@@ -155,6 +177,11 @@ function AdminSidebar({ storeLabel, brand }: { storeLabel: string; brand?: Brand
       </SidebarHeader>
 
       <SidebarContent>
+        {/* Primary create action, pinned above navigation. Collapses to a
+            circular FAB in icon mode (the launcher handles both states). */}
+        <div className="px-2 pt-2 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+          <NewActionLauncher canWrite={canWrite} allowPdf={allowPdf} />
+        </div>
         <AdminNav />
       </SidebarContent>
 
