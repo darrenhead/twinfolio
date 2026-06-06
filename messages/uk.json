@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "Канали зв’язку ще не налаштовано. Додайте їх у розділі",
-      "after": "у twinfolio.json або через /admin."
+      "body": "Канали зв’язку ще не налаштовано. Додайте їх у розділі <code>site.social</code> у twinfolio.json або через /admin."
     },
     "cardAriaLabel": "{label}: {value}"
   },

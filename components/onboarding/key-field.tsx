@@ -191,7 +191,7 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
               <button
                 type="button"
                 onClick={() => setShow((s) => !s)}
-                className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="absolute end-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 aria-label={show ? t("keyField.hideKey") : t("keyField.showKey")}
               >
                 {show ? (

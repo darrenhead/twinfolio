@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "ابھی کوئی رابطہ چینل ترتیب نہیں دیا گیا۔ انہیں یہاں شامل کریں",
-      "after": "twinfolio.json میں یا /admin کے ذریعے۔"
+      "body": "ابھی کوئی رابطہ چینل ترتیب نہیں دیا گیا۔ انہیں یہاں شامل کریں <code>site.social</code> twinfolio.json میں یا /admin کے ذریعے۔"
     },
     "cardAriaLabel": "{label}: {value}"
   },

@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "Er zijn nog geen contactkanalen geconfigureerd. Voeg ze toe onder",
-      "after": "in twinfolio.json of via /admin."
+      "body": "Er zijn nog geen contactkanalen geconfigureerd. Voeg ze toe onder <code>site.social</code> in twinfolio.json of via /admin."
     },
     "cardAriaLabel": "{label}: {value}"
   },

@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "Bado hakuna njia za mawasiliano zilizosanidiwa. Ziongeze chini ya",
-      "after": "katika twinfolio.json au kupitia /admin."
+      "body": "Bado hakuna njia za mawasiliano zilizosanidiwa. Ziongeze chini ya <code>site.social</code> katika twinfolio.json au kupitia /admin."
     },
     "cardAriaLabel": "{label}: {value}"
   },

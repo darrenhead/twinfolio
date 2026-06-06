@@ -68,7 +68,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="ring-offset-background focus-visible:ring-ring text-muted-foreground hover:text-foreground absolute right-4 top-4 rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none"
+            className="ring-offset-background focus-visible:ring-ring text-muted-foreground hover:text-foreground absolute end-4 top-4 rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none"
           >
             <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} className="size-4" />
             <span className="sr-only">Close</span>

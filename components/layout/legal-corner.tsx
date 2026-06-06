@@ -33,7 +33,7 @@ export function LegalCorner({
       <nav
         aria-label={t("legal")}
         className={cn(
-          "text-muted-foreground/70 absolute right-4 bottom-3 z-20 hidden items-center gap-1.5 text-[11px] md:flex",
+          "text-muted-foreground/70 absolute end-4 bottom-3 z-20 hidden items-center gap-1.5 text-[11px] md:flex",
           className,
         )}
       >

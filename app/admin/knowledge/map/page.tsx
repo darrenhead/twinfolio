@@ -41,7 +41,7 @@ export default async function KnowledgeMapPage() {
       <Link
         href="/admin/knowledge"
         aria-label={t("map.closeMap")}
-        className="bg-background/80 text-muted-foreground hover:bg-accent hover:text-foreground absolute left-4 top-4 z-30 inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-2.5 text-sm shadow-sm backdrop-blur transition-colors"
+        className="bg-background/80 text-muted-foreground hover:bg-accent hover:text-foreground absolute start-4 top-4 z-30 inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-2.5 text-sm shadow-sm backdrop-blur transition-colors"
       >
         <X className="size-4" aria-hidden />
         {t("map.close")}

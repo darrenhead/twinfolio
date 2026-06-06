@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "עדיין לא הוגדרו ערוצי קשר. הוסיפו אותם תחת",
-      "after": "ב-twinfolio.json או דרך /admin."
+      "body": "עדיין לא הוגדרו ערוצי קשר. הוסיפו אותם תחת <code>site.social</code> ב-twinfolio.json או דרך /admin."
     },
     "cardAriaLabel": "{label}: {value}"
   },

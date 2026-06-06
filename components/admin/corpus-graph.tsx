@@ -526,7 +526,7 @@ export function CorpusGraph({ graph, className }: { graph: CorpusGraph; classNam
       </svg>
 
       {/* Legend */}
-      <div className="bg-background/70 pointer-events-none absolute bottom-3 left-3 flex flex-wrap gap-x-3 gap-y-1 rounded-lg border border-border px-2.5 py-1.5 text-[11px] backdrop-blur-sm">
+      <div className="bg-background/70 pointer-events-none absolute bottom-3 start-3 flex flex-wrap gap-x-3 gap-y-1 rounded-lg border border-border px-2.5 py-1.5 text-[11px] backdrop-blur-sm">
         {LEGEND.map((l) => (
           <span key={l.kind} className="text-muted-foreground flex items-center gap-1.5">
             <span className={cn("inline-block size-2.5 rounded-full border", swatch(l.kind))} />
@@ -536,7 +536,7 @@ export function CorpusGraph({ graph, className }: { graph: CorpusGraph; classNam
       </div>
 
       {/* Zoom controls */}
-      <div className="absolute top-3 right-3 flex flex-col gap-1">
+      <div className="absolute top-3 end-3 flex flex-col gap-1">
         <ControlButton label={t("graph.zoomIn")} onClick={() => zoomBy(1.2)}>
           <Plus className="size-4" aria-hidden />
         </ControlButton>
@@ -599,7 +599,7 @@ function DetailPanel({
     <aside
       role="dialog"
       aria-label={t("graph.detailsAria", { kind: kindLabel(t, node.kind), label: node.label })}
-      className="bg-background/95 motion-safe:animate-in motion-safe:slide-in-from-right-3 motion-safe:fade-in-0 motion-safe:duration-200 absolute inset-y-0 right-0 flex w-[280px] max-w-[85%] flex-col border-s border-border backdrop-blur-sm"
+      className="bg-background/95 motion-safe:animate-in motion-safe:slide-in-from-right-3 motion-safe:fade-in-0 motion-safe:duration-200 absolute inset-y-0 end-0 flex w-[280px] max-w-[85%] flex-col border-s border-border backdrop-blur-sm"
     >
       <div className="flex items-start justify-between gap-2 border-b border-border p-4">
         <div className="min-w-0">

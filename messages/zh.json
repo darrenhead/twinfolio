@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "尚未配置任何联系方式。请在",
-      "after": "的 twinfolio.json 中或通过 /admin 添加。"
+      "body": "尚未配置任何联系方式。请在 <code>site.social</code> 的 twinfolio.json 中或通过 /admin 添加。"
     },
     "cardAriaLabel": "{label}: {value}"
   },

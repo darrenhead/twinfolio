@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "Henüz hiçbir iletişim kanalı yapılandırılmamış. Şunun altına ekleyin:",
-      "after": "twinfolio.json içinde veya /admin üzerinden."
+      "body": "Henüz hiçbir iletişim kanalı yapılandırılmamış. Şunun altına ekleyin: <code>site.social</code> twinfolio.json içinde veya /admin üzerinden."
     },
     "cardAriaLabel": "{label}: {value}"
   },

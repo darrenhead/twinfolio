@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "لم يتم ضبط أي قنوات تواصل بعد. أضفها ضمن",
-      "after": "في twinfolio.json أو عبر ‎/admin."
+      "body": "لم يتم ضبط أي قنوات تواصل بعد. أضفها ضمن <code>site.social</code> في twinfolio.json أو عبر ‎/admin."
     },
     "cardAriaLabel": "{label}: {value}"
   },

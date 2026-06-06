@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "هنوز هیچ کانال تماسی پیکربندی نشده است. آن‌ها را در زیر",
-      "after": "در twinfolio.json یا از طریق ‎/admin اضافه کنید."
+      "body": "هنوز هیچ کانال تماسی پیکربندی نشده است. آن‌ها را در زیر <code>site.social</code> در twinfolio.json یا از طریق ‎/admin اضافه کنید."
     },
     "cardAriaLabel": "{label}: {value}"
   },

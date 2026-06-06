@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "Belum ada saluran hubungan dikonfigurasikan. Tambah ia di bawah",
-      "after": "dalam twinfolio.json atau melalui /admin."
+      "body": "Belum ada saluran hubungan dikonfigurasikan. Tambah ia di bawah <code>site.social</code> dalam twinfolio.json atau melalui /admin."
     },
     "cardAriaLabel": "{label}: {value}"
   },

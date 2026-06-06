@@ -95,11 +95,16 @@ export default function ContactPage() {
 
       {channels.length === 0 ? (
         <p className="text-muted-foreground text-sm">
-          {t("emptyState.before")}{" "}
-          <code className="bg-muted rounded px-1 py-0.5 font-mono text-[0.85em]">
-            site.social
-          </code>{" "}
-          {t("emptyState.after")}
+          {t.rich("emptyState.body", {
+            code: (chunks) => (
+              <code
+                dir="ltr"
+                className="bg-muted rounded px-1 py-0.5 font-mono text-[0.85em]"
+              >
+                {chunks}
+              </code>
+            ),
+          })}
         </p>
       ) : (
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -134,14 +139,20 @@ function ContactCard({ channel }: { channel: Channel }) {
       </span>
       <div className="flex min-w-0 flex-col">
         <span className="text-muted-foreground text-xs">{label}</span>
-        <span className="text-foreground truncate text-sm font-medium">
+        {/* Email/handles/URLs are not translatable content — keep them LTR and
+            start-aligned so they read correctly even in an RTL document. */}
+        <span
+          dir="ltr"
+          className="text-foreground truncate text-start text-sm font-medium"
+        >
           {value}
         </span>
       </div>
       <HugeiconsIcon
         icon={ArrowUpRight01Icon}
         strokeWidth={1.75}
-        className="text-muted-foreground/60 group-hover:text-foreground ms-auto size-4 shrink-0 transition-colors"
+        aria-hidden
+        className="text-muted-foreground/60 group-hover:text-foreground ms-auto size-4 shrink-0 transition-colors rtl:-scale-x-100"
       />
     </article>
   );

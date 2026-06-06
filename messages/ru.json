@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "Каналы связи ещё не настроены. Добавьте их в разделе",
-      "after": "в twinfolio.json или через /admin."
+      "body": "Каналы связи ещё не настроены. Добавьте их в разделе <code>site.social</code> в twinfolio.json или через /admin."
     },
     "cardAriaLabel": "{label}: {value}"
   },

@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "No contact channels are configured yet. Add them under",
-      "after": "in twinfolio.json or via /admin."
+      "body": "No contact channels are configured yet. Add them under <code>site.social</code> in twinfolio.json or via /admin."
     },
     "cardAriaLabel": "{label}: {value}"
   },

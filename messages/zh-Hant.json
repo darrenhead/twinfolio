@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "目前尚未設定聯絡管道。請在",
-      "after": "於 twinfolio.json 或透過 /admin 新增。"
+      "body": "目前尚未設定聯絡管道。請在 <code>site.social</code> 於 twinfolio.json 或透過 /admin 新增。"
     },
     "cardAriaLabel": "{label}：{value}"
   },

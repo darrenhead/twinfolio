@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "अभी तक कोई संपर्क चैनल कॉन्फ़िगर नहीं किया गया है। इन्हें जोड़ें",
-      "after": "twinfolio.json में या /admin के माध्यम से।"
+      "body": "अभी तक कोई संपर्क चैनल कॉन्फ़िगर नहीं किया गया है। इन्हें जोड़ें <code>site.social</code> twinfolio.json में या /admin के माध्यम से।"
     },
     "cardAriaLabel": "{label}: {value}"
   },

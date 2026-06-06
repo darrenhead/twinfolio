@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Coins, ShieldCheck } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 
 import type { StepProps } from "@/components/onboarding/types";
 import { TextAreaField, TextField } from "@/components/onboarding/fields";
@@ -16,6 +16,7 @@ import { estimateUsageCost, formatUsd } from "@/lib/usage/cost";
  */
 export function UsageStep({ draft, update }: StepProps) {
   const t = useTranslations("onboarding");
+  const format = useFormatter();
   const { usage, models } = draft;
   const { caps } = usage;
 
@@ -153,7 +154,7 @@ export function UsageStep({ draft, update }: StepProps) {
           <p className="text-[11px] leading-relaxed text-muted-foreground">
             {t.rich("usage.cost.footnote", {
               model: () => <span className="text-foreground">{priceRow?.name}</span>,
-              tokens: tokensPerTurn.toLocaleString(),
+              tokens: format.number(tokensPerTurn),
             })}
           </p>
         </div>

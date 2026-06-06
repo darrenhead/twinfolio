@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "Δεν έχουν ρυθμιστεί ακόμη κανάλια επικοινωνίας. Προσθέστε τα κάτω από το",
-      "after": "στο twinfolio.json ή μέσω /admin."
+      "body": "Δεν έχουν ρυθμιστεί ακόμη κανάλια επικοινωνίας. Προσθέστε τα κάτω από το <code>site.social</code> στο twinfolio.json ή μέσω /admin."
     },
     "cardAriaLabel": "{label}: {value}"
   },

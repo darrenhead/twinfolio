@@ -155,7 +155,7 @@ export function AvatarUpload({
           <span>{monogram}</span>
         )}
         {!value && !busy ? (
-          <span className="bg-background text-muted-foreground ring-border absolute right-0 bottom-0 flex size-5 items-center justify-center rounded-full ring-1">
+          <span className="bg-background text-muted-foreground ring-border absolute end-0 bottom-0 flex size-5 items-center justify-center rounded-full ring-1">
             <Camera className="size-3" aria-hidden />
           </span>
         ) : null}

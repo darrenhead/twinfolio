@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -70,6 +70,7 @@ export function ProjectSources({
   files?: ProjectFile[];
 }) {
   const t = useTranslations("projects");
+  const format = useFormatter();
   const sources = useMemo(
     () => deriveSources(project, Boolean(readme), files),
     [project, readme, files],
@@ -114,7 +115,7 @@ export function ProjectSources({
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="text-foreground block truncate text-sm font-medium">{c.title}</span>
-                  <span className="text-muted-foreground block text-xs">{relativeTime(c.updatedAt, t)}</span>
+                  <span className="text-muted-foreground block text-xs">{relativeTime(c.updatedAt, t, format)}</span>
                 </span>
                 <ChevronRight className="text-muted-foreground/60 size-4 shrink-0" aria-hidden />
               </Link>
@@ -426,6 +427,7 @@ function SourceBody({
 function relativeTime(
   ts: number,
   t: (key: string, values?: Record<string, number>) => string,
+  format: ReturnType<typeof useFormatter>,
 ): string {
   const diff = Date.now() - ts;
   const m = Math.floor(diff / 60_000);
@@ -435,5 +437,5 @@ function relativeTime(
   if (h < 24) return t("time.hoursAgo", { count: h });
   const d = Math.floor(h / 24);
   if (d < 7) return t("time.daysAgo", { count: d });
-  return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  return format.dateTime(new Date(ts), { month: "short", day: "numeric" });
 }

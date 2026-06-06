@@ -82,7 +82,7 @@ export function AdminLogin({ hasToken }: { hasToken: boolean }) {
               type="button"
               onClick={() => setShow((s) => !s)}
               aria-label={show ? t("hidePassword") : t("showPassword")}
-              className="text-muted-foreground hover:text-foreground absolute top-1/2 right-2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full transition-colors"
+              className="text-muted-foreground hover:text-foreground absolute top-1/2 end-2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full transition-colors"
             >
               {show ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
             </button>

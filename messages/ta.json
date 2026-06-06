@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "இன்னும் தொடர்பு வழிகள் எதுவும் கட்டமைக்கப்படவில்லை. அவற்றைக் கீழே சேர்க்கவும்",
-      "after": "twinfolio.json அல்லது /admin வழியாக."
+      "body": "இன்னும் தொடர்பு வழிகள் எதுவும் கட்டமைக்கப்படவில்லை. அவற்றைக் கீழே சேர்க்கவும் <code>site.social</code> twinfolio.json அல்லது /admin வழியாக."
     },
     "cardAriaLabel": "{label}: {value}"
   },

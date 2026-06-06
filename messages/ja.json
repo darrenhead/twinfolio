@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "まだ連絡チャンネルが設定されていません。追加するには",
-      "after": "（twinfolio.json内）または/adminから。"
+      "body": "まだ連絡チャンネルが設定されていません。追加するには <code>site.social</code> （twinfolio.json内）または/adminから。"
     },
     "cardAriaLabel": "{label}: {value}"
   },

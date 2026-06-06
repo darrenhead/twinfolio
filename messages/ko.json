@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "아직 설정된 연락 채널이 없습니다. 다음 위치에서 추가하세요:",
-      "after": "twinfolio.json에서 또는 /admin을 통해."
+      "body": "아직 설정된 연락 채널이 없습니다. 다음 위치에서 추가하세요: <code>site.social</code> twinfolio.json에서 또는 /admin을 통해."
     },
     "cardAriaLabel": "{label}: {value}"
   },

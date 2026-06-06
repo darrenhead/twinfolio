@@ -130,7 +130,7 @@ function ModelList({
     <div className="flex max-h-[min(60vh,28rem)] flex-col">
       <div className="relative shrink-0 px-2 pt-2">
         <Search
-          className="pointer-events-none absolute left-5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute start-5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
           aria-hidden
         />
         <input

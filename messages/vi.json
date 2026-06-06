@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "Chưa có kênh liên hệ nào được cấu hình. Thêm chúng trong",
-      "after": "ở twinfolio.json hoặc qua /admin."
+      "body": "Chưa có kênh liên hệ nào được cấu hình. Thêm chúng trong <code>site.social</code> ở twinfolio.json hoặc qua /admin."
     },
     "cardAriaLabel": "{label}: {value}"
   },

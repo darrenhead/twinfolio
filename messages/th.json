@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "ยังไม่ได้ตั้งค่าช่องทางติดต่อ เพิ่มได้ภายใต้",
-      "after": "ใน twinfolio.json หรือผ่าน /admin"
+      "body": "ยังไม่ได้ตั้งค่าช่องทางติดต่อ เพิ่มได้ภายใต้ <code>site.social</code> ใน twinfolio.json หรือผ่าน /admin"
     },
     "cardAriaLabel": "{label}: {value}"
   },

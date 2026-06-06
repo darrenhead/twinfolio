@@ -238,8 +238,7 @@
       "x": "X"
     },
     "emptyState": {
-      "before": "Niciun canal de contact nu este configurat încă. Adaugă-le sub",
-      "after": "în twinfolio.json sau prin /admin."
+      "body": "Niciun canal de contact nu este configurat încă. Adaugă-le sub <code>site.social</code> în twinfolio.json sau prin /admin."
     },
     "cardAriaLabel": "{label}: {value}"
   },

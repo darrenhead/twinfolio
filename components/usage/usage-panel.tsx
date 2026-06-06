@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -117,9 +117,13 @@ function useLiveUsage(): LiveUsage | null {
 }
 
 /** Format a reset timestamp as a short local time, e.g. "midnight" / "12:00 AM". */
-function resetLabel(resetAt: number, midnightLabel: string): string {
+function resetLabel(
+  resetAt: number,
+  midnightLabel: string,
+  format: ReturnType<typeof useFormatter>,
+): string {
   if (!Number.isFinite(resetAt) || resetAt <= 0) return midnightLabel;
-  return new Date(resetAt).toLocaleTimeString("en-US", {
+  return format.dateTime(new Date(resetAt), {
     hour: "numeric",
     minute: "2-digit",
   });
@@ -144,18 +148,18 @@ function userTurns(messages: { role: string }[]): number {
 }
 
 /** Plain grouped integer, e.g. 5,000. */
-function fmt(n: number): string {
-  return n.toLocaleString("en-US");
+function fmt(n: number, format: ReturnType<typeof useFormatter>): string {
+  return format.number(n);
 }
 
 /** Compact integer for big counts, e.g. 21K / 2.0M — used for tokens. */
-function fmtCompact(n: number): string {
+function fmtCompact(n: number, format: ReturnType<typeof useFormatter>): string {
   if (n >= 1_000_000) {
     const m = n / 1_000_000;
     return `${m % 1 === 0 ? m.toFixed(0) : m.toFixed(1)}M`;
   }
   if (n >= 1_000) return `${Math.round(n / 1_000)}K`;
-  return fmt(n);
+  return fmt(n, format);
 }
 
 export function UsagePanel({
@@ -168,6 +172,7 @@ export function UsagePanel({
   limitMessage: string;
 }) {
   const t = useTranslations("usage");
+  const format = useFormatter();
   const conversations = useConversations();
   const live = useLiveUsage();
   const today = startOfToday();
@@ -262,6 +267,7 @@ export function UsagePanel({
                       time: resetLabel(
                         live.visitor.resetAt,
                         t("midnight"),
+                        format,
                       ),
                     })
                   : t("personal.resetsAtMidnightLocal")
@@ -332,7 +338,7 @@ export function UsagePanel({
                 <LimitRow
                   label={t("site.messagesPerDayLabel")}
                   tooltip={t("site.messagesPerDayTooltip")}
-                  value={fmt(liveCaps.siteDailyTurns)}
+                  value={fmt(liveCaps.siteDailyTurns, format)}
                 />
               )}
               {siteTokens !== null ? (
@@ -347,7 +353,7 @@ export function UsagePanel({
                 <LimitRow
                   label={t("site.tokensPerDayLabel")}
                   tooltip={t("site.tokensPerDayTooltip")}
-                  value={fmtCompact(liveCaps.siteDailyTokens)}
+                  value={fmtCompact(liveCaps.siteDailyTokens, format)}
                 />
               )}
 
@@ -355,7 +361,7 @@ export function UsagePanel({
                 {live ? (
                   <>
                     {t("site.resetsAt", {
-                      time: resetLabel(live.site.resetAt, t("midnight")),
+                      time: resetLabel(live.site.resetAt, t("midnight"), format),
                     })}{" "}
                   </>
                 ) : null}
@@ -422,6 +428,7 @@ function CapCallout({
   resetAt?: number;
 }) {
   const t = useTranslations("usage");
+  const format = useFormatter();
   if (state === "ok" || pct === null) return null;
   const reached = state === "reached";
   return (
@@ -445,7 +452,7 @@ function CapCallout({
         {t.rich("callout.body", {
           resetSuffix: resetAt
             ? t("callout.resetSuffix", {
-                time: resetLabel(resetAt, t("midnight")),
+                time: resetLabel(resetAt, t("midnight"), format),
               })
             : "",
           everyone: (chunks) => <em>{chunks}</em>,
@@ -466,11 +473,12 @@ function StatTile({
   value: number;
   label: string;
 }) {
+  const format = useFormatter();
   return (
     <div className="bg-card border-border/60 flex flex-col gap-2 rounded-2xl border p-4 sm:p-5">
       <span className="text-muted-foreground">{icon}</span>
       <span className="text-foreground text-2xl font-semibold tabular-nums">
-        {value}
+        {format.number(value)}
       </span>
       <span className="text-muted-foreground text-xs">{label}</span>
     </div>
@@ -485,15 +493,16 @@ function LimitLine({
   tooltip,
   used,
   cap,
-  format = fmt,
+  format: formatValue = fmt,
 }: {
   label: string;
   tooltip?: string;
   used: number;
   cap: number;
-  format?: (n: number) => string;
+  format?: (n: number, format: ReturnType<typeof useFormatter>) => string;
 }) {
   const t = useTranslations("usage");
+  const format = useFormatter();
   const hasCap = cap > 0;
   const displayUsed = hasCap ? Math.min(used, cap) : used;
   const pct = hasCap ? Math.min(100, (displayUsed / cap) * 100) : 0;
@@ -514,7 +523,10 @@ function LimitLine({
               exhausted ? "text-rose-600 dark:text-rose-400" : "text-foreground",
             )}
           >
-            {t("usedOfCap", { used: format(displayUsed), cap: format(cap) })}
+            {t("usedOfCap", {
+              used: formatValue(displayUsed, format),
+              cap: formatValue(cap, format),
+            })}
           </span>
           {hasCap ? (
             <span className="text-muted-foreground/70"> · {pctRounded}%</span>
