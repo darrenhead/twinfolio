@@ -8,10 +8,13 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 
 /**
- * Toggle `config.site.showSources` from Settings → Keys & retrieval. When on,
- * visitors see the numbered "sources" receipts (and can open the source panel)
- * for each grounded answer. When off, the twin still grounds in the corpus but
- * reveals nothing about what it pulled from — a privacy switch. Saves on flip.
+ * Toggle `config.site.showSources` from the Knowledge area. When on, visitors
+ * see the numbered "sources" receipts (and can open the source panel) for each
+ * grounded answer. When off, the twin still grounds in the corpus but reveals
+ * nothing about what it pulled from — a privacy switch. Saves on flip.
+ *
+ * Self-contained (standalone `useConfigEditor`, no provider) and chrome-free —
+ * the consumer wraps it in whatever card/section it needs.
  */
 export function ShowSourcesField() {
   const { config, setConfig, state, save } = useConfigEditor();
@@ -28,7 +31,7 @@ export function ShowSourcesField() {
   };
 
   return (
-    <div className="border-border flex items-start justify-between gap-4 border-t pt-4">
+    <div className="flex items-start justify-between gap-4">
       <div className="space-y-1">
         <Label htmlFor="show-sources" className="cursor-pointer">
           {t("showSources.label")}

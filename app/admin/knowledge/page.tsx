@@ -7,6 +7,7 @@ import { canWriteEnv } from "@/lib/keys/env-file";
 import { uploadAccept } from "@/lib/rag/corpus-formats";
 import { listCorpus, canWriteCorpus } from "@/lib/rag/corpus-store";
 import { CorpusTable } from "@/components/admin/corpus-table";
+import { ShowSourcesField } from "@/components/admin/show-sources-field";
 
 export const runtime = "nodejs";
 
@@ -38,6 +39,13 @@ export default async function KnowledgeDocumentsPage() {
         </Link>{" "}
         {t("documentsFootnote.tail")}
       </p>
+
+      {/* Whether grounded answers reveal their numbered source receipts to
+          visitors — a knowledge-display setting, so it lives here, not buried
+          under Settings → Keys. */}
+      <div className="bg-card border-border/60 mt-2 rounded-2xl border p-5 sm:p-6">
+        <ShowSourcesField />
+      </div>
     </section>
   );
 }

@@ -10,7 +10,6 @@ import { AdminKeys } from "@/components/admin/admin-keys";
 import { BackendField } from "@/components/admin/backend-field";
 import { RetrievalModelField } from "@/components/admin/retrieval-model-field";
 import { ReindexButton } from "@/components/admin/reindex-button";
-import { ShowSourcesField } from "@/components/admin/show-sources-field";
 import { Badge } from "@/components/ui/badge";
 import {
   Tooltip,
@@ -106,8 +105,6 @@ export default async function SettingsKeysPage() {
               {t("keys.retrievalOff")}
             </p>
           )}
-
-          <ShowSourcesField />
         </div>
       </CollapsibleSection>
     </div>
