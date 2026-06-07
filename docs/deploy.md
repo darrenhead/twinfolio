@@ -100,6 +100,7 @@ exactly. Set them in **Vercel → Settings → Environment Variables** (or `verc
 | `OWNER_EMAIL` | Reserved owner identifier; bypasses usage caps for a future signed-in owner check. Does **not** gate `/admin`. | Optional | Your email |
 | `USAGE_SALT` | Salts per-visitor quota keys. Rotate it to reset all in-flight visitor quotas (abuse valve). Absent → falls back to the dev default. | Recommended | Any long random string |
 | `USAGE_BYPASS_IPS` | Comma-separated IPs that skip visitor caps. **Leave empty in production** — `x-forwarded-for` is spoofable on some hosts. | Optional (dev) | Trusted local/NAT IPs |
+| `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` | Make usage counts **persistent and shared across instances** (§5c) so visitor caps actually hold on serverless. Set **both**. Absent → counts live per serverless instance (reset on cold start, approximate). | For accurate caps | [Upstash](https://upstash.com) or Vercel → Storage → Upstash |
 | `CONFIG_STORE` | `github` makes the deployed `/admin` commit edits back to your repo (git-mode admin, §5a). Absent / `file` → local file writes (dev only). | For git-mode admin | You set: `github` |
 | `GITHUB_TOKEN` | Fine-grained GitHub PAT with **Contents: Read & Write** on the repo. Required when `CONFIG_STORE=github`. | For git-mode admin | [GitHub → Settings → Developer settings](https://github.com/settings/tokens?type=beta) |
 | `GITHUB_OWNER` | Repo owner (your username or org). | For git-mode admin | Your GitHub handle |
@@ -190,6 +191,36 @@ committing locally and pushing.
 > default backend) re-index fine on Blob; Gemini File Search stores live on
 > Google's side and need no Blob at all.
 
+### 5c · Persistent usage caps (Upstash Redis — optional)
+
+The chat meter caps spend on **your** AI key: a site-wide daily turn/token budget
+plus a per-visitor daily turn cap. By default those counts live in each
+serverless instance's memory — they reset on cold start and aren't shared across
+regions, so on a busy multi-instance deploy the caps are only a **soft, approximate
+brake**. Fine for a personal site; not enough if you're worried about a visitor
+spike running up your bill.
+
+Point the meter at a shared store and the counts become **exact and global** — every
+instance sees the same totals, so visitor caps actually hold:
+
+1. Create a free **Upstash Redis** database — directly at [upstash.com](https://upstash.com),
+   or from **Vercel → Storage → Marketplace → Upstash** (it wires the env vars in).
+2. Copy its **REST** URL and token into your Vercel env as:
+
+   ```
+   UPSTASH_REDIS_REST_URL=https://<your-db>.upstash.io
+   UPSTASH_REDIS_REST_TOKEN=<your-rest-token>
+   ```
+
+3. Redeploy once. The meter detects both vars and switches over automatically; the
+   `/admin` usage readout drops its "approximate (per instance)" note.
+
+It uses the Upstash **REST API over `fetch`** — no new dependency — with UTC
+day-bucketed counters that self-expire (~25h TTL), so there's no schema and nothing
+to clean up. If Upstash is ever unreachable the meter **fails open** (it won't block
+a chat over a Redis hiccup), and with the vars unset it degrades silently to the
+in-memory default.
+
 ---
 
 ## 6 · Unlocking `/admin` in production (`ADMIN_TOKEN` + `tw_admin`)
@@ -263,6 +294,7 @@ The backend is set by `rag.backend` in `twinfolio.json` (or overridden by the
 - [ ] `ADMIN_TOKEN` is set, and you can log in at `/admin` in production.
 - [ ] For live config edits: `CONFIG_STORE=github` + `GITHUB_*` set (§5a).
 - [ ] For live corpus + re-index: `BLOB_READ_WRITE_TOKEN` set (§5b).
+- [ ] For accurate usage caps: `UPSTASH_REDIS_REST_URL` + `_TOKEN` set (§5c, optional).
 - [ ] `USAGE_SALT` is a unique value (not the dev default).
 - [ ] `USAGE_BYPASS_IPS` is empty in production.
 </content>

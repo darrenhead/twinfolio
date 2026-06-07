@@ -129,20 +129,22 @@ export async function POST(req: Request): Promise<Response> {
           providerOptions: openrouterProviderOptions(),
           onFinish: ({ totalUsage }) => {
             // Reconcile the pre-charged estimate against real token usage.
+            // Fire-and-forget: the store write must not block stream teardown,
+            // and it never rejects (the store fails open internally).
             const actual = totalUsage?.totalTokens;
             if (typeof actual === "number" && Number.isFinite(actual)) {
-              adjust({ visitorKey, delta: actual - estimatedTokens });
+              void adjust({ visitorKey, delta: actual - estimatedTokens });
             }
           },
           onError: () => {
             // Refund the estimate on a model error so a flaky turn doesn't
             // permanently eat the owner's budget.
-            adjust({ visitorKey, delta: -estimatedTokens });
+            void adjust({ visitorKey, delta: -estimatedTokens });
           },
           onAbort: () => {
             // User hit Stop — refund the estimate (aborts route through onAbort,
             // not onError, in AI SDK v6).
-            adjust({ visitorKey, delta: -estimatedTokens });
+            void adjust({ visitorKey, delta: -estimatedTokens });
           },
         });
         writer.merge(result.toUIMessageStream({ sendStart: false }));

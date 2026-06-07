@@ -1,47 +1,21 @@
 import { createHash } from "node:crypto";
 import { config } from "@/lib/config";
+import { getUsageStore, type UsageSnapshot } from "@/lib/usage/store";
 
 /**
  * Single owner-set usage meter (SPEC §usage). Protects the owner's own AI
  * budget: the whole site shares one daily token + turn budget, plus a per-
- * visitor daily turn cap, on a 24h rolling window.
+ * visitor daily turn cap.
  *
- * NOTE: state lives in module-level Maps and is therefore PER SERVER INSTANCE
- * (per serverless lambda / per process). It resets on cold start and is not
- * shared across regions. This is intentional for the zero-database OSS default
- * — it's a soft abuse brake, not a billing system. A hosted SaaS would swap in
- * a shared store (e.g. Redis) behind the same API.
+ * This module owns the POLICY — estimating a turn's cost, deciding who's exempt
+ * (the owner), and which cap a turn would breach. The COUNTING lives behind a
+ * UsageStore (lib/usage/store): the zero-database default keeps per-instance
+ * rolling windows in memory; setting UPSTASH_REDIS_REST_URL/_TOKEN swaps in a
+ * shared Redis store so visitor caps hold across every serverless instance.
+ * Either way it's a soft abuse brake, not a billing system.
  */
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-type Window = {
-  /** Epoch ms when this rolling window started. */
-  windowStart: number;
-  tokens: number;
-  turns: number;
-};
-
-/** Site-wide budget (one bucket for everyone). */
-let siteWindow: Window = { windowStart: Date.now(), tokens: 0, turns: 0 };
-
-/** Per-visitor turn counts, keyed by hashed visitor key. */
-const visitorWindows = new Map<string, Window>();
-
-function freshWindow(now: number): Window {
-  return { windowStart: now, tokens: 0, turns: 0 };
-}
-
-/** Roll the window forward if the 24h period has elapsed. */
-function rolled(w: Window, now: number): Window {
-  if (now - w.windowStart >= DAY_MS) return freshWindow(now);
-  return w;
-}
-
-/** When the given window resets (epoch ms). */
-function resetAt(w: Window): number {
-  return w.windowStart + DAY_MS;
-}
+export type { UsageSnapshot };
 
 /** Hash the raw visitor key so we never store raw cookies/IPs. */
 function hashVisitorKey(raw: string): string {
@@ -142,54 +116,47 @@ export async function checkAndCharge(
   // NOT ship loopback IPs as a default bypass in .env.example.
   if (isBypassed({ ip, isOwner, userEmail })) return { blocked: false };
 
-  const now = Date.now();
   const { caps, limitMessage } = config.usage;
-
-  // ── Roll windows ──────────────────────────────────────────────────────────
-  siteWindow = rolled(siteWindow, now);
+  const store = getUsageStore();
   const hashed = hashVisitorKey(visitorKey);
-  const visitor = rolled(
-    visitorWindows.get(hashed) ?? freshWindow(now),
-    now,
-  );
+
+  // ── Read current counts (one round trip on Redis) ─────────────────────────
+  const [site, visitor] = await Promise.all([
+    store.getSite(),
+    store.getVisitor(hashed),
+  ]);
 
   // ── Enforce caps (check before charging) ─────────────────────────────────
   const hit = checkCaps({
-    siteTurns: siteWindow.turns,
-    siteTokens: siteWindow.tokens,
+    siteTurns: site.turns,
+    siteTokens: site.tokens,
     visitorTurns: visitor.turns,
     caps,
     estimatedTokens,
   });
   if (hit) {
-    const hitWindow = hit === "visitor-turns" ? visitor : siteWindow;
-    return { blocked: true, reason: limitMessage, resetAt: resetAt(hitWindow) };
+    const resetAt = hit === "visitor-turns" ? visitor.resetAt : site.resetAt;
+    return { blocked: true, reason: limitMessage, resetAt };
   }
 
   // ── Charge ────────────────────────────────────────────────────────────────
-  siteWindow.turns += 1;
-  siteWindow.tokens += estimatedTokens;
-  visitor.turns += 1;
-  visitor.tokens += estimatedTokens;
-  visitorWindows.set(hashed, visitor);
-
+  await store.charge(hashed, 1, estimatedTokens);
   return { blocked: false };
 }
 
-export type UsageSnapshot = { turns: number; tokens: number; resetAt: number };
-
 /** Current site-wide consumption (rolled to the live window). For display. */
-export function getSiteUsage(): UsageSnapshot {
-  const now = Date.now();
-  siteWindow = rolled(siteWindow, now);
-  return { turns: siteWindow.turns, tokens: siteWindow.tokens, resetAt: resetAt(siteWindow) };
+export function getSiteUsage(): Promise<UsageSnapshot> {
+  return getUsageStore().getSite();
 }
 
 /** Current consumption for one visitor key (does NOT create a stored window). */
-export function getVisitorUsage(visitorKey: string): UsageSnapshot {
-  const now = Date.now();
-  const w = rolled(visitorWindows.get(hashVisitorKey(visitorKey)) ?? freshWindow(now), now);
-  return { turns: w.turns, tokens: w.tokens, resetAt: resetAt(w) };
+export function getVisitorUsage(visitorKey: string): Promise<UsageSnapshot> {
+  return getUsageStore().getVisitor(hashVisitorKey(visitorKey));
+}
+
+/** True when the active store shares counts across instances (Redis), else per-instance. */
+export function isUsageStorePersistent(): boolean {
+  return getUsageStore().persistent;
 }
 
 export type AdjustArgs = {
@@ -198,21 +165,11 @@ export type AdjustArgs = {
 };
 
 /**
- * Reconcile the site token bucket after a turn (e.g. add real usage minus the
+ * Reconcile the token buckets after a turn (e.g. add real usage minus the
  * estimate, or refund a failed turn). `delta` may be negative. Token-only —
  * turn counts are not adjusted.
  */
-export function adjust({ visitorKey, delta }: AdjustArgs): void {
+export async function adjust({ visitorKey, delta }: AdjustArgs): Promise<void> {
   if (!config.usage.enabled) return;
-  const now = Date.now();
-  siteWindow = rolled(siteWindow, now);
-  siteWindow.tokens = Math.max(0, siteWindow.tokens + delta);
-
-  const hashed = hashVisitorKey(visitorKey);
-  const visitor = visitorWindows.get(hashed);
-  if (visitor) {
-    const rolledVisitor = rolled(visitor, now);
-    rolledVisitor.tokens = Math.max(0, rolledVisitor.tokens + delta);
-    visitorWindows.set(hashed, rolledVisitor);
-  }
+  await getUsageStore().adjustTokens(hashVisitorKey(visitorKey), delta);
 }

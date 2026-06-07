@@ -6,14 +6,17 @@ import {
   getSiteUsage,
   getVisitorUsage,
   isMeteredRequest,
+  isUsageStorePersistent,
   type UsageSnapshot,
 } from "@/lib/usage/meter";
 import { getOpenRouterUsage, type OpenRouterUsage } from "@/lib/usage/openrouter";
 
 // Live usage readout for /usage (public) and /admin/usage (owner). The in-app
-// meter counts are PER SERVER INSTANCE (see lib/usage/meter) — exact in dev /
-// single-instance, approximate across serverless lambdas — so we flag that. The
-// owner's REAL spend ($) comes from OpenRouter and is admin-gated.
+// meter counts are PER SERVER INSTANCE by default (see lib/usage/meter) — exact
+// in dev / single-instance, approximate across serverless lambdas — UNLESS a
+// shared Redis store is configured (UPSTASH_REDIS_REST_*), in which case they're
+// exact and cross-instance. The owner's REAL spend ($) comes from OpenRouter and
+// is admin-gated.
 export const runtime = "nodejs";
 
 const VISITOR_COOKIE = "tw_v";
@@ -37,11 +40,11 @@ export type UsageResponse = {
 };
 
 export async function GET(req: Request): Promise<Response> {
-  const site = getSiteUsage();
+  const site = await getSiteUsage();
   const cookieStore = await cookies();
   const visitorKey = cookieStore.get(VISITOR_COOKIE)?.value;
   const visitor = visitorKey
-    ? getVisitorUsage(visitorKey)
+    ? await getVisitorUsage(visitorKey)
     : { turns: 0, tokens: 0, resetAt: site.resetAt };
 
   const isOwner = isAdminRequest(req);
@@ -56,7 +59,7 @@ export async function GET(req: Request): Promise<Response> {
     site,
     visitor,
     openrouter,
-    perInstance: true,
+    perInstance: !isUsageStorePersistent(),
     metered: isMeteredRequest({ ip, isOwner, userEmail: null }),
   };
   return Response.json(body, { headers: { "cache-control": "no-store" } });
