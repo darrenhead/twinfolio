@@ -35,7 +35,7 @@
       "message": "Message",
       "placeholder": "Posez-moi n’importe quelle question…"
     },
-    "disclaimer": "Les réponses sont générées par IA et peuvent être inexactes — vérifiez tout ce qui est important. En discutant, vous acceptez les <terms>Conditions</terms> et la <privacy>Confidentialité</privacy>.",
+    "disclaimer": "Généré par IA, peut être inexact. En discutant, vous acceptez <terms>Conditions</terms> et <privacy>Confidentialité</privacy>.",
     "project": "Projet",
     "genericError": "Une erreur s’est produite. Veuillez réessayer.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Qu’avez-vous appris ?"
     },
     "allProjects": "Tous les projets",
-    "newChatIn": "Nouvelle discussion dans {name}…"
+    "newChatIn": "Posez une question…"
   },
   "nav": {
     "projects": "Projets",

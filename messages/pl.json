@@ -35,7 +35,7 @@
       "message": "Wiadomość",
       "placeholder": "Zapytaj mnie o cokolwiek…"
     },
-    "disclaimer": "Odpowiedzi są generowane przez AI i mogą być nieścisłe — zweryfikuj wszystko, co ważne. Korzystając z czatu, akceptujesz <terms>Regulamin</terms> i <privacy>Politykę prywatności</privacy>.",
+    "disclaimer": "Generowane przez AI, może być niedokładne. Czatując, akceptujesz <terms>Regulamin</terms> i <privacy>Politykę prywatności</privacy>.",
     "project": "Projekt",
     "genericError": "Coś poszło nie tak. Spróbuj ponownie.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Czego się nauczyłeś?"
     },
     "allProjects": "Wszystkie projekty",
-    "newChatIn": "Nowy czat w {name}…"
+    "newChatIn": "Zadaj pytanie…"
   },
   "nav": {
     "projects": "Projekty",

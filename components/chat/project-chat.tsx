@@ -66,7 +66,7 @@ export function ProjectChat({
         name={config.persona.name}
         avatar=""
         heroSubtitle={project.description}
-        composerPlaceholder={t("newChatIn", { name: project.name })}
+        composerPlaceholder={t("newChatIn")}
         greeting=""
         projectSlug={project.slug}
         projectName={project.name}

@@ -35,7 +35,7 @@
       "message": "Zpráva",
       "placeholder": "Zeptejte se mě na cokoli…"
     },
-    "disclaimer": "Odpovědi generuje AI a mohou být nepřesné — důležité věci si vždy ověřte. Chatováním souhlasíte s <terms>Podmínkami</terms> a <privacy>Soukromím</privacy>.",
+    "disclaimer": "Generováno AI, může být nepřesné. Chatováním přijímáš <terms>Podmínkami</terms> a <privacy>Soukromím</privacy>.",
     "project": "Projekt",
     "genericError": "Něco se pokazilo. Zkuste to prosím znovu.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Co tě to naučilo?"
     },
     "allProjects": "Všechny projekty",
-    "newChatIn": "Nový chat v {name}…"
+    "newChatIn": "Zeptejte se…"
   },
   "nav": {
     "projects": "Projekty",

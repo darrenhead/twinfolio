@@ -35,7 +35,7 @@
       "message": "Ujumbe",
       "placeholder": "Niulize lolote…"
     },
-    "disclaimer": "Majibu yanazalishwa na AI na yanaweza kuwa si sahihi — hakiki chochote muhimu. Kwa kupiga gumzo, unakubali <terms>Masharti</terms> na <privacy>Faragha</privacy>.",
+    "disclaimer": "Imetolewa na AI, yaweza kukosa usahihi. Kwa kupiga gumzo, unakubali <terms>Masharti</terms> na <privacy>Faragha</privacy>.",
     "project": "Mradi",
     "genericError": "Kuna hitilafu imetokea. Tafadhali jaribu tena.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Ulijifunza nini?"
     },
     "allProjects": "Miradi yote",
-    "newChatIn": "Gumzo jipya katika {name}…"
+    "newChatIn": "Uliza swali…"
   },
   "nav": {
     "projects": "Miradi",

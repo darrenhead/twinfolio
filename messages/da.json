@@ -35,7 +35,7 @@
       "message": "Besked",
       "placeholder": "Spørg mig om hvad som helst…"
     },
-    "disclaimer": "Svarene er AI-genererede og kan være unøjagtige — verificér alt vigtigt. Ved at chatte accepterer du <terms>Vilkår</terms> & <privacy>Privatliv</privacy>.",
+    "disclaimer": "AI-genereret, kan være unøjagtigt. Ved at chatte accepterer du <terms>Vilkår</terms> & <privacy>Privatliv</privacy>.",
     "project": "Projekt",
     "genericError": "Noget gik galt. Prøv venligst igen.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Hvad lærte du?"
     },
     "allProjects": "Alle projekter",
-    "newChatIn": "Ny chat i {name}…"
+    "newChatIn": "Stil et spørgsmål…"
   },
   "nav": {
     "projects": "Projekter",

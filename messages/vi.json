@@ -35,7 +35,7 @@
       "message": "Tin nhắn",
       "placeholder": "Hỏi tôi bất cứ điều gì…"
     },
-    "disclaimer": "Câu trả lời do AI tạo ra và có thể không chính xác — hãy kiểm chứng mọi điều quan trọng. Khi trò chuyện, bạn đồng ý với <terms>Điều khoản</terms> & <privacy>Quyền riêng tư</privacy>.",
+    "disclaimer": "Do AI tạo, có thể không chính xác. Khi trò chuyện, bạn chấp nhận <terms>Điều khoản</terms> và <privacy>Quyền riêng tư</privacy>.",
     "project": "Dự án",
     "genericError": "Đã xảy ra lỗi. Vui lòng thử lại.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Bạn đã học được điều gì?"
     },
     "allProjects": "Tất cả dự án",
-    "newChatIn": "Cuộc trò chuyện mới trong {name}…"
+    "newChatIn": "Đặt câu hỏi…"
   },
   "nav": {
     "projects": "Dự án",

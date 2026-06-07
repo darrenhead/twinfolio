@@ -35,7 +35,7 @@
       "message": "Meddelande",
       "placeholder": "Fråga mig vad som helst…"
     },
-    "disclaimer": "Svaren är AI-genererade och kan vara felaktiga — verifiera allt viktigt. Genom att chatta godkänner du <terms>Villkoren</terms> och <privacy>Integritetspolicyn</privacy>.",
+    "disclaimer": "AI-genererat, kan vara felaktigt. Genom att chatta godkänner du <terms>Villkoren</terms> & <privacy>Integritetspolicyn</privacy>.",
     "project": "Projekt",
     "genericError": "Något gick fel. Försök igen.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Vad lärde du dig?"
     },
     "allProjects": "Alla projekt",
-    "newChatIn": "Ny chatt i {name}…"
+    "newChatIn": "Ställ en fråga…"
   },
   "nav": {
     "projects": "Projekt",

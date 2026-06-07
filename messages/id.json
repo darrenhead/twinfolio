@@ -35,7 +35,7 @@
       "message": "Pesan",
       "placeholder": "Tanyakan apa saja…"
     },
-    "disclaimer": "Respons dihasilkan oleh AI dan mungkin tidak akurat — verifikasi hal-hal penting. Dengan mengobrol, Anda menyetujui <terms>Ketentuan</terms> & <privacy>Privasi</privacy>.",
+    "disclaimer": "Dibuat AI, mungkin tidak akurat. Dengan mengobrol, Anda menerima <terms>Ketentuan</terms> & <privacy>Privasi</privacy>.",
     "project": "Proyek",
     "genericError": "Terjadi kesalahan. Silakan coba lagi.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Apa yang Anda pelajari?"
     },
     "allProjects": "Semua proyek",
-    "newChatIn": "Obrolan baru di {name}…"
+    "newChatIn": "Ajukan pertanyaan…"
   },
   "nav": {
     "projects": "Proyek",

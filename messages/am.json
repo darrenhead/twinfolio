@@ -35,7 +35,7 @@
       "message": "መልዕክት",
       "placeholder": "ማንኛውንም ነገር ጠይቀኝ…"
     },
-    "disclaimer": "ምላሾቹ በ AI የተፈጠሩ ናቸው እና ትክክል ላይሆኑ ይችላሉ — ማንኛውንም አስፈላጊ ነገር ያረጋግጡ። በማውራት፣ ከ<terms>ውሎች</terms> እና <privacy>ግላዊነት</privacy> ጋር ይስማማሉ።",
+    "disclaimer": "በAI የተፈጠረ፣ ትክክል ላይሆን ይችላል። በመወያየት <terms>ውሎች</terms> እና <privacy>ግላዊነት</privacy> ተቀብለዋል።",
     "project": "ፕሮጀክት",
     "genericError": "የሆነ ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "ምን ተማርክ?"
     },
     "allProjects": "ሁሉም ፕሮጀክቶች",
-    "newChatIn": "በ{name} ውስጥ አዲስ ውይይት…"
+    "newChatIn": "ጥያቄ ይጠይቁ…"
   },
   "nav": {
     "projects": "ፕሮጀክቶች",

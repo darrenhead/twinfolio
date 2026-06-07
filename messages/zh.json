@@ -35,7 +35,7 @@
       "message": "消息",
       "placeholder": "尽管问我吧…"
     },
-    "disclaimer": "回复由 AI 生成，可能存在不准确之处——重要内容请自行核实。继续聊天即表示你同意<terms>条款</terms>与<privacy>隐私政策</privacy>。",
+    "disclaimer": "AI 生成，可能不准确。使用聊天即表示接受<terms>条款</terms>与<privacy>隐私政策</privacy>。",
     "project": "项目",
     "genericError": "出了点问题，请重试。",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "你从中学到了什么？"
     },
     "allProjects": "所有项目",
-    "newChatIn": "在 {name} 中开启新对话…"
+    "newChatIn": "提出一个问题…"
   },
   "nav": {
     "projects": "项目",

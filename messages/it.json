@@ -35,7 +35,7 @@
       "message": "Messaggio",
       "placeholder": "Chiedimi qualsiasi cosa…"
     },
-    "disclaimer": "Le risposte sono generate dall'IA e potrebbero essere imprecise — verifica tutto ciò che è importante. Chattando, accetti i <terms>Termini</terms> e la <privacy>Privacy</privacy>.",
+    "disclaimer": "Generato dall'IA, può essere impreciso. Chattando accetti <terms>Termini</terms> e <privacy>Privacy</privacy>.",
     "project": "Progetto",
     "genericError": "Qualcosa è andato storto. Riprova.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Cosa hai imparato?"
     },
     "allProjects": "Tutti i progetti",
-    "newChatIn": "Nuova chat in {name}…"
+    "newChatIn": "Fai una domanda…"
   },
   "nav": {
     "projects": "Progetti",

@@ -35,7 +35,7 @@
       "message": "Mesej",
       "placeholder": "Tanya saya apa sahaja…"
     },
-    "disclaimer": "Respons dijana oleh AI dan mungkin tidak tepat — sahkan apa-apa yang penting. Dengan berbual, anda bersetuju dengan <terms>Terma</terms> & <privacy>Privasi</privacy>.",
+    "disclaimer": "Dijana AI, mungkin tidak tepat. Dengan berbual, anda menerima <terms>Terma</terms> & <privacy>Privasi</privacy>.",
     "project": "Projek",
     "genericError": "Sesuatu telah berlaku. Sila cuba lagi.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Apa yang anda pelajari?"
     },
     "allProjects": "Semua projek",
-    "newChatIn": "Sembang baharu dalam {name}…"
+    "newChatIn": "Tanya soalan…"
   },
   "nav": {
     "projects": "Projek",

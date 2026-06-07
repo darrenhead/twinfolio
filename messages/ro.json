@@ -35,7 +35,7 @@
       "message": "Mesaj",
       "placeholder": "Întreabă-mă orice…"
     },
-    "disclaimer": "Răspunsurile sunt generate de AI și pot fi inexacte — verifică orice este important. Conversând, ești de acord cu <terms>Termenii</terms> și <privacy>Confidențialitatea</privacy>.",
+    "disclaimer": "Generat de IA, poate fi inexact. Conversând, accepți <terms>Termenii</terms> și <privacy>Confidențialitatea</privacy>.",
     "project": "Proiect",
     "genericError": "Ceva nu a mers bine. Te rugăm să încerci din nou.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Ce ai învățat?"
     },
     "allProjects": "Toate proiectele",
-    "newChatIn": "Conversație nouă în {name}…"
+    "newChatIn": "Pune o întrebare…"
   },
   "nav": {
     "projects": "Proiecte",

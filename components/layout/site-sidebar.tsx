@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
@@ -34,6 +35,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  useSidebar,
 } from "@/components/ui/sidebar"
 
 /**
@@ -94,6 +96,14 @@ export function SiteSidebar({
   const t = useTranslations("nav")
   // RTL locales dock the rail on the right so it mirrors the content flow.
   const side = localeDir(useLocale()) === "rtl" ? "right" : "left"
+
+  // Mobile: the rail is a Sheet that stays open after a tap. Close it whenever
+  // the route changes so picking a nav item (Projects, Usage, a recent chat,
+  // New chat) dismisses the drawer instead of leaving it covering the page.
+  const { isMobile, setOpenMobile } = useSidebar()
+  useEffect(() => {
+    if (isMobile) setOpenMobile(false)
+  }, [pathname, isMobile, setOpenMobile])
 
   // Hide the Projects nav item when the owner has no projects to show.
   const navItems = NAV_ITEMS.filter((i) => i.href !== "/projects" || hasProjects)

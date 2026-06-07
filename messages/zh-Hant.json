@@ -35,7 +35,7 @@
       "message": "訊息",
       "placeholder": "什麼都可以問我…"
     },
-    "disclaimer": "回覆由 AI 生成，可能不準確——重要內容請自行查證。使用聊天即代表你同意<terms>服務條款</terms>與<privacy>隱私權政策</privacy>。",
+    "disclaimer": "AI 生成，可能不準確。使用聊天即表示接受<terms>服務條款</terms>與<privacy>隱私權政策</privacy>。",
     "project": "專案",
     "genericError": "發生錯誤，請再試一次。",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "你學到了什麼？"
     },
     "allProjects": "所有專案",
-    "newChatIn": "在 {name} 中開始新對話…"
+    "newChatIn": "提出一個問題…"
   },
   "nav": {
     "projects": "專案",

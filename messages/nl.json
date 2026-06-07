@@ -35,7 +35,7 @@
       "message": "Bericht",
       "placeholder": "Vraag me wat je wilt…"
     },
-    "disclaimer": "Antwoorden zijn door AI gegenereerd en kunnen onjuist zijn — controleer alles wat belangrijk is. Door te chatten ga je akkoord met de <terms>Voorwaarden</terms> & <privacy>Privacy</privacy>.",
+    "disclaimer": "AI-gegenereerd, kan onjuist zijn. Door te chatten accepteer je <terms>Voorwaarden</terms> & <privacy>Privacy</privacy>.",
     "project": "Project",
     "genericError": "Er is iets misgegaan. Probeer het opnieuw.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Wat heb je geleerd?"
     },
     "allProjects": "Alle projecten",
-    "newChatIn": "Nieuwe chat in {name}…"
+    "newChatIn": "Stel een vraag…"
   },
   "nav": {
     "projects": "Projecten",

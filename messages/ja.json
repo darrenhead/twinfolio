@@ -35,7 +35,7 @@
       "message": "メッセージ",
       "placeholder": "何でも聞いてください…"
     },
-    "disclaimer": "回答はAIによって生成されており、不正確な場合があります — 重要なことは必ず確認してください。チャットを利用することで、<terms>利用規約</terms>と<privacy>プライバシーポリシー</privacy>に同意したものとみなされます。",
+    "disclaimer": "AI生成のため不正確な場合があります。チャットの利用で<terms>利用規約</terms>と<privacy>プライバシーポリシー</privacy>に同意したことになります。",
     "project": "プロジェクト",
     "genericError": "問題が発生しました。もう一度お試しください。",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "何を学びましたか？"
     },
     "allProjects": "すべてのプロジェクト",
-    "newChatIn": "{name}での新しいチャット…"
+    "newChatIn": "質問してみてください…"
   },
   "nav": {
     "projects": "プロジェクト",

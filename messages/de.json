@@ -35,7 +35,7 @@
       "message": "Nachricht",
       "placeholder": "Frag mich, was du willst…"
     },
-    "disclaimer": "Antworten sind KI-generiert und können ungenau sein – prüfe Wichtiges nach. Mit dem Chatten stimmst du den <terms>Nutzungsbedingungen</terms> und dem <privacy>Datenschutz</privacy> zu.",
+    "disclaimer": "KI-generiert, evtl. ungenau. Mit dem Chatten akzeptierst du <terms>Nutzungsbedingungen</terms> & <privacy>Datenschutz</privacy>.",
     "project": "Projekt",
     "genericError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Was hast du gelernt?"
     },
     "allProjects": "Alle Projekte",
-    "newChatIn": "Neuer Chat in {name}…"
+    "newChatIn": "Stell eine Frage…"
   },
   "nav": {
     "projects": "Projekte",

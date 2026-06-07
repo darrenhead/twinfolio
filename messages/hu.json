@@ -35,7 +35,7 @@
       "message": "Üzenet",
       "placeholder": "Kérdezz bármit…"
     },
-    "disclaimer": "A válaszokat MI generálja, és lehetnek pontatlanok — ellenőrizz mindent, ami fontos. A csevegéssel elfogadod a <terms>Feltételeket</terms> és az <privacy>Adatvédelmet</privacy>.",
+    "disclaimer": "MI által generált, lehet pontatlan. A csevegéssel elfogadod <terms>Feltételeket</terms> és <privacy>Adatvédelmet</privacy>.",
     "project": "Projekt",
     "genericError": "Valami hiba történt. Kérlek, próbáld újra.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Mit tanultál belőle?"
     },
     "allProjects": "Összes projekt",
-    "newChatIn": "Új csevegés itt: {name}…"
+    "newChatIn": "Tegyél fel egy kérdést…"
   },
   "nav": {
     "projects": "Projektek",

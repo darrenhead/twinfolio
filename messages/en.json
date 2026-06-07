@@ -35,7 +35,7 @@
       "message": "Message",
       "placeholder": "Ask me anything…"
     },
-    "disclaimer": "Responses are AI-generated and may be inaccurate — verify anything important. By chatting, you agree to the <terms>Terms</terms> & <privacy>Privacy</privacy>.",
+    "disclaimer": "AI-generated, may be inaccurate. By chatting you accept our <terms>Terms</terms> & <privacy>Privacy</privacy>.",
     "project": "Project",
     "genericError": "Something went wrong. Please try again.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "What did you learn?"
     },
     "allProjects": "All projects",
-    "newChatIn": "New chat in {name}…"
+    "newChatIn": "Ask a question…"
   },
   "nav": {
     "projects": "Projects",

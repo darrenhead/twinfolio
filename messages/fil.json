@@ -35,7 +35,7 @@
       "message": "Mensahe",
       "placeholder": "Itanong mo kahit ano…"
     },
-    "disclaimer": "Ang mga sagot ay AI-generated at maaaring hindi tumpak — i-verify ang anumang mahalaga. Sa pakikipag-chat, sumasang-ayon ka sa <terms>Mga Tuntunin</terms> at <privacy>Privacy</privacy>.",
+    "disclaimer": "AI-generated, maaaring mali. Sa pag-chat, tinatanggap mo ang <terms>Mga Tuntunin</terms> at <privacy>Privacy</privacy>.",
     "project": "Proyekto",
     "genericError": "May nangyaring mali. Pakisubukang muli.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Ano ang natutunan mo?"
     },
     "allProjects": "Lahat ng proyekto",
-    "newChatIn": "Bagong chat sa {name}…"
+    "newChatIn": "Magtanong…"
   },
   "nav": {
     "projects": "Mga Proyekto",

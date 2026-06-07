@@ -35,7 +35,7 @@
       "message": "Mesaj",
       "placeholder": "Bana her şeyi sorabilirsin…"
     },
-    "disclaimer": "Yanıtlar yapay zekâ tarafından üretilir ve hatalı olabilir — önemli olan her şeyi doğrulayın. Sohbet ederek <terms>Koşullar</terms> ve <privacy>Gizlilik</privacy> şartlarını kabul etmiş olursunuz.",
+    "disclaimer": "Yapay zekâ üretimi, hatalı olabilir. Sohbet ederek <terms>Koşullar</terms> ve <privacy>Gizlilik</privacy> kabul edersiniz.",
     "project": "Proje",
     "genericError": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "limit": {
@@ -80,7 +80,7 @@
       "learning": "Ne öğrendin?"
     },
     "allProjects": "Tüm projeler",
-    "newChatIn": "{name} içinde yeni sohbet…"
+    "newChatIn": "Bir soru sorun…"
   },
   "nav": {
     "projects": "Projeler",
