@@ -1596,7 +1596,10 @@
       "perInstanceNote": "I produktion spåras dessa räkningar per serverinstans, så den verkliga summan över alla instanser kan vara högre — ägaren ser exakta utgifter på sin översikt. ",
       "noHistoryNote": "En rullande 30-dagarshistorik skulle kräva en beständig butik, vilket inte är aktiverat på den här driftsättningen — så vi visar live-summor istället för ett diagram.",
       "limitingDisabled": "Användningsbegränsning är för närvarande inaktiverad för den här webbplatsen.",
-      "budgetNote": "Den här chatten körs på ägarens egen AI-budget. Taken ovan håller den gratis och snabb för alla — när ett tak utlöses pausas chatten för alla tills fönstret återställs, och besökare ser: <quoted>{message}</quoted>"
+      "budgetNote": "Den här chatten körs på ägarens egen AI-budget. Taken ovan håller den gratis och snabb för alla — när ett tak utlöses pausas chatten för alla tills fönstret återställs, och besökare ser: <quoted>{message}</quoted>",
+      "budgetLabel": "Använd webbplatsbudget",
+      "budgetTooltip": "Andel av ägarens AI-budget som använts av alla besökare. Endast en procentandel — inga belopp visas.",
+      "noBudgetNote": "Ägaren har inte angett någon utgiftsgräns, så det finns ingen budgetprocent att visa — endast de konfigurerade dagliga gränserna."
     },
     "ring": {
       "ariaLabel": "{label}: {used} av {cap}",

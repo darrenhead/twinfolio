@@ -1592,7 +1592,10 @@
       "perInstanceNote": "En production, ces décomptes sont suivis par instance de serveur, donc le total réel sur toutes les instances peut être plus élevé — le propriétaire voit la dépense exacte sur son tableau de bord. ",
       "noHistoryNote": "Un historique glissant de 30 jours nécessiterait un store persistant, qui n’est pas activé sur ce déploiement — nous affichons donc les totaux en direct plutôt qu’un graphique.",
       "limitingDisabled": "La limitation d’utilisation est actuellement désactivée pour ce site.",
-      "budgetNote": "Cette discussion tourne sur le budget IA personnel du propriétaire. Les plafonds ci-dessus la gardent gratuite et rapide pour tous — lorsqu’un plafond est déclenché, la discussion s’interrompt pour tout le monde jusqu’à la réinitialisation de la fenêtre, et les visiteurs voient : <quoted>{message}</quoted>"
+      "budgetNote": "Cette discussion tourne sur le budget IA personnel du propriétaire. Les plafonds ci-dessus la gardent gratuite et rapide pour tous — lorsqu’un plafond est déclenché, la discussion s’interrompt pour tout le monde jusqu’à la réinitialisation de la fenêtre, et les visiteurs voient : <quoted>{message}</quoted>",
+      "budgetLabel": "Budget du site utilisé",
+      "budgetTooltip": "Part du budget IA du propriétaire utilisée par l'ensemble des visiteurs. Un pourcentage uniquement — aucun montant n'est affiché.",
+      "noBudgetNote": "Le propriétaire n'a pas défini de limite de dépenses, il n'y a donc aucun pourcentage de budget à afficher — seulement les plafonds quotidiens configurés."
     },
     "ring": {
       "ariaLabel": "{label} : {used} sur {cap}",

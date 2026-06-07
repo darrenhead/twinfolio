@@ -1596,7 +1596,10 @@
       "perInstanceNote": "Üretimde bu sayılar sunucu örneği başına izlenir, dolayısıyla tüm örnekler genelindeki gerçek toplam daha yüksek olabilir — sahip, panelinde tam harcamayı görür. ",
       "noHistoryNote": "Kayan 30 günlük bir geçmiş kalıcı bir depo gerektirirdi; bu, bu yayında etkin değil — bu yüzden bir grafik yerine canlı toplamları gösteririz.",
       "limitingDisabled": "Kullanım sınırlaması bu site için şu anda devre dışı.",
-      "budgetNote": "Bu sohbet sahibin kendi yapay zekâ bütçesiyle çalışır. Yukarıdaki üst sınırlar onu herkes için ücretsiz ve hızlı tutar — bir üst sınır tetiklendiğinde, pencere sıfırlanana kadar sohbet herkes için duraklar ve ziyaretçiler şunu görür: <quoted>{message}</quoted>"
+      "budgetNote": "Bu sohbet sahibin kendi yapay zekâ bütçesiyle çalışır. Yukarıdaki üst sınırlar onu herkes için ücretsiz ve hızlı tutar — bir üst sınır tetiklendiğinde, pencere sıfırlanana kadar sohbet herkes için duraklar ve ziyaretçiler şunu görür: <quoted>{message}</quoted>",
+      "budgetLabel": "Kullanılan site bütçesi",
+      "budgetTooltip": "Sahibin yapay zekâ bütçesinin tüm ziyaretçilerce kullanılan oranı. Yalnızca yüzde — tutar gösterilmez.",
+      "noBudgetNote": "Sahip bir harcama sınırı belirlemedi, bu yüzden gösterilecek bir bütçe yüzdesi yok — yalnızca yapılandırılmış günlük sınırlar."
     },
     "ring": {
       "ariaLabel": "{label}: {cap} üzerinden {used}",

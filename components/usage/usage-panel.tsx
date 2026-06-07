@@ -22,27 +22,26 @@ import { cn } from "@/lib/utils";
  * tab split, a "CAP APPROACHING" pressure badge, a primary budget ring, and
  * tinted progress bars for each cap.
  *
- * It layers two sources of truth:
+ * Each number is shown from the source that's actually true for it — no database:
  *
- *   - Server-authoritative live counts via GET /api/usage (no-store), polled on
- *     a light interval so the numbers tick without a manual refresh. This is the
- *     visitor's *real* server-side consumption and the *site-wide* daily totals —
- *     the numbers the chat route actually enforces. On the PUBLIC page
- *     `openrouter` is always null (the owner's $ spend is never exposed here), so
- *     we never render dollars.
- *   - Device-local activity from localStorage (see lib/conversations/store):
- *     conversation count + total messages on this browser, and a fallback for the
- *     "messages today" headline if the /api/usage fetch fails.
+ *   - PERSONAL ("your messages today") comes from THIS browser's localStorage
+ *     (see lib/conversations/store): conversation count + messages on this device.
+ *     Honest and accurate per-device; it doesn't sync across devices, and clearing
+ *     site data resets it — which we say plainly.
+ *   - SITE-WIDE is a public-safe budget gauge: `siteBudget.pctUsed` from
+ *     GET /api/usage, derived server-side from the owner's OpenRouter spend vs. the
+ *     key's limit. It's the one real, cross-instance "how close to the ceiling"
+ *     signal — a PERCENTAGE only, never dollars. The configured daily caps are
+ *     shown alongside as context. `openrouter` ($) is always null on the public
+ *     page, so we never render dollars.
  *
- * On the zero-database default the meter keeps only a rolling 24h window (no
- * persisted history), so there is no truthful 30-day chart to draw — we show the
- * live totals and say so, rather than fabricate a trend. Site-wide counts are
- * per server instance, so they are exact in dev / single-instance and approximate
- * across serverless lambdas; we flag that too.
+ * On the zero-database default there's no persisted history, so there is no
+ * truthful 30-day chart to draw — we show the live gauge and say so, rather than
+ * fabricate a trend.
  *
- * Everything degrades: a failed fetch falls back to localStorage + prop caps, a
- * zero/absent cap renders without a bar, and an empty store renders zeros —
- * never throws.
+ * Everything degrades: a failed fetch falls back to localStorage + prop caps, an
+ * uncapped key hides the gauge and shows the static caps, and an empty store
+ * renders zeros — never throws.
  */
 
 export type UsageCaps = {
@@ -66,6 +65,8 @@ type LiveUsage = {
   site: UsageSnapshot;
   visitor: UsageSnapshot;
   perInstance: boolean;
+  /** Public-safe % of the owner's AI budget used (no dollars). Null when uncapped/demo. */
+  siteBudget: { pctUsed: number } | null;
   /** Whether THIS viewer's chats count against the caps (false = owner/bypass/dev). */
   metered: boolean;
 };
@@ -186,24 +187,15 @@ export function UsagePanel({
   const liveCaps = live?.caps ?? caps;
   const liveEnabled = live?.enabled ?? enabled;
 
-  // Server-authoritative visitor count is the source of truth for the headline;
-  // fall back to the device-local tally only when the fetch hasn't landed/failed.
-  const visitorTurnsToday = live?.visitor.turns ?? localTurnsToday;
+  // PERSONAL is device-local: this browser's own tally is the honest source for
+  // "your messages today" (the per-instance server count fragments across lambdas).
+  const visitorTurnsToday = localTurnsToday;
 
-  // Site-wide totals are null until the fetch lands (then we show the bars).
-  const siteTurns = live?.site.turns ?? null;
-  const siteTokens = live?.site.tokens ?? null;
-
-  // Pressure: the worst of the two site caps drives the Site-wide badge/dot.
-  const sitePct =
-    siteTurns !== null && siteTokens !== null
-      ? Math.max(
-          pctOf(siteTurns, liveCaps.siteDailyTurns),
-          pctOf(siteTokens, liveCaps.siteDailyTokens),
-        )
-      : null;
+  // SITE-WIDE pressure is driven by the real OpenRouter budget gauge (% of the
+  // owner's spend limit used), null until the fetch lands or when the key is uncapped.
+  const budgetPct = live?.siteBudget?.pctUsed ?? null;
   const siteAlert =
-    liveEnabled && sitePct !== null ? capState(sitePct, false) : "ok";
+    liveEnabled && budgetPct !== null ? capState(budgetPct, false) : "ok";
 
   return (
     <Tabs defaultValue="personal" className="flex flex-col gap-6">
@@ -232,18 +224,10 @@ export function UsagePanel({
             <h2 className="text-foreground text-sm font-medium">
               {t("personal.activityTitle")}{" "}
               <span className="text-muted-foreground font-normal">
-                {live
-                  ? t("personal.activityScopeVisitor")
-                  : t("personal.activityScopeDevice")}
+                {t("personal.activityScopeDevice")}
               </span>
             </h2>
-            <MetricInfo
-              content={
-                live
-                  ? t("personal.activityInfoLive")
-                  : t("personal.activityInfoLocal")
-              }
-            />
+            <MetricInfo content={t("personal.activityInfoLocal")} />
             {liveEnabled ? (
               <CapBadge
                 state={capState(
@@ -262,33 +246,10 @@ export function UsagePanel({
             label={t("personal.messagesTodayLabel")}
             sublabel={
               liveEnabled
-                ? live
-                  ? t("personal.resetsAtLocal", {
-                      time: resetLabel(
-                        live.visitor.resetAt,
-                        t("midnight"),
-                        format,
-                      ),
-                    })
-                  : t("personal.resetsAtMidnightLocal")
+                ? t("personal.resetsAtMidnightLocal")
                 : t("personal.limitsOff")
             }
           />
-
-          {live && liveEnabled && !live.metered ? (
-            <p className="text-muted-foreground/80 border-border/60 mt-5 rounded-xl border border-dashed px-3 py-2.5 text-xs leading-relaxed">
-              {t.rich("personal.notMetered", {
-                strong: (chunks) => (
-                  <span className="text-foreground font-medium">{chunks}</span>
-                ),
-                code: (chunks) => (
-                  <code className="bg-muted rounded px-1 py-0.5 text-[11px]">
-                    {chunks}
-                  </code>
-                ),
-              })}
-            </p>
-          ) : null}
         </section>
 
         <section className="grid grid-cols-2 gap-3 sm:gap-4">
@@ -315,7 +276,7 @@ export function UsagePanel({
 
       {/* ── Site-wide ────────────────────────────────────────────────────── */}
       <TabsContent value="site" className="flex flex-col gap-6">
-        <CapCallout state={siteAlert} pct={sitePct} resetAt={live?.site.resetAt} />
+        <CapCallout state={siteAlert} pct={budgetPct} />
 
         <section className="bg-card border-border/60 rounded-2xl border p-5 sm:p-6">
           <header className="mb-4 flex items-center gap-2">
@@ -327,46 +288,22 @@ export function UsagePanel({
 
           {liveEnabled ? (
             <div className="space-y-4">
-              {siteTurns !== null ? (
-                <LimitLine
-                  label={t("site.messagesLabel")}
-                  tooltip={t("site.messagesTooltip")}
-                  used={siteTurns}
-                  cap={liveCaps.siteDailyTurns}
-                />
-              ) : (
-                <LimitRow
-                  label={t("site.messagesPerDayLabel")}
-                  tooltip={t("site.messagesPerDayTooltip")}
-                  value={fmt(liveCaps.siteDailyTurns, format)}
-                />
-              )}
-              {siteTokens !== null ? (
-                <LimitLine
-                  label={t("site.tokensLabel")}
-                  tooltip={t("site.tokensTooltip")}
-                  used={siteTokens}
-                  cap={liveCaps.siteDailyTokens}
-                  format={fmtCompact}
-                />
-              ) : (
-                <LimitRow
-                  label={t("site.tokensPerDayLabel")}
-                  tooltip={t("site.tokensPerDayTooltip")}
-                  value={fmtCompact(liveCaps.siteDailyTokens, format)}
-                />
-              )}
+              {budgetPct !== null ? <SiteBudgetBar pct={budgetPct} /> : null}
+
+              {/* Configured daily ceilings — honest config facts, shown as context. */}
+              <LimitRow
+                label={t("site.messagesPerDayLabel")}
+                tooltip={t("site.messagesPerDayTooltip")}
+                value={fmt(liveCaps.siteDailyTurns, format)}
+              />
+              <LimitRow
+                label={t("site.tokensPerDayLabel")}
+                tooltip={t("site.tokensPerDayTooltip")}
+                value={fmtCompact(liveCaps.siteDailyTokens, format)}
+              />
 
               <p className="text-muted-foreground/70 border-border/60 border-t pt-3 text-xs leading-relaxed">
-                {live ? (
-                  <>
-                    {t("site.resetsAt", {
-                      time: resetLabel(live.site.resetAt, t("midnight"), format),
-                    })}{" "}
-                  </>
-                ) : null}
-                {live && !live.metered ? t("site.notMeteredNote") : ""}
-                {live?.perInstance ? t("site.perInstanceNote") : ""}
+                {budgetPct === null ? `${t("site.noBudgetNote")} ` : ""}
                 {t("site.noHistoryNote")}
               </p>
             </div>
@@ -487,63 +424,36 @@ function StatTile({
 
 // ─── Limit rows ───────────────────────────────────────────────────────
 
-/** A bar-backed limit line — used/cap with a tinted progress bar. */
-function LimitLine({
-  label,
-  tooltip,
-  used,
-  cap,
-  format: formatValue = fmt,
-}: {
-  label: string;
-  tooltip?: string;
-  used: number;
-  cap: number;
-  format?: (n: number, format: ReturnType<typeof useFormatter>) => string;
-}) {
+/** The site-wide budget gauge — % of the owner's AI budget used, tinted by pressure. */
+function SiteBudgetBar({ pct }: { pct: number }) {
   const t = useTranslations("usage");
   const format = useFormatter();
-  const hasCap = cap > 0;
-  const displayUsed = hasCap ? Math.min(used, cap) : used;
-  const pct = hasCap ? Math.min(100, (displayUsed / cap) * 100) : 0;
-  const pctRounded = Math.round(pct);
-  const exhausted = hasCap && used >= cap;
-
+  const clamped = Math.max(0, Math.min(100, pct));
   return (
     <div className="space-y-1.5">
       <div className="flex items-baseline justify-between gap-3 text-sm">
-        <dt className="text-foreground flex items-center gap-1.5 font-medium">
-          {label}
-          {tooltip ? <MetricInfo content={tooltip} /> : null}
-        </dt>
-        <dd className="text-muted-foreground tabular-nums">
-          <span
-            className={cn(
-              "font-medium",
-              exhausted ? "text-rose-600 dark:text-rose-400" : "text-foreground",
-            )}
-          >
-            {t("usedOfCap", {
-              used: formatValue(displayUsed, format),
-              cap: formatValue(cap, format),
-            })}
-          </span>
-          {hasCap ? (
-            <span className="text-muted-foreground/70"> · {pctRounded}%</span>
-          ) : null}
-        </dd>
+        <span className="text-foreground flex items-center gap-1.5 font-medium">
+          {t("site.budgetLabel")}
+          <MetricInfo content={t("site.budgetTooltip")} />
+        </span>
+        <span
+          className={cn(
+            "tabular-nums font-medium",
+            clamped >= 100 ? "text-rose-600 dark:text-rose-400" : "text-foreground",
+          )}
+        >
+          {format.number(clamped / 100, { style: "percent", maximumFractionDigits: 0 })}
+        </span>
       </div>
-      {hasCap ? (
-        <div className="bg-muted h-1.5 w-full overflow-hidden rounded-full">
-          <div
-            className={cn(
-              "h-full rounded-full transition-[width] duration-700 ease-out",
-              progressTone(pct),
-            )}
-            style={{ width: `${pct}%` }}
-          />
-        </div>
-      ) : null}
+      <div className="bg-muted h-1.5 w-full overflow-hidden rounded-full">
+        <div
+          className={cn(
+            "h-full rounded-full transition-[width] duration-700 ease-out",
+            progressTone(clamped),
+          )}
+          style={{ width: `${clamped}%` }}
+        />
+      </div>
     </div>
   );
 }

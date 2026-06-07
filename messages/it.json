@@ -1592,7 +1592,10 @@
       "perInstanceNote": "In produzione questi conteggi sono tracciati per istanza del server, quindi il totale reale tra tutte le istanze può essere più alto — il proprietario vede la spesa esatta sulla sua dashboard. ",
       "noHistoryNote": "Una cronologia mobile di 30 giorni richiederebbe uno store persistente, che non è abilitato su questo deploy — quindi mostriamo i totali live invece di un grafico.",
       "limitingDisabled": "La limitazione dell'utilizzo è attualmente disabilitata per questo sito.",
-      "budgetNote": "Questa chat gira sul budget di IA del proprietario. I tetti qui sopra la mantengono gratuita e veloce per tutti — quando un tetto scatta, la chat si mette in pausa per tutti finché la finestra non si reimposta, e i visitatori vedono: <quoted>{message}</quoted>"
+      "budgetNote": "Questa chat gira sul budget di IA del proprietario. I tetti qui sopra la mantengono gratuita e veloce per tutti — quando un tetto scatta, la chat si mette in pausa per tutti finché la finestra non si reimposta, e i visitatori vedono: <quoted>{message}</quoted>",
+      "budgetLabel": "Budget del sito utilizzato",
+      "budgetTooltip": "Quota del budget IA del proprietario utilizzata da tutti i visitatori. Solo una percentuale — non vengono mostrati importi.",
+      "noBudgetNote": "Il proprietario non ha impostato un limite di spesa, quindi non c'è alcuna percentuale di budget da mostrare — solo i limiti giornalieri configurati."
     },
     "ring": {
       "ariaLabel": "{label}: {used} di {cap}",

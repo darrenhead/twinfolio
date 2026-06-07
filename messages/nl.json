@@ -1596,7 +1596,10 @@
       "perInstanceNote": "In productie worden deze tellingen per serverinstantie bijgehouden, dus het echte totaal over alle instanties kan hoger zijn — de eigenaar ziet de exacte uitgaven op hun dashboard. ",
       "noHistoryNote": "Een rollende geschiedenis van 30 dagen zou een persistente store vereisen, die niet is ingeschakeld op deze deployment — daarom tonen we live totalen in plaats van een grafiek.",
       "limitingDisabled": "Gebruiksbeperking is momenteel uitgeschakeld voor deze site.",
-      "budgetNote": "Deze chat draait op het eigen AI-budget van de eigenaar. De limieten hierboven houden het voor iedereen gratis en snel — wanneer een limiet wordt geraakt, pauzeert de chat voor iedereen totdat het venster reset, en bezoekers zien: <quoted>{message}</quoted>"
+      "budgetNote": "Deze chat draait op het eigen AI-budget van de eigenaar. De limieten hierboven houden het voor iedereen gratis en snel — wanneer een limiet wordt geraakt, pauzeert de chat voor iedereen totdat het venster reset, en bezoekers zien: <quoted>{message}</quoted>",
+      "budgetLabel": "Gebruikt sitebudget",
+      "budgetTooltip": "Aandeel van het AI-budget van de eigenaar dat door alle bezoekers is gebruikt. Alleen een percentage — er worden geen bedragen getoond.",
+      "noBudgetNote": "De eigenaar heeft geen uitgavenlimiet ingesteld, dus er is geen budgetpercentage om te tonen — alleen de ingestelde daglimieten."
     },
     "ring": {
       "ariaLabel": "{label}: {used} van {cap}",

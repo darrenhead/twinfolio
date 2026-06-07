@@ -1596,7 +1596,10 @@
       "perInstanceNote": "W produkcji te liczniki są śledzone na instancję serwera, więc rzeczywisty łączny wynik we wszystkich instancjach może być wyższy — właściciel widzi dokładne wydatki na swoim pulpicie. ",
       "noHistoryNote": "Krocząca 30-dniowa historia wymagałaby trwałego magazynu, który nie jest włączony w tym wdrożeniu — dlatego pokazujemy łączne dane na żywo zamiast wykresu.",
       "limitingDisabled": "Limitowanie zużycia jest obecnie wyłączone dla tej witryny.",
-      "budgetNote": "Ten czat działa na własnym budżecie właściciela na AI. Powyższe limity utrzymują go darmowym i szybkim dla wszystkich — gdy limit zostanie przekroczony, czat wstrzymuje się dla wszystkich, dopóki okno się nie zresetuje, a odwiedzający widzą: <quoted>{message}</quoted>"
+      "budgetNote": "Ten czat działa na własnym budżecie właściciela na AI. Powyższe limity utrzymują go darmowym i szybkim dla wszystkich — gdy limit zostanie przekroczony, czat wstrzymuje się dla wszystkich, dopóki okno się nie zresetuje, a odwiedzający widzą: <quoted>{message}</quoted>",
+      "budgetLabel": "Wykorzystany budżet witryny",
+      "budgetTooltip": "Część budżetu AI właściciela wykorzystana przez wszystkich odwiedzających. Tylko procent — nie pokazujemy kwot.",
+      "noBudgetNote": "Właściciel nie ustawił limitu wydatków, więc nie ma procentu budżetu do pokazania — tylko skonfigurowane limity dzienne."
     },
     "ring": {
       "ariaLabel": "{label}: {used} z {cap}",

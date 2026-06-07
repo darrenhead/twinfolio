@@ -1596,7 +1596,10 @@
       "perInstanceNote": "Khi sản xuất, các số đếm này được theo dõi theo mỗi phiên bản máy chủ, nên tổng thực sự trên tất cả các phiên bản có thể cao hơn — chủ sở hữu thấy chi tiêu chính xác trên bảng điều khiển của họ. ",
       "noHistoryNote": "Lịch sử cuốn chiếu 30 ngày sẽ cần một kho lưu trữ bền vững, vốn không được bật trên bản triển khai này — nên chúng tôi hiển thị tổng trực tiếp thay vì một biểu đồ.",
       "limitingDisabled": "Giới hạn mức sử dụng hiện đang bị tắt cho trang web này.",
-      "budgetNote": "Phần trò chuyện này chạy bằng ngân sách AI của riêng chủ sở hữu. Các hạn mức ở trên giữ cho nó miễn phí và nhanh với mọi người — khi một hạn mức bị chạm, phần trò chuyện tạm dừng với tất cả mọi người cho đến khi cửa sổ đặt lại, và khách truy cập thấy: <quoted>{message}</quoted>"
+      "budgetNote": "Phần trò chuyện này chạy bằng ngân sách AI của riêng chủ sở hữu. Các hạn mức ở trên giữ cho nó miễn phí và nhanh với mọi người — khi một hạn mức bị chạm, phần trò chuyện tạm dừng với tất cả mọi người cho đến khi cửa sổ đặt lại, và khách truy cập thấy: <quoted>{message}</quoted>",
+      "budgetLabel": "Ngân sách trang đã dùng",
+      "budgetTooltip": "Phần ngân sách AI của chủ sở hữu mà tất cả khách truy cập đã dùng. Chỉ là phần trăm — không hiển thị số tiền.",
+      "noBudgetNote": "Chủ sở hữu chưa đặt giới hạn chi tiêu, nên không có phần trăm ngân sách để hiển thị — chỉ có các giới hạn hằng ngày đã cấu hình."
     },
     "ring": {
       "ariaLabel": "{label}: {used}/{cap}",

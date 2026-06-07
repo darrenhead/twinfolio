@@ -9,7 +9,12 @@ import {
   isUsageStorePersistent,
   type UsageSnapshot,
 } from "@/lib/usage/meter";
-import { getOpenRouterUsage, type OpenRouterUsage } from "@/lib/usage/openrouter";
+import {
+  deriveSiteBudget,
+  getOpenRouterUsage,
+  type OpenRouterUsage,
+  type SiteBudget,
+} from "@/lib/usage/openrouter";
 
 // Live usage readout for /usage (public) and /admin/usage (owner). The in-app
 // meter counts are PER SERVER INSTANCE by default (see lib/usage/meter) — exact
@@ -26,8 +31,14 @@ export type UsageResponse = {
   caps: typeof config.usage.caps;
   site: UsageSnapshot;
   visitor: UsageSnapshot;
-  /** Real owner spend — present only for the authenticated owner. */
+  /** Real owner spend — present only for the authenticated owner (has dollars). */
   openrouter: OpenRouterUsage | null;
+  /**
+   * Public-safe site budget: % of the owner's OpenRouter spend limit used, no
+   * dollars. Shown to everyone on the Site-wide tab. Null when the key is
+   * uncapped, unset (demo), or OpenRouter is unreachable.
+   */
+  siteBudget: SiteBudget | null;
   /** True: the in-app site/visitor counts are per serverless instance (approx in prod). */
   perInstance: boolean;
   /**
@@ -50,15 +61,18 @@ export async function GET(req: Request): Promise<Response> {
   const isOwner = isAdminRequest(req);
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
 
-  // Real $ spend is owner-only (financial data, and needs the OpenRouter key).
-  const openrouter = isOwner ? await getOpenRouterUsage() : null;
+  // Fetch once (cached ~60s in the lib). The raw figure holds dollars, so it's
+  // owner-only; everyone gets the percentage-only siteBudget derived from it.
+  const usage = await getOpenRouterUsage();
+  const siteBudget = deriveSiteBudget(usage);
 
   const body: UsageResponse = {
     enabled: config.usage.enabled,
     caps: config.usage.caps,
     site,
     visitor,
-    openrouter,
+    openrouter: isOwner ? usage : null,
+    siteBudget,
     perInstance: !isUsageStorePersistent(),
     metered: isMeteredRequest({ ip, isOwner, userEmail: null }),
   };

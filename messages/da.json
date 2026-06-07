@@ -1596,7 +1596,10 @@
       "perInstanceNote": "I produktion spores disse tal pr. serverinstans, så det reelle total på tværs af alle instanser kan være højere — ejeren ser det nøjagtige forbrug på sit dashboard. ",
       "noHistoryNote": "En rullende 30-dages historik ville kræve et vedvarende lager, som ikke er aktiveret på denne udrulning — så vi viser live-totaler i stedet for et diagram.",
       "limitingDisabled": "Forbrugsbegrænsning er i øjeblikket deaktiveret for denne side.",
-      "budgetNote": "Denne chat kører på ejerens eget AI-budget. Lofterne ovenfor holder den gratis og hurtig for alle — når et loft udløses, sættes chatten på pause for alle, indtil vinduet nulstilles, og besøgende ser: <quoted>{message}</quoted>"
+      "budgetNote": "Denne chat kører på ejerens eget AI-budget. Lofterne ovenfor holder den gratis og hurtig for alle — når et loft udløses, sættes chatten på pause for alle, indtil vinduet nulstilles, og besøgende ser: <quoted>{message}</quoted>",
+      "budgetLabel": "Brugt webstedsbudget",
+      "budgetTooltip": "Andel af ejerens AI-budget brugt af alle besøgende. Kun en procent — der vises ingen beløb.",
+      "noBudgetNote": "Ejeren har ikke angivet en forbrugsgrænse, så der er ingen budgetprocent at vise — kun de konfigurerede daglige grænser."
     },
     "ring": {
       "ariaLabel": "{label}: {used} af {cap}",

@@ -1596,7 +1596,10 @@
       "perInstanceNote": "V produkci se tyto počty sledují na každou serverovou instanci, takže skutečný součet napříč všemi instancemi může být vyšší — vlastník vidí přesnou útratu na své nástěnce. ",
       "noHistoryNote": "Klouzavá 30denní historie by vyžadovala trvalé úložiště, které na tomto nasazení není povolené — proto zobrazujeme živé součty místo grafu.",
       "limitingDisabled": "Omezování využití je pro tento web aktuálně vypnuté.",
-      "budgetNote": "Tento chat běží na vlastním rozpočtu vlastníka na AI. Limity výše ho udržují pro všechny zdarma a rychlý — když se limit překročí, chat se pro všechny pozastaví, dokud se okno nevynuluje, a návštěvníci vidí: <quoted>{message}</quoted>"
+      "budgetNote": "Tento chat běží na vlastním rozpočtu vlastníka na AI. Limity výše ho udržují pro všechny zdarma a rychlý — když se limit překročí, chat se pro všechny pozastaví, dokud se okno nevynuluje, a návštěvníci vidí: <quoted>{message}</quoted>",
+      "budgetLabel": "Využitý rozpočet webu",
+      "budgetTooltip": "Podíl rozpočtu majitele na AI využitý všemi návštěvníky. Pouze procento — žádné částky se nezobrazují.",
+      "noBudgetNote": "Majitel nenastavil limit útrat, takže není co zobrazit jako procento rozpočtu — pouze nastavené denní limity."
     },
     "ring": {
       "ariaLabel": "{label}: {used} z {cap}",

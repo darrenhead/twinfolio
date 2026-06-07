@@ -1596,7 +1596,10 @@
       "perInstanceNote": "In production these counts are tracked per server instance, so the true total across all instances may be higher — the owner sees exact spend on their dashboard. ",
       "noHistoryNote": "A rolling 30-day history would need a persistent store, which isn't enabled on this deployment — so we show live totals rather than a chart.",
       "limitingDisabled": "Usage limiting is currently disabled for this site.",
-      "budgetNote": "This chat runs on the owner's own AI budget. The caps above keep it free and fast for everyone — when a cap trips, the chat pauses for everyone until the window resets, and visitors see: <quoted>{message}</quoted>"
+      "budgetNote": "This chat runs on the owner's own AI budget. The caps above keep it free and fast for everyone — when a cap trips, the chat pauses for everyone until the window resets, and visitors see: <quoted>{message}</quoted>",
+      "budgetLabel": "Site budget used",
+      "budgetTooltip": "Share of the owner's AI budget used across all visitors. A percentage only — no dollar amounts are shown.",
+      "noBudgetNote": "The owner hasn't set a spend limit, so there's no budget percentage to show — only the configured daily caps."
     },
     "ring": {
       "ariaLabel": "{label}: {used} of {cap}",

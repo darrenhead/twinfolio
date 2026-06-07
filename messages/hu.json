@@ -1596,7 +1596,10 @@
       "perInstanceNote": "Éles környezetben ezeket a számokat szerverpéldányonként követjük, így az összes példányon átívelő valódi összeg magasabb lehet — a tulajdonos a pontos költést látja az irányítópultján. ",
       "noHistoryNote": "Egy gördülő 30 napos előzményhez állandó tárhely kellene, ami nincs engedélyezve ezen a telepítésen — így diagram helyett élő összegeket mutatunk.",
       "limitingDisabled": "A használat korlátozása jelenleg ki van kapcsolva ehhez az oldalhoz.",
-      "budgetNote": "Ez a csevegés a tulajdonos saját MI-keretéből fut. A fenti korlátok ingyenesen és gyorsan tartják mindenki számára — amikor egy korlát kiold, a csevegés mindenki számára szünetel, amíg az ablak vissza nem áll, és a látogatók ezt látják: <quoted>{message}</quoted>"
+      "budgetNote": "Ez a csevegés a tulajdonos saját MI-keretéből fut. A fenti korlátok ingyenesen és gyorsan tartják mindenki számára — amikor egy korlát kiold, a csevegés mindenki számára szünetel, amíg az ablak vissza nem áll, és a látogatók ezt látják: <quoted>{message}</quoted>",
+      "budgetLabel": "Felhasznált webhelykeret",
+      "budgetTooltip": "A tulajdonos AI-keretének az összes látogató által felhasznált hányada. Csak százalék — nem jelennek meg összegek.",
+      "noBudgetNote": "A tulajdonos nem állított be költési korlátot, így nincs megjeleníthető keretszázalék — csak a beállított napi korlátok."
     },
     "ring": {
       "ariaLabel": "{label}: {cap}-ból {used}",

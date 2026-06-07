@@ -1596,7 +1596,10 @@
       "perInstanceNote": "Sa produksyon, ang mga bilang na ito ay sinusubaybayan kada server instance, kaya ang tunay na kabuuan sa lahat ng instance ay maaaring mas mataas — nakikita ng may-ari ang eksaktong gastos sa kanilang dashboard. ",
       "noHistoryNote": "Ang gumugulong na 30-araw na kasaysayan ay mangangailangan ng paulit-ulit na store, na hindi naka-enable sa deployment na ito — kaya nagpapakita kami ng live na kabuuan sa halip na isang chart.",
       "limitingDisabled": "Kasalukuyang naka-disable ang paglilimita sa paggamit para sa site na ito.",
-      "budgetNote": "Tumatakbo ang chat na ito sa sariling AI budget ng may-ari. Pinapanatili ng mga limitasyon sa itaas na libre at mabilis ito para sa lahat — kapag naabot ang isang limitasyon, nag-pa-pause ang chat para sa lahat hanggang magre-reset ang window, at makikita ng mga bisita ang: <quoted>{message}</quoted>"
+      "budgetNote": "Tumatakbo ang chat na ito sa sariling AI budget ng may-ari. Pinapanatili ng mga limitasyon sa itaas na libre at mabilis ito para sa lahat — kapag naabot ang isang limitasyon, nag-pa-pause ang chat para sa lahat hanggang magre-reset ang window, at makikita ng mga bisita ang: <quoted>{message}</quoted>",
+      "budgetLabel": "Nagamit na badyet ng site",
+      "budgetTooltip": "Bahagi ng badyet ng AI ng may-ari na nagamit ng lahat ng bisita. Porsiyento lang — walang ipinapakitang halaga sa dolyar.",
+      "noBudgetNote": "Hindi nagtakda ng limitasyon sa paggastos ang may-ari, kaya walang porsiyento ng badyet na ipapakita — ang mga nakatakdang pang-araw-araw na limitasyon lang."
     },
     "ring": {
       "ariaLabel": "{label}: {used} sa {cap}",

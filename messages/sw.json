@@ -1596,7 +1596,10 @@
       "perInstanceNote": "Katika uzalishaji hesabu hizi hufuatiliwa kwa kila mfano wa seva, hivyo jumla halisi kote kwa mifano yote inaweza kuwa juu zaidi — mmiliki huona matumizi kamili kwenye dashibodi yao. ",
       "noHistoryNote": "Historia ya siku 30 inayozunguka ingehitaji hifadhi ya kudumu, ambayo haijawezeshwa kwenye usambazaji huu — hivyo tunaonyesha jumla hai badala ya chati.",
       "limitingDisabled": "Kupima matumizi kwa sasa kumezimwa kwa tovuti hii.",
-      "budgetNote": "Gumzo hili huendeshwa kwenye bajeti ya AI ya mmiliki mwenyewe. Vikomo vilivyo hapo juu huiweka bila malipo na haraka kwa kila mtu — kikomo kinapojikwaa, gumzo husitishwa kwa kila mtu hadi dirisha liwekwe upya, na wageni huona: <quoted>{message}</quoted>"
+      "budgetNote": "Gumzo hili huendeshwa kwenye bajeti ya AI ya mmiliki mwenyewe. Vikomo vilivyo hapo juu huiweka bila malipo na haraka kwa kila mtu — kikomo kinapojikwaa, gumzo husitishwa kwa kila mtu hadi dirisha liwekwe upya, na wageni huona: <quoted>{message}</quoted>",
+      "budgetLabel": "Bajeti ya tovuti iliyotumika",
+      "budgetTooltip": "Sehemu ya bajeti ya AI ya mmiliki iliyotumiwa na wageni wote. Asilimia pekee — hakuna kiasi cha dola kinachoonyeshwa.",
+      "noBudgetNote": "Mmiliki hajaweka kikomo cha matumizi, kwa hivyo hakuna asilimia ya bajeti ya kuonyesha — ni vikomo vya kila siku vilivyowekwa pekee."
     },
     "ring": {
       "ariaLabel": "{label}: {used} kati ya {cap}",

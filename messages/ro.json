@@ -1596,7 +1596,10 @@
       "perInstanceNote": "În producție aceste numere sunt urmărite per instanță de server, deci totalul real pentru toate instanțele poate fi mai mare — proprietarul vede cheltuielile exacte pe panoul său. ",
       "noHistoryNote": "Un istoric glisant de 30 de zile ar necesita un magazin persistent, care nu este activat pe această publicare — deci afișăm totaluri live în loc de un grafic.",
       "limitingDisabled": "Limitarea utilizării este momentan dezactivată pentru acest site.",
-      "budgetNote": "Această conversație rulează pe bugetul AI propriu al proprietarului. Plafoanele de mai sus o mențin gratuită și rapidă pentru toți — când un plafon se declanșează, conversația se întrerupe pentru toți până când fereastra se resetează, iar vizitatorii văd: <quoted>{message}</quoted>"
+      "budgetNote": "Această conversație rulează pe bugetul AI propriu al proprietarului. Plafoanele de mai sus o mențin gratuită și rapidă pentru toți — când un plafon se declanșează, conversația se întrerupe pentru toți până când fereastra se resetează, iar vizitatorii văd: <quoted>{message}</quoted>",
+      "budgetLabel": "Buget site utilizat",
+      "budgetTooltip": "Parte din bugetul AI al proprietarului utilizată de toți vizitatorii. Doar un procent — nu se afișează nicio sumă.",
+      "noBudgetNote": "Proprietarul nu a setat o limită de cheltuieli, așa că nu există niciun procent de buget de afișat — doar limitele zilnice configurate."
     },
     "ring": {
       "ariaLabel": "{label}: {used} din {cap}",

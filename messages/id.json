@@ -1596,7 +1596,10 @@
       "perInstanceNote": "Saat produksi hitungan ini dilacak per instans server, jadi total sebenarnya di seluruh instans mungkin lebih tinggi — pemilik melihat pengeluaran yang tepat di dasbornya. ",
       "noHistoryNote": "Riwayat bergulir 30 hari akan membutuhkan store persisten, yang tidak diaktifkan pada penerapan ini — jadi kami menampilkan total langsung daripada grafik.",
       "limitingDisabled": "Pembatasan penggunaan saat ini dinonaktifkan untuk situs ini.",
-      "budgetNote": "Obrolan ini berjalan pada anggaran AI milik pemilik. Batas di atas menjaganya tetap gratis dan cepat untuk semua orang — saat batas terlampaui, obrolan dijeda untuk semua orang sampai jendela disetel ulang, dan pengunjung melihat: <quoted>{message}</quoted>"
+      "budgetNote": "Obrolan ini berjalan pada anggaran AI milik pemilik. Batas di atas menjaganya tetap gratis dan cepat untuk semua orang — saat batas terlampaui, obrolan dijeda untuk semua orang sampai jendela disetel ulang, dan pengunjung melihat: <quoted>{message}</quoted>",
+      "budgetLabel": "Anggaran situs terpakai",
+      "budgetTooltip": "Bagian anggaran AI pemilik yang terpakai oleh semua pengunjung. Hanya persentase — tidak ada jumlah dolar yang ditampilkan.",
+      "noBudgetNote": "Pemilik belum menetapkan batas pengeluaran, jadi tidak ada persentase anggaran yang ditampilkan — hanya batas harian yang dikonfigurasi."
     },
     "ring": {
       "ariaLabel": "{label}: {used} dari {cap}",

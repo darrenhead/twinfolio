@@ -1592,7 +1592,10 @@
       "perInstanceNote": "In der Produktion werden diese Zähler pro Server-Instanz erfasst, sodass die wahre Gesamtsumme über alle Instanzen höher sein kann – der Inhaber sieht die genauen Ausgaben auf seinem Dashboard. ",
       "noHistoryNote": "Ein rollierender 30-Tage-Verlauf bräuchte einen persistenten Speicher, der bei diesem Deployment nicht aktiviert ist – daher zeigen wir Live-Gesamtsummen statt eines Diagramms.",
       "limitingDisabled": "Die Nutzungsbegrenzung ist für diese Seite derzeit deaktiviert.",
-      "budgetNote": "Dieser Chat läuft auf dem eigenen KI-Budget des Inhabers. Die obigen Obergrenzen halten ihn für alle kostenlos und schnell – wenn eine Obergrenze ausgelöst wird, pausiert der Chat für alle, bis das Fenster zurückgesetzt wird, und Besucher sehen: <quoted>{message}</quoted>"
+      "budgetNote": "Dieser Chat läuft auf dem eigenen KI-Budget des Inhabers. Die obigen Obergrenzen halten ihn für alle kostenlos und schnell – wenn eine Obergrenze ausgelöst wird, pausiert der Chat für alle, bis das Fenster zurückgesetzt wird, und Besucher sehen: <quoted>{message}</quoted>",
+      "budgetLabel": "Verbrauchtes Website-Budget",
+      "budgetTooltip": "Anteil des KI-Budgets des Inhabers, der von allen Besuchern verbraucht wurde. Nur ein Prozentsatz – es werden keine Beträge angezeigt.",
+      "noBudgetNote": "Der Inhaber hat kein Ausgabenlimit festgelegt, daher gibt es keinen Budget-Prozentsatz anzuzeigen – nur die konfigurierten Tageslimits."
     },
     "ring": {
       "ariaLabel": "{label}: {used} von {cap}",

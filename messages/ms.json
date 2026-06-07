@@ -1596,7 +1596,10 @@
       "perInstanceNote": "Dalam produksi kiraan ini dijejaki setiap tika pelayan, jadi jumlah sebenar merentas semua tika mungkin lebih tinggi — pemilik melihat perbelanjaan tepat pada papan pemuka mereka. ",
       "noHistoryNote": "Sejarah berputar 30 hari memerlukan stor kekal, yang tidak didayakan pada pelancaran ini — jadi kami menunjukkan jumlah langsung dan bukannya carta.",
       "limitingDisabled": "Pengehadan penggunaan sedang dilumpuhkan untuk laman ini.",
-      "budgetNote": "Sembang ini berjalan pada bajet AI pemilik sendiri. Had di atas memastikan ia percuma dan pantas untuk semua orang — apabila had tersentuh, sembang dijeda untuk semua orang sehingga tetingkap ditetap semula, dan pelawat melihat: <quoted>{message}</quoted>"
+      "budgetNote": "Sembang ini berjalan pada bajet AI pemilik sendiri. Had di atas memastikan ia percuma dan pantas untuk semua orang — apabila had tersentuh, sembang dijeda untuk semua orang sehingga tetingkap ditetap semula, dan pelawat melihat: <quoted>{message}</quoted>",
+      "budgetLabel": "Belanjawan tapak digunakan",
+      "budgetTooltip": "Bahagian belanjawan AI pemilik yang digunakan oleh semua pelawat. Peratusan sahaja — tiada jumlah dolar dipaparkan.",
+      "noBudgetNote": "Pemilik tidak menetapkan had perbelanjaan, jadi tiada peratusan belanjawan untuk dipaparkan — hanya had harian yang dikonfigurasikan."
     },
     "ring": {
       "ariaLabel": "{label}: {used} daripada {cap}",
