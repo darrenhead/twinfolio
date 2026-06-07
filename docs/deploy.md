@@ -203,16 +203,20 @@ spike running up your bill.
 Point the meter at a shared store and the counts become **exact and global** — every
 instance sees the same totals, so visitor caps actually hold:
 
-1. Create a free **Upstash Redis** database — directly at [upstash.com](https://upstash.com),
-   or from **Vercel → Storage → Marketplace → Upstash** (it wires the env vars in).
-2. Copy its **REST** URL and token into your Vercel env as:
+1. Create a free **Upstash Redis** database — in **Vercel → Storage → Marketplace →
+   "Upstash for Redis"** (it wires the env vars straight into your project), or
+   directly at [upstash.com](https://upstash.com) and paste the creds yourself.
+2. Confirm the project has the **REST** URL + token. The app reads either pair, so
+   you don't have to rename anything:
 
    ```
    UPSTASH_REDIS_REST_URL=https://<your-db>.upstash.io
    UPSTASH_REDIS_REST_TOKEN=<your-rest-token>
+   # …or the Vercel-KV-style names the integration sometimes injects instead:
+   # KV_REST_API_URL / KV_REST_API_TOKEN  (both work)
    ```
 
-3. Redeploy once. The meter detects both vars and switches over automatically; the
+3. Redeploy once. The meter detects the creds and switches over automatically; the
    `/admin` usage readout drops its "approximate (per instance)" note.
 
 It uses the Upstash **REST API over `fetch`** — no new dependency — with UTC

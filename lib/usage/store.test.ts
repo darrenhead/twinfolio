@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { InMemoryUsageStore, RedisUsageStore } from "@/lib/usage/store";
+import { InMemoryUsageStore, RedisUsageStore, redisCredsFromEnv } from "@/lib/usage/store";
 
 // The counting layer behind the meter. Two adapters, one interface: the
 // in-memory default (rolling windows, fail-never) and the Upstash Redis store
@@ -160,5 +160,45 @@ describe("RedisUsageStore (Upstash REST)", () => {
     const body = JSON.parse((fetchMock.mock.calls[0][1] as RequestInit).body as string);
     expect(body.every((cmd: unknown[]) => cmd[0] === "INCRBY")).toBe(true);
     expect(body.every((cmd: (string | number)[]) => cmd[2] === -800)).toBe(true);
+  });
+});
+
+describe("redisCredsFromEnv — tolerate both Upstash and Vercel-KV var names", () => {
+  it("returns null when neither pair is set (→ in-memory default)", () => {
+    expect(redisCredsFromEnv({})).toBeNull();
+  });
+
+  it("reads the Upstash-native names", () => {
+    expect(
+      redisCredsFromEnv({
+        UPSTASH_REDIS_REST_URL: "https://a.upstash.io",
+        UPSTASH_REDIS_REST_TOKEN: "tok-a",
+      }),
+    ).toEqual({ url: "https://a.upstash.io", token: "tok-a" });
+  });
+
+  it("falls back to the Vercel-KV names the integration may inject", () => {
+    expect(
+      redisCredsFromEnv({
+        KV_REST_API_URL: "https://b.upstash.io",
+        KV_REST_API_TOKEN: "tok-b",
+      }),
+    ).toEqual({ url: "https://b.upstash.io", token: "tok-b" });
+  });
+
+  it("prefers the Upstash-native names when both are present", () => {
+    expect(
+      redisCredsFromEnv({
+        UPSTASH_REDIS_REST_URL: "https://native.upstash.io",
+        UPSTASH_REDIS_REST_TOKEN: "native",
+        KV_REST_API_URL: "https://kv.upstash.io",
+        KV_REST_API_TOKEN: "kv",
+      }),
+    ).toEqual({ url: "https://native.upstash.io", token: "native" });
+  });
+
+  it("returns null if only one half of a pair is set (needs both)", () => {
+    expect(redisCredsFromEnv({ UPSTASH_REDIS_REST_URL: "https://x.upstash.io" })).toBeNull();
+    expect(redisCredsFromEnv({ KV_REST_API_TOKEN: "tok" })).toBeNull();
   });
 });

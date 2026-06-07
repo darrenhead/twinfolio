@@ -232,17 +232,31 @@ export class RedisUsageStore implements UsageStore {
 
 // ─── Selection ────────────────────────────────────────────────────────────────
 
+/**
+ * Upstash REST credentials from the environment, or null. Tolerates BOTH the
+ * Upstash-native names (UPSTASH_REDIS_REST_URL/_TOKEN) and the Vercel-KV-style
+ * names (KV_REST_API_URL/_TOKEN) that Vercel's Upstash marketplace integration
+ * injects — same REST endpoint either way — so connecting the integration just
+ * works regardless of which pair lands in the env. Pure (env in, creds out).
+ */
+export function redisCredsFromEnv(
+  env: Record<string, string | undefined> = process.env,
+): { url: string; token: string } | null {
+  const url = env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL;
+  const token = env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN;
+  return url && token ? { url, token } : null;
+}
+
 let cached: UsageStore | null = null;
 
 /**
- * The active usage store: Redis when UPSTASH_REDIS_REST_URL +
- * UPSTASH_REDIS_REST_TOKEN are both set, otherwise the in-memory default.
- * Memoized for the process so the in-memory windows persist across requests.
+ * The active usage store: Redis when Upstash REST creds are present (see
+ * redisCredsFromEnv), otherwise the in-memory default. Memoized for the process
+ * so the in-memory windows persist across requests.
  */
 export function getUsageStore(): UsageStore {
   if (cached) return cached;
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  cached = url && token ? new RedisUsageStore(url, token) : new InMemoryUsageStore();
+  const creds = redisCredsFromEnv();
+  cached = creds ? new RedisUsageStore(creds.url, creds.token) : new InMemoryUsageStore();
   return cached;
 }
