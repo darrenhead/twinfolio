@@ -2,7 +2,6 @@
   "name": "twinfolio",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
   "description": "Deploy your own AI portfolio — a personal site with a chat that answers as you, grounded in your story via RAG. OpenRouter + Gemini File Search, no database required.",
   "scripts": {
     "dev": "next dev --turbopack",
