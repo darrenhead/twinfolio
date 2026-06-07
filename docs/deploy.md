@@ -22,6 +22,14 @@ keep a live site updatable** without ever redeploying by hand.
 5. Lock /admin in prod → set ADMIN_TOKEN, then log in at /admin.
 ```
 
+> **⚠️ The Studio is read-only in production unless you enable git-mode admin.**
+> A serverless host (Vercel) can't write its filesystem at runtime, so saving the
+> **theme or any config** in `/admin` only persists when you set
+> **`CONFIG_STORE=github` + the `GITHUB_*` vars** (§5a). Each save then **commits
+> `app/theme.css` / `twinfolio.json` to your repo and redeploys** (≈30–60s to go
+> live) — "git is the database." Without those vars, saves don't stick. (Local
+> `npm run dev` writes the files directly, so this only affects deployed sites.)
+
 ---
 
 ## 1 · Push to GitHub
