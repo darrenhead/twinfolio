@@ -191,7 +191,12 @@ export function IdentityStep({ draft, update, touched, markTouched }: StepProps)
           label={t("identity.greeting.label")}
           value={persona.greeting}
           onChange={(v) => edit("greeting", v)}
-          placeholder={t("identity.greeting.placeholder")}
+          // The placeholder string contains an ICU {name} var — supply it (the
+          // typed name, or the name-field example) so it renders as a live
+          // sample instead of throwing FORMATTING_ERROR.
+          placeholder={t("identity.greeting.placeholder", {
+            name: persona.name.trim() || t("identity.name.placeholder"),
+          })}
           rows={2}
           hint={t("identity.greeting.hint")}
         />
