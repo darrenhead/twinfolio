@@ -2,8 +2,10 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { ArrowLeft, PanelLeftOpen, Sparkles } from "lucide-react"
+
+import { localeDir } from "@/lib/i18n/config"
 
 import {
   Sidebar,
@@ -163,8 +165,10 @@ function AdminSidebar({
   upload: UploadAccept
 }) {
   const t = useTranslations("adminNav")
+  // RTL locales dock the rail on the right so it mirrors the content flow.
+  const side = localeDir(useLocale()) === "rtl" ? "right" : "left"
   return (
-    <Sidebar collapsible="icon" className="border-e-0">
+    <Sidebar side={side} collapsible="icon" className="border-e-0">
       <SidebarHeader>
         {/* EXPANDED: Studio brand on the left, collapse toggle on the right.
             A set logo/photo image replaces the Studio wordmark lockup. */}

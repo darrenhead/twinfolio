@@ -2,7 +2,9 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
+
+import { localeDir } from "@/lib/i18n/config"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
   FolderLibraryIcon,
@@ -86,12 +88,14 @@ export function SiteSidebar({
 }) {
   const pathname = usePathname()
   const t = useTranslations("nav")
+  // RTL locales dock the rail on the right so it mirrors the content flow.
+  const side = localeDir(useLocale()) === "rtl" ? "right" : "left"
 
   // Hide the Projects nav item when the owner has no projects to show.
   const navItems = NAV_ITEMS.filter((i) => i.href !== "/projects" || hasProjects)
 
   return (
-    <Sidebar collapsible="icon" className="border-e-0">
+    <Sidebar side={side} collapsible="icon" className="border-e-0">
       <SidebarHeader className="pb-0">
         {/* EXPANDED: brand mark on the left, collapse toggle on the right. */}
         <div className="flex items-center justify-between gap-2 px-2 pt-1 group-data-[collapsible=icon]:hidden">
