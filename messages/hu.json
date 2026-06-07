@@ -388,7 +388,12 @@
       "retry": "Újra",
       "save": "Mentés",
       "savedNote": "Mentve — az oldalad már ezt tükrözi.",
-      "persistNote": "A módosítások a konfigurációs tárhelyedbe kerülnek."
+      "persistNote": "A módosítások a konfigurációs tárhelyedbe kerülnek.",
+      "publish": "Közzététel",
+      "publishing": "Közzététel…",
+      "published": "Közzétéve ✓",
+      "publishNote": "A közzététel frissíti az élő webhelyedet — commitol és újraépíti (~1 perc).",
+      "publishedNote": "Közzétéve — az élő webhelyed újraépül (~1 perc)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "Legszélesebb",
     "typeYourOwnVibePrefix": "Vagy írd be a saját hangulatodat lentebb. · nyomd meg a",
     "typeYourOwnVibeSuffix": "billentyűt a keveréshez",
-    "urlPlaceholder": "Illessz be egy URL-t — pl. linear.app"
+    "urlPlaceholder": "Illessz be egy URL-t — pl. linear.app",
+    "applyAndPublish": "Alkalmazás és közzététel",
+    "publish": "Közzététel",
+    "toastPublished": "Közzétéve — az élő webhelyed újraépül (~1 perc)."
   },
   "onboarding": {
     "header": {

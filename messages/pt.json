@@ -388,7 +388,12 @@
       "retry": "Tentar novamente",
       "save": "Salvar",
       "savedNote": "Salvo — seu site já reflete isso.",
-      "persistNote": "As edições persistem no seu store de configuração."
+      "persistNote": "As edições persistem no seu store de configuração.",
+      "publish": "Publicar",
+      "publishing": "Publicando…",
+      "published": "Publicado ✓",
+      "publishNote": "Publicar atualiza seu site ao vivo — faz o commit e reconstrói (~1 min).",
+      "publishedNote": "Publicado — seu site ao vivo está sendo reconstruído (~1 min)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "presetCurrentTheme": "Tema atual",
     "presetFromScreenshot": "A partir de captura de tela",
     "presetFromUrl": "De {host}",
-    "presetFromVibe": "Vibe: {vibe}"
+    "presetFromVibe": "Vibe: {vibe}",
+    "applyAndPublish": "Aplicar e publicar",
+    "publish": "Publicar",
+    "toastPublished": "Publicado — seu site ao vivo está sendo reconstruído (~1 min)."
   },
   "onboarding": {
     "header": {

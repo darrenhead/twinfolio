@@ -16,3 +16,12 @@ export function getConfigStore(): ConfigStore {
   }
   return new FileConfigStore();
 }
+
+/**
+ * True when a Studio save *publishes* — i.e. the active store commits to the
+ * repo and triggers a redeploy (git-mode), rather than writing a local file.
+ * Drives the "Publish" reframe + "goes live in ~1 min" warning in the admin.
+ */
+export function storePublishes(): boolean {
+  return process.env.CONFIG_STORE === "github" && hasGitHubEnv();
+}

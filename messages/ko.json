@@ -388,7 +388,12 @@
       "retry": "다시 시도",
       "save": "저장",
       "savedNote": "저장됨 — 사이트에 지금 반영되었습니다.",
-      "persistNote": "편집 내용이 설정 스토어에 저장됩니다."
+      "persistNote": "편집 내용이 설정 스토어에 저장됩니다.",
+      "publish": "게시",
+      "publishing": "게시 중…",
+      "published": "게시됨 ✓",
+      "publishNote": "게시하면 라이브 사이트가 업데이트됩니다 — 커밋 후 다시 빌드합니다 (~1분).",
+      "publishedNote": "게시됨 — 라이브 사이트를 다시 빌드하는 중입니다 (~1분)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "presetCurrentTheme": "현재 테마",
     "presetFromScreenshot": "스크린샷에서",
     "presetFromUrl": "{host}에서",
-    "presetFromVibe": "분위기: {vibe}"
+    "presetFromVibe": "분위기: {vibe}",
+    "applyAndPublish": "적용 및 게시",
+    "publish": "게시",
+    "toastPublished": "게시됨 — 라이브 사이트를 다시 빌드하는 중입니다 (~1분)."
   },
   "onboarding": {
     "header": {

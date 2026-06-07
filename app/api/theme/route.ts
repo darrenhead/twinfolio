@@ -1,5 +1,5 @@
 import { isAdminRequest } from "@/lib/auth/admin";
-import { getConfigStore } from "@/lib/config/get-store";
+import { getConfigStore, storePublishes } from "@/lib/config/get-store";
 import { generateThemeCss, parseThemeCss } from "@/lib/theme/css-generator";
 import { themePayloadSchema } from "@/lib/theme/schema";
 import { DEFAULT_PRESET } from "@/lib/theme/presets";
@@ -20,7 +20,7 @@ export async function GET(req: Request) {
     const store = getConfigStore();
     const css = await store.readThemeCss();
     const payload = parseThemeCss(css) ?? DEFAULT_PRESET.payload;
-    return Response.json({ payload });
+    return Response.json({ payload, publishes: storePublishes() });
   } catch (err) {
     console.error("[api/theme] readThemeCss failed", err);
     return Response.json({ payload: DEFAULT_PRESET.payload });

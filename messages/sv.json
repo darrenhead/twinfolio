@@ -388,7 +388,12 @@
       "retry": "Försök igen",
       "save": "Spara",
       "savedNote": "Sparat — din webbplats återspeglar det nu.",
-      "persistNote": "Ändringar sparas i din konfigurationsbutik."
+      "persistNote": "Ändringar sparas i din konfigurationsbutik.",
+      "publish": "Publicera",
+      "publishing": "Publicerar…",
+      "published": "Publicerad ✓",
+      "publishNote": "Att publicera uppdaterar din liveplats — den committar och bygger om (~1 min).",
+      "publishedNote": "Publicerad — din liveplats byggs om (~1 min)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "Bredast",
     "typeYourOwnVibePrefix": "Eller skriv din egen känsla nedan. · tryck",
     "typeYourOwnVibeSuffix": "för att blanda",
-    "urlPlaceholder": "Klistra in en URL — t.ex. linear.app"
+    "urlPlaceholder": "Klistra in en URL — t.ex. linear.app",
+    "applyAndPublish": "Tillämpa och publicera",
+    "publish": "Publicera",
+    "toastPublished": "Publicerad — din liveplats byggs om (~1 min)."
   },
   "onboarding": {
     "header": {

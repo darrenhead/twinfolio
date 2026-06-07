@@ -17,6 +17,9 @@ export function useConfigEditor() {
   const t = useTranslations("adminDashboard");
   const [config, setConfig] = useState<TwinfolioConfig | null>(null);
   const [storeLabel, setStoreLabel] = useState<string>("");
+  // True in git-mode (CONFIG_STORE=github): a save commits + redeploys, i.e. it
+  // publishes to the live site. Drives the SaveBar's "Publish" reframe.
+  const [publishes, setPublishes] = useState(false);
   const [state, setState] = useState<SaveState>("loading");
   const [error, setError] = useState<string | null>(null);
 
@@ -29,10 +32,15 @@ export function useConfigEditor() {
           throw new Error(
             res.status === 401 ? t("adminLocked") : t("loadFailedStatus", { status: res.status }),
           );
-        const json = (await res.json()) as { config: TwinfolioConfig; store: string };
+        const json = (await res.json()) as {
+          config: TwinfolioConfig;
+          store: string;
+          publishes?: boolean;
+        };
         if (!alive) return;
         setConfig(json.config);
         setStoreLabel(json.store ?? "");
+        setPublishes(Boolean(json.publishes));
         setState("idle");
       } catch (e) {
         if (!alive) return;
@@ -78,7 +86,7 @@ export function useConfigEditor() {
     [config, router, t],
   );
 
-  return { config, setConfig, storeLabel, state, error, save };
+  return { config, setConfig, storeLabel, publishes, state, error, save };
 }
 
 /** Page header used across every section. */
@@ -103,30 +111,36 @@ export function SaveBar({
   error,
   onSave,
   disabled,
+  publishes = false,
 }: {
   state: SaveState;
   error: string | null;
   onSave: () => void;
   disabled?: boolean;
+  /** Git-mode: a save publishes to the live site (commit + redeploy). Reframes
+   *  the button as "Publish" and warns it goes live (~1 min). */
+  publishes?: boolean;
 }) {
   const t = useTranslations("adminDashboard");
   const label =
     state === "saving"
-      ? t("saveBar.saving")
+      ? t(publishes ? "saveBar.publishing" : "saveBar.saving")
       : state === "saved"
-        ? t("saveBar.saved")
+        ? t(publishes ? "saveBar.published" : "saveBar.saved")
         : state === "error"
           ? t("saveBar.retry")
-          : t("saveBar.save");
+          : t(publishes ? "saveBar.publish" : "saveBar.save");
+  const savedNote = publishes ? t("saveBar.publishedNote") : t("saveBar.savedNote");
+  const idleNote = publishes ? t("saveBar.publishNote") : t("saveBar.persistNote");
   return (
     <div className="bg-background sticky bottom-0 mt-auto flex items-center justify-between gap-3 border-t border-border py-4">
       <div className="text-sm">
         {state === "error" && error ? (
           <span className="text-destructive">{error}</span>
         ) : state === "saved" ? (
-          <span className="text-muted-foreground">{t("saveBar.savedNote")}</span>
+          <span className="text-muted-foreground">{savedNote}</span>
         ) : (
-          <span className="text-muted-foreground">{t("saveBar.persistNote")}</span>
+          <span className="text-muted-foreground">{idleNote}</span>
         )}
       </div>
       <button

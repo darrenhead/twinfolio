@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
  */
 export default function SettingsModelsPage() {
   const t = useTranslations("adminSettings");
-  const { config, setConfig, state, error, save } = useConfigEditor();
+  const { config, setConfig, state, error, save, publishes } = useConfigEditor();
   const [models, setModels] = useState<ModelRow[]>([]);
   const [catalogError, setCatalogError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -319,7 +319,7 @@ export default function SettingsModelsPage() {
         </CollapsibleSection>
       </div>
 
-      <SaveBar state={state} error={error} onSave={() => void save()} />
+      <SaveBar state={state} error={error} onSave={() => void save()} publishes={publishes} />
     </>
   );
 }

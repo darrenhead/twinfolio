@@ -388,7 +388,12 @@
       "retry": "Prøv igen",
       "save": "Gem",
       "savedNote": "Gemt — din side afspejler det nu.",
-      "persistNote": "Ændringer gemmes i dit konfigurationslager."
+      "persistNote": "Ændringer gemmes i dit konfigurationslager.",
+      "publish": "Udgiv",
+      "publishing": "Udgiver…",
+      "published": "Udgivet ✓",
+      "publishNote": "Udgivelse opdaterer dit liveside — den committer og bygger om (~1 min).",
+      "publishedNote": "Udgivet — dit liveside bygges om (~1 min)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "Bredest",
     "typeYourOwnVibePrefix": "Eller skriv din egen stemning nedenfor. · tryk på",
     "typeYourOwnVibeSuffix": "for at blande",
-    "urlPlaceholder": "Indsæt en URL — f.eks. linear.app"
+    "urlPlaceholder": "Indsæt en URL — f.eks. linear.app",
+    "applyAndPublish": "Anvend og udgiv",
+    "publish": "Udgiv",
+    "toastPublished": "Udgivet — dit liveside bygges om (~1 min)."
   },
   "onboarding": {
     "header": {

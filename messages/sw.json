@@ -388,7 +388,12 @@
       "retry": "Jaribu tena",
       "save": "Hifadhi",
       "savedNote": "Imehifadhiwa — tovuti yako inaonyesha hilo sasa.",
-      "persistNote": "Mabadiliko yanaendelea kwenye hifadhi yako ya usanidi."
+      "persistNote": "Mabadiliko yanaendelea kwenye hifadhi yako ya usanidi.",
+      "publish": "Chapisha",
+      "publishing": "Inachapisha…",
+      "published": "Imechapishwa ✓",
+      "publishNote": "Kuchapisha husasisha tovuti yako iliyo hewani — hufanya commit na kuijenga upya (~dakika 1).",
+      "publishedNote": "Imechapishwa — tovuti yako iliyo hewani inajengwa upya (~dakika 1)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "Pana sana",
     "typeYourOwnVibePrefix": "Au andika hisia zako hapa chini. · bonyeza",
     "typeYourOwnVibeSuffix": "ili kuchanganya",
-    "urlPlaceholder": "Bandika URL — k.m. linear.app"
+    "urlPlaceholder": "Bandika URL — k.m. linear.app",
+    "applyAndPublish": "Tumia na Uchapishe",
+    "publish": "Chapisha",
+    "toastPublished": "Imechapishwa — tovuti yako iliyo hewani inajengwa upya (~dakika 1)."
   },
   "onboarding": {
     "header": {

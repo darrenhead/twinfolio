@@ -388,7 +388,12 @@
       "retry": "Riprova",
       "save": "Salva",
       "savedNote": "Salvato — il tuo sito lo riflette ora.",
-      "persistNote": "Le modifiche vengono salvate nel tuo config store."
+      "persistNote": "Le modifiche vengono salvate nel tuo config store.",
+      "publish": "Pubblica",
+      "publishing": "Pubblicazione…",
+      "published": "Pubblicato ✓",
+      "publishNote": "Pubblicare aggiorna il tuo sito live: esegue il commit e ricompila (~1 min).",
+      "publishedNote": "Pubblicato — il tuo sito live si sta ricompilando (~1 min)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "presetCurrentTheme": "Tema attuale",
     "presetFromScreenshot": "Da screenshot",
     "presetFromUrl": "Da {host}",
-    "presetFromVibe": "Vibe: {vibe}"
+    "presetFromVibe": "Vibe: {vibe}",
+    "applyAndPublish": "Applica e pubblica",
+    "publish": "Pubblica",
+    "toastPublished": "Pubblicato — il tuo sito live si sta ricompilando (~1 min)."
   },
   "onboarding": {
     "header": {

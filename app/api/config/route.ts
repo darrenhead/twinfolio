@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/auth/admin";
 import { twinfolioConfigSchema } from "@/lib/config/schema";
-import { getConfigStore } from "@/lib/config/get-store";
+import { getConfigStore, storePublishes } from "@/lib/config/get-store";
 
 export const runtime = "nodejs";
 
@@ -13,7 +13,7 @@ export async function GET(req: Request) {
   try {
     const store = getConfigStore();
     const config = await store.readConfig();
-    return NextResponse.json({ config, store: store.label });
+    return NextResponse.json({ config, store: store.label, publishes: storePublishes() });
   } catch (err) {
     return NextResponse.json(
       { error: "read_failed", message: err instanceof Error ? err.message : String(err) },

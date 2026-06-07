@@ -388,7 +388,12 @@
       "retry": "重試",
       "save": "儲存",
       "savedNote": "已儲存——你的網站現已套用。",
-      "persistNote": "編輯內容會保存到你的設定儲存庫。"
+      "persistNote": "編輯內容會保存到你的設定儲存庫。",
+      "publish": "發布",
+      "publishing": "發布中…",
+      "published": "已發布 ✓",
+      "publishNote": "發布會更新你的線上網站——它會提交並重新建置（約 1 分鐘）。",
+      "publishedNote": "已發布——你的線上網站正在重新建置（約 1 分鐘）。"
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "最寬",
     "typeYourOwnVibePrefix": "或在下方輸入你自己的氛圍。 · 按",
     "typeYourOwnVibeSuffix": "重新洗牌",
-    "urlPlaceholder": "貼上網址——例如 linear.app"
+    "urlPlaceholder": "貼上網址——例如 linear.app",
+    "applyAndPublish": "套用並發布",
+    "publish": "發布",
+    "toastPublished": "已發布——你的線上網站正在重新建置（約 1 分鐘）。"
   },
   "onboarding": {
     "header": {

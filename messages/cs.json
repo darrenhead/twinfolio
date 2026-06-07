@@ -388,7 +388,12 @@
       "retry": "Zkusit znovu",
       "save": "Uložit",
       "savedNote": "Uloženo — váš web to teď odráží.",
-      "persistNote": "Úpravy se ukládají do vašeho úložiště konfigurace."
+      "persistNote": "Úpravy se ukládají do vašeho úložiště konfigurace.",
+      "publish": "Publikovat",
+      "publishing": "Publikování…",
+      "published": "Publikováno ✓",
+      "publishNote": "Publikování aktualizuje váš živý web — provede commit a znovu jej sestaví (~1 min).",
+      "publishedNote": "Publikováno — váš živý web se znovu sestavuje (~1 min)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "Nejširší",
     "typeYourOwnVibePrefix": "Nebo níže napište vlastní atmosféru. · stiskněte",
     "typeYourOwnVibeSuffix": "pro zamíchání",
-    "urlPlaceholder": "Vložte URL — např. linear.app"
+    "urlPlaceholder": "Vložte URL — např. linear.app",
+    "applyAndPublish": "Použít a publikovat",
+    "publish": "Publikovat",
+    "toastPublished": "Publikováno — váš živý web se znovu sestavuje (~1 min)."
   },
   "onboarding": {
     "header": {

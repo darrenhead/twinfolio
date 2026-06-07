@@ -388,7 +388,12 @@
       "retry": "Ponów",
       "save": "Zapisz",
       "savedNote": "Zapisano — Twoja strona już to odzwierciedla.",
-      "persistNote": "Zmiany są zapisywane w Twoim magazynie konfiguracji."
+      "persistNote": "Zmiany są zapisywane w Twoim magazynie konfiguracji.",
+      "publish": "Opublikuj",
+      "publishing": "Publikowanie…",
+      "published": "Opublikowano ✓",
+      "publishNote": "Publikowanie aktualizuje Twoją działającą witrynę — zatwierdza zmiany i przebudowuje (~1 min).",
+      "publishedNote": "Opublikowano — Twoja działająca witryna jest przebudowywana (~1 min)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "Najszerszy",
     "typeYourOwnVibePrefix": "Albo wpisz własny klimat poniżej. · naciśnij",
     "typeYourOwnVibeSuffix": "aby przetasować",
-    "urlPlaceholder": "Wklej adres URL — np. linear.app"
+    "urlPlaceholder": "Wklej adres URL — np. linear.app",
+    "applyAndPublish": "Zastosuj i opublikuj",
+    "publish": "Opublikuj",
+    "toastPublished": "Opublikowano — Twoja działająca witryna jest przebudowywana (~1 min)."
   },
   "onboarding": {
     "header": {

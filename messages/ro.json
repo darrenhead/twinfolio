@@ -388,7 +388,12 @@
       "retry": "Reîncearcă",
       "save": "Salvează",
       "savedNote": "Salvat — site-ul tău reflectă acum modificarea.",
-      "persistNote": "Modificările se salvează în magazinul tău de configurare."
+      "persistNote": "Modificările se salvează în magazinul tău de configurare.",
+      "publish": "Publică",
+      "publishing": "Se publică…",
+      "published": "Publicat ✓",
+      "publishNote": "Publicarea actualizează site-ul tău live — face commit și reconstruiește (~1 min).",
+      "publishedNote": "Publicat — site-ul tău live se reconstruiește (~1 min)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "Cel mai larg",
     "typeYourOwnVibePrefix": "Sau scrie-ți propria atmosferă mai jos. · apasă",
     "typeYourOwnVibeSuffix": "pentru a amesteca",
-    "urlPlaceholder": "Lipește un URL — de ex. linear.app"
+    "urlPlaceholder": "Lipește un URL — de ex. linear.app",
+    "applyAndPublish": "Aplică și publică",
+    "publish": "Publică",
+    "toastPublished": "Publicat — site-ul tău live se reconstruiește (~1 min)."
   },
   "onboarding": {
     "header": {

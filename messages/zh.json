@@ -388,7 +388,12 @@
       "retry": "重试",
       "save": "保存",
       "savedNote": "已保存——你的网站现已生效。",
-      "persistNote": "编辑内容会持久化到你的配置存储中。"
+      "persistNote": "编辑内容会持久化到你的配置存储中。",
+      "publish": "发布",
+      "publishing": "发布中…",
+      "published": "已发布 ✓",
+      "publishNote": "发布会更新你的线上站点——它会提交并重新构建（约 1 分钟）。",
+      "publishedNote": "已发布——你的线上站点正在重新构建（约 1 分钟）。"
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "presetCurrentTheme": "当前主题",
     "presetFromScreenshot": "来自截图",
     "presetFromUrl": "来自 {host}",
-    "presetFromVibe": "氛围：{vibe}"
+    "presetFromVibe": "氛围：{vibe}",
+    "applyAndPublish": "应用并发布",
+    "publish": "发布",
+    "toastPublished": "已发布——你的线上站点正在重新构建（约 1 分钟）。"
   },
   "onboarding": {
     "header": {

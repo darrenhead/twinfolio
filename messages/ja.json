@@ -388,7 +388,12 @@
       "retry": "再試行",
       "save": "保存",
       "savedNote": "保存しました — サイトに反映されています。",
-      "persistNote": "編集内容は設定ストアに保存されます。"
+      "persistNote": "編集内容は設定ストアに保存されます。",
+      "publish": "公開",
+      "publishing": "公開中…",
+      "published": "公開しました ✓",
+      "publishNote": "公開すると公開中のサイトが更新されます。コミットして再ビルドします（約1分）。",
+      "publishedNote": "公開しました — 公開中のサイトを再ビルドしています（約1分）。"
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "presetCurrentTheme": "現在のテーマ",
     "presetFromScreenshot": "スクリーンショットから",
     "presetFromUrl": "{host} から",
-    "presetFromVibe": "雰囲気: {vibe}"
+    "presetFromVibe": "雰囲気: {vibe}",
+    "applyAndPublish": "適用して公開",
+    "publish": "公開",
+    "toastPublished": "公開しました — 公開中のサイトを再ビルドしています（約1分）。"
   },
   "onboarding": {
     "header": {

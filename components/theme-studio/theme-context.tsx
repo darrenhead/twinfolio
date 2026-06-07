@@ -124,6 +124,9 @@ type ThemeStudioContextValue = State & {
   /** True once the live theme.css has been fetched (or the fetch failed and we
    *  fell back to the default preset). Lets the shell skip a flash of default. */
   hydrated: boolean;
+  /** Git-mode: saving the theme commits + redeploys (publishes to the live
+   *  site). Reframes the studio's save as "Apply & Publish". */
+  publishes: boolean;
 };
 
 const ThemeStudioContext = createContext<ThemeStudioContextValue | null>(null);
@@ -132,6 +135,7 @@ export function ThemeStudioProvider({ children }: { children: ReactNode }) {
   const t = useTranslations("themeStudio");
   const [state, dispatch] = useReducer(reducer, INITIAL);
   const [hydrated, setHydrated] = useState(false);
+  const [publishes, setPublishes] = useState(false);
 
   // Hydrate from the LIVE theme.css (GET /api/theme) so an Apply & Save never
   // clobbers the current theme with a default preset. Falls back silently to
@@ -142,7 +146,7 @@ export function ThemeStudioProvider({ children }: { children: ReactNode }) {
     // cached response (which would load an out-of-date theme into the studio).
     fetch("/api/theme", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((data: { payload?: ThemePayload } | null) => {
+      .then((data: { payload?: ThemePayload; publishes?: boolean } | null) => {
         if (cancelled) return;
         if (data?.payload) {
           dispatch({
@@ -151,6 +155,7 @@ export function ThemeStudioProvider({ children }: { children: ReactNode }) {
             presetName: t("presetCurrentTheme"),
           });
         }
+        setPublishes(Boolean(data?.publishes));
         setHydrated(true);
       })
       .catch(() => {
@@ -203,8 +208,9 @@ export function ThemeStudioProvider({ children }: { children: ReactNode }) {
       setMode,
       setPreviewBlock,
       hydrated,
+      publishes,
     }),
-    [state, setColor, setMeta, applyPreset, setMode, setPreviewBlock, hydrated],
+    [state, setColor, setMeta, applyPreset, setMode, setPreviewBlock, hydrated, publishes],
   );
 
   return (

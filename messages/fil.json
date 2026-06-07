@@ -388,7 +388,12 @@
       "retry": "Subukang muli",
       "save": "I-save",
       "savedNote": "Na-save — naipapakita na ito ng iyong site ngayon.",
-      "persistNote": "Nananatili ang mga edit sa iyong config store."
+      "persistNote": "Nananatili ang mga edit sa iyong config store.",
+      "publish": "I-publish",
+      "publishing": "Nila-publish…",
+      "published": "Na-publish ✓",
+      "publishNote": "Ina-update ng pag-publish ang iyong live na site — nagko-commit ito at muling nagbi-build (~1 min).",
+      "publishedNote": "Na-publish — muling binubuo ang iyong live na site (~1 min)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "Widest",
     "typeYourOwnVibePrefix": "O i-type ang sarili mong vibe sa ibaba. · pindutin ang",
     "typeYourOwnVibeSuffix": "para mag-shuffle",
-    "urlPlaceholder": "Mag-paste ng URL — hal. linear.app"
+    "urlPlaceholder": "Mag-paste ng URL — hal. linear.app",
+    "applyAndPublish": "Ilapat at I-publish",
+    "publish": "I-publish",
+    "toastPublished": "Na-publish — muling binubuo ang iyong live na site (~1 min)."
   },
   "onboarding": {
     "header": {

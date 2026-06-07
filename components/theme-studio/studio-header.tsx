@@ -45,7 +45,7 @@ export function StudioHeaderControls() {
 /** RIGHT — mode / a11y / randomize / copy / save (before the owner menu). */
 export function StudioHeaderActions() {
   const t = useTranslations("themeStudio");
-  const { payload, mode, setMode, dispatch } = useThemeStudio();
+  const { payload, mode, setMode, dispatch, publishes } = useThemeStudio();
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -77,7 +77,7 @@ export function StudioHeaderActions() {
         body: JSON.stringify(payload),
       });
       if (res.ok) {
-        toast.success(t("toastSaved"));
+        toast.success(t(publishes ? "toastPublished" : "toastSaved"));
       } else {
         const body = (await res.json().catch(() => ({}))) as { error?: string };
         toast.error(body.error ?? t("toastSaveFailed"));
@@ -111,8 +111,10 @@ export function StudioHeaderActions() {
       </Button>
       <Button type="button" size="default" onClick={handleSave} disabled={saving}>
         {saving ? <Loader2 className="size-4 animate-spin" /> : null}
-        <span className="hidden sm:inline">{saving ? t("saving") : t("applyAndSave")}</span>
-        <span className="sm:hidden">{saving ? "…" : t("save")}</span>
+        <span className="hidden sm:inline">
+          {saving ? t("saving") : t(publishes ? "applyAndPublish" : "applyAndSave")}
+        </span>
+        <span className="sm:hidden">{saving ? "…" : t(publishes ? "publish" : "save")}</span>
       </Button>
     </div>
   );

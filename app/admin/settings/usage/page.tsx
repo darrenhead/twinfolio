@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 
 export default function SettingsUsagePage() {
-  const { config, setConfig, state, error, save } = useConfigEditor();
+  const { config, setConfig, state, error, save, publishes } = useConfigEditor();
   const t = useTranslations("adminSettings");
 
   if (!config) {
@@ -104,7 +104,7 @@ export default function SettingsUsagePage() {
         />
       </div>
 
-      <SaveBar state={state} error={error} onSave={() => void save()} />
+      <SaveBar state={state} error={error} onSave={() => void save()} publishes={publishes} />
     </>
   );
 }

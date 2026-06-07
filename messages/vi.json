@@ -388,7 +388,12 @@
       "retry": "Thử lại",
       "save": "Lưu",
       "savedNote": "Đã lưu — trang web của bạn đã phản ánh điều đó.",
-      "persistNote": "Các chỉnh sửa được lưu vào kho cấu hình của bạn."
+      "persistNote": "Các chỉnh sửa được lưu vào kho cấu hình của bạn.",
+      "publish": "Xuất bản",
+      "publishing": "Đang xuất bản…",
+      "published": "Đã xuất bản ✓",
+      "publishNote": "Xuất bản sẽ cập nhật trang web đang hoạt động của bạn — nó commit và xây dựng lại (~1 phút).",
+      "publishedNote": "Đã xuất bản — trang web đang hoạt động của bạn đang được xây dựng lại (~1 phút)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "Rộng nhất",
     "typeYourOwnVibePrefix": "Hoặc gõ phong cách của riêng bạn bên dưới. · nhấn",
     "typeYourOwnVibeSuffix": "để xáo trộn",
-    "urlPlaceholder": "Dán một URL — ví dụ linear.app"
+    "urlPlaceholder": "Dán một URL — ví dụ linear.app",
+    "applyAndPublish": "Áp dụng và xuất bản",
+    "publish": "Xuất bản",
+    "toastPublished": "Đã xuất bản — trang web đang hoạt động của bạn đang được xây dựng lại (~1 phút)."
   },
   "onboarding": {
     "header": {

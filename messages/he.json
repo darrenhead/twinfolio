@@ -388,7 +388,12 @@
       "retry": "נסו שוב",
       "save": "שמירה",
       "savedNote": "נשמר — האתר שלכם משקף זאת עכשיו.",
-      "persistNote": "העריכות נשמרות במאגר התצורה שלכם."
+      "persistNote": "העריכות נשמרות במאגר התצורה שלכם.",
+      "publish": "פרסום",
+      "publishing": "מפרסם…",
+      "published": "פורסם ✓",
+      "publishNote": "פרסום מעדכן את האתר החי שלך — הוא מבצע commit ובונה מחדש (~דקה 1).",
+      "publishedNote": "פורסם — האתר החי שלך נבנה מחדש (~דקה 1)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "הרחב ביותר",
     "typeYourOwnVibePrefix": "או הקלידו את האווירה שלכם למטה. · לחצו",
     "typeYourOwnVibeSuffix": "כדי לערבב",
-    "urlPlaceholder": "הדביקו כתובת URL — למשל linear.app"
+    "urlPlaceholder": "הדביקו כתובת URL — למשל linear.app",
+    "applyAndPublish": "החל ופרסם",
+    "publish": "פרסום",
+    "toastPublished": "פורסם — האתר החי שלך נבנה מחדש (~דקה 1)."
   },
   "onboarding": {
     "header": {

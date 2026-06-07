@@ -17,7 +17,7 @@ export default function IdentityPage() {
   // subtitle + composer placeholder (shown when the owner leaves them blank).
   const tChat = useTranslations("chat");
   const tHome = useTranslations("home");
-  const { config, setConfig, state, error, save } = useConfigEditor();
+  const { config, setConfig, state, error, save, publishes } = useConfigEditor();
 
   if (!config) {
     return (
@@ -197,7 +197,7 @@ export default function IdentityPage() {
         </CollapsibleSection>
       </div>
 
-      <SaveBar state={state} error={error} onSave={() => void save()} />
+      <SaveBar state={state} error={error} onSave={() => void save()} publishes={publishes} />
     </>
   );
 }

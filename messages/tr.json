@@ -388,7 +388,12 @@
       "retry": "Tekrar dene",
       "save": "Kaydet",
       "savedNote": "Kaydedildi — siteniz artık bunu yansıtıyor.",
-      "persistNote": "Düzenlemeler yapılandırma deponuza kaydedilir."
+      "persistNote": "Düzenlemeler yapılandırma deponuza kaydedilir.",
+      "publish": "Yayınla",
+      "publishing": "Yayınlanıyor…",
+      "published": "Yayınlandı ✓",
+      "publishNote": "Yayınlamak, yayındaki sitenizi günceller — değişiklikleri işler ve yeniden derler (~1 dk).",
+      "publishedNote": "Yayınlandı — yayındaki siteniz yeniden derleniyor (~1 dk)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "En geniş",
     "typeYourOwnVibePrefix": "Ya da kendi atmosferinizi aşağıya yazın. · karıştırmak için",
     "typeYourOwnVibeSuffix": "tuşuna basın",
-    "urlPlaceholder": "Bir URL yapıştırın — ör. linear.app"
+    "urlPlaceholder": "Bir URL yapıştırın — ör. linear.app",
+    "applyAndPublish": "Uygula ve yayınla",
+    "publish": "Yayınla",
+    "toastPublished": "Yayınlandı — yayındaki siteniz yeniden derleniyor (~1 dk)."
   },
   "onboarding": {
     "header": {

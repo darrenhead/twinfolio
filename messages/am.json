@@ -388,7 +388,12 @@
       "retry": "እንደገና ሞክር",
       "save": "አስቀምጥ",
       "savedNote": "ተቀምጧል — ጣቢያዎ አሁን ያንፀባርቀዋል።",
-      "persistNote": "አርትዖቶች ወደ ውቅረት ማከማቻዎ ይቆያሉ።"
+      "persistNote": "አርትዖቶች ወደ ውቅረት ማከማቻዎ ይቆያሉ።",
+      "publish": "አትም",
+      "publishing": "በማተም ላይ…",
+      "published": "ታትሟል ✓",
+      "publishNote": "ማተም ቀጥታ ጣቢያህን ያዘምናል — ይኮሚትና እንደገና ይገነባል (~1 ደቂቃ)።",
+      "publishedNote": "ታትሟል — ቀጥታ ጣቢያህ እንደገና እየተገነባ ነው (~1 ደቂቃ)።"
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "በጣም ሰፊ",
     "typeYourOwnVibePrefix": "ወይም የራስዎን ስሜት ከታች ይተይቡ። · ይጫኑ",
     "typeYourOwnVibeSuffix": "ለማወዛወዝ",
-    "urlPlaceholder": "URL ይለጥፉ — ለምሳሌ linear.app"
+    "urlPlaceholder": "URL ይለጥፉ — ለምሳሌ linear.app",
+    "applyAndPublish": "ተግብርና አትም",
+    "publish": "አትም",
+    "toastPublished": "ታትሟል — ቀጥታ ጣቢያህ እንደገና እየተገነባ ነው (~1 ደቂቃ)።"
   },
   "onboarding": {
     "header": {

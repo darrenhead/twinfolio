@@ -388,7 +388,12 @@
       "retry": "Réessayer",
       "save": "Enregistrer",
       "savedNote": "Enregistré — votre site le reflète maintenant.",
-      "persistNote": "Les modifications sont enregistrées dans votre store de configuration."
+      "persistNote": "Les modifications sont enregistrées dans votre store de configuration.",
+      "publish": "Publier",
+      "publishing": "Publication…",
+      "published": "Publié ✓",
+      "publishNote": "Publier met à jour votre site en ligne : un commit est créé puis le site est reconstruit (~1 min).",
+      "publishedNote": "Publié — votre site en ligne est en cours de reconstruction (~1 min)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "presetCurrentTheme": "Thème actuel",
     "presetFromScreenshot": "À partir d'une capture d'écran",
     "presetFromUrl": "À partir de {host}",
-    "presetFromVibe": "Ambiance : {vibe}"
+    "presetFromVibe": "Ambiance : {vibe}",
+    "applyAndPublish": "Appliquer et publier",
+    "publish": "Publier",
+    "toastPublished": "Publié — votre site en ligne est en cours de reconstruction (~1 min)."
   },
   "onboarding": {
     "header": {

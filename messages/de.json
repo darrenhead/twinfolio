@@ -388,7 +388,12 @@
       "retry": "Erneut versuchen",
       "save": "Speichern",
       "savedNote": "Gespeichert – deine Seite spiegelt es jetzt wider.",
-      "persistNote": "Änderungen werden in deinem Konfigurationsspeicher gesichert."
+      "persistNote": "Änderungen werden in deinem Konfigurationsspeicher gesichert.",
+      "publish": "Veröffentlichen",
+      "publishing": "Wird veröffentlicht…",
+      "published": "Veröffentlicht ✓",
+      "publishNote": "Beim Veröffentlichen wird deine Live-Website aktualisiert – es wird committet und neu erstellt (~1 Min.).",
+      "publishedNote": "Veröffentlicht – deine Live-Website wird neu erstellt (~1 Min.)."
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "presetCurrentTheme": "Aktuelles Theme",
     "presetFromScreenshot": "Aus Screenshot",
     "presetFromUrl": "Von {host}",
-    "presetFromVibe": "Vibe: {vibe}"
+    "presetFromVibe": "Vibe: {vibe}",
+    "applyAndPublish": "Anwenden und veröffentlichen",
+    "publish": "Veröffentlichen",
+    "toastPublished": "Veröffentlicht – deine Live-Website wird neu erstellt (~1 Min.)."
   },
   "onboarding": {
     "header": {

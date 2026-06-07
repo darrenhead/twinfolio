@@ -388,7 +388,12 @@
       "retry": "دوبارہ کوشش کریں",
       "save": "محفوظ کریں",
       "savedNote": "محفوظ ہو گیا — آپ کی سائٹ اب اسے ظاہر کرتی ہے۔",
-      "persistNote": "ترامیم آپ کے کنفگ اسٹور میں محفوظ رہتی ہیں۔"
+      "persistNote": "ترامیم آپ کے کنفگ اسٹور میں محفوظ رہتی ہیں۔",
+      "publish": "شائع کریں",
+      "publishing": "شائع کیا جا رہا ہے…",
+      "published": "شائع ہو گیا ✓",
+      "publishNote": "شائع کرنے سے آپ کی لائیو سائٹ اپ ڈیٹ ہوتی ہے — یہ کمٹ کرتی ہے اور دوبارہ بناتی ہے (~۱ منٹ)۔",
+      "publishedNote": "شائع ہو گیا — آپ کی لائیو سائٹ دوبارہ بنائی جا رہی ہے (~۱ منٹ)۔"
     }
   },
   "adminIdentity": {
@@ -1092,7 +1097,10 @@
     "trackingWidest": "سب سے چوڑا",
     "typeYourOwnVibePrefix": "یا نیچے اپنی وائب لکھیں۔ · دبائیں",
     "typeYourOwnVibeSuffix": "شفل کرنے کے لیے",
-    "urlPlaceholder": "ایک URL پیسٹ کریں — مثلاً linear.app"
+    "urlPlaceholder": "ایک URL پیسٹ کریں — مثلاً linear.app",
+    "applyAndPublish": "لاگو کریں اور شائع کریں",
+    "publish": "شائع کریں",
+    "toastPublished": "شائع ہو گیا — آپ کی لائیو سائٹ دوبارہ بنائی جا رہی ہے (~۱ منٹ)۔"
   },
   "onboarding": {
     "header": {
