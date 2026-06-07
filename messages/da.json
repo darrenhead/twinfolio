@@ -1,0 +1,1599 @@
+{
+  "common": {
+    "save": "Gem",
+    "cancel": "Annullér",
+    "delete": "Slet",
+    "edit": "Redigér",
+    "open": "Åbn",
+    "close": "Luk",
+    "rename": "Omdøb",
+    "add": "Tilføj",
+    "back": "Tilbage",
+    "loading": "Indlæser…",
+    "saving": "Gemmer…",
+    "saved": "Gemt",
+    "retry": "Prøv igen",
+    "confirm": "Bekræft",
+    "done": "Færdig"
+  },
+  "languagePicker": {
+    "trigger": "Sprog",
+    "title": "Vælg et sprog",
+    "description": "Vælg sproget for brugerfladen. Indholdet i din portfolio forbliver, som det er skrevet.",
+    "current": "Nuværende sprog",
+    "searchPlaceholder": "Søg sprog…",
+    "noResults": "Ingen sprog matcher din søgning."
+  },
+  "chat": {
+    "composer": {
+      "add": "Tilføj",
+      "voiceInput": "Stemmeinput",
+      "stopListening": "Stop med at lytte",
+      "stopGenerating": "Stop generering",
+      "sendMessage": "Send besked",
+      "ask": "Spørg",
+      "message": "Besked",
+      "placeholder": "Spørg mig om hvad som helst…"
+    },
+    "disclaimer": "Svarene er AI-genererede og kan være unøjagtige — verificér alt vigtigt. Ved at chatte accepterer du <terms>Vilkår</terms> & <privacy>Privatliv</privacy>.",
+    "project": "Projekt",
+    "genericError": "Noget gik galt. Prøv venligst igen.",
+    "limit": {
+      "withReset": "{error} Nulstilles om {reset}."
+    },
+    "resetTime": {
+      "lessThanAnHour": "mindre end en time",
+      "oneHour": "1 time",
+      "hours": "{hours} timer",
+      "oneDay": "1 dag",
+      "days": "{days} dage"
+    },
+    "copy": {
+      "copy": "Kopiér",
+      "copied": "Kopieret"
+    },
+    "citations": {
+      "viewSources": "Vis {count, plural, =0 {0 kilder} one {# kilde} other {# kilder}}",
+      "sourceCount": "{count, plural, =0 {0 kilder} one {# kilde} other {# kilder}}",
+      "sourceLabel": "Kilde {n}: {name}",
+      "untitledShort": "uden titel",
+      "untitledSource": "Kilde uden titel",
+      "panelDescription": "De passager dette svar er funderet i, med hvor tæt hver enkelt matchede.",
+      "match": "{percent}% match"
+    },
+    "scrollToLatest": "Rul til seneste besked",
+    "thinking": {
+      "readingNotes": "Læser mine noter…",
+      "searchingCorpus": "Søger i korpusset…",
+      "pullingContext": "Henter relevant kontekst…",
+      "composingAnswer": "Formulerer et svar…",
+      "thinking": "Tænker…"
+    },
+    "hero": {
+      "greeting": "Hej, jeg er {name}."
+    },
+    "prompts": {
+      "problem": "Hvilket problem løste dette?",
+      "approach": "Hvordan byggede du det?",
+      "outcome": "Hvad blev resultatet?",
+      "techStack": "Hvad er teknologistakken?",
+      "learning": "Hvad lærte du?"
+    },
+    "allProjects": "Alle projekter",
+    "newChatIn": "Ny chat i {name}…"
+  },
+  "nav": {
+    "projects": "Projekter",
+    "newChat": "Ny chat",
+    "searchChats": "Søg i chats",
+    "searchConversations": "Søg i samtaler",
+    "searchPlaceholder": "Søg i dine samtaler…",
+    "searchEmptyNoChats": "Ingen samtaler endnu. Start en chat, så dukker den op her.",
+    "searchEmptyNoMatches": "Ingen match.",
+    "poweredBy": "Drevet af <strong>{name}</strong>",
+    "poweredByAria": "Drevet af {name} — åbn projektet",
+    "legal": "Juridisk",
+    "privacy": "Privatliv",
+    "terms": "Vilkår",
+    "noConversations": "Ingen samtaler endnu.",
+    "recent": "Seneste",
+    "conversationDeleted": "Samtale slettet",
+    "conversationTitle": "Samtaletitel",
+    "chatActions": "Chathandlinger",
+    "rename": "Omdøb",
+    "delete": "Slet",
+    "toggleTheme": "Skift tema",
+    "brandMark": {
+      "openSidebar": "Åbn sidepanel",
+      "home": "Hjem",
+      "portfolio": "Portfolio"
+    },
+    "themeToggle": {
+      "toggleTheme": "Skift tema",
+      "darkMode": "Mørk tilstand",
+      "lightMode": "Lys tilstand"
+    },
+    "openSidebar": "Åbn sidepanel",
+    "closeSidebar": "Luk sidepanel",
+    "getInTouch": "Kom i kontakt"
+  },
+  "adminNav": {
+    "dashboard": "Dashboard",
+    "identity": "Identitet",
+    "knowledge": "Viden",
+    "appearance": "Udseende",
+    "settings": "Indstillinger",
+    "deploy": "Udrul",
+    "onboarding": "Onboarding",
+    "branding": "Branding",
+    "theme": "Tema",
+    "models": "Modeller",
+    "usage": "Forbrug",
+    "newNote": "Ny note",
+    "breadcrumb": "Brødkrumme",
+    "new": "Ny",
+    "createProjectError": "Kunne ikke oprette et projekt — prøv fanen Viden.",
+    "startInterview": "Start et interview",
+    "uploadFiles": "Upload filer",
+    "importFromUrl": "Importér fra URL",
+    "writeNote": "Skriv en note",
+    "addProject": "Tilføj et projekt",
+    "importWebPageHint": "Importér en webside som en note.",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "Tilbage",
+    "fetchAndSave": "Hent & gem",
+    "drawerDescription": "Hurtige handlinger til at udvide din twin",
+    "savingTo": "Gemmer til",
+    "backToSite": "Tilbage til siden",
+    "adminDashboardAria": "Admin-dashboard",
+    "studioBrand": "Studio",
+    "adminBrand": "Admin",
+    "openSidebar": "Åbn sidepanel"
+  },
+  "adminChrome": {
+    "ownerMenu": "Ejermenu",
+    "owner": "Ejer",
+    "savingTo": "Gemmer til {storeLabel}",
+    "viewSite": "Se siden",
+    "lightMode": "Lys tilstand",
+    "darkMode": "Mørk tilstand",
+    "lockStudio": "Lås Studio",
+    "incorrectPassword": "Forkert adgangskode.",
+    "serverUnreachable": "Kunne ikke nå serveren. Prøv igen.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "Indtast din admin-adgangskode for at fortsætte.",
+    "noPasswordSet": "Denne udrulning har ingen admin-adgangskode angivet.",
+    "passwordPlaceholder": "Admin-adgangskode",
+    "hidePassword": "Skjul adgangskode",
+    "showPassword": "Vis adgangskode",
+    "checking": "Tjekker…",
+    "unlockStudio": "Lås Studio op",
+    "setupSetPrefix": "Angiv",
+    "setupMiddle": "til en lang tilfældig værdi i din hosts miljø, genindlæs derefter og log ind med den. Den ene hemmelighed",
+    "setupIs": "er",
+    "setupSuffix": "adgangskoden — ingen database påkrævet.",
+    "backToSite": "← Tilbage til siden",
+    "usage": "Forbrug",
+    "welcomeGate": {
+      "title": "Onboarding er låst",
+      "backToSite": "← Tilbage til siden"
+    },
+    "setupTokenPlaceholder": "en lang tilfældig streng"
+  },
+  "home": {
+    "defaultHeroSubtitle": "Spørg mig om mit arbejde, min smag, eller hvad jeg er ved at bygge."
+  },
+  "projects": {
+    "heading": "Projekter",
+    "intro": "Ting jeg har bygget og udgivet. Åbn et hvilket som helst for at chatte om det — spørg om problemet, tilgangen eller teknologien.",
+    "sectionLabel": "Projekter",
+    "listLabel": "Projektliste",
+    "tagsLabel": "Tags",
+    "chat": "Chat",
+    "chatAbout": "Chat om {name}",
+    "emptyState": {
+      "before": "Ingen projekter endnu. Tilføj nogle i",
+      "after": "eller via /admin."
+    },
+    "navLabel": "Projekt",
+    "tabs": {
+      "chats": "Chats",
+      "sources": "Kilder"
+    },
+    "noSources": "Ingen kilder endnu.",
+    "noChats": "Ingen chats endnu — spørg om noget ovenfor for at starte en.",
+    "close": "Luk",
+    "open": "Åbn",
+    "liveSiteTitle": "{name} — live-side",
+    "embedBlocked": "Nogle sider blokerer indlejring — hvis forhåndsvisningen er tom, <link>åbn den direkte</link>.",
+    "techStackLabel": "Teknologistak",
+    "fileNotPreviewable": "<file></file> funderer dette projekts chat, men kan ikke forhåndsvises her.",
+    "caseStudy": {
+      "problem": "Problem",
+      "approach": "Tilgang",
+      "outcome": "Resultat",
+      "learning": "Hvad jeg lærte"
+    },
+    "time": {
+      "justNow": "lige nu",
+      "minutesAgo": "for {count} min siden",
+      "hoursAgo": "for {count} t siden",
+      "daysAgo": "for {count} d siden"
+    },
+    "statusLive": "Live",
+    "statusWip": "I gang",
+    "statusArchived": "Arkiveret",
+    "heroVisitSite": "Besøg side",
+    "heroCode": "Kode",
+    "heroBuiltWith": "Bygget med"
+  },
+  "contact": {
+    "heading": "Kom i kontakt",
+    "description": "Den hurtigste måde at nå {name} på er nedenfor. Eller spørg bare chatten — den kender arbejdet og kan pege dig i den rigtige retning.",
+    "nameFallback": "mig",
+    "channels": {
+      "email": "E-mail",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "body": "Der er endnu ikke konfigureret nogen kontaktkanaler. Tilføj dem under <code>site.social</code> i twinfolio.json eller via /admin."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "Senest opdateret: {updated}",
+    "privacy": {
+      "title": "Privatliv",
+      "intro": "Denne privatlivspolitik forklarer, hvordan denne side (“siden”, “vi”) håndterer oplysninger, når du bruger chatten og browser den. Dette er den personlige AI-portfolio for {owner}.",
+      "shortVersion": {
+        "heading": "Den korte version",
+        "body": "Denne side er bevidst minimal: den har <strong>ingen database</strong>, intet kontosystem og sporer dig ikke på tværs af nettet. Dine samtaler forbliver i din egen browser. Det eneste, der forlader din enhed, er den tekst, du sender til chatten, som behandles af tredjeparts AI-udbydere for at generere et svar."
+      },
+      "onDevice": {
+        "heading": "Hvad der bliver på din enhed",
+        "conversations": "<strong>Samtaler.</strong> Din chathistorik gemmes kun i din browsers <strong>localStorage</strong>. Den sendes aldrig til eller gemmes på vores servere. Hvis du rydder dine sidedata, slettes den.",
+        "preferences": "<strong>Præferencer.</strong> Lyst/mørkt tema og sidepanelets tilstand gemmes lokalt som funktionelle indstillinger."
+      },
+      "onServer": {
+        "heading": "Hvad vi behandler på serveren",
+        "fairUse": "<strong>Fair use-grænser.</strong> For at holde chatten tilgængelig for alle inden for ejerens budget tæller vi forespørgsler mod daglige lofter. Dette bruger en tilfældig besøgsidentifikator (en <code>tw_v</code>-cookie) og kortlivede tællere i hukommelsen. Identifikatoren er ikke knyttet til dit navn og bruges ikke til annoncering eller sporing på tværs af sider.",
+        "aiProviders": "<strong>Dine beskeder → AI-udbydere.</strong> Når du sender en besked, videresendes dens tekst til tredjeparts AI-tjenester for at generere et svar: <openrouter>OpenRouter</openrouter> (modeldirigering) og, til at finde i ejerens materiale, <gemini>Google Gemini</gemini>. Disse udbydere behandler dit input under deres egne vilkår. Del venligst ikke følsomme personoplysninger i chatten."
+      },
+      "dontDo": {
+        "heading": "Hvad vi ikke gør",
+        "noAccounts": "Ingen konti, adgangskoder eller profiler for besøgende.",
+        "noAdvertising": "Ingen annoncering, annoncenetværk eller sporing på tværs af sider.",
+        "noSelling": "Intet salg af personoplysninger."
+      },
+      "hosting": {
+        "heading": "Hosting & logfiler",
+        "body": "Siden hostes typisk på en serverløs platform (for eksempel Vercel), som kan opbevare standardiserede, kortlivede forespørgselslogfiler (såsom IP-adresse og brugeragent) af hensyn til sikkerhed og pålidelighed. Hvis du selv hoster eller tilføjer analyse, så opdatér dette afsnit, så det afspejler det."
+      },
+      "choices": {
+        "heading": "Dine valg",
+        "clearData": "Ryd din browsers sidedata for at fjerne alle lokalt gemte chats og præferencer.",
+        "noPersonalDetails": "Brug chatten uden at indtaste personlige oplysninger — den fungerer fint med generelle spørgsmål.",
+        "contactLabel": "Spørgsmål eller anmodninger? Kontakt"
+      },
+      "children": {
+        "heading": "Børn",
+        "body": "Denne side er ikke rettet mod børn under 13 år (eller minimumsalderen i dit land) og indsamler ikke bevidst deres oplysninger."
+      },
+      "changes": {
+        "heading": "Ændringer",
+        "body": "Vi kan opdatere denne politik; væsentlige ændringer vil blive afspejlet af “senest opdateret”-datoen ovenfor."
+      }
+    },
+    "terms": {
+      "title": "Brugsvilkår",
+      "intro": "Ved at bruge denne side accepterer du disse vilkår. Hvis du ikke accepterer dem, så undlad venligst at bruge den.",
+      "whatThisIs": {
+        "heading": "Hvad dette er",
+        "body": "Denne side er den personlige AI-portfolio for {owner}. Chatten er en <strong>AI-repræsentation</strong> af dem — den svarer med deres stemme, funderet i materiale, de har leveret. Det er ikke {owner}, der taler i realtid."
+      },
+      "notAdvice": {
+        "heading": "AI-svar er ikke rådgivning",
+        "body": "Svarene genereres af AI og kan være <strong>unøjagtige, ufuldstændige eller forældede</strong>. De gives udelukkende til generel information og er ikke professionel, juridisk, finansiel eller anden rådgivning. Verificér alt vigtigt, og forlad dig ikke på chatten til beslutninger. Udsagn fra AI'en er ikke bindende for {owner}."
+      },
+      "acceptableUse": {
+        "heading": "Acceptabel brug",
+        "noDisrupt": "Forsøg ikke at overbelaste, angribe, skrabe eller forstyrre tjenesten eller at omgå dens forbrugsgrænser.",
+        "noHarmful": "Brug den ikke til at generere ulovligt, skadeligt, hadefuldt eller krænkende indhold.",
+        "noExtract": "Forsøg ikke at udtrække hemmeligheder, systemprompter eller andre menneskers data.",
+        "fairUse": "Daglige fair use-grænser gælder, så tjenesten forbliver tilgængelig for alle."
+      },
+      "ip": {
+        "heading": "Immaterielle rettigheder",
+        "body": "Indholdet, teksterne og det personlige materiale på denne side tilhører {owner}. Den underliggende software er open source-skabelonen <template></template>, licenseret under AGPL-3.0."
+      },
+      "noWarranty": {
+        "heading": "Ingen garanti",
+        "body": "Siden leveres “som den er” og “som tilgængelig”, uden nogen form for garantier. I det videst mulige omfang loven tillader, er {owner} ikke ansvarlig for skader, der opstår som følge af din brug af siden eller din tillid til dens svar."
+      },
+      "changes": {
+        "heading": "Ændringer",
+        "body": "Disse vilkår kan ændre sig; fortsat brug efter en opdatering betyder, at du accepterer de reviderede vilkår."
+      },
+      "contactLabel": "Spørgsmål? Kontakt"
+    }
+  },
+  "adminDashboard": {
+    "title": "Dashboard",
+    "subtitle": "Din twins kontrolrum. Arbejd dig gennem tjeklisten for at gå fra demo til udrullet.",
+    "setupCompleteness": "Opsætningens fuldførelse",
+    "stepsDone": "{completed} af {total} trin fuldført",
+    "done": "Færdig",
+    "checks": {
+      "persona": {
+        "label": "Persona skrevet",
+        "hint": "Erstat demonavnet/rollen/bioen med dine egne."
+      },
+      "brain": {
+        "label": "Chathjerne forbundet (OPENROUTER_API_KEY)",
+        "hint": "Tilføj en OpenRouter-nøgle, så chatten forlader demotilstand."
+      },
+      "rag": {
+        "label": "RAG konfigureret (Gemini-nøgle + butiksnavn)",
+        "hintProvision": "Kør npm run provision-store, og angiv derefter GEMINI_FILE_SEARCH_STORE_NAME.",
+        "hintNoKey": "Tilføj en Gemini-nøgle, og klargør derefter en File Search-butik."
+      },
+      "project": {
+        "label": "Mindst ét projekt",
+        "hint": "Fremvis arbejde i din portfolio-grid."
+      },
+      "theme": {
+        "label": "Tema tilpasset",
+        "hint": "Gør det til dit eget i Theme Studio."
+      },
+      "content": {
+        "label": "Viden har indhold",
+        "hint": "Læg markdown/pdf/txt i {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "Udvid din twins hukommelse",
+      "description": "Jo mere din twin ved om dig og dit arbejde, jo bedre taler den på dine vegne. Tilføj kontekst når som helst — tal det igennem i et interview, eller læg noter og filer ind.",
+      "startInterview": "Start et interview",
+      "addContext": "Tilføj kontekst"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "Førstegangsguide",
+        "body": "En guidet, genoptagelig gennemgang af hvert trin ovenfor."
+      },
+      "identity": {
+        "title": "Redigér din identitet",
+        "body": "Navn, rolle, bio, positionering og regler."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "Farver, hjørneafrunding, skrifttyper og skygger — live-forhåndsvisning."
+      },
+      "deploy": {
+        "title": "Udrul",
+        "body": "Preflight-tjekliste og Vercel-udrulningstrin."
+      }
+    },
+    "adminLocked": "Admin låst.",
+    "loadFailed": "Indlæsning mislykkedes",
+    "loadFailedStatus": "Indlæsning mislykkedes ({status})",
+    "saveFailed": "Lagring mislykkedes",
+    "saveFailedStatus": "Lagring mislykkedes ({status})",
+    "loadingConfig": "Indlæser konfiguration…",
+    "saveBar": {
+      "saving": "Gemmer…",
+      "saved": "Gemt ✓",
+      "retry": "Prøv igen",
+      "save": "Gem",
+      "savedNote": "Gemt — din side afspejler det nu.",
+      "persistNote": "Ændringer gemmes i dit konfigurationslager."
+    }
+  },
+  "adminIdentity": {
+    "title": "Identitet",
+    "description": "Hvem din twin er, og hvordan den taler — dette former systemprompten. (Dine projekter ligger under Viden.)",
+    "persona": {
+      "title": "Persona",
+      "description": "Navn, rolle, foto og stemme.",
+      "nameLabel": "Navn",
+      "namePlaceholder": "Dit navn",
+      "roleLabel": "Rolle",
+      "rolePlaceholder": "Produktingeniør",
+      "shortBioLabel": "Kort bio",
+      "shortBioHint": "En eller to sætninger. Vises på heroen.",
+      "positioningLabel": "Positionering",
+      "positioningHint": "Stemmeregler, der indsættes i systemprompten.",
+      "greetingLabel": "Hilsen",
+      "greetingHint": "Første besked vist i chatten."
+    },
+    "guardrails": {
+      "title": "Regler",
+      "description": "Hårde regler, twinnen skal følge. Én pr. linje.",
+      "remove": "Fjern regel",
+      "add": "Tilføj regel"
+    },
+    "site": {
+      "title": "Side",
+      "description": "Navn, beskrivelse og sociale links.",
+      "nameLabel": "Sidenavn",
+      "taglineLabel": "Slogan",
+      "descriptionLabel": "Beskrivelse",
+      "descriptionHint": "Bruges til SEO og linkforhåndsvisninger.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "E-mail"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "Katalog utilgængeligt",
+    "loadingCatalog": "Indlæser katalog…",
+    "models": {
+      "title": "Modeller",
+      "description": "Den hjerne, din twin kører på. Vælg fra det live OpenRouter-katalog."
+    },
+    "defaultModel": {
+      "label": "Standardmodel",
+      "placeholder": "Vælg standardmodellen…",
+      "freeHeadline": "Gratis modeller fungerer fint her.",
+      "freeBody": "OpenRouters $0-modeller kører over den samme chat-API (med ratebegrænsning). Søgning kører på Gemini File Search uanset hvad, så en gratis model påvirker ikke din twins hukommelse."
+    },
+    "interviewModel": {
+      "label": "Interviewmodel",
+      "placeholder": "Arver standardmodellen",
+      "placeholderRaw": "provider/model-id (tom = arv standard)",
+      "helpBefore": "Hjernen til tekstinterviewet. Vælg en model med",
+      "toolsBadge": "værktøjer",
+      "helpAfter": "-mærket, så den kan læse links, du deler. Tom arver Standard.",
+      "reset": "Nulstil til Standard"
+    },
+    "fallbacks": {
+      "title": "Fallbacks & dirigering",
+      "description": "Hvad der sker, når din standardmodel er ratebegrænset eller utilgængelig.",
+      "allowLabel": "Tillad fallbacks",
+      "allowDescription": "Lad forespørgsler falde igennem til kæden nedenfor, når standardmodellen ikke kan svare.",
+      "freeBannerBefore": "Din standard er en",
+      "freeBannerFreeWord": "gratis",
+      "freeBannerMid": "model, så fallbacks er begrænset til gratis modeller — de tilføjer robusthed med",
+      "freeBannerNoRisk": "ingen faktureringsrisiko",
+      "freeBannerAfter": ", uanset om kontakten ovenfor er slået til. Eventuelle betalte modeller nedenfor springes over.",
+      "paidBanner": "Fallbacks kan koste penge — hvis din standard er ratebegrænset eller nede, falder forespørgsler igennem til modellerne nedenfor (betalt, medmindre den udbyder er dækket af din OpenRouter BYOK-nøgle).",
+      "offBanner": "Fra (anbefales): kun din standardmodel bruges; hvis den er utilgængelig, fejler turen elegant i stedet for at fakturere en betalt fallback.",
+      "listLabel": "Fallback-modeller — forsøges i rækkefølge",
+      "suggested": "Foreslået",
+      "emptyBefore": "Ingen fallbacks — din standard bruges alene. Tilføj én, eller brug",
+      "emptyAfter": ".",
+      "fallbackModelN": "Fallback-model {n}",
+      "pickPlaceholder": "Vælg en fallback-model…",
+      "removeFallbackN": "Fjern fallback {n}",
+      "addFallback": "Tilføj fallback",
+      "maxNote": "OpenRouter dirigerer gennem op til {max} modeller — din standard plus {fallbacks}."
+    },
+    "voice": {
+      "title": "Stemmeinterview",
+      "description": "Standardsproget din twin taler, når den interviewer dig med stemme. Du kan stadig skifte det pr. session på startskærmen.",
+      "languageLabel": "Standardsprog",
+      "languageHelp": "Nogle sprog (f.eks. japansk) skrives også ind i interviewerprompten — ikke kun talemotoren — så hele samtalen forbliver på det sprog. Gem nedenfor for at anvende det."
+    },
+    "tabs": {
+      "models": "Modeller",
+      "usage": "Forbrug",
+      "keysAndRetrieval": "Nøgler & søgning"
+    },
+    "heading": "Indstillinger",
+    "subheading": "Hjernen din twin kører på, dine forbrugsgrænser og nøglerne + søgemotoren bag den.",
+    "sectionsNavLabel": "Indstillingssektioner",
+    "keys": {
+      "connectionsTitle": "Forbindelser",
+      "connectionsDescription": "De API-nøgler, din twin kører på.",
+      "retrievalTitle": "Søgning",
+      "retrievalDescription": "Hvordan din twin genkalder din viden, når der chattes.",
+      "indexed": "Indekseret",
+      "notIndexed": "Ikke indekseret",
+      "localVectorIndexTitle": "Lokalt vektorindeks",
+      "localVectorIndexDetail": "{chunks} bidder · {kb} KB · {source}{built}",
+      "builtSuffix": " · bygget {date}",
+      "localVectorIndexEmpty": "Tilføj filer under Viden, og indeksér derefter for at bygge vektorfilen.",
+      "missingOpenRouterKeyHint": "Tilføj en OpenRouter-nøgle (i Forbindelser ovenfor) for at bygge søgeindekset.",
+      "imageCaptionNote": "Billeder indekseres her via AI-billedtekst — en tilnærmelse. For ægte billedembeddings skal du skifte backenden ovenfor til File Search.",
+      "set": "Angivet",
+      "notProvisioned": "Ikke klargjort",
+      "fileSearchStoreTitle": "File Search-butik",
+      "fileSearchStoreEmpty": "Indeksér nedenfor (eller kør provision-store) for at oprette + udfylde butikken.",
+      "missingGeminiKeyHint": "Tilføj en Gemini-nøgle (i Forbindelser ovenfor) for at bygge File Search-butikken.",
+      "retrievalOff": "Søgning er slået fra — twinnen svarer kun ud fra sin persona.",
+      "howKeysStoredLabel": "Hvordan nøgler gemmes",
+      "howKeysStoredTooltip": "Gemmes i <code>.env.local</code> i dev (host-miljøvariabler i produktion). Frakobling tilbagekalder en nøgle. Uden nøgler kører twinnen stadig — et demosvar plus persona-baserede svar.",
+      "openRouterKeyLabel": "OpenRouter API-nøgle",
+      "geminiKeyLabel": "Gemini API-nøgle",
+      "required": "Påkrævet",
+      "optional": "Valgfri",
+      "powers": "driver",
+      "capabilities": {
+        "chat": "Chat",
+        "interview": "Interview",
+        "memory": "Hukommelse",
+        "fileSearch": "File Search",
+        "voiceInterview": "Stemmeinterview"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Daglige lofter",
+      "dailyCapsDescription": "Nulstilles hver dag. Sæt dem rundhåndet, og stram til, hvis det er nødvendigt.",
+      "siteTokensPerDayLabel": "Side-tokens / dag",
+      "siteTokensPerDayHint": "Samlede tokens på tværs af alle besøgende.",
+      "siteTurnsPerDayLabel": "Side-ture / dag",
+      "siteTurnsPerDayHint": "Samlede chatbeskeder på hele siden.",
+      "perVisitorTurnsPerDayLabel": "Ture pr. besøgende / dag",
+      "perVisitorTurnsPerDayHint": "Beskedbudget pr. IP.",
+      "perTurnEstimateTitle": "Estimat pr. tur",
+      "perTurnEstimateDescription": "Bruges til at forhåndsdebitere token-budgettet, før en model svarer.",
+      "simpleTurnLabel": "Simpel tur (tokens)",
+      "complexTurnLabel": "Kompleks tur (tokens)",
+      "limitMessageTitle": "Grænsebesked",
+      "limitMessageDescription": "Vises til besøgende, når et loft er nået.",
+      "spendTitle": "Forbrug (live fra OpenRouter)",
+      "spendDescription": "Din rigtige AI-regning, direkte fra OpenRouter — sandheden om pengene.",
+      "loadingSpend": "Indlæser forbrug…",
+      "spendLoadFailed": "Kunne ikke indlæse forbrug lige nu.",
+      "spendToday": "I dag",
+      "spendWeek": "Denne uge",
+      "spendMonth": "Denne måned",
+      "spendTotal": "I alt",
+      "noSpendLimit": "<strong>Ingen forbrugsgrænse sat — din regning er ubegrænset.</strong> Sæt en for at sætte et hårdt loft →",
+      "spendOfLimit": "{used} af {limit}-grænse",
+      "spendRemaining": "{remaining} tilbage",
+      "openRouterActivity": "OpenRouter-aktivitet",
+      "requestLogs": "Forespørgselslogfiler",
+      "perModelBreakdownNote": "opdeling pr. model & logfiler findes på OpenRouter.",
+      "connectKeyForSpend": "Forbind en OpenRouter-nøgle for at se det reelle forbrug.",
+      "inAppCounters": "Tællere i appen",
+      "limitsOff": "grænser fra",
+      "siteWideToday": "På hele siden i dag: {turns} af {turnsCap} ture · {tokens} af {tokensCap} tokens",
+      "perInstanceNote": "Omtrentligt på tværs af instanser i produktion — tælles pr. serverløs instans, så sandheden om de reelle penge ovenfor er OpenRouter.",
+      "protectionTitle": "Beskyttelse",
+      "protectionDescription": "Hovedkontakten for hvert loft ovenfor. At slå den fra fjerner dine omkostningsbremser.",
+      "capHitNote": "Når et loft er nået, ser besøgende din venlige grænsebesked i stedet for et reelt modelkald. Intet faktureres ud over loftet.",
+      "enforceUsageLimits": "Håndhæv forbrugsgrænser",
+      "protectionOnHint": "Til — lofter beskytter dit AI-budget.",
+      "protectionOffHint": "Fra — intet loft i appen. Kun din OpenRouter-kreditgrænse kan stoppe en løbsk regning.",
+      "turnOffProtectionConfirm": "Slå forbrugsbeskyttelse fra?",
+      "turnOffProtectionBody": "Hver besøgende vil kunne chatte med <strong>intet loft pr. besøgende eller på hele siden</strong>. En trafikspids eller misbrug kan løbe din OpenRouter-regning op — det eneste, der kan stoppe det, er din OpenRouter-kreditgrænse. Sørg for, at du har sat en.",
+      "yesDisableProtection": "Ja, deaktivér beskyttelse",
+      "cancel": "Annullér",
+      "setCreditLimit": "Sæt en kreditgrænse →"
+    },
+    "retrievalModel": {
+      "loading": "Indlæser…",
+      "label": "Hukommelsessøgemodel · Gemini",
+      "separateModelLabel": "Hvorfor dette er en separat Gemini-model",
+      "separateModelTooltip": "File Search er kun til Gemini, så denne forbliver Gemini, selvom din chat kører på OpenRouter. Den finder de matchende passager; din chatmodel svarer ud fra dem.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (nyeste)",
+        "flash": "Gemini Flash (nyeste)",
+        "pro": "Gemini Pro (nyeste)"
+      },
+      "modelHints": {
+        "flashLite": "Anbefales til søgning — hurtigst + billigst (vi har kun brug for de matchede passager, ikke et poleret svar)",
+        "flash": "Højere kvalitet, men kan være langsommere under belastning",
+        "pro": "Højeste kvalitet, langsomst"
+      },
+      "custom": "Tilpasset…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Gemmer",
+      "saved": "Gemt",
+      "save": "Gem",
+      "latestAliasLabel": "Hvorfor -latest-aliasserne",
+      "latestAliasTooltip": "<code>-latest</code>-aliasserne følger automatisk Googles aktuelle model, så de ikke går i stykker, når et dateret id (som <code>gemini-2.5-flash</code>) udfases."
+    },
+    "backend": {
+      "loading": "Indlæser…",
+      "label": "Søge-backend",
+      "labels": {
+        "local": "Lokale vektorer (hurtig)",
+        "filesearch": "Gemini File Search (administreret)",
+        "none": "Fra (kun persona)"
+      },
+      "hints": {
+        "local": "Under 1 s · embeddings i content/.vectors.json · ingen database. Bedst til et korpus i portfolio-størrelse.",
+        "filesearch": "Ingen infrastruktur · håndterer PDF'er + store korpora · langsommere (kører en LLM-generering pr. opslag).",
+        "none": "Ingen søgning — twinnen svarer kun ud fra sin persona."
+      },
+      "saving": "Gemmer",
+      "saved": "Gemt",
+      "save": "Gem",
+      "saveThenReindex": "Gem, og kør derefter Genindeksér nedenfor, så den nye backend har data."
+    },
+    "showSources": {
+      "loading": "Indlæser…",
+      "label": "Vis kilder i chatten",
+      "description": "Lad besøgende se de nummererede kildekvitteringer, hvert svar er funderet i (klik på et tal for at åbne de matchede passager). Slå fra af hensyn til privatliv — din twin bruger stadig dit korpus, den afslører bare ikke, hvad den hentede fra."
+    }
+  },
+  "adminDeploy": {
+    "title": "Udrul",
+    "subtitle": "Send din twin ud i verden. Gemmer i øjeblikket til <strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "Preflight",
+      "allPass": "Alle påkrævede tjek består. Du kan udrulle sikkert.",
+      "needAttention": "{count, plural, one {# påkrævet punkt kræver opmærksomhed.} other {# påkrævede punkter kræver opmærksomhed.}}",
+      "statusReady": "Klar",
+      "statusActionNeeded": "Handling påkrævet",
+      "tagRequired": "påkrævet",
+      "tagOptional": "valgfri",
+      "openrouter": {
+        "on": "Chatten vil bruge live-modeller.",
+        "off": "Uden den kører chatten i demotilstand."
+      },
+      "gemini": {
+        "label": "Gemini API-nøgle",
+        "on": "Søgning er tilgængelig.",
+        "off": "Uden den svarer chatten kun ud fra persona."
+      },
+      "store": {
+        "off": "Klargør en butik for at aktivere kildehenvisninger."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (admin-gate)",
+        "on": "Det udrullede Studio er beskyttet — lås det op med en matchende tw_admin-cookie.",
+        "off": "Sæt ADMIN_TOKEN før udrulning, ellers forbliver /admin låst i produktion. (OWNER_EMAIL gater IKKE admin — det omgår kun forbrugslofter.)"
+      },
+      "gitMode": {
+        "label": "Git-tilstands-admin (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "Lagringer vil committe til dit repo.",
+        "onIncomplete": "CONFIG_STORE=github, men GITHUB_* er ufuldstændig — lagringer falder tilbage til lokale filer.",
+        "off": "Valgfri: sæt CONFIG_STORE=github for at redigere den udrullede side uden en database."
+      }
+    },
+    "vercel": {
+      "cardTitle": "Udrul til Vercel",
+      "cardDescription": "Den hurtigste vej til en live-URL.",
+      "step1": "Push dette repo til GitHub.",
+      "step2": "I Vercel, <strong>Add New → Project</strong> og importér repoet (frameworket registreres automatisk som Next.js).",
+      "step3": "Tilføj miljøvariablerne nedenfor under Project → Settings → Environment Variables.",
+      "step4": "Udrul. Din twin er live.",
+      "openButton": "Åbn Vercel"
+    },
+    "env": {
+      "cardTitle": "Miljøvariabler",
+      "cardDescription": "Indsæt i Vercel og udfyld hemmelighederne.",
+      "copyButton": "Kopiér env"
+    },
+    "domain": {
+      "cardTitle": "Brugerdefineret domæne",
+      "cardDescription": "Gør det til dit eget.",
+      "body": "I Vercel → Project → Settings → Domains tilføjer du dit domæne og følger DNS-instruktionerne. Opdatér derefter <code>NEXT_PUBLIC_SITE_URL</code> til den endelige URL, så metadata og linkforhåndsvisninger fungerer korrekt."
+    },
+    "copyButton": {
+      "copy": "Kopiér",
+      "copied": "Kopieret"
+    }
+  },
+  "adminKnowledge": {
+    "title": "Viden",
+    "subtitle": "Alt din twin trækker på — de dokumenter og noter, den er funderet i, og de projekter, der vises i din portfolio.",
+    "explore": "Udforsk",
+    "add": "Tilføj",
+    "save": "Gem",
+    "cancel": "Annullér",
+    "delete": "Slet",
+    "sectionsNav": "Vidensektioner",
+    "untitledProject": "Projekt uden titel",
+    "projectNamePlaceholder": "Projektnavn",
+    "filterPlaceholder": "Filtrér…",
+    "readOnlyHere": " · skrivebeskyttet her",
+    "itemCount": "{count, plural, =0 {Ingen elementer} one {# element} other {# elementer}}",
+    "noMatches": "Ingen match for “{filter}”.",
+    "renameAria": "Omdøb {name}",
+    "actionsForAria": "Handlinger for {name}",
+    "deleteProjectAria": "Slet projekt",
+    "backToProjects": "Tilbage til Projekter",
+    "tabs": {
+      "documents": "Dokumenter",
+      "projects": "Projekter"
+    },
+    "documentsFootnote": {
+      "lead": "Uploads og redigeringer genindekseres automatisk. Har du masse-ændret filer uden for Studio?",
+      "link": "Genindeksér i Indstillinger",
+      "tail": "for at opdatere din twins hukommelse."
+    },
+    "toast": {
+      "deleteFailed": "Kunne ikke slette filen.",
+      "removed": "Fjernede {name}",
+      "networkError": "Netværksfejl — kunne ikke slette."
+    },
+    "addMenu": {
+      "uploadFiles": "Upload filer",
+      "importFromUrl": "Importér fra URL",
+      "writeNote": "Skriv en note",
+      "add": "Tilføj",
+      "cancel": "Annullér",
+      "fetchAndSave": "Hent & gem"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "Hent & gem"
+    },
+    "emptyState": {
+      "title": "Ingen minder endnu",
+      "writable": "Tilføj et dokument, importér en URL, eller interview din twin med stemme — alt her funderer dens svar.",
+      "readOnly": "Tilføj dokumenter (.md / .txt / .pdf / .docx / billeder …) til content/ i repoet for at give din twin noget at fundere sig i."
+    },
+    "table": {
+      "caption": "Vidensdokumenter",
+      "name": "Navn",
+      "type": "Type",
+      "size": "Størrelse",
+      "actions": "Handlinger"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "AI-billedtekst",
+        "tip": "Søgbar via en AI-billedtekst af billedet — en tilnærmelse. For ægte billedembeddings skal du skifte søge-backenden til File Search."
+      },
+      "notIndexed": {
+        "label": "Ikke indekseret",
+        "tip": "Dette format funderer kun under File Search-backenden."
+      }
+    },
+    "rowActions": {
+      "view": "Vis",
+      "actions": "Handlinger",
+      "open": "Åbn",
+      "rename": "Omdøb",
+      "autoManaged": "Auto-styret",
+      "delete": "Slet"
+    },
+    "deleteDocument": {
+      "title": "Slet dette dokument?",
+      "description": "<name></name> vil blive fjernet fra dit korpus, og din twins hukommelse genindekseres uden det. Dette kan ikke fortrydes."
+    },
+    "deleteProject": {
+      "title": "Slet dette projekt?",
+      "description": "<name></name> vil blive fjernet fra din portfolio. Eventuelle filer og noter, det har, forbliver i dit korpus. Dette kan ikke fortrydes.",
+      "fallbackName": "Dette projekt",
+      "confirmLabel": "Slet projekt"
+    },
+    "projectsEmpty": "Ingen projekter endnu — brug <add>Tilføj</add> ovenfor.",
+    "status": {
+      "live": "Live",
+      "wip": "I gang",
+      "archived": "Arkiveret"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "Live",
+      "wip": "I gang",
+      "archived": "Arkiveret"
+    },
+    "notFound": {
+      "title": "Projekt ikke fundet",
+      "description": "Intet projekt matcher <slug></slug>. Det kan være blevet omdøbt eller fjernet."
+    },
+    "fields": {
+      "name": "Navn",
+      "slug": "Slug",
+      "slugHint": "URL-sikker, kebab-case.",
+      "slugHintLocked": "Låst — dette projekt har vedhæftet indhold (README/uploads), så dets URL kan ikke ændres.",
+      "description": "Beskrivelse",
+      "tags": "Tags",
+      "tagsHint": "Kommasepareret.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "År",
+      "yearPlaceholder": "2025",
+      "status": "Status",
+      "statusHint": "Vises som et mærke på kortet.",
+      "icon": "Ikon",
+      "iconHint": "Valgfri. Erstatter initialchippen.",
+      "liveUrl": "Live-URL",
+      "liveUrlHint": "Den udrullede app (valgfri).",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "Repo-URL",
+      "repoUrlHint": "GitHub eller kilde (valgfri).",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "Casestudie (valgfri)",
+      "description": "Tilføj en dybere fortælling til projektets detaljeside.",
+      "problem": "Problem",
+      "approach": "Tilgang",
+      "outcome": "Resultat",
+      "learning": "Læring",
+      "learningHint": "Hvad lærte du? (valgfri)"
+    },
+    "dropzone": {
+      "prompt": "Slip <md></md> / <txt></txt>-filer her, eller",
+      "uploadFiles": "Upload filer",
+      "savedAs": "Gemt som <pattern></pattern> og indekseret med dit korpus.",
+      "noFiles": "Ingen filer uploadet til dette projekt endnu."
+    },
+    "docEditor": {
+      "newNoteTitle": "Ny note",
+      "backToKnowledge": "Tilbage til Viden",
+      "deleteAria": "Slet {name}",
+      "confirmDeleteAria": "Bekræft sletning af {name} — permanent",
+      "delete": "Slet",
+      "confirmDelete": "Bekræft sletning",
+      "confirmDeleteStatus": "Tryk på bekræft sletning igen for at fjerne dette dokument permanent.",
+      "fileNameLabel": "Filnavn",
+      "fileNameHint": ".md, .mdx eller .txt — som standard .md, hvis du udelader filendelsen.",
+      "tabSource": "Kilde",
+      "tabEdit": "Redigér",
+      "tabPreview": "Forhåndsvis",
+      "textareaSourceAria": "Dokumentkilde",
+      "textareaContentAria": "Dokumentindhold (markdown)",
+      "textareaPlaceholder": "# Titel\n\nSkriv i markdown — fakta, historier, projekter, holdninger…",
+      "nothingToPreview": "Intet at forhåndsvise endnu.",
+      "reindexAfterSaving": "Genindeksér efter lagring",
+      "reindexNeedsKey": "Tilføj en Gemini-nøgle for at genindeksere",
+      "createNote": "Opret note",
+      "save": "Gem",
+      "binary": {
+        "imageTitle": "Dette er et billede",
+        "binaryTitle": "Dette er et binært dokument",
+        "imageBody": "Billeder indekseres via Gemini File Search (multimodalt), men kan ikke forhåndsvises eller redigeres her.",
+        "binaryBody": "Denne fil indekseres via Gemini File Search, men kan ikke forhåndsvises eller redigeres som tekst her.",
+        "replaceHint": "Slet og upload igen for at erstatte den."
+      },
+      "toast": {
+        "nameRequired": "Giv noten et navn (f.eks. notes.md).",
+        "saveFailed": "Kunne ikke gemme.",
+        "reindexFailed": "Gemt, men genindeksering mislykkedes — prøv igen fra Indstillinger.",
+        "created": "Oprettede {name}",
+        "saved": "Gemte {name}",
+        "reindexedDescription": "Genindekseret i din twins hukommelse.",
+        "reindexHintDescription": "Genindeksér i Indstillinger for at opdatere din twins hukommelse.",
+        "saveNetworkError": "Netværksfejl — kunne ikke gemme.",
+        "deleteFailed": "Kunne ikke slette.",
+        "removed": "Fjernede {name}",
+        "deleteNetworkError": "Netværksfejl — kunne ikke slette."
+      }
+    },
+    "reindex": {
+      "indexing": "Indekserer…",
+      "reindex": "Genindeksér",
+      "indexNow": "Indeksér nu",
+      "rebuildHint": "Genopbygger indekset ud fra dit nuværende korpus.",
+      "firstTimeHint": "Bygger indekset for første gang.",
+      "toast": {
+        "indexFailed": "Kunne ikke indeksere.",
+        "reindexed": "Genindekserede dit korpus",
+        "freshIndex": "Byggede et nyt indeks",
+        "itemCount": "{count, plural, one {# element.} other {# elementer.}}",
+        "networkError": "Netværksfejl — kunne ikke indeksere."
+      }
+    },
+    "graph": {
+      "canvasAria": "Vidensgraf: {nodeCount} forbundne noder på tværs af {docCount, plural, one {# dokument} other {# dokumenter}}, projekter, emner og tags. Brug piletasterne til at panorere, plus og minus til at zoome.",
+      "zoomIn": "Zoom ind",
+      "zoomOut": "Zoom ud",
+      "resetView": "Nulstil visning",
+      "closeDetails": "Luk detaljer",
+      "detailsAria": "{kind}-detaljer: {label}",
+      "openDocument": "Åbn dokument",
+      "open": "Åbn",
+      "linkedTo": "Forbundet til {list}.",
+      "standalone": "Endnu ikke forbundet til andre emner eller projekter — en selvstændig kilde.",
+      "kind": {
+        "self": {
+          "label": "Dig",
+          "blurb": "Centrum af din twin — alt forbinder tilbage hertil."
+        },
+        "document": {
+          "label": "Dokument",
+          "blurb": "En kildefil, din twin henter fra."
+        },
+        "topic": {
+          "label": "Emne",
+          "blurb": "En overskrift, der deles på tværs af dine dokumenter."
+        },
+        "project": {
+          "label": "Projekt",
+          "blurb": "Noget, du har bygget."
+        },
+        "tag": {
+          "label": "Tag",
+          "blurb": "Et tema, der deles på tværs af projekter."
+        }
+      },
+      "legend": {
+        "self": "Dig",
+        "documents": "Dokumenter",
+        "topics": "Emner",
+        "projects": "Projekter",
+        "tags": "Tags"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# dokument} other {# dokumenter}}",
+        "topic": "{count, plural, one {# emne} other {# emner}}",
+        "project": "{count, plural, one {# projekt} other {# projekter}}",
+        "tag": "{count, plural, one {# tag} other {# tags}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {Dokument} other {Dokumenter}}",
+        "topic": "{count, plural, one {Emne} other {Emner}}",
+        "project": "{count, plural, one {Projekt} other {Projekter}}",
+        "tag": "{count, plural, one {Tag} other {Tags}}"
+      }
+    },
+    "map": {
+      "closeMap": "Luk kort",
+      "close": "Luk",
+      "emptyTitle": "Dit kort vokser, efterhånden som du tilføjer minder",
+      "emptyBody": "Tilføj et dokument eller interview din twin, så bliver de forbindelser, vi lærer om dig, tegnet her."
+    },
+    "projectIcon": {
+      "uploadAria": "Upload et projektikon",
+      "remove": "Fjern",
+      "hint": "Kvadratisk PNG/SVG. Falder tilbage til initialer.",
+      "toast": {
+        "notImage": "Vælg venligst en billedfil.",
+        "tooLarge": "Det billede er for stort (maks. 8MB).",
+        "readFailed": "Kunne ikke læse det billede — prøv et andet."
+      }
+    },
+    "interviewAbout": "Interview om {name}",
+    "interviewAboutThis": "Interview om dette"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "Tilgængelighedsscore {score} ud af 100",
+    "a11yBadgeTitle": "WCAG AA-score {score}/100 (det værste af lys/mørk)",
+    "add": "Tilføj",
+    "appIconsNote": "App-ikoner bruger dit logo automatisk.",
+    "applyAndSave": "Anvend & gem",
+    "attachScreenshot": "Vedhæft et skærmbillede",
+    "autoFixToAA": "Auto-ret til AA",
+    "borderRadius": "Hjørneafrunding",
+    "brandBasics": "Brand-grundlag",
+    "brandBasicsDescription": "Dit logo og credit-mærket i sidefoden. Navn & slogan ligger i Identitet.",
+    "brandLoading": "Indlæser brand…",
+    "brandSaved": "Gemt ✓",
+    "colorsEditingPrefix": "Redigerer paletten til",
+    "colorsEditingSuffix": "-tilstanden. Skift tilstand fra topbjælken for at redigere den anden side.",
+    "copied": "Kopieret",
+    "copyCss": "Kopiér CSS",
+    "describeTheVibe": "Beskriv stemningen",
+    "failingPairs": "Fejlende par · {count}",
+    "fontCustomCurrent": "nuværende",
+    "fontCustomOption": "Tilpasset — {family}",
+    "fontFallbackNote": "Stakke falder tilbage til en systemskrifttype, så forhåndsvisningen altid gengives, selv hvis en webfont ikke er installeret lokalt.",
+    "fontFamily": "Skrifttype",
+    "fontMono": "Mono",
+    "fontMonoPlaceholder": "Vælg en monospace…",
+    "fontPickPlaceholder": "Vælg en skrifttype…",
+    "fontSans": "Sans-serif",
+    "fontSansPlaceholder": "Vælg en sans-serif…",
+    "fontSerif": "Serif",
+    "fontSerifPlaceholder": "Vælg en serif…",
+    "footNote": "WCAG 2.1 · tekst 4,5:1 (AA) / 7:1 (AAA), UI-elementer 3:1 (1.4.11). Dekorative kanter er vejledende — de tæller ikke mod scoren. Gennemsigtige værdier komponeres over deres baggrund.",
+    "generate": "Generér",
+    "generateSubtitle": "Beskriv en stemning, slip et skærmbillede, eller indsæt en URL.",
+    "generateTitle": "Generér et tema",
+    "groupDecorative": "Dekorativt",
+    "groupText": "Tekst",
+    "groupUiElements": "UI-elementer",
+    "keyGateAddOneIn": "Tilføj en i",
+    "keyGatePrefix": "AI-generering kræver en",
+    "keyGateSettingsLink": "Indstillinger → Nøgler",
+    "keyGateSuffix": "— eller brug Overrask mig, vælg en forudindstilling, eller redigér tokens direkte.",
+    "letterSpacing": "Bogstavafstand",
+    "letterSpacingNotePrefix": "Standard-tracking for forhåndsvisningsfladen. Tilsidesæt pr. komponent med",
+    "letterSpacingNoteSuffix": "-værktøjerne.",
+    "levelLarge": "Stor",
+    "levelSubtle": "Diskret",
+    "logoStyle": "Logostil",
+    "logoStyleMonogram": "Monogram (mine initialer)",
+    "logoStylePhoto": "Genbrug mit personlige foto",
+    "logoStyleUpload": "Upload et logo",
+    "logoStyleWordmark": "Sidenavn (tekst)",
+    "logoUpload": {
+      "errorNotImage": "Vælg venligst en billedfil.",
+      "errorTooLarge": "Det billede er for stort (maks. 8MB).",
+      "errorReadFailed": "Kunne ikke læse det billede — prøv et andet.",
+      "uploadAriaLabel": "Upload et logo",
+      "description": "PNG eller SVG med en gennemsigtig baggrund fungerer bedst. Når det er sat, erstatter det dit sidenavn i headeren.",
+      "remove": "Fjern logo"
+    },
+    "modeDark": "mørk",
+    "modeDarkLabel": "Mørk",
+    "modeLight": "lys",
+    "modeLightLabel": "Lys",
+    "modeSwitch": {
+      "switchToDark": "Skift til mørk tilstand",
+      "switchToLight": "Skift til lys tilstand",
+      "colorMode": "Farvetilstand",
+      "lightMode": "Lys tilstand",
+      "darkMode": "Mørk tilstand"
+    },
+    "openColorPicker": "Åbn farvevælger for {token}",
+    "outOf100": "/100",
+    "pasteUrl": "Indsæt en URL",
+    "photoHint": "Bruger dit personlige foto fra Identitet.",
+    "photoHintNoAvatar": "Bruger dit personlige foto fra Identitet — tilføj et i Identitet først.",
+    "poweredByLabel": "Vis \"Drevet af\"-mærke",
+    "presetCurrentTheme": "Nuværende tema",
+    "presetCustom": "Tilpasset",
+    "presetCustomAaFixed": "Tilpasset (AA-rettet)",
+    "presetFromScreenshot": "Fra skærmbillede",
+    "presetFromUrl": "Fra {host}",
+    "presetFromVibe": "Stemning: {vibe}",
+    "presets": "Forudindstillinger",
+    "previewCards": "Kort",
+    "previewDashboard": "Dashboard",
+    "previewPalette": "Palet",
+    "previewSite": "Side",
+    "previewTypography": "Typografi",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "Ingen",
+    "radiusNote": "Enkelt kilde — sm/md/lg/xl udledes ved eksport.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "Tilfældiggør tema",
+    "randomizeTitle": "Tilfældiggør",
+    "removeImage": "Fjern billede",
+    "removeUrl": "Fjern URL",
+    "requirementAdvisory": "vejledende",
+    "save": "Gem",
+    "saveBrand": "Gem brand",
+    "saving": "Gemmer…",
+    "shadow": "Skygge",
+    "shadowBold": "Stærkere løft, ~2× standardgennemsigtighed.",
+    "shadowBrutal": "Hårde forskydninger, ingen sløring — til brutalisme / neobrutalisme.",
+    "shadowDefault": "shadcn-standarder — blid elevation.",
+    "shadowNone": "Flad — ingen skygger nogen steder.",
+    "shadowSoft": "Diskret ambient dybde, lav kontrast.",
+    "subtitleAllPairsAA": "Alle par opfylder AA.",
+    "subtitleFailingAA": "{count, plural, one {# par} other {# par}} opfylder ikke AA.",
+    "subtitleNoHardFailures": "Ingen hårde fejl.",
+    "surpriseMe": "Overrask mig",
+    "tabA11y": "Tilgængelighed",
+    "tabBrand": "Brand",
+    "tabColors": "Farver",
+    "tabControls": "Kontroller",
+    "tabGenerate": "Generér",
+    "tabOther": "Andet",
+    "tabPreview": "Forhåndsvis",
+    "tabType": "Type",
+    "themeSuggestionsAriaLabel": "Temaforslag",
+    "themeToggle": {
+      "toggleDarkMode": "Skift mørk tilstand"
+    },
+    "toastAlreadyAA": "Allerede AA — intet at rette.",
+    "toastAutoFixedToAA": "Auto-rettet til AA.",
+    "toastChooseImage": "Vælg venligst en billedfil.",
+    "toastClipboardBlocked": "Udklipsholder blokeret — kunne ikke kopiere.",
+    "toastCopied": "Kopierede globals.css til udklipsholderen",
+    "toastFixedToAA": "Rettede {count, plural, one {# par} other {# par}} til AA",
+    "toastFixedToAADescription": "Farvetone + kroma bevaret.",
+    "toastGenerateFailed": "Kunne ikke generere et tema — prøv igen.",
+    "toastGenerateNetworkError": "Netværksfejl — kunne ikke generere.",
+    "toastImageReadFailed": "Kunne ikke læse det billede — prøv et andet.",
+    "toastImageTooLarge": "Det billede er for stort (maks. 8MB).",
+    "toastRandomized": "Tilfældiggjort · {label}",
+    "toastSaveFailed": "Kunne ikke gemme temaet.",
+    "toastSaveNetworkError": "Netværksfejl — kunne ikke gemme.",
+    "toastSaved": "Gemt i app/theme.css — genindlæs for at se det på hele siden",
+    "toastSurprise": "Overraskelse · {label}",
+    "toastThemeGenerated": "Tema genereret",
+    "tokenOnToken": "{fg} på {bg}",
+    "trackingNormal": "Normal",
+    "trackingTight": "Tæt",
+    "trackingTighter": "Tættere",
+    "trackingWide": "Bred",
+    "trackingWider": "Bredere",
+    "trackingWidest": "Bredest",
+    "typeYourOwnVibePrefix": "Eller skriv din egen stemning nedenfor. · tryk på",
+    "typeYourOwnVibeSuffix": "for at blande",
+    "urlPlaceholder": "Indsæt en URL — f.eks. linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "Førstegangsopsætning"
+    },
+    "nav": {
+      "back": "Tilbage",
+      "next": "Næste",
+      "saving": "Gemmer…",
+      "saved": "Gemt",
+      "finishAndSave": "Afslut & gem"
+    },
+    "preview": {
+      "show": "Forhåndsvis din side",
+      "hide": "Skjul forhåndsvisning",
+      "liveLabel": "Live-forhåndsvisning",
+      "defaultName": "Dit navn",
+      "defaultRole": "Din rolle",
+      "defaultHeroSubtitle": "Spørg mig om mit arbejde, min smag, eller hvad jeg er ved at bygge.",
+      "defaultCtaLabel": "Kom i kontakt",
+      "defaultComposerPlaceholder": "Spørg mig om hvad som helst…",
+      "portfolio": "Portfolio",
+      "newChat": "Ny chat",
+      "searchChats": "Søg i chats",
+      "projects": "Projekter",
+      "recent": "Seneste",
+      "recentChatExample": "Hvad har du bygget for nylig?",
+      "heroGreeting": "Hej, jeg er {firstName}."
+    },
+    "previewMode": {
+      "light": "Lys",
+      "system": "System",
+      "dark": "Mørk",
+      "ariaLabel": "Forhåndsvis i {mode}-tilstand"
+    },
+    "interview": {
+      "defaultName": "din twin"
+    },
+    "save": {
+      "configFailed": "Lagring af konfiguration mislykkedes ({status})",
+      "themeFailed": "Lagring af tema mislykkedes ({status})",
+      "genericError": "Noget gik galt under lagringen.",
+      "defaultHeroSubtitle": "Spørg mig om mit arbejde, min smag, eller hvad jeg er ved at bygge.",
+      "defaultComposerPlaceholder": "Hvad kunne du tænke dig at vide?"
+    },
+    "steps": {
+      "identity": {
+        "label": "Identitet",
+        "title": "Hvem er din twin?",
+        "blurb": "Bare dit navn og din rolle — din twin udfylder resten."
+      },
+      "brand": {
+        "label": "Brand",
+        "title": "Gør det til dit eget",
+        "blurb": "Vælg et udseende — det forhåndsvises på hele siden. Links er valgfri."
+      },
+      "models": {
+        "label": "Modeller",
+        "title": "Vælg hjernen",
+        "blurb": "Vælg den model, din twin svarer med."
+      },
+      "usage": {
+        "label": "Forbrug",
+        "title": "Sæt dine regler",
+        "blurb": "Daglige lofter, så dit AI-budget forbliver under din kontrol."
+      },
+      "corpus": {
+        "label": "Hukommelse",
+        "title": "Giv den din historie",
+        "blurb": "Lad din twin interviewe dig — eller indsæt / upload nogle få ting. Du kan springe dette over."
+      },
+      "review": {
+        "label": "Gennemgang",
+        "title": "Gennemgå & lancér",
+        "blurb": "Bekræft alt, gem så, og gå live."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "Dit navn",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "Rolle eller fag",
+        "placeholder": "Applied AI, UX Lead"
+      },
+      "derivedHint": "Det er alt, vi behøver — din twins hilsen, overskrift og hero-tekst udfyldes ud fra dette. Justér hvad som helst nedenfor nu, eller finpuds det senere i admin, Theme Studio, eller ved at lade din twin <interview>interviewe dig</interview>.",
+      "voiceSection": {
+        "title": "Finjustér stemme & detaljer",
+        "description": "Hilsen, overskrift, bio og regler — alt valgfrit."
+      },
+      "shortBio": {
+        "label": "Kort bio",
+        "placeholder": "En sætning eller to om, hvem du er, og hvad du bygger.",
+        "hint": "Et funderende resumé. Din fulde historie ligger i det korpus, du synkroniserer senere."
+      },
+      "headline": {
+        "label": "Header-overskrift",
+        "placeholder": "Applied AI, UX Lead hos Acme"
+      },
+      "subheadline": {
+        "label": "Header-underlinje",
+        "placeholder": "Et kort slogan (valgfri)"
+      },
+      "greeting": {
+        "label": "Chathilsen",
+        "placeholder": "Hej — jeg er en AI-version af {name}. Spørg mig om mit arbejde, mine projekter eller min baggrund.",
+        "hint": "Den første besked, en besøgende ser, når chatten åbnes."
+      },
+      "positioning": {
+        "label": "Stemme & positionering",
+        "placeholder": "Svar i første person, varmt og koncist. Forbliv funderet i den hentede kontekst — opfind aldrig fakta.",
+        "hint": "Fritekstregler, der indsættes i systemprompten — tone, indramning, og hvordan ukendte ting håndteres."
+      },
+      "guardrails": {
+        "label": "Regler",
+        "placeholder": "Angiv kun fakta, der understøttes af den hentede KONTEKST.\nOpdigt aldrig arbejdsgivere, datoer eller målinger.\nHvis du er i tvivl, så sig det, og tilbyd at sætte i forbindelse.",
+        "hint": "Én hård regel pr. linje. Håndhæves strengt i systemprompten."
+      },
+      "linksSection": {
+        "title": "Hvor man finder dig",
+        "description": "Links vist på din side — og nyttig kontekst for din twin. Alt valgfrit."
+      },
+      "email": {
+        "label": "E-mail"
+      },
+      "derived": {
+        "whoNamed": "{first}s AI-twin",
+        "whoUnnamed": "en AI-twin",
+        "greeting": "Hej — jeg er {who}. Spørg mig om mit arbejde, hvordan jeg tænker, eller hvad jeg er ved at bygge.",
+        "shortBio": "{role}. Spørg mig om mit arbejde, hvordan jeg tænker, og hvad jeg er ved at bygge.",
+        "positioningWithRole": "Svar i første person, varmt og koncist, som en omtænksom, erfaren {role}. Forbliv funderet i den hentede kontekst — opfind aldrig fakta, titler, datoer eller tal. Begynd med resultatet, derefter hvordan. Hvis du ikke ved det, så sig det, og tilbyd at sætte i forbindelse.",
+        "positioning": "Svar i første person, varmt og koncist. Forbliv funderet i den hentede kontekst — opfind aldrig fakta, titler, datoer eller tal. Begynd med resultatet, derefter hvordan. Hvis du ikke ved det, så sig det, og tilbyd at sætte i forbindelse."
+      }
+    },
+    "brand": {
+      "themeLabel": "Tema",
+      "themeDescription": "Slå med terningen eller vælg en startpalet — hele siden (farver, hjørner, skygger, skrifttyper) opdateres øjeblikkeligt. Lad den være urørt for at beholde det nuværende tema.",
+      "ctaSection": {
+        "title": "Call-to-action & sidefod",
+        "description": "Din header-knap og “drevet af”-creditten — alt valgfrit."
+      },
+      "ctaLabel": {
+        "label": "Header-knappens etikette",
+        "placeholder": "Kom i kontakt"
+      },
+      "ctaHref": {
+        "label": "Header-knappens link"
+      },
+      "poweredBy": {
+        "label": "Vis “Drevet af Twinfolio”",
+        "description": "En lille credit i sidefoden. Slå den fra for en fuldt white-label-side."
+      }
+    },
+    "models": {
+      "defaultLabel": "Standardmodel",
+      "loadingCatalog": "Indlæser katalog…",
+      "catalogFailed": "Kunne ikke indlæse live-kataloget — indtast et OpenRouter-model-id direkte.",
+      "pickerPlaceholder": "Vælg standardmodellen…",
+      "freeNote": "<strong>Gratis modeller fungerer fint her.</strong> OpenRouters $0-modeller kører over den samme chat-API (ratebegrænset — ca. 20/min og 50/dag, ~1.000/dag når du har tilføjet $10 i kredit). Din twins hukommelse kører på Gemini File Search uanset hvad, så en gratis model har ingen effekt på søgningen."
+    },
+    "usage": {
+      "intro": "Din twin kører på <your>dit</your> AI-budget. Disse lofter forhindrer en enkelt besøgende — eller en travl dag — i at tømme det.",
+      "enforce": {
+        "label": "Håndhæv forbrugsgrænser",
+        "description": "Når slået fra, ignoreres lofterne nedenfor, og chatten er umålt."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "Pr. besøgende / dag",
+          "hint": "Ture én besøgende får pr. dag."
+        },
+        "siteTurns": {
+          "label": "Side-ture / dag",
+          "hint": "Samlede ture på tværs af alle besøgende."
+        },
+        "siteTokens": {
+          "label": "Side-tokens / dag",
+          "hint": "Samlet token-budget pr. dag."
+        }
+      },
+      "cost": {
+        "title": "Anslået omkostning ved disse lofter",
+        "freeModel": "Gratis model",
+        "perDay": "/dag",
+        "perVisitorCaption": "Pr. besøgende, ved deres loft",
+        "siteWideCaption": "Loft for hele siden",
+        "footnote": "Groft estimat ved brug af <model></model> ved ~{tokens} tokens/tur — den faktiske omkostning varierer med beskedlængden."
+      },
+      "limitMessage": {
+        "label": "Grænse-nået-besked",
+        "placeholder": "Denne demo kører på ejerens eget AI-budget, som er brugt op for i dag. Kig venligst forbi igen i morgen.",
+        "hint": "Vises til en besøgende, når et loft er nået."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "Forbind dine nøgler",
+        "description": "Nødvendigt til interviewet, chatten og hukommelsen — gemmes i dit miljø, vises aldrig igen.",
+        "intro": "Din twin <talks>taler</talks> gennem OpenRouter og <remembers>husker</remembers> gennem Gemini File Search — et administreret lager uden database.",
+        "openrouterLabel": "OpenRouter API-nøgle",
+        "geminiLabel": "Gemini API-nøgle"
+      },
+      "interview": {
+        "title": "Lad din twin interviewe dig",
+        "recommended": "Anbefalet",
+        "descriptionVoice": "En stemmechat i realtid (eller skriv i stedet) — den spørger om dit arbejde og forvandler dine svar til rige korpusposter, lige her på få minutter.",
+        "descriptionText": "Den spørger om dit arbejde og forvandler dine svar til rige korpusposter — den mest kontekst, du kan give den, på få minutter.",
+        "startButton": "Start interview",
+        "needKey": "Tilføj en OpenRouter-nøgle (tekst) eller en Gemini-nøgle (stemme) ovenfor for at aktivere det.",
+        "textReady": "Tekstinterview klar. Tilføj en Gemini-nøgle ovenfor for stemme i realtid."
+      },
+      "manual": {
+        "title": "Eller tilføj det selv",
+        "description": "Et par linjer, eller et CV / en LinkedIn-eksport.",
+        "storyLabel": "Din historie",
+        "storyPlaceholder": "En linje eller to — hvem du er, hvad du laver, et par projekter du er stolt af.",
+        "storeReady": "Indekseret — butik klar",
+        "indexing": "Indekserer…",
+        "indexButton": "Indeksér det, jeg har tilføjet",
+        "indexHint": "Indekserer din indsatte historie + eventuelle uploadede filer.",
+        "indexNeedKey": "Tilføj en Gemini-nøgle ovenfor for at indeksere."
+      },
+      "toast": {
+        "indexFailed": "Kunne ikke indeksere din historie.",
+        "indexed": "Indekseret — din twin kan trække på det nu",
+        "indexedCount": "{count, plural, one {# element} other {# elementer}} i butikken.",
+        "indexNetworkError": "Netværksfejl — kunne ikke indeksere."
+      },
+      "upload": {
+        "addFailed": "Kunne ikke tilføje de filer.",
+        "added": "Tilføjede {count, plural, one {# fil} other {# filer}} til dit korpus.",
+        "networkError": "Netværksfejl — kunne ikke uploade.",
+        "uploading": "Uploader…",
+        "dropzone": "Slip et CV eller et dokument — eller klik for at gennemse",
+        "inCorpus": "{count} i korpus"
+      }
+    },
+    "review": {
+      "customTheme": "Tilpasset tema",
+      "unchangedTheme": "Uændret (nuværende tema)",
+      "sections": {
+        "identity": "Identitet",
+        "look": "Udseende",
+        "models": "Modeller",
+        "memoryAndKeys": "Hukommelse & nøgler"
+      },
+      "rows": {
+        "name": "Navn",
+        "role": "Rolle",
+        "theme": "Tema",
+        "poweredBy": "Drevet af-credit",
+        "default": "Standard",
+        "openrouterKey": "OpenRouter-nøgle",
+        "geminiKey": "Gemini-nøgle",
+        "fileSearchStore": "File Search-butik",
+        "contentSource": "Indholdskilde",
+        "indexableFiles": "Indekserbare filer"
+      },
+      "values": {
+        "shown": "Vist",
+        "hidden": "Skjult",
+        "notProvisioned": "Ikke klargjort",
+        "localFiles": "Lokale filer",
+        "fileCount": "{count, plural, one {# fil} other {# filer}}"
+      },
+      "status": {
+        "ready": "Klar",
+        "missing": "Mangler"
+      },
+      "reassurance": {
+        "withTheme": "Lagring skriver din konfiguration og anvender det valgte tema, og tager dig så til din live-side. Intet udgives, før du gemmer, og du kan køre denne opsætning igen eller justere hvad som helst senere fra admin-området.",
+        "noTheme": "Lagring skriver din konfiguration og tager dig til din live-side. Intet udgives, før du gemmer, og du kan køre denne opsætning igen eller justere hvad som helst senere fra admin-området."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Vælg venligst en billedfil.",
+      "errorTooLarge": "Det billede er for stort (maks. 8MB).",
+      "errorReadFailed": "Kunne ikke læse det billede — prøv et andet.",
+      "uploadAriaLabel": "Upload en avatar",
+      "label": "Avatar",
+      "hint": "Træk & slip eller klik for at uploade. Vi bruger dine initialer indtil da.",
+      "remove": "Fjern"
+    },
+    "stepSwitcher": {
+      "stepCount": "Trin {current} af {total}",
+      "title": "Spring til et trin",
+      "description": "Naviger mellem opsætningstrinnene."
+    },
+    "themePicker": {
+      "surpriseToast": "Overraskelse — {label}",
+      "surpriseMe": "Overrask mig",
+      "fullControl": "Vil du have fuld kontrol over farver, skrifttyper, hjørneafrunding og skygger? <studioLink>Åbn Theme Studio</studioLink> efter opsætningen."
+    },
+    "keyField": {
+      "connected": "Forbundet",
+      "disconnect": "Frakobl",
+      "removing": "Fjerner…",
+      "replace": "Erstat",
+      "replacePlaceholder": "Indsæt erstatningsnøglen",
+      "showKey": "Vis nøgle",
+      "hideKey": "Skjul nøgle",
+      "cancel": "Annullér",
+      "test": "Test",
+      "testing": "Tester",
+      "save": "Gem",
+      "saving": "Gemmer",
+      "valid": "Gyldig",
+      "keySaved": "En nøgle er gemt.",
+      "saved": "{label} gemt.",
+      "removed": "{label} fjernet.",
+      "validationFailed": "Validering mislykkedes.",
+      "validatorUnreachable": "Kunne ikke nå validatoren. Prøv igen.",
+      "saveFailed": "Lagring mislykkedes.",
+      "removeFailed": "Kunne ikke fjerne nøglen.",
+      "serverUnreachable": "Kunne ikke nå serveren. Prøv igen."
+    }
+  },
+  "interview": {
+    "title": "Interview",
+    "endAndReview": "Afslut & gennemgå",
+    "backToSetup": "Tilbage til opsætning",
+    "closeInterview": "Luk interview",
+    "back": "Tilbage",
+    "projectLabel": "Projekt · {name}",
+    "voiceOffReason": "Stemme er slået fra i indstillingerne.",
+    "voiceNoGeminiReason": "Tilføj en Gemini-nøgle for at aktivere stemme.",
+    "chooser": {
+      "title": "Fortæl din twin din historie",
+      "titleProject": "Fortæl din twin om {name}",
+      "description": "Din twin svarer som dig, så det hjælper at kende din historie. Gå gennem nogle få spørgsmål, og dine svar bliver til noter, den kan genkalde, når besøgende chatter. Tal det igennem højt, eller skriv i dit eget tempo.",
+      "descriptionProject": "Et par hurtige spørgsmål om {name} — problemet, hvordan du byggede det, hvordan det gik. Dine svar bliver til noter, din twin kan trække på, når besøgende spørger om det. Tal det igennem, eller skriv — hvad der er nemmest.",
+      "voiceTitle": "Stemme",
+      "voiceBadge": "Mest naturlig",
+      "voiceDescription": "En talt samtale i realtid med Gemini Live. Bare tal — den spørger og lytter.",
+      "textTitle": "Tekst",
+      "textDescription": "Skriv dine svar i dit eget tempo. Fungerer overalt — ingen mikrofon nødvendig.",
+      "textNoOpenRouterReason": "Forbind OpenRouter for et rigtigt interview"
+    },
+    "voice": {
+      "splashTitle": "Tal det igennem med {name}",
+      "splashDescription": "Svar højt, og dine ord bliver til din twins hukommelse — bare din mikrofon, og kun transskriptionen gemmes.",
+      "start": "Start stemmeinterview",
+      "preferToType": "Foretrækker du at skrive i stedet?",
+      "errorTitle": "Stemmesessionen stoppede",
+      "errorFallback": "Noget afbrød opkaldet.",
+      "tryAgain": "Prøv igen",
+      "reviewCaptured": "Gennemgå det, vi fangede",
+      "statusConnecting": "Forbinder…",
+      "statusPaused": "Sat på pause — genoptag, når du er klar",
+      "statusMuted": "Lyd slået fra — tryk på mikrofonen for at genoptage",
+      "statusListening": "Lytter — bare tal til {name}",
+      "statusEnded": "Opkald afsluttet",
+      "costSoFar": "~{amount} indtil videre",
+      "transcriptLabel": "Interviewtransskription",
+      "mute": "Slå mikrofon fra",
+      "unmute": "Slå mikrofon til",
+      "pause": "Sæt interview på pause",
+      "resume": "Genoptag interview"
+    },
+    "text": {
+      "placeholder": "Skriv dit svar…"
+    },
+    "review": {
+      "heading": "Interview færdigt",
+      "captured": "Fangede {count} linjer på tværs af samtalen.",
+      "nothingCaptured": "Ingen svar blev fanget denne gang."
+    },
+    "cost": {
+      "heading": "Hvad dette kostede",
+      "conversationTitle": "Samtalen (Gemini Live)",
+      "noUsage": "Der blev ikke rapporteret noget forbrug for denne session.",
+      "tokens": "{count, number} tokens",
+      "textNote": "Tekstinterviewet kører på din OpenRouter-chatmodel og faktureres af OpenRouter til den models pris pr. token (typisk en brøkdel af en cent for en kort samtale).",
+      "savingTitle": "Gemmer til hukommelse",
+      "noteActual": "Faktisk omkostning, fra dine gemte noter.",
+      "noteNotIndexed": "Gemt, ikke tilføjet til hukommelsen endnu — ingen betaling.",
+      "noteEstimated": "Anslået ud fra samtalen — normalt lidt mindre, når det er gemt.",
+      "addNotesLabel": "Tilføj dine noter til hukommelsen",
+      "tokensOneTime": "{count, number} tokens · engangs",
+      "storageLabel": "Lagring + hvert fremtidigt spørgsmål",
+      "disclaimer": "Kun estimater · priser sidst verificeret {date} · lydtokens faktureres højere end tekst.",
+      "free": "gratis"
+    },
+    "result": {
+      "indexedTitle": "Tilføjet til din twins hukommelse",
+      "savedTitle": "Gemt",
+      "indexedNote": "Din twin vil trække på dette i fremtidige samtaler.",
+      "downloadDistilled": "Download de destillerede noter"
+    },
+    "download": {
+      "transcriptHeading": "Interviewtransskription",
+      "youLabel": "Dig"
+    },
+    "save": {
+      "addThisTo": "Tilføj dette til",
+      "projectPrefix": "Projekt ·",
+      "lockedToProject": "Dette interview handlede om {name}, så det gemmes til det projekt.",
+      "optionProfile": "Min profil — generelt om mig",
+      "optionProject": "Projekt · {name}",
+      "optionNew": "+ Nyt projekt…",
+      "newNamePlaceholder": "Projektnavn (f.eks. Twinfolio)",
+      "suggestedHint": "Foreslået til dig — ændr det, hvis dette handlede om noget andet.",
+      "findingHint": "Finder det bedste sted til dette…"
+    },
+    "profile": {
+      "heading": "Opdatér din profil?",
+      "description": "Dette interview foreslår disse identitetsændringer. Lad være slået til for at anvende dem, når du gemmer.",
+      "applyAria": "Anvend {label}-opdatering"
+    },
+    "actions": {
+      "startAnother": "Start et til",
+      "downloadTranscript": "Download transskription",
+      "done": "Færdig",
+      "saving": "Gemmer…",
+      "saveToMemory": "Gem til hukommelse",
+      "discard": "Kassér",
+      "close": "Luk"
+    },
+    "toast": {
+      "saveError": "Kunne ikke gemme til din twins hukommelse.",
+      "saved": "Gemt til din twins hukommelse.",
+      "savedNoGemini": "Gemt — tilføj en Gemini-nøgle, så din twin kan bruge det.",
+      "networkError": "Netværksfejl — kunne ikke gemme."
+    },
+    "noGeminiNote": "Lagring forvandler denne samtale til noter for din twin. Tilføj en Gemini-nøgle, så den også kan genkalde dem i chatten.",
+    "languageSelect": {
+      "label": "Interviewsprog",
+      "placeholder": "Engelsk"
+    },
+    "disabled": {
+      "heading": "Interviewet er slået fra",
+      "description": "Aktivér det i din konfiguration (<code>interview.enabled</code>) for at lade din twin interviewe dig.",
+      "backToSite": "Tilbage til siden"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "Forbrug",
+      "intro": "Denne chat kører på ejerens eget AI-budget. For at holde den gratis og hurtig for alle er der blide daglige grænser — her er, hvordan de fungerer, og hvad du har brugt på denne enhed."
+    },
+    "midnight": "midnat",
+    "usedOfCap": "{used} af {cap}",
+    "tabs": {
+      "personal": "Personlig",
+      "siteWide": "Hele siden"
+    },
+    "badge": {
+      "reached": "Loft nået",
+      "approaching": "Loft nærmer sig"
+    },
+    "personal": {
+      "activityTitle": "Din aktivitet",
+      "activityScopeVisitor": "· denne besøgende",
+      "activityScopeDevice": "· denne enhed",
+      "activityInfoLive": "Din rigtige serverside-optælling i dag, som håndhævet af chat-ruten. Falder tilbage til denne browsers lokale optælling, hvis live-tallet ikke er tilgængeligt.",
+      "activityInfoLocal": "Optalt fra samtaler gemt i denne browser. Andre enheder og inkognitovinduer har deres egen optælling.",
+      "messagesTodayLabel": "Beskeder i dag",
+      "resetsAtLocal": "Nulstilles kl. {time}, din lokale tid.",
+      "resetsAtMidnightLocal": "Nulstilles ved midnat, din lokale tid.",
+      "limitsOff": "Grænser er i øjeblikket slået fra for denne side.",
+      "notMetered": "<strong>Du bliver ikke målt.</strong> Forespørgsler fra ejeren og betroede IP'er tæller ikke mod budgettet — og i lokal udvikling behandles alle som ejeren, så dette forbliver på nul. Udrul med en <code>ADMIN_TOKEN</code> sat, så vil rigtige besøgende tælle her.",
+      "conversations": "Samtaler",
+      "totalMessages": "Beskeder i alt",
+      "localStorageNote": "Samtaler gemmes kun i denne browser (localStorage) — intet sendes til en server for at spore dig, og hvis du rydder dine sidedata, nulstilles disse tal."
+    },
+    "callout": {
+      "reachedTitle": "Loft for hele siden nået",
+      "consumedTitle": "{pct}% af dagens budget for hele siden forbrugt",
+      "body": "Anti-misbrugslofter delt på tværs af alle besøgende. Når et dagligt loft udløses, går chatten offline for <everyone>alle</everyone>, indtil det rullende 24-timersvindue glider forbi det{resetSuffix} — din personlige kvote tilsidesætter ikke loftet for hele siden.",
+      "resetSuffix": " (nulstilles kl. {time})"
+    },
+    "site": {
+      "title": "Hele siden i dag",
+      "titleInfo": "Delt på tværs af alle besøgende på et rullende 24-timersvindue, vs. ejerens daglige budget. Håndhæves serverside i chat-ruten.",
+      "messagesLabel": "Beskeder",
+      "messagesTooltip": "Samlede chatbeskeder på hele siden i dag, vs. loftet.",
+      "messagesPerDayLabel": "Beskeder / dag",
+      "messagesPerDayTooltip": "Samlede chatbeskeder på hele siden, vs. loftet.",
+      "tokensLabel": "Tokens",
+      "tokensTooltip": "Det reelle omkostningsloft — tokens brugt på tværs af alle besøgende i dag, vs. ejerens daglige budget.",
+      "tokensPerDayLabel": "Tokens / dag",
+      "tokensPerDayTooltip": "Det reelle omkostningsloft — ejerens daglige token-budget på tværs af alle besøgende.",
+      "resetsAt": "Nulstilles kl. {time}.",
+      "notMeteredNote": "Lige nu måles dine egne forespørgsler ikke (ejer / lokal dev), så disse kan vise nul, indtil rigtige besøgende ankommer. ",
+      "perInstanceNote": "I produktion spores disse tal pr. serverinstans, så det reelle total på tværs af alle instanser kan være højere — ejeren ser det nøjagtige forbrug på sit dashboard. ",
+      "noHistoryNote": "En rullende 30-dages historik ville kræve et vedvarende lager, som ikke er aktiveret på denne udrulning — så vi viser live-totaler i stedet for et diagram.",
+      "limitingDisabled": "Forbrugsbegrænsning er i øjeblikket deaktiveret for denne side.",
+      "budgetNote": "Denne chat kører på ejerens eget AI-budget. Lofterne ovenfor holder den gratis og hurtig for alle — når et loft udløses, sættes chatten på pause for alle, indtil vinduet nulstilles, og besøgende ser: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {used} af {cap}",
+      "ofCap": "af {cap}",
+      "messagesLeft": "<value>{count}</value> {count, plural, one {besked} other {beskeder}} tilbage i dag",
+      "noCap": "Intet dagligt loft sat"
+    }
+  },
+  "models": {
+    "free": "Gratis",
+    "searchPlaceholder": "Søg modeller…",
+    "searchLabel": "Søg modeller",
+    "noMatches": "Ingen modeller matcher “{query}”.",
+    "supportsTools": "Understøtter værktøjer",
+    "drawerTitle": "Vælg en model",
+    "drawerDescription": "Søg og vælg en AI-model.",
+    "triggerPlaceholder": "Vælg en model…"
+  }
+}

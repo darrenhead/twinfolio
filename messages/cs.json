@@ -1,0 +1,1599 @@
+{
+  "common": {
+    "save": "Uložit",
+    "cancel": "Zrušit",
+    "delete": "Smazat",
+    "edit": "Upravit",
+    "open": "Otevřít",
+    "close": "Zavřít",
+    "rename": "Přejmenovat",
+    "add": "Přidat",
+    "back": "Zpět",
+    "loading": "Načítání…",
+    "saving": "Ukládání…",
+    "saved": "Uloženo",
+    "retry": "Zkusit znovu",
+    "confirm": "Potvrdit",
+    "done": "Hotovo"
+  },
+  "languagePicker": {
+    "trigger": "Jazyk",
+    "title": "Vyberte jazyk",
+    "description": "Nastavte jazyk rozhraní. Obsah vašeho portfolia zůstává tak, jak je napsaný.",
+    "current": "Aktuální jazyk",
+    "searchPlaceholder": "Hledat jazyky…",
+    "noResults": "Vašemu hledání neodpovídá žádný jazyk."
+  },
+  "chat": {
+    "composer": {
+      "add": "Přidat",
+      "voiceInput": "Hlasový vstup",
+      "stopListening": "Zastavit naslouchání",
+      "stopGenerating": "Zastavit generování",
+      "sendMessage": "Odeslat zprávu",
+      "ask": "Zeptat se",
+      "message": "Zpráva",
+      "placeholder": "Zeptejte se mě na cokoli…"
+    },
+    "disclaimer": "Odpovědi generuje AI a mohou být nepřesné — důležité věci si vždy ověřte. Chatováním souhlasíte s <terms>Podmínkami</terms> a <privacy>Soukromím</privacy>.",
+    "project": "Projekt",
+    "genericError": "Něco se pokazilo. Zkuste to prosím znovu.",
+    "limit": {
+      "withReset": "{error} Obnoví se za {reset}."
+    },
+    "resetTime": {
+      "lessThanAnHour": "méně než hodinu",
+      "oneHour": "1 hodinu",
+      "hours": "{hours} hodin",
+      "oneDay": "1 den",
+      "days": "{days} dní"
+    },
+    "copy": {
+      "copy": "Kopírovat",
+      "copied": "Zkopírováno"
+    },
+    "citations": {
+      "viewSources": "Zobrazit {count, plural, =0 {0 zdrojů} one {# zdroj} few {# zdroje} many {# zdroje} other {# zdrojů}}",
+      "sourceCount": "{count, plural, =0 {0 zdrojů} one {# zdroj} few {# zdroje} many {# zdroje} other {# zdrojů}}",
+      "sourceLabel": "Zdroj {n}: {name}",
+      "untitledShort": "bez názvu",
+      "untitledSource": "Zdroj bez názvu",
+      "panelDescription": "Pasáže, o které se tato odpověď opírá, spolu s tím, jak přesně každá odpovídala.",
+      "match": "{percent}% shoda"
+    },
+    "scrollToLatest": "Přejít na poslední zprávu",
+    "thinking": {
+      "readingNotes": "Čtu si poznámky…",
+      "searchingCorpus": "Prohledávám korpus…",
+      "pullingContext": "Vytahuji relevantní kontext…",
+      "composingAnswer": "Skládám odpověď…",
+      "thinking": "Přemýšlím…"
+    },
+    "hero": {
+      "greeting": "Ahoj, jsem {name}."
+    },
+    "prompts": {
+      "problem": "Jaký problém to vyřešilo?",
+      "approach": "Jak jsi to postavil?",
+      "outcome": "Jaký byl výsledek?",
+      "techStack": "Jaký je technologický stack?",
+      "learning": "Co tě to naučilo?"
+    },
+    "allProjects": "Všechny projekty",
+    "newChatIn": "Nový chat v {name}…"
+  },
+  "nav": {
+    "projects": "Projekty",
+    "newChat": "Nový chat",
+    "searchChats": "Hledat chaty",
+    "searchConversations": "Hledat konverzace",
+    "searchPlaceholder": "Hledejte ve svých konverzacích…",
+    "searchEmptyNoChats": "Zatím žádné konverzace. Začněte chat a objeví se zde.",
+    "searchEmptyNoMatches": "Žádné shody.",
+    "poweredBy": "Poháněno <strong>{name}</strong>",
+    "poweredByAria": "Poháněno {name} — otevřít projekt",
+    "legal": "Právní informace",
+    "privacy": "Soukromí",
+    "terms": "Podmínky",
+    "noConversations": "Zatím žádné konverzace.",
+    "recent": "Nedávné",
+    "conversationDeleted": "Konverzace smazána",
+    "conversationTitle": "Název konverzace",
+    "chatActions": "Akce chatu",
+    "rename": "Přejmenovat",
+    "delete": "Smazat",
+    "toggleTheme": "Přepnout motiv",
+    "brandMark": {
+      "openSidebar": "Otevřít postranní panel",
+      "home": "Domů",
+      "portfolio": "Portfolio"
+    },
+    "themeToggle": {
+      "toggleTheme": "Přepnout motiv",
+      "darkMode": "Tmavý režim",
+      "lightMode": "Světlý režim"
+    },
+    "openSidebar": "Otevřít postranní panel",
+    "closeSidebar": "Zavřít postranní panel",
+    "getInTouch": "Ozvěte se"
+  },
+  "adminNav": {
+    "dashboard": "Nástěnka",
+    "identity": "Identita",
+    "knowledge": "Znalosti",
+    "appearance": "Vzhled",
+    "settings": "Nastavení",
+    "deploy": "Nasadit",
+    "onboarding": "Onboarding",
+    "branding": "Branding",
+    "theme": "Motiv",
+    "models": "Modely",
+    "usage": "Využití",
+    "newNote": "Nová poznámka",
+    "breadcrumb": "Drobečková navigace",
+    "new": "Nové",
+    "createProjectError": "Projekt se nepodařilo vytvořit — zkuste kartu Znalosti.",
+    "startInterview": "Zahájit rozhovor",
+    "uploadFiles": "Nahrát soubory",
+    "importFromUrl": "Importovat z URL",
+    "writeNote": "Napsat poznámku",
+    "addProject": "Přidat projekt",
+    "importWebPageHint": "Importujte webovou stránku jako poznámku.",
+    "urlPlaceholder": "https://example.com/clanek",
+    "back": "Zpět",
+    "fetchAndSave": "Načíst a uložit",
+    "drawerDescription": "Rychlé akce pro rozšíření vašeho dvojníka",
+    "savingTo": "Ukládání do",
+    "backToSite": "Zpět na web",
+    "adminDashboardAria": "Nástěnka administrátora",
+    "studioBrand": "Studio",
+    "adminBrand": "Administrace",
+    "openSidebar": "Otevřít postranní panel"
+  },
+  "adminChrome": {
+    "ownerMenu": "Menu vlastníka",
+    "owner": "Vlastník",
+    "savingTo": "Ukládání do {storeLabel}",
+    "viewSite": "Zobrazit web",
+    "lightMode": "Světlý režim",
+    "darkMode": "Tmavý režim",
+    "lockStudio": "Zamknout Studio",
+    "incorrectPassword": "Nesprávné heslo.",
+    "serverUnreachable": "Server je nedostupný. Zkuste to znovu.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "Pro pokračování zadejte své heslo administrátora.",
+    "noPasswordSet": "Tento deploy nemá nastavené heslo administrátora.",
+    "passwordPlaceholder": "Heslo administrátora",
+    "hidePassword": "Skrýt heslo",
+    "showPassword": "Zobrazit heslo",
+    "checking": "Ověřování…",
+    "unlockStudio": "Odemknout Studio",
+    "setupSetPrefix": "Nastavte",
+    "setupMiddle": "na dlouhou náhodnou hodnotu v prostředí svého hostingu, pak web znovu načtěte a přihlaste se s ní. Tento jediný tajný klíč",
+    "setupIs": "je",
+    "setupSuffix": "heslem — žádná databáze není potřeba.",
+    "backToSite": "← Zpět na web",
+    "usage": "Využití",
+    "welcomeGate": {
+      "title": "Onboarding je zamčený",
+      "backToSite": "← Zpět na web"
+    },
+    "setupTokenPlaceholder": "dlouhý náhodný řetězec"
+  },
+  "home": {
+    "defaultHeroSubtitle": "Zeptejte se mě na mou práci, můj vkus nebo na to, co stavím."
+  },
+  "projects": {
+    "heading": "Projekty",
+    "intro": "Věci, které jsem postavil a vypustil do světa. Otevřete kterýkoli a popovídejte si o něm — zeptejte se na problém, přístup nebo technologie.",
+    "sectionLabel": "Projekty",
+    "listLabel": "Seznam projektů",
+    "tagsLabel": "Štítky",
+    "chat": "Chat",
+    "chatAbout": "Chat o projektu {name}",
+    "emptyState": {
+      "before": "Zatím žádné projekty. Přidejte je v",
+      "after": "nebo přes /admin."
+    },
+    "navLabel": "Projekt",
+    "tabs": {
+      "chats": "Chaty",
+      "sources": "Zdroje"
+    },
+    "noSources": "Zatím žádné zdroje.",
+    "noChats": "Zatím žádné chaty — zeptejte se na něco výše a začněte.",
+    "close": "Zavřít",
+    "open": "Otevřít",
+    "liveSiteTitle": "{name} — živý web",
+    "embedBlocked": "Některé weby blokují vkládání — pokud je náhled prázdný, <link>otevřete jej přímo</link>.",
+    "techStackLabel": "Technologický stack",
+    "fileNotPreviewable": "<file></file> tvoří základ chatu tohoto projektu, ale nelze ho zde zobrazit v náhledu.",
+    "caseStudy": {
+      "problem": "Problém",
+      "approach": "Přístup",
+      "outcome": "Výsledek",
+      "learning": "Co jsem se naučil"
+    },
+    "time": {
+      "justNow": "právě teď",
+      "minutesAgo": "před {count} min",
+      "hoursAgo": "před {count} h",
+      "daysAgo": "před {count} dny"
+    },
+    "statusLive": "Živé",
+    "statusWip": "Probíhá",
+    "statusArchived": "Archivováno",
+    "heroVisitSite": "Navštívit web",
+    "heroCode": "Kód",
+    "heroBuiltWith": "Postaveno s"
+  },
+  "contact": {
+    "heading": "Ozvěte se",
+    "description": "Nejrychlejší způsob, jak se spojit s {name}, je níže. Nebo se prostě zeptejte v chatu — zná tu práci a nasměruje vás správným směrem.",
+    "nameFallback": "mnou",
+    "channels": {
+      "email": "E-mail",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "body": "Zatím nejsou nakonfigurované žádné kontaktní kanály. Přidejte je v <code>site.social</code> v souboru twinfolio.json nebo přes /admin."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "Naposledy aktualizováno: {updated}",
+    "privacy": {
+      "title": "Soukromí",
+      "intro": "Tyto Zásady ochrany soukromí vysvětlují, jak tento web („web“, „my“) nakládá s informacemi, když používáte chat a procházíte jej. Toto je osobní AI portfolio osoby {owner}.",
+      "shortVersion": {
+        "heading": "Krátká verze",
+        "body": "Tento web je záměrně minimalistický: nemá <strong>žádnou databázi</strong>, žádný systém účtů a nesleduje vás napříč webem. Vaše konverzace zůstávají ve vašem vlastním prohlížeči. Jediné, co opouští vaše zařízení, je text, který odešlete do chatu a který zpracovávají externí poskytovatelé AI, aby vygenerovali odpověď."
+      },
+      "onDevice": {
+        "heading": "Co zůstává ve vašem zařízení",
+        "conversations": "<strong>Konverzace.</strong> Vaše historie chatu se ukládá pouze do <strong>localStorage</strong> vašeho prohlížeče. Nikdy se neodesílá na naše servery ani se na nich neukládá. Smazáním dat tohoto webu se vymaže.",
+        "preferences": "<strong>Předvolby.</strong> Světlý/tmavý motiv a stav postranního panelu se ukládají lokálně jako funkční nastavení."
+      },
+      "onServer": {
+        "heading": "Co zpracováváme na serveru",
+        "fairUse": "<strong>Limity férového použití.</strong> Aby chat zůstal dostupný všem v rámci rozpočtu vlastníka, počítáme požadavky vůči denním limitům. K tomu používáme náhodný identifikátor návštěvníka (cookie <code>tw_v</code>) a krátkodobé počítadlo v paměti. Identifikátor není spojen s vaším jménem a nepoužívá se k reklamě ani sledování napříč weby.",
+        "aiProviders": "<strong>Vaše zprávy → poskytovatelé AI.</strong> Když odešlete zprávu, její text se předá externím službám AI, aby vygenerovaly odpověď: <openrouter>OpenRouter</openrouter> (směrování modelů) a pro vyhledávání v materiálech vlastníka <gemini>Google Gemini</gemini>. Tito poskytovatelé zpracovávají váš vstup podle vlastních podmínek. Nesdílejte prosím v chatu citlivé osobní údaje."
+      },
+      "dontDo": {
+        "heading": "Co neděláme",
+        "noAccounts": "Žádné účty, hesla ani profily pro návštěvníky.",
+        "noAdvertising": "Žádná reklama, reklamní sítě ani sledování napříč weby.",
+        "noSelling": "Žádný prodej osobních údajů."
+      },
+      "hosting": {
+        "heading": "Hosting a logy",
+        "body": "Web je obvykle hostován na serverless platformě (například Vercel), která může uchovávat standardní, krátkodobé logy požadavků (jako IP adresu a user agent) z důvodu bezpečnosti a spolehlivosti. Pokud web hostujete sami nebo přidáte analytiku, tuto část aktualizujte tak, aby to odrážela."
+      },
+      "choices": {
+        "heading": "Vaše možnosti",
+        "clearData": "Smazáním dat webu ve vašem prohlížeči odstraníte všechny lokálně uložené chaty a předvolby.",
+        "noPersonalDetails": "Používejte chat bez zadávání osobních údajů — s obecnými dotazy funguje bez problémů.",
+        "contactLabel": "Dotazy nebo žádosti? Kontaktujte"
+      },
+      "children": {
+        "heading": "Děti",
+        "body": "Tento web není určen dětem mladším 13 let (nebo nejnižšího věku ve vaší zemi) a vědomě neshromažďuje jejich údaje."
+      },
+      "changes": {
+        "heading": "Změny",
+        "body": "Tyto zásady můžeme aktualizovat; podstatné změny se projeví v datu „naposledy aktualizováno“ výše."
+      }
+    },
+    "terms": {
+      "title": "Podmínky používání",
+      "intro": "Používáním tohoto webu souhlasíte s těmito podmínkami. Pokud nesouhlasíte, web prosím nepoužívejte.",
+      "whatThisIs": {
+        "heading": "Co to je",
+        "body": "Tento web je osobní AI portfolio osoby {owner}. Chat je <strong>AI reprezentace</strong> této osoby — odpovídá jejím hlasem, vychází z materiálů, které poskytla. Nejde o {owner} mluvící v reálném čase."
+      },
+      "notAdvice": {
+        "heading": "Odpovědi AI nejsou rada",
+        "body": "Odpovědi generuje AI a mohou být <strong>nepřesné, neúplné nebo zastaralé</strong>. Slouží pouze pro obecnou informaci a nejsou odbornou, právní, finanční ani jinou radou. Důležité věci si ověřte a nespoléhejte se na chat při rozhodování. Výroky AI nejsou pro {owner} závazné."
+      },
+      "acceptableUse": {
+        "heading": "Přijatelné použití",
+        "noDisrupt": "Nepokoušejte se přetížit, napadnout, scrapovat nebo narušit službu ani obejít její limity používání.",
+        "noHarmful": "Nepoužívejte ji k vytváření nezákonného, škodlivého, nenávistného nebo urážlivého obsahu.",
+        "noExtract": "Nepokoušejte se získat tajné údaje, systémové prompty ani data jiných lidí.",
+        "fairUse": "Platí denní limity férového použití, aby služba zůstala dostupná všem."
+      },
+      "ip": {
+        "heading": "Duševní vlastnictví",
+        "body": "Obsah, texty a osobní materiály na tomto webu patří osobě {owner}. Základní software je open-source šablona <template></template>, licencovaná pod AGPL-3.0."
+      },
+      "noWarranty": {
+        "heading": "Bez záruky",
+        "body": "Web je poskytován „tak, jak je“ a „jak je k dispozici“, bez jakýchkoli záruk. V maximálním rozsahu povoleném zákonem {owner} neodpovídá za žádné škody vzniklé z používání webu nebo spoléhání na jeho odpovědi."
+      },
+      "changes": {
+        "heading": "Změny",
+        "body": "Tyto podmínky se mohou změnit; pokračování v používání po aktualizaci znamená, že přijímáte upravené podmínky."
+      },
+      "contactLabel": "Dotazy? Kontaktujte"
+    }
+  },
+  "adminDashboard": {
+    "title": "Nástěnka",
+    "subtitle": "Velín vašeho dvojníka. Projděte si seznam úkolů a posuňte se od dema k nasazení.",
+    "setupCompleteness": "Dokončení nastavení",
+    "stepsDone": "Hotovo {completed} z {total} kroků",
+    "done": "Hotovo",
+    "checks": {
+      "persona": {
+        "label": "Persona napsaná",
+        "hint": "Nahraďte demo jméno/roli/bio svými údaji."
+      },
+      "brain": {
+        "label": "Mozek chatu připojen (OPENROUTER_API_KEY)",
+        "hint": "Přidejte klíč OpenRouter, aby chat opustil demo režim."
+      },
+      "rag": {
+        "label": "RAG nakonfigurován (klíč Gemini + název úložiště)",
+        "hintProvision": "Spusťte npm run provision-store, poté nastavte GEMINI_FILE_SEARCH_STORE_NAME.",
+        "hintNoKey": "Přidejte klíč Gemini, poté vytvořte úložiště File Search."
+      },
+      "project": {
+        "label": "Alespoň jeden projekt",
+        "hint": "Předveďte svou práci v mřížce portfolia."
+      },
+      "theme": {
+        "label": "Motiv přizpůsoben",
+        "hint": "Udělejte si ho vlastní v Theme Studiu."
+      },
+      "content": {
+        "label": "Znalosti mají obsah",
+        "hint": "Vložte markdown/pdf/txt do {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "Rozšiřte paměť svého dvojníka",
+      "description": "Čím více váš dvojník ví o vás a vaší práci, tím lépe za vás mluví. Přidávejte kontext kdykoli — proberte to v rozhovoru, nebo vložte poznámky a soubory.",
+      "startInterview": "Zahájit rozhovor",
+      "addContext": "Přidat kontext"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "Průvodce prvním spuštěním",
+        "body": "Provázaný, obnovitelný průchod každým krokem výše."
+      },
+      "identity": {
+        "title": "Upravit svou identitu",
+        "body": "Jméno, role, bio, pozicování a mantinely."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "Barvy, zaoblení, fonty a stíny — živý náhled."
+      },
+      "deploy": {
+        "title": "Nasadit",
+        "body": "Předletový seznam a kroky nasazení na Vercel."
+      }
+    },
+    "adminLocked": "Administrace zamčena.",
+    "loadFailed": "Načtení selhalo",
+    "loadFailedStatus": "Načtení selhalo ({status})",
+    "saveFailed": "Uložení selhalo",
+    "saveFailedStatus": "Uložení selhalo ({status})",
+    "loadingConfig": "Načítání konfigurace…",
+    "saveBar": {
+      "saving": "Ukládání…",
+      "saved": "Uloženo ✓",
+      "retry": "Zkusit znovu",
+      "save": "Uložit",
+      "savedNote": "Uloženo — váš web to teď odráží.",
+      "persistNote": "Úpravy se ukládají do vašeho úložiště konfigurace."
+    }
+  },
+  "adminIdentity": {
+    "title": "Identita",
+    "description": "Kdo váš dvojník je a jak mluví — to utváří systémový prompt. (Vaše projekty najdete v sekci Znalosti.)",
+    "persona": {
+      "title": "Persona",
+      "description": "Jméno, role, fotka a hlas.",
+      "nameLabel": "Jméno",
+      "namePlaceholder": "Vaše jméno",
+      "roleLabel": "Role",
+      "rolePlaceholder": "Produktový inženýr",
+      "shortBioLabel": "Krátké bio",
+      "shortBioHint": "Jedna nebo dvě věty. Zobrazuje se na úvodu.",
+      "positioningLabel": "Pozicování",
+      "positioningHint": "Pravidla hlasu vložená do systémového promptu.",
+      "greetingLabel": "Pozdrav",
+      "greetingHint": "První zpráva zobrazená v chatu."
+    },
+    "guardrails": {
+      "title": "Mantinely",
+      "description": "Pevná pravidla, která musí dvojník dodržovat. Jedno na řádek.",
+      "remove": "Odebrat mantinel",
+      "add": "Přidat mantinel"
+    },
+    "site": {
+      "title": "Web",
+      "description": "Název, popis a odkazy na sociální sítě.",
+      "nameLabel": "Název webu",
+      "taglineLabel": "Slogan",
+      "descriptionLabel": "Popis",
+      "descriptionHint": "Používá se pro SEO a náhledy odkazů.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "E-mail"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "Katalog není dostupný",
+    "loadingCatalog": "Načítání katalogu…",
+    "models": {
+      "title": "Modely",
+      "description": "Mozek, na kterém váš dvojník běží. Vyberte z živého katalogu OpenRouter."
+    },
+    "defaultModel": {
+      "label": "Výchozí model",
+      "placeholder": "Vyberte výchozí model…",
+      "freeHeadline": "Bezplatné modely zde fungují skvěle.",
+      "freeBody": "Modely za $0 od OpenRouteru běží přes stejné chat API (s omezením frekvence). Vyhledávání běží na Gemini File Search tak jako tak, takže bezplatný model neovlivní paměť vašeho dvojníka."
+    },
+    "interviewModel": {
+      "label": "Model rozhovoru",
+      "placeholder": "Zdědí výchozí model",
+      "placeholderRaw": "provider/model-id (prázdné = zdědit výchozí)",
+      "helpBefore": "Mozek pro textový rozhovor. Vyberte model se značkou",
+      "toolsBadge": "tools",
+      "helpAfter": ", aby uměl číst odkazy, které sdílíte. Prázdné zdědí Výchozí.",
+      "reset": "Obnovit na výchozí"
+    },
+    "fallbacks": {
+      "title": "Záložní modely a směrování",
+      "description": "Co se stane, když je váš výchozí model omezen frekvencí nebo nedostupný.",
+      "allowLabel": "Povolit záložní modely",
+      "allowDescription": "Když výchozí model nemůže odpovědět, nechte požadavky propadnout do řetězce níže.",
+      "freeBannerBefore": "Váš výchozí je",
+      "freeBannerFreeWord": "bezplatný",
+      "freeBannerMid": "model, takže záložní modely jsou omezeny jen na bezplatné — přidávají odolnost s",
+      "freeBannerNoRisk": "nulovým rizikem účtování",
+      "freeBannerAfter": ", ať je přepínač výše zapnutý, nebo ne. Jakékoli placené modely níže se přeskočí.",
+      "paidBanner": "Záložní modely mohou stát peníze — pokud je váš výchozí omezen frekvencí nebo mimo provoz, požadavky propadnou do modelů níže (placené, pokud daného poskytovatele nepokrývá váš BYOK klíč OpenRouter).",
+      "offBanner": "Vypnuto (doporučeno): používá se jen váš výchozí model; pokud je nedostupný, tah elegantně selže, místo aby účtoval placený záložní model.",
+      "listLabel": "Záložní modely — zkoušené v pořadí",
+      "suggested": "Doporučeno",
+      "emptyBefore": "Žádné záložní modely — váš výchozí se používá sám. Přidejte jeden, nebo použijte",
+      "emptyAfter": ".",
+      "fallbackModelN": "Záložní model {n}",
+      "pickPlaceholder": "Vyberte záložní model…",
+      "removeFallbackN": "Odebrat záložní model {n}",
+      "addFallback": "Přidat záložní model",
+      "maxNote": "OpenRouter směruje přes až {max} modelů — váš výchozí plus {fallbacks}."
+    },
+    "voice": {
+      "title": "Hlasový rozhovor",
+      "description": "Výchozí jazyk, kterým váš dvojník mluví, když vás zpovídá hlasem. Pořád ho můžete přepnout pro každou relaci na úvodní obrazovce.",
+      "languageLabel": "Výchozí jazyk",
+      "languageHelp": "Některé jazyky (např. japonština) se zapisují i do promptu tazatele — nejen do řečového jádra — takže celá konverzace zůstane v daném jazyce. Pro uplatnění uložte níže."
+    },
+    "tabs": {
+      "models": "Modely",
+      "usage": "Využití",
+      "keysAndRetrieval": "Klíče a vyhledávání"
+    },
+    "heading": "Nastavení",
+    "subheading": "Mozek, na kterém váš dvojník běží, vaše limity útrat a klíče + vyhledávací jádro za tím.",
+    "sectionsNavLabel": "Sekce nastavení",
+    "keys": {
+      "connectionsTitle": "Připojení",
+      "connectionsDescription": "API klíče, na kterých váš dvojník běží.",
+      "retrievalTitle": "Vyhledávání",
+      "retrievalDescription": "Jak si váš dvojník vybavuje vaše znalosti při chatu.",
+      "indexed": "Indexováno",
+      "notIndexed": "Neindexováno",
+      "localVectorIndexTitle": "Lokální vektorový index",
+      "localVectorIndexDetail": "{chunks} úseků · {kb} KB · {source}{built}",
+      "builtSuffix": " · sestaveno {date}",
+      "localVectorIndexEmpty": "Přidejte soubory v sekci Znalosti, poté indexujte a sestavte vektorový soubor.",
+      "missingOpenRouterKeyHint": "Přidejte klíč OpenRouter (v Připojeních výše) a sestavte vyhledávací index.",
+      "imageCaptionNote": "Obrázky se zde indexují pomocí AI popisku — jde o aproximaci. Pro skutečné vkládání obrázků přepněte backend výše na File Search.",
+      "set": "Nastaveno",
+      "notProvisioned": "Nevytvořeno",
+      "fileSearchStoreTitle": "Úložiště File Search",
+      "fileSearchStoreEmpty": "Indexujte níže (nebo spusťte provision-store), abyste úložiště vytvořili a naplnili.",
+      "missingGeminiKeyHint": "Přidejte klíč Gemini (v Připojeních výše) a sestavte úložiště File Search.",
+      "retrievalOff": "Vyhledávání je vypnuté — dvojník odpovídá jen ze své persony.",
+      "howKeysStoredLabel": "Jak se klíče ukládají",
+      "howKeysStoredTooltip": "Ukládají se do <code>.env.local</code> ve vývoji (do proměnných prostředí hostingu v produkci). Odpojení klíč zruší. Bez klíčů dvojník stále běží — demo odpověď plus odpovědi jen z persony.",
+      "openRouterKeyLabel": "API klíč OpenRouter",
+      "geminiKeyLabel": "API klíč Gemini",
+      "required": "Povinné",
+      "optional": "Volitelné",
+      "powers": "pohání",
+      "capabilities": {
+        "chat": "Chat",
+        "interview": "Rozhovor",
+        "memory": "Paměť",
+        "fileSearch": "File Search",
+        "voiceInterview": "Hlasový rozhovor"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Denní limity",
+      "dailyCapsDescription": "Resetují se každý den. Nastavte velkoryse, pak v případě potřeby utáhněte.",
+      "siteTokensPerDayLabel": "Tokeny webu / den",
+      "siteTokensPerDayHint": "Celkem tokenů napříč všemi návštěvníky.",
+      "siteTurnsPerDayLabel": "Tahy webu / den",
+      "siteTurnsPerDayHint": "Celkem zpráv chatu na celém webu.",
+      "perVisitorTurnsPerDayLabel": "Tahy na návštěvníka / den",
+      "perVisitorTurnsPerDayHint": "Rozpočet zpráv na IP adresu.",
+      "perTurnEstimateTitle": "Odhad na tah",
+      "perTurnEstimateDescription": "Slouží k předúčtování rozpočtu tokenů, než model odpoví.",
+      "simpleTurnLabel": "Jednoduchý tah (tokeny)",
+      "complexTurnLabel": "Složitý tah (tokeny)",
+      "limitMessageTitle": "Zpráva o limitu",
+      "limitMessageDescription": "Zobrazí se návštěvníkům po dosažení limitu.",
+      "spendTitle": "Útrata (živě z OpenRouteru)",
+      "spendDescription": "Váš skutečný účet za AI přímo z OpenRouteru — zdroj pravdy o penězích.",
+      "loadingSpend": "Načítání útraty…",
+      "spendLoadFailed": "Útratu se teď nepodařilo načíst.",
+      "spendToday": "Dnes",
+      "spendWeek": "Tento týden",
+      "spendMonth": "Tento měsíc",
+      "spendTotal": "Celkem",
+      "noSpendLimit": "<strong>Není nastaven limit útrat — váš účet je neomezený.</strong> Nastavte jeden, abyste ho tvrdě omezili →",
+      "spendOfLimit": "{used} z limitu {limit}",
+      "spendRemaining": "Zbývá {remaining}",
+      "openRouterActivity": "Aktivita OpenRouter",
+      "requestLogs": "Logy požadavků",
+      "perModelBreakdownNote": "rozpis podle modelů a logy najdete na OpenRouteru.",
+      "connectKeyForSpend": "Připojte klíč OpenRouter, abyste viděli skutečnou útratu.",
+      "inAppCounters": "Počítadla v aplikaci",
+      "limitsOff": "limity vypnuty",
+      "siteWideToday": "Na celém webu dnes: {turns} z {turnsCap} tahů · {tokens} z {tokensCap} tokenů",
+      "perInstanceNote": "Přibližné napříč instancemi v produkci — počítá se na každou serverless instanci, takže pravda o skutečných penězích výše je OpenRouter.",
+      "protectionTitle": "Ochrana",
+      "protectionDescription": "Hlavní vypínač pro všechny limity výše. Jeho vypnutím odstraníte své nákladové brzdy.",
+      "capHitNote": "Když je limit dosažen, návštěvníci vidí vaši přívětivou zprávu o limitu místo skutečného volání modelu. Nad limit se nic neúčtuje.",
+      "enforceUsageLimits": "Vynucovat limity používání",
+      "protectionOnHint": "Zapnuto — limity chrání váš rozpočet na AI.",
+      "protectionOffHint": "Vypnuto — žádný limit v aplikaci. Splacení účtu může zastavit jen váš kreditní limit na OpenRouteru.",
+      "turnOffProtectionConfirm": "Vypnout ochranu používání?",
+      "turnOffProtectionBody": "Každý návštěvník bude moci chatovat <strong>bez limitu na návštěvníka i na celý web</strong>. Nárůst návštěvnosti nebo zneužití by mohlo vyhnat váš účet OpenRouter — jediné, co to pak zastaví, je váš kreditní limit OpenRouteru. Ujistěte se, že jste ho nastavili.",
+      "yesDisableProtection": "Ano, vypnout ochranu",
+      "cancel": "Zrušit",
+      "setCreditLimit": "Nastavit kreditní limit →"
+    },
+    "retrievalModel": {
+      "loading": "Načítání…",
+      "label": "Model pro vybavování paměti · Gemini",
+      "separateModelLabel": "Proč je to samostatný model Gemini",
+      "separateModelTooltip": "File Search funguje jen s Gemini, takže to zůstává Gemini, i když váš chat běží na OpenRouteru. Najde odpovídající pasáže; váš chat model na ně pak odpoví.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (nejnovější)",
+        "flash": "Gemini Flash (nejnovější)",
+        "pro": "Gemini Pro (nejnovější)"
+      },
+      "modelHints": {
+        "flashLite": "Doporučeno pro vyhledávání — nejrychlejší + nejlevnější (potřebujeme jen nalezené pasáže, ne uhlazenou odpověď)",
+        "flash": "Vyšší kvalita, ale při zátěži může být pomalejší",
+        "pro": "Nejvyšší kvalita, nejpomalejší"
+      },
+      "custom": "Vlastní…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Ukládání",
+      "saved": "Uloženo",
+      "save": "Uložit",
+      "latestAliasLabel": "Proč aliasy -latest",
+      "latestAliasTooltip": "Aliasy <code>-latest</code> automaticky sledují aktuální model Googlu, takže se nerozbijí, když je datované id (jako <code>gemini-2.5-flash</code>) vyřazeno."
+    },
+    "backend": {
+      "loading": "Načítání…",
+      "label": "Vyhledávací backend",
+      "labels": {
+        "local": "Lokální vektory (rychlé)",
+        "filesearch": "Gemini File Search (spravované)",
+        "none": "Vypnuto (jen persona)"
+      },
+      "hints": {
+        "local": "Pod 1 s · vkládání v content/.vectors.json · žádná databáze. Nejlepší pro korpus velikosti portfolia.",
+        "filesearch": "Bez infrastruktury · zvládá PDF + velké korpusy · pomalejší (při každém vyhledání spustí generování LLM).",
+        "none": "Žádné vyhledávání — dvojník odpovídá jen ze své persony."
+      },
+      "saving": "Ukládání",
+      "saved": "Uloženo",
+      "save": "Uložit",
+      "saveThenReindex": "Uložte, poté reindexujte níže, aby nový backend měl data."
+    },
+    "showSources": {
+      "loading": "Načítání…",
+      "label": "Zobrazit zdroje v chatu",
+      "description": "Nechte návštěvníky vidět číslované potvrzení zdrojů, o které se každá odpověď opírá (kliknutím na číslo otevřete nalezené pasáže). Pro soukromí vypněte — váš dvojník pořád používá váš korpus, jen neprozradí, z čeho čerpal."
+    }
+  },
+  "adminDeploy": {
+    "title": "Nasadit",
+    "subtitle": "Vypusťte svého dvojníka do světa. Aktuálně se ukládá do <strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "Předletová kontrola",
+      "allPass": "Všechny povinné kontroly prošly. Můžete bezpečně nasadit.",
+      "needAttention": "{count, plural, one {# povinná položka vyžaduje pozornost.} few {# povinné položky vyžadují pozornost.} many {# povinné položky vyžaduje pozornost.} other {# povinných položek vyžaduje pozornost.}}",
+      "statusReady": "Připraveno",
+      "statusActionNeeded": "Vyžaduje akci",
+      "tagRequired": "povinné",
+      "tagOptional": "volitelné",
+      "openrouter": {
+        "on": "Chat bude používat živé modely.",
+        "off": "Bez něj chat běží v demo režimu."
+      },
+      "gemini": {
+        "label": "API klíč Gemini",
+        "on": "Vyhledávání je dostupné.",
+        "off": "Bez něj chat odpovídá jen z persony."
+      },
+      "store": {
+        "off": "Vytvořte úložiště, abyste povolili citace."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (brána administrace)",
+        "on": "Nasazené Studio je chráněné — odemkněte ho odpovídající cookie tw_admin.",
+        "off": "Nastavte ADMIN_TOKEN před nasazením, jinak /admin zůstane v produkci zamčený. (OWNER_EMAIL NEbrání administraci — pouze obchází limity používání.)"
+      },
+      "gitMode": {
+        "label": "Administrace v git režimu (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "Uložení budou commitovat do vašeho repozitáře.",
+        "onIncomplete": "CONFIG_STORE=github, ale GITHUB_* je neúplné — uložení se vrátí k lokálním souborům.",
+        "off": "Volitelné: nastavte CONFIG_STORE=github a upravujte nasazený web bez databáze."
+      }
+    },
+    "vercel": {
+      "cardTitle": "Nasadit na Vercel",
+      "cardDescription": "Nejrychlejší cesta k živé URL.",
+      "step1": "Pushněte tento repozitář na GitHub.",
+      "step2": "Ve Vercelu klikněte na <strong>Add New → Project</strong> a importujte repozitář (framework se automaticky detekuje jako Next.js).",
+      "step3": "Přidejte proměnné prostředí níže do Project → Settings → Environment Variables.",
+      "step4": "Nasaďte. Váš dvojník je živý.",
+      "openButton": "Otevřít Vercel"
+    },
+    "env": {
+      "cardTitle": "Proměnné prostředí",
+      "cardDescription": "Vložte do Vercelu a doplňte tajné údaje.",
+      "copyButton": "Kopírovat env"
+    },
+    "domain": {
+      "cardTitle": "Vlastní doména",
+      "cardDescription": "Udělejte si to vlastní.",
+      "body": "Ve Vercel → Project → Settings → Domains přidejte svou doménu a postupujte podle pokynů k DNS. Poté aktualizujte <code>NEXT_PUBLIC_SITE_URL</code> na konečnou URL, aby se metadata a náhledy odkazů správně načítaly."
+    },
+    "copyButton": {
+      "copy": "Kopírovat",
+      "copied": "Zkopírováno"
+    }
+  },
+  "adminKnowledge": {
+    "title": "Znalosti",
+    "subtitle": "Vše, z čeho váš dvojník čerpá — dokumenty a poznámky, o které se opírá, a projekty zobrazené ve vašem portfoliu.",
+    "explore": "Prozkoumat",
+    "add": "Přidat",
+    "save": "Uložit",
+    "cancel": "Zrušit",
+    "delete": "Smazat",
+    "sectionsNav": "Sekce znalostí",
+    "untitledProject": "Projekt bez názvu",
+    "projectNamePlaceholder": "Název projektu",
+    "filterPlaceholder": "Filtrovat…",
+    "readOnlyHere": " · zde jen ke čtení",
+    "itemCount": "{count, plural, =0 {Žádné položky} one {# položka} few {# položky} many {# položky} other {# položek}}",
+    "noMatches": "Žádné shody pro „{filter}“.",
+    "renameAria": "Přejmenovat {name}",
+    "actionsForAria": "Akce pro {name}",
+    "deleteProjectAria": "Smazat projekt",
+    "backToProjects": "Zpět na Projekty",
+    "tabs": {
+      "documents": "Dokumenty",
+      "projects": "Projekty"
+    },
+    "documentsFootnote": {
+      "lead": "Nahrávání a úpravy se reindexují automaticky. Změnili jste soubory hromadně mimo Studio?",
+      "link": "Reindexujte v Nastavení",
+      "tail": "a obnovte paměť svého dvojníka."
+    },
+    "toast": {
+      "deleteFailed": "Soubor se nepodařilo smazat.",
+      "removed": "Odebráno {name}",
+      "networkError": "Chyba sítě — nepodařilo se smazat."
+    },
+    "addMenu": {
+      "uploadFiles": "Nahrát soubory",
+      "importFromUrl": "Importovat z URL",
+      "writeNote": "Napsat poznámku",
+      "add": "Přidat",
+      "cancel": "Zrušit",
+      "fetchAndSave": "Načíst a uložit"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/clanek",
+      "fetchAndSave": "Načíst a uložit"
+    },
+    "emptyState": {
+      "title": "Zatím žádné vzpomínky",
+      "writable": "Přidejte dokument, importujte URL nebo nechte svého dvojníka zpovídat vás hlasem — vše zde tvoří základ jeho odpovědí.",
+      "readOnly": "Přidejte dokumenty (.md / .txt / .pdf / .docx / obrázky …) do content/ v repozitáři, abyste svému dvojníkovi dali z čeho vycházet."
+    },
+    "table": {
+      "caption": "Dokumenty znalostí",
+      "name": "Název",
+      "type": "Typ",
+      "size": "Velikost",
+      "actions": "Akce"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "AI popisek",
+        "tip": "Prohledatelné přes AI popisek obrázku — aproximace. Pro skutečné vkládání obrázků přepněte vyhledávací backend na File Search."
+      },
+      "notIndexed": {
+        "label": "Neindexováno",
+        "tip": "Tento formát tvoří základ jen pod backendem File Search."
+      }
+    },
+    "rowActions": {
+      "view": "Zobrazit",
+      "actions": "Akce",
+      "open": "Otevřít",
+      "rename": "Přejmenovat",
+      "autoManaged": "Spravováno automaticky",
+      "delete": "Smazat"
+    },
+    "deleteDocument": {
+      "title": "Smazat tento dokument?",
+      "description": "<name></name> bude odebrán z vašeho korpusu a paměť vašeho dvojníka se bez něj reindexuje. Tuto akci nelze vrátit zpět."
+    },
+    "deleteProject": {
+      "title": "Smazat tento projekt?",
+      "description": "<name></name> bude odebrán z vašeho portfolia. Veškeré jeho soubory a poznámky zůstanou ve vašem korpusu. Tuto akci nelze vrátit zpět.",
+      "fallbackName": "Tento projekt",
+      "confirmLabel": "Smazat projekt"
+    },
+    "projectsEmpty": "Zatím žádné projekty — použijte <add>Přidat</add> výše.",
+    "status": {
+      "live": "Živé",
+      "wip": "Probíhá",
+      "archived": "Archivováno"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "Živé",
+      "wip": "Probíhá",
+      "archived": "Archivováno"
+    },
+    "notFound": {
+      "title": "Projekt nenalezen",
+      "description": "Žádný projekt neodpovídá <slug></slug>. Možná byl přejmenován nebo odebrán."
+    },
+    "fields": {
+      "name": "Název",
+      "slug": "Slug",
+      "slugHint": "Bezpečný pro URL, kebab-case.",
+      "slugHintLocked": "Uzamčeno — tento projekt má připojený obsah (README/nahrávky), takže jeho URL nelze změnit.",
+      "description": "Popis",
+      "tags": "Štítky",
+      "tagsHint": "Oddělené čárkami.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "Rok",
+      "yearPlaceholder": "2025",
+      "status": "Stav",
+      "statusHint": "Zobrazuje se jako odznak na kartě.",
+      "icon": "Ikona",
+      "iconHint": "Volitelné. Nahrazuje čip s iniciálami.",
+      "liveUrl": "Živá URL",
+      "liveUrlHint": "Nasazená aplikace (volitelné).",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "URL repozitáře",
+      "repoUrlHint": "GitHub nebo zdroj (volitelné).",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "Případová studie (volitelné)",
+      "description": "Přidejte hlubší vyprávění pro detailní stránku projektu.",
+      "problem": "Problém",
+      "approach": "Přístup",
+      "outcome": "Výsledek",
+      "learning": "Poučení",
+      "learningHint": "Co tě to naučilo? (volitelné)"
+    },
+    "dropzone": {
+      "prompt": "Přetáhněte sem soubory <md></md> / <txt></txt>, nebo",
+      "uploadFiles": "Nahrát soubory",
+      "savedAs": "Uloženo jako <pattern></pattern> a indexováno s vaším korpusem.",
+      "noFiles": "Pro tento projekt zatím nebyly nahrány žádné soubory."
+    },
+    "docEditor": {
+      "newNoteTitle": "Nová poznámka",
+      "backToKnowledge": "Zpět na Znalosti",
+      "deleteAria": "Smazat {name}",
+      "confirmDeleteAria": "Potvrdit smazání {name} — trvale",
+      "delete": "Smazat",
+      "confirmDelete": "Potvrdit smazání",
+      "confirmDeleteStatus": "Pro trvalé odstranění tohoto dokumentu stiskněte znovu potvrdit smazání.",
+      "fileNameLabel": "Název souboru",
+      "fileNameHint": ".md, .mdx nebo .txt — pokud příponu vynecháte, použije se .md.",
+      "tabSource": "Zdroj",
+      "tabEdit": "Upravit",
+      "tabPreview": "Náhled",
+      "textareaSourceAria": "Zdroj dokumentu",
+      "textareaContentAria": "Obsah dokumentu (markdown)",
+      "textareaPlaceholder": "# Nadpis\n\nPište v markdownu — fakta, příběhy, projekty, názory…",
+      "nothingToPreview": "Zatím není co zobrazit v náhledu.",
+      "reindexAfterSaving": "Reindexovat po uložení",
+      "reindexNeedsKey": "Pro reindexaci přidejte klíč Gemini",
+      "createNote": "Vytvořit poznámku",
+      "save": "Uložit",
+      "binary": {
+        "imageTitle": "Toto je obrázek",
+        "binaryTitle": "Toto je binární dokument",
+        "imageBody": "Obrázky se indexují přes Gemini File Search (multimodální), ale zde je nelze zobrazit v náhledu ani upravit.",
+        "binaryBody": "Tento soubor se indexuje přes Gemini File Search, ale zde ho nelze zobrazit v náhledu ani upravit jako text.",
+        "replaceHint": "Pro nahrazení ho smažte a nahrajte znovu."
+      },
+      "toast": {
+        "nameRequired": "Dejte poznámce název (např. notes.md).",
+        "saveFailed": "Nepodařilo se uložit.",
+        "reindexFailed": "Uloženo, ale reindexace selhala — zkuste to znovu z Nastavení.",
+        "created": "Vytvořeno {name}",
+        "saved": "Uloženo {name}",
+        "reindexedDescription": "Reindexováno do paměti vašeho dvojníka.",
+        "reindexHintDescription": "Reindexujte v Nastavení a aktualizujte paměť svého dvojníka.",
+        "saveNetworkError": "Chyba sítě — nepodařilo se uložit.",
+        "deleteFailed": "Nepodařilo se smazat.",
+        "removed": "Odebráno {name}",
+        "deleteNetworkError": "Chyba sítě — nepodařilo se smazat."
+      }
+    },
+    "reindex": {
+      "indexing": "Indexování…",
+      "reindex": "Reindexovat",
+      "indexNow": "Indexovat hned",
+      "rebuildHint": "Znovu sestaví index z vašeho aktuálního korpusu.",
+      "firstTimeHint": "Sestaví index poprvé.",
+      "toast": {
+        "indexFailed": "Nepodařilo se indexovat.",
+        "reindexed": "Váš korpus reindexován",
+        "freshIndex": "Sestaven čerstvý index",
+        "itemCount": "{count, plural, one {# položka.} few {# položky.} many {# položky.} other {# položek.}}",
+        "networkError": "Chyba sítě — nepodařilo se indexovat."
+      }
+    },
+    "graph": {
+      "canvasAria": "Graf znalostí: {nodeCount} propojených uzlů napříč {docCount, plural, one {# dokumentem} few {# dokumenty} many {# dokumenty} other {# dokumenty}}, projekty, tématy a štítky. Šipkami posouvejte, plusem a mínusem přibližujte.",
+      "zoomIn": "Přiblížit",
+      "zoomOut": "Oddálit",
+      "resetView": "Obnovit zobrazení",
+      "closeDetails": "Zavřít detaily",
+      "detailsAria": "Detaily {kind}: {label}",
+      "openDocument": "Otevřít dokument",
+      "open": "Otevřít",
+      "linkedTo": "Propojeno s {list}.",
+      "standalone": "Zatím nepropojeno s dalšími tématy ani projekty — samostatný zdroj.",
+      "kind": {
+        "self": {
+          "label": "Vy",
+          "blurb": "Střed vašeho dvojníka — vše se vrací sem."
+        },
+        "document": {
+          "label": "Dokument",
+          "blurb": "Zdrojový soubor, ze kterého váš dvojník čerpá."
+        },
+        "topic": {
+          "label": "Téma",
+          "blurb": "Nadpis sekce sdílený napříč vašimi dokumenty."
+        },
+        "project": {
+          "label": "Projekt",
+          "blurb": "Něco, co jste postavili."
+        },
+        "tag": {
+          "label": "Štítek",
+          "blurb": "Motiv sdílený napříč projekty."
+        }
+      },
+      "legend": {
+        "self": "Vy",
+        "documents": "Dokumenty",
+        "topics": "Témata",
+        "projects": "Projekty",
+        "tags": "Štítky"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# dokument} few {# dokumenty} many {# dokumentu} other {# dokumentů}}",
+        "topic": "{count, plural, one {# téma} few {# témata} many {# tématu} other {# témat}}",
+        "project": "{count, plural, one {# projekt} few {# projekty} many {# projektu} other {# projektů}}",
+        "tag": "{count, plural, one {# štítek} few {# štítky} many {# štítku} other {# štítků}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {Dokument} few {Dokumenty} many {Dokumenty} other {Dokumenty}}",
+        "topic": "{count, plural, one {Téma} few {Témata} many {Témata} other {Témata}}",
+        "project": "{count, plural, one {Projekt} few {Projekty} many {Projekty} other {Projekty}}",
+        "tag": "{count, plural, one {Štítek} few {Štítky} many {Štítky} other {Štítky}}"
+      }
+    },
+    "map": {
+      "closeMap": "Zavřít mapu",
+      "close": "Zavřít",
+      "emptyTitle": "Vaše mapa roste, jak přidáváte vzpomínky",
+      "emptyBody": "Přidejte dokument nebo proveďte rozhovor se svým dvojníkem a zde se vykreslí spojení, která se o vás dozvíme."
+    },
+    "projectIcon": {
+      "uploadAria": "Nahrát ikonu projektu",
+      "remove": "Odebrat",
+      "hint": "Čtvercové PNG/SVG. Vrací se k iniciálám.",
+      "toast": {
+        "notImage": "Vyberte prosím obrázkový soubor.",
+        "tooLarge": "Tento obrázek je příliš velký (max 8 MB).",
+        "readFailed": "Tento obrázek se nepodařilo načíst — zkuste jiný."
+      }
+    },
+    "interviewAbout": "Rozhovor o {name}",
+    "interviewAboutThis": "Rozhovor o tomto"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "Skóre přístupnosti {score} ze 100",
+    "a11yBadgeTitle": "Skóre WCAG AA {score}/100 (horší ze světlého/tmavého)",
+    "add": "Přidat",
+    "appIconsNote": "Ikony aplikace používají vaše logo automaticky.",
+    "applyAndSave": "Použít a uložit",
+    "attachScreenshot": "Připojit snímek obrazovky",
+    "autoFixToAA": "Automaticky opravit na AA",
+    "borderRadius": "Zaoblení okrajů",
+    "brandBasics": "Základy značky",
+    "brandBasicsDescription": "Vaše logo a odznak kreditu v patičce. Název a slogan najdete v Identitě.",
+    "brandLoading": "Načítání značky…",
+    "brandSaved": "Uloženo ✓",
+    "colorsEditingPrefix": "Upravujete paletu režimu",
+    "colorsEditingSuffix": ". Přepněte režimy v horní liště a upravte druhou stranu.",
+    "copied": "Zkopírováno",
+    "copyCss": "Kopírovat CSS",
+    "describeTheVibe": "Popište atmosféru",
+    "failingPairs": "Nevyhovující páry · {count}",
+    "fontCustomCurrent": "aktuální",
+    "fontCustomOption": "Vlastní — {family}",
+    "fontFallbackNote": "Stacky se vrací k systémové rodině, takže se náhled vždy vykreslí, i když webový font není lokálně nainstalovaný.",
+    "fontFamily": "Rodina fontů",
+    "fontMono": "Mono",
+    "fontMonoPlaceholder": "Vyberte monospace…",
+    "fontPickPlaceholder": "Vyberte font…",
+    "fontSans": "Bezpatkové",
+    "fontSansPlaceholder": "Vyberte bezpatkový font…",
+    "fontSerif": "Patkové",
+    "fontSerifPlaceholder": "Vyberte patkový font…",
+    "footNote": "WCAG 2.1 · text 4,5:1 (AA) / 7:1 (AAA), prvky UI 3:1 (1.4.11). Dekorativní okraje jsou jen doporučující — do skóre se nezapočítávají. Průsvitné hodnoty se kompozitují přes své pozadí.",
+    "generate": "Generovat",
+    "generateSubtitle": "Popište atmosféru, vložte snímek obrazovky nebo vložte URL.",
+    "generateTitle": "Vygenerovat motiv",
+    "groupDecorative": "Dekorativní",
+    "groupText": "Text",
+    "groupUiElements": "Prvky UI",
+    "keyGateAddOneIn": "Přidejte ho v",
+    "keyGatePrefix": "Generování pomocí AI vyžaduje",
+    "keyGateSettingsLink": "Nastavení → Klíče",
+    "keyGateSuffix": "— nebo použijte Překvap mě, vyberte předvolbu, či upravte tokeny přímo.",
+    "letterSpacing": "Mezery mezi písmeny",
+    "letterSpacingNotePrefix": "Výchozí prostrkání pro plochu náhledu. Přepište pro jednotlivé komponenty pomocí utilit",
+    "letterSpacingNoteSuffix": ".",
+    "levelLarge": "Velké",
+    "levelSubtle": "Jemné",
+    "logoStyle": "Styl loga",
+    "logoStyleMonogram": "Monogram (mé iniciály)",
+    "logoStylePhoto": "Znovu použít mou osobní fotku",
+    "logoStyleUpload": "Nahrát logo",
+    "logoStyleWordmark": "Název webu (text)",
+    "logoUpload": {
+      "errorNotImage": "Vyberte prosím obrázkový soubor.",
+      "errorTooLarge": "Tento obrázek je příliš velký (max 8 MB).",
+      "errorReadFailed": "Tento obrázek se nepodařilo načíst — zkuste jiný.",
+      "uploadAriaLabel": "Nahrát logo",
+      "description": "Nejlépe funguje PNG nebo SVG s průhledným pozadím. Když je nastaveno, nahradí v záhlaví název vašeho webu.",
+      "remove": "Odebrat logo"
+    },
+    "modeDark": "tmavého",
+    "modeDarkLabel": "Tmavý",
+    "modeLight": "světlého",
+    "modeLightLabel": "Světlý",
+    "modeSwitch": {
+      "switchToDark": "Přepnout na tmavý režim",
+      "switchToLight": "Přepnout na světlý režim",
+      "colorMode": "Barevný režim",
+      "lightMode": "Světlý režim",
+      "darkMode": "Tmavý režim"
+    },
+    "openColorPicker": "Otevřít výběr barvy pro {token}",
+    "outOf100": "/100",
+    "pasteUrl": "Vložte URL",
+    "photoHint": "Používá vaši osobní fotku z Identity.",
+    "photoHintNoAvatar": "Používá vaši osobní fotku z Identity — nejdřív ji v Identity přidejte.",
+    "poweredByLabel": "Zobrazit odznak „Powered by“",
+    "presetCurrentTheme": "Aktuální motiv",
+    "presetCustom": "Vlastní",
+    "presetCustomAaFixed": "Vlastní (opraveno na AA)",
+    "presetFromScreenshot": "Ze snímku obrazovky",
+    "presetFromUrl": "Z {host}",
+    "presetFromVibe": "Atmosféra: {vibe}",
+    "presets": "Předvolby",
+    "previewCards": "Karty",
+    "previewDashboard": "Nástěnka",
+    "previewPalette": "Paleta",
+    "previewSite": "Web",
+    "previewTypography": "Typografie",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "Žádné",
+    "radiusNote": "Jediný zdroj — sm/md/lg/xl se odvozují při exportu.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "Náhodný motiv",
+    "randomizeTitle": "Náhodně",
+    "removeImage": "Odebrat obrázek",
+    "removeUrl": "Odebrat URL",
+    "requirementAdvisory": "doporučující",
+    "save": "Uložit",
+    "saveBrand": "Uložit značku",
+    "saving": "Ukládání…",
+    "shadow": "Stín",
+    "shadowBold": "Silnější nadzdvižení, ~2× výchozí krytí.",
+    "shadowBrutal": "Tvrdé posuny, žádné rozmazání — pro brutalismus / neobrutalismus.",
+    "shadowDefault": "Výchozí shadcn — jemné nadzdvižení.",
+    "shadowNone": "Ploché — žádné stíny nikde.",
+    "shadowSoft": "Jemná okolní hloubka, nízký kontrast.",
+    "subtitleAllPairsAA": "Všechny páry splňují AA.",
+    "subtitleFailingAA": "{count, plural, one {# pár nesplňuje} few {# páry nesplňují} many {# páru nesplňuje} other {# párů nesplňuje}} AA.",
+    "subtitleNoHardFailures": "Žádné tvrdé chyby.",
+    "surpriseMe": "Překvap mě",
+    "tabA11y": "Přístupnost",
+    "tabBrand": "Značka",
+    "tabColors": "Barvy",
+    "tabControls": "Ovládací prvky",
+    "tabGenerate": "Generovat",
+    "tabOther": "Ostatní",
+    "tabPreview": "Náhled",
+    "tabType": "Typ",
+    "themeSuggestionsAriaLabel": "Návrhy motivů",
+    "themeToggle": {
+      "toggleDarkMode": "Přepnout tmavý režim"
+    },
+    "toastAlreadyAA": "Už splňuje AA — není co opravovat.",
+    "toastAutoFixedToAA": "Automaticky opraveno na AA.",
+    "toastChooseImage": "Vyberte prosím obrázkový soubor.",
+    "toastClipboardBlocked": "Schránka je blokovaná — nepodařilo se zkopírovat.",
+    "toastCopied": "globals.css zkopírováno do schránky",
+    "toastFixedToAA": "Opraveno {count, plural, one {# pár} few {# páry} many {# páru} other {# párů}} na AA",
+    "toastFixedToAADescription": "Odstín + sytost zachovány.",
+    "toastGenerateFailed": "Motiv se nepodařilo vygenerovat — zkuste to znovu.",
+    "toastGenerateNetworkError": "Chyba sítě — nepodařilo se vygenerovat.",
+    "toastImageReadFailed": "Tento obrázek se nepodařilo načíst — zkuste jiný.",
+    "toastImageTooLarge": "Tento obrázek je příliš velký (max 8 MB).",
+    "toastRandomized": "Náhodně · {label}",
+    "toastSaveFailed": "Motiv se nepodařilo uložit.",
+    "toastSaveNetworkError": "Chyba sítě — nepodařilo se uložit.",
+    "toastSaved": "Uloženo do app/theme.css — pro zobrazení napříč webem stránku znovu načtěte",
+    "toastSurprise": "Překvapení · {label}",
+    "toastThemeGenerated": "Motiv vygenerován",
+    "tokenOnToken": "{fg} na {bg}",
+    "trackingNormal": "Normální",
+    "trackingTight": "Těsné",
+    "trackingTighter": "Těsnější",
+    "trackingWide": "Široké",
+    "trackingWider": "Širší",
+    "trackingWidest": "Nejširší",
+    "typeYourOwnVibePrefix": "Nebo níže napište vlastní atmosféru. · stiskněte",
+    "typeYourOwnVibeSuffix": "pro zamíchání",
+    "urlPlaceholder": "Vložte URL — např. linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "Nastavení prvního spuštění"
+    },
+    "nav": {
+      "back": "Zpět",
+      "next": "Další",
+      "saving": "Ukládání…",
+      "saved": "Uloženo",
+      "finishAndSave": "Dokončit a uložit"
+    },
+    "preview": {
+      "show": "Náhled vašeho webu",
+      "hide": "Skrýt náhled",
+      "liveLabel": "Živý náhled",
+      "defaultName": "Vaše jméno",
+      "defaultRole": "Vaše role",
+      "defaultHeroSubtitle": "Zeptejte se mě na mou práci, můj vkus nebo na to, co stavím.",
+      "defaultCtaLabel": "Ozvěte se",
+      "defaultComposerPlaceholder": "Zeptejte se mě na cokoli…",
+      "portfolio": "Portfolio",
+      "newChat": "Nový chat",
+      "searchChats": "Hledat chaty",
+      "projects": "Projekty",
+      "recent": "Nedávné",
+      "recentChatExample": "Co jsi v poslední době postavil?",
+      "heroGreeting": "Ahoj, jsem {firstName}."
+    },
+    "previewMode": {
+      "light": "Světlý",
+      "system": "Systém",
+      "dark": "Tmavý",
+      "ariaLabel": "Náhled v režimu {mode}"
+    },
+    "interview": {
+      "defaultName": "váš dvojník"
+    },
+    "save": {
+      "configFailed": "Uložení konfigurace selhalo ({status})",
+      "themeFailed": "Uložení motivu selhalo ({status})",
+      "genericError": "Při ukládání se něco pokazilo.",
+      "defaultHeroSubtitle": "Zeptejte se mě na mou práci, můj vkus nebo na to, co stavím.",
+      "defaultComposerPlaceholder": "Co byste chtěli vědět?"
+    },
+    "steps": {
+      "identity": {
+        "label": "Identita",
+        "title": "Kdo je váš dvojník?",
+        "blurb": "Jen vaše jméno a role — zbytek váš dvojník doplní."
+      },
+      "brand": {
+        "label": "Značka",
+        "title": "Udělejte si to vlastní",
+        "blurb": "Vyberte vzhled — náhled se zobrazí na celé stránce. Odkazy jsou volitelné."
+      },
+      "models": {
+        "label": "Modely",
+        "title": "Vyberte mozek",
+        "blurb": "Vyberte model, kterým váš dvojník odpovídá."
+      },
+      "usage": {
+        "label": "Využití",
+        "title": "Nastavte si mantinely",
+        "blurb": "Denní limity, aby váš rozpočet na AI zůstal pod kontrolou."
+      },
+      "corpus": {
+        "label": "Paměť",
+        "title": "Dejte mu svůj příběh",
+        "blurb": "Nechte svého dvojníka zpovídat vás — nebo vložte / nahrajte pár věcí. Tento krok můžete přeskočit."
+      },
+      "review": {
+        "label": "Kontrola",
+        "title": "Kontrola a spuštění",
+        "blurb": "Potvrďte vše, pak uložte a spusťte."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "Vaše jméno",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "Role nebo řemeslo",
+        "placeholder": "Aplikovaná AI, vedoucí UX"
+      },
+      "derivedHint": "To je vše, co potřebujeme — pozdrav, titulek a úvodní text vašeho dvojníka se z toho doplní. Cokoli níže upravte teď, nebo ho doladíte později v administraci, v Theme Studiu, či tím, že necháte svého dvojníka <interview>zpovídat vás</interview>.",
+      "voiceSection": {
+        "title": "Doladit hlas a detaily",
+        "description": "Pozdrav, titulek, bio a mantinely — vše volitelné."
+      },
+      "shortBio": {
+        "label": "Krátké bio",
+        "placeholder": "Věta nebo dvě o tom, kdo jste a co stavíte.",
+        "hint": "Shrnutí pro ukotvení. Váš celý příběh žije v korpusu, který synchronizujete později."
+      },
+      "headline": {
+        "label": "Titulek záhlaví",
+        "placeholder": "Aplikovaná AI, vedoucí UX v Acme"
+      },
+      "subheadline": {
+        "label": "Podtitulek záhlaví",
+        "placeholder": "Krátký slogan (volitelné)"
+      },
+      "greeting": {
+        "label": "Pozdrav v chatu",
+        "placeholder": "Ahoj — jsem AI verze osoby {name}. Zeptejte se mě na mou práci, projekty nebo zázemí.",
+        "hint": "První zpráva, kterou návštěvník uvidí po otevření chatu."
+      },
+      "positioning": {
+        "label": "Hlas a pozicování",
+        "placeholder": "Odpovídejte v první osobě, vřele a stručně. Držte se získaného kontextu — nikdy si nevymýšlejte fakta.",
+        "hint": "Volně psaná pravidla vložená do systémového promptu — tón, rámování a jak nakládat s neznámým."
+      },
+      "guardrails": {
+        "label": "Mantinely",
+        "placeholder": "Uvádějte jen fakta podložená získaným KONTEXTEM.\nNikdy si nevymýšlejte zaměstnavatele, data ani metriky.\nKdyž si nejste jistí, řekněte to a nabídněte spojení.",
+        "hint": "Jedno pevné pravidlo na řádek. V systémovém promptu se přísně vynucuje."
+      },
+      "linksSection": {
+        "title": "Kde vás najít",
+        "description": "Odkazy zobrazené na vašem webu — a užitečný kontext pro vašeho dvojníka. Vše volitelné."
+      },
+      "email": {
+        "label": "E-mail"
+      },
+      "derived": {
+        "whoNamed": "AI dvojník osoby {first}",
+        "whoUnnamed": "AI dvojník",
+        "greeting": "Ahoj — jsem {who}. Zeptejte se mě na mou práci, jak přemýšlím, nebo co stavím.",
+        "shortBio": "{role}. Zeptejte se mě na mou práci, jak přemýšlím a co stavím.",
+        "positioningWithRole": "Odpovídejte v první osobě, vřele a stručně, jako přemýšlivý, zkušený {role}. Držte se získaného kontextu — nikdy si nevymýšlejte fakta, tituly, data ani čísla. Začněte výsledkem, pak jak na to. Když něco nevíte, řekněte to a nabídněte spojení.",
+        "positioning": "Odpovídejte v první osobě, vřele a stručně. Držte se získaného kontextu — nikdy si nevymýšlejte fakta, tituly, data ani čísla. Začněte výsledkem, pak jak na to. Když něco nevíte, řekněte to a nabídněte spojení."
+      }
+    },
+    "brand": {
+      "themeLabel": "Motiv",
+      "themeDescription": "Hoďte kostkou nebo vyberte startovní paletu — celá stránka (barvy, rohy, stíny, fonty) se okamžitě aktualizuje. Nechte to být a zachováte aktuální motiv.",
+      "ctaSection": {
+        "title": "Výzva k akci a patička",
+        "description": "Vaše tlačítko v záhlaví a kredit „powered by“ — vše volitelné."
+      },
+      "ctaLabel": {
+        "label": "Text tlačítka v záhlaví",
+        "placeholder": "Ozvěte se"
+      },
+      "ctaHref": {
+        "label": "Odkaz tlačítka v záhlaví"
+      },
+      "poweredBy": {
+        "label": "Zobrazit „Powered by Twinfolio“",
+        "description": "Malý kredit v patičce. Vypněte ho pro plně white-label web."
+      }
+    },
+    "models": {
+      "defaultLabel": "Výchozí model",
+      "loadingCatalog": "Načítání katalogu…",
+      "catalogFailed": "Živý katalog se nepodařilo načíst — zadejte id modelu OpenRouter přímo.",
+      "pickerPlaceholder": "Vyberte výchozí model…",
+      "freeNote": "<strong>Bezplatné modely zde fungují skvěle.</strong> Modely za $0 od OpenRouteru běží přes stejné chat API (s omezením frekvence — zhruba 20/min a 50/den, ~1 000/den jakmile přidáte $10 kreditu). Paměť vašeho dvojníka běží na Gemini File Search tak jako tak, takže bezplatný model nemá na vyhledávání vliv."
+    },
+    "usage": {
+      "intro": "Váš dvojník běží na <your>vašem</your> rozpočtu na AI. Tyto limity zabrání jednomu návštěvníkovi — nebo rušnému dni — vyčerpat ho do dna.",
+      "enforce": {
+        "label": "Vynucovat limity používání",
+        "description": "Když je vypnuto, limity níže se ignorují a chat je neměřený."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "Na návštěvníka / den",
+          "hint": "Tahy, které jeden návštěvník dostane za den."
+        },
+        "siteTurns": {
+          "label": "Tahy webu / den",
+          "hint": "Celkem tahů napříč všemi návštěvníky."
+        },
+        "siteTokens": {
+          "label": "Tokeny webu / den",
+          "hint": "Celkový rozpočet tokenů na den."
+        }
+      },
+      "cost": {
+        "title": "Odhadované náklady při těchto limitech",
+        "freeModel": "Bezplatný model",
+        "perDay": "/den",
+        "perVisitorCaption": "Na návštěvníka, při jeho limitu",
+        "siteWideCaption": "Strop pro celý web",
+        "footnote": "Hrubý odhad pomocí <model></model> při ~{tokens} tokenech/tah — skutečné náklady se mění podle délky zprávy."
+      },
+      "limitMessage": {
+        "label": "Zpráva při dosažení limitu",
+        "placeholder": "Toto demo běží na vlastním rozpočtu vlastníka na AI, který je pro dnešek vyčerpaný. Zkuste to prosím zítra.",
+        "hint": "Zobrazí se návštěvníkovi při dosažení jakéhokoli limitu."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "Připojte své klíče",
+        "description": "Potřebné pro rozhovor, chat a paměť — ukládají se do vašeho prostředí, už se nikdy nezobrazí.",
+        "intro": "Váš dvojník <talks>mluví</talks> přes OpenRouter a <remembers>pamatuje si</remembers> přes Gemini File Search — spravované úložiště bez databáze.",
+        "openrouterLabel": "API klíč OpenRouter",
+        "geminiLabel": "API klíč Gemini"
+      },
+      "interview": {
+        "title": "Nechte svého dvojníka zpovídat vás",
+        "recommended": "Doporučeno",
+        "descriptionVoice": "Hlasový chat v reálném čase (nebo místo toho pište) — ptá se na vaši práci a mění vaše odpovědi na bohaté záznamy v korpusu, přímo tady za pár minut.",
+        "descriptionText": "Ptá se na vaši práci a mění vaše odpovědi na bohaté záznamy v korpusu — nejvíc kontextu, co mu můžete dát, za pár minut.",
+        "startButton": "Zahájit rozhovor",
+        "needKey": "Pro zapnutí přidejte výše klíč OpenRouter (text) nebo klíč Gemini (hlas).",
+        "textReady": "Textový rozhovor připraven. Pro hlas v reálném čase přidejte výše klíč Gemini."
+      },
+      "manual": {
+        "title": "Nebo to přidejte sami",
+        "description": "Pár řádků, nebo životopis / export z LinkedInu.",
+        "storyLabel": "Váš příběh",
+        "storyPlaceholder": "Řádek nebo dva — kdo jste, co děláte, pár projektů, na které jste hrdí.",
+        "storeReady": "Indexováno — úložiště připraveno",
+        "indexing": "Indexování…",
+        "indexButton": "Indexovat, co jsem přidal",
+        "indexHint": "Indexuje váš vložený příběh + jakékoli nahrané soubory.",
+        "indexNeedKey": "Pro indexaci přidejte výše klíč Gemini."
+      },
+      "toast": {
+        "indexFailed": "Váš příběh se nepodařilo indexovat.",
+        "indexed": "Indexováno — váš dvojník z toho teď může čerpat",
+        "indexedCount": "{count, plural, one {# položka} few {# položky} many {# položky} other {# položek}} v úložišti.",
+        "indexNetworkError": "Chyba sítě — nepodařilo se indexovat."
+      },
+      "upload": {
+        "addFailed": "Tyto soubory se nepodařilo přidat.",
+        "added": "Přidáno {count, plural, one {# soubor} few {# soubory} many {# souboru} other {# souborů}} do vašeho korpusu.",
+        "networkError": "Chyba sítě — nepodařilo se nahrát.",
+        "uploading": "Nahrávání…",
+        "dropzone": "Přetáhněte životopis nebo dokument — nebo klikněte pro procházení",
+        "inCorpus": "{count} v korpusu"
+      }
+    },
+    "review": {
+      "customTheme": "Vlastní motiv",
+      "unchangedTheme": "Beze změny (aktuální motiv)",
+      "sections": {
+        "identity": "Identita",
+        "look": "Vzhled",
+        "models": "Modely",
+        "memoryAndKeys": "Paměť a klíče"
+      },
+      "rows": {
+        "name": "Jméno",
+        "role": "Role",
+        "theme": "Motiv",
+        "poweredBy": "Kredit powered-by",
+        "default": "Výchozí",
+        "openrouterKey": "Klíč OpenRouter",
+        "geminiKey": "Klíč Gemini",
+        "fileSearchStore": "Úložiště File Search",
+        "contentSource": "Zdroj obsahu",
+        "indexableFiles": "Indexovatelné soubory"
+      },
+      "values": {
+        "shown": "Zobrazeno",
+        "hidden": "Skryto",
+        "notProvisioned": "Nevytvořeno",
+        "localFiles": "Lokální soubory",
+        "fileCount": "{count, plural, one {# soubor} few {# soubory} many {# souboru} other {# souborů}}"
+      },
+      "status": {
+        "ready": "Připraveno",
+        "missing": "Chybí"
+      },
+      "reassurance": {
+        "withTheme": "Uložení zapíše vaši konfiguraci a použije zvolený motiv, poté vás přenese na váš živý web. Nic se nezveřejní, dokud neuložíte, a toto nastavení můžete kdykoli znovu spustit nebo cokoli doladit v administraci.",
+        "noTheme": "Uložení zapíše vaši konfiguraci a přenese vás na váš živý web. Nic se nezveřejní, dokud neuložíte, a toto nastavení můžete kdykoli znovu spustit nebo cokoli doladit v administraci."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Vyberte prosím obrázkový soubor.",
+      "errorTooLarge": "Tento obrázek je příliš velký (max 8 MB).",
+      "errorReadFailed": "Tento obrázek se nepodařilo načíst — zkuste jiný.",
+      "uploadAriaLabel": "Nahrát avatar",
+      "label": "Avatar",
+      "hint": "Přetáhněte nebo klikněte pro nahrání. Do té doby použijeme vaše iniciály.",
+      "remove": "Odebrat"
+    },
+    "stepSwitcher": {
+      "stepCount": "Krok {current} z {total}",
+      "title": "Přejít na krok",
+      "description": "Procházejte mezi kroky nastavení."
+    },
+    "themePicker": {
+      "surpriseToast": "Překvapení — {label}",
+      "surpriseMe": "Překvap mě",
+      "fullControl": "Chcete plnou kontrolu nad barvami, fonty, zaoblením a stíny? Po nastavení <studioLink>otevřete Theme Studio</studioLink>."
+    },
+    "keyField": {
+      "connected": "Připojeno",
+      "disconnect": "Odpojit",
+      "removing": "Odebírání…",
+      "replace": "Nahradit",
+      "replacePlaceholder": "Vložte náhradní klíč",
+      "showKey": "Zobrazit klíč",
+      "hideKey": "Skrýt klíč",
+      "cancel": "Zrušit",
+      "test": "Otestovat",
+      "testing": "Testování",
+      "save": "Uložit",
+      "saving": "Ukládání",
+      "valid": "Platný",
+      "keySaved": "Klíč je uložen.",
+      "saved": "{label} uložen.",
+      "removed": "{label} odebrán.",
+      "validationFailed": "Ověření selhalo.",
+      "validatorUnreachable": "Validátor je nedostupný. Zkuste to znovu.",
+      "saveFailed": "Uložení selhalo.",
+      "removeFailed": "Klíč se nepodařilo odebrat.",
+      "serverUnreachable": "Server je nedostupný. Zkuste to znovu."
+    }
+  },
+  "interview": {
+    "title": "Rozhovor",
+    "endAndReview": "Ukončit a zkontrolovat",
+    "backToSetup": "Zpět na nastavení",
+    "closeInterview": "Zavřít rozhovor",
+    "back": "Zpět",
+    "projectLabel": "Projekt · {name}",
+    "voiceOffReason": "Hlas je v nastavení vypnutý.",
+    "voiceNoGeminiReason": "Pro zapnutí hlasu přidejte klíč Gemini.",
+    "chooser": {
+      "title": "Řekněte svému dvojníkovi svůj příběh",
+      "titleProject": "Řekněte svému dvojníkovi o {name}",
+      "description": "Váš dvojník odpovídá jako vy, takže pomáhá znát váš příběh. Projděte si pár otázek a vaše odpovědi se stanou poznámkami, které si vybaví, když si návštěvníci povídají. Proberte to nahlas, nebo pište svým tempem.",
+      "descriptionProject": "Pár rychlých otázek o {name} — problém, jak jste to postavili, jak to dopadlo. Vaše odpovědi se stanou poznámkami, ze kterých váš dvojník čerpá, když se na to návštěvníci ptají. Proberte to, nebo pište — jak je vám to příjemnější.",
+      "voiceTitle": "Hlas",
+      "voiceBadge": "Nejpřirozenější",
+      "voiceDescription": "Mluvená konverzace v reálném čase s Gemini Live. Stačí mluvit — ono se ptá a naslouchá.",
+      "textTitle": "Text",
+      "textDescription": "Pište své odpovědi svým tempem. Funguje kdekoli — žádný mikrofon není potřeba.",
+      "textNoOpenRouterReason": "Pro skutečný rozhovor připojte OpenRouter"
+    },
+    "voice": {
+      "splashTitle": "Proberte to s {name}",
+      "splashDescription": "Odpovídejte nahlas a vaše slova se stanou pamětí vašeho dvojníka — jen váš mikrofon a uchová se pouze přepis.",
+      "start": "Zahájit hlasový rozhovor",
+      "preferToType": "Raději píšete?",
+      "errorTitle": "Hlasová relace se zastavila",
+      "errorFallback": "Něco hovor přerušilo.",
+      "tryAgain": "Zkusit znovu",
+      "reviewCaptured": "Zkontrolovat, co jsme zachytili",
+      "statusConnecting": "Připojování…",
+      "statusPaused": "Pozastaveno — pokračujte, až budete připraveni",
+      "statusMuted": "Ztlumeno — klepněte na mikrofon a pokračujte",
+      "statusListening": "Naslouchám — prostě mluvte s {name}",
+      "statusEnded": "Hovor ukončen",
+      "costSoFar": "~{amount} zatím",
+      "transcriptLabel": "Přepis rozhovoru",
+      "mute": "Ztlumit mikrofon",
+      "unmute": "Zrušit ztlumení mikrofonu",
+      "pause": "Pozastavit rozhovor",
+      "resume": "Pokračovat v rozhovoru"
+    },
+    "text": {
+      "placeholder": "Napište svou odpověď…"
+    },
+    "review": {
+      "heading": "Rozhovor dokončen",
+      "captured": "Zachyceno {count} řádků z celé konverzace.",
+      "nothingCaptured": "Tentokrát nebyly zachyceny žádné odpovědi."
+    },
+    "cost": {
+      "heading": "Kolik to stálo",
+      "conversationTitle": "Konverzace (Gemini Live)",
+      "noUsage": "Pro tuto relaci nebylo hlášeno žádné využití.",
+      "tokens": "{count, number} tokenů",
+      "textNote": "Textový rozhovor běží na vašem chat modelu OpenRouter a OpenRouter ho účtuje sazbou daného modelu za token (u krátké konverzace obvykle zlomek centu).",
+      "savingTitle": "Ukládání do paměti",
+      "noteActual": "Skutečné náklady z vašich uložených poznámek.",
+      "noteNotIndexed": "Uloženo, zatím nepřidáno do paměti — bez poplatku.",
+      "noteEstimated": "Odhad z konverzace — po uložení obvykle o něco méně.",
+      "addNotesLabel": "Přidat vaše poznámky do paměti",
+      "tokensOneTime": "{count, number} tokenů · jednorázově",
+      "storageLabel": "Úložiště + každá budoucí otázka",
+      "disclaimer": "Pouze odhady · sazby naposledy ověřeny {date} · audio tokeny se účtují dráž než text.",
+      "free": "zdarma"
+    },
+    "result": {
+      "indexedTitle": "Přidáno do paměti vašeho dvojníka",
+      "savedTitle": "Uloženo",
+      "indexedNote": "Váš dvojník z toho bude čerpat v budoucích konverzacích.",
+      "downloadDistilled": "Stáhnout destilované poznámky"
+    },
+    "download": {
+      "transcriptHeading": "Přepis rozhovoru",
+      "youLabel": "Vy"
+    },
+    "save": {
+      "addThisTo": "Přidat toto do",
+      "projectPrefix": "Projekt ·",
+      "lockedToProject": "Tento rozhovor byl o {name}, takže se ukládá do tohoto projektu.",
+      "optionProfile": "Můj profil — obecné o mně",
+      "optionProject": "Projekt · {name}",
+      "optionNew": "+ Nový projekt…",
+      "newNamePlaceholder": "Název projektu (např. Twinfolio)",
+      "suggestedHint": "Navrženo pro vás — změňte, pokud šlo o něco jiného.",
+      "findingHint": "Hledám pro to nejlepší místo…"
+    },
+    "profile": {
+      "heading": "Aktualizovat váš profil?",
+      "description": "Tento rozhovor navrhuje tyto změny identity. Nechte zapnuté, aby se při uložení použily.",
+      "applyAria": "Použít aktualizaci {label}"
+    },
+    "actions": {
+      "startAnother": "Začít další",
+      "downloadTranscript": "Stáhnout přepis",
+      "done": "Hotovo",
+      "saving": "Ukládání…",
+      "saveToMemory": "Uložit do paměti",
+      "discard": "Zahodit",
+      "close": "Zavřít"
+    },
+    "toast": {
+      "saveError": "Nepodařilo se uložit do paměti vašeho dvojníka.",
+      "saved": "Uloženo do paměti vašeho dvojníka.",
+      "savedNoGemini": "Uloženo — přidejte klíč Gemini, aby to váš dvojník mohl použít.",
+      "networkError": "Chyba sítě — nepodařilo se uložit."
+    },
+    "noGeminiNote": "Uložení promění tuto konverzaci v poznámky pro vašeho dvojníka. Přidejte klíč Gemini, aby si je mohl vybavit i v chatu.",
+    "languageSelect": {
+      "label": "Jazyk rozhovoru",
+      "placeholder": "Čeština"
+    },
+    "disabled": {
+      "heading": "Rozhovor je vypnutý",
+      "description": "Povolte ho ve své konfiguraci (<code>interview.enabled</code>) a nechte svého dvojníka zpovídat vás.",
+      "backToSite": "Zpět na web"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "Využití",
+      "intro": "Tento chat běží na vlastním rozpočtu vlastníka na AI. Aby zůstal pro všechny zdarma a rychlý, platí jemné denní limity — zde je, jak fungují a kolik jste na tomto zařízení využili."
+    },
+    "midnight": "půlnoci",
+    "usedOfCap": "{used} z {cap}",
+    "tabs": {
+      "personal": "Osobní",
+      "siteWide": "Celý web"
+    },
+    "badge": {
+      "reached": "Limit dosažen",
+      "approaching": "Limit se blíží"
+    },
+    "personal": {
+      "activityTitle": "Vaše aktivita",
+      "activityScopeVisitor": "· tento návštěvník",
+      "activityScopeDevice": "· toto zařízení",
+      "activityInfoLive": "Váš skutečný počet na straně serveru za dnešek, jak ho vynucuje chat route. Vrací se k lokálnímu součtu tohoto prohlížeče, pokud živý počet není dostupný.",
+      "activityInfoLocal": "Počítáno z konverzací uložených v tomto prohlížeči. Jiná zařízení a anonymní okna mají vlastní počet.",
+      "messagesTodayLabel": "Zprávy dnes",
+      "resetsAtLocal": "Resetuje se v {time} vašeho místního času.",
+      "resetsAtMidnightLocal": "Resetuje se o půlnoci vašeho místního času.",
+      "limitsOff": "Limity jsou pro tento web aktuálně vypnuté.",
+      "notMetered": "<strong>Nejste měřeni.</strong> Požadavky vlastníka a důvěryhodných IP se nezapočítávají do rozpočtu — a v lokálním vývoji se s každým zachází jako s vlastníkem, takže toto zůstává na nule. Nasaďte s nastaveným <code>ADMIN_TOKEN</code> a skuteční návštěvníci se zde budou počítat.",
+      "conversations": "Konverzace",
+      "totalMessages": "Celkem zpráv",
+      "localStorageNote": "Konverzace se ukládají pouze v tomto prohlížeči (localStorage) — na server se nic neodesílá za účelem sledování a smazáním dat webu se tato čísla vynulují."
+    },
+    "callout": {
+      "reachedTitle": "Dosažen limit pro celý web",
+      "consumedTitle": "Spotřebováno {pct} % dnešního rozpočtu pro celý web",
+      "body": "Stropy proti zneužití sdílené napříč všemi návštěvníky. Když se některý denní limit překročí, chat se vypne pro <everyone>všechny</everyone>, dokud kolem něj neposune klouzavé 24h okno{resetSuffix} — vaše osobní kvóta nepřebíjí tu pro celý web.",
+      "resetSuffix": " (resetuje se v {time})"
+    },
+    "site": {
+      "title": "Celý web dnes",
+      "titleInfo": "Sdíleno napříč všemi návštěvníky v klouzavém 24h okně, oproti dennímu rozpočtu vlastníka. Vynucuje se na straně serveru v chat route.",
+      "messagesLabel": "Zprávy",
+      "messagesTooltip": "Celkem zpráv chatu na celém webu dnes, oproti limitu.",
+      "messagesPerDayLabel": "Zprávy / den",
+      "messagesPerDayTooltip": "Celkem zpráv chatu na celém webu, oproti limitu.",
+      "tokensLabel": "Tokeny",
+      "tokensTooltip": "Skutečný nákladový strop — tokeny utracené napříč všemi návštěvníky dnes, oproti dennímu rozpočtu vlastníka.",
+      "tokensPerDayLabel": "Tokeny / den",
+      "tokensPerDayTooltip": "Skutečný nákladový strop — denní rozpočet tokenů vlastníka napříč všemi návštěvníky.",
+      "resetsAt": "Resetuje se v {time}.",
+      "notMeteredNote": "Právě teď vaše vlastní požadavky nejsou měřeny (vlastník / lokální vývoj), takže tyto mohou ukazovat nulu, dokud nedorazí skuteční návštěvníci. ",
+      "perInstanceNote": "V produkci se tyto počty sledují na každou serverovou instanci, takže skutečný součet napříč všemi instancemi může být vyšší — vlastník vidí přesnou útratu na své nástěnce. ",
+      "noHistoryNote": "Klouzavá 30denní historie by vyžadovala trvalé úložiště, které na tomto nasazení není povolené — proto zobrazujeme živé součty místo grafu.",
+      "limitingDisabled": "Omezování využití je pro tento web aktuálně vypnuté.",
+      "budgetNote": "Tento chat běží na vlastním rozpočtu vlastníka na AI. Limity výše ho udržují pro všechny zdarma a rychlý — když se limit překročí, chat se pro všechny pozastaví, dokud se okno nevynuluje, a návštěvníci vidí: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {used} z {cap}",
+      "ofCap": "z {cap}",
+      "messagesLeft": "<value>{count}</value> {count, plural, one {zpráva} few {zprávy} many {zprávy} other {zpráv}} zbývá dnes",
+      "noCap": "Není nastaven denní limit"
+    }
+  },
+  "models": {
+    "free": "Zdarma",
+    "searchPlaceholder": "Hledat modely…",
+    "searchLabel": "Hledat modely",
+    "noMatches": "Žádné modely neodpovídají „{query}“.",
+    "supportsTools": "Podporuje nástroje",
+    "drawerTitle": "Vyberte model",
+    "drawerDescription": "Vyhledejte a vyberte AI model.",
+    "triggerPlaceholder": "Vyberte model…"
+  }
+}

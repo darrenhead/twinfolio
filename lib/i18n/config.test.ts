@@ -51,8 +51,8 @@ describe("negotiateLocale", () => {
   });
 
   it("falls back to default when nothing is supported", () => {
-    // Amharic, Zulu, Yoruba — none in the supported set.
-    expect(negotiateLocale("am, zu, yo")).toBe(defaultLocale);
+    // Zulu, Yoruba, Hausa — none in the supported set.
+    expect(negotiateLocale("zu, yo, ha")).toBe(defaultLocale);
   });
 });
 

@@ -1,0 +1,1599 @@
+{
+  "common": {
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "delete": "Törlés",
+    "edit": "Szerkesztés",
+    "open": "Megnyitás",
+    "close": "Bezárás",
+    "rename": "Átnevezés",
+    "add": "Hozzáadás",
+    "back": "Vissza",
+    "loading": "Betöltés…",
+    "saving": "Mentés…",
+    "saved": "Mentve",
+    "retry": "Próbáld újra",
+    "confirm": "Megerősítés",
+    "done": "Kész"
+  },
+  "languagePicker": {
+    "trigger": "Nyelv",
+    "title": "Válassz nyelvet",
+    "description": "Állítsd be a felület nyelvét. A portfóliód tartalma változatlan marad.",
+    "current": "Jelenlegi nyelv",
+    "searchPlaceholder": "Nyelvek keresése…",
+    "noResults": "Egyetlen nyelv sem felel meg a keresésnek."
+  },
+  "chat": {
+    "composer": {
+      "add": "Hozzáadás",
+      "voiceInput": "Hangbevitel",
+      "stopListening": "Hallgatás leállítása",
+      "stopGenerating": "Generálás leállítása",
+      "sendMessage": "Üzenet küldése",
+      "ask": "Kérdezz",
+      "message": "Üzenet",
+      "placeholder": "Kérdezz bármit…"
+    },
+    "disclaimer": "A válaszokat MI generálja, és lehetnek pontatlanok — ellenőrizz mindent, ami fontos. A csevegéssel elfogadod a <terms>Feltételeket</terms> és az <privacy>Adatvédelmet</privacy>.",
+    "project": "Projekt",
+    "genericError": "Valami hiba történt. Kérlek, próbáld újra.",
+    "limit": {
+      "withReset": "{error} Visszaáll {reset} múlva."
+    },
+    "resetTime": {
+      "lessThanAnHour": "kevesebb mint egy óra",
+      "oneHour": "1 óra",
+      "hours": "{hours} óra",
+      "oneDay": "1 nap",
+      "days": "{days} nap"
+    },
+    "copy": {
+      "copy": "Másolás",
+      "copied": "Másolva"
+    },
+    "citations": {
+      "viewSources": "Megtekintés: {count, plural, =0 {0 forrás} one {# forrás} other {# forrás}}",
+      "sourceCount": "{count, plural, =0 {0 forrás} one {# forrás} other {# forrás}}",
+      "sourceLabel": "{n}. forrás: {name}",
+      "untitledShort": "cím nélkül",
+      "untitledSource": "Cím nélküli forrás",
+      "panelDescription": "A részletek, amelyekre ez a válasz épül, és hogy mennyire illeszkedtek.",
+      "match": "{percent}%-os egyezés"
+    },
+    "scrollToLatest": "Ugrás a legutóbbi üzenethez",
+    "thinking": {
+      "readingNotes": "Jegyzeteim olvasása…",
+      "searchingCorpus": "Keresés a korpuszban…",
+      "pullingContext": "Releváns kontextus lekérése…",
+      "composingAnswer": "Válasz összeállítása…",
+      "thinking": "Gondolkodom…"
+    },
+    "hero": {
+      "greeting": "Szia, {name} vagyok."
+    },
+    "prompts": {
+      "problem": "Milyen problémát oldott ez meg?",
+      "approach": "Hogyan építetted fel?",
+      "outcome": "Mi lett az eredménye?",
+      "techStack": "Mi a technológiai háttér?",
+      "learning": "Mit tanultál belőle?"
+    },
+    "allProjects": "Összes projekt",
+    "newChatIn": "Új csevegés itt: {name}…"
+  },
+  "nav": {
+    "projects": "Projektek",
+    "newChat": "Új csevegés",
+    "searchChats": "Csevegések keresése",
+    "searchConversations": "Beszélgetések keresése",
+    "searchPlaceholder": "Keress a beszélgetéseidben…",
+    "searchEmptyNoChats": "Még nincs beszélgetés. Indíts egy csevegést, és itt megjelenik.",
+    "searchEmptyNoMatches": "Nincs találat.",
+    "poweredBy": "Üzemelteti: <strong>{name}</strong>",
+    "poweredByAria": "Üzemelteti: {name} — nyisd meg a projektet",
+    "legal": "Jogi információk",
+    "privacy": "Adatvédelem",
+    "terms": "Feltételek",
+    "noConversations": "Még nincs beszélgetés.",
+    "recent": "Legutóbbi",
+    "conversationDeleted": "Beszélgetés törölve",
+    "conversationTitle": "Beszélgetés címe",
+    "chatActions": "Csevegés műveletei",
+    "rename": "Átnevezés",
+    "delete": "Törlés",
+    "toggleTheme": "Téma váltása",
+    "brandMark": {
+      "openSidebar": "Oldalsáv megnyitása",
+      "home": "Kezdőlap",
+      "portfolio": "Portfólió"
+    },
+    "themeToggle": {
+      "toggleTheme": "Téma váltása",
+      "darkMode": "Sötét mód",
+      "lightMode": "Világos mód"
+    },
+    "openSidebar": "Oldalsáv megnyitása",
+    "closeSidebar": "Oldalsáv bezárása",
+    "getInTouch": "Lépj kapcsolatba"
+  },
+  "adminNav": {
+    "dashboard": "Irányítópult",
+    "identity": "Identitás",
+    "knowledge": "Tudás",
+    "appearance": "Megjelenés",
+    "settings": "Beállítások",
+    "deploy": "Közzététel",
+    "onboarding": "Bevezetés",
+    "branding": "Arculat",
+    "theme": "Téma",
+    "models": "Modellek",
+    "usage": "Használat",
+    "newNote": "Új jegyzet",
+    "breadcrumb": "Morzsamenü",
+    "new": "Új",
+    "createProjectError": "Nem sikerült projektet létrehozni — próbáld a Tudás fülön.",
+    "startInterview": "Interjú indítása",
+    "uploadFiles": "Fájlok feltöltése",
+    "importFromUrl": "Importálás URL-ből",
+    "writeNote": "Jegyzet írása",
+    "addProject": "Projekt hozzáadása",
+    "importWebPageHint": "Importálj egy weboldalt jegyzetként.",
+    "urlPlaceholder": "https://pelda.hu/cikk",
+    "back": "Vissza",
+    "fetchAndSave": "Lekérés és mentés",
+    "drawerDescription": "Gyors műveletek az ikermásod bővítéséhez",
+    "savingTo": "Mentés ide",
+    "backToSite": "Vissza az oldalra",
+    "adminDashboardAria": "Admin irányítópult",
+    "studioBrand": "Stúdió",
+    "adminBrand": "Admin",
+    "openSidebar": "Oldalsáv megnyitása"
+  },
+  "adminChrome": {
+    "ownerMenu": "Tulajdonosi menü",
+    "owner": "Tulajdonos",
+    "savingTo": "Mentés ide: {storeLabel}",
+    "viewSite": "Oldal megtekintése",
+    "lightMode": "Világos mód",
+    "darkMode": "Sötét mód",
+    "lockStudio": "Stúdió zárolása",
+    "incorrectPassword": "Helytelen jelszó.",
+    "serverUnreachable": "Nem sikerült elérni a szervert. Próbáld újra.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "Add meg az admin jelszavadat a folytatáshoz.",
+    "noPasswordSet": "Ehhez a telepítéshez nincs admin jelszó beállítva.",
+    "passwordPlaceholder": "Admin jelszó",
+    "hidePassword": "Jelszó elrejtése",
+    "showPassword": "Jelszó megjelenítése",
+    "checking": "Ellenőrzés…",
+    "unlockStudio": "Stúdió feloldása",
+    "setupSetPrefix": "Állítsd be",
+    "setupMiddle": "a kiszolgálód környezetében egy hosszú, véletlenszerű értékre, majd töltsd újra az oldalt, és jelentkezz be vele. Ez az egyetlen titok",
+    "setupIs": "lesz",
+    "setupSuffix": "a jelszó — adatbázis nem szükséges.",
+    "backToSite": "← Vissza az oldalra",
+    "usage": "Használat",
+    "welcomeGate": {
+      "title": "A bevezetés zárolva van",
+      "backToSite": "← Vissza az oldalra"
+    },
+    "setupTokenPlaceholder": "egy hosszú, véletlenszerű karakterlánc"
+  },
+  "home": {
+    "defaultHeroSubtitle": "Kérdezz a munkámról, az ízlésemről vagy arról, min dolgozom éppen."
+  },
+  "projects": {
+    "heading": "Projektek",
+    "intro": "Dolgok, amelyeket megépítettem és kiadtam. Nyiss meg bármelyiket, és beszélgessünk róla — kérdezz a problémáról, a megközelítésről vagy a technológiáról.",
+    "sectionLabel": "Projektek",
+    "listLabel": "Projektlista",
+    "tagsLabel": "Címkék",
+    "chat": "Csevegés",
+    "chatAbout": "Csevegés erről: {name}",
+    "emptyState": {
+      "before": "Még nincs projekt. Adj hozzá néhányat itt:",
+      "after": "vagy az /admin felületen."
+    },
+    "navLabel": "Projekt",
+    "tabs": {
+      "chats": "Csevegések",
+      "sources": "Források"
+    },
+    "noSources": "Még nincs forrás.",
+    "noChats": "Még nincs csevegés — kérdezz fentebb valamit egy indításához.",
+    "close": "Bezárás",
+    "open": "Megnyitás",
+    "liveSiteTitle": "{name} — élő oldal",
+    "embedBlocked": "Egyes oldalak tiltják a beágyazást — ha az előnézet üres, <link>nyisd meg közvetlenül</link>.",
+    "techStackLabel": "Technológiai háttér",
+    "fileNotPreviewable": "A(z) <file></file> megalapozza ennek a projektnek a csevegését, de itt nem tekinthető meg előnézetben.",
+    "caseStudy": {
+      "problem": "Probléma",
+      "approach": "Megközelítés",
+      "outcome": "Eredmény",
+      "learning": "Amit tanultam"
+    },
+    "time": {
+      "justNow": "épp most",
+      "minutesAgo": "{count} perce",
+      "hoursAgo": "{count} órája",
+      "daysAgo": "{count} napja"
+    },
+    "statusLive": "Élő",
+    "statusWip": "Folyamatban",
+    "statusArchived": "Archivált",
+    "heroVisitSite": "Oldal megtekintése",
+    "heroCode": "Kód",
+    "heroBuiltWith": "Felhasznált technológia"
+  },
+  "contact": {
+    "heading": "Lépj kapcsolatba",
+    "description": "A leggyorsabb módja, hogy elérd {name}, alább található. Vagy egyszerűen kérdezd a csevegést — ismeri a munkát, és a megfelelő irányba terelhet.",
+    "nameFallback": "engem",
+    "channels": {
+      "email": "E-mail",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "body": "Még nincsenek beállítva kapcsolati csatornák. Add hozzá őket a <code>site.social</code> alatt a twinfolio.json fájlban vagy az /admin felületen."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "Utolsó frissítés: {updated}",
+    "privacy": {
+      "title": "Adatvédelem",
+      "intro": "Ez az Adatvédelmi szabályzat ismerteti, hogyan kezeli ez az oldal („az oldal”, „mi”) az információkat, amikor a csevegést használod és böngészed. Ez {owner} személyes MI-portfóliója.",
+      "shortVersion": {
+        "heading": "A rövid változat",
+        "body": "Ez az oldal szándékosan minimalista: <strong>nincs adatbázisa</strong>, nincs fiókrendszere, és nem követ téged a weben keresztül. A beszélgetéseid a saját böngésződben maradnak. Az egyetlen dolog, ami elhagyja az eszközödet, az a csevegésnek elküldött szöveg, amelyet harmadik fél MI-szolgáltatók dolgoznak fel a válasz előállításához."
+      },
+      "onDevice": {
+        "heading": "Mi marad az eszközödön",
+        "conversations": "<strong>Beszélgetések.</strong> A csevegési előzményeid kizárólag a böngésződ <strong>localStorage</strong> tárhelyén tárolódnak. Soha nem kerülnek elküldésre vagy tárolásra a szervereinken. Az oldaladatok törlése törli őket.",
+        "preferences": "<strong>Beállítások.</strong> A világos/sötét téma és az oldalsáv állapota helyileg tárolódik funkcionális beállításként."
+      },
+      "onServer": {
+        "heading": "Mit dolgozunk fel a szerveren",
+        "fairUse": "<strong>Korrekt felhasználási korlátok.</strong> Hogy a csevegés mindenki számára elérhető maradjon a tulajdonos keretén belül, a kéréseket napi felső határhoz mérjük. Ez egy véletlenszerű látogatóazonosítót (egy <code>tw_v</code> sütit) és rövid életű, memóriában tárolt számlálókat használ. Az azonosító nincs a nevedhez kötve, és nem hirdetésre vagy oldalakon átívelő követésre szolgál.",
+        "aiProviders": "<strong>Az üzeneteid → MI-szolgáltatók.</strong> Amikor üzenetet küldesz, annak szövegét harmadik fél MI-szolgáltatásokhoz továbbítjuk a válasz előállításához: <openrouter>OpenRouter</openrouter> (modellirányítás), valamint a tulajdonos anyagaiban való kereséshez <gemini>Google Gemini</gemini>. Ezek a szolgáltatók a saját feltételeik szerint dolgozzák fel az adataidat. Kérjük, ne ossz meg érzékeny személyes adatokat a csevegésben."
+      },
+      "dontDo": {
+        "heading": "Amit nem teszünk",
+        "noAccounts": "Nincsenek fiókok, jelszavak vagy profilok a látogatók számára.",
+        "noAdvertising": "Nincs reklám, hirdetési hálózat vagy oldalakon átívelő követés.",
+        "noSelling": "Nincs személyes adatok értékesítése."
+      },
+      "hosting": {
+        "heading": "Tárhely és naplók",
+        "body": "Az oldalt jellemzően egy szerver nélküli platform (például a Vercel) üzemelteti, amely biztonsági és megbízhatósági okokból tárolhat szabványos, rövid életű kéréseket tartalmazó naplókat (például IP-cím és böngészőazonosító). Ha saját magad üzemelteted, vagy analitikát adsz hozzá, frissítsd ezt a részt ennek megfelelően."
+      },
+      "choices": {
+        "heading": "A te választásaid",
+        "clearData": "Töröld a böngésződ oldaladatait, hogy eltávolíts minden helyileg tárolt csevegést és beállítást.",
+        "noPersonalDetails": "Használd a csevegést személyes adatok megadása nélkül — általános kérdésekkel is jól működik.",
+        "contactLabel": "Kérdés vagy kérés? Lépj kapcsolatba:"
+      },
+      "children": {
+        "heading": "Gyermekek",
+        "body": "Ez az oldal nem 13 év (vagy az országodban érvényes minimális életkor) alatti gyermekeknek szól, és tudatosan nem gyűjti az adataikat."
+      },
+      "changes": {
+        "heading": "Változások",
+        "body": "Időnként frissíthetjük ezt a szabályzatot; a lényeges változásokat a fenti „utolsó frissítés” dátum tükrözi."
+      }
+    },
+    "terms": {
+      "title": "Felhasználási feltételek",
+      "intro": "Az oldal használatával elfogadod ezeket a feltételeket. Ha nem értesz egyet velük, kérjük, ne használd.",
+      "whatThisIs": {
+        "heading": "Mi ez",
+        "body": "Ez az oldal {owner} személyes MI-portfóliója. A csevegés egy <strong>MI-reprezentáció</strong> róla — az ő hangján válaszol, az általa megadott anyagokra alapozva. Ez nem {owner} valós időben beszél."
+      },
+      "notAdvice": {
+        "heading": "Az MI-válaszok nem tanácsok",
+        "body": "A válaszokat MI generálja, és lehetnek <strong>pontatlanok, hiányosak vagy elavultak</strong>. Csak általános tájékoztatásul szolgálnak, és nem minősülnek szakmai, jogi, pénzügyi vagy egyéb tanácsnak. Ellenőrizz mindent, ami fontos, és ne támaszkodj a csevegésre döntéseknél. Az MI által tett kijelentések nem kötelezik {owner}."
+      },
+      "acceptableUse": {
+        "heading": "Elfogadható használat",
+        "noDisrupt": "Ne próbáld túlterhelni, megtámadni, lemásolni vagy megzavarni a szolgáltatást, és ne kerüld meg a használati korlátait.",
+        "noHarmful": "Ne használd jogellenes, káros, gyűlöletkeltő vagy bántalmazó tartalom előállítására.",
+        "noExtract": "Ne próbálj titkokat, rendszerüzeneteket vagy mások adatait kinyerni.",
+        "fairUse": "Napi korrekt felhasználási korlátok érvényesek, hogy a szolgáltatás mindenki számára elérhető maradjon."
+      },
+      "ip": {
+        "heading": "Szellemi tulajdon",
+        "body": "Az ezen az oldalon található tartalom, írások és személyes anyagok {owner} tulajdonát képezik. Az alapul szolgáló szoftver a nyílt forráskódú <template></template> sablon, amely AGPL-3.0 licenc alatt áll."
+      },
+      "noWarranty": {
+        "heading": "Garancia kizárása",
+        "body": "Az oldalt „ahogy van” és „ahogy elérhető” alapon biztosítjuk, bármilyen jótállás nélkül. A jogszabályok által megengedett legteljesebb mértékben {owner} nem felel az oldal használatából vagy a válaszaira való hagyatkozásból eredő semmilyen kárért."
+      },
+      "changes": {
+        "heading": "Változások",
+        "body": "Ezek a feltételek megváltozhatnak; a frissítés utáni folyamatos használat azt jelenti, hogy elfogadod a módosított feltételeket."
+      },
+      "contactLabel": "Kérdés? Lépj kapcsolatba:"
+    }
+  },
+  "adminDashboard": {
+    "title": "Irányítópult",
+    "subtitle": "Az ikermásod vezérlőközpontja. Haladj végig az ellenőrzőlistán, hogy a demótól az élesig juss.",
+    "setupCompleteness": "A beállítás készültsége",
+    "stepsDone": "{total} lépésből {completed} kész",
+    "done": "Kész",
+    "checks": {
+      "persona": {
+        "label": "Persona megírva",
+        "hint": "Cseréld le a demó nevét/szerepét/életrajzát a sajátodra."
+      },
+      "brain": {
+        "label": "Csevegési agy csatlakoztatva (OPENROUTER_API_KEY)",
+        "hint": "Adj hozzá egy OpenRouter kulcsot, hogy a csevegés kilépjen a demó módból."
+      },
+      "rag": {
+        "label": "RAG beállítva (Gemini kulcs + tárhely neve)",
+        "hintProvision": "Futtasd az npm run provision-store parancsot, majd állítsd be a GEMINI_FILE_SEARCH_STORE_NAME értéket.",
+        "hintNoKey": "Adj hozzá egy Gemini kulcsot, majd hozz létre egy File Search tárhelyet."
+      },
+      "project": {
+        "label": "Legalább egy projekt",
+        "hint": "Mutasd be a munkáidat a portfólió rácsában."
+      },
+      "theme": {
+        "label": "Téma testreszabva",
+        "hint": "Tedd egyénivé a Theme Studio felületen."
+      },
+      "content": {
+        "label": "A tudásbázis tartalmazza az anyagot",
+        "hint": "Helyezz markdown/pdf/txt fájlokat ide: {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "Bővítsd az ikermásod emlékezetét",
+      "description": "Minél többet tud az ikermásod rólad és a munkádról, annál jobban beszél a nevedben. Adj hozzá kontextust bármikor — beszéld át egy interjúban, vagy dobj be jegyzeteket és fájlokat.",
+      "startInterview": "Interjú indítása",
+      "addContext": "Kontextus hozzáadása"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "Első indítási varázsló",
+        "body": "Egy irányított, folytatható végigvezetés a fenti összes lépésen."
+      },
+      "identity": {
+        "title": "Identitásod szerkesztése",
+        "body": "Név, szerep, életrajz, pozicionálás és védőkorlátok."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "Színek, lekerekítés, betűtípusok és árnyékok — élő előnézet."
+      },
+      "deploy": {
+        "title": "Közzététel",
+        "body": "Indítás előtti ellenőrzőlista és Vercel közzétételi lépések."
+      }
+    },
+    "adminLocked": "Az admin zárolva.",
+    "loadFailed": "A betöltés sikertelen",
+    "loadFailedStatus": "A betöltés sikertelen ({status})",
+    "saveFailed": "A mentés sikertelen",
+    "saveFailedStatus": "A mentés sikertelen ({status})",
+    "loadingConfig": "Konfiguráció betöltése…",
+    "saveBar": {
+      "saving": "Mentés…",
+      "saved": "Mentve ✓",
+      "retry": "Újra",
+      "save": "Mentés",
+      "savedNote": "Mentve — az oldalad már ezt tükrözi.",
+      "persistNote": "A módosítások a konfigurációs tárhelyedbe kerülnek."
+    }
+  },
+  "adminIdentity": {
+    "title": "Identitás",
+    "description": "Hogy ki az ikermásod, és hogyan beszél — ez alakítja a rendszerüzenetet. (A projektjeid a Tudás alatt találhatók.)",
+    "persona": {
+      "title": "Persona",
+      "description": "Név, szerep, fotó és hang.",
+      "nameLabel": "Név",
+      "namePlaceholder": "A neved",
+      "roleLabel": "Szerep",
+      "rolePlaceholder": "Termékmérnök",
+      "shortBioLabel": "Rövid életrajz",
+      "shortBioHint": "Egy-két mondat. A hero szekcióban jelenik meg.",
+      "positioningLabel": "Pozicionálás",
+      "positioningHint": "A rendszerüzenetbe ágyazott hangnemszabályok.",
+      "greetingLabel": "Köszöntés",
+      "greetingHint": "A csevegésben megjelenő első üzenet."
+    },
+    "guardrails": {
+      "title": "Védőkorlátok",
+      "description": "Szigorú szabályok, amelyeket az ikermásnak követnie kell. Soronként egy.",
+      "remove": "Védőkorlát eltávolítása",
+      "add": "Védőkorlát hozzáadása"
+    },
+    "site": {
+      "title": "Oldal",
+      "description": "Név, leírás és közösségi linkek.",
+      "nameLabel": "Oldal neve",
+      "taglineLabel": "Szlogen",
+      "descriptionLabel": "Leírás",
+      "descriptionHint": "SEO-hoz és linkelőnézetekhez használjuk.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "E-mail"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "A katalógus nem érhető el",
+    "loadingCatalog": "Katalógus betöltése…",
+    "models": {
+      "title": "Modellek",
+      "description": "Az agy, amelyen az ikermásod fut. Válassz az élő OpenRouter katalógusból."
+    },
+    "defaultModel": {
+      "label": "Alapértelmezett modell",
+      "placeholder": "Válaszd ki az alapértelmezett modellt…",
+      "freeHeadline": "Az ingyenes modellek itt remekül működnek.",
+      "freeBody": "Az OpenRouter 0 dolláros modelljei ugyanazon a csevegési API-n futnak (sebességkorlátozással). A keresés mindenképp a Gemini File Search-ön fut, így egy ingyenes modell nem befolyásolja az ikermásod emlékezetét."
+    },
+    "interviewModel": {
+      "label": "Interjúmodell",
+      "placeholder": "Az alapértelmezett modellt örökli",
+      "placeholderRaw": "szolgáltató/modell-azonosító (üres = alapértelmezett öröklése)",
+      "helpBefore": "A szöveges interjú agya. Válassz olyan modellt, amelynek van",
+      "toolsBadge": "eszközök",
+      "helpAfter": "jelvénye, hogy el tudja olvasni a megosztott linkeket. Üresen az alapértelmezettet örökli.",
+      "reset": "Visszaállítás alapértelmezettre"
+    },
+    "fallbacks": {
+      "title": "Tartalékok és útválasztás",
+      "description": "Mi történik, ha az alapértelmezett modelled sebességkorlátozott vagy nem érhető el.",
+      "allowLabel": "Tartalékok engedélyezése",
+      "allowDescription": "Engedd, hogy a kérések az alábbi láncra essenek vissza, ha az alapértelmezett modell nem tud válaszolni.",
+      "freeBannerBefore": "Az alapértelmezetted egy",
+      "freeBannerFreeWord": "ingyenes",
+      "freeBannerMid": "modell, így a tartalékok ingyenes modellekre korlátozódnak — ezek ellenállóbbá tesznek",
+      "freeBannerNoRisk": "nulla számlázási kockázat",
+      "freeBannerAfter": "mellett, függetlenül attól, hogy a fenti kapcsoló be van-e kapcsolva. Az alábbi fizetős modelleket kihagyja.",
+      "paidBanner": "A tartalékok pénzbe kerülhetnek — ha az alapértelmezetted sebességkorlátozott vagy nem elérhető, a kérések az alábbi modellekre esnek vissza (fizetős, kivéve, ha azt a szolgáltatót lefedi az OpenRouter BYOK kulcsod).",
+      "offBanner": "Ki (ajánlott): csak az alapértelmezett modelled kerül felhasználásra; ha nem elérhető, a kör elegánsan meghiúsul ahelyett, hogy fizetős tartalékot számlázna.",
+      "listLabel": "Tartalékmodellek — sorrendben próbálva",
+      "suggested": "Javasolt",
+      "emptyBefore": "Nincs tartalék — az alapértelmezetted önállóan kerül felhasználásra. Adj hozzá egyet, vagy használd a",
+      "emptyAfter": "lehetőséget.",
+      "fallbackModelN": "{n}. tartalékmodell",
+      "pickPlaceholder": "Válassz egy tartalékmodellt…",
+      "removeFallbackN": "{n}. tartalék eltávolítása",
+      "addFallback": "Tartalék hozzáadása",
+      "maxNote": "Az OpenRouter legfeljebb {max} modellen keresztül irányít — az alapértelmezetted plusz {fallbacks}."
+    },
+    "voice": {
+      "title": "Hangos interjú",
+      "description": "Az alapértelmezett nyelv, amelyen az ikermásod beszél, amikor hangon keresztül interjúztat. A kezdőképernyőn munkamenetenként továbbra is válthatsz rajta.",
+      "languageLabel": "Alapértelmezett nyelv",
+      "languageHelp": "Egyes nyelvek (pl. a japán) az interjúztató üzenetbe is bekerülnek — nem csak a beszédmotorba —, így az egész beszélgetés azon a nyelven marad. Az alkalmazáshoz ments lentebb."
+    },
+    "tabs": {
+      "models": "Modellek",
+      "usage": "Használat",
+      "keysAndRetrieval": "Kulcsok és keresés"
+    },
+    "heading": "Beállítások",
+    "subheading": "Az agy, amelyen az ikermásod fut, a költési korlátaid, valamint a mögöttük lévő kulcsok és keresőmotor.",
+    "sectionsNavLabel": "Beállítások szakaszai",
+    "keys": {
+      "connectionsTitle": "Kapcsolatok",
+      "connectionsDescription": "Az API-kulcsok, amelyeken az ikermásod fut.",
+      "retrievalTitle": "Keresés",
+      "retrievalDescription": "Hogyan idézi fel az ikermásod a tudásodat csevegés közben.",
+      "indexed": "Indexelve",
+      "notIndexed": "Nincs indexelve",
+      "localVectorIndexTitle": "Helyi vektorindex",
+      "localVectorIndexDetail": "{chunks} darab · {kb} KB · {source}{built}",
+      "builtSuffix": " · létrehozva {date}",
+      "localVectorIndexEmpty": "Adj fájlokat a Tudás alatt, majd indexelj a vektorfájl létrehozásához.",
+      "missingOpenRouterKeyHint": "Adj hozzá egy OpenRouter kulcsot (fent a Kapcsolatok alatt) a keresési index létrehozásához.",
+      "imageCaptionNote": "A képek itt MI-felirat alapján indexelődnek — ez közelítés. Valódi képbeágyazásokhoz válts a fenti háttérnél a File Search-re.",
+      "set": "Beállítva",
+      "notProvisioned": "Nincs létrehozva",
+      "fileSearchStoreTitle": "File Search tárhely",
+      "fileSearchStoreEmpty": "Indexelj lentebb (vagy futtasd a provision-store-t) a tárhely létrehozásához és feltöltéséhez.",
+      "missingGeminiKeyHint": "Adj hozzá egy Gemini kulcsot (fent a Kapcsolatok alatt) a File Search tárhely létrehozásához.",
+      "retrievalOff": "A keresés ki van kapcsolva — az ikermás csak a personája alapján válaszol.",
+      "howKeysStoredLabel": "Hogyan tárolódnak a kulcsok",
+      "howKeysStoredTooltip": "Fejlesztés közben az <code>.env.local</code> fájlba mentve (éles környezetben a kiszolgáló környezeti változóiba). A leválasztás visszavonja a kulcsot. Kulcsok nélkül is fut az ikermás — egy demó válasz és csak personára épülő válaszok.",
+      "openRouterKeyLabel": "OpenRouter API-kulcs",
+      "geminiKeyLabel": "Gemini API-kulcs",
+      "required": "Kötelező",
+      "optional": "Opcionális",
+      "powers": "működteti:",
+      "capabilities": {
+        "chat": "Csevegés",
+        "interview": "Interjú",
+        "memory": "Emlékezet",
+        "fileSearch": "File Search",
+        "voiceInterview": "Hangos interjú"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Napi korlátok",
+      "dailyCapsDescription": "Naponta visszaállnak. Állítsd be bőkezűen, majd szigoríts, ha kell.",
+      "siteTokensPerDayLabel": "Oldal tokenjei / nap",
+      "siteTokensPerDayHint": "Összes token az összes látogatón át.",
+      "siteTurnsPerDayLabel": "Oldal körei / nap",
+      "siteTurnsPerDayHint": "Összes csevegési üzenet az egész oldalon.",
+      "perVisitorTurnsPerDayLabel": "Körök látogatónként / nap",
+      "perVisitorTurnsPerDayHint": "IP-nkénti üzenetkeret.",
+      "perTurnEstimateTitle": "Körönkénti becslés",
+      "perTurnEstimateDescription": "A tokenkeret előzetes terheléséhez használjuk, mielőtt egy modell válaszol.",
+      "simpleTurnLabel": "Egyszerű kör (token)",
+      "complexTurnLabel": "Összetett kör (token)",
+      "limitMessageTitle": "Korlátüzenet",
+      "limitMessageDescription": "A látogatóknak megjelenik, ha egy korlátot elértek.",
+      "spendTitle": "Költés (élőben az OpenRouterről)",
+      "spendDescription": "A valós MI-számlád, közvetlenül az OpenRouterről — a pénz egyetlen hiteles forrása.",
+      "loadingSpend": "Költés betöltése…",
+      "spendLoadFailed": "A költést most nem sikerült betölteni.",
+      "spendToday": "Ma",
+      "spendWeek": "Ezen a héten",
+      "spendMonth": "Ebben a hónapban",
+      "spendTotal": "Összesen",
+      "noSpendLimit": "<strong>Nincs költési korlát beállítva — a számlád korlátlan.</strong> Állíts be egyet a szigorú korlátozáshoz →",
+      "spendOfLimit": "{limit} korlátból {used}",
+      "spendRemaining": "{remaining} maradt",
+      "openRouterActivity": "OpenRouter-aktivitás",
+      "requestLogs": "Kéréseknaplók",
+      "perModelBreakdownNote": "a modellenkénti bontás és a naplók az OpenRouteren érhetők el.",
+      "connectKeyForSpend": "Csatlakoztass egy OpenRouter kulcsot a valós költés megtekintéséhez.",
+      "inAppCounters": "Alkalmazáson belüli számlálók",
+      "limitsOff": "korlátok kikapcsolva",
+      "siteWideToday": "Az egész oldalon ma: {turnsCap} körből {turns} · {tokensCap} tokenből {tokens}",
+      "perInstanceNote": "Éles környezetben példányonként hozzávetőleges — szerver nélküli példányonként számolva, így a fenti, valós pénzbeli igazság az OpenRouter.",
+      "protectionTitle": "Védelem",
+      "protectionDescription": "A fő kapcsoló a fenti összes korláthoz. Kikapcsolása megszünteti a költségfékeidet.",
+      "capHitNote": "Ha egy korlátot elérnek, a látogatók a barátságos korlátüzenetedet látják valódi modellhívás helyett. A korláton túl semmit sem számlázunk.",
+      "enforceUsageLimits": "Használati korlátok kikényszerítése",
+      "protectionOnHint": "Be — a korlátok védik az MI-keretedet.",
+      "protectionOffHint": "Ki — nincs alkalmazáson belüli korlát. Csak az OpenRouter kreditkorlátod tudja megállítani az elszabaduló számlát.",
+      "turnOffProtectionConfirm": "Kikapcsolod a használati védelmet?",
+      "turnOffProtectionBody": "Minden látogató <strong>látogatónkénti és oldalszintű korlát nélkül</strong> tud majd csevegni. Egy forgalmi csúcs vagy visszaélés felviheti az OpenRouter-számládat — már csak az OpenRouter kreditkorlátod tudja megállítani. Győződj meg róla, hogy beállítottad.",
+      "yesDisableProtection": "Igen, kapcsold ki a védelmet",
+      "cancel": "Mégse",
+      "setCreditLimit": "Kreditkorlát beállítása →"
+    },
+    "retrievalModel": {
+      "loading": "Betöltés…",
+      "label": "Emlékezetkereső modell · Gemini",
+      "separateModelLabel": "Miért külön Gemini-modell ez",
+      "separateModelTooltip": "A File Search csak Gemini, így ez Gemini marad, még ha a csevegésed OpenRouteren fut is. Megtalálja az illeszkedő részleteket; a csevegési modelled azokat felhasználva válaszol.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (legújabb)",
+        "flash": "Gemini Flash (legújabb)",
+        "pro": "Gemini Pro (legújabb)"
+      },
+      "modelHints": {
+        "flashLite": "Kereséshez ajánlott — leggyorsabb és legolcsóbb (csak az illeszkedő részletekre van szükségünk, nem egy kicsiszolt válaszra)",
+        "flash": "Magasabb minőség, de terhelés alatt lassabb lehet",
+        "pro": "Legmagasabb minőség, leglassabb"
+      },
+      "custom": "Egyéni…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Mentés",
+      "saved": "Mentve",
+      "save": "Mentés",
+      "latestAliasLabel": "Miért a -latest aliasok",
+      "latestAliasTooltip": "A <code>-latest</code> aliasok automatikusan a Google aktuális modelljét követik, így nem törnek el, amikor egy dátumozott azonosítót (mint a <code>gemini-2.5-flash</code>) kivonnak a forgalomból."
+    },
+    "backend": {
+      "loading": "Betöltés…",
+      "label": "Keresési háttér",
+      "labels": {
+        "local": "Helyi vektorok (gyors)",
+        "filesearch": "Gemini File Search (kezelt)",
+        "none": "Ki (csak persona)"
+      },
+      "hints": {
+        "local": "1 mp alatt · beágyazások a content/.vectors.json fájlban · nincs adatbázis. Portfólió méretű korpuszhoz a legjobb.",
+        "filesearch": "Nulla infrastruktúra · kezeli a PDF-eket és a nagy korpuszokat · lassabb (lekérdezésenként egy LLM-generálást futtat).",
+        "none": "Nincs keresés — az ikermás csak a personája alapján válaszol."
+      },
+      "saving": "Mentés",
+      "saved": "Mentve",
+      "save": "Mentés",
+      "saveThenReindex": "Ments, majd indexeld újra lentebb, hogy az új háttérnek legyen adata."
+    },
+    "showSources": {
+      "loading": "Betöltés…",
+      "label": "Források megjelenítése a csevegésben",
+      "description": "Engedd, hogy a látogatók lássák a számozott forrásnyugtákat, amelyekre minden válasz épül (kattints egy számra az illeszkedő részletek megnyitásához). Kapcsold ki az adatvédelem érdekében — az ikermásod továbbra is használja a korpuszodat, csak nem fedi fel, miből merített."
+    }
+  },
+  "adminDeploy": {
+    "title": "Közzététel",
+    "subtitle": "Tedd közzé az ikermásodat a világnak. Jelenleg ide ment: <strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "Indítás előtti ellenőrzés",
+      "allPass": "Minden kötelező ellenőrzés sikeres. Biztonságosan közzéteheted.",
+      "needAttention": "{count, plural, one {# kötelező elem figyelmet igényel.} other {# kötelező elem figyelmet igényel.}}",
+      "statusReady": "Kész",
+      "statusActionNeeded": "Beavatkozás szükséges",
+      "tagRequired": "kötelező",
+      "tagOptional": "opcionális",
+      "openrouter": {
+        "on": "A csevegés élő modelleket fog használni.",
+        "off": "Nélküle a csevegés demó módban fut."
+      },
+      "gemini": {
+        "label": "Gemini API-kulcs",
+        "on": "A keresés elérhető.",
+        "off": "Nélküle a csevegés csak a persona alapján válaszol."
+      },
+      "store": {
+        "off": "Hozz létre egy tárhelyet a hivatkozások engedélyezéséhez."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (admin kapu)",
+        "on": "A közzétett Studio védett — egy egyező tw_admin sütivel oldhatod fel.",
+        "off": "Állítsd be az ADMIN_TOKEN értéket a közzététel előtt, különben az /admin zárolva marad éles környezetben. (Az OWNER_EMAIL NEM kapuzza az admint — csak megkerüli a használati korlátokat.)"
+      },
+      "gitMode": {
+        "label": "Git módú admin (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "A mentések a repódba kommitolnak.",
+        "onIncomplete": "CONFIG_STORE=github, de a GITHUB_* hiányos — a mentések helyi fájlokra esnek vissza.",
+        "off": "Opcionális: állítsd be a CONFIG_STORE=github értéket, hogy adatbázis nélkül szerkeszthesd a közzétett oldalt."
+      }
+    },
+    "vercel": {
+      "cardTitle": "Közzététel a Vercelen",
+      "cardDescription": "A leggyorsabb út egy élő URL-hez.",
+      "step1": "Töltsd fel ezt a repót a GitHubra.",
+      "step2": "A Vercelen kattints az <strong>Add New → Project</strong> elemre, és importáld a repót (a keretrendszert automatikusan Next.js-ként ismeri fel).",
+      "step3": "Add hozzá az alábbi környezeti változókat a Project → Settings → Environment Variables alatt.",
+      "step4": "Tedd közzé. Az ikermásod élő.",
+      "openButton": "Vercel megnyitása"
+    },
+    "env": {
+      "cardTitle": "Környezeti változók",
+      "cardDescription": "Illeszd be a Vercelbe, és töltsd ki a titkokat.",
+      "copyButton": "Környezet másolása"
+    },
+    "domain": {
+      "cardTitle": "Egyéni domain",
+      "cardDescription": "Tedd a sajátoddá.",
+      "body": "A Vercel → Project → Settings → Domains alatt add hozzá a domainedet, és kövesd a DNS-utasításokat. Ezután frissítsd a <code>NEXT_PUBLIC_SITE_URL</code> értékét a végleges URL-re, hogy a metaadatok és a linkelőnézetek helyesen feloldódjanak."
+    },
+    "copyButton": {
+      "copy": "Másolás",
+      "copied": "Másolva"
+    }
+  },
+  "adminKnowledge": {
+    "title": "Tudás",
+    "subtitle": "Minden, amire az ikermásod épít — a dokumentumok és jegyzetek, amelyekre alapoz, valamint a portfóliódban megjelenő projektek.",
+    "explore": "Felfedezés",
+    "add": "Hozzáadás",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "delete": "Törlés",
+    "sectionsNav": "Tudás szakaszai",
+    "untitledProject": "Cím nélküli projekt",
+    "projectNamePlaceholder": "Projekt neve",
+    "filterPlaceholder": "Szűrés…",
+    "readOnlyHere": " · itt csak olvasható",
+    "itemCount": "{count, plural, =0 {Nincs elem} one {# elem} other {# elem}}",
+    "noMatches": "Nincs találat erre: „{filter}”.",
+    "renameAria": "{name} átnevezése",
+    "actionsForAria": "{name} műveletei",
+    "deleteProjectAria": "Projekt törlése",
+    "backToProjects": "Vissza a Projektekhez",
+    "tabs": {
+      "documents": "Dokumentumok",
+      "projects": "Projektek"
+    },
+    "documentsFootnote": {
+      "lead": "A feltöltések és szerkesztések automatikusan újraindexelődnek. Tömegesen módosítottál fájlokat a Stúdión kívül?",
+      "link": "Újraindexelés a Beállításokban",
+      "tail": "az ikermásod emlékezetének frissítéséhez."
+    },
+    "toast": {
+      "deleteFailed": "Nem sikerült törölni a fájlt.",
+      "removed": "{name} eltávolítva",
+      "networkError": "Hálózati hiba — nem sikerült törölni."
+    },
+    "addMenu": {
+      "uploadFiles": "Fájlok feltöltése",
+      "importFromUrl": "Importálás URL-ből",
+      "writeNote": "Jegyzet írása",
+      "add": "Hozzáadás",
+      "cancel": "Mégse",
+      "fetchAndSave": "Lekérés és mentés"
+    },
+    "urlImporter": {
+      "placeholder": "https://pelda.hu/cikk",
+      "fetchAndSave": "Lekérés és mentés"
+    },
+    "emptyState": {
+      "title": "Még nincsenek emlékek",
+      "writable": "Adj hozzá egy dokumentumot, importálj egy URL-t, vagy interjúztasd az ikermásod hangon — itt minden megalapozza a válaszait.",
+      "readOnly": "Adj dokumentumokat (.md / .txt / .pdf / .docx / képek …) a content/ mappához a repóban, hogy legyen mire alapoznia az ikermásodnak."
+    },
+    "table": {
+      "caption": "Tudásdokumentumok",
+      "name": "Név",
+      "type": "Típus",
+      "size": "Méret",
+      "actions": "Műveletek"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "MI-felirat",
+        "tip": "A kép MI-felirata révén kereshető — ez közelítés. Valódi képbeágyazásokhoz válts a keresési hátteret File Search-re."
+      },
+      "notIndexed": {
+        "label": "Nincs indexelve",
+        "tip": "Ez a formátum csak a File Search háttérrel alapozható meg."
+      }
+    },
+    "rowActions": {
+      "view": "Megtekintés",
+      "actions": "Műveletek",
+      "open": "Megnyitás",
+      "rename": "Átnevezés",
+      "autoManaged": "Automatikusan kezelt",
+      "delete": "Törlés"
+    },
+    "deleteDocument": {
+      "title": "Törlöd ezt a dokumentumot?",
+      "description": "A(z) <name></name> eltávolításra kerül a korpuszodból, és az ikermásod emlékezete újraindexelődik nélküle. Ez nem vonható vissza."
+    },
+    "deleteProject": {
+      "title": "Törlöd ezt a projektet?",
+      "description": "A(z) <name></name> eltávolításra kerül a portfóliódból. A hozzá tartozó fájlok és jegyzetek a korpuszodban maradnak. Ez nem vonható vissza.",
+      "fallbackName": "Ez a projekt",
+      "confirmLabel": "Projekt törlése"
+    },
+    "projectsEmpty": "Még nincs projekt — használd a fenti <add>Hozzáadás</add> gombot.",
+    "status": {
+      "live": "Élő",
+      "wip": "Folyamatban",
+      "archived": "Archivált"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "Élő",
+      "wip": "Folyamatban",
+      "archived": "Archivált"
+    },
+    "notFound": {
+      "title": "A projekt nem található",
+      "description": "Egyetlen projekt sem felel meg ennek: <slug></slug>. Lehet, hogy átnevezték vagy eltávolították."
+    },
+    "fields": {
+      "name": "Név",
+      "slug": "Egyedi azonosító",
+      "slugHint": "URL-barát, kebab-case.",
+      "slugHintLocked": "Zárolva — ehhez a projekthez csatolt tartalom (README/feltöltések) tartozik, így az URL-je nem változhat.",
+      "description": "Leírás",
+      "tags": "Címkék",
+      "tagsHint": "Vesszővel elválasztva.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "Év",
+      "yearPlaceholder": "2025",
+      "status": "Állapot",
+      "statusHint": "Jelvényként jelenik meg a kártyán.",
+      "icon": "Ikon",
+      "iconHint": "Opcionális. Lecseréli a kezdőbetűs jelvényt.",
+      "liveUrl": "Élő URL",
+      "liveUrlHint": "A közzétett alkalmazás (opcionális).",
+      "liveUrlPlaceholder": "https://pelda.hu",
+      "repoUrl": "Repó URL",
+      "repoUrlHint": "GitHub vagy forrás (opcionális).",
+      "repoUrlPlaceholder": "https://github.com/te/repo"
+    },
+    "caseStudy": {
+      "title": "Esettanulmány (opcionális)",
+      "description": "Adj mélyebb narratívát a projekt részletoldalához.",
+      "problem": "Probléma",
+      "approach": "Megközelítés",
+      "outcome": "Eredmény",
+      "learning": "Tanulság",
+      "learningHint": "Mit tanultál? (opcionális)"
+    },
+    "dropzone": {
+      "prompt": "Húzz ide <md></md> / <txt></txt> fájlokat, vagy",
+      "uploadFiles": "Fájlok feltöltése",
+      "savedAs": "Elmentve <pattern></pattern> néven, és indexelve a korpuszoddal.",
+      "noFiles": "Ehhez a projekthez még nem töltöttél fel fájlt."
+    },
+    "docEditor": {
+      "newNoteTitle": "Új jegyzet",
+      "backToKnowledge": "Vissza a Tudáshoz",
+      "deleteAria": "{name} törlése",
+      "confirmDeleteAria": "{name} törlésének megerősítése — végleges",
+      "delete": "Törlés",
+      "confirmDelete": "Törlés megerősítése",
+      "confirmDeleteStatus": "Nyomd meg újra a törlés megerősítését a dokumentum végleges eltávolításához.",
+      "fileNameLabel": "Fájlnév",
+      "fileNameHint": ".md, .mdx vagy .txt — ha elhagyod a kiterjesztést, alapból .md lesz.",
+      "tabSource": "Forrás",
+      "tabEdit": "Szerkesztés",
+      "tabPreview": "Előnézet",
+      "textareaSourceAria": "Dokumentum forrása",
+      "textareaContentAria": "Dokumentum tartalma (markdown)",
+      "textareaPlaceholder": "# Cím\n\nÍrj markdownban — tények, történetek, projektek, vélemények…",
+      "nothingToPreview": "Még nincs mit megjeleníteni.",
+      "reindexAfterSaving": "Újraindexelés mentés után",
+      "reindexNeedsKey": "Adj hozzá egy Gemini kulcsot az újraindexeléshez",
+      "createNote": "Jegyzet létrehozása",
+      "save": "Mentés",
+      "binary": {
+        "imageTitle": "Ez egy kép",
+        "binaryTitle": "Ez egy bináris dokumentum",
+        "imageBody": "A képek a Gemini File Search (multimodális) révén indexelődnek, de itt nem tekinthetők meg előnézetben és nem szerkeszthetők.",
+        "binaryBody": "Ez a fájl a Gemini File Search révén indexelődik, de itt nem tekinthető meg előnézetben és nem szerkeszthető szövegként.",
+        "replaceHint": "A cseréhez töröld és töltsd fel újra."
+      },
+      "toast": {
+        "nameRequired": "Adj nevet a jegyzetnek (pl. notes.md).",
+        "saveFailed": "Nem sikerült menteni.",
+        "reindexFailed": "Mentve, de az újraindexelés nem sikerült — próbáld újra a Beállításokból.",
+        "created": "{name} létrehozva",
+        "saved": "{name} mentve",
+        "reindexedDescription": "Újraindexelve az ikermásod emlékezetébe.",
+        "reindexHintDescription": "Indexeld újra a Beállításokban az ikermásod emlékezetének frissítéséhez.",
+        "saveNetworkError": "Hálózati hiba — nem sikerült menteni.",
+        "deleteFailed": "Nem sikerült törölni.",
+        "removed": "{name} eltávolítva",
+        "deleteNetworkError": "Hálózati hiba — nem sikerült törölni."
+      }
+    },
+    "reindex": {
+      "indexing": "Indexelés…",
+      "reindex": "Újraindexelés",
+      "indexNow": "Indexelés most",
+      "rebuildHint": "Újraépíti az indexet a jelenlegi korpuszodból.",
+      "firstTimeHint": "Először építi fel az indexet.",
+      "toast": {
+        "indexFailed": "Nem sikerült indexelni.",
+        "reindexed": "Korpuszod újraindexelve",
+        "freshIndex": "Új index létrehozva",
+        "itemCount": "{count, plural, one {# elem.} other {# elem.}}",
+        "networkError": "Hálózati hiba — nem sikerült indexelni."
+      }
+    },
+    "graph": {
+      "canvasAria": "Tudásgráf: {nodeCount} összekapcsolt csomópont {docCount, plural, one {# dokumentumon} other {# dokumentumon}}, projekteken, témákon és címkéken át. Használd a nyílbillentyűket a pásztázáshoz, a plusz és mínusz billentyűket a nagyításhoz.",
+      "zoomIn": "Nagyítás",
+      "zoomOut": "Kicsinyítés",
+      "resetView": "Nézet visszaállítása",
+      "closeDetails": "Részletek bezárása",
+      "detailsAria": "{kind} részletei: {label}",
+      "openDocument": "Dokumentum megnyitása",
+      "open": "Megnyitás",
+      "linkedTo": "Kapcsolódik ehhez: {list}.",
+      "standalone": "Még nem kapcsolódik más témákhoz vagy projektekhez — önálló forrás.",
+      "kind": {
+        "self": {
+          "label": "Te",
+          "blurb": "Az ikermásod középpontja — minden ide kapcsolódik vissza."
+        },
+        "document": {
+          "label": "Dokumentum",
+          "blurb": "Egy forrásfájl, amelyből az ikermásod merít."
+        },
+        "topic": {
+          "label": "Téma",
+          "blurb": "Egy szakaszcím, amely közös a dokumentumaidban."
+        },
+        "project": {
+          "label": "Projekt",
+          "blurb": "Valami, amit megépítettél."
+        },
+        "tag": {
+          "label": "Címke",
+          "blurb": "Egy téma, amely közös a projektekben."
+        }
+      },
+      "legend": {
+        "self": "Te",
+        "documents": "Dokumentumok",
+        "topics": "Témák",
+        "projects": "Projektek",
+        "tags": "Címkék"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# dokumentum} other {# dokumentum}}",
+        "topic": "{count, plural, one {# téma} other {# téma}}",
+        "project": "{count, plural, one {# projekt} other {# projekt}}",
+        "tag": "{count, plural, one {# címke} other {# címke}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {Dokumentum} other {Dokumentumok}}",
+        "topic": "{count, plural, one {Téma} other {Témák}}",
+        "project": "{count, plural, one {Projekt} other {Projektek}}",
+        "tag": "{count, plural, one {Címke} other {Címkék}}"
+      }
+    },
+    "map": {
+      "closeMap": "Térkép bezárása",
+      "close": "Bezárás",
+      "emptyTitle": "A térképed bővül, ahogy emlékeket adsz hozzá",
+      "emptyBody": "Adj hozzá egy dokumentumot, vagy interjúztasd az ikermásod, és a rólad megtanult kapcsolatok itt rajzolódnak ki."
+    },
+    "projectIcon": {
+      "uploadAria": "Projektikon feltöltése",
+      "remove": "Eltávolítás",
+      "hint": "Négyzet alakú PNG/SVG. A kezdőbetűkre esik vissza.",
+      "toast": {
+        "notImage": "Kérlek, válassz képfájlt.",
+        "tooLarge": "Ez a kép túl nagy (max. 8 MB).",
+        "readFailed": "Nem sikerült beolvasni a képet — próbálj egy másikat."
+      }
+    },
+    "interviewAbout": "Interjú erről: {name}",
+    "interviewAboutThis": "Interjú erről"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "Akadálymentességi pontszám: {score} a 100-ból",
+    "a11yBadgeTitle": "WCAG AA pontszám {score}/100 (a világos/sötét közül a rosszabb)",
+    "add": "Hozzáadás",
+    "appIconsNote": "Az alkalmazásikonok automatikusan a logódat használják.",
+    "applyAndSave": "Alkalmazás és mentés",
+    "attachScreenshot": "Képernyőkép csatolása",
+    "autoFixToAA": "Automatikus javítás AA-ra",
+    "borderRadius": "Lekerekítés",
+    "brandBasics": "Arculati alapok",
+    "brandBasicsDescription": "A logód és a lábléc kreditjelvénye. A név és a szlogen az Identitásban található.",
+    "brandLoading": "Arculat betöltése…",
+    "brandSaved": "Mentve ✓",
+    "colorsEditingPrefix": "A(z)",
+    "colorsEditingSuffix": "mód palettáját szerkeszted. A másik oldal szerkesztéséhez válts módot a felső sávban.",
+    "copied": "Másolva",
+    "copyCss": "CSS másolása",
+    "describeTheVibe": "Írd le a hangulatot",
+    "failingPairs": "Bukott párok · {count}",
+    "fontCustomCurrent": "jelenlegi",
+    "fontCustomOption": "Egyéni — {family}",
+    "fontFallbackNote": "A betűkészletek egy rendszercsaládra esnek vissza, így az előnézet mindig megjelenik, még ha egy webfont nincs is helyileg telepítve.",
+    "fontFamily": "Betűcsalád",
+    "fontMono": "Monospace",
+    "fontMonoPlaceholder": "Válassz monospace-t…",
+    "fontPickPlaceholder": "Válassz betűtípust…",
+    "fontSans": "Sans-serif",
+    "fontSansPlaceholder": "Válassz sans-serif-et…",
+    "fontSerif": "Serif",
+    "fontSerifPlaceholder": "Válassz serifet…",
+    "footNote": "WCAG 2.1 · szöveg 4,5:1 (AA) / 7:1 (AAA), felületi elemek 3:1 (1.4.11). A dekoratív szegélyek tájékoztató jellegűek — nem számítanak bele a pontszámba. Az áttetsző értékek a hátterükre vannak komponálva.",
+    "generate": "Generálás",
+    "generateSubtitle": "Írj le egy hangulatot, dobj be egy képernyőképet, vagy illessz be egy URL-t.",
+    "generateTitle": "Téma generálása",
+    "groupDecorative": "Dekoratív",
+    "groupText": "Szöveg",
+    "groupUiElements": "Felületi elemek",
+    "keyGateAddOneIn": "Adj hozzá egyet itt:",
+    "keyGatePrefix": "Az MI-generáláshoz szükséges egy",
+    "keyGateSettingsLink": "Beállítások → Kulcsok",
+    "keyGateSuffix": "— vagy használd a Lepj meg gombot, válassz egy előbeállítást, vagy szerkeszd közvetlenül a tokeneket.",
+    "letterSpacing": "Betűköz",
+    "letterSpacingNotePrefix": "Az előnézeti felület alapértelmezett betűköze. Komponensenként felülírhatod a",
+    "letterSpacingNoteSuffix": "segédosztályokkal.",
+    "levelLarge": "Nagy",
+    "levelSubtle": "Finom",
+    "logoStyle": "Logóstílus",
+    "logoStyleMonogram": "Monogram (a kezdőbetűim)",
+    "logoStylePhoto": "A személyes fotóm újrahasznosítása",
+    "logoStyleUpload": "Logó feltöltése",
+    "logoStyleWordmark": "Oldal neve (szöveg)",
+    "logoUpload": {
+      "errorNotImage": "Kérlek, válassz képfájlt.",
+      "errorTooLarge": "Ez a kép túl nagy (max. 8 MB).",
+      "errorReadFailed": "Nem sikerült beolvasni a képet — próbálj egy másikat.",
+      "uploadAriaLabel": "Logó feltöltése",
+      "description": "Átlátszó hátterű PNG vagy SVG működik a legjobban. Ha beállítod, a fejlécben lecseréli az oldal nevét.",
+      "remove": "Logó eltávolítása"
+    },
+    "modeDark": "sötét",
+    "modeDarkLabel": "Sötét",
+    "modeLight": "világos",
+    "modeLightLabel": "Világos",
+    "modeSwitch": {
+      "switchToDark": "Váltás sötét módra",
+      "switchToLight": "Váltás világos módra",
+      "colorMode": "Színmód",
+      "lightMode": "Világos mód",
+      "darkMode": "Sötét mód"
+    },
+    "openColorPicker": "Színválasztó megnyitása ehhez: {token}",
+    "outOf100": "/100",
+    "pasteUrl": "URL beillesztése",
+    "photoHint": "Az Identitásból veszi a személyes fotódat.",
+    "photoHintNoAvatar": "Az Identitásból veszi a személyes fotódat — előbb adj hozzá egyet az Identitásban.",
+    "poweredByLabel": "„Üzemelteti” jelvény megjelenítése",
+    "presetCurrentTheme": "Jelenlegi téma",
+    "presetCustom": "Egyéni",
+    "presetCustomAaFixed": "Egyéni (AA-javítva)",
+    "presetFromScreenshot": "Képernyőképből",
+    "presetFromUrl": "Innen: {host}",
+    "presetFromVibe": "Hangulat: {vibe}",
+    "presets": "Előbeállítások",
+    "previewCards": "Kártyák",
+    "previewDashboard": "Irányítópult",
+    "previewPalette": "Paletta",
+    "previewSite": "Oldal",
+    "previewTypography": "Tipográfia",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "Nincs",
+    "radiusNote": "Egyetlen forrás — az sm/md/lg/xl exportkor származtatódik.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "Téma véletlenszerűsítése",
+    "randomizeTitle": "Véletlenszerűsítés",
+    "removeImage": "Kép eltávolítása",
+    "removeUrl": "URL eltávolítása",
+    "requirementAdvisory": "tájékoztató",
+    "save": "Mentés",
+    "saveBrand": "Arculat mentése",
+    "saving": "Mentés…",
+    "shadow": "Árnyék",
+    "shadowBold": "Erősebb kiemelés, az alapértelmezett átlátszatlanság ~2-szerese.",
+    "shadowBrutal": "Kemény eltolások, elmosódás nélkül — brutalizmushoz / neobrutalizmushoz.",
+    "shadowDefault": "shadcn alapértelmezések — finom kiemelés.",
+    "shadowNone": "Lapos — sehol sincs árnyék.",
+    "shadowSoft": "Finom környezeti mélység, alacsony kontraszt.",
+    "subtitleAllPairsAA": "Minden pár eléri az AA-t.",
+    "subtitleFailingAA": "{count, plural, one {# pár} other {# pár}} nem éri el az AA-t.",
+    "subtitleNoHardFailures": "Nincs súlyos hiba.",
+    "surpriseMe": "Lepj meg",
+    "tabA11y": "Akadálym.",
+    "tabBrand": "Arculat",
+    "tabColors": "Színek",
+    "tabControls": "Vezérlők",
+    "tabGenerate": "Generálás",
+    "tabOther": "Egyéb",
+    "tabPreview": "Előnézet",
+    "tabType": "Tipográfia",
+    "themeSuggestionsAriaLabel": "Témajavaslatok",
+    "themeToggle": {
+      "toggleDarkMode": "Sötét mód váltása"
+    },
+    "toastAlreadyAA": "Már AA — nincs mit javítani.",
+    "toastAutoFixedToAA": "Automatikusan AA-ra javítva.",
+    "toastChooseImage": "Kérlek, válassz képfájlt.",
+    "toastClipboardBlocked": "A vágólap blokkolva — nem sikerült másolni.",
+    "toastCopied": "A globals.css a vágólapra másolva",
+    "toastFixedToAA": "{count, plural, one {# pár} other {# pár}} AA-ra javítva",
+    "toastFixedToAADescription": "Az árnyalat és a telítettség megőrizve.",
+    "toastGenerateFailed": "Nem sikerült témát generálni — próbáld újra.",
+    "toastGenerateNetworkError": "Hálózati hiba — nem sikerült generálni.",
+    "toastImageReadFailed": "Nem sikerült beolvasni a képet — próbálj egy másikat.",
+    "toastImageTooLarge": "Ez a kép túl nagy (max. 8 MB).",
+    "toastRandomized": "Véletlenszerűsítve · {label}",
+    "toastSaveFailed": "Nem sikerült menteni a témát.",
+    "toastSaveNetworkError": "Hálózati hiba — nem sikerült menteni.",
+    "toastSaved": "Elmentve az app/theme.css fájlba — töltsd újra, hogy az egész oldalon érvényesüljön",
+    "toastSurprise": "Meglepetés · {label}",
+    "toastThemeGenerated": "Téma generálva",
+    "tokenOnToken": "{fg} ezen: {bg}",
+    "trackingNormal": "Normál",
+    "trackingTight": "Szűk",
+    "trackingTighter": "Szűkebb",
+    "trackingWide": "Széles",
+    "trackingWider": "Szélesebb",
+    "trackingWidest": "Legszélesebb",
+    "typeYourOwnVibePrefix": "Vagy írd be a saját hangulatodat lentebb. · nyomd meg a",
+    "typeYourOwnVibeSuffix": "billentyűt a keveréshez",
+    "urlPlaceholder": "Illessz be egy URL-t — pl. linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "Első indítási beállítás"
+    },
+    "nav": {
+      "back": "Vissza",
+      "next": "Tovább",
+      "saving": "Mentés…",
+      "saved": "Mentve",
+      "finishAndSave": "Befejezés és mentés"
+    },
+    "preview": {
+      "show": "Oldalad előnézete",
+      "hide": "Előnézet elrejtése",
+      "liveLabel": "Élő előnézet",
+      "defaultName": "A neved",
+      "defaultRole": "A szereped",
+      "defaultHeroSubtitle": "Kérdezz a munkámról, az ízlésemről vagy arról, min dolgozom éppen.",
+      "defaultCtaLabel": "Lépj kapcsolatba",
+      "defaultComposerPlaceholder": "Kérdezz bármit…",
+      "portfolio": "Portfólió",
+      "newChat": "Új csevegés",
+      "searchChats": "Csevegések keresése",
+      "projects": "Projektek",
+      "recent": "Legutóbbi",
+      "recentChatExample": "Mit építettél mostanában?",
+      "heroGreeting": "Szia, {firstName} vagyok."
+    },
+    "previewMode": {
+      "light": "Világos",
+      "system": "Rendszer",
+      "dark": "Sötét",
+      "ariaLabel": "Előnézet {mode} módban"
+    },
+    "interview": {
+      "defaultName": "az ikermásod"
+    },
+    "save": {
+      "configFailed": "A konfiguráció mentése sikertelen ({status})",
+      "themeFailed": "A téma mentése sikertelen ({status})",
+      "genericError": "Valami hiba történt mentés közben.",
+      "defaultHeroSubtitle": "Kérdezz a munkámról, az ízlésemről vagy arról, min dolgozom éppen.",
+      "defaultComposerPlaceholder": "Mit szeretnél tudni?"
+    },
+    "steps": {
+      "identity": {
+        "label": "Identitás",
+        "title": "Ki az ikermásod?",
+        "blurb": "Csak a neved és a szereped — a többit az ikermásod kitölti."
+      },
+      "brand": {
+        "label": "Arculat",
+        "title": "Tedd a sajátoddá",
+        "blurb": "Válassz egy megjelenést — az egész oldalon előnézetben látszik. A linkek opcionálisak."
+      },
+      "models": {
+        "label": "Modellek",
+        "title": "Válaszd ki az agyat",
+        "blurb": "Válaszd ki a modellt, amellyel az ikermásod válaszol."
+      },
+      "usage": {
+        "label": "Használat",
+        "title": "Állítsd be a védőkorlátaidat",
+        "blurb": "Napi korlátok, hogy az MI-kereted az ellenőrzésed alatt maradjon."
+      },
+      "corpus": {
+        "label": "Emlékezet",
+        "title": "Add meg a történeted",
+        "blurb": "Hagyd, hogy az ikermásod interjúztasson — vagy illessz be / tölts fel néhány dolgot. Ezt ki is hagyhatod."
+      },
+      "review": {
+        "label": "Áttekintés",
+        "title": "Áttekintés és indítás",
+        "blurb": "Erősíts meg mindent, majd ments és indulj élesben."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "A neved",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "Szerep vagy szakma",
+        "placeholder": "Alkalmazott MI, UX-vezető"
+      },
+      "derivedHint": "Ennyi kell csak — az ikermásod köszöntése, főcíme és hero szövege ebből töltődik ki. Módosíts bármit lentebb most, vagy finomítsd később az adminban, a Theme Studio felületen, vagy úgy, hogy az ikermásod <interview>interjúztat téged</interview>.",
+      "voiceSection": {
+        "title": "Hangod és részleteid finomhangolása",
+        "description": "Köszöntés, főcím, életrajz és védőkorlátok — mind opcionális."
+      },
+      "shortBio": {
+        "label": "Rövid életrajz",
+        "placeholder": "Egy-két mondat arról, ki vagy és mit építesz.",
+        "hint": "Egy megalapozó összefoglaló. A teljes történeted a korpuszban él, amelyet később szinkronizálsz."
+      },
+      "headline": {
+        "label": "Fejléc főcím",
+        "placeholder": "Alkalmazott MI, UX-vezető az Acme-nél"
+      },
+      "subheadline": {
+        "label": "Fejléc alcím",
+        "placeholder": "Egy rövid szlogen (opcionális)"
+      },
+      "greeting": {
+        "label": "Csevegési köszöntés",
+        "placeholder": "Szia — {name} MI-változata vagyok. Kérdezz a munkámról, a projektjeimről vagy a hátteremről.",
+        "hint": "Az első üzenet, amelyet a látogató lát a csevegés megnyitásakor."
+      },
+      "positioning": {
+        "label": "Hang és pozicionálás",
+        "placeholder": "Válaszolj egyes szám első személyben, melegen és tömören. Maradj a lekért kontextusnál — soha ne találj ki tényeket.",
+        "hint": "A rendszerüzenetbe ágyazott szabad szöveges szabályok — hangnem, keretezés és az ismeretlenek kezelése."
+      },
+      "guardrails": {
+        "label": "Védőkorlátok",
+        "placeholder": "Csak a lekért KONTEXTUS által alátámasztott tényeket állítsd.\nSoha ne találj ki munkaadókat, dátumokat vagy mutatószámokat.\nHa bizonytalan vagy, mondd ki, és ajánld fel a kapcsolatfelvételt.",
+        "hint": "Soronként egy szigorú szabály. A rendszerüzenetben szigorúan kikényszerítve."
+      },
+      "linksSection": {
+        "title": "Hol találnak meg",
+        "description": "Az oldaladon megjelenő linkek — és hasznos kontextus az ikermásodnak. Mind opcionális."
+      },
+      "email": {
+        "label": "E-mail"
+      },
+      "derived": {
+        "whoNamed": "{first} MI-ikermása",
+        "whoUnnamed": "egy MI-ikermás",
+        "greeting": "Szia — {who} vagyok. Kérdezz a munkámról, arról, hogyan gondolkodom, vagy hogy min dolgozom.",
+        "shortBio": "{role}. Kérdezz a munkámról, arról, hogyan gondolkodom, és hogy min dolgozom.",
+        "positioningWithRole": "Válaszolj egyes szám első személyben, melegen és tömören, mint egy megfontolt, tapasztalt {role}. Maradj a lekért kontextusnál — soha ne találj ki tényeket, titulusokat, dátumokat vagy számokat. Az eredménnyel kezdd, aztán a hogyannal. Ha nem tudod, mondd ki, és ajánld fel a kapcsolatfelvételt.",
+        "positioning": "Válaszolj egyes szám első személyben, melegen és tömören. Maradj a lekért kontextusnál — soha ne találj ki tényeket, titulusokat, dátumokat vagy számokat. Az eredménnyel kezdd, aztán a hogyannal. Ha nem tudod, mondd ki, és ajánld fel a kapcsolatfelvételt."
+      }
+    },
+    "brand": {
+      "themeLabel": "Téma",
+      "themeDescription": "Dobd el a kockát, vagy válassz egy kezdőpalettát — az egész oldal (színek, sarkok, árnyékok, betűtípusok) azonnal frissül. Hagyd érintetlenül a jelenlegi téma megtartásához.",
+      "ctaSection": {
+        "title": "Cselekvésre ösztönzés és lábléc",
+        "description": "A fejléc gombod és az „üzemelteti” kredit — mind opcionális."
+      },
+      "ctaLabel": {
+        "label": "Fejléc gomb felirata",
+        "placeholder": "Lépj kapcsolatba"
+      },
+      "ctaHref": {
+        "label": "Fejléc gomb linkje"
+      },
+      "poweredBy": {
+        "label": "„Üzemelteti a Twinfolio” megjelenítése",
+        "description": "Egy kis lábléckredit. Kapcsold ki egy teljesen saját márkás oldalhoz."
+      }
+    },
+    "models": {
+      "defaultLabel": "Alapértelmezett modell",
+      "loadingCatalog": "Katalógus betöltése…",
+      "catalogFailed": "Nem sikerült betölteni az élő katalógust — add meg közvetlenül egy OpenRouter modell azonosítóját.",
+      "pickerPlaceholder": "Válaszd ki az alapértelmezett modellt…",
+      "freeNote": "<strong>Az ingyenes modellek itt remekül működnek.</strong> Az OpenRouter 0 dolláros modelljei ugyanazon a csevegési API-n futnak (sebességkorlátozással — nagyjából 20/perc és 50/nap, ~1000/nap, ha már feltöltöttél 10 dollár kreditet). Az ikermásod emlékezete mindenképp a Gemini File Search-ön fut, így egy ingyenes modell nincs hatással a keresésre."
+    },
+    "usage": {
+      "intro": "Az ikermásod a <your>te</your> MI-keretedből fut. Ezek a korlátok megakadályozzák, hogy egyetlen látogató — vagy egy forgalmas nap — kiürítse.",
+      "enforce": {
+        "label": "Használati korlátok kikényszerítése",
+        "description": "Kikapcsolva az alábbi korlátokat figyelmen kívül hagyja, és a csevegés mérés nélküli."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "Látogatónként / nap",
+          "hint": "Hány kört kap egy látogató naponta."
+        },
+        "siteTurns": {
+          "label": "Oldal körei / nap",
+          "hint": "Összes kör az összes látogatón át."
+        },
+        "siteTokens": {
+          "label": "Oldal tokenjei / nap",
+          "hint": "Napi összes tokenkeret."
+        }
+      },
+      "cost": {
+        "title": "Becsült költség ezeknél a korlátoknál",
+        "freeModel": "Ingyenes modell",
+        "perDay": "/nap",
+        "perVisitorCaption": "Látogatónként, a korlátjuknál",
+        "siteWideCaption": "Oldalszintű felső határ",
+        "footnote": "Durva becslés <model></model> használatával, ~{tokens} token/kör mellett — a tényleges költség az üzenethosszal változik."
+      },
+      "limitMessage": {
+        "label": "Korlát elérése üzenet",
+        "placeholder": "Ez a demó a tulajdonos saját MI-keretéből fut, amely mára elfogyott. Kérlek, nézz vissza holnap.",
+        "hint": "A látogatónak megjelenik, ha bármely korlátot elérik."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "Csatlakoztasd a kulcsaidat",
+        "description": "Szükséges az interjúhoz, a csevegéshez és az emlékezethez — a környezetedbe mentve, soha többé nem jelenik meg.",
+        "intro": "Az ikermásod az OpenRouteren keresztül <talks>beszél</talks>, és a Gemini File Search-ön keresztül <remembers>emlékezik</remembers> — egy kezelt, adatbázis nélküli tárhely.",
+        "openrouterLabel": "OpenRouter API-kulcs",
+        "geminiLabel": "Gemini API-kulcs"
+      },
+      "interview": {
+        "title": "Hagyd, hogy az ikermásod interjúztasson",
+        "recommended": "Ajánlott",
+        "descriptionVoice": "Egy valós idejű hangos csevegés (vagy gépelhetsz helyette) — kérdez a munkádról, és a válaszaidat gazdag korpuszbejegyzésekké alakítja, itt helyben, néhány perc alatt.",
+        "descriptionText": "Kérdez a munkádról, és a válaszaidat gazdag korpuszbejegyzésekké alakítja — a legtöbb kontextus, amit megadhatsz, néhány perc alatt.",
+        "startButton": "Interjú indítása",
+        "needKey": "Adj hozzá egy OpenRouter kulcsot (szöveg) vagy egy Gemini kulcsot (hang) fentebb az engedélyezéséhez.",
+        "textReady": "A szöveges interjú készen áll. Adj hozzá egy Gemini kulcsot fentebb a valós idejű hanghoz."
+      },
+      "manual": {
+        "title": "Vagy add hozzá magad",
+        "description": "Néhány sor, vagy egy önéletrajz / LinkedIn-export.",
+        "storyLabel": "A te történeted",
+        "storyPlaceholder": "Egy-két sor — ki vagy, mit csinálsz, néhány projekt, amelyre büszke vagy.",
+        "storeReady": "Indexelve — a tárhely kész",
+        "indexing": "Indexelés…",
+        "indexButton": "Indexeld, amit hozzáadtam",
+        "indexHint": "Indexeli a beillesztett történetedet + a feltöltött fájlokat.",
+        "indexNeedKey": "Adj hozzá egy Gemini kulcsot fentebb az indexeléshez."
+      },
+      "toast": {
+        "indexFailed": "Nem sikerült indexelni a történetedet.",
+        "indexed": "Indexelve — az ikermásod már meríthet belőle",
+        "indexedCount": "{count, plural, one {# elem} other {# elem}} a tárhelyen.",
+        "indexNetworkError": "Hálózati hiba — nem sikerült indexelni."
+      },
+      "upload": {
+        "addFailed": "Nem sikerült hozzáadni azokat a fájlokat.",
+        "added": "{count, plural, one {# fájl} other {# fájl}} hozzáadva a korpuszodhoz.",
+        "networkError": "Hálózati hiba — nem sikerült feltölteni.",
+        "uploading": "Feltöltés…",
+        "dropzone": "Dobj be egy önéletrajzot vagy dokumentumot — vagy kattints a tallózáshoz",
+        "inCorpus": "{count} a korpuszban"
+      }
+    },
+    "review": {
+      "customTheme": "Egyéni téma",
+      "unchangedTheme": "Változatlan (jelenlegi téma)",
+      "sections": {
+        "identity": "Identitás",
+        "look": "Megjelenés",
+        "models": "Modellek",
+        "memoryAndKeys": "Emlékezet és kulcsok"
+      },
+      "rows": {
+        "name": "Név",
+        "role": "Szerep",
+        "theme": "Téma",
+        "poweredBy": "Üzemelteti kredit",
+        "default": "Alapértelmezett",
+        "openrouterKey": "OpenRouter kulcs",
+        "geminiKey": "Gemini kulcs",
+        "fileSearchStore": "File Search tárhely",
+        "contentSource": "Tartalom forrása",
+        "indexableFiles": "Indexelhető fájlok"
+      },
+      "values": {
+        "shown": "Megjelenítve",
+        "hidden": "Rejtve",
+        "notProvisioned": "Nincs létrehozva",
+        "localFiles": "Helyi fájlok",
+        "fileCount": "{count, plural, one {# fájl} other {# fájl}}"
+      },
+      "status": {
+        "ready": "Kész",
+        "missing": "Hiányzik"
+      },
+      "reassurance": {
+        "withTheme": "A mentés kiírja a konfigurációdat és alkalmazza a kiválasztott témát, majd átvisz az élő oldaladra. Semmi sem kerül közzétételre, amíg nem mentesz, és bármikor újra lefuttathatod ezt a beállítást, vagy módosíthatsz bármit később az admin felületen.",
+        "noTheme": "A mentés kiírja a konfigurációdat, majd átvisz az élő oldaladra. Semmi sem kerül közzétételre, amíg nem mentesz, és bármikor újra lefuttathatod ezt a beállítást, vagy módosíthatsz bármit később az admin felületen."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Kérlek, válassz képfájlt.",
+      "errorTooLarge": "Ez a kép túl nagy (max. 8 MB).",
+      "errorReadFailed": "Nem sikerült beolvasni a képet — próbálj egy másikat.",
+      "uploadAriaLabel": "Avatar feltöltése",
+      "label": "Avatar",
+      "hint": "Húzd és ejtsd, vagy kattints a feltöltéshez. Addig a kezdőbetűidet használjuk.",
+      "remove": "Eltávolítás"
+    },
+    "stepSwitcher": {
+      "stepCount": "{current}. lépés a(z) {total}-ból",
+      "title": "Ugrás egy lépésre",
+      "description": "Navigálj a beállítási lépések között."
+    },
+    "themePicker": {
+      "surpriseToast": "Meglepetés — {label}",
+      "surpriseMe": "Lepj meg",
+      "fullControl": "Teljes kontrollt szeretnél a színek, betűtípusok, lekerekítés és árnyékok felett? <studioLink>Nyisd meg a Theme Studio felületet</studioLink> a beállítás után."
+    },
+    "keyField": {
+      "connected": "Csatlakoztatva",
+      "disconnect": "Leválasztás",
+      "removing": "Eltávolítás…",
+      "replace": "Csere",
+      "replacePlaceholder": "Illeszd be a csere kulcsot",
+      "showKey": "Kulcs megjelenítése",
+      "hideKey": "Kulcs elrejtése",
+      "cancel": "Mégse",
+      "test": "Tesztelés",
+      "testing": "Tesztelés",
+      "save": "Mentés",
+      "saving": "Mentés",
+      "valid": "Érvényes",
+      "keySaved": "Egy kulcs el van mentve.",
+      "saved": "{label} mentve.",
+      "removed": "{label} eltávolítva.",
+      "validationFailed": "Az érvényesítés sikertelen.",
+      "validatorUnreachable": "Nem sikerült elérni az érvényesítőt. Próbáld újra.",
+      "saveFailed": "A mentés sikertelen.",
+      "removeFailed": "Nem sikerült eltávolítani a kulcsot.",
+      "serverUnreachable": "Nem sikerült elérni a szervert. Próbáld újra."
+    }
+  },
+  "interview": {
+    "title": "Interjú",
+    "endAndReview": "Befejezés és áttekintés",
+    "backToSetup": "Vissza a beállításhoz",
+    "closeInterview": "Interjú bezárása",
+    "back": "Vissza",
+    "projectLabel": "Projekt · {name}",
+    "voiceOffReason": "A hang ki van kapcsolva a beállításokban.",
+    "voiceNoGeminiReason": "Adj hozzá egy Gemini kulcsot a hang engedélyezéséhez.",
+    "chooser": {
+      "title": "Mondd el az ikermásodnak a történeted",
+      "titleProject": "Mesélj az ikermásodnak erről: {name}",
+      "description": "Az ikermásod a te neved alatt válaszol, ezért segít, ha ismeri a történeted. Haladj végig néhány kérdésen, és a válaszaidból jegyzetek lesznek, amelyeket fel tud idézni, amikor a látogatók csevegnek. Beszéld át hangosan, vagy gépelj a saját tempódban.",
+      "descriptionProject": "Néhány gyors kérdés erről: {name} — a probléma, hogyan építetted fel, hogyan ment. A válaszaidból jegyzetek lesznek, amelyekből az ikermásod meríthet, amikor a látogatók erről kérdeznek. Beszéld át, vagy gépelj — ahogy könnyebb.",
+      "voiceTitle": "Hang",
+      "voiceBadge": "A legtermészetesebb",
+      "voiceDescription": "Egy valós idejű, beszélt beszélgetés a Gemini Live-val. Csak beszélj — kérdez és figyel.",
+      "textTitle": "Szöveg",
+      "textDescription": "Gépeld be a válaszaidat a saját tempódban. Mindenhol működik — nem kell mikrofon.",
+      "textNoOpenRouterReason": "Csatlakoztasd az OpenRoutert egy valódi interjúhoz"
+    },
+    "voice": {
+      "splashTitle": "Beszéld át {name}-val",
+      "splashDescription": "Válaszolj hangosan, és a szavaidból az ikermásod emlékezete lesz — csak a mikrofonod, és csak az átirat marad meg.",
+      "start": "Hangos interjú indítása",
+      "preferToType": "Inkább gépelnél?",
+      "errorTitle": "A hangos munkamenet leállt",
+      "errorFallback": "Valami megszakította a hívást.",
+      "tryAgain": "Próbáld újra",
+      "reviewCaptured": "Tekintsd át, amit rögzítettünk",
+      "statusConnecting": "Csatlakozás…",
+      "statusPaused": "Szüneteltetve — folytasd, ha készen állsz",
+      "statusMuted": "Némítva — koppints a mikrofonra a folytatáshoz",
+      "statusListening": "Figyelek — csak beszélj {name}-hoz",
+      "statusEnded": "A hívás véget ért",
+      "costSoFar": "~{amount} eddig",
+      "transcriptLabel": "Interjú átirata",
+      "mute": "Mikrofon némítása",
+      "unmute": "Mikrofon némításának feloldása",
+      "pause": "Interjú szüneteltetése",
+      "resume": "Interjú folytatása"
+    },
+    "text": {
+      "placeholder": "Gépeld be a válaszodat…"
+    },
+    "review": {
+      "heading": "Az interjú elkészült",
+      "captured": "{count} sor rögzítve a beszélgetés során.",
+      "nothingCaptured": "Ezúttal nem rögzült válasz."
+    },
+    "cost": {
+      "heading": "Mibe került ez",
+      "conversationTitle": "A beszélgetés (Gemini Live)",
+      "noUsage": "Ehhez a munkamenethez nem érkezett használati jelentés.",
+      "tokens": "{count, number} token",
+      "textNote": "A szöveges interjú az OpenRouter csevegési modelleden fut, és az OpenRouter a modell tokenenkénti díja szerint számlázza (egy rövid beszélgetésnél jellemzően egy cent töredéke).",
+      "savingTitle": "Mentés az emlékezetbe",
+      "noteActual": "Tényleges költség a mentett jegyzeteidből.",
+      "noteNotIndexed": "Mentve, de még nincs hozzáadva az emlékezethez — nincs díj.",
+      "noteEstimated": "A beszélgetésből becsülve — mentés után általában valamivel kevesebb.",
+      "addNotesLabel": "Jegyzeteid hozzáadása az emlékezethez",
+      "tokensOneTime": "{count, number} token · egyszeri",
+      "storageLabel": "Tárolás + minden jövőbeli kérdés",
+      "disclaimer": "Csak becslések · a díjak utoljára ellenőrizve: {date} · a hangtokenek magasabb díjszabással számláznak, mint a szöveg.",
+      "free": "ingyenes"
+    },
+    "result": {
+      "indexedTitle": "Hozzáadva az ikermásod emlékezetéhez",
+      "savedTitle": "Mentve",
+      "indexedNote": "Az ikermásod merít ebből a jövőbeli beszélgetésekben.",
+      "downloadDistilled": "A desztillált jegyzetek letöltése"
+    },
+    "download": {
+      "transcriptHeading": "Interjú átirata",
+      "youLabel": "Te"
+    },
+    "save": {
+      "addThisTo": "Add ezt hozzá ehhez:",
+      "projectPrefix": "Projekt ·",
+      "lockedToProject": "Ez az interjú erről szólt: {name}, így ahhoz a projekthez mentődik.",
+      "optionProfile": "A profilom — általános rólam",
+      "optionProject": "Projekt · {name}",
+      "optionNew": "+ Új projekt…",
+      "newNamePlaceholder": "Projekt neve (pl. Twinfolio)",
+      "suggestedHint": "Neked javasolva — változtasd meg, ha ez másról szólt.",
+      "findingHint": "A legjobb hely keresése ehhez…"
+    },
+    "profile": {
+      "heading": "Frissíted a profilodat?",
+      "description": "Ez az interjú ezeket az identitásmódosításokat javasolja. Hagyd bekapcsolva, hogy alkalmazódjanak mentéskor.",
+      "applyAria": "{label} frissítésének alkalmazása"
+    },
+    "actions": {
+      "startAnother": "Indíts egy újabbat",
+      "downloadTranscript": "Átirat letöltése",
+      "done": "Kész",
+      "saving": "Mentés…",
+      "saveToMemory": "Mentés az emlékezetbe",
+      "discard": "Elvetés",
+      "close": "Bezárás"
+    },
+    "toast": {
+      "saveError": "Nem sikerült menteni az ikermásod emlékezetébe.",
+      "saved": "Mentve az ikermásod emlékezetébe.",
+      "savedNoGemini": "Mentve — adj hozzá egy Gemini kulcsot, hogy az ikermásod használni tudja.",
+      "networkError": "Hálózati hiba — nem sikerült menteni."
+    },
+    "noGeminiNote": "A mentés ezt a beszélgetést jegyzetekké alakítja az ikermásod számára. Adj hozzá egy Gemini kulcsot, hogy a csevegésben is fel tudja idézni őket.",
+    "languageSelect": {
+      "label": "Interjú nyelve",
+      "placeholder": "Angol"
+    },
+    "disabled": {
+      "heading": "Az interjú ki van kapcsolva",
+      "description": "Engedélyezd a konfigurációdban (<code>interview.enabled</code>), hogy az ikermásod interjúztasson téged.",
+      "backToSite": "Vissza az oldalra"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "Használat",
+      "intro": "Ez a csevegés a tulajdonos saját MI-keretéből fut. Hogy mindenki számára ingyenes és gyors maradjon, vannak finom napi korlátok — itt elmagyarázzuk, hogyan működnek, és mennyit használtál fel ezen az eszközön."
+    },
+    "midnight": "éjfél",
+    "usedOfCap": "{cap}-ból {used}",
+    "tabs": {
+      "personal": "Személyes",
+      "siteWide": "Oldalszintű"
+    },
+    "badge": {
+      "reached": "Korlát elérve",
+      "approaching": "Korlát közeleg"
+    },
+    "personal": {
+      "activityTitle": "A te aktivitásod",
+      "activityScopeVisitor": "· ez a látogató",
+      "activityScopeDevice": "· ez az eszköz",
+      "activityInfoLive": "A valós, mai szerveroldali számlálód, ahogy a csevegési útvonal kikényszeríti. Ha az élő szám nem elérhető, e böngésző helyi összesítésére esik vissza.",
+      "activityInfoLocal": "Az ebben a böngészőben tárolt beszélgetésekből számolva. Más eszközöknek és inkognitóablakoknak saját számlálójuk van.",
+      "messagesTodayLabel": "Mai üzenetek",
+      "resetsAtLocal": "Visszaáll {time}-kor, a te helyi időd szerint.",
+      "resetsAtMidnightLocal": "Visszaáll éjfélkor, a te helyi időd szerint.",
+      "limitsOff": "A korlátok jelenleg ki vannak kapcsolva ehhez az oldalhoz.",
+      "notMetered": "<strong>Téged nem mérünk.</strong> A tulajdonosi és megbízható IP-s kérések nem számítanak bele a keretbe — és helyi fejlesztésben mindenkit tulajdonosként kezelünk, így ez nullán marad. Telepíts beállított <code>ADMIN_TOKEN</code> értékkel, és a valódi látogatók itt számítanak majd.",
+      "conversations": "Beszélgetések",
+      "totalMessages": "Összes üzenet",
+      "localStorageNote": "A beszélgetések kizárólag ebben a böngészőben tárolódnak (localStorage) — semmi sem kerül szerverre, hogy nyomon kövessen, és az oldaladatok törlése visszaállítja ezeket a számokat."
+    },
+    "callout": {
+      "reachedTitle": "Oldalszintű korlát elérve",
+      "consumedTitle": "A mai oldalszintű keret {pct}%-a elhasználva",
+      "body": "Visszaélés elleni felső határok, amelyeken minden látogató osztozik. Amikor bármely napi korlát kiold, a csevegés <everyone>mindenki</everyone> számára offline lesz, amíg a gördülő 24 órás ablak túl nem lép rajta{resetSuffix} — a személyes kvótád nem írja felül az oldalszintűt.",
+      "resetSuffix": " (visszaáll {time}-kor)"
+    },
+    "site": {
+      "title": "Oldalszinten ma",
+      "titleInfo": "Minden látogató osztozik rajta egy gördülő 24 órás ablakban, a tulajdonos napi keretéhez mérve. Szerveroldalon kikényszerítve a csevegési útvonalban.",
+      "messagesLabel": "Üzenetek",
+      "messagesTooltip": "Mai összes csevegési üzenet az egész oldalon, a korláthoz mérve.",
+      "messagesPerDayLabel": "Üzenetek / nap",
+      "messagesPerDayTooltip": "Összes csevegési üzenet az egész oldalon, a korláthoz mérve.",
+      "tokensLabel": "Tokenek",
+      "tokensTooltip": "A valós költségplafon — a mai napon az összes látogatón át elköltött tokenek, a tulajdonos napi keretéhez mérve.",
+      "tokensPerDayLabel": "Tokenek / nap",
+      "tokensPerDayTooltip": "A valós költségplafon — a tulajdonos napi tokenkerete az összes látogatón át.",
+      "resetsAt": "Visszaáll {time}-kor.",
+      "notMeteredNote": "Jelenleg a saját kéréseidet nem mérjük (tulajdonos / helyi fejlesztés), így ezek nullát mutathatnak, amíg valódi látogatók nem érkeznek. ",
+      "perInstanceNote": "Éles környezetben ezeket a számokat szerverpéldányonként követjük, így az összes példányon átívelő valódi összeg magasabb lehet — a tulajdonos a pontos költést látja az irányítópultján. ",
+      "noHistoryNote": "Egy gördülő 30 napos előzményhez állandó tárhely kellene, ami nincs engedélyezve ezen a telepítésen — így diagram helyett élő összegeket mutatunk.",
+      "limitingDisabled": "A használat korlátozása jelenleg ki van kapcsolva ehhez az oldalhoz.",
+      "budgetNote": "Ez a csevegés a tulajdonos saját MI-keretéből fut. A fenti korlátok ingyenesen és gyorsan tartják mindenki számára — amikor egy korlát kiold, a csevegés mindenki számára szünetel, amíg az ablak vissza nem áll, és a látogatók ezt látják: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {cap}-ból {used}",
+      "ofCap": "{cap}-ból",
+      "messagesLeft": "<value>{count}</value> {count, plural, one {üzenet} other {üzenet}} maradt ma",
+      "noCap": "Nincs beállítva napi korlát"
+    }
+  },
+  "models": {
+    "free": "Ingyenes",
+    "searchPlaceholder": "Modellek keresése…",
+    "searchLabel": "Modellek keresése",
+    "noMatches": "Egyetlen modell sem felel meg ennek: „{query}”.",
+    "supportsTools": "Támogatja az eszközöket",
+    "drawerTitle": "Válassz egy modellt",
+    "drawerDescription": "Keress és válassz egy MI-modellt.",
+    "triggerPlaceholder": "Válassz egy modellt…"
+  }
+}

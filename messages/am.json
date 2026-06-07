@@ -1,0 +1,1599 @@
+{
+  "common": {
+    "save": "አስቀምጥ",
+    "cancel": "ሰርዝ",
+    "delete": "ሰርዝ",
+    "edit": "አርትዕ",
+    "open": "ክፈት",
+    "close": "ዝጋ",
+    "rename": "ስም ቀይር",
+    "add": "ጨምር",
+    "back": "ተመለስ",
+    "loading": "በመጫን ላይ…",
+    "saving": "በማስቀመጥ ላይ…",
+    "saved": "ተቀምጧል",
+    "retry": "እንደገና ሞክር",
+    "confirm": "አረጋግጥ",
+    "done": "ተጠናቋል"
+  },
+  "languagePicker": {
+    "trigger": "ቋንቋ",
+    "title": "ቋንቋ ይምረጡ",
+    "description": "የበይነ ገጹን ቋንቋ ያዘጋጁ። የፖርትፎሊዮዎ ይዘት እንደተጻፈ ይቆያል።",
+    "current": "የአሁኑ ቋንቋ",
+    "searchPlaceholder": "ቋንቋዎችን ይፈልጉ…",
+    "noResults": "ከፍለጋዎ ጋር የሚዛመድ ቋንቋ የለም።"
+  },
+  "chat": {
+    "composer": {
+      "add": "ጨምር",
+      "voiceInput": "የድምፅ ግብዓት",
+      "stopListening": "ማዳመጥ አቁም",
+      "stopGenerating": "ማመንጨት አቁም",
+      "sendMessage": "መልዕክት ላክ",
+      "ask": "ጠይቅ",
+      "message": "መልዕክት",
+      "placeholder": "ማንኛውንም ነገር ጠይቀኝ…"
+    },
+    "disclaimer": "ምላሾቹ በ AI የተፈጠሩ ናቸው እና ትክክል ላይሆኑ ይችላሉ — ማንኛውንም አስፈላጊ ነገር ያረጋግጡ። በማውራት፣ ከ<terms>ውሎች</terms> እና <privacy>ግላዊነት</privacy> ጋር ይስማማሉ።",
+    "project": "ፕሮጀክት",
+    "genericError": "የሆነ ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    "limit": {
+      "withReset": "{error} በ{reset} ውስጥ ይዘጋጃል።"
+    },
+    "resetTime": {
+      "lessThanAnHour": "ከአንድ ሰዓት ባነሰ",
+      "oneHour": "1 ሰዓት",
+      "hours": "{hours} ሰዓታት",
+      "oneDay": "1 ቀን",
+      "days": "{days} ቀናት"
+    },
+    "copy": {
+      "copy": "ቅዳ",
+      "copied": "ተቀድቷል"
+    },
+    "citations": {
+      "viewSources": "{count, plural, =0 {0 ምንጮችን} one {# ምንጭ} other {# ምንጮችን}} ይመልከቱ",
+      "sourceCount": "{count, plural, =0 {0 ምንጮች} one {# ምንጭ} other {# ምንጮች}}",
+      "sourceLabel": "ምንጭ {n}: {name}",
+      "untitledShort": "ርዕስ የለሽ",
+      "untitledSource": "ርዕስ የለሽ ምንጭ",
+      "panelDescription": "ይህ መልስ የተመሰረተባቸው ምንባቦች፣ እያንዳንዱ ምን ያህል እንደተዛመደ ጭምር።",
+      "match": "{percent}% መዛመድ"
+    },
+    "scrollToLatest": "ወደ የቅርብ ጊዜ መልዕክት ሸብልል",
+    "thinking": {
+      "readingNotes": "ማስታወሻዎቼን በማንበብ ላይ…",
+      "searchingCorpus": "ኮርፐሱን በመፈለግ ላይ…",
+      "pullingContext": "ተዛማጅ ዐውድ በማውጣት ላይ…",
+      "composingAnswer": "መልስ በማዘጋጀት ላይ…",
+      "thinking": "በማሰብ ላይ…"
+    },
+    "hero": {
+      "greeting": "ሰላም፣ እኔ {name} ነኝ።"
+    },
+    "prompts": {
+      "problem": "ይህ ምን ችግር ፈታ?",
+      "approach": "እንዴት ሠራኸው?",
+      "outcome": "ውጤቱ ምን ነበር?",
+      "techStack": "የቴክኖሎጂ ቁልሉ ምንድን ነው?",
+      "learning": "ምን ተማርክ?"
+    },
+    "allProjects": "ሁሉም ፕሮጀክቶች",
+    "newChatIn": "በ{name} ውስጥ አዲስ ውይይት…"
+  },
+  "nav": {
+    "projects": "ፕሮጀክቶች",
+    "newChat": "አዲስ ውይይት",
+    "searchChats": "ውይይቶችን ይፈልጉ",
+    "searchConversations": "ንግግሮችን ይፈልጉ",
+    "searchPlaceholder": "ንግግሮችዎን ይፈልጉ…",
+    "searchEmptyNoChats": "እስካሁን ምንም ንግግር የለም። ውይይት ይጀምሩ እና እዚህ ይታያል።",
+    "searchEmptyNoMatches": "ምንም ተዛማጅ የለም።",
+    "poweredBy": "በ<strong>{name}</strong> የተጎላበተ",
+    "poweredByAria": "በ{name} የተጎላበተ — ፕሮጀክቱን ይክፈቱ",
+    "legal": "ሕጋዊ",
+    "privacy": "ግላዊነት",
+    "terms": "ውሎች",
+    "noConversations": "እስካሁን ምንም ንግግር የለም።",
+    "recent": "የቅርብ ጊዜ",
+    "conversationDeleted": "ንግግር ተሰርዟል",
+    "conversationTitle": "የንግግር ርዕስ",
+    "chatActions": "የውይይት እርምጃዎች",
+    "rename": "ስም ቀይር",
+    "delete": "ሰርዝ",
+    "toggleTheme": "ገጽታ ቀያይር",
+    "brandMark": {
+      "openSidebar": "የጎን አሞሌ ክፈት",
+      "home": "መነሻ",
+      "portfolio": "ፖርትፎሊዮ"
+    },
+    "themeToggle": {
+      "toggleTheme": "ገጽታ ቀያይር",
+      "darkMode": "ጨለማ ሁነታ",
+      "lightMode": "ብርሃን ሁነታ"
+    },
+    "openSidebar": "የጎን አሞሌ ክፈት",
+    "closeSidebar": "የጎን አሞሌ ዝጋ",
+    "getInTouch": "ያግኙን"
+  },
+  "adminNav": {
+    "dashboard": "ዳሽቦርድ",
+    "identity": "ማንነት",
+    "knowledge": "እውቀት",
+    "appearance": "መልክ",
+    "settings": "ቅንብሮች",
+    "deploy": "አሰማራ",
+    "onboarding": "ማስተዋወቅ",
+    "branding": "ብራንዲንግ",
+    "theme": "ገጽታ",
+    "models": "ሞዴሎች",
+    "usage": "አጠቃቀም",
+    "newNote": "አዲስ ማስታወሻ",
+    "breadcrumb": "የዳሰሳ መንገድ",
+    "new": "አዲስ",
+    "createProjectError": "ፕሮጀክት መፍጠር አልተቻለም — የእውቀት ትርን ይሞክሩ።",
+    "startInterview": "ቃለ መጠይቅ ጀምር",
+    "uploadFiles": "ፋይሎች ይስቀሉ",
+    "importFromUrl": "ከ URL አስመጣ",
+    "writeNote": "ማስታወሻ ጻፍ",
+    "addProject": "ፕሮጀክት ጨምር",
+    "importWebPageHint": "የድር ገጽ እንደ ማስታወሻ አስመጣ።",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "ተመለስ",
+    "fetchAndSave": "አምጣ እና አስቀምጥ",
+    "drawerDescription": "የእርስዎን ትዊን ለማሳደግ ፈጣን እርምጃዎች",
+    "savingTo": "በማስቀመጥ ላይ ወደ",
+    "backToSite": "ወደ ጣቢያ ተመለስ",
+    "adminDashboardAria": "የአስተዳዳሪ ዳሽቦርድ",
+    "studioBrand": "ስቱዲዮ",
+    "adminBrand": "አስተዳዳሪ",
+    "openSidebar": "የጎን አሞሌ ክፈት"
+  },
+  "adminChrome": {
+    "ownerMenu": "የባለቤት ምናሌ",
+    "owner": "ባለቤት",
+    "savingTo": "በማስቀመጥ ላይ ወደ {storeLabel}",
+    "viewSite": "ጣቢያ ተመልከት",
+    "lightMode": "ብርሃን ሁነታ",
+    "darkMode": "ጨለማ ሁነታ",
+    "lockStudio": "ስቱዲዮን ቆልፍ",
+    "incorrectPassword": "የተሳሳተ የይለፍ ቃል።",
+    "serverUnreachable": "አገልጋዩ ላይ መድረስ አልተቻለም። እንደገና ይሞክሩ።",
+    "adminStudio": "የአስተዳዳሪ ስቱዲዮ",
+    "enterPasswordPrompt": "ለመቀጠል የአስተዳዳሪ የይለፍ ቃልዎን ያስገቡ።",
+    "noPasswordSet": "ይህ ማሰማራት የተዘጋጀ የአስተዳዳሪ የይለፍ ቃል የለውም።",
+    "passwordPlaceholder": "የአስተዳዳሪ የይለፍ ቃል",
+    "hidePassword": "የይለፍ ቃል ደብቅ",
+    "showPassword": "የይለፍ ቃል አሳይ",
+    "checking": "በማረጋገጥ ላይ…",
+    "unlockStudio": "ስቱዲዮን ክፈት",
+    "setupSetPrefix": "አዘጋጅ",
+    "setupMiddle": "በአስተናጋጅዎ አካባቢ ውስጥ ወደ ረጅም ድንገተኛ እሴት፣ ከዚያም እንደገና ይጫኑ እና በዚያ ይግቡ። ያ አንድ ሚስጥር",
+    "setupIs": "ነው",
+    "setupSuffix": "የይለፍ ቃሉ — ምንም የውሂብ ጎታ አያስፈልግም።",
+    "backToSite": "← ወደ ጣቢያ ተመለስ",
+    "usage": "አጠቃቀም",
+    "welcomeGate": {
+      "title": "ማስተዋወቅ ተቆልፏል",
+      "backToSite": "← ወደ ጣቢያ ተመለስ"
+    },
+    "setupTokenPlaceholder": "ረጅም ድንገተኛ ሕብረቁምፊ"
+  },
+  "home": {
+    "defaultHeroSubtitle": "ስለ ሥራዬ፣ ስለ ምርጫዬ ወይም ስለምሠራው ነገር ጠይቀኝ።"
+  },
+  "projects": {
+    "heading": "ፕሮጀክቶች",
+    "intro": "የሠራኋቸው እና ያሰማራኋቸው ነገሮች። ስለ ማንኛቸውም ለማውራት ይክፈቱ — ስለ ችግሩ፣ ስለ አቀራረቡ ወይም ስለ ቴክኖሎጂው ይጠይቁ።",
+    "sectionLabel": "ፕሮጀክቶች",
+    "listLabel": "የፕሮጀክት ዝርዝር",
+    "tagsLabel": "መለያዎች",
+    "chat": "ውይይት",
+    "chatAbout": "ስለ {name} ይወያዩ",
+    "emptyState": {
+      "before": "እስካሁን ምንም ፕሮጀክት የለም። ጥቂት ይጨምሩ በ",
+      "after": "ወይም በ /admin በኩል።"
+    },
+    "navLabel": "ፕሮጀክት",
+    "tabs": {
+      "chats": "ውይይቶች",
+      "sources": "ምንጮች"
+    },
+    "noSources": "እስካሁን ምንም ምንጭ የለም።",
+    "noChats": "እስካሁን ምንም ውይይት የለም — ለመጀመር ከላይ የሆነ ነገር ይጠይቁ።",
+    "close": "ዝጋ",
+    "open": "ክፈት",
+    "liveSiteTitle": "{name} — ቀጥታ ጣቢያ",
+    "embedBlocked": "አንዳንድ ጣቢያዎች መክተትን ይከለክላሉ — ቅድመ-እይታው ባዶ ከሆነ፣ <link>በቀጥታ ይክፈቱት</link>።",
+    "techStackLabel": "የቴክኖሎጂ ቁልል",
+    "fileNotPreviewable": "<file></file> የዚህን ፕሮጀክት ውይይት ይመሰርታል ግን እዚህ ቅድመ-እይታ ሊደረግ አይችልም።",
+    "caseStudy": {
+      "problem": "ችግር",
+      "approach": "አቀራረብ",
+      "outcome": "ውጤት",
+      "learning": "የተማርኩት"
+    },
+    "time": {
+      "justNow": "አሁን",
+      "minutesAgo": "ከ{count}ደ በፊት",
+      "hoursAgo": "ከ{count}ሰ በፊት",
+      "daysAgo": "ከ{count}ቀ በፊት"
+    },
+    "statusLive": "ቀጥታ",
+    "statusWip": "በሂደት ላይ",
+    "statusArchived": "ተመዝግቧል",
+    "heroVisitSite": "ጣቢያ ጎብኝ",
+    "heroCode": "ኮድ",
+    "heroBuiltWith": "የተሠራው በ"
+  },
+  "contact": {
+    "heading": "ያግኙን",
+    "description": "{name} ላይ ለመድረስ ፈጣኑ መንገድ ከታች ነው። ወይም በቀላሉ ውይይቱን ይጠይቁ — ሥራውን ያውቃል እና ወደ ትክክለኛው አቅጣጫ ሊመራዎት ይችላል።",
+    "nameFallback": "እኔ",
+    "channels": {
+      "email": "ኢሜይል",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "body": "እስካሁን ምንም የመገናኛ መንገዶች አልተዋቀሩም። በ twinfolio.json ውስጥ ከ<code>site.social</code> ስር ወይም በ /admin በኩል ይጨምሩ።"
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "መጨረሻ የተዘመነው፦ {updated}",
+    "privacy": {
+      "title": "ግላዊነት",
+      "intro": "ይህ የግላዊነት ፖሊሲ ይህ ጣቢያ (“ጣቢያው”፣ “እኛ”) ውይይቱን ሲጠቀሙ እና ሲያስሱ መረጃን እንዴት እንደሚይዝ ያብራራል። ይህ የ{owner} የግል የ AI ፖርትፎሊዮ ነው።",
+      "shortVersion": {
+        "heading": "አጭሩ ስሪት",
+        "body": "ይህ ጣቢያ ሆን ተብሎ አነስተኛ ነው፦ <strong>ምንም የውሂብ ጎታ የለውም</strong>፣ ምንም የመለያ ሥርዓት የለውም፣ እና በድር ላይ አይከታተልዎትም። ንግግሮችዎ በራስዎ አሳሽ ውስጥ ይቆያሉ። ከመሳሪያዎ የሚወጣው ብቸኛ ነገር ለውይይቱ የሚልኩት ጽሑፍ ሲሆን፣ ይህም ምላሽ ለማመንጨት በሶስተኛ ወገን የ AI አቅራቢዎች ይከናወናል።"
+      },
+      "onDevice": {
+        "heading": "በመሳሪያዎ ላይ የሚቆየው",
+        "conversations": "<strong>ንግግሮች።</strong> የውይይት ታሪክዎ የሚቀመጠው በአሳሽዎ <strong>localStorage</strong> ውስጥ ብቻ ነው። ፈጽሞ ወደ አገልጋዮቻችን አይላክም ወይም በላያቸው አይቀመጥም። የጣቢያ ውሂብዎን ማጽዳት ይሰርዘዋል።",
+        "preferences": "<strong>ምርጫዎች።</strong> የብርሃን/ጨለማ ገጽታ እና የጎን አሞሌ ሁኔታ እንደ ተግባራዊ ቅንብሮች በአካባቢው ይቀመጣሉ።"
+      },
+      "onServer": {
+        "heading": "በአገልጋዩ ላይ የምናከናውነው",
+        "fairUse": "<strong>የፍትሐዊ-አጠቃቀም ገደቦች።</strong> ውይይቱን በባለቤቱ በጀት ለሁሉም ሰው ተደራሽ ለማድረግ፣ ጥያቄዎችን በዕለታዊ ጣራዎች ላይ እንቆጥራለን። ይህ ድንገተኛ የጎብኚ መለያ (<code>tw_v</code> ኩኪ) እና አጭር-ጊዜ የሚቆዩ፣ በማስታወሻ ውስጥ ያሉ ቆጣሪዎችን ይጠቀማል። መለያው ከስምዎ ጋር አልተገናኘም እና ለማስታወቂያ ወይም ለድር-ተሻጋሪ ክትትል አይውልም።",
+        "aiProviders": "<strong>መልዕክቶችዎ → የ AI አቅራቢዎች።</strong> መልዕክት ሲልኩ፣ ጽሑፉ ምላሽ ለማመንጨት ወደ ሶስተኛ ወገን የ AI አገልግሎቶች ይተላለፋል፦ <openrouter>OpenRouter</openrouter> (የሞዴል መምራት) እና፣ በባለቤቱ ቁስ ላይ ለማግኘት፣ <gemini>Google Gemini</gemini>። እነዚህ አቅራቢዎች ግብዓትዎን በራሳቸው ውሎች መሠረት ያከናውናሉ። እባክዎ ስሱ የግል መረጃ በውይይቱ ውስጥ አያጋሩ።"
+      },
+      "dontDo": {
+        "heading": "የማናደርገው",
+        "noAccounts": "ለጎብኚዎች ምንም መለያዎች፣ የይለፍ ቃላት ወይም መገለጫዎች የሉም።",
+        "noAdvertising": "ምንም ማስታወቂያ፣ የማስታወቂያ አውታረ መረቦች ወይም ድር-ተሻጋሪ ክትትል የለም።",
+        "noSelling": "ምንም የግል መረጃ መሸጥ የለም።"
+      },
+      "hosting": {
+        "heading": "አስተናጋጅ እና ምዝግቦች",
+        "body": "ጣቢያው ብዙውን ጊዜ በሰርቨርለስ መድረክ ላይ (ለምሳሌ፣ Vercel) ይስተናገዳል፣ ይህም ለደህንነት እና ለአስተማማኝነት መደበኛ፣ አጭር-ጊዜ የሚቆዩ የጥያቄ ምዝግቦችን (እንደ IP አድራሻ እና የተጠቃሚ ወኪል) ሊያስቀምጥ ይችላል። እራስዎ ካስተናገዱ ወይም ትንታኔ ካከሉ፣ ይህንን ክፍል ለማንፀባረቅ ያዘምኑት።"
+      },
+      "choices": {
+        "heading": "የእርስዎ ምርጫዎች",
+        "clearData": "ሁሉንም በአካባቢው የተቀመጡ ውይይቶችን እና ምርጫዎችን ለማስወገድ የአሳሽዎን የጣቢያ ውሂብ ያጽዱ።",
+        "noPersonalDetails": "የግል ዝርዝሮችን ሳያስገቡ ውይይቱን ይጠቀሙ — ከአጠቃላይ ጥያቄዎች ጋር በደንብ ይሠራል።",
+        "contactLabel": "ጥያቄዎች ወይም ጥያቄዎች? ያግኙ"
+      },
+      "children": {
+        "heading": "ልጆች",
+        "body": "ይህ ጣቢያ ከ13 ዓመት በታች ላሉ ልጆች (ወይም በአገርዎ ዝቅተኛ ዕድሜ) የተዘጋጀ አይደለም እና በማወቅ መረጃቸውን አይሰበስብም።"
+      },
+      "changes": {
+        "heading": "ለውጦች",
+        "body": "ይህንን ፖሊሲ ልናዘምን እንችላለን፤ ቁሳዊ ለውጦች ከላይ ባለው “መጨረሻ የተዘመነው” ቀን ይንፀባረቃሉ።"
+      }
+    },
+    "terms": {
+      "title": "የአጠቃቀም ውሎች",
+      "intro": "ይህንን ጣቢያ በመጠቀም፣ በእነዚህ ውሎች ይስማማሉ። ካልተስማሙ፣ እባክዎ አይጠቀሙት።",
+      "whatThisIs": {
+        "heading": "ይህ ምንድን ነው",
+        "body": "ይህ ጣቢያ የ{owner} የግል የ AI ፖርትፎሊዮ ነው። ውይይቱ የእነሱ <strong>AI ውክልና</strong> ነው — በድምፃቸው ይመልሳል፣ ባቀረቡት ቁስ ላይ የተመሰረተ። በቀጥታ {owner} የሚናገር አይደለም።"
+      },
+      "notAdvice": {
+        "heading": "የ AI ምላሾች ምክር አይደሉም",
+        "body": "ምላሾቹ በ AI የተፈጠሩ ናቸው እና <strong>ትክክል ላይሆኑ፣ ያልተሟሉ ወይም ጊዜ ያለፈባቸው</strong> ሊሆኑ ይችላሉ። ለአጠቃላይ መረጃ ብቻ የቀረቡ ናቸው እና ሙያዊ፣ ሕጋዊ፣ ፋይናንሺያል ወይም ሌላ ምክር አይደሉም። ማንኛውንም አስፈላጊ ነገር ያረጋግጡ፣ እና ለውሳኔዎች በውይይቱ ላይ አይተማመኑ። በ AI የተሰጡ መግለጫዎች በ{owner} ላይ አስገዳጅ አይደሉም።"
+      },
+      "acceptableUse": {
+        "heading": "ተቀባይነት ያለው አጠቃቀም",
+        "noDisrupt": "አገልግሎቱን ለመጫን፣ ለማጥቃት፣ ለመፋቅ ወይም ለማወክ፣ ወይም የአጠቃቀም ገደቦቹን ለማለፍ አይሞክሩ።",
+        "noHarmful": "ሕገ-ወጥ፣ ጎጂ፣ ጥላቻ የተሞላበት ወይም ተሳዳቢ ይዘት ለማመንጨት አይጠቀሙበት።",
+        "noExtract": "ሚስጥሮችን፣ የሥርዓት ጥያቄዎችን ወይም የሌሎች ሰዎችን ውሂብ ለማውጣት አይሞክሩ።",
+        "fairUse": "አገልግሎቱ ለሁሉም ሰው ተደራሽ ሆኖ እንዲቆይ የዕለታዊ ፍትሐዊ-አጠቃቀም ገደቦች ተፈጻሚ ይሆናሉ።"
+      },
+      "ip": {
+        "heading": "የአዕምሮ ንብረት",
+        "body": "በዚህ ጣቢያ ላይ ያለው ይዘት፣ ጽሑፍ እና የግል ቁስ የ{owner} ናቸው። መሠረታዊው ሶፍትዌር ክፍት-ምንጭ የ<template></template> ቴምፕሌት ሲሆን፣ በ AGPL-3.0 ፍቃድ የተሰጠ ነው።"
+      },
+      "noWarranty": {
+        "heading": "ምንም ዋስትና የለም",
+        "body": "ጣቢያው “እንዳለ” እና “እንደሚገኝ” የቀረበ ነው፣ ያለ ምንም ዓይነት ዋስትና። በሕግ እስከተፈቀደው መጠን ድረስ፣ {owner} ጣቢያውን ከመጠቀምዎ ወይም በምላሾቹ ላይ ከመተማመንዎ ለሚነሱ ማናቸውም ጉዳቶች ተጠያቂ አይደለም።"
+      },
+      "changes": {
+        "heading": "ለውጦች",
+        "body": "እነዚህ ውሎች ሊለወጡ ይችላሉ፤ ከዝመና በኋላ መቀጠል የተሻሻሉትን ውሎች መቀበልዎን ያመለክታል።"
+      },
+      "contactLabel": "ጥያቄዎች? ያግኙ"
+    }
+  },
+  "adminDashboard": {
+    "title": "ዳሽቦርድ",
+    "subtitle": "የእርስዎ ትዊን መቆጣጠሪያ ክፍል። ከማሳያ ወደ ማሰማራት ለመሄድ የማረጋገጫ ዝርዝሩን ይከታተሉ።",
+    "setupCompleteness": "የማዋቀር ሙሉነት",
+    "stepsDone": "ከ{total} ደረጃዎች {completed} ተጠናቀዋል",
+    "done": "ተጠናቋል",
+    "checks": {
+      "persona": {
+        "label": "ፐርሶና ተጽፏል",
+        "hint": "የማሳያ ስም/ሚና/የሕይወት ታሪክ በራስዎ ይተኩ።"
+      },
+      "brain": {
+        "label": "የውይይት አንጎል ተገናኝቷል (OPENROUTER_API_KEY)",
+        "hint": "ውይይት ከማሳያ ሁነታ እንዲወጣ የ OpenRouter ቁልፍ ያክሉ።"
+      },
+      "rag": {
+        "label": "RAG ተዋቅሯል (Gemini ቁልፍ + የማከማቻ ስም)",
+        "hintProvision": "npm run provision-store ያስኪዱ፣ ከዚያም GEMINI_FILE_SEARCH_STORE_NAME ያዘጋጁ።",
+        "hintNoKey": "Gemini ቁልፍ ያክሉ፣ ከዚያም የ File Search ማከማቻ ያዘጋጁ።"
+      },
+      "project": {
+        "label": "ቢያንስ አንድ ፕሮጀክት",
+        "hint": "ሥራዎን በፖርትፎሊዮ ፍርግርግዎ ውስጥ ያሳዩ።"
+      },
+      "theme": {
+        "label": "ገጽታ ተበጅቷል",
+        "hint": "በ Theme Studio ውስጥ የራስዎ ያድርጉት።"
+      },
+      "content": {
+        "label": "እውቀት ይዘት አለው",
+        "hint": "markdown/pdf/txt ወደ {dir}/ ይጣሉ።"
+      }
+    },
+    "growMemory": {
+      "title": "የትዊንዎን ማስታወስ ያሳድጉ",
+      "description": "ትዊንዎ ስለ እርስዎ እና ስለ ሥራዎ ባወቀ ቁጥር፣ በእርስዎ ምትክ የተሻለ ይናገራል። በማንኛውም ጊዜ ዐውድ ያክሉ — በቃለ መጠይቅ ይወያዩበት፣ ወይም ማስታወሻዎችን እና ፋይሎችን ይጣሉ።",
+      "startInterview": "ቃለ መጠይቅ ጀምር",
+      "addContext": "ዐውድ ጨምር"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "የመጀመሪያ-ሩጫ አዋቂ",
+        "body": "ከላይ ያለውን እያንዳንዱን ደረጃ የሚመራ፣ ሊቀጥል የሚችል ጉብኝት።"
+      },
+      "identity": {
+        "title": "ማንነትዎን ያርትዑ",
+        "body": "ስም፣ ሚና፣ የሕይወት ታሪክ፣ አቀማመጥ እና መከላከያዎች።"
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "ቀለሞች፣ ራዲየስ፣ ቅርጸ-ቁምፊዎች እና ጥላዎች — የቀጥታ ቅድመ-እይታ።"
+      },
+      "deploy": {
+        "title": "አሰማራ",
+        "body": "የቅድመ-በረራ ማረጋገጫ ዝርዝር እና የ Vercel ማሰማራት ደረጃዎች።"
+      }
+    },
+    "adminLocked": "አስተዳዳሪ ተቆልፏል።",
+    "loadFailed": "መጫን አልተሳካም",
+    "loadFailedStatus": "መጫን አልተሳካም ({status})",
+    "saveFailed": "ማስቀመጥ አልተሳካም",
+    "saveFailedStatus": "ማስቀመጥ አልተሳካም ({status})",
+    "loadingConfig": "ውቅረት በመጫን ላይ…",
+    "saveBar": {
+      "saving": "በማስቀመጥ ላይ…",
+      "saved": "ተቀምጧል ✓",
+      "retry": "እንደገና ሞክር",
+      "save": "አስቀምጥ",
+      "savedNote": "ተቀምጧል — ጣቢያዎ አሁን ያንፀባርቀዋል።",
+      "persistNote": "አርትዖቶች ወደ ውቅረት ማከማቻዎ ይቆያሉ።"
+    }
+  },
+  "adminIdentity": {
+    "title": "ማንነት",
+    "description": "ትዊንዎ ማን እንደሆነ እና እንዴት እንደሚናገር — ይህ የሥርዓቱን ጥያቄ ይቀርጻል። (ፕሮጀክቶችዎ ከእውቀት ስር ይኖራሉ።)",
+    "persona": {
+      "title": "ፐርሶና",
+      "description": "ስም፣ ሚና፣ ፎቶ እና ድምፅ።",
+      "nameLabel": "ስም",
+      "namePlaceholder": "ስምዎ",
+      "roleLabel": "ሚና",
+      "rolePlaceholder": "የምርት መሐንዲስ",
+      "shortBioLabel": "አጭር የሕይወት ታሪክ",
+      "shortBioHint": "አንድ ወይም ሁለት ዓረፍተ ነገር። በሄሮ ላይ ይታያል።",
+      "positioningLabel": "አቀማመጥ",
+      "positioningHint": "ወደ የሥርዓቱ ጥያቄ የሚገቡ የድምፅ ሕጎች።",
+      "greetingLabel": "ሰላምታ",
+      "greetingHint": "በውይይቱ ውስጥ የሚታየው የመጀመሪያ መልዕክት።"
+    },
+    "guardrails": {
+      "title": "መከላከያዎች",
+      "description": "ትዊኑ መከተል ያለበት ጥብቅ ሕጎች። በአንድ መስመር አንዱ።",
+      "remove": "መከላከያ አስወግድ",
+      "add": "መከላከያ ጨምር"
+    },
+    "site": {
+      "title": "ጣቢያ",
+      "description": "ስም፣ መግለጫ እና የማኅበራዊ አገናኞች።",
+      "nameLabel": "የጣቢያ ስም",
+      "taglineLabel": "መለያ መስመር",
+      "descriptionLabel": "መግለጫ",
+      "descriptionHint": "ለ SEO እና ለአገናኝ ቅድመ-እይታዎች ይውላል።",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "ኢሜይል"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "ካታሎግ አይገኝም",
+    "loadingCatalog": "ካታሎግ በመጫን ላይ…",
+    "models": {
+      "title": "ሞዴሎች",
+      "description": "ትዊንዎ የሚሠራበት አንጎል። ከቀጥታ OpenRouter ካታሎግ ይምረጡ።"
+    },
+    "defaultModel": {
+      "label": "ነባሪ ሞዴል",
+      "placeholder": "ነባሪ ሞዴል ይምረጡ…",
+      "freeHeadline": "ነጻ ሞዴሎች እዚህ በደንብ ይሠራሉ።",
+      "freeBody": "የ OpenRouter የ$0 ሞዴሎች በተመሳሳይ የውይይት API ላይ ይሠራሉ (የፍጥነት-ገደብ ያለበት)። መልሶ ማግኘት ለማንኛውም በ Gemini File Search ላይ ይሠራል፣ ስለዚህ ነጻ ሞዴል የትዊንዎን ማስታወስ አይነካም።"
+    },
+    "interviewModel": {
+      "label": "የቃለ መጠይቅ ሞዴል",
+      "placeholder": "ነባሪ ሞዴሉን ይወርሳል",
+      "placeholderRaw": "provider/model-id (ባዶ = ነባሪ ይወርሳል)",
+      "helpBefore": "የጽሑፍ-ቃለ መጠይቅ አንጎል። የሚሰጥ ሞዴል ይምረጡ",
+      "toolsBadge": "መሳሪያዎች",
+      "helpAfter": "ባጅ ስለዚህ የሚያጋሩትን አገናኞች ማንበብ ይችላል። ባዶ ነባሪውን ይወርሳል።",
+      "reset": "ወደ ነባሪ ዳግም አስጀምር"
+    },
+    "fallbacks": {
+      "title": "መጠባበቂያዎች እና መምራት",
+      "description": "ነባሪ ሞዴልዎ የፍጥነት-ገደብ ሲደርስ ወይም ሳይገኝ ምን እንደሚሆን።",
+      "allowLabel": "መጠባበቂያዎችን ፍቀድ",
+      "allowDescription": "ነባሪው ሞዴል መመለስ ሳይችል ሲቀር ጥያቄዎች ከታች ወዳለው ሰንሰለት እንዲወድቁ ፍቀድ።",
+      "freeBannerBefore": "ነባሪዎ የ",
+      "freeBannerFreeWord": "ነጻ",
+      "freeBannerMid": "ሞዴል ነው፣ ስለዚህ መጠባበቂያዎች ለነጻ ሞዴሎች ብቻ የተገደቡ ናቸው — መቋቋምን ይጨምራሉ ከ",
+      "freeBannerNoRisk": "ዜሮ የክፍያ አደጋ",
+      "freeBannerAfter": " ጋር፣ ከላይ ያለው መቀየሪያ ይከፈት ይዘጋ። ከታች ያሉ ማናቸውም የተከፈሉ ሞዴሎች ይዘለላሉ።",
+      "paidBanner": "መጠባበቂያዎች ገንዘብ ሊያስከፍሉ ይችላሉ — ነባሪዎ የፍጥነት-ገደብ ከደረሰ ወይም ከወረደ፣ ጥያቄዎች ከታች ወዳሉ ሞዴሎች ይወድቃሉ (የተከፈሉ፣ ያ አቅራቢ በ OpenRouter BYOK ቁልፍዎ ካልተሸፈነ በስተቀር)።",
+      "offBanner": "ዝግ (የሚመከር)፦ ነባሪ ሞዴልዎ ብቻ ነው ጥቅም ላይ የሚውለው፤ ካልተገኘ ተራው የተከፈለ መጠባበቂያ ከማስከፈል ይልቅ በቀስታ ይከሽፋል።",
+      "listLabel": "የመጠባበቂያ ሞዴሎች — በቅደም ተከተል ይሞከራሉ",
+      "suggested": "የተጠቆመ",
+      "emptyBefore": "ምንም መጠባበቂያዎች የሉም — ነባሪዎ ብቻውን ጥቅም ላይ ይውላል። አንድ ይጨምሩ፣ ወይም ይጠቀሙ",
+      "emptyAfter": "።",
+      "fallbackModelN": "የመጠባበቂያ ሞዴል {n}",
+      "pickPlaceholder": "የመጠባበቂያ ሞዴል ይምረጡ…",
+      "removeFallbackN": "መጠባበቂያ {n} አስወግድ",
+      "addFallback": "መጠባበቂያ ጨምር",
+      "maxNote": "OpenRouter እስከ {max} ሞዴሎች ድረስ ይመራል — ነባሪዎ ጨምሮ {fallbacks}።"
+    },
+    "voice": {
+      "title": "የድምፅ ቃለ መጠይቅ",
+      "description": "ትዊንዎ በድምፅ ሲጠይቅዎት የሚናገርበት ነባሪ ቋንቋ። አሁንም በመነሻ ማያ ገጹ ላይ በየክፍለ ጊዜው መቀየር ይችላሉ።",
+      "languageLabel": "ነባሪ ቋንቋ",
+      "languageHelp": "አንዳንድ ቋንቋዎች (ለምሳሌ ጃፓንኛ) ወደ ጠያቂው ጥያቄ ውስጥም ይጻፋሉ — የንግግር ሞተሩ ብቻ ሳይሆን — ስለዚህ መላው ንግግር በዚያ ቋንቋ ይቆያል። ለመተግበር ከታች ያስቀምጡ።"
+    },
+    "tabs": {
+      "models": "ሞዴሎች",
+      "usage": "አጠቃቀም",
+      "keysAndRetrieval": "ቁልፎች እና መልሶ ማግኘት"
+    },
+    "heading": "ቅንብሮች",
+    "subheading": "ትዊንዎ የሚሠራበት አንጎል፣ የወጪ ገደቦችዎ፣ እና ከኋላው ያሉ ቁልፎች + የመልሶ ማግኘት ሞተር።",
+    "sectionsNavLabel": "የቅንብሮች ክፍሎች",
+    "keys": {
+      "connectionsTitle": "ግንኙነቶች",
+      "connectionsDescription": "ትዊንዎ የሚሠራባቸው የ API ቁልፎች።",
+      "retrievalTitle": "መልሶ ማግኘት",
+      "retrievalDescription": "ትዊንዎ በውይይት ጊዜ እውቀትዎን እንዴት እንደሚያስታውስ።",
+      "indexed": "ተጠቁሟል",
+      "notIndexed": "አልተጠቆመም",
+      "localVectorIndexTitle": "የአካባቢ ቬክተር መረጃ ጠቋሚ",
+      "localVectorIndexDetail": "{chunks} ቁርጥራጮች · {kb} KB · {source}{built}",
+      "builtSuffix": " · የተገነባው {date}",
+      "localVectorIndexEmpty": "ከእውቀት ስር ፋይሎችን ይጨምሩ፣ ከዚያም የቬክተሮችን ፋይል ለመገንባት ይጠቁሙ።",
+      "missingOpenRouterKeyHint": "የመልሶ ማግኘት መረጃ ጠቋሚውን ለመገንባት የ OpenRouter ቁልፍ ያክሉ (ከላይ በግንኙነቶች ውስጥ)።",
+      "imageCaptionNote": "ምስሎች እዚህ በ AI መግለጫ ጽሑፍ ይጠቆማሉ — ግምታዊ ነው። ለእውነተኛ የምስል embeddings፣ ከላይ ያለውን backend ወደ File Search ይቀይሩ።",
+      "set": "ተዘጋጅቷል",
+      "notProvisioned": "አልተዘጋጀም",
+      "fileSearchStoreTitle": "የ File Search ማከማቻ",
+      "fileSearchStoreEmpty": "ማከማቻውን ለመፍጠር + ለመሙላት ከታች ይጠቁሙ (ወይም provision-store ያስኪዱ)።",
+      "missingGeminiKeyHint": "የ File Search ማከማቻውን ለመገንባት Gemini ቁልፍ ያክሉ (ከላይ በግንኙነቶች ውስጥ)።",
+      "retrievalOff": "መልሶ ማግኘት ዝግ ነው — ትዊኑ ከፐርሶናው ብቻ ይመልሳል።",
+      "howKeysStoredLabel": "ቁልፎች እንዴት እንደሚቀመጡ",
+      "howKeysStoredTooltip": "በ dev ውስጥ ወደ <code>.env.local</code> ይቀመጣል (በምርት ውስጥ የአስተናጋጅ የአካባቢ ተለዋዋጮች)። መለያ ማቋረጥ ቁልፍን ይሰርዛል። ያለ ቁልፎች፣ ትዊኑ አሁንም ይሠራል — የማሳያ ምላሽ እና ፐርሶና-ብቻ መልሶች።",
+      "openRouterKeyLabel": "የ OpenRouter API ቁልፍ",
+      "geminiKeyLabel": "የ Gemini API ቁልፍ",
+      "required": "ያስፈልጋል",
+      "optional": "አማራጭ",
+      "powers": "ያጎለብታል",
+      "capabilities": {
+        "chat": "ውይይት",
+        "interview": "ቃለ መጠይቅ",
+        "memory": "ማስታወስ",
+        "fileSearch": "File Search",
+        "voiceInterview": "የድምፅ ቃለ መጠይቅ"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "ዕለታዊ ጣራዎች",
+      "dailyCapsDescription": "በየቀኑ ይዘጋጃሉ። በልግስና ያዘጋጁ፣ ከዚያም አስፈላጊ ከሆነ ያጥብቁ።",
+      "siteTokensPerDayLabel": "የጣቢያ ቶከኖች / ቀን",
+      "siteTokensPerDayHint": "በሁሉም ጎብኚዎች ላይ ያሉ ጠቅላላ ቶከኖች።",
+      "siteTurnsPerDayLabel": "የጣቢያ ተራዎች / ቀን",
+      "siteTurnsPerDayHint": "በመላው ጣቢያ ጠቅላላ የውይይት መልዕክቶች።",
+      "perVisitorTurnsPerDayLabel": "በአንድ ጎብኚ ተራዎች / ቀን",
+      "perVisitorTurnsPerDayHint": "በ IP የመልዕክት በጀት።",
+      "perTurnEstimateTitle": "በአንድ ተራ ግምት",
+      "perTurnEstimateDescription": "ሞዴል ከመመለሱ በፊት የቶከን በጀቱን ለማስከፈል ይውላል።",
+      "simpleTurnLabel": "ቀላል ተራ (ቶከኖች)",
+      "complexTurnLabel": "ውስብስብ ተራ (ቶከኖች)",
+      "limitMessageTitle": "የገደብ መልዕክት",
+      "limitMessageDescription": "ጣራ ሲደረስ ለጎብኚዎች ይታያል።",
+      "spendTitle": "ወጪ (ከ OpenRouter በቀጥታ)",
+      "spendDescription": "የእርስዎ እውነተኛ የ AI ሂሳብ፣ ከ OpenRouter በቀጥታ — ለገንዘብ የእውነት ምንጭ።",
+      "loadingSpend": "ወጪ በመጫን ላይ…",
+      "spendLoadFailed": "አሁን ወጪ መጫን አልተቻለም።",
+      "spendToday": "ዛሬ",
+      "spendWeek": "በዚህ ሳምንት",
+      "spendMonth": "በዚህ ወር",
+      "spendTotal": "ጠቅላላ",
+      "noSpendLimit": "<strong>ምንም የወጪ ገደብ አልተዘጋጀም — ሂሳብዎ ያልተገደበ ነው።</strong> በጥብቅ ለመገደብ አንድ ያዘጋጁ →",
+      "spendOfLimit": "ከ{limit} ገደብ {used}",
+      "spendRemaining": "{remaining} ቀርቷል",
+      "openRouterActivity": "የ OpenRouter እንቅስቃሴ",
+      "requestLogs": "የጥያቄ ምዝግቦች",
+      "perModelBreakdownNote": "በሞዴል የተከፋፈለ ዝርዝር እና ምዝግቦች በ OpenRouter ላይ ይኖራሉ።",
+      "connectKeyForSpend": "እውነተኛ ወጪ ለማየት የ OpenRouter ቁልፍ ያገናኙ።",
+      "inAppCounters": "በመተግበሪያ ውስጥ ቆጣሪዎች",
+      "limitsOff": "ገደቦች ዝግ",
+      "siteWideToday": "በመላው ጣቢያ ዛሬ፦ ከ{turnsCap} ተራዎች {turns} · ከ{tokensCap} ቶከኖች {tokens}",
+      "perInstanceNote": "በምርት ውስጥ በ instances መካከል ግምታዊ — በየ serverless instance ይቆጠራል፣ ስለዚህ ከላይ ያለው የእውነተኛ-ገንዘብ እውነት OpenRouter ነው።",
+      "protectionTitle": "ጥበቃ",
+      "protectionDescription": "ከላይ ላለ እያንዳንዱ ጣራ የዋናው መቀየሪያ። ማሰናከሉ የወጪ ፍሬኖችዎን ያስወግዳል።",
+      "capHitNote": "ጣራ ሲደረስ፣ ጎብኚዎች ከእውነተኛ የሞዴል ጥሪ ይልቅ ወዳጃዊ የገደብ መልዕክትዎን ያያሉ። ከጣራው በላይ ምንም አይከፈልም።",
+      "enforceUsageLimits": "የአጠቃቀም ገደቦችን አስፈጽም",
+      "protectionOnHint": "በርቷል — ጣራዎች የ AI በጀትዎን ይከላከላሉ።",
+      "protectionOffHint": "ዝግ — ምንም በመተግበሪያ ውስጥ ጣራ የለም። የሚሸፍ ሂሳብን ማስቆም የሚችለው የ OpenRouter ክሬዲት ገደብዎ ብቻ ነው።",
+      "turnOffProtectionConfirm": "የአጠቃቀም ጥበቃን ማጥፋት?",
+      "turnOffProtectionBody": "እያንዳንዱ ጎብኚ <strong>ምንም በአንድ ጎብኚ ወይም በመላው ጣቢያ ጣራ ሳይኖር</strong> መወያየት ይችላል። የትራፊክ ጭማሪ ወይም አላግባብ መጠቀም የ OpenRouter ሂሳብዎን ሊያንረው ይችላል — የሚቀረው ብቸኛ ማስቆሚያ የ OpenRouter ክሬዲት ገደብዎ ነው። አንድ ማዘጋጀትዎን ያረጋግጡ።",
+      "yesDisableProtection": "አዎ፣ ጥበቃን አሰናክል",
+      "cancel": "ሰርዝ",
+      "setCreditLimit": "የክሬዲት ገደብ አዘጋጅ →"
+    },
+    "retrievalModel": {
+      "loading": "በመጫን ላይ…",
+      "label": "የማስታወስ መልሶ ማግኛ ሞዴል · Gemini",
+      "separateModelLabel": "ይህ ለምን የተለየ Gemini ሞዴል እንደሆነ",
+      "separateModelTooltip": "File Search ለ Gemini ብቻ ነው፣ ስለዚህ ውይይትዎ በ OpenRouter ላይ ቢሠራም ይህ Gemini ሆኖ ይቆያል። ተዛማጅ ምንባቦችን ያገኛል፤ የውይይት ሞዴልዎ እነሱን በመጠቀም ይመልሳል።",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (የቅርብ ጊዜ)",
+        "flash": "Gemini Flash (የቅርብ ጊዜ)",
+        "pro": "Gemini Pro (የቅርብ ጊዜ)"
+      },
+      "modelHints": {
+        "flashLite": "ለመልሶ ማግኘት የሚመከር — ፈጣኑ + ርካሹ (የተዛመዱ ምንባቦችን ብቻ ነው የምንፈልገው፣ የተወለወለ መልስ አይደለም)",
+        "flash": "ከፍ ያለ ጥራት፣ ግን በጭነት ጊዜ ቀርፋፋ ሊሆን ይችላል",
+        "pro": "ከፍተኛ ጥራት፣ ቀርፋፋ"
+      },
+      "custom": "ብጁ…",
+      "customPlaceholder": "gemini-…",
+      "saving": "በማስቀመጥ ላይ",
+      "saved": "ተቀምጧል",
+      "save": "አስቀምጥ",
+      "latestAliasLabel": "ለምን የ -latest ቅጽል ስሞች",
+      "latestAliasTooltip": "የ<code>-latest</code> ቅጽል ስሞች የ Google የአሁኑን ሞዴል በራስ-ሰር ይከታተላሉ፣ ስለዚህ ቀን ያለው መለያ (እንደ <code>gemini-2.5-flash</code>) ሲቋረጥ አይሰበሩም።"
+    },
+    "backend": {
+      "loading": "በመጫን ላይ…",
+      "label": "የመልሶ ማግኛ backend",
+      "labels": {
+        "local": "የአካባቢ ቬክተሮች (ፈጣን)",
+        "filesearch": "Gemini File Search (የሚተዳደር)",
+        "none": "ዝግ (ፐርሶና ብቻ)"
+      },
+      "hints": {
+        "local": "ከ1ሰ በታች · embeddings በ content/.vectors.json · ምንም የውሂብ ጎታ የለም። ለፖርትፎሊዮ-መጠን ኮርፐስ ምርጥ።",
+        "filesearch": "ዜሮ-መሠረተ ልማት · PDFs + ትላልቅ ኮርፖራዎችን ይይዛል · ቀርፋፋ (በየፍለጋ LLM ማመንጨት ያስኪዳል)።",
+        "none": "ምንም መልሶ ማግኘት የለም — ትዊኑ ከፐርሶናው ብቻ ይመልሳል።"
+      },
+      "saving": "በማስቀመጥ ላይ",
+      "saved": "ተቀምጧል",
+      "save": "አስቀምጥ",
+      "saveThenReindex": "አስቀምጥ፣ ከዚያም አዲሱ backend ውሂብ እንዲኖረው ከታች እንደገና ይጠቁሙ።"
+    },
+    "showSources": {
+      "loading": "በመጫን ላይ…",
+      "label": "በውይይት ውስጥ ምንጮችን አሳይ",
+      "description": "ጎብኚዎች እያንዳንዱ መልስ የተመሰረተባቸውን ቁጥር ያላቸው የምንጭ ደረሰኞች እንዲያዩ ፍቀድ (የተዛመዱ ምንባቦችን ለመክፈት ቁጥር ይጫኑ)። ለግላዊነት ይዝጉት — ትዊንዎ አሁንም ኮርፐስዎን ይጠቀማል፣ ግን ከየት እንዳወጣ አያሳይም።"
+    }
+  },
+  "adminDeploy": {
+    "title": "አሰማራ",
+    "subtitle": "ትዊንዎን ለዓለም ያቅርቡ። በአሁኑ ጊዜ በማስቀመጥ ላይ ወደ <strong>{store}</strong>።",
+    "preflight": {
+      "cardTitle": "ቅድመ-በረራ",
+      "allPass": "ሁሉም አስፈላጊ ማረጋገጫዎች አልፈዋል። በደህንነት ማሰማራት ይችላሉ።",
+      "needAttention": "{count, plural, one {# አስፈላጊ ንጥል ትኩረት ይፈልጋል።} other {# አስፈላጊ ንጥሎች ትኩረት ይፈልጋሉ።}}",
+      "statusReady": "ዝግጁ",
+      "statusActionNeeded": "እርምጃ ያስፈልጋል",
+      "tagRequired": "ያስፈልጋል",
+      "tagOptional": "አማራጭ",
+      "openrouter": {
+        "on": "ውይይት ቀጥታ ሞዴሎችን ይጠቀማል።",
+        "off": "ያለ እሱ፣ ውይይት በማሳያ ሁነታ ይሠራል።"
+      },
+      "gemini": {
+        "label": "የ Gemini API ቁልፍ",
+        "on": "መልሶ ማግኘት ይገኛል።",
+        "off": "ያለ እሱ፣ ውይይት ከፐርሶና ብቻ ይመልሳል።"
+      },
+      "store": {
+        "off": "ጥቅሶችን ለማንቃት ማከማቻ ያዘጋጁ።"
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (የአስተዳዳሪ መግቢያ)",
+        "on": "የተሰማራው ስቱዲዮ የተጠበቀ ነው — ከተዛማጅ tw_admin ኩኪ ጋር ይክፈቱት።",
+        "off": "ከማሰማራትዎ በፊት ADMIN_TOKEN ያዘጋጁ፣ ካልሆነ /admin በምርት ውስጥ ተቆልፎ ይቆያል። (OWNER_EMAIL አስተዳዳሪን አይከለክልም — የአጠቃቀም ጣራዎችን ብቻ ይዘላል።)"
+      },
+      "gitMode": {
+        "label": "የ Git-ሁነታ አስተዳዳሪ (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "ማስቀመጦች ወደ ማከማቻዎ ይገባሉ።",
+        "onIncomplete": "CONFIG_STORE=github ግን GITHUB_* ያልተሟላ ነው — ማስቀመጦች ወደ የአካባቢ ፋይሎች ይመለሳሉ።",
+        "off": "አማራጭ፦ የተሰማራውን ጣቢያ ያለ የውሂብ ጎታ ለማርትዕ CONFIG_STORE=github ያዘጋጁ።"
+      }
+    },
+    "vercel": {
+      "cardTitle": "ወደ Vercel አሰማራ",
+      "cardDescription": "ወደ ቀጥታ URL የሚወስደው ፈጣኑ መንገድ።",
+      "step1": "ይህንን ማከማቻ ወደ GitHub ይግፉ።",
+      "step2": "በ Vercel ውስጥ፣ <strong>አዲስ አክል → ፕሮጀክት</strong> እና ማከማቻውን ያስመጡ (framework በራስ-ሰር እንደ Next.js ይታወቃል)።",
+      "step3": "ከታች ያሉትን የአካባቢ ተለዋዋጮች በ ፕሮጀክት → ቅንብሮች → የአካባቢ ተለዋዋጮች ስር ይጨምሩ።",
+      "step4": "አሰማራ። ትዊንዎ ቀጥታ ሆኗል።",
+      "openButton": "Vercel ክፈት"
+    },
+    "env": {
+      "cardTitle": "የአካባቢ ተለዋዋጮች",
+      "cardDescription": "ወደ Vercel ይለጥፉ እና ሚስጥሮችን ይሙሉ።",
+      "copyButton": "env ቅዳ"
+    },
+    "domain": {
+      "cardTitle": "ብጁ ጎራ",
+      "cardDescription": "የራስዎ ያድርጉት።",
+      "body": "በ Vercel → ፕሮጀክት → ቅንብሮች → ጎራዎች ውስጥ፣ ጎራዎን ይጨምሩ እና የ DNS መመሪያዎችን ይከተሉ። ከዚያም metadata እና የአገናኝ ቅድመ-እይታዎች በትክክል እንዲፈቱ <code>NEXT_PUBLIC_SITE_URL</code>ን ወደ የመጨረሻው URL ያዘምኑ።"
+    },
+    "copyButton": {
+      "copy": "ቅዳ",
+      "copied": "ተቀድቷል"
+    }
+  },
+  "adminKnowledge": {
+    "title": "እውቀት",
+    "subtitle": "ትዊንዎ የሚተማመንበት ሁሉ — የተመሰረተባቸው ሰነዶች እና ማስታወሻዎች፣ እና በፖርትፎሊዮዎ የሚታዩ ፕሮጀክቶች።",
+    "explore": "አስስ",
+    "add": "ጨምር",
+    "save": "አስቀምጥ",
+    "cancel": "ሰርዝ",
+    "delete": "ሰርዝ",
+    "sectionsNav": "የእውቀት ክፍሎች",
+    "untitledProject": "ርዕስ የለሽ ፕሮጀክት",
+    "projectNamePlaceholder": "የፕሮጀክት ስም",
+    "filterPlaceholder": "አጣራ…",
+    "readOnlyHere": " · እዚህ ለማንበብ ብቻ",
+    "itemCount": "{count, plural, =0 {ምንም ንጥሎች የሉም} one {# ንጥል} other {# ንጥሎች}}",
+    "noMatches": "ለ“{filter}” ምንም ተዛማጅ የለም።",
+    "renameAria": "{name}ን ስም ቀይር",
+    "actionsForAria": "ለ{name} እርምጃዎች",
+    "deleteProjectAria": "ፕሮጀክት ሰርዝ",
+    "backToProjects": "ወደ ፕሮጀክቶች ተመለስ",
+    "tabs": {
+      "documents": "ሰነዶች",
+      "projects": "ፕሮጀክቶች"
+    },
+    "documentsFootnote": {
+      "lead": "ስቀላዎች እና አርትዖቶች በራስ-ሰር እንደገና ይጠቁማሉ። ከስቱዲዮ ውጭ በጅምላ የተቀየሩ ፋይሎች?",
+      "link": "በቅንብሮች ውስጥ እንደገና ይጠቁሙ",
+      "tail": "የትዊንዎን ማስታወስ ለማደስ።"
+    },
+    "toast": {
+      "deleteFailed": "ፋይሉን መሰረዝ አልተቻለም።",
+      "removed": "{name} ተወግዷል",
+      "networkError": "የአውታረ መረብ ስህተት — መሰረዝ አልተቻለም።"
+    },
+    "addMenu": {
+      "uploadFiles": "ፋይሎች ይስቀሉ",
+      "importFromUrl": "ከ URL አስመጣ",
+      "writeNote": "ማስታወሻ ጻፍ",
+      "add": "ጨምር",
+      "cancel": "ሰርዝ",
+      "fetchAndSave": "አምጣ እና አስቀምጥ"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "አምጣ እና አስቀምጥ"
+    },
+    "emptyState": {
+      "title": "እስካሁን ምንም ትዝታዎች የሉም",
+      "writable": "ሰነድ ይጨምሩ፣ URL ያስመጡ፣ ወይም ትዊንዎን በድምፅ ይጠይቁ — እዚህ ያለው ሁሉ መልሶቹን ይመሰርታል።",
+      "readOnly": "ለትዊንዎ የሚመሰረትበት ነገር ለመስጠት ሰነዶችን (.md / .txt / .pdf / .docx / ምስሎች …) ወደ content/ በማከማቻው ውስጥ ይጨምሩ።"
+    },
+    "table": {
+      "caption": "የእውቀት ሰነዶች",
+      "name": "ስም",
+      "type": "ዓይነት",
+      "size": "መጠን",
+      "actions": "እርምጃዎች"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "የ AI መግለጫ ጽሑፍ",
+        "tip": "በምስሉ የ AI መግለጫ ጽሑፍ በኩል ሊፈለግ የሚችል — ግምታዊ ነው። ለእውነተኛ የምስል embeddings፣ የመልሶ ማግኛ backendን ወደ File Search ይቀይሩ።"
+      },
+      "notIndexed": {
+        "label": "አልተጠቆመም",
+        "tip": "ይህ ቅርጸት የሚመሰረተው በ File Search backend ስር ብቻ ነው።"
+      }
+    },
+    "rowActions": {
+      "view": "ተመልከት",
+      "actions": "እርምጃዎች",
+      "open": "ክፈት",
+      "rename": "ስም ቀይር",
+      "autoManaged": "በራስ-ሰር የሚተዳደር",
+      "delete": "ሰርዝ"
+    },
+    "deleteDocument": {
+      "title": "ይህንን ሰነድ ሰርዝ?",
+      "description": "<name></name> ከኮርፐስዎ ይወገዳል እና የትዊንዎ ማስታወስ ያለሱ እንደገና ይጠቁማል። ይህ መቀልበስ አይቻልም።"
+    },
+    "deleteProject": {
+      "title": "ይህንን ፕሮጀክት ሰርዝ?",
+      "description": "<name></name> ከፖርትፎሊዮዎ ይወገዳል። ያሉት ማናቸውም ፋይሎች እና ማስታወሻዎች በኮርፐስዎ ውስጥ ይቆያሉ። ይህ መቀልበስ አይቻልም።",
+      "fallbackName": "ይህ ፕሮጀክት",
+      "confirmLabel": "ፕሮጀክት ሰርዝ"
+    },
+    "projectsEmpty": "እስካሁን ምንም ፕሮጀክቶች የሉም — ከላይ ያለውን <add>ጨምር</add> ይጠቀሙ።",
+    "status": {
+      "live": "ቀጥታ",
+      "wip": "በሂደት ላይ",
+      "archived": "ተመዝግቧል"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "ቀጥታ",
+      "wip": "በሂደት ላይ",
+      "archived": "ተመዝግቧል"
+    },
+    "notFound": {
+      "title": "ፕሮጀክት አልተገኘም",
+      "description": "ከ<slug></slug> ጋር የሚዛመድ ፕሮጀክት የለም። ስም ተቀይሮ ወይም ተወግዶ ሊሆን ይችላል።"
+    },
+    "fields": {
+      "name": "ስም",
+      "slug": "Slug",
+      "slugHint": "ለ URL ደህና፣ kebab-case።",
+      "slugHintLocked": "ተቆልፏል — ይህ ፕሮጀክት የተያያዘ ይዘት አለው (README/ስቀላዎች)፣ ስለዚህ URL ሊቀየር አይችልም።",
+      "description": "መግለጫ",
+      "tags": "መለያዎች",
+      "tagsHint": "በነጠላ ሰረዝ የተለዩ።",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "ዓመት",
+      "yearPlaceholder": "2025",
+      "status": "ሁኔታ",
+      "statusHint": "በካርዱ ላይ እንደ ባጅ ይታያል።",
+      "icon": "አዶ",
+      "iconHint": "አማራጭ። የመነሻ ፊደላት ቺፕን ይተካል።",
+      "liveUrl": "ቀጥታ URL",
+      "liveUrlHint": "የተሰማራው መተግበሪያ (አማራጭ)።",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "የማከማቻ URL",
+      "repoUrlHint": "GitHub ወይም ምንጭ (አማራጭ)።",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "ጉዳይ ጥናት (አማራጭ)",
+      "description": "ለፕሮጀክቱ ዝርዝር ገጽ ጥልቅ ትረካ ይጨምሩ።",
+      "problem": "ችግር",
+      "approach": "አቀራረብ",
+      "outcome": "ውጤት",
+      "learning": "ትምህርት",
+      "learningHint": "ምን ተማርክ? (አማራጭ)"
+    },
+    "dropzone": {
+      "prompt": "<md></md> / <txt></txt> ፋይሎችን እዚህ ይጣሉ፣ ወይም",
+      "uploadFiles": "ፋይሎች ይስቀሉ",
+      "savedAs": "እንደ <pattern></pattern> ተቀምጦ ከኮርፐስዎ ጋር ተጠቁሟል።",
+      "noFiles": "ለዚህ ፕሮጀክት እስካሁን ምንም ፋይሎች አልተሰቀሉም።"
+    },
+    "docEditor": {
+      "newNoteTitle": "አዲስ ማስታወሻ",
+      "backToKnowledge": "ወደ እውቀት ተመለስ",
+      "deleteAria": "{name}ን ሰርዝ",
+      "confirmDeleteAria": "{name}ን መሰረዝ አረጋግጥ — ቋሚ",
+      "delete": "ሰርዝ",
+      "confirmDelete": "መሰረዝ አረጋግጥ",
+      "confirmDeleteStatus": "ይህንን ሰነድ በቋሚነት ለማስወገድ መሰረዝ አረጋግጥን እንደገና ይጫኑ።",
+      "fileNameLabel": "የፋይል ስም",
+      "fileNameHint": ".md, .mdx, ወይም .txt — ቅጥያውን ካስቀሩ ወደ .md ይቀርባል።",
+      "tabSource": "ምንጭ",
+      "tabEdit": "አርትዕ",
+      "tabPreview": "ቅድመ-እይታ",
+      "textareaSourceAria": "የሰነድ ምንጭ",
+      "textareaContentAria": "የሰነድ ይዘት (markdown)",
+      "textareaPlaceholder": "# ርዕስ\n\nበ markdown ይጻፉ — እውነታዎች፣ ታሪኮች፣ ፕሮጀክቶች፣ አስተያየቶች…",
+      "nothingToPreview": "እስካሁን ምንም ቅድመ-እይታ የሚደረግ የለም።",
+      "reindexAfterSaving": "ካስቀመጡ በኋላ እንደገና ይጠቁሙ",
+      "reindexNeedsKey": "እንደገና ለመጠቆም Gemini ቁልፍ ያክሉ",
+      "createNote": "ማስታወሻ ፍጠር",
+      "save": "አስቀምጥ",
+      "binary": {
+        "imageTitle": "ይህ ምስል ነው",
+        "binaryTitle": "ይህ ሁለትዮሽ ሰነድ ነው",
+        "imageBody": "ምስሎች በ Gemini File Search (ብዙ-ሞዳል) በኩል ይጠቁማሉ ግን እዚህ ቅድመ-እይታ ወይም አርትዖት ሊደረጉ አይችሉም።",
+        "binaryBody": "ይህ ፋይል በ Gemini File Search በኩል ይጠቁማል ግን እዚህ እንደ ጽሑፍ ቅድመ-እይታ ወይም አርትዖት ሊደረግ አይችልም።",
+        "replaceHint": "ለመተካት ይሰርዙ እና እንደገና ይስቀሉ።"
+      },
+      "toast": {
+        "nameRequired": "ለማስታወሻው ስም ይስጡ (ለምሳሌ notes.md)።",
+        "saveFailed": "ማስቀመጥ አልተቻለም።",
+        "reindexFailed": "ተቀምጧል፣ ግን እንደገና መጠቆም አልተሳካም — ከቅንብሮች እንደገና ይሞክሩ።",
+        "created": "{name} ተፈጥሯል",
+        "saved": "{name} ተቀምጧል",
+        "reindexedDescription": "ወደ ትዊንዎ ማስታወስ እንደገና ተጠቁሟል።",
+        "reindexHintDescription": "የትዊንዎን ማስታወስ ለማዘመን በቅንብሮች ውስጥ እንደገና ይጠቁሙ።",
+        "saveNetworkError": "የአውታረ መረብ ስህተት — ማስቀመጥ አልተቻለም።",
+        "deleteFailed": "መሰረዝ አልተቻለም።",
+        "removed": "{name} ተወግዷል",
+        "deleteNetworkError": "የአውታረ መረብ ስህተት — መሰረዝ አልተቻለም።"
+      }
+    },
+    "reindex": {
+      "indexing": "በመጠቆም ላይ…",
+      "reindex": "እንደገና ጠቁም",
+      "indexNow": "አሁን ጠቁም",
+      "rebuildHint": "መረጃ ጠቋሚውን ካሁኑ ኮርፐስዎ እንደገና ይገነባል።",
+      "firstTimeHint": "መረጃ ጠቋሚውን ለመጀመሪያ ጊዜ ይገነባል።",
+      "toast": {
+        "indexFailed": "መጠቆም አልተቻለም።",
+        "reindexed": "ኮርፐስዎን እንደገና ጠቁሟል",
+        "freshIndex": "አዲስ መረጃ ጠቋሚ ገንብቷል",
+        "itemCount": "{count, plural, one {# ንጥል።} other {# ንጥሎች።}}",
+        "networkError": "የአውታረ መረብ ስህተት — መጠቆም አልተቻለም።"
+      }
+    },
+    "graph": {
+      "canvasAria": "የእውቀት ግራፍ፦ በ{docCount, plural, one {# ሰነድ} other {# ሰነዶች}}፣ ፕሮጀክቶች፣ ርዕሶች እና መለያዎች ላይ {nodeCount} የተገናኙ nodes። ለማንቀሳቀስ የቀስት ቁልፎችን፣ ለማጉላት እና ለማሳነስ የመደመር እና የመቀነስ ምልክቶችን ይጠቀሙ።",
+      "zoomIn": "አጉላ",
+      "zoomOut": "አሳንስ",
+      "resetView": "እይታ ዳግም አስጀምር",
+      "closeDetails": "ዝርዝሮችን ዝጋ",
+      "detailsAria": "{kind} ዝርዝሮች፦ {label}",
+      "openDocument": "ሰነድ ክፈት",
+      "open": "ክፈት",
+      "linkedTo": "ከ{list} ጋር ተገናኝቷል።",
+      "standalone": "ከሌሎች ርዕሶች ወይም ፕሮጀክቶች ጋር እስካሁን አልተገናኘም — ብቸኛ ምንጭ።",
+      "kind": {
+        "self": {
+          "label": "እርስዎ",
+          "blurb": "የትዊንዎ ማዕከል — ሁሉም ነገር እዚህ ይመለሳል።"
+        },
+        "document": {
+          "label": "ሰነድ",
+          "blurb": "ትዊንዎ የሚያገኝበት የምንጭ ፋይል።"
+        },
+        "topic": {
+          "label": "ርዕስ",
+          "blurb": "በሰነዶችዎ መካከል የተጋራ የክፍል ርዕስ።"
+        },
+        "project": {
+          "label": "ፕሮጀክት",
+          "blurb": "የሠራኸው ነገር።"
+        },
+        "tag": {
+          "label": "መለያ",
+          "blurb": "በፕሮጀክቶች መካከል የተጋራ ጭብጥ።"
+        }
+      },
+      "legend": {
+        "self": "እርስዎ",
+        "documents": "ሰነዶች",
+        "topics": "ርዕሶች",
+        "projects": "ፕሮጀክቶች",
+        "tags": "መለያዎች"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# ሰነድ} other {# ሰነዶች}}",
+        "topic": "{count, plural, one {# ርዕስ} other {# ርዕሶች}}",
+        "project": "{count, plural, one {# ፕሮጀክት} other {# ፕሮጀክቶች}}",
+        "tag": "{count, plural, one {# መለያ} other {# መለያዎች}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {ሰነድ} other {ሰነዶች}}",
+        "topic": "{count, plural, one {ርዕስ} other {ርዕሶች}}",
+        "project": "{count, plural, one {ፕሮጀክት} other {ፕሮጀክቶች}}",
+        "tag": "{count, plural, one {መለያ} other {መለያዎች}}"
+      }
+    },
+    "map": {
+      "closeMap": "ካርታ ዝጋ",
+      "close": "ዝጋ",
+      "emptyTitle": "ካርታዎ ትዝታዎችን ሲጨምሩ ያድጋል",
+      "emptyBody": "ሰነድ ይጨምሩ ወይም ትዊንዎን ይጠይቁ፣ እና ስለ እርስዎ የምንማራቸው ግንኙነቶች እዚህ ይሳላሉ።"
+    },
+    "projectIcon": {
+      "uploadAria": "የፕሮጀክት አዶ ይስቀሉ",
+      "remove": "አስወግድ",
+      "hint": "ካሬ PNG/SVG። ወደ መነሻ ፊደላት ይመለሳል።",
+      "toast": {
+        "notImage": "እባክዎ የምስል ፋይል ይምረጡ።",
+        "tooLarge": "ያ ምስል በጣም ትልቅ ነው (ቢበዛ 8MB)።",
+        "readFailed": "ያንን ምስል ማንበብ አልተቻለም — ሌላ ይሞክሩ።"
+      }
+    },
+    "interviewAbout": "ስለ {name} ቃለ መጠይቅ",
+    "interviewAboutThis": "ስለዚህ ቃለ መጠይቅ"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "የተደራሽነት ነጥብ ከ100 {score}",
+    "a11yBadgeTitle": "የ WCAG AA ነጥብ {score}/100 (ከብርሃን/ጨለማ መጥፎው)",
+    "add": "ጨምር",
+    "appIconsNote": "የመተግበሪያ አዶዎች አርማዎን በራስ-ሰር ይጠቀማሉ።",
+    "applyAndSave": "ተግብር እና አስቀምጥ",
+    "attachScreenshot": "ቅጽበታዊ ገጽ እይታ አያይዝ",
+    "autoFixToAA": "ወደ AA በራስ-ሰር አስተካክል",
+    "borderRadius": "የድንበር ራዲየስ",
+    "brandBasics": "የብራንድ መሠረታዊ ነገሮች",
+    "brandBasicsDescription": "አርማዎ እና የግርጌ ምስጋና ባጅ። ስም እና መለያ መስመር በማንነት ውስጥ ይኖራሉ።",
+    "brandLoading": "ብራንድ በመጫን ላይ…",
+    "brandSaved": "ተቀምጧል ✓",
+    "colorsEditingPrefix": "በማርትዕ ላይ",
+    "colorsEditingSuffix": "የሁነታ ቤተ-ቀለም። ሌላውን ጎን ለማርትዕ ከላይኛው አሞሌ ሁነታዎችን ይቀይሩ።",
+    "copied": "ተቀድቷል",
+    "copyCss": "CSS ቅዳ",
+    "describeTheVibe": "ስሜቱን ይግለጹ",
+    "failingPairs": "የሚከሽፉ ጥንዶች · {count}",
+    "fontCustomCurrent": "የአሁኑ",
+    "fontCustomOption": "ብጁ — {family}",
+    "fontFallbackNote": "ቁልሎች ወደ የሥርዓት ቤተሰብ ይመለሳሉ፣ ስለዚህ የድር ቅርጸ-ቁምፊ በአካባቢው ባይጫንም ቅድመ-እይታው ሁልጊዜ ይታያል።",
+    "fontFamily": "የቅርጸ-ቁምፊ ቤተሰብ",
+    "fontMono": "Mono",
+    "fontMonoPlaceholder": "monospace ይምረጡ…",
+    "fontPickPlaceholder": "ቅርጸ-ቁምፊ ይምረጡ…",
+    "fontSans": "Sans-serif",
+    "fontSansPlaceholder": "sans-serif ይምረጡ…",
+    "fontSerif": "Serif",
+    "fontSerifPlaceholder": "serif ይምረጡ…",
+    "footNote": "WCAG 2.1 · ጽሑፍ 4.5:1 (AA) / 7:1 (AAA)፣ የ UI ንጥረ ነገሮች 3:1 (1.4.11)። የጌጥ ድንበሮች የምክር ናቸው — በነጥቡ ላይ አይቆጠሩም። ግልጽ ያልሆኑ እሴቶች ከበስተጀርባቸው ላይ ይዋሃዳሉ።",
+    "generate": "አመንጭ",
+    "generateSubtitle": "ስሜት ይግለጹ፣ ቅጽበታዊ ገጽ እይታ ይጣሉ፣ ወይም URL ይለጥፉ።",
+    "generateTitle": "ገጽታ አመንጭ",
+    "groupDecorative": "ጌጥ",
+    "groupText": "ጽሑፍ",
+    "groupUiElements": "የ UI ንጥረ ነገሮች",
+    "keyGateAddOneIn": "አንድ ይጨምሩ በ",
+    "keyGatePrefix": "የ AI ማመንጨት ይፈልጋል",
+    "keyGateSettingsLink": "ቅንብሮች → ቁልፎች",
+    "keyGateSuffix": "— ወይም Surprise me ይጠቀሙ፣ ቅድመ-ቅንብር ይምረጡ፣ ወይም ቶከኖችን በቀጥታ ያርትዑ።",
+    "letterSpacing": "የፊደል ክፍተት",
+    "letterSpacingNotePrefix": "ለቅድመ-እይታ ወለል ነባሪ መከታተል። በ component ይሻሩ በ",
+    "letterSpacingNoteSuffix": "ፍጆታዎች።",
+    "levelLarge": "ትልቅ",
+    "levelSubtle": "ስውር",
+    "logoStyle": "የአርማ ዘይቤ",
+    "logoStyleMonogram": "ሞኖግራም (የእኔ መነሻ ፊደላት)",
+    "logoStylePhoto": "የግል ፎቶዬን እንደገና ተጠቀም",
+    "logoStyleUpload": "አርማ ይስቀሉ",
+    "logoStyleWordmark": "የጣቢያ ስም (ጽሑፍ)",
+    "logoUpload": {
+      "errorNotImage": "እባክዎ የምስል ፋይል ይምረጡ።",
+      "errorTooLarge": "ያ ምስል በጣም ትልቅ ነው (ቢበዛ 8MB)።",
+      "errorReadFailed": "ያንን ምስል ማንበብ አልተቻለም — ሌላ ይሞክሩ።",
+      "uploadAriaLabel": "አርማ ይስቀሉ",
+      "description": "ግልጽ ዳራ ያለው PNG ወይም SVG ምርጥ ይሠራል። ሲዘጋጅ፣ በራስጌው ውስጥ የጣቢያ ስምዎን ይተካል።",
+      "remove": "አርማ አስወግድ"
+    },
+    "modeDark": "ጨለማ",
+    "modeDarkLabel": "ጨለማ",
+    "modeLight": "ብርሃን",
+    "modeLightLabel": "ብርሃን",
+    "modeSwitch": {
+      "switchToDark": "ወደ ጨለማ ሁነታ ቀይር",
+      "switchToLight": "ወደ ብርሃን ሁነታ ቀይር",
+      "colorMode": "የቀለም ሁነታ",
+      "lightMode": "ብርሃን ሁነታ",
+      "darkMode": "ጨለማ ሁነታ"
+    },
+    "openColorPicker": "ለ{token} የቀለም መራጭ ክፈት",
+    "outOf100": "/100",
+    "pasteUrl": "URL ይለጥፉ",
+    "photoHint": "ከማንነት የግል ፎቶዎን ይጠቀማል።",
+    "photoHintNoAvatar": "ከማንነት የግል ፎቶዎን ይጠቀማል — መጀመሪያ በማንነት ውስጥ አንድ ይጨምሩ።",
+    "poweredByLabel": "\"Powered by\" ባጅ አሳይ",
+    "presetCurrentTheme": "የአሁኑ ገጽታ",
+    "presetCustom": "ብጁ",
+    "presetCustomAaFixed": "ብጁ (AA-የተስተካከለ)",
+    "presetFromScreenshot": "ከቅጽበታዊ ገጽ እይታ",
+    "presetFromUrl": "ከ{host}",
+    "presetFromVibe": "ስሜት፦ {vibe}",
+    "presets": "ቅድመ-ቅንብሮች",
+    "previewCards": "ካርዶች",
+    "previewDashboard": "ዳሽቦርድ",
+    "previewPalette": "ቤተ-ቀለም",
+    "previewSite": "ጣቢያ",
+    "previewTypography": "ታይፖግራፊ",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "የለም",
+    "radiusNote": "ነጠላ ምንጭ — sm/md/lg/xl ሲወጡ ይመነጫሉ።",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "ገጽታ በዘፈቀደ አደራጅ",
+    "randomizeTitle": "በዘፈቀደ አደራጅ",
+    "removeImage": "ምስል አስወግድ",
+    "removeUrl": "URL አስወግድ",
+    "requirementAdvisory": "የምክር",
+    "save": "አስቀምጥ",
+    "saveBrand": "ብራንድ አስቀምጥ",
+    "saving": "በማስቀመጥ ላይ…",
+    "shadow": "ጥላ",
+    "shadowBold": "ጠንካራ ማንሳት፣ ~2× ነባሪ ግልጽነት።",
+    "shadowBrutal": "ጠንካራ ማካካሻዎች፣ ምንም ብዥታ የለም — ለ brutalism / neobrutalism።",
+    "shadowDefault": "የ shadcn ነባሪዎች — ለስላሳ ከፍታ።",
+    "shadowNone": "ጠፍጣፋ — የትም ጥላ የለም።",
+    "shadowSoft": "ስውር አካባቢያዊ ጥልቀት፣ ዝቅተኛ ንፅፅር።",
+    "subtitleAllPairsAA": "ሁሉም ጥንዶች AA አሟልተዋል።",
+    "subtitleFailingAA": "{count, plural, one {# ጥንድ} other {# ጥንዶች}} AA አልተሳካላቸውም።",
+    "subtitleNoHardFailures": "ምንም ጠንካራ ውድቀቶች የሉም።",
+    "surpriseMe": "አስደንቀኝ",
+    "tabA11y": "A11y",
+    "tabBrand": "ብራንድ",
+    "tabColors": "ቀለሞች",
+    "tabControls": "መቆጣጠሪያዎች",
+    "tabGenerate": "አመንጭ",
+    "tabOther": "ሌላ",
+    "tabPreview": "ቅድመ-እይታ",
+    "tabType": "ዓይነት",
+    "themeSuggestionsAriaLabel": "የገጽታ ጥቆማዎች",
+    "themeToggle": {
+      "toggleDarkMode": "የጨለማ ሁነታ ቀያይር"
+    },
+    "toastAlreadyAA": "አስቀድሞ AA — የሚስተካከል የለም።",
+    "toastAutoFixedToAA": "ወደ AA በራስ-ሰር ተስተካክሏል።",
+    "toastChooseImage": "እባክዎ የምስል ፋይል ይምረጡ።",
+    "toastClipboardBlocked": "ቅንጥብ ሰሌዳ ታግዷል — መቅዳት አልተቻለም።",
+    "toastCopied": "globals.css ወደ ቅንጥብ ሰሌዳ ተቀድቷል",
+    "toastFixedToAA": "{count, plural, one {# ጥንድ} other {# ጥንዶች}} ወደ AA ተስተካክሏል",
+    "toastFixedToAADescription": "Hue + chroma ተጠብቋል።",
+    "toastGenerateFailed": "ገጽታ ማመንጨት አልተቻለም — እንደገና ይሞክሩ።",
+    "toastGenerateNetworkError": "የአውታረ መረብ ስህተት — ማመንጨት አልተቻለም።",
+    "toastImageReadFailed": "ያንን ምስል ማንበብ አልተቻለም — ሌላ ይሞክሩ።",
+    "toastImageTooLarge": "ያ ምስል በጣም ትልቅ ነው (ቢበዛ 8MB)።",
+    "toastRandomized": "በዘፈቀደ ተደራጅቷል · {label}",
+    "toastSaveFailed": "ገጽታውን ማስቀመጥ አልተቻለም።",
+    "toastSaveNetworkError": "የአውታረ መረብ ስህተት — ማስቀመጥ አልተቻለም።",
+    "toastSaved": "ወደ app/theme.css ተቀምጧል — በመላው ጣቢያ ለማየት እንደገና ይጫኑ",
+    "toastSurprise": "አስገራሚ · {label}",
+    "toastThemeGenerated": "ገጽታ ተፈጥሯል",
+    "tokenOnToken": "{fg} በ{bg} ላይ",
+    "trackingNormal": "መደበኛ",
+    "trackingTight": "ጥብቅ",
+    "trackingTighter": "የጠበቀ",
+    "trackingWide": "ሰፊ",
+    "trackingWider": "የሰፋ",
+    "trackingWidest": "በጣም ሰፊ",
+    "typeYourOwnVibePrefix": "ወይም የራስዎን ስሜት ከታች ይተይቡ። · ይጫኑ",
+    "typeYourOwnVibeSuffix": "ለማወዛወዝ",
+    "urlPlaceholder": "URL ይለጥፉ — ለምሳሌ linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "የመጀመሪያ-ሩጫ ማዋቀር"
+    },
+    "nav": {
+      "back": "ተመለስ",
+      "next": "ቀጣይ",
+      "saving": "በማስቀመጥ ላይ…",
+      "saved": "ተቀምጧል",
+      "finishAndSave": "ጨርስ እና አስቀምጥ"
+    },
+    "preview": {
+      "show": "ጣቢያዎን ቅድመ-እይታ ያድርጉ",
+      "hide": "ቅድመ-እይታ ደብቅ",
+      "liveLabel": "የቀጥታ ቅድመ-እይታ",
+      "defaultName": "ስምዎ",
+      "defaultRole": "ሚናዎ",
+      "defaultHeroSubtitle": "ስለ ሥራዬ፣ ስለ ምርጫዬ ወይም ስለምሠራው ነገር ጠይቀኝ።",
+      "defaultCtaLabel": "ያግኙን",
+      "defaultComposerPlaceholder": "ማንኛውንም ነገር ጠይቀኝ…",
+      "portfolio": "ፖርትፎሊዮ",
+      "newChat": "አዲስ ውይይት",
+      "searchChats": "ውይይቶችን ይፈልጉ",
+      "projects": "ፕሮጀክቶች",
+      "recent": "የቅርብ ጊዜ",
+      "recentChatExample": "በቅርቡ ምን ሠራህ?",
+      "heroGreeting": "ሰላም፣ እኔ {firstName} ነኝ።"
+    },
+    "previewMode": {
+      "light": "ብርሃን",
+      "system": "ሥርዓት",
+      "dark": "ጨለማ",
+      "ariaLabel": "በ{mode} ሁነታ ቅድመ-እይታ"
+    },
+    "interview": {
+      "defaultName": "ትዊንዎ"
+    },
+    "save": {
+      "configFailed": "ውቅረት ማስቀመጥ አልተሳካም ({status})",
+      "themeFailed": "ገጽታ ማስቀመጥ አልተሳካም ({status})",
+      "genericError": "በማስቀመጥ ጊዜ የሆነ ስህተት ተፈጥሯል።",
+      "defaultHeroSubtitle": "ስለ ሥራዬ፣ ስለ ምርጫዬ ወይም ስለምሠራው ነገር ጠይቀኝ።",
+      "defaultComposerPlaceholder": "ምን ማወቅ ይፈልጋሉ?"
+    },
+    "steps": {
+      "identity": {
+        "label": "ማንነት",
+        "title": "ትዊንዎ ማን ነው?",
+        "blurb": "ስምዎን እና ሚናዎን ብቻ — ትዊንዎ የቀረውን ይሞላል።"
+      },
+      "brand": {
+        "label": "ብራንድ",
+        "title": "የራስዎ ያድርጉት",
+        "blurb": "መልክ ይምረጡ — በመላው ገጹ ላይ ቅድመ-እይታ ያደርጋል። አገናኞች አማራጭ ናቸው።"
+      },
+      "models": {
+        "label": "ሞዴሎች",
+        "title": "አንጎሉን ይምረጡ",
+        "blurb": "ትዊንዎ የሚመልስበትን ሞዴል ይምረጡ።"
+      },
+      "usage": {
+        "label": "አጠቃቀም",
+        "title": "መከላከያዎችዎን ያዘጋጁ",
+        "blurb": "የ AI በጀትዎ በቁጥጥርዎ ስር እንዲቆይ ዕለታዊ ጣራዎች።"
+      },
+      "corpus": {
+        "label": "ማስታወስ",
+        "title": "ታሪክዎን ይስጡት",
+        "blurb": "ትዊንዎ ይጠይቅዎት — ወይም ጥቂት ነገሮችን ይለጥፉ / ይስቀሉ። ይህንን መዝለል ይችላሉ።"
+      },
+      "review": {
+        "label": "ግምገማ",
+        "title": "ግምገማ እና ማስጀመር",
+        "blurb": "ሁሉንም ያረጋግጡ፣ ከዚያም ያስቀምጡ እና ቀጥታ ይሁኑ።"
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "ስምዎ",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "ሚና ወይም ሙያ",
+        "placeholder": "Applied AI, UX Lead"
+      },
+      "derivedHint": "ያ የሚያስፈልገን ብቻ ነው — የትዊንዎ ሰላምታ፣ ርዕስ እና የሄሮ ጽሑፍ ከዚህ ይሞላሉ። ከታች ያለውን ማንኛውንም ነገር አሁን ያስተካክሉ፣ ወይም በኋላ በአስተዳዳሪው፣ በ Theme Studio ውስጥ፣ ወይም ትዊንዎ <interview>እንዲጠይቅዎት</interview> በማድረግ ያጥሩት።",
+      "voiceSection": {
+        "title": "ድምፅ እና ዝርዝሮችን ያስተካክሉ",
+        "description": "ሰላምታ፣ ርዕስ፣ የሕይወት ታሪክ እና መከላከያዎች — ሁሉም አማራጭ።"
+      },
+      "shortBio": {
+        "label": "አጭር የሕይወት ታሪክ",
+        "placeholder": "ስለ ማን እንደሆኑ እና ስለሚሠሩት ነገር አንድ ወይም ሁለት ዓረፍተ ነገር።",
+        "hint": "የመመስረቻ ማጠቃለያ። ሙሉ ታሪክዎ በኋላ በሚያመሳስሉት ኮርፐስ ውስጥ ይኖራል።"
+      },
+      "headline": {
+        "label": "የራስጌ ርዕስ",
+        "placeholder": "Applied AI, UX Lead at Acme"
+      },
+      "subheadline": {
+        "label": "የራስጌ ንዑስ-መስመር",
+        "placeholder": "አጭር መለያ መስመር (አማራጭ)"
+      },
+      "greeting": {
+        "label": "የውይይት ሰላምታ",
+        "placeholder": "ሰላም — እኔ የ{name} AI ስሪት ነኝ። ስለ ሥራዬ፣ ፕሮጀክቶቼ ወይም ዳራዬ ጠይቁኝ።",
+        "hint": "ውይይቱ ሲከፈት ጎብኚ የሚያየው የመጀመሪያ መልዕክት።"
+      },
+      "positioning": {
+        "label": "ድምፅ እና አቀማመጥ",
+        "placeholder": "በመጀመሪያ ሰው፣ በሙቀት እና በአጭሩ ይመልሱ። በተገኘው ዐውድ ላይ ይመስረቱ — ፈጽሞ እውነታዎችን አይፍጠሩ።",
+        "hint": "ወደ የሥርዓቱ ጥያቄ የሚገቡ ነጻ-ጽሑፍ ሕጎች — ቃና፣ አቀራረብ፣ እና ያልታወቁ ነገሮችን እንዴት እንደሚይዙ።"
+      },
+      "guardrails": {
+        "label": "መከላከያዎች",
+        "placeholder": "በተገኘው CONTEXT የተደገፉ እውነታዎችን ብቻ ይግለጹ።\nፈጽሞ ቀጣሪዎችን፣ ቀኖችን ወይም መለኪያዎችን አይፍጠሩ።\nእርግጠኛ ካልሆኑ፣ ይናገሩ እና ለማገናኘት ያቅርቡ።",
+        "hint": "በአንድ መስመር አንድ ጥብቅ ሕግ። በሥርዓቱ ጥያቄ ውስጥ በጥብቅ ይተገበራል።"
+      },
+      "linksSection": {
+        "title": "የት እንደሚገኙ",
+        "description": "በጣቢያዎ ላይ የሚታዩ አገናኞች — እና ለትዊንዎ ጠቃሚ ዐውድ። ሁሉም አማራጭ።"
+      },
+      "email": {
+        "label": "ኢሜይል"
+      },
+      "derived": {
+        "whoNamed": "የ{first} AI ትዊን",
+        "whoUnnamed": "የ AI ትዊን",
+        "greeting": "ሰላም — እኔ {who} ነኝ። ስለ ሥራዬ፣ እንዴት እንደማስብ፣ ወይም ስለምሠራው ነገር ጠይቁኝ።",
+        "shortBio": "{role}። ስለ ሥራዬ፣ እንዴት እንደማስብ፣ እና ስለምሠራው ነገር ጠይቁኝ።",
+        "positioningWithRole": "በመጀመሪያ ሰው፣ በሙቀት እና በአጭሩ፣ እንደ አሳቢ፣ ልምድ ያለው {role} ይመልሱ። በተገኘው ዐውድ ላይ ይመስረቱ — ፈጽሞ እውነታዎችን፣ ማዕረጎችን፣ ቀኖችን ወይም ቁጥሮችን አይፍጠሩ። በውጤቱ ይምሩ፣ ከዚያም በ‹እንዴት›። ካላወቁ፣ ይናገሩ እና ለማገናኘት ያቅርቡ።",
+        "positioning": "በመጀመሪያ ሰው፣ በሙቀት እና በአጭሩ ይመልሱ። በተገኘው ዐውድ ላይ ይመስረቱ — ፈጽሞ እውነታዎችን፣ ማዕረጎችን፣ ቀኖችን ወይም ቁጥሮችን አይፍጠሩ። በውጤቱ ይምሩ፣ ከዚያም በ‹እንዴት›። ካላወቁ፣ ይናገሩ እና ለማገናኘት ያቅርቡ።"
+      }
+    },
+    "brand": {
+      "themeLabel": "ገጽታ",
+      "themeDescription": "ዕጣ ይጣሉ ወይም የመነሻ ቤተ-ቀለም ይምረጡ — መላው ገጽ (ቀለሞች፣ ማዕዘኖች፣ ጥላዎች፣ ቅርጸ-ቁምፊዎች) ወዲያውኑ ይዘምናል። የአሁኑን ገጽታ ለማቆየት ሳይነካ ይተዉት።",
+      "ctaSection": {
+        "title": "የጥሪ-ለድርጊት እና ግርጌ",
+        "description": "የራስጌ አዝራርዎ እና የ“powered by” ምስጋናው — ሁሉም አማራጭ።"
+      },
+      "ctaLabel": {
+        "label": "የራስጌ አዝራር መለያ",
+        "placeholder": "ያግኙን"
+      },
+      "ctaHref": {
+        "label": "የራስጌ አዝራር አገናኝ"
+      },
+      "poweredBy": {
+        "label": "“Powered by Twinfolio” አሳይ",
+        "description": "ትንሽ የግርጌ ምስጋና። ሙሉ በሙሉ ለ white-label ጣቢያ ይዝጉት።"
+      }
+    },
+    "models": {
+      "defaultLabel": "ነባሪ ሞዴል",
+      "loadingCatalog": "ካታሎግ በመጫን ላይ…",
+      "catalogFailed": "ቀጥታ ካታሎጉን መጫን አልተቻለም — የ OpenRouter ሞዴል መለያ በቀጥታ ያስገቡ።",
+      "pickerPlaceholder": "ነባሪ ሞዴል ይምረጡ…",
+      "freeNote": "<strong>ነጻ ሞዴሎች እዚህ በደንብ ይሠራሉ።</strong> የ OpenRouter የ$0 ሞዴሎች በተመሳሳይ የውይይት API ላይ ይሠራሉ (የፍጥነት-ገደብ ያለበት — በግምት 20/ደቂቃ እና 50/ቀን፣ $10 ክሬዲት ካከሉ በኋላ ~1,000/ቀን)። የትዊንዎ ማስታወስ ለማንኛውም በ Gemini File Search ላይ ይሠራል፣ ስለዚህ ነጻ ሞዴል በመልሶ ማግኘት ላይ ምንም ተጽዕኖ የለውም።"
+    },
+    "usage": {
+      "intro": "ትዊንዎ በ<your>እርስዎ</your> AI በጀት ላይ ይሠራል። እነዚህ ጣራዎች አንድ ጎብኚ — ወይም ጨናቂ ቀን — እንዳያደርቀው ያቆማሉ።",
+      "enforce": {
+        "label": "የአጠቃቀም ገደቦችን አስፈጽም",
+        "description": "ሲጠፋ፣ ከታች ያሉ ጣራዎች ይተዋሉ እና ውይይቱ ያልተለካ ይሆናል።"
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "በአንድ ጎብኚ / ቀን",
+          "hint": "አንድ ጎብኚ በቀን የሚያገኛቸው ተራዎች።"
+        },
+        "siteTurns": {
+          "label": "የጣቢያ ተራዎች / ቀን",
+          "hint": "በሁሉም ጎብኚዎች ላይ ጠቅላላ ተራዎች።"
+        },
+        "siteTokens": {
+          "label": "የጣቢያ ቶከኖች / ቀን",
+          "hint": "በቀን ጠቅላላ የቶከኖች በጀት።"
+        }
+      },
+      "cost": {
+        "title": "በእነዚህ ጣራዎች የተገመተ ወጪ",
+        "freeModel": "ነጻ ሞዴል",
+        "perDay": "/ቀን",
+        "perVisitorCaption": "በአንድ ጎብኚ፣ በጣራቸው",
+        "siteWideCaption": "የመላው-ጣቢያ ጣሪያ",
+        "footnote": "<model></model>ን በ~{tokens} ቶከኖች/ተራ በመጠቀም ግምታዊ ስሌት — እውነተኛ ወጪ በመልዕክት ርዝመት ይለያያል።"
+      },
+      "limitMessage": {
+        "label": "ገደብ-ደርሷል መልዕክት",
+        "placeholder": "ይህ ማሳያ በባለቤቱ የራሱ AI በጀት ላይ ይሠራል፣ ይህም ለዛሬ ወጪ ሆኗል። እባክዎ ነገ ይመለሱ።",
+        "hint": "ማንኛውም ጣራ ሲደረስ ለጎብኚ ይታያል።"
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "ቁልፎችዎን ያገናኙ",
+        "description": "ለቃለ መጠይቅ፣ ለውይይት እና ለማስታወስ ያስፈልጋል — ወደ አካባቢዎ ይቀመጣል፣ ፈጽሞ እንደገና አይታይም።",
+        "intro": "ትዊንዎ በ OpenRouter በኩል <talks>ያወራል</talks> እና በ Gemini File Search በኩል <remembers>ያስታውሳል</remembers> — የሚተዳደር፣ ያለ-የውሂብ-ጎታ ማከማቻ።",
+        "openrouterLabel": "የ OpenRouter API ቁልፍ",
+        "geminiLabel": "የ Gemini API ቁልፍ"
+      },
+      "interview": {
+        "title": "ትዊንዎ እንዲጠይቅዎት ይፍቀዱ",
+        "recommended": "የሚመከር",
+        "descriptionVoice": "የቀጥታ የድምፅ ውይይት (ወይም በምትኩ ይተይቡ) — ስለ ሥራዎ ይጠይቅና መልሶችዎን ሀብታም የኮርፐስ ግቤቶች ያደርጋል፣ እዚሁ በጥቂት ደቂቃዎች ውስጥ።",
+        "descriptionText": "ስለ ሥራዎ ይጠይቅና መልሶችዎን ሀብታም የኮርፐስ ግቤቶች ያደርጋል — ሊሰጡት የሚችሉት ከፍተኛ ዐውድ፣ በጥቂት ደቂቃዎች ውስጥ።",
+        "startButton": "ቃለ መጠይቅ ጀምር",
+        "needKey": "እሱን ለማንቃት ከላይ የ OpenRouter ቁልፍ (ጽሑፍ) ወይም Gemini ቁልፍ (ድምፅ) ያክሉ።",
+        "textReady": "የጽሑፍ ቃለ መጠይቅ ዝግጁ። ለቀጥታ ድምፅ ከላይ Gemini ቁልፍ ያክሉ።"
+      },
+      "manual": {
+        "title": "ወይም እራስዎ ይጨምሩት",
+        "description": "ጥቂት መስመሮች፣ ወይም résumé / LinkedIn ኤክስፖርት።",
+        "storyLabel": "ታሪክዎ",
+        "storyPlaceholder": "አንድ ወይም ሁለት መስመር — ማን እንደሆኑ፣ ምን እንደሚሠሩ፣ የሚኮሩባቸው ጥቂት ፕሮጀክቶች።",
+        "storeReady": "ተጠቁሟል — ማከማቻ ዝግጁ",
+        "indexing": "በመጠቆም ላይ…",
+        "indexButton": "ያከልኩትን ጠቁም",
+        "indexHint": "የለጠፉትን ታሪክ + ማናቸውም የተሰቀሉ ፋይሎችን ይጠቁማል።",
+        "indexNeedKey": "ለመጠቆም ከላይ Gemini ቁልፍ ያክሉ።"
+      },
+      "toast": {
+        "indexFailed": "ታሪክዎን መጠቆም አልተቻለም።",
+        "indexed": "ተጠቁሟል — ትዊንዎ አሁን ሊጠቀምበት ይችላል",
+        "indexedCount": "{count, plural, one {# ንጥል} other {# ንጥሎች}} በማከማቻው ውስጥ።",
+        "indexNetworkError": "የአውታረ መረብ ስህተት — መጠቆም አልተቻለም።"
+      },
+      "upload": {
+        "addFailed": "እነዚያን ፋይሎች መጨመር አልተቻለም።",
+        "added": "{count, plural, one {# ፋይል} other {# ፋይሎች}} ወደ ኮርፐስዎ ተጨምሯል።",
+        "networkError": "የአውታረ መረብ ስህተት — መስቀል አልተቻለም።",
+        "uploading": "በመስቀል ላይ…",
+        "dropzone": "résumé ወይም ሰነድ ይጣሉ — ወይም ለማሰስ ይጫኑ",
+        "inCorpus": "{count} በኮርፐስ ውስጥ"
+      }
+    },
+    "review": {
+      "customTheme": "ብጁ ገጽታ",
+      "unchangedTheme": "ያልተቀየረ (የአሁኑ ገጽታ)",
+      "sections": {
+        "identity": "ማንነት",
+        "look": "መልክ",
+        "models": "ሞዴሎች",
+        "memoryAndKeys": "ማስታወስ እና ቁልፎች"
+      },
+      "rows": {
+        "name": "ስም",
+        "role": "ሚና",
+        "theme": "ገጽታ",
+        "poweredBy": "Powered-by ምስጋና",
+        "default": "ነባሪ",
+        "openrouterKey": "የ OpenRouter ቁልፍ",
+        "geminiKey": "የ Gemini ቁልፍ",
+        "fileSearchStore": "የ File Search ማከማቻ",
+        "contentSource": "የይዘት ምንጭ",
+        "indexableFiles": "ሊጠቆሙ የሚችሉ ፋይሎች"
+      },
+      "values": {
+        "shown": "ይታያል",
+        "hidden": "ተደብቋል",
+        "notProvisioned": "አልተዘጋጀም",
+        "localFiles": "የአካባቢ ፋይሎች",
+        "fileCount": "{count, plural, one {# ፋይል} other {# ፋይሎች}}"
+      },
+      "status": {
+        "ready": "ዝግጁ",
+        "missing": "ጎድሏል"
+      },
+      "reassurance": {
+        "withTheme": "ማስቀመጥ ውቅረትዎን ይጽፋል እና የተመረጠውን ገጽታ ይተገብራል፣ ከዚያም ወደ ቀጥታ ጣቢያዎ ይወስድዎታል። እስኪያስቀምጡ ድረስ ምንም አይታተምም፣ እና ይህንን ማዋቀር እንደገና ማስኪየድ ወይም በኋላ ከአስተዳዳሪው አካባቢ ማንኛውንም ነገር ማስተካከል ይችላሉ።",
+        "noTheme": "ማስቀመጥ ውቅረትዎን ይጽፋል እና ወደ ቀጥታ ጣቢያዎ ይወስድዎታል። እስኪያስቀምጡ ድረስ ምንም አይታተምም፣ እና ይህንን ማዋቀር እንደገና ማስኪየድ ወይም በኋላ ከአስተዳዳሪው አካባቢ ማንኛውንም ነገር ማስተካከል ይችላሉ።"
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "እባክዎ የምስል ፋይል ይምረጡ።",
+      "errorTooLarge": "ያ ምስል በጣም ትልቅ ነው (ቢበዛ 8MB)።",
+      "errorReadFailed": "ያንን ምስል ማንበብ አልተቻለም — ሌላ ይሞክሩ።",
+      "uploadAriaLabel": "አምሳያ ይስቀሉ",
+      "label": "አምሳያ",
+      "hint": "ይጎትቱ እና ይጣሉ ወይም ለመስቀል ይጫኑ። እስከዚያ ድረስ የመነሻ ፊደላትዎን እንጠቀማለን።",
+      "remove": "አስወግድ"
+    },
+    "stepSwitcher": {
+      "stepCount": "ደረጃ {current} ከ{total}",
+      "title": "ወደ ደረጃ ዝለል",
+      "description": "በማዋቀር ደረጃዎች መካከል ይዳስሱ።"
+    },
+    "themePicker": {
+      "surpriseToast": "አስገራሚ — {label}",
+      "surpriseMe": "አስደንቀኝ",
+      "fullControl": "በቀለሞች፣ ቅርጸ-ቁምፊዎች፣ ራዲየስ እና ጥላዎች ላይ ሙሉ ቁጥጥር ይፈልጋሉ? ከማዋቀር በኋላ <studioLink>Theme Studio ይክፈቱ</studioLink>።"
+    },
+    "keyField": {
+      "connected": "ተገናኝቷል",
+      "disconnect": "አቋርጥ",
+      "removing": "በማስወገድ ላይ…",
+      "replace": "ተካ",
+      "replacePlaceholder": "የመተኪያ ቁልፉን ይለጥፉ",
+      "showKey": "ቁልፍ አሳይ",
+      "hideKey": "ቁልፍ ደብቅ",
+      "cancel": "ሰርዝ",
+      "test": "ሞክር",
+      "testing": "በመሞከር ላይ",
+      "save": "አስቀምጥ",
+      "saving": "በማስቀመጥ ላይ",
+      "valid": "ትክክለኛ",
+      "keySaved": "ቁልፍ ተቀምጧል።",
+      "saved": "{label} ተቀምጧል።",
+      "removed": "{label} ተወግዷል።",
+      "validationFailed": "ማረጋገጥ አልተሳካም።",
+      "validatorUnreachable": "አረጋጋጩ ላይ መድረስ አልተቻለም። እንደገና ይሞክሩ።",
+      "saveFailed": "ማስቀመጥ አልተሳካም።",
+      "removeFailed": "ቁልፉን ማስወገድ አልተቻለም።",
+      "serverUnreachable": "አገልጋዩ ላይ መድረስ አልተቻለም። እንደገና ይሞክሩ።"
+    }
+  },
+  "interview": {
+    "title": "ቃለ መጠይቅ",
+    "endAndReview": "ጨርስ እና ገምግም",
+    "backToSetup": "ወደ ማዋቀር ተመለስ",
+    "closeInterview": "ቃለ መጠይቅ ዝጋ",
+    "back": "ተመለስ",
+    "projectLabel": "ፕሮጀክት · {name}",
+    "voiceOffReason": "ድምፅ በቅንብሮች ውስጥ ጠፍቷል።",
+    "voiceNoGeminiReason": "ድምፅን ለማንቃት Gemini ቁልፍ ያክሉ።",
+    "chooser": {
+      "title": "ለትዊንዎ ታሪክዎን ይንገሩ",
+      "titleProject": "ለትዊንዎ ስለ {name} ይንገሩ",
+      "description": "ትዊንዎ እንደ እርስዎ ይመልሳል፣ ስለዚህ ታሪክዎን ማወቅ ይረዳል። በጥቂት ጥያቄዎች ይለፉና መልሶችዎ ጎብኚዎች ሲወያዩ ሊያስታውሳቸው የሚችላቸው ማስታወሻዎች ይሆናሉ። በቃላት ይወያዩበት፣ ወይም በራስዎ ፍጥነት ይተይቡ።",
+      "descriptionProject": "ስለ {name} ጥቂት ፈጣን ጥያቄዎች — ችግሩ፣ እንዴት እንደሠሩት፣ እንዴት እንደሄደ። መልሶችዎ ጎብኚዎች ሲጠይቁ ትዊንዎ ሊጠቀምባቸው የሚችላቸው ማስታወሻዎች ይሆናሉ። ይወያዩበት፣ ወይም ይተይቡ — የትኛውም ቀላል ይሁን።",
+      "voiceTitle": "ድምፅ",
+      "voiceBadge": "በጣም ተፈጥሯዊ",
+      "voiceDescription": "ከ Gemini Live ጋር የቀጥታ የቃል ንግግር። በቃ ይናገሩ — ይጠይቃል እና ያዳምጣል።",
+      "textTitle": "ጽሑፍ",
+      "textDescription": "መልሶችዎን በራስዎ ፍጥነት ይተይቡ። የትም ይሠራል — ምንም ማይክ አያስፈልግም።",
+      "textNoOpenRouterReason": "ለእውነተኛ ቃለ መጠይቅ OpenRouter ያገናኙ"
+    },
+    "voice": {
+      "splashTitle": "ከ{name} ጋር ይወያዩበት",
+      "splashDescription": "በቃላት ይመልሱና ቃላትዎ የትዊንዎ ማስታወስ ይሆናሉ — ማይክዎ ብቻ፣ እና ግልባጩ ብቻ ይቀመጣል።",
+      "start": "የድምፅ ቃለ መጠይቅ ጀምር",
+      "preferToType": "በምትኩ መተየብ ይመርጣሉ?",
+      "errorTitle": "የድምፅ ክፍለ ጊዜው ቆሟል",
+      "errorFallback": "የሆነ ነገር ጥሪውን አቋረጠ።",
+      "tryAgain": "እንደገና ሞክር",
+      "reviewCaptured": "የቀረጽነውን ይገምግሙ",
+      "statusConnecting": "በመገናኘት ላይ…",
+      "statusPaused": "ቆሟል — ዝግጁ ሲሆኑ ይቀጥሉ",
+      "statusMuted": "ድምፅ ጠፍቷል — ለመቀጠል ማይኩን ይንኩ",
+      "statusListening": "በማዳመጥ ላይ — በቃ ለ{name} ይናገሩ",
+      "statusEnded": "ጥሪ አበቃ",
+      "costSoFar": "እስካሁን ~{amount}",
+      "transcriptLabel": "የቃለ መጠይቅ ግልባጭ",
+      "mute": "ማይክሮፎን ድምፅ አጥፋ",
+      "unmute": "ማይክሮፎን ድምፅ መልስ",
+      "pause": "ቃለ መጠይቅ አቁም",
+      "resume": "ቃለ መጠይቅ ቀጥል"
+    },
+    "text": {
+      "placeholder": "መልስዎን ይተይቡ…"
+    },
+    "review": {
+      "heading": "ቃለ መጠይቅ ተጠናቋል",
+      "captured": "በንግግሩ ሁሉ {count} መስመሮች ተቀርፀዋል።",
+      "nothingCaptured": "በዚህ ጊዜ ምንም መልሶች አልተቀረፁም።"
+    },
+    "cost": {
+      "heading": "ይህ ምን አስከፈለ",
+      "conversationTitle": "ንግግሩ (Gemini Live)",
+      "noUsage": "ለዚህ ክፍለ ጊዜ ምንም አጠቃቀም አልተዘገበም።",
+      "tokens": "{count, number} ቶከኖች",
+      "textNote": "የጽሑፍ ቃለ መጠይቁ በ OpenRouter የውይይት ሞዴልዎ ላይ ይሠራል እና በ OpenRouter በዚያ ሞዴል በ-ቶከን ተመን ይከፈላል (ለአጭር ንግግር በተለምዶ ከሳንቲም ክፍልፋይ)።",
+      "savingTitle": "ወደ ማስታወስ በማስቀመጥ ላይ",
+      "noteActual": "እውነተኛ ወጪ፣ ካስቀመጧቸው ማስታወሻዎች።",
+      "noteNotIndexed": "ተቀምጧል፣ ግን ወደ ማስታወስ ገና አልተጨመረም — ምንም ክፍያ የለም።",
+      "noteEstimated": "ከንግግሩ የተገመተ — አብዛኛውን ጊዜ ካስቀመጡ በኋላ ትንሽ ያንሳል።",
+      "addNotesLabel": "ማስታወሻዎችዎን ወደ ማስታወስ ይጨምሩ",
+      "tokensOneTime": "{count, number} ቶከኖች · አንድ-ጊዜ",
+      "storageLabel": "ማከማቻ + እያንዳንዱ የወደፊት ጥያቄ",
+      "disclaimer": "ግምቶች ብቻ · ተመኖች መጨረሻ የተረጋገጡት {date} · የድምፅ ቶከኖች ከጽሑፍ ከፍ ብለው ይከፈላሉ።",
+      "free": "ነጻ"
+    },
+    "result": {
+      "indexedTitle": "ወደ ትዊንዎ ማስታወስ ተጨምሯል",
+      "savedTitle": "ተቀምጧል",
+      "indexedNote": "ትዊንዎ ይህንን በወደፊት ንግግሮች ይጠቀምበታል።",
+      "downloadDistilled": "የተጣራ ማስታወሻዎችን አውርድ"
+    },
+    "download": {
+      "transcriptHeading": "የቃለ መጠይቅ ግልባጭ",
+      "youLabel": "እርስዎ"
+    },
+    "save": {
+      "addThisTo": "ይህንን ጨምር ወደ",
+      "projectPrefix": "ፕሮጀክት ·",
+      "lockedToProject": "ይህ ቃለ መጠይቅ ስለ {name} ነበር፣ ስለዚህ ወደዚያ ፕሮጀክት ይቀመጣል።",
+      "optionProfile": "የእኔ መገለጫ — አጠቃላይ ስለ-እኔ",
+      "optionProject": "ፕሮጀክት · {name}",
+      "optionNew": "+ አዲስ ፕሮጀክት…",
+      "newNamePlaceholder": "የፕሮጀክት ስም (ለምሳሌ Twinfolio)",
+      "suggestedHint": "ለእርስዎ የተጠቆመ — ይህ ስለ ሌላ ነገር ከሆነ ይቀይሩት።",
+      "findingHint": "ለዚህ ምርጡን ቦታ በማግኘት ላይ…"
+    },
+    "profile": {
+      "heading": "መገለጫዎን ያዘምኑ?",
+      "description": "ይህ ቃለ መጠይቅ እነዚህን የማንነት ለውጦች ይጠቁማል። ሲያስቀምጡ ለመተግበር በርቶ ይተዉት።",
+      "applyAria": "{label} ማዘመኛ ተግብር"
+    },
+    "actions": {
+      "startAnother": "ሌላ ጀምር",
+      "downloadTranscript": "ግልባጭ አውርድ",
+      "done": "ተጠናቋል",
+      "saving": "በማስቀመጥ ላይ…",
+      "saveToMemory": "ወደ ማስታወስ አስቀምጥ",
+      "discard": "ጣል",
+      "close": "ዝጋ"
+    },
+    "toast": {
+      "saveError": "ወደ ትዊንዎ ማስታወስ ማስቀመጥ አልተቻለም።",
+      "saved": "ወደ ትዊንዎ ማስታወስ ተቀምጧል።",
+      "savedNoGemini": "ተቀምጧል — ትዊንዎ እንዲጠቀምበት Gemini ቁልፍ ያክሉ።",
+      "networkError": "የአውታረ መረብ ስህተት — ማስቀመጥ አልተቻለም።"
+    },
+    "noGeminiNote": "ማስቀመጥ ይህንን ንግግር ለትዊንዎ ማስታወሻ ያደርጋል። በውይይት ውስጥም ሊያስታውሰው እንዲችል Gemini ቁልፍ ያክሉ።",
+    "languageSelect": {
+      "label": "የቃለ መጠይቅ ቋንቋ",
+      "placeholder": "እንግሊዝኛ"
+    },
+    "disabled": {
+      "heading": "ቃለ መጠይቁ ጠፍቷል",
+      "description": "ትዊንዎ እንዲጠይቅዎት በውቅረትዎ ውስጥ (<code>interview.enabled</code>) ያንቁት።",
+      "backToSite": "ወደ ጣቢያ ተመለስ"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "አጠቃቀም",
+      "intro": "ይህ ውይይት በባለቤቱ የራሱ AI በጀት ላይ ይሠራል። ለሁሉም ሰው ነጻ እና ፈጣን ሆኖ እንዲቆይ፣ ለስላሳ ዕለታዊ ገደቦች አሉ — እንዴት እንደሚሠሩ እና በዚህ መሳሪያ ላይ ምን እንደተጠቀሙ ይኸውም።"
+    },
+    "midnight": "እኩለ ሌሊት",
+    "usedOfCap": "ከ{cap} {used}",
+    "tabs": {
+      "personal": "የግል",
+      "siteWide": "የመላው-ጣቢያ"
+    },
+    "badge": {
+      "reached": "ጣራ ተደርሷል",
+      "approaching": "ጣራ እየቀረበ"
+    },
+    "personal": {
+      "activityTitle": "የእርስዎ እንቅስቃሴ",
+      "activityScopeVisitor": "· ይህ ጎብኚ",
+      "activityScopeDevice": "· ይህ መሳሪያ",
+      "activityInfoLive": "በውይይት መንገዱ የተፈጸመው ዛሬ የእርስዎ እውነተኛ የአገልጋይ-ጎን ቆጠራ። ቀጥታ ቆጠራው ካልተገኘ ወደዚህ አሳሽ የአካባቢ ድምር ይመለሳል።",
+      "activityInfoLocal": "በዚህ አሳሽ ከተቀመጡ ንግግሮች ይቆጠራል። ሌሎች መሳሪያዎች እና የ incognito መስኮቶች የራሳቸው ቆጠራ አላቸው።",
+      "messagesTodayLabel": "የዛሬ መልዕክቶች",
+      "resetsAtLocal": "በ{time}፣ በአካባቢዎ ሰዓት ይዘጋጃል።",
+      "resetsAtMidnightLocal": "በእኩለ ሌሊት፣ በአካባቢዎ ሰዓት ይዘጋጃል።",
+      "limitsOff": "ለዚህ ጣቢያ ገደቦች በአሁኑ ጊዜ ጠፍተዋል።",
+      "notMetered": "<strong>እርስዎ አይለኩም።</strong> የባለቤት እና የታመኑ-IP ጥያቄዎች በበጀቱ ላይ አይቆጠሩም — እና በአካባቢ ልማት ውስጥ ሁሉም ሰው እንደ ባለቤት ይታያል፣ ስለዚህ ይህ ዜሮ ላይ ይቆያል። <code>ADMIN_TOKEN</code> ተዘጋጅቶ ያሰማሩ እና እውነተኛ ጎብኚዎች እዚህ ይቆጠራሉ።",
+      "conversations": "ንግግሮች",
+      "totalMessages": "ጠቅላላ መልዕክቶች",
+      "localStorageNote": "ንግግሮች የሚቀመጡት በዚህ አሳሽ ብቻ ነው (localStorage) — ለመከታተል ምንም ወደ አገልጋይ አይላክም፣ እና የጣቢያ ውሂብዎን ማጽዳት እነዚህን ቁጥሮች ዳግም ያስጀምራል።"
+    },
+    "callout": {
+      "reachedTitle": "የመላው-ጣቢያ ጣራ ተደርሷል",
+      "consumedTitle": "ከዛሬው የመላው-ጣቢያ በጀት {pct}% ተበልቷል",
+      "body": "በሁሉም ጎብኚዎች መካከል የተጋሩ የጸረ-አላግባብ ጣሪያዎች። ማንኛውም ዕለታዊ ጣራ ሲቆም፣ ውይይቱ ለ<everyone>ሁሉም ሰው</everyone> ከመስመር ውጭ ይሆናል ተንከባላይ የ24ሰ መስኮት ካለፈው በኋላ{resetSuffix} — የግል ኮታዎ የመላው-ጣቢያውን አይሽርም።",
+      "resetSuffix": " (በ{time} ይዘጋጃል)"
+    },
+    "site": {
+      "title": "የመላው-ጣቢያ ዛሬ",
+      "titleInfo": "በተንከባላይ የ24ሰ መስኮት በሁሉም ጎብኚዎች መካከል የተጋራ፣ ከባለቤቱ ዕለታዊ በጀት ጋር። በውይይት መንገዱ የአገልጋይ-ጎን ተፈጻሚ ይሆናል።",
+      "messagesLabel": "መልዕክቶች",
+      "messagesTooltip": "ዛሬ በመላው ጣቢያ ጠቅላላ የውይይት መልዕክቶች፣ ከጣራው ጋር።",
+      "messagesPerDayLabel": "መልዕክቶች / ቀን",
+      "messagesPerDayTooltip": "በመላው ጣቢያ ጠቅላላ የውይይት መልዕክቶች፣ ከጣራው ጋር።",
+      "tokensLabel": "ቶከኖች",
+      "tokensTooltip": "የእውነተኛ ወጪ ጣሪያ — ዛሬ በሁሉም ጎብኚዎች ላይ የወጡ ቶከኖች፣ ከባለቤቱ ዕለታዊ በጀት ጋር።",
+      "tokensPerDayLabel": "ቶከኖች / ቀን",
+      "tokensPerDayTooltip": "የእውነተኛ ወጪ ጣሪያ — በሁሉም ጎብኚዎች ላይ የባለቤቱ ዕለታዊ የቶከን በጀት።",
+      "resetsAt": "በ{time} ይዘጋጃል።",
+      "notMeteredNote": "አሁን የራስዎ ጥያቄዎች አይለኩም (ባለቤት / የአካባቢ dev)፣ ስለዚህ እውነተኛ ጎብኚዎች እስኪመጡ ድረስ እነዚህ ዜሮ ሊያነቡ ይችላሉ። ",
+      "perInstanceNote": "በምርት ውስጥ እነዚህ ቆጠራዎች በየአገልጋይ instance ይከታተላሉ፣ ስለዚህ በሁሉም instances ላይ ያለው እውነተኛ ጠቅላላ ከፍ ሊል ይችላል — ባለቤቱ በዳሽቦርዱ ላይ ትክክለኛ ወጪ ያያል። ",
+      "noHistoryNote": "ተንከባላይ የ30-ቀን ታሪክ ቋሚ ማከማቻ ይፈልጋል፣ ይህም በዚህ ማሰማራት ላይ አልነቃም — ስለዚህ ከ chart ይልቅ የቀጥታ ድምሮችን እናሳያለን።",
+      "limitingDisabled": "የአጠቃቀም ገደብ ለዚህ ጣቢያ በአሁኑ ጊዜ ተሰናክሏል።",
+      "budgetNote": "ይህ ውይይት በባለቤቱ የራሱ AI በጀት ላይ ይሠራል። ከላይ ያሉት ጣራዎች ለሁሉም ሰው ነጻ እና ፈጣን ያደርጉታል — ጣራ ሲቆም፣ መስኮቱ እስኪዘጋጅ ድረስ ውይይቱ ለሁሉም ይቆማል፣ እና ጎብኚዎች ያያሉ፦ <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: ከ{cap} {used}",
+      "ofCap": "ከ{cap}",
+      "messagesLeft": "ዛሬ <value>{count}</value> {count, plural, one {መልዕክት} other {መልዕክቶች}} ቀርቷል",
+      "noCap": "ምንም ዕለታዊ ጣራ አልተዘጋጀም"
+    }
+  },
+  "models": {
+    "free": "ነጻ",
+    "searchPlaceholder": "ሞዴሎችን ይፈልጉ…",
+    "searchLabel": "ሞዴሎችን ይፈልጉ",
+    "noMatches": "ከ“{query}” ጋር የሚዛመድ ሞዴል የለም።",
+    "supportsTools": "መሳሪያዎችን ይደግፋል",
+    "drawerTitle": "ሞዴል ይምረጡ",
+    "drawerDescription": "AI ሞዴል ይፈልጉ እና ይምረጡ።",
+    "triggerPlaceholder": "ሞዴል ይምረጡ…"
+  }
+}

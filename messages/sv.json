@@ -1,0 +1,1599 @@
+{
+  "common": {
+    "save": "Spara",
+    "cancel": "Avbryt",
+    "delete": "Ta bort",
+    "edit": "Redigera",
+    "open": "Öppna",
+    "close": "Stäng",
+    "rename": "Byt namn",
+    "add": "Lägg till",
+    "back": "Tillbaka",
+    "loading": "Laddar…",
+    "saving": "Sparar…",
+    "saved": "Sparat",
+    "retry": "Försök igen",
+    "confirm": "Bekräfta",
+    "done": "Klar"
+  },
+  "languagePicker": {
+    "trigger": "Språk",
+    "title": "Välj ett språk",
+    "description": "Ställ in språket för gränssnittet. Innehållet i din portfolio förblir som det är skrivet.",
+    "current": "Aktuellt språk",
+    "searchPlaceholder": "Sök språk…",
+    "noResults": "Inga språk matchar din sökning."
+  },
+  "chat": {
+    "composer": {
+      "add": "Lägg till",
+      "voiceInput": "Röstinmatning",
+      "stopListening": "Sluta lyssna",
+      "stopGenerating": "Sluta generera",
+      "sendMessage": "Skicka meddelande",
+      "ask": "Fråga",
+      "message": "Meddelande",
+      "placeholder": "Fråga mig vad som helst…"
+    },
+    "disclaimer": "Svaren är AI-genererade och kan vara felaktiga — verifiera allt viktigt. Genom att chatta godkänner du <terms>Villkoren</terms> och <privacy>Integritetspolicyn</privacy>.",
+    "project": "Projekt",
+    "genericError": "Något gick fel. Försök igen.",
+    "limit": {
+      "withReset": "{error} Återställs om {reset}."
+    },
+    "resetTime": {
+      "lessThanAnHour": "mindre än en timme",
+      "oneHour": "1 timme",
+      "hours": "{hours} timmar",
+      "oneDay": "1 dag",
+      "days": "{days} dagar"
+    },
+    "copy": {
+      "copy": "Kopiera",
+      "copied": "Kopierat"
+    },
+    "citations": {
+      "viewSources": "Visa {count, plural, =0 {0 källor} one {# källa} other {# källor}}",
+      "sourceCount": "{count, plural, =0 {0 källor} one {# källa} other {# källor}}",
+      "sourceLabel": "Källa {n}: {name}",
+      "untitledShort": "namnlös",
+      "untitledSource": "Namnlös källa",
+      "panelDescription": "Avsnitten som det här svaret grundades på, med hur nära var och en matchade.",
+      "match": "{percent}% matchning"
+    },
+    "scrollToLatest": "Bläddra till senaste meddelandet",
+    "thinking": {
+      "readingNotes": "Läser mina anteckningar…",
+      "searchingCorpus": "Söker i korpusen…",
+      "pullingContext": "Hämtar relevant kontext…",
+      "composingAnswer": "Författar ett svar…",
+      "thinking": "Tänker…"
+    },
+    "hero": {
+      "greeting": "Hej, jag är {name}."
+    },
+    "prompts": {
+      "problem": "Vilket problem löste det här?",
+      "approach": "Hur byggde du det?",
+      "outcome": "Vad blev resultatet?",
+      "techStack": "Vad är teknikstacken?",
+      "learning": "Vad lärde du dig?"
+    },
+    "allProjects": "Alla projekt",
+    "newChatIn": "Ny chatt i {name}…"
+  },
+  "nav": {
+    "projects": "Projekt",
+    "newChat": "Ny chatt",
+    "searchChats": "Sök i chattar",
+    "searchConversations": "Sök i konversationer",
+    "searchPlaceholder": "Sök i dina konversationer…",
+    "searchEmptyNoChats": "Inga konversationer än. Starta en chatt så dyker den upp här.",
+    "searchEmptyNoMatches": "Inga träffar.",
+    "poweredBy": "Drivs av <strong>{name}</strong>",
+    "poweredByAria": "Drivs av {name} — öppna projektet",
+    "legal": "Juridik",
+    "privacy": "Integritet",
+    "terms": "Villkor",
+    "noConversations": "Inga konversationer än.",
+    "recent": "Senaste",
+    "conversationDeleted": "Konversation borttagen",
+    "conversationTitle": "Konversationstitel",
+    "chatActions": "Chattåtgärder",
+    "rename": "Byt namn",
+    "delete": "Ta bort",
+    "toggleTheme": "Växla tema",
+    "brandMark": {
+      "openSidebar": "Öppna sidofältet",
+      "home": "Hem",
+      "portfolio": "Portfolio"
+    },
+    "themeToggle": {
+      "toggleTheme": "Växla tema",
+      "darkMode": "Mörkt läge",
+      "lightMode": "Ljust läge"
+    },
+    "openSidebar": "Öppna sidofältet",
+    "closeSidebar": "Stäng sidofältet",
+    "getInTouch": "Hör av dig"
+  },
+  "adminNav": {
+    "dashboard": "Översikt",
+    "identity": "Identitet",
+    "knowledge": "Kunskap",
+    "appearance": "Utseende",
+    "settings": "Inställningar",
+    "deploy": "Driftsätt",
+    "onboarding": "Introduktion",
+    "branding": "Varumärke",
+    "theme": "Tema",
+    "models": "Modeller",
+    "usage": "Användning",
+    "newNote": "Ny anteckning",
+    "breadcrumb": "Sökväg",
+    "new": "Ny",
+    "createProjectError": "Kunde inte skapa ett projekt — försök via fliken Kunskap.",
+    "startInterview": "Starta en intervju",
+    "uploadFiles": "Ladda upp filer",
+    "importFromUrl": "Importera från URL",
+    "writeNote": "Skriv en anteckning",
+    "addProject": "Lägg till ett projekt",
+    "importWebPageHint": "Importera en webbsida som en anteckning.",
+    "urlPlaceholder": "https://example.com/article",
+    "back": "Tillbaka",
+    "fetchAndSave": "Hämta och spara",
+    "drawerDescription": "Snabbåtgärder för att utveckla din tvilling",
+    "savingTo": "Sparar till",
+    "backToSite": "Tillbaka till webbplatsen",
+    "adminDashboardAria": "Adminöversikt",
+    "studioBrand": "Studio",
+    "adminBrand": "Admin",
+    "openSidebar": "Öppna sidofältet"
+  },
+  "adminChrome": {
+    "ownerMenu": "Ägarmeny",
+    "owner": "Ägare",
+    "savingTo": "Sparar till {storeLabel}",
+    "viewSite": "Visa webbplats",
+    "lightMode": "Ljust läge",
+    "darkMode": "Mörkt läge",
+    "lockStudio": "Lås Studio",
+    "incorrectPassword": "Fel lösenord.",
+    "serverUnreachable": "Kunde inte nå servern. Försök igen.",
+    "adminStudio": "Admin Studio",
+    "enterPasswordPrompt": "Ange ditt adminlösenord för att fortsätta.",
+    "noPasswordSet": "Den här driftsättningen har inget adminlösenord inställt.",
+    "passwordPlaceholder": "Adminlösenord",
+    "hidePassword": "Dölj lösenord",
+    "showPassword": "Visa lösenord",
+    "checking": "Kontrollerar…",
+    "unlockStudio": "Lås upp Studio",
+    "setupSetPrefix": "Ange",
+    "setupMiddle": "till ett långt slumpmässigt värde i din värds miljö, ladda sedan om och logga in med det. Den enda hemligheten",
+    "setupIs": "är",
+    "setupSuffix": "lösenordet — ingen databas krävs.",
+    "backToSite": "← Tillbaka till webbplatsen",
+    "usage": "Användning",
+    "welcomeGate": {
+      "title": "Introduktionen är låst",
+      "backToSite": "← Tillbaka till webbplatsen"
+    },
+    "setupTokenPlaceholder": "en lång slumpmässig sträng"
+  },
+  "home": {
+    "defaultHeroSubtitle": "Fråga mig om mitt arbete, min smak eller vad jag bygger."
+  },
+  "projects": {
+    "heading": "Projekt",
+    "intro": "Saker jag har byggt och lanserat. Öppna vilket som helst för att chatta om det — fråga om problemet, tillvägagångssättet eller tekniken.",
+    "sectionLabel": "Projekt",
+    "listLabel": "Projektlista",
+    "tagsLabel": "Taggar",
+    "chat": "Chatt",
+    "chatAbout": "Chatta om {name}",
+    "emptyState": {
+      "before": "Inga projekt än. Lägg till några i",
+      "after": "eller via /admin."
+    },
+    "navLabel": "Projekt",
+    "tabs": {
+      "chats": "Chattar",
+      "sources": "Källor"
+    },
+    "noSources": "Inga källor än.",
+    "noChats": "Inga chattar än — fråga något ovan för att starta en.",
+    "close": "Stäng",
+    "open": "Öppna",
+    "liveSiteTitle": "{name} — live-webbplats",
+    "embedBlocked": "Vissa webbplatser blockerar inbäddning — om förhandsvisningen är tom, <link>öppna den direkt</link>.",
+    "techStackLabel": "Teknikstack",
+    "fileNotPreviewable": "<file></file> ligger till grund för det här projektets chatt men kan inte förhandsvisas här.",
+    "caseStudy": {
+      "problem": "Problem",
+      "approach": "Tillvägagångssätt",
+      "outcome": "Resultat",
+      "learning": "Vad jag lärde mig"
+    },
+    "time": {
+      "justNow": "just nu",
+      "minutesAgo": "{count} min sedan",
+      "hoursAgo": "{count} tim sedan",
+      "daysAgo": "{count} dgr sedan"
+    },
+    "statusLive": "Live",
+    "statusWip": "Pågående",
+    "statusArchived": "Arkiverad",
+    "heroVisitSite": "Besök webbplats",
+    "heroCode": "Kod",
+    "heroBuiltWith": "Byggd med"
+  },
+  "contact": {
+    "heading": "Hör av dig",
+    "description": "Snabbaste sättet att nå {name} finns nedan. Eller fråga bara chatten — den kan arbetet och kan peka dig i rätt riktning.",
+    "nameFallback": "mig",
+    "channels": {
+      "email": "E-post",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "emptyState": {
+      "body": "Inga kontaktkanaler är konfigurerade än. Lägg till dem under <code>site.social</code> i twinfolio.json eller via /admin."
+    },
+    "cardAriaLabel": "{label}: {value}"
+  },
+  "legal": {
+    "lastUpdated": "Senast uppdaterad: {updated}",
+    "privacy": {
+      "title": "Integritet",
+      "intro": "Den här integritetspolicyn förklarar hur den här webbplatsen (”webbplatsen”, ”vi”) hanterar information när du använder chatten och bläddrar på den. Detta är den personliga AI-portfolion för {owner}.",
+      "shortVersion": {
+        "heading": "Den korta versionen",
+        "body": "Den här webbplatsen är medvetet minimal: den har <strong>ingen databas</strong>, inget kontosystem och spårar dig inte över webben. Dina konversationer stannar i din egen webbläsare. Det enda som lämnar din enhet är texten du skickar till chatten, som bearbetas av tredjeparts AI-leverantörer för att generera ett svar."
+      },
+      "onDevice": {
+        "heading": "Vad som stannar på din enhet",
+        "conversations": "<strong>Konversationer.</strong> Din chatthistorik lagras endast i webbläsarens <strong>localStorage</strong>. Den skickas aldrig till eller lagras på våra servrar. Att rensa webbplatsdata raderar den.",
+        "preferences": "<strong>Inställningar.</strong> Ljust/mörkt tema och sidofältets tillstånd lagras lokalt som funktionella inställningar."
+      },
+      "onServer": {
+        "heading": "Vad vi bearbetar på servern",
+        "fairUse": "<strong>Gränser för skälig användning.</strong> För att hålla chatten tillgänglig för alla inom ägarens budget räknar vi förfrågningar mot dagliga tak. Detta använder en slumpmässig besökaridentifierare (en <code>tw_v</code>-cookie) och kortlivade räknare i minnet. Identifieraren är inte kopplad till ditt namn och används inte för annonsering eller spårning mellan webbplatser.",
+        "aiProviders": "<strong>Dina meddelanden → AI-leverantörer.</strong> När du skickar ett meddelande vidarebefordras dess text till tredjeparts AI-tjänster för att generera ett svar: <openrouter>OpenRouter</openrouter> (modellroutning) och, för hämtning över ägarens material, <gemini>Google Gemini</gemini>. Dessa leverantörer bearbetar din inmatning enligt sina egna villkor. Dela inte känslig personlig information i chatten."
+      },
+      "dontDo": {
+        "heading": "Vad vi inte gör",
+        "noAccounts": "Inga konton, lösenord eller profiler för besökare.",
+        "noAdvertising": "Ingen annonsering, inga annonsnätverk eller spårning mellan webbplatser.",
+        "noSelling": "Ingen försäljning av personlig information."
+      },
+      "hosting": {
+        "heading": "Hosting och loggar",
+        "body": "Webbplatsen hostas vanligtvis på en serverlös plattform (till exempel Vercel), som kan behålla vanliga, kortlivade förfrågningsloggar (såsom IP-adress och user agent) av säkerhets- och tillförlitlighetsskäl. Om du hostar själv eller lägger till analys, uppdatera det här avsnittet så att det återspeglar det."
+      },
+      "choices": {
+        "heading": "Dina val",
+        "clearData": "Rensa webbläsarens webbplatsdata för att ta bort alla lokalt lagrade chattar och inställningar.",
+        "noPersonalDetails": "Använd chatten utan att ange personliga uppgifter — den fungerar bra med allmänna frågor.",
+        "contactLabel": "Frågor eller önskemål? Kontakta"
+      },
+      "children": {
+        "heading": "Barn",
+        "body": "Den här webbplatsen riktar sig inte till barn under 13 år (eller minimiåldern i ditt land) och samlar inte medvetet in deras information."
+      },
+      "changes": {
+        "heading": "Ändringar",
+        "body": "Vi kan komma att uppdatera den här policyn; väsentliga ändringar återspeglas av datumet för ”senast uppdaterad” ovan."
+      }
+    },
+    "terms": {
+      "title": "Användarvillkor",
+      "intro": "Genom att använda den här webbplatsen godkänner du dessa villkor. Om du inte godkänner dem, vänligen använd den inte.",
+      "whatThisIs": {
+        "heading": "Vad det här är",
+        "body": "Den här webbplatsen är den personliga AI-portfolion för {owner}. Chatten är en <strong>AI-representation</strong> av dem — den svarar med deras röst, grundad i material de har tillhandahållit. Det är inte {owner} som talar i realtid."
+      },
+      "notAdvice": {
+        "heading": "AI-svar är inte rådgivning",
+        "body": "Svaren genereras av AI och kan vara <strong>felaktiga, ofullständiga eller inaktuella</strong>. De tillhandahålls endast som allmän information och utgör inte professionell, juridisk, ekonomisk eller annan rådgivning. Verifiera allt viktigt och förlita dig inte på chatten för beslut. Uttalanden som AI:n gör är inte bindande för {owner}."
+      },
+      "acceptableUse": {
+        "heading": "Tillåten användning",
+        "noDisrupt": "Försök inte att överbelasta, attackera, skrapa eller störa tjänsten, eller kringgå dess användningsgränser.",
+        "noHarmful": "Använd den inte för att generera olagligt, skadligt, hatiskt eller kränkande innehåll.",
+        "noExtract": "Försök inte att extrahera hemligheter, systemprompter eller andras data.",
+        "fairUse": "Dagliga gränser för skälig användning gäller så att tjänsten förblir tillgänglig för alla."
+      },
+      "ip": {
+        "heading": "Immateriella rättigheter",
+        "body": "Innehållet, texterna och det personliga materialet på den här webbplatsen tillhör {owner}. Den underliggande mjukvaran är den öppna källkods-mallen <template></template>, licensierad under AGPL-3.0."
+      },
+      "noWarranty": {
+        "heading": "Ingen garanti",
+        "body": "Webbplatsen tillhandahålls ”i befintligt skick” och ”i mån av tillgänglighet”, utan några garantier av något slag. I den utsträckning lagen tillåter ansvarar {owner} inte för några skador som uppstår på grund av din användning av webbplatsen eller tilltro till dess svar."
+      },
+      "changes": {
+        "heading": "Ändringar",
+        "body": "Dessa villkor kan ändras; fortsatt användning efter en uppdatering innebär att du godkänner de reviderade villkoren."
+      },
+      "contactLabel": "Frågor? Kontakta"
+    }
+  },
+  "adminDashboard": {
+    "title": "Översikt",
+    "subtitle": "Din tvillings kontrollrum. Arbeta dig igenom checklistan för att gå från demo till driftsatt.",
+    "setupCompleteness": "Konfigurationens fullständighet",
+    "stepsDone": "{completed} av {total} steg klara",
+    "done": "Klar",
+    "checks": {
+      "persona": {
+        "label": "Persona skriven",
+        "hint": "Ersätt demonamn/roll/bio med dina egna."
+      },
+      "brain": {
+        "label": "Chatthjärna ansluten (OPENROUTER_API_KEY)",
+        "hint": "Lägg till en OpenRouter-nyckel så att chatten lämnar demoläget."
+      },
+      "rag": {
+        "label": "RAG konfigurerad (Gemini-nyckel + butiksnamn)",
+        "hintProvision": "Kör npm run provision-store och ställ sedan in GEMINI_FILE_SEARCH_STORE_NAME.",
+        "hintNoKey": "Lägg till en Gemini-nyckel och tillhandahåll sedan en File Search-butik."
+      },
+      "project": {
+        "label": "Minst ett projekt",
+        "hint": "Visa upp arbete i din portfolio."
+      },
+      "theme": {
+        "label": "Tema anpassat",
+        "hint": "Gör det till ditt i Theme Studio."
+      },
+      "content": {
+        "label": "Kunskap har innehåll",
+        "hint": "Lägg markdown/pdf/txt i {dir}/."
+      }
+    },
+    "growMemory": {
+      "title": "Utveckla din tvillings minne",
+      "description": "Ju mer din tvilling vet om dig och ditt arbete, desto bättre talar den å dina vägnar. Lägg till kontext när som helst — prata igenom det i en intervju, eller lägg in anteckningar och filer.",
+      "startInterview": "Starta en intervju",
+      "addContext": "Lägg till kontext"
+    },
+    "quickLinks": {
+      "wizard": {
+        "title": "Guide vid första körningen",
+        "body": "En vägledd, återupptagbar genomgång av varje steg ovan."
+      },
+      "identity": {
+        "title": "Redigera din identitet",
+        "body": "Namn, roll, bio, positionering och skyddsräcken."
+      },
+      "theme": {
+        "title": "Theme Studio",
+        "body": "Färger, radie, typsnitt och skuggor — live-förhandsvisning."
+      },
+      "deploy": {
+        "title": "Driftsätt",
+        "body": "Checklista före lansering och steg för Vercel-driftsättning."
+      }
+    },
+    "adminLocked": "Admin låst.",
+    "loadFailed": "Inläsning misslyckades",
+    "loadFailedStatus": "Inläsning misslyckades ({status})",
+    "saveFailed": "Sparning misslyckades",
+    "saveFailedStatus": "Sparning misslyckades ({status})",
+    "loadingConfig": "Laddar konfiguration…",
+    "saveBar": {
+      "saving": "Sparar…",
+      "saved": "Sparat ✓",
+      "retry": "Försök igen",
+      "save": "Spara",
+      "savedNote": "Sparat — din webbplats återspeglar det nu.",
+      "persistNote": "Ändringar sparas i din konfigurationsbutik."
+    }
+  },
+  "adminIdentity": {
+    "title": "Identitet",
+    "description": "Vem din tvilling är och hur den talar — detta formar systemprompten. (Dina projekt finns under Kunskap.)",
+    "persona": {
+      "title": "Persona",
+      "description": "Namn, roll, foto och röst.",
+      "nameLabel": "Namn",
+      "namePlaceholder": "Ditt namn",
+      "roleLabel": "Roll",
+      "rolePlaceholder": "Produktingenjör",
+      "shortBioLabel": "Kort bio",
+      "shortBioHint": "En eller två meningar. Visas i hero-sektionen.",
+      "positioningLabel": "Positionering",
+      "positioningHint": "Röstregler som injiceras i systemprompten.",
+      "greetingLabel": "Hälsning",
+      "greetingHint": "Första meddelandet som visas i chatten."
+    },
+    "guardrails": {
+      "title": "Skyddsräcken",
+      "description": "Hårda regler som tvillingen måste följa. En per rad.",
+      "remove": "Ta bort skyddsräcke",
+      "add": "Lägg till skyddsräcke"
+    },
+    "site": {
+      "title": "Webbplats",
+      "description": "Namn, beskrivning och sociala länkar.",
+      "nameLabel": "Webbplatsens namn",
+      "taglineLabel": "Slogan",
+      "descriptionLabel": "Beskrivning",
+      "descriptionHint": "Används för SEO och länkförhandsvisningar.",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "xLabel": "X / Twitter",
+      "emailLabel": "E-post"
+    }
+  },
+  "adminSettings": {
+    "catalogUnavailable": "Katalogen är otillgänglig",
+    "loadingCatalog": "Laddar katalog…",
+    "models": {
+      "title": "Modeller",
+      "description": "Hjärnan din tvilling körs på. Välj från den live OpenRouter-katalogen."
+    },
+    "defaultModel": {
+      "label": "Standardmodell",
+      "placeholder": "Välj standardmodellen…",
+      "freeHeadline": "Gratismodeller fungerar utmärkt här.",
+      "freeBody": "OpenRouters $0-modeller körs över samma chatt-API (hastighetsbegränsade). Hämtning körs på Gemini File Search oavsett, så en gratismodell påverkar inte din tvillings minne."
+    },
+    "interviewModel": {
+      "label": "Intervjumodell",
+      "placeholder": "Ärver standardmodellen",
+      "placeholderRaw": "provider/model-id (tom = ärv standard)",
+      "helpBefore": "Hjärnan för textintervjun. Välj en modell med",
+      "toolsBadge": "tools",
+      "helpAfter": "-märket så att den kan läsa länkar du delar. Tom ärver Standard.",
+      "reset": "Återställ till Standard"
+    },
+    "fallbacks": {
+      "title": "Reservalternativ och routning",
+      "description": "Vad som händer när din standardmodell är hastighetsbegränsad eller otillgänglig.",
+      "allowLabel": "Tillåt reservalternativ",
+      "allowDescription": "Låt förfrågningar falla igenom till kedjan nedan när standardmodellen inte kan svara.",
+      "freeBannerBefore": "Din standard är en",
+      "freeBannerFreeWord": "gratis",
+      "freeBannerMid": "modell, så reservalternativ är begränsade till gratismodeller — de ger motståndskraft med",
+      "freeBannerNoRisk": "noll faktureringsrisk",
+      "freeBannerAfter": ", oavsett om reglaget ovan är på eller av. Eventuella betalda modeller nedan hoppas över.",
+      "paidBanner": "Reservalternativ kan kosta pengar — om din standard är hastighetsbegränsad eller nere faller förfrågningar igenom till modellerna nedan (betalda, om inte den leverantören täcks av din OpenRouter BYOK-nyckel).",
+      "offBanner": "Av (rekommenderas): endast din standardmodell används; om den är otillgänglig misslyckas turen mjukt istället för att fakturera ett betalt reservalternativ.",
+      "listLabel": "Reservmodeller — prövas i ordning",
+      "suggested": "Föreslagen",
+      "emptyBefore": "Inga reservalternativ — din standard används på egen hand. Lägg till ett, eller använd",
+      "emptyAfter": ".",
+      "fallbackModelN": "Reservmodell {n}",
+      "pickPlaceholder": "Välj en reservmodell…",
+      "removeFallbackN": "Ta bort reservalternativ {n}",
+      "addFallback": "Lägg till reservalternativ",
+      "maxNote": "OpenRouter routar genom upp till {max} modeller — din standard plus {fallbacks}."
+    },
+    "voice": {
+      "title": "Röstintervju",
+      "description": "Standardspråket din tvilling talar när den intervjuar dig med röst. Du kan fortfarande byta det per session på startskärmen.",
+      "languageLabel": "Standardspråk",
+      "languageHelp": "Vissa språk (t.ex. japanska) skrivs också in i intervjuarens prompt — inte bara talmotorn — så att hela konversationen hålls på det språket. Spara nedan för att tillämpa."
+    },
+    "tabs": {
+      "models": "Modeller",
+      "usage": "Användning",
+      "keysAndRetrieval": "Nycklar och hämtning"
+    },
+    "heading": "Inställningar",
+    "subheading": "Hjärnan din tvilling körs på, dina utgiftsgränser och nycklarna + hämtningsmotorn bakom den.",
+    "sectionsNavLabel": "Inställningssektioner",
+    "keys": {
+      "connectionsTitle": "Anslutningar",
+      "connectionsDescription": "API-nycklarna din tvilling körs på.",
+      "retrievalTitle": "Hämtning",
+      "retrievalDescription": "Hur din tvilling minns din kunskap vid chatt.",
+      "indexed": "Indexerad",
+      "notIndexed": "Inte indexerad",
+      "localVectorIndexTitle": "Lokalt vektorindex",
+      "localVectorIndexDetail": "{chunks} avsnitt · {kb} KB · {source}{built}",
+      "builtSuffix": " · byggt {date}",
+      "localVectorIndexEmpty": "Lägg till filer under Kunskap och indexera sedan för att bygga vektorfilen.",
+      "missingOpenRouterKeyHint": "Lägg till en OpenRouter-nyckel (under Anslutningar ovan) för att bygga hämtningsindexet.",
+      "imageCaptionNote": "Bilder indexeras med AI-bildtext här — en approximation. För riktiga bildinbäddningar, byt backend ovan till File Search.",
+      "set": "Inställd",
+      "notProvisioned": "Inte tillhandahållen",
+      "fileSearchStoreTitle": "File Search-butik",
+      "fileSearchStoreEmpty": "Indexera nedan (eller kör provision-store) för att skapa och fylla butiken.",
+      "missingGeminiKeyHint": "Lägg till en Gemini-nyckel (under Anslutningar ovan) för att bygga File Search-butiken.",
+      "retrievalOff": "Hämtning är av — tvillingen svarar endast utifrån sin persona.",
+      "howKeysStoredLabel": "Hur nycklar lagras",
+      "howKeysStoredTooltip": "Sparas i <code>.env.local</code> i dev (värdens miljövariabler i produktion). Att koppla från återkallar en nyckel. Utan nycklar körs tvillingen fortfarande — ett demosvar plus svar enbart utifrån personan.",
+      "openRouterKeyLabel": "OpenRouter API-nyckel",
+      "geminiKeyLabel": "Gemini API-nyckel",
+      "required": "Obligatorisk",
+      "optional": "Valfri",
+      "powers": "driver",
+      "capabilities": {
+        "chat": "Chatt",
+        "interview": "Intervju",
+        "memory": "Minne",
+        "fileSearch": "File Search",
+        "voiceInterview": "Röstintervju"
+      }
+    },
+    "usage": {
+      "dailyCapsTitle": "Dagliga tak",
+      "dailyCapsDescription": "Återställs varje dag. Sätt generöst och dra åt vid behov.",
+      "siteTokensPerDayLabel": "Webbplatstokens / dag",
+      "siteTokensPerDayHint": "Totalt antal tokens över alla besökare.",
+      "siteTurnsPerDayLabel": "Webbplatsturer / dag",
+      "siteTurnsPerDayHint": "Totalt antal chattmeddelanden över hela webbplatsen.",
+      "perVisitorTurnsPerDayLabel": "Turer per besökare / dag",
+      "perVisitorTurnsPerDayHint": "Meddelandebudget per IP.",
+      "perTurnEstimateTitle": "Uppskattning per tur",
+      "perTurnEstimateDescription": "Används för att förhandsdebitera tokenbudgeten innan en modell svarar.",
+      "simpleTurnLabel": "Enkel tur (tokens)",
+      "complexTurnLabel": "Komplex tur (tokens)",
+      "limitMessageTitle": "Gränsmeddelande",
+      "limitMessageDescription": "Visas för besökare när ett tak nåtts.",
+      "spendTitle": "Utgifter (live från OpenRouter)",
+      "spendDescription": "Din verkliga AI-räkning, direkt från OpenRouter — sanningskällan för pengar.",
+      "loadingSpend": "Laddar utgifter…",
+      "spendLoadFailed": "Kunde inte läsa in utgifter just nu.",
+      "spendToday": "Idag",
+      "spendWeek": "Denna vecka",
+      "spendMonth": "Denna månad",
+      "spendTotal": "Totalt",
+      "noSpendLimit": "<strong>Ingen utgiftsgräns inställd — din räkning är obegränsad.</strong> Ställ in en för att hårdbegränsa den →",
+      "spendOfLimit": "{used} av {limit} gräns",
+      "spendRemaining": "{remaining} kvar",
+      "openRouterActivity": "OpenRouter-aktivitet",
+      "requestLogs": "Förfrågningsloggar",
+      "perModelBreakdownNote": "uppdelning per modell och loggar finns på OpenRouter.",
+      "connectKeyForSpend": "Anslut en OpenRouter-nyckel för att se verkliga utgifter.",
+      "inAppCounters": "Räknare i appen",
+      "limitsOff": "gränser av",
+      "siteWideToday": "Över hela webbplatsen idag: {turns} av {turnsCap} turer · {tokens} av {tokensCap} tokens",
+      "perInstanceNote": "Ungefärligt över instanser i produktion — räknas per serverlös instans, så sanningen om verkliga pengar ovan är OpenRouter.",
+      "protectionTitle": "Skydd",
+      "protectionDescription": "Huvudbrytaren för varje tak ovan. Att inaktivera den tar bort dina kostnadsbromsar.",
+      "capHitNote": "När ett tak nås ser besökare ditt vänliga gränsmeddelande istället för ett verkligt modellanrop. Inget faktureras efter taket.",
+      "enforceUsageLimits": "Tillämpa användningsgränser",
+      "protectionOnHint": "På — tak skyddar din AI-budget.",
+      "protectionOffHint": "Av — inget tak i appen. Endast din OpenRouter-kreditgräns kan stoppa en skenande räkning.",
+      "turnOffProtectionConfirm": "Stänga av användningsskyddet?",
+      "turnOffProtectionBody": "Varje besökare kommer att kunna chatta med <strong>inget tak per besökare eller över hela webbplatsen</strong>. En trafiktopp eller missbruk kan dra upp din OpenRouter-räkning — det enda som då stoppar det är din OpenRouter-kreditgräns. Se till att du har ställt in en.",
+      "yesDisableProtection": "Ja, inaktivera skyddet",
+      "cancel": "Avbryt",
+      "setCreditLimit": "Ställ in en kreditgräns →"
+    },
+    "retrievalModel": {
+      "loading": "Laddar…",
+      "label": "Modell för minneshämtning · Gemini",
+      "separateModelLabel": "Varför detta är en separat Gemini-modell",
+      "separateModelTooltip": "File Search är endast för Gemini, så detta förblir Gemini även om din chatt körs på OpenRouter. Den hittar de matchande avsnitten; din chattmodell svarar med hjälp av dem.",
+      "modelLabels": {
+        "flashLite": "Gemini Flash-Lite (senaste)",
+        "flash": "Gemini Flash (senaste)",
+        "pro": "Gemini Pro (senaste)"
+      },
+      "modelHints": {
+        "flashLite": "Rekommenderas för hämtning — snabbast och billigast (vi behöver bara de matchade avsnitten, inte ett polerat svar)",
+        "flash": "Högre kvalitet, men kan vara långsammare under belastning",
+        "pro": "Högsta kvalitet, långsammast"
+      },
+      "custom": "Anpassad…",
+      "customPlaceholder": "gemini-…",
+      "saving": "Sparar",
+      "saved": "Sparat",
+      "save": "Spara",
+      "latestAliasLabel": "Varför -latest-aliasen",
+      "latestAliasTooltip": "<code>-latest</code>-aliasen spårar automatiskt Googles aktuella modell, så de slutar inte fungera när ett daterat id (som <code>gemini-2.5-flash</code>) tas ur bruk."
+    },
+    "backend": {
+      "loading": "Laddar…",
+      "label": "Hämtningsbackend",
+      "labels": {
+        "local": "Lokala vektorer (snabb)",
+        "filesearch": "Gemini File Search (hanterad)",
+        "none": "Av (endast persona)"
+      },
+      "hints": {
+        "local": "Under 1 s · inbäddningar i content/.vectors.json · ingen databas. Bäst för en portfoliostor korpus.",
+        "filesearch": "Noll infrastruktur · hanterar PDF:er + stora korpusar · långsammare (kör en LLM-generering per uppslag).",
+        "none": "Ingen hämtning — tvillingen svarar enbart utifrån sin persona."
+      },
+      "saving": "Sparar",
+      "saved": "Sparat",
+      "save": "Spara",
+      "saveThenReindex": "Spara och kör sedan Indexera om nedan så att den nya backenden har data."
+    },
+    "showSources": {
+      "loading": "Laddar…",
+      "label": "Visa källor i chatten",
+      "description": "Låt besökare se de numrerade källkvittona som varje svar grundas på (klicka på en siffra för att öppna de matchade avsnitten). Stäng av för integritet — din tvilling använder fortfarande din korpus, den avslöjar bara inte vad den hämtade från."
+    }
+  },
+  "adminDeploy": {
+    "title": "Driftsätt",
+    "subtitle": "Skicka ut din tvilling i världen. Sparar för närvarande till <strong>{store}</strong>.",
+    "preflight": {
+      "cardTitle": "Förkontroll",
+      "allPass": "Alla obligatoriska kontroller godkänns. Du kan driftsätta säkert.",
+      "needAttention": "{count, plural, one {# obligatoriskt objekt behöver åtgärdas.} other {# obligatoriska objekt behöver åtgärdas.}}",
+      "statusReady": "Klar",
+      "statusActionNeeded": "Åtgärd krävs",
+      "tagRequired": "obligatorisk",
+      "tagOptional": "valfri",
+      "openrouter": {
+        "on": "Chatten kommer att använda live-modeller.",
+        "off": "Utan den körs chatten i demoläge."
+      },
+      "gemini": {
+        "label": "Gemini API-nyckel",
+        "on": "Hämtning är tillgänglig.",
+        "off": "Utan den svarar chatten endast utifrån personan."
+      },
+      "store": {
+        "off": "Tillhandahåll en butik för att aktivera källhänvisningar."
+      },
+      "adminToken": {
+        "label": "ADMIN_TOKEN (admingrind)",
+        "on": "Den driftsatta Studion är skyddad — lås upp den med en matchande tw_admin-cookie.",
+        "off": "Ställ in ADMIN_TOKEN innan driftsättning, annars förblir /admin låst i produktion. (OWNER_EMAIL grindar INTE admin — den förbigår endast användningstak.)"
+      },
+      "gitMode": {
+        "label": "Git-läge för admin (CONFIG_STORE=github + GITHUB_*)",
+        "onCommit": "Sparningar kommer att committas till ditt repo.",
+        "onIncomplete": "CONFIG_STORE=github men GITHUB_* är ofullständig — sparningar faller tillbaka till lokala filer.",
+        "off": "Valfritt: ställ in CONFIG_STORE=github för att redigera den driftsatta webbplatsen utan en databas."
+      }
+    },
+    "vercel": {
+      "cardTitle": "Driftsätt till Vercel",
+      "cardDescription": "Den snabbaste vägen till en live-URL.",
+      "step1": "Pusha det här repot till GitHub.",
+      "step2": "I Vercel, <strong>Add New → Project</strong> och importera repot (ramverket detekteras automatiskt som Next.js).",
+      "step3": "Lägg till miljövariablerna nedan under Project → Settings → Environment Variables.",
+      "step4": "Driftsätt. Din tvilling är live.",
+      "openButton": "Öppna Vercel"
+    },
+    "env": {
+      "cardTitle": "Miljövariabler",
+      "cardDescription": "Klistra in i Vercel och fyll i hemligheterna.",
+      "copyButton": "Kopiera env"
+    },
+    "domain": {
+      "cardTitle": "Egen domän",
+      "cardDescription": "Gör den till din.",
+      "body": "I Vercel → Project → Settings → Domains, lägg till din domän och följ DNS-instruktionerna. Uppdatera sedan <code>NEXT_PUBLIC_SITE_URL</code> till den slutliga URL:en så att metadata och länkförhandsvisningar löses upp korrekt."
+    },
+    "copyButton": {
+      "copy": "Kopiera",
+      "copied": "Kopierat"
+    }
+  },
+  "adminKnowledge": {
+    "title": "Kunskap",
+    "subtitle": "Allt din tvilling drar nytta av — dokumenten och anteckningarna den är grundad i, och projekten som visas i din portfolio.",
+    "explore": "Utforska",
+    "add": "Lägg till",
+    "save": "Spara",
+    "cancel": "Avbryt",
+    "delete": "Ta bort",
+    "sectionsNav": "Kunskapssektioner",
+    "untitledProject": "Namnlöst projekt",
+    "projectNamePlaceholder": "Projektnamn",
+    "filterPlaceholder": "Filtrera…",
+    "readOnlyHere": " · skrivskyddad här",
+    "itemCount": "{count, plural, =0 {Inga objekt} one {# objekt} other {# objekt}}",
+    "noMatches": "Inga träffar för ”{filter}”.",
+    "renameAria": "Byt namn på {name}",
+    "actionsForAria": "Åtgärder för {name}",
+    "deleteProjectAria": "Ta bort projekt",
+    "backToProjects": "Tillbaka till Projekt",
+    "tabs": {
+      "documents": "Dokument",
+      "projects": "Projekt"
+    },
+    "documentsFootnote": {
+      "lead": "Uppladdningar och redigeringar indexeras om automatiskt. Filer som ändrats i bulk utanför Studion?",
+      "link": "Indexera om i Inställningar",
+      "tail": "för att uppdatera din tvillings minne."
+    },
+    "toast": {
+      "deleteFailed": "Kunde inte ta bort filen.",
+      "removed": "Tog bort {name}",
+      "networkError": "Nätverksfel — kunde inte ta bort."
+    },
+    "addMenu": {
+      "uploadFiles": "Ladda upp filer",
+      "importFromUrl": "Importera från URL",
+      "writeNote": "Skriv en anteckning",
+      "add": "Lägg till",
+      "cancel": "Avbryt",
+      "fetchAndSave": "Hämta och spara"
+    },
+    "urlImporter": {
+      "placeholder": "https://example.com/article",
+      "fetchAndSave": "Hämta och spara"
+    },
+    "emptyState": {
+      "title": "Inga minnen än",
+      "writable": "Lägg till ett dokument, importera en URL eller intervjua din tvilling med röst — allt här ligger till grund för dess svar.",
+      "readOnly": "Lägg till dokument (.md / .txt / .pdf / .docx / bilder …) i content/ i repot för att ge din tvilling något att grunda sig på."
+    },
+    "table": {
+      "caption": "Kunskapsdokument",
+      "name": "Namn",
+      "type": "Typ",
+      "size": "Storlek",
+      "actions": "Åtgärder"
+    },
+    "indexNote": {
+      "aiCaption": {
+        "label": "AI-bildtext",
+        "tip": "Sökbar via en AI-bildtext av bilden — en approximation. För riktiga bildinbäddningar, byt hämtningsbackend till File Search."
+      },
+      "notIndexed": {
+        "label": "Inte indexerad",
+        "tip": "Det här formatet ligger endast till grund under File Search-backenden."
+      }
+    },
+    "rowActions": {
+      "view": "Visa",
+      "actions": "Åtgärder",
+      "open": "Öppna",
+      "rename": "Byt namn",
+      "autoManaged": "Auto-hanterad",
+      "delete": "Ta bort"
+    },
+    "deleteDocument": {
+      "title": "Ta bort det här dokumentet?",
+      "description": "<name></name> tas bort från din korpus och din tvillings minne indexeras om utan det. Detta kan inte ångras."
+    },
+    "deleteProject": {
+      "title": "Ta bort det här projektet?",
+      "description": "<name></name> tas bort från din portfolio. Eventuella filer och anteckningar det har stannar kvar i din korpus. Detta kan inte ångras.",
+      "fallbackName": "Det här projektet",
+      "confirmLabel": "Ta bort projekt"
+    },
+    "projectsEmpty": "Inga projekt än — använd <add>Lägg till</add> ovan.",
+    "status": {
+      "live": "Live",
+      "wip": "Pågående",
+      "archived": "Arkiverad"
+    },
+    "statusOptions": {
+      "none": "—",
+      "live": "Live",
+      "wip": "Pågående",
+      "archived": "Arkiverad"
+    },
+    "notFound": {
+      "title": "Projektet hittades inte",
+      "description": "Inget projekt matchar <slug></slug>. Det kan ha bytt namn eller tagits bort."
+    },
+    "fields": {
+      "name": "Namn",
+      "slug": "Slug",
+      "slugHint": "URL-säker, kebab-case.",
+      "slugHintLocked": "Låst — det här projektet har bifogat innehåll (README/uppladdningar), så dess URL kan inte ändras.",
+      "description": "Beskrivning",
+      "tags": "Taggar",
+      "tagsHint": "Kommaseparerade.",
+      "tagsPlaceholder": "TypeScript, React",
+      "year": "År",
+      "yearPlaceholder": "2025",
+      "status": "Status",
+      "statusHint": "Visas som en bricka på kortet.",
+      "icon": "Ikon",
+      "iconHint": "Valfritt. Ersätter initialbrickan.",
+      "liveUrl": "Live-URL",
+      "liveUrlHint": "Den driftsatta appen (valfritt).",
+      "liveUrlPlaceholder": "https://example.com",
+      "repoUrl": "Repo-URL",
+      "repoUrlHint": "GitHub eller källa (valfritt).",
+      "repoUrlPlaceholder": "https://github.com/you/repo"
+    },
+    "caseStudy": {
+      "title": "Fallstudie (valfritt)",
+      "description": "Lägg till en djupare berättelse för projektets detaljsida.",
+      "problem": "Problem",
+      "approach": "Tillvägagångssätt",
+      "outcome": "Resultat",
+      "learning": "Lärdom",
+      "learningHint": "Vad lärde du dig? (valfritt)"
+    },
+    "dropzone": {
+      "prompt": "Släpp <md></md> / <txt></txt>-filer här, eller",
+      "uploadFiles": "Ladda upp filer",
+      "savedAs": "Sparad som <pattern></pattern> och indexerad med din korpus.",
+      "noFiles": "Inga filer uppladdade för det här projektet än."
+    },
+    "docEditor": {
+      "newNoteTitle": "Ny anteckning",
+      "backToKnowledge": "Tillbaka till Kunskap",
+      "deleteAria": "Ta bort {name}",
+      "confirmDeleteAria": "Bekräfta borttagning av {name} — permanent",
+      "delete": "Ta bort",
+      "confirmDelete": "Bekräfta borttagning",
+      "confirmDeleteStatus": "Tryck på bekräfta borttagning igen för att permanent ta bort det här dokumentet.",
+      "fileNameLabel": "Filnamn",
+      "fileNameHint": ".md, .mdx eller .txt — standard är .md om du utelämnar filändelsen.",
+      "tabSource": "Källa",
+      "tabEdit": "Redigera",
+      "tabPreview": "Förhandsvisa",
+      "textareaSourceAria": "Dokumentkälla",
+      "textareaContentAria": "Dokumentinnehåll (markdown)",
+      "textareaPlaceholder": "# Titel\n\nSkriv i markdown — fakta, berättelser, projekt, åsikter…",
+      "nothingToPreview": "Inget att förhandsvisa än.",
+      "reindexAfterSaving": "Indexera om efter sparning",
+      "reindexNeedsKey": "Lägg till en Gemini-nyckel för att indexera om",
+      "createNote": "Skapa anteckning",
+      "save": "Spara",
+      "binary": {
+        "imageTitle": "Det här är en bild",
+        "binaryTitle": "Det här är ett binärt dokument",
+        "imageBody": "Bilder indexeras via Gemini File Search (multimodal) men kan inte förhandsvisas eller redigeras här.",
+        "binaryBody": "Den här filen indexeras via Gemini File Search men kan inte förhandsvisas eller redigeras som text här.",
+        "replaceHint": "Ta bort och ladda upp på nytt för att ersätta den."
+      },
+      "toast": {
+        "nameRequired": "Ge anteckningen ett namn (t.ex. notes.md).",
+        "saveFailed": "Kunde inte spara.",
+        "reindexFailed": "Sparat, men omindexering misslyckades — försök igen från Inställningar.",
+        "created": "Skapade {name}",
+        "saved": "Sparade {name}",
+        "reindexedDescription": "Indexerad om i din tvillings minne.",
+        "reindexHintDescription": "Indexera om i Inställningar för att uppdatera din tvillings minne.",
+        "saveNetworkError": "Nätverksfel — kunde inte spara.",
+        "deleteFailed": "Kunde inte ta bort.",
+        "removed": "Tog bort {name}",
+        "deleteNetworkError": "Nätverksfel — kunde inte ta bort."
+      }
+    },
+    "reindex": {
+      "indexing": "Indexerar…",
+      "reindex": "Indexera om",
+      "indexNow": "Indexera nu",
+      "rebuildHint": "Bygger om indexet från din aktuella korpus.",
+      "firstTimeHint": "Bygger indexet för första gången.",
+      "toast": {
+        "indexFailed": "Kunde inte indexera.",
+        "reindexed": "Indexerade om din korpus",
+        "freshIndex": "Byggde ett nytt index",
+        "itemCount": "{count, plural, one {# objekt.} other {# objekt.}}",
+        "networkError": "Nätverksfel — kunde inte indexera."
+      }
+    },
+    "graph": {
+      "canvasAria": "Kunskapsgraf: {nodeCount} anslutna noder över {docCount, plural, one {# dokument} other {# dokument}}, projekt, ämnen och taggar. Använd piltangenterna för att panorera, plus och minus för att zooma.",
+      "zoomIn": "Zooma in",
+      "zoomOut": "Zooma ut",
+      "resetView": "Återställ vy",
+      "closeDetails": "Stäng detaljer",
+      "detailsAria": "{kind}-detaljer: {label}",
+      "openDocument": "Öppna dokument",
+      "open": "Öppna",
+      "linkedTo": "Länkad till {list}.",
+      "standalone": "Ännu inte länkad till andra ämnen eller projekt — en fristående källa.",
+      "kind": {
+        "self": {
+          "label": "Du",
+          "blurb": "Centrum för din tvilling — allt kopplas tillbaka hit."
+        },
+        "document": {
+          "label": "Dokument",
+          "blurb": "En källfil som din tvilling hämtar från."
+        },
+        "topic": {
+          "label": "Ämne",
+          "blurb": "En avsnittsrubrik som delas mellan dina dokument."
+        },
+        "project": {
+          "label": "Projekt",
+          "blurb": "Något du har byggt."
+        },
+        "tag": {
+          "label": "Tagg",
+          "blurb": "Ett tema som delas mellan projekt."
+        }
+      },
+      "legend": {
+        "self": "Du",
+        "documents": "Dokument",
+        "topics": "Ämnen",
+        "projects": "Projekt",
+        "tags": "Taggar"
+      },
+      "countLabel": {
+        "document": "{count, plural, one {# dokument} other {# dokument}}",
+        "topic": "{count, plural, one {# ämne} other {# ämnen}}",
+        "project": "{count, plural, one {# projekt} other {# projekt}}",
+        "tag": "{count, plural, one {# tagg} other {# taggar}}"
+      },
+      "groupHeading": {
+        "document": "{count, plural, one {Dokument} other {Dokument}}",
+        "topic": "{count, plural, one {Ämne} other {Ämnen}}",
+        "project": "{count, plural, one {Projekt} other {Projekt}}",
+        "tag": "{count, plural, one {Tagg} other {Taggar}}"
+      }
+    },
+    "map": {
+      "closeMap": "Stäng karta",
+      "close": "Stäng",
+      "emptyTitle": "Din karta växer i takt med att du lägger till minnen",
+      "emptyBody": "Lägg till ett dokument eller intervjua din tvilling, så ritas de kopplingar vi lär oss om dig upp här."
+    },
+    "projectIcon": {
+      "uploadAria": "Ladda upp en projektikon",
+      "remove": "Ta bort",
+      "hint": "Fyrkantig PNG/SVG. Faller tillbaka till initialer.",
+      "toast": {
+        "notImage": "Välj en bildfil.",
+        "tooLarge": "Den bilden är för stor (max 8 MB).",
+        "readFailed": "Kunde inte läsa den bilden — prova en annan."
+      }
+    },
+    "interviewAbout": "Intervju om {name}",
+    "interviewAboutThis": "Intervju om detta"
+  },
+  "themeStudio": {
+    "a11yBadgeAriaLabel": "Tillgänglighetspoäng {score} av 100",
+    "a11yBadgeTitle": "WCAG AA-poäng {score}/100 (sämsta av ljust/mörkt)",
+    "add": "Lägg till",
+    "appIconsNote": "Appikoner använder din logotyp automatiskt.",
+    "applyAndSave": "Tillämpa och spara",
+    "attachScreenshot": "Bifoga en skärmbild",
+    "autoFixToAA": "Autofixa till AA",
+    "borderRadius": "Kantradie",
+    "brandBasics": "Varumärkesgrunder",
+    "brandBasicsDescription": "Din logotyp och creditbrickan i sidfoten. Namn och slogan finns i Identitet.",
+    "brandLoading": "Laddar varumärke…",
+    "brandSaved": "Sparat ✓",
+    "colorsEditingPrefix": "Redigerar paletten för",
+    "colorsEditingSuffix": "-läget. Byt läge från den övre listen för att redigera den andra sidan.",
+    "copied": "Kopierat",
+    "copyCss": "Kopiera CSS",
+    "describeTheVibe": "Beskriv känslan",
+    "failingPairs": "Underkända par · {count}",
+    "fontCustomCurrent": "aktuell",
+    "fontCustomOption": "Anpassad — {family}",
+    "fontFallbackNote": "Stackar faller tillbaka till en systemfamilj, så förhandsvisningen renderas alltid även om ett webbtypsnitt inte är installerat lokalt.",
+    "fontFamily": "Typsnittsfamilj",
+    "fontMono": "Mono",
+    "fontMonoPlaceholder": "Välj ett monospace…",
+    "fontPickPlaceholder": "Välj ett typsnitt…",
+    "fontSans": "Sans-serif",
+    "fontSansPlaceholder": "Välj ett sans-serif…",
+    "fontSerif": "Serif",
+    "fontSerifPlaceholder": "Välj ett serif…",
+    "footNote": "WCAG 2.1 · text 4,5:1 (AA) / 7:1 (AAA), UI-element 3:1 (1.4.11). Dekorativa kanter är vägledande — de räknas inte mot poängen. Genomskinliga värden komponeras över sin bakgrund.",
+    "generate": "Generera",
+    "generateSubtitle": "Beskriv en känsla, släpp en skärmbild eller klistra in en URL.",
+    "generateTitle": "Generera ett tema",
+    "groupDecorative": "Dekorativt",
+    "groupText": "Text",
+    "groupUiElements": "UI-element",
+    "keyGateAddOneIn": "Lägg till en i",
+    "keyGatePrefix": "AI-generering behöver en",
+    "keyGateSettingsLink": "Inställningar → Nycklar",
+    "keyGateSuffix": "— eller använd Överraska mig, välj en förinställning eller redigera tokens direkt.",
+    "letterSpacing": "Teckenavstånd",
+    "letterSpacingNotePrefix": "Standardspårning för förhandsvisningsytan. Åsidosätt per komponent med",
+    "letterSpacingNoteSuffix": "-verktygen.",
+    "levelLarge": "Stor",
+    "levelSubtle": "Subtil",
+    "logoStyle": "Logotypstil",
+    "logoStyleMonogram": "Monogram (mina initialer)",
+    "logoStylePhoto": "Återanvänd mitt personliga foto",
+    "logoStyleUpload": "Ladda upp en logotyp",
+    "logoStyleWordmark": "Webbplatsens namn (text)",
+    "logoUpload": {
+      "errorNotImage": "Välj en bildfil.",
+      "errorTooLarge": "Den bilden är för stor (max 8 MB).",
+      "errorReadFailed": "Kunde inte läsa den bilden — prova en annan.",
+      "uploadAriaLabel": "Ladda upp en logotyp",
+      "description": "PNG eller SVG med en transparent bakgrund fungerar bäst. När den är inställd ersätter den webbplatsens namn i sidhuvudet.",
+      "remove": "Ta bort logotyp"
+    },
+    "modeDark": "mörkt",
+    "modeDarkLabel": "Mörkt",
+    "modeLight": "ljust",
+    "modeLightLabel": "Ljust",
+    "modeSwitch": {
+      "switchToDark": "Byt till mörkt läge",
+      "switchToLight": "Byt till ljust läge",
+      "colorMode": "Färgläge",
+      "lightMode": "Ljust läge",
+      "darkMode": "Mörkt läge"
+    },
+    "openColorPicker": "Öppna färgväljaren för {token}",
+    "outOf100": "/100",
+    "pasteUrl": "Klistra in en URL",
+    "photoHint": "Använder ditt personliga foto från Identitet.",
+    "photoHintNoAvatar": "Använder ditt personliga foto från Identitet — lägg till ett i Identitet först.",
+    "poweredByLabel": "Visa ”Powered by”-bricka",
+    "presetCurrentTheme": "Aktuellt tema",
+    "presetCustom": "Anpassad",
+    "presetCustomAaFixed": "Anpassad (AA-fixad)",
+    "presetFromScreenshot": "Från skärmbild",
+    "presetFromUrl": "Från {host}",
+    "presetFromVibe": "Känsla: {vibe}",
+    "presets": "Förinställningar",
+    "previewCards": "Kort",
+    "previewDashboard": "Översikt",
+    "previewPalette": "Palett",
+    "previewSite": "Webbplats",
+    "previewTypography": "Typografi",
+    "radius2xl": "2xl",
+    "radiusLg": "Lg",
+    "radiusMd": "Md",
+    "radiusNone": "Ingen",
+    "radiusNote": "Enda källa — sm/md/lg/xl härleds vid export.",
+    "radiusSm": "Sm",
+    "radiusXl": "Xl",
+    "randomizeAriaLabel": "Slumpa tema",
+    "randomizeTitle": "Slumpa",
+    "removeImage": "Ta bort bild",
+    "removeUrl": "Ta bort URL",
+    "requirementAdvisory": "vägledande",
+    "save": "Spara",
+    "saveBrand": "Spara varumärke",
+    "saving": "Sparar…",
+    "shadow": "Skugga",
+    "shadowBold": "Starkare lyft, ~2× standardopacitet.",
+    "shadowBrutal": "Hårda förskjutningar, ingen oskärpa — för brutalism / neobrutalism.",
+    "shadowDefault": "shadcn-standard — mild upphöjning.",
+    "shadowNone": "Platt — inga skuggor någonstans.",
+    "shadowSoft": "Subtilt ambient djup, låg kontrast.",
+    "subtitleAllPairsAA": "Alla par når AA.",
+    "subtitleFailingAA": "{count, plural, one {# par} other {# par}} underkända för AA.",
+    "subtitleNoHardFailures": "Inga hårda underkännanden.",
+    "surpriseMe": "Överraska mig",
+    "tabA11y": "Tillgänglighet",
+    "tabBrand": "Varumärke",
+    "tabColors": "Färger",
+    "tabControls": "Kontroller",
+    "tabGenerate": "Generera",
+    "tabOther": "Övrigt",
+    "tabPreview": "Förhandsvisa",
+    "tabType": "Typografi",
+    "themeSuggestionsAriaLabel": "Temaförslag",
+    "themeToggle": {
+      "toggleDarkMode": "Växla mörkt läge"
+    },
+    "toastAlreadyAA": "Redan AA — inget att fixa.",
+    "toastAutoFixedToAA": "Autofixad till AA.",
+    "toastChooseImage": "Välj en bildfil.",
+    "toastClipboardBlocked": "Urklipp blockerat — kunde inte kopiera.",
+    "toastCopied": "Kopierade globals.css till urklipp",
+    "toastFixedToAA": "Fixade {count, plural, one {# par} other {# par}} till AA",
+    "toastFixedToAADescription": "Nyans och kroma bevarade.",
+    "toastGenerateFailed": "Kunde inte generera ett tema — försök igen.",
+    "toastGenerateNetworkError": "Nätverksfel — kunde inte generera.",
+    "toastImageReadFailed": "Kunde inte läsa den bilden — prova en annan.",
+    "toastImageTooLarge": "Den bilden är för stor (max 8 MB).",
+    "toastRandomized": "Slumpad · {label}",
+    "toastSaveFailed": "Kunde inte spara temat.",
+    "toastSaveNetworkError": "Nätverksfel — kunde inte spara.",
+    "toastSaved": "Sparat till app/theme.css — ladda om för att se det på hela webbplatsen",
+    "toastSurprise": "Överraskning · {label}",
+    "toastThemeGenerated": "Tema genererat",
+    "tokenOnToken": "{fg} på {bg}",
+    "trackingNormal": "Normal",
+    "trackingTight": "Tät",
+    "trackingTighter": "Tätare",
+    "trackingWide": "Bred",
+    "trackingWider": "Bredare",
+    "trackingWidest": "Bredast",
+    "typeYourOwnVibePrefix": "Eller skriv din egen känsla nedan. · tryck",
+    "typeYourOwnVibeSuffix": "för att blanda",
+    "urlPlaceholder": "Klistra in en URL — t.ex. linear.app"
+  },
+  "onboarding": {
+    "header": {
+      "firstRunSetup": "Konfiguration vid första körningen"
+    },
+    "nav": {
+      "back": "Tillbaka",
+      "next": "Nästa",
+      "saving": "Sparar…",
+      "saved": "Sparat",
+      "finishAndSave": "Slutför och spara"
+    },
+    "preview": {
+      "show": "Förhandsvisa din webbplats",
+      "hide": "Dölj förhandsvisning",
+      "liveLabel": "Live-förhandsvisning",
+      "defaultName": "Ditt namn",
+      "defaultRole": "Din roll",
+      "defaultHeroSubtitle": "Fråga mig om mitt arbete, min smak eller vad jag bygger.",
+      "defaultCtaLabel": "Hör av dig",
+      "defaultComposerPlaceholder": "Fråga mig vad som helst…",
+      "portfolio": "Portfolio",
+      "newChat": "Ny chatt",
+      "searchChats": "Sök i chattar",
+      "projects": "Projekt",
+      "recent": "Senaste",
+      "recentChatExample": "Vad har du byggt på sistone?",
+      "heroGreeting": "Hej, jag är {firstName}."
+    },
+    "previewMode": {
+      "light": "Ljust",
+      "system": "System",
+      "dark": "Mörkt",
+      "ariaLabel": "Förhandsvisa i {mode}-läge"
+    },
+    "interview": {
+      "defaultName": "din tvilling"
+    },
+    "save": {
+      "configFailed": "Sparning av konfiguration misslyckades ({status})",
+      "themeFailed": "Sparning av tema misslyckades ({status})",
+      "genericError": "Något gick fel vid sparning.",
+      "defaultHeroSubtitle": "Fråga mig om mitt arbete, min smak eller vad jag bygger.",
+      "defaultComposerPlaceholder": "Vad vill du veta?"
+    },
+    "steps": {
+      "identity": {
+        "label": "Identitet",
+        "title": "Vem är din tvilling?",
+        "blurb": "Bara ditt namn och din roll — din tvilling fyller i resten."
+      },
+      "brand": {
+        "label": "Varumärke",
+        "title": "Gör det till ditt",
+        "blurb": "Välj ett utseende — det förhandsvisas över hela sidan. Länkar är valfria."
+      },
+      "models": {
+        "label": "Modeller",
+        "title": "Välj hjärnan",
+        "blurb": "Välj modellen din tvilling svarar med."
+      },
+      "usage": {
+        "label": "Användning",
+        "title": "Ställ in dina skyddsräcken",
+        "blurb": "Dagliga tak så att din AI-budget förblir under din kontroll."
+      },
+      "corpus": {
+        "label": "Minne",
+        "title": "Ge den din berättelse",
+        "blurb": "Låt din tvilling intervjua dig — eller klistra in / ladda upp några saker. Du kan hoppa över detta."
+      },
+      "review": {
+        "label": "Granska",
+        "title": "Granska och lansera",
+        "blurb": "Bekräfta allt, spara sedan och gå live."
+      }
+    },
+    "identity": {
+      "name": {
+        "label": "Ditt namn",
+        "placeholder": "Ada Lovelace"
+      },
+      "role": {
+        "label": "Roll eller hantverk",
+        "placeholder": "Tillämpad AI, UX-ledare"
+      },
+      "derivedHint": "Det är allt vi behöver — din tvillings hälsning, rubrik och hero-text fylls i utifrån detta. Justera vad som helst nedan nu, eller finslipa det senare i admin, i Theme Studio eller genom att låta din tvilling <interview>intervjua dig</interview>.",
+      "voiceSection": {
+        "title": "Finjustera röst och detaljer",
+        "description": "Hälsning, rubrik, bio och skyddsräcken — allt valfritt."
+      },
+      "shortBio": {
+        "label": "Kort bio",
+        "placeholder": "En mening eller två om vem du är och vad du bygger.",
+        "hint": "En grundande sammanfattning. Din fullständiga berättelse finns i korpusen du synkar senare."
+      },
+      "headline": {
+        "label": "Rubrik i sidhuvudet",
+        "placeholder": "Tillämpad AI, UX-ledare på Acme"
+      },
+      "subheadline": {
+        "label": "Underrubrik i sidhuvudet",
+        "placeholder": "En kort slogan (valfritt)"
+      },
+      "greeting": {
+        "label": "Chatthälsning",
+        "placeholder": "Hej — jag är en AI-version av {name}. Fråga mig om mitt arbete, mina projekt eller min bakgrund.",
+        "hint": "Det första meddelandet en besökare ser när chatten öppnas."
+      },
+      "positioning": {
+        "label": "Röst och positionering",
+        "placeholder": "Svara i första person, varmt och koncist. Håll dig grundad i den hämtade kontexten — hitta aldrig på fakta.",
+        "hint": "Fritextregler som injiceras i systemprompten — ton, inramning och hur okända saker hanteras."
+      },
+      "guardrails": {
+        "label": "Skyddsräcken",
+        "placeholder": "Ange endast fakta som stöds av den hämtade KONTEXTEN.\nHitta aldrig på arbetsgivare, datum eller mätvärden.\nOm du är osäker, säg det och erbjud att koppla vidare.",
+        "hint": "En hård regel per rad. Tillämpas strikt i systemprompten."
+      },
+      "linksSection": {
+        "title": "Var man hittar dig",
+        "description": "Länkar som visas på din webbplats — och användbar kontext för din tvilling. Allt valfritt."
+      },
+      "email": {
+        "label": "E-post"
+      },
+      "derived": {
+        "whoNamed": "{first}s AI-tvilling",
+        "whoUnnamed": "en AI-tvilling",
+        "greeting": "Hej — jag är {who}. Fråga mig om mitt arbete, hur jag tänker eller vad jag bygger.",
+        "shortBio": "{role}. Fråga mig om mitt arbete, hur jag tänker och vad jag bygger.",
+        "positioningWithRole": "Svara i första person, varmt och koncist, som en eftertänksam, erfaren {role}. Håll dig grundad i den hämtade kontexten — hitta aldrig på fakta, titlar, datum eller siffror. Led med resultatet, sedan hur. Om du inte vet, säg det och erbjud att koppla vidare.",
+        "positioning": "Svara i första person, varmt och koncist. Håll dig grundad i den hämtade kontexten — hitta aldrig på fakta, titlar, datum eller siffror. Led med resultatet, sedan hur. Om du inte vet, säg det och erbjud att koppla vidare."
+      }
+    },
+    "brand": {
+      "themeLabel": "Tema",
+      "themeDescription": "Slå tärningen eller välj en startpalett — hela sidan (färger, hörn, skuggor, typsnitt) uppdateras direkt. Lämna det orört för att behålla det aktuella temat.",
+      "ctaSection": {
+        "title": "Uppmaning och sidfot",
+        "description": "Din sidhuvudsknapp och ”powered by”-krediteringen — allt valfritt."
+      },
+      "ctaLabel": {
+        "label": "Etikett för sidhuvudsknappen",
+        "placeholder": "Hör av dig"
+      },
+      "ctaHref": {
+        "label": "Länk för sidhuvudsknappen"
+      },
+      "poweredBy": {
+        "label": "Visa ”Powered by Twinfolio”",
+        "description": "En liten kreditering i sidfoten. Stäng av den för en helt white-label-webbplats."
+      }
+    },
+    "models": {
+      "defaultLabel": "Standardmodell",
+      "loadingCatalog": "Laddar katalog…",
+      "catalogFailed": "Kunde inte läsa in den live-katalogen — ange ett OpenRouter-modell-id direkt.",
+      "pickerPlaceholder": "Välj standardmodellen…",
+      "freeNote": "<strong>Gratismodeller fungerar utmärkt här.</strong> OpenRouters $0-modeller körs över samma chatt-API (hastighetsbegränsade — ungefär 20/min och 50/dag, ~1 000/dag när du har lagt till $10 i krediter). Din tvillings minne körs på Gemini File Search oavsett, så en gratismodell har ingen effekt på hämtningen."
+    },
+    "usage": {
+      "intro": "Din tvilling körs på <your>din</your> AI-budget. Dessa tak hindrar en enskild besökare — eller en hektisk dag — från att tömma den.",
+      "enforce": {
+        "label": "Tillämpa användningsgränser",
+        "description": "När det är av ignoreras taken nedan och chatten är omätt."
+      },
+      "caps": {
+        "perVisitor": {
+          "label": "Per besökare / dag",
+          "hint": "Turer en besökare får per dag."
+        },
+        "siteTurns": {
+          "label": "Webbplatsturer / dag",
+          "hint": "Totalt antal turer över alla besökare."
+        },
+        "siteTokens": {
+          "label": "Webbplatstokens / dag",
+          "hint": "Total tokenbudget per dag."
+        }
+      },
+      "cost": {
+        "title": "Uppskattad kostnad vid dessa tak",
+        "freeModel": "Gratismodell",
+        "perDay": "/dag",
+        "perVisitorCaption": "Per besökare, vid deras tak",
+        "siteWideCaption": "Tak för hela webbplatsen",
+        "footnote": "Grov uppskattning med <model></model> på ~{tokens} tokens/tur — den faktiska kostnaden varierar med meddelandelängden."
+      },
+      "limitMessage": {
+        "label": "Meddelande vid uppnådd gräns",
+        "placeholder": "Den här demon körs på ägarens egen AI-budget, som är förbrukad för idag. Kom gärna tillbaka imorgon.",
+        "hint": "Visas för en besökare när ett tak nås."
+      }
+    },
+    "corpus": {
+      "keys": {
+        "title": "Anslut dina nycklar",
+        "description": "Behövs för intervjun, chatten och minnet — sparas i din miljö, visas aldrig igen.",
+        "intro": "Din tvilling <talks>talar</talks> via OpenRouter och <remembers>minns</remembers> via Gemini File Search — en hanterad butik utan databas.",
+        "openrouterLabel": "OpenRouter API-nyckel",
+        "geminiLabel": "Gemini API-nyckel"
+      },
+      "interview": {
+        "title": "Låt din tvilling intervjua dig",
+        "recommended": "Rekommenderas",
+        "descriptionVoice": "En röstchatt i realtid (eller skriv istället) — den frågar om ditt arbete och förvandlar dina svar till rika korpusposter, direkt här på några minuter.",
+        "descriptionText": "Den frågar om ditt arbete och förvandlar dina svar till rika korpusposter — den mesta kontexten du kan ge den, på några minuter.",
+        "startButton": "Starta intervju",
+        "needKey": "Lägg till en OpenRouter-nyckel (text) eller en Gemini-nyckel (röst) ovan för att aktivera den.",
+        "textReady": "Textintervju klar. Lägg till en Gemini-nyckel ovan för realtidsröst."
+      },
+      "manual": {
+        "title": "Eller lägg till det själv",
+        "description": "Några rader, eller ett CV / en LinkedIn-export.",
+        "storyLabel": "Din berättelse",
+        "storyPlaceholder": "En rad eller två — vem du är, vad du gör, ett par projekt du är stolt över.",
+        "storeReady": "Indexerad — butik klar",
+        "indexing": "Indexerar…",
+        "indexButton": "Indexera det jag har lagt till",
+        "indexHint": "Indexerar din inklistrade berättelse + eventuella uppladdade filer.",
+        "indexNeedKey": "Lägg till en Gemini-nyckel ovan för att indexera."
+      },
+      "toast": {
+        "indexFailed": "Kunde inte indexera din berättelse.",
+        "indexed": "Indexerad — din tvilling kan nu dra nytta av den",
+        "indexedCount": "{count, plural, one {# objekt} other {# objekt}} i butiken.",
+        "indexNetworkError": "Nätverksfel — kunde inte indexera."
+      },
+      "upload": {
+        "addFailed": "Kunde inte lägga till de filerna.",
+        "added": "Lade till {count, plural, one {# fil} other {# filer}} i din korpus.",
+        "networkError": "Nätverksfel — kunde inte ladda upp.",
+        "uploading": "Laddar upp…",
+        "dropzone": "Släpp ett CV eller dokument — eller klicka för att bläddra",
+        "inCorpus": "{count} i korpusen"
+      }
+    },
+    "review": {
+      "customTheme": "Anpassat tema",
+      "unchangedTheme": "Oförändrat (aktuellt tema)",
+      "sections": {
+        "identity": "Identitet",
+        "look": "Utseende",
+        "models": "Modeller",
+        "memoryAndKeys": "Minne och nycklar"
+      },
+      "rows": {
+        "name": "Namn",
+        "role": "Roll",
+        "theme": "Tema",
+        "poweredBy": "Powered-by-kreditering",
+        "default": "Standard",
+        "openrouterKey": "OpenRouter-nyckel",
+        "geminiKey": "Gemini-nyckel",
+        "fileSearchStore": "File Search-butik",
+        "contentSource": "Innehållskälla",
+        "indexableFiles": "Indexerbara filer"
+      },
+      "values": {
+        "shown": "Visas",
+        "hidden": "Dold",
+        "notProvisioned": "Inte tillhandahållen",
+        "localFiles": "Lokala filer",
+        "fileCount": "{count, plural, one {# fil} other {# filer}}"
+      },
+      "status": {
+        "ready": "Klar",
+        "missing": "Saknas"
+      },
+      "reassurance": {
+        "withTheme": "Att spara skriver din konfiguration och tillämpar det valda temat, sedan tar det dig till din live-webbplats. Inget publiceras förrän du sparar, och du kan köra om den här konfigurationen eller justera vad som helst senare från adminområdet.",
+        "noTheme": "Att spara skriver din konfiguration och tar dig till din live-webbplats. Inget publiceras förrän du sparar, och du kan köra om den här konfigurationen eller justera vad som helst senare från adminområdet."
+      }
+    },
+    "avatarUpload": {
+      "errorNotImage": "Välj en bildfil.",
+      "errorTooLarge": "Den bilden är för stor (max 8 MB).",
+      "errorReadFailed": "Kunde inte läsa den bilden — prova en annan.",
+      "uploadAriaLabel": "Ladda upp en avatar",
+      "label": "Avatar",
+      "hint": "Dra och släpp eller klicka för att ladda upp. Vi använder dina initialer tills dess.",
+      "remove": "Ta bort"
+    },
+    "stepSwitcher": {
+      "stepCount": "Steg {current} av {total}",
+      "title": "Hoppa till ett steg",
+      "description": "Navigera mellan konfigurationsstegen."
+    },
+    "themePicker": {
+      "surpriseToast": "Överraskning — {label}",
+      "surpriseMe": "Överraska mig",
+      "fullControl": "Vill du ha full kontroll över färger, typsnitt, radie och skuggor? <studioLink>Öppna Theme Studio</studioLink> efter konfigurationen."
+    },
+    "keyField": {
+      "connected": "Ansluten",
+      "disconnect": "Koppla från",
+      "removing": "Tar bort…",
+      "replace": "Ersätt",
+      "replacePlaceholder": "Klistra in ersättningsnyckeln",
+      "showKey": "Visa nyckel",
+      "hideKey": "Dölj nyckel",
+      "cancel": "Avbryt",
+      "test": "Testa",
+      "testing": "Testar",
+      "save": "Spara",
+      "saving": "Sparar",
+      "valid": "Giltig",
+      "keySaved": "En nyckel är sparad.",
+      "saved": "{label} sparad.",
+      "removed": "{label} borttagen.",
+      "validationFailed": "Validering misslyckades.",
+      "validatorUnreachable": "Kunde inte nå validatorn. Försök igen.",
+      "saveFailed": "Sparning misslyckades.",
+      "removeFailed": "Kunde inte ta bort nyckeln.",
+      "serverUnreachable": "Kunde inte nå servern. Försök igen."
+    }
+  },
+  "interview": {
+    "title": "Intervju",
+    "endAndReview": "Avsluta och granska",
+    "backToSetup": "Tillbaka till konfigurationen",
+    "closeInterview": "Stäng intervjun",
+    "back": "Tillbaka",
+    "projectLabel": "Projekt · {name}",
+    "voiceOffReason": "Röst är avstängd i inställningarna.",
+    "voiceNoGeminiReason": "Lägg till en Gemini-nyckel för att aktivera röst.",
+    "chooser": {
+      "title": "Berätta din historia för din tvilling",
+      "titleProject": "Berätta för din tvilling om {name}",
+      "description": "Din tvilling svarar som du, så det hjälper att känna till din historia. Gå igenom några frågor och dina svar blir anteckningar den kan minnas när besökare chattar. Prata igenom det högt, eller skriv i din egen takt.",
+      "descriptionProject": "Några snabba frågor om {name} — problemet, hur du byggde det, hur det gick. Dina svar blir anteckningar din tvilling kan dra nytta av när besökare frågar om det. Prata igenom det, eller skriv — vad som nu är enklast.",
+      "voiceTitle": "Röst",
+      "voiceBadge": "Mest naturlig",
+      "voiceDescription": "En talad konversation i realtid med Gemini Live. Prata bara — den frågar och lyssnar.",
+      "textTitle": "Text",
+      "textDescription": "Skriv dina svar i din egen takt. Fungerar överallt — ingen mikrofon behövs.",
+      "textNoOpenRouterReason": "Anslut OpenRouter för en riktig intervju"
+    },
+    "voice": {
+      "splashTitle": "Prata igenom det med {name}",
+      "splashDescription": "Svara högt och dina ord blir din tvillings minne — bara din mikrofon, och endast transkriptet behålls.",
+      "start": "Starta röstintervju",
+      "preferToType": "Föredrar du att skriva istället?",
+      "errorTitle": "Röstsessionen stoppades",
+      "errorFallback": "Något avbröt samtalet.",
+      "tryAgain": "Försök igen",
+      "reviewCaptured": "Granska det vi fångade",
+      "statusConnecting": "Ansluter…",
+      "statusPaused": "Pausad — återuppta när du är redo",
+      "statusMuted": "Tystad — tryck på mikrofonen för att återuppta",
+      "statusListening": "Lyssnar — prata bara med {name}",
+      "statusEnded": "Samtalet avslutat",
+      "costSoFar": "~{amount} hittills",
+      "transcriptLabel": "Intervjutranskript",
+      "mute": "Tysta mikrofonen",
+      "unmute": "Avtysta mikrofonen",
+      "pause": "Pausa intervjun",
+      "resume": "Återuppta intervjun"
+    },
+    "text": {
+      "placeholder": "Skriv ditt svar…"
+    },
+    "review": {
+      "heading": "Intervju slutförd",
+      "captured": "Fångade {count} rader genom konversationen.",
+      "nothingCaptured": "Inga svar fångades den här gången."
+    },
+    "cost": {
+      "heading": "Vad detta kostade",
+      "conversationTitle": "Konversationen (Gemini Live)",
+      "noUsage": "Ingen användning rapporterades för den här sessionen.",
+      "tokens": "{count, number} tokens",
+      "textNote": "Textintervjun körs på din OpenRouter-chattmodell och faktureras av OpenRouter till den modellens pris per token (vanligtvis en bråkdel av en cent för en kort konversation).",
+      "savingTitle": "Sparar till minnet",
+      "noteActual": "Faktisk kostnad, från dina sparade anteckningar.",
+      "noteNotIndexed": "Sparad, ännu inte tillagd i minnet — ingen kostnad.",
+      "noteEstimated": "Uppskattad utifrån konversationen — vanligtvis lite mindre när den är sparad.",
+      "addNotesLabel": "Lägg till dina anteckningar i minnet",
+      "tokensOneTime": "{count, number} tokens · engångs",
+      "storageLabel": "Lagring + varje framtida fråga",
+      "disclaimer": "Endast uppskattningar · priser senast verifierade {date} · ljudtokens faktureras högre än text.",
+      "free": "gratis"
+    },
+    "result": {
+      "indexedTitle": "Tillagd i din tvillings minne",
+      "savedTitle": "Sparad",
+      "indexedNote": "Din tvilling kommer att dra nytta av detta i framtida konversationer.",
+      "downloadDistilled": "Ladda ner de destillerade anteckningarna"
+    },
+    "download": {
+      "transcriptHeading": "Intervjutranskript",
+      "youLabel": "Du"
+    },
+    "save": {
+      "addThisTo": "Lägg till detta i",
+      "projectPrefix": "Projekt ·",
+      "lockedToProject": "Den här intervjun handlade om {name}, så den sparas till det projektet.",
+      "optionProfile": "Min profil — allmänt om mig",
+      "optionProject": "Projekt · {name}",
+      "optionNew": "+ Nytt projekt…",
+      "newNamePlaceholder": "Projektnamn (t.ex. Twinfolio)",
+      "suggestedHint": "Föreslaget för dig — ändra det om detta handlade om något annat.",
+      "findingHint": "Hittar den bästa platsen för detta…"
+    },
+    "profile": {
+      "heading": "Uppdatera din profil?",
+      "description": "Den här intervjun föreslår dessa identitetsändringar. Lämna på för att tillämpa när du sparar.",
+      "applyAria": "Tillämpa uppdatering av {label}"
+    },
+    "actions": {
+      "startAnother": "Starta en till",
+      "downloadTranscript": "Ladda ner transkript",
+      "done": "Klar",
+      "saving": "Sparar…",
+      "saveToMemory": "Spara till minnet",
+      "discard": "Förkasta",
+      "close": "Stäng"
+    },
+    "toast": {
+      "saveError": "Kunde inte spara till din tvillings minne.",
+      "saved": "Sparad till din tvillings minne.",
+      "savedNoGemini": "Sparad — lägg till en Gemini-nyckel så att din tvilling kan använda den.",
+      "networkError": "Nätverksfel — kunde inte spara."
+    },
+    "noGeminiNote": "Att spara förvandlar den här konversationen till anteckningar för din tvilling. Lägg till en Gemini-nyckel så att den kan minnas dem i chatten också.",
+    "languageSelect": {
+      "label": "Intervjuspråk",
+      "placeholder": "Engelska"
+    },
+    "disabled": {
+      "heading": "Intervjun är avstängd",
+      "description": "Aktivera den i din konfiguration (<code>interview.enabled</code>) för att låta din tvilling intervjua dig.",
+      "backToSite": "Tillbaka till webbplatsen"
+    }
+  },
+  "usage": {
+    "page": {
+      "heading": "Användning",
+      "intro": "Den här chatten körs på ägarens egen AI-budget. För att hålla den gratis och snabb för alla finns det milda dagliga gränser — här är hur de fungerar och vad du har använt på den här enheten."
+    },
+    "midnight": "midnatt",
+    "usedOfCap": "{used} av {cap}",
+    "tabs": {
+      "personal": "Personlig",
+      "siteWide": "Hela webbplatsen"
+    },
+    "badge": {
+      "reached": "Tak nått",
+      "approaching": "Tak närmar sig"
+    },
+    "personal": {
+      "activityTitle": "Din aktivitet",
+      "activityScopeVisitor": "· denna besökare",
+      "activityScopeDevice": "· denna enhet",
+      "activityInfoLive": "Din verkliga serversideräkning idag, som den tillämpas av chattrutten. Faller tillbaka till den här webbläsarens lokala räkning om live-räkningen är otillgänglig.",
+      "activityInfoLocal": "Räknat från konversationer lagrade i den här webbläsaren. Andra enheter och inkognitofönster har sin egen räkning.",
+      "messagesTodayLabel": "Meddelanden idag",
+      "resetsAtLocal": "Återställs kl. {time}, din lokala tid.",
+      "resetsAtMidnightLocal": "Återställs vid midnatt, din lokala tid.",
+      "limitsOff": "Gränser är för närvarande av för den här webbplatsen.",
+      "notMetered": "<strong>Du mäts inte.</strong> Ägar- och betrodda IP-förfrågningar räknas inte mot budgeten — och i lokal utveckling behandlas alla som ägaren, så detta förblir noll. Driftsätt med en <code>ADMIN_TOKEN</code> inställd så räknas riktiga besökare här.",
+      "conversations": "Konversationer",
+      "totalMessages": "Totalt antal meddelanden",
+      "localStorageNote": "Konversationer lagras endast i den här webbläsaren (localStorage) — inget skickas till en server för att spåra dig, och att rensa din webbplatsdata återställer dessa siffror."
+    },
+    "callout": {
+      "reachedTitle": "Tak för hela webbplatsen nått",
+      "consumedTitle": "{pct}% av dagens budget för hela webbplatsen förbrukad",
+      "body": "Anti-missbrukstak som delas mellan alla besökare. När något dagligt tak utlöses går chatten offline för <everyone>alla</everyone> tills det rullande 24-timmarsfönstret glider förbi det{resetSuffix} — din personliga kvot åsidosätter inte den för hela webbplatsen.",
+      "resetSuffix": " (återställs kl. {time})"
+    },
+    "site": {
+      "title": "Hela webbplatsen idag",
+      "titleInfo": "Delas mellan alla besökare på ett rullande 24-timmarsfönster, jämfört med ägarens dagliga budget. Tillämpas på serversidan i chattrutten.",
+      "messagesLabel": "Meddelanden",
+      "messagesTooltip": "Totalt antal chattmeddelanden över hela webbplatsen idag, jämfört med taket.",
+      "messagesPerDayLabel": "Meddelanden / dag",
+      "messagesPerDayTooltip": "Totalt antal chattmeddelanden över hela webbplatsen, jämfört med taket.",
+      "tokensLabel": "Tokens",
+      "tokensTooltip": "Det verkliga kostnadstaket — tokens förbrukade över alla besökare idag, jämfört med ägarens dagliga budget.",
+      "tokensPerDayLabel": "Tokens / dag",
+      "tokensPerDayTooltip": "Det verkliga kostnadstaket — ägarens dagliga tokenbudget över alla besökare.",
+      "resetsAt": "Återställs kl. {time}.",
+      "notMeteredNote": "Just nu mäts inte dina egna förfrågningar (ägare / lokal dev), så dessa kan visa noll tills riktiga besökare anländer. ",
+      "perInstanceNote": "I produktion spåras dessa räkningar per serverinstans, så den verkliga summan över alla instanser kan vara högre — ägaren ser exakta utgifter på sin översikt. ",
+      "noHistoryNote": "En rullande 30-dagarshistorik skulle kräva en beständig butik, vilket inte är aktiverat på den här driftsättningen — så vi visar live-summor istället för ett diagram.",
+      "limitingDisabled": "Användningsbegränsning är för närvarande inaktiverad för den här webbplatsen.",
+      "budgetNote": "Den här chatten körs på ägarens egen AI-budget. Taken ovan håller den gratis och snabb för alla — när ett tak utlöses pausas chatten för alla tills fönstret återställs, och besökare ser: <quoted>{message}</quoted>"
+    },
+    "ring": {
+      "ariaLabel": "{label}: {used} av {cap}",
+      "ofCap": "av {cap}",
+      "messagesLeft": "<value>{count}</value> {count, plural, one {meddelande} other {meddelanden}} kvar idag",
+      "noCap": "Inget dagligt tak inställt"
+    }
+  },
+  "models": {
+    "free": "Gratis",
+    "searchPlaceholder": "Sök modeller…",
+    "searchLabel": "Sök modeller",
+    "noMatches": "Inga modeller matchar ”{query}”.",
+    "supportsTools": "Stöder tools",
+    "drawerTitle": "Välj en modell",
+    "drawerDescription": "Sök och välj en AI-modell.",
+    "triggerPlaceholder": "Välj en modell…"
+  }
+}

@@ -45,6 +45,16 @@ export const locales = [
   "ro",
   "el",
   "he",
+  "pa",
+  "te",
+  "mr",
+  "cs",
+  "hu",
+  "sv",
+  "da",
+  "am",
+  "km",
+  "ne",
 ] as const;
 
 export type Locale = (typeof locales)[number];
@@ -94,6 +104,16 @@ export const localeMeta: Record<
   ro: { native: "Română", english: "Romanian", country: "ro" },
   el: { native: "Ελληνικά", english: "Greek", country: "gr" },
   he: { native: "עברית", english: "Hebrew", country: "il" }, // RTL
+  pa: { native: "ਪੰਜਾਬੀ", english: "Punjabi" }, // globe — India/Pakistan
+  te: { native: "తెలుగు", english: "Telugu", country: "in" },
+  mr: { native: "मराठी", english: "Marathi", country: "in" },
+  cs: { native: "Čeština", english: "Czech", country: "cz" },
+  hu: { native: "Magyar", english: "Hungarian", country: "hu" },
+  sv: { native: "Svenska", english: "Swedish", country: "se" },
+  da: { native: "Dansk", english: "Danish", country: "dk" },
+  am: { native: "አማርኛ", english: "Amharic", country: "et" },
+  km: { native: "ខ្មែរ", english: "Khmer", country: "kh" },
+  ne: { native: "नेपाली", english: "Nepali", country: "np" },
 };
 
 /** Right-to-left locales. `<html dir>` is driven off this. */
