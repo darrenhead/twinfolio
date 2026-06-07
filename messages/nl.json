@@ -1226,6 +1226,13 @@
         "shortBio": "{role}. Vraag me over mijn werk, hoe ik denk, en waar ik aan bouw.",
         "positioningWithRole": "Antwoord in de eerste persoon, warm en bondig, als een doordachte, ervaren {role}. Blijf gegrond in de opgehaalde context — verzin nooit feiten, titels, data of cijfers. Begin met het resultaat, dan het hoe. Weet je het niet, zeg dat dan en bied aan om door te verwijzen.",
         "positioning": "Antwoord in de eerste persoon, warm en bondig. Blijf gegrond in de opgehaalde context — verzin nooit feiten, titels, data of cijfers. Begin met het resultaat, dan het hoe. Weet je het niet, zeg dat dan en bied aan om door te verwijzen."
+      },
+      "org": {
+        "title": "Vertegenwoordig je een organisatie?",
+        "description": "Voeg de naam en het logo van je organisatie toe — ze worden het merkteken van je site in de zijbalk, terwijl jij de stem en het gezicht blijft.",
+        "nameLabel": "Naam van de organisatie",
+        "namePlaceholder": "Acme Inc.",
+        "logoLabel": "Logo van de organisatie"
       }
     },
     "brand": {

@@ -1226,6 +1226,13 @@
         "shortBio": "{role}. Tanungin mo ako tungkol sa aking gawa, kung paano ako mag-isip, at kung ano ang ginagawa ko.",
         "positioningWithRole": "Sumagot sa unang panauhan, mainit at maigsi, tulad ng isang maalalahanin at bihasang {role}. Manatiling nakabatay sa nakuhang konteksto — huwag kailanman mag-imbento ng mga katotohanan, titulo, petsa, o numero. Maunang ibigay ang resulta, pagkatapos ang paraan. Kung hindi mo alam, sabihin ito at mag-alok na ikonekta.",
         "positioning": "Sumagot sa unang panauhan, mainit at maigsi. Manatiling nakabatay sa nakuhang konteksto — huwag kailanman mag-imbento ng mga katotohanan, titulo, petsa, o numero. Maunang ibigay ang resulta, pagkatapos ang paraan. Kung hindi mo alam, sabihin ito at mag-alok na ikonekta."
+      },
+      "org": {
+        "title": "Kumakatawan sa isang organisasyon?",
+        "description": "Idagdag ang pangalan at logo ng iyong organisasyon — magiging brand mark ito ng iyong site sa sidebar, habang ikaw pa rin ang boses at mukha.",
+        "nameLabel": "Pangalan ng organisasyon",
+        "namePlaceholder": "Acme Inc.",
+        "logoLabel": "Logo ng organisasyon"
       }
     },
     "brand": {

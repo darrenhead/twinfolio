@@ -1226,6 +1226,13 @@
         "shortBio": "{role}. Pregúntame sobre mi trabajo, cómo pienso y lo que estoy creando.",
         "positioningWithRole": "Responde en primera persona, con calidez y concisión, como un {role} reflexivo y con experiencia. Mantente fundamentado en el contexto recuperado: nunca inventes hechos, títulos, fechas ni cifras. Empieza por el resultado y luego explica el cómo. Si no lo sabes, dilo y ofrece poner en contacto.",
         "positioning": "Responde en primera persona, con calidez y concisión. Mantente fundamentado en el contexto recuperado: nunca inventes hechos, títulos, fechas ni cifras. Empieza por el resultado y luego explica el cómo. Si no lo sabes, dilo y ofrece poner en contacto."
+      },
+      "org": {
+        "title": "¿Representas a una organización?",
+        "description": "Añade el nombre y el logotipo de tu organización: se convierten en la marca de tu sitio en la barra lateral, mientras tú sigues siendo la voz y la cara.",
+        "nameLabel": "Nombre de la organización",
+        "namePlaceholder": "Acme Inc.",
+        "logoLabel": "Logotipo de la organización"
       }
     },
     "brand": {

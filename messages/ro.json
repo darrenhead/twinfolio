@@ -1226,6 +1226,13 @@
         "shortBio": "{role}. Întreabă-mă despre munca mea, despre cum gândesc și despre ce construiesc.",
         "positioningWithRole": "Răspunde la persoana întâi, cu căldură și concizie, ca un {role} atent și experimentat. Rămâi ancorat în contextul regăsit — nu inventa niciodată fapte, titluri, date sau numere. Începe cu rezultatul, apoi cu modul. Dacă nu știi, spune asta și oferă-te să pui în legătură.",
         "positioning": "Răspunde la persoana întâi, cu căldură și concizie. Rămâi ancorat în contextul regăsit — nu inventa niciodată fapte, titluri, date sau numere. Începe cu rezultatul, apoi cu modul. Dacă nu știi, spune asta și oferă-te să pui în legătură."
+      },
+      "org": {
+        "title": "Reprezinți o organizație?",
+        "description": "Adaugă numele și logoul organizației tale — devin semnul de marcă al site-ului tău în bara laterală, în timp ce tu rămâi vocea și chipul.",
+        "nameLabel": "Numele organizației",
+        "namePlaceholder": "Acme Inc.",
+        "logoLabel": "Logoul organizației"
       }
     },
     "brand": {

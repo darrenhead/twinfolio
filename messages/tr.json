@@ -1226,6 +1226,13 @@
         "shortBio": "{role}. Bana işim, nasıl düşündüğüm ve neler inşa ettiğim hakkında sorabilirsin.",
         "positioningWithRole": "Birinci tekil şahısla, sıcak ve özlü, düşünceli ve deneyimli bir {role} gibi yanıt ver. Getirilen bağlama bağlı kal — asla gerçek, unvan, tarih ya da sayı uydurma. Önce sonuçla, sonra nasıl yapıldığıyla başla. Bilmiyorsan, öyle söyle ve bağlantı kurmayı teklif et.",
         "positioning": "Birinci tekil şahısla, sıcak ve özlü yanıt ver. Getirilen bağlama bağlı kal — asla gerçek, unvan, tarih ya da sayı uydurma. Önce sonuçla, sonra nasıl yapıldığıyla başla. Bilmiyorsan, öyle söyle ve bağlantı kurmayı teklif et."
+      },
+      "org": {
+        "title": "Bir kuruluşu mu temsil ediyorsunuz?",
+        "description": "Kuruluşunuzun adını ve logosunu ekleyin — bunlar kenar çubuğunda sitenizin marka işareti olur, siz ise sesi ve yüzü olmaya devam edersiniz.",
+        "nameLabel": "Kuruluş adı",
+        "namePlaceholder": "Acme Inc.",
+        "logoLabel": "Kuruluş logosu"
       }
     },
     "brand": {

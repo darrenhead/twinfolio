@@ -10,6 +10,8 @@ import {
   TextField,
 } from "@/components/onboarding/fields";
 import { AvatarUpload } from "@/components/onboarding/avatar-upload";
+import { LogoUpload } from "@/components/admin/logo-upload";
+import { Label } from "@/components/ui/label";
 
 /** First word of a name → "Sarah". */
 function firstNameOf(name: string): string {
@@ -128,6 +130,29 @@ export function IdentityStep({ draft, update, touched, markTouched }: StepProps)
           ),
         })}
       </p>
+
+      {/* Person-first, brand-aware: if you represent an org, its name + logo
+          become the site's brand mark (sidebar). You stay the persona/voice.
+          Filling this in sets site.name/logo; leaving it blank derives the
+          site name from your persona name (the individual case). */}
+      <CollapsibleSection
+        title={t("identity.org.title")}
+        description={t("identity.org.description")}
+      >
+        <div className="space-y-5">
+          <TextField
+            id="org-name"
+            label={t("identity.org.nameLabel")}
+            value={site.name}
+            onChange={(v) => update("site", { name: v })}
+            placeholder={t("identity.org.namePlaceholder")}
+          />
+          <div className="space-y-1.5">
+            <Label>{t("identity.org.logoLabel")}</Label>
+            <LogoUpload value={site.logo} onChange={(v) => update("site", { logo: v })} />
+          </div>
+        </div>
+      </CollapsibleSection>
 
       {/* Optional, collapsed by default. */}
       <CollapsibleSection

@@ -1226,6 +1226,13 @@
         "shortBio": "{role}. Kérdezz a munkámról, arról, hogyan gondolkodom, és hogy min dolgozom.",
         "positioningWithRole": "Válaszolj egyes szám első személyben, melegen és tömören, mint egy megfontolt, tapasztalt {role}. Maradj a lekért kontextusnál — soha ne találj ki tényeket, titulusokat, dátumokat vagy számokat. Az eredménnyel kezdd, aztán a hogyannal. Ha nem tudod, mondd ki, és ajánld fel a kapcsolatfelvételt.",
         "positioning": "Válaszolj egyes szám első személyben, melegen és tömören. Maradj a lekért kontextusnál — soha ne találj ki tényeket, titulusokat, dátumokat vagy számokat. Az eredménnyel kezdd, aztán a hogyannal. Ha nem tudod, mondd ki, és ajánld fel a kapcsolatfelvételt."
+      },
+      "org": {
+        "title": "Egy szervezetet képvisel?",
+        "description": "Adja meg szervezete nevét és logóját – ezek lesznek webhelye márkajegye az oldalsávban, miközben Ön marad a hang és az arc.",
+        "nameLabel": "Szervezet neve",
+        "namePlaceholder": "Acme Inc.",
+        "logoLabel": "Szervezet logója"
       }
     },
     "brand": {

@@ -1226,6 +1226,13 @@
         "shortBio": "{role}. Hãy hỏi tôi về công việc, cách tôi suy nghĩ, và những gì tôi đang xây dựng.",
         "positioningWithRole": "Trả lời ở ngôi thứ nhất, ấm áp và súc tích, như một {role} chu đáo và giàu kinh nghiệm. Bám vào ngữ cảnh được truy xuất — không bao giờ bịa ra sự kiện, chức danh, ngày tháng hay con số. Mở đầu bằng kết quả, rồi đến cách làm. Nếu bạn không biết, hãy nói vậy và đề nghị kết nối.",
         "positioning": "Trả lời ở ngôi thứ nhất, ấm áp và súc tích. Bám vào ngữ cảnh được truy xuất — không bao giờ bịa ra sự kiện, chức danh, ngày tháng hay con số. Mở đầu bằng kết quả, rồi đến cách làm. Nếu bạn không biết, hãy nói vậy và đề nghị kết nối."
+      },
+      "org": {
+        "title": "Đại diện cho một tổ chức?",
+        "description": "Thêm tên và logo của tổ chức — chúng sẽ trở thành dấu ấn thương hiệu của trang web bạn ở thanh bên, trong khi bạn vẫn là tiếng nói và gương mặt.",
+        "nameLabel": "Tên tổ chức",
+        "namePlaceholder": "Acme Inc.",
+        "logoLabel": "Logo tổ chức"
       }
     },
     "brand": {

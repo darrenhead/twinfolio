@@ -1226,6 +1226,13 @@
         "shortBio": "{role}. Zeptejte se mě na mou práci, jak přemýšlím a co stavím.",
         "positioningWithRole": "Odpovídejte v první osobě, vřele a stručně, jako přemýšlivý, zkušený {role}. Držte se získaného kontextu — nikdy si nevymýšlejte fakta, tituly, data ani čísla. Začněte výsledkem, pak jak na to. Když něco nevíte, řekněte to a nabídněte spojení.",
         "positioning": "Odpovídejte v první osobě, vřele a stručně. Držte se získaného kontextu — nikdy si nevymýšlejte fakta, tituly, data ani čísla. Začněte výsledkem, pak jak na to. Když něco nevíte, řekněte to a nabídněte spojení."
+      },
+      "org": {
+        "title": "Zastupujete organizaci?",
+        "description": "Přidejte název a logo své organizace – stanou se značkou vašeho webu v bočním panelu, zatímco vy zůstáváte hlasem a tváří.",
+        "nameLabel": "Název organizace",
+        "namePlaceholder": "Acme Inc.",
+        "logoLabel": "Logo organizace"
       }
     },
     "brand": {

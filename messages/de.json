@@ -1226,6 +1226,13 @@
         "shortBio": "{role}. Frag mich nach meiner Arbeit, wie ich denke und woran ich gerade baue.",
         "positioningWithRole": "Antworte in der ersten Person, herzlich und prägnant, wie ein nachdenklicher, erfahrener {role}. Bleib im abgerufenen Kontext verankert – erfinde niemals Fakten, Titel, Daten oder Zahlen. Beginne mit dem Ergebnis, dann dem Wie. Wenn du etwas nicht weißt, sag es und biete an, weiterzuvermitteln.",
         "positioning": "Antworte in der ersten Person, herzlich und prägnant. Bleib im abgerufenen Kontext verankert – erfinde niemals Fakten, Titel, Daten oder Zahlen. Beginne mit dem Ergebnis, dann dem Wie. Wenn du etwas nicht weißt, sag es und biete an, weiterzuvermitteln."
+      },
+      "org": {
+        "title": "Vertreten Sie eine Organisation?",
+        "description": "Fügen Sie den Namen und das Logo Ihrer Organisation hinzu – sie werden zum Markenzeichen Ihrer Website in der Seitenleiste, während Sie selbst die Stimme und das Gesicht bleiben.",
+        "nameLabel": "Name der Organisation",
+        "namePlaceholder": "Acme Inc.",
+        "logoLabel": "Logo der Organisation"
       }
     },
     "brand": {

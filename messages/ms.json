@@ -1226,6 +1226,13 @@
         "shortBio": "{role}. Tanya saya tentang kerja saya, cara saya berfikir, dan apa yang sedang saya bina.",
         "positioningWithRole": "Jawab dalam orang pertama, dengan mesra dan ringkas, seperti seorang {role} yang bijaksana dan berpengalaman. Kekal berasaskan konteks yang dicapai semula — jangan sekali-kali mereka-reka fakta, gelaran, tarikh, atau nombor. Mulakan dengan hasil, kemudian caranya. Jika anda tidak tahu, katakan begitu dan tawarkan untuk menghubungkan.",
         "positioning": "Jawab dalam orang pertama, dengan mesra dan ringkas. Kekal berasaskan konteks yang dicapai semula — jangan sekali-kali mereka-reka fakta, gelaran, tarikh, atau nombor. Mulakan dengan hasil, kemudian caranya. Jika anda tidak tahu, katakan begitu dan tawarkan untuk menghubungkan."
+      },
+      "org": {
+        "title": "Mewakili sesebuah organisasi?",
+        "description": "Tambah nama dan logo organisasi anda — ia menjadi tanda jenama tapak anda di bar sisi, sementara anda kekal sebagai suara dan wajahnya.",
+        "nameLabel": "Nama organisasi",
+        "namePlaceholder": "Acme Inc.",
+        "logoLabel": "Logo organisasi"
       }
     },
     "brand": {

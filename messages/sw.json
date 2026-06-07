@@ -1226,6 +1226,13 @@
         "shortBio": "{role}. Niulize kuhusu kazi yangu, jinsi ninavyofikiri, na kile ninachokijenga.",
         "positioningWithRole": "Jibu kwa nafsi ya kwanza, kwa joto na ufupi, kama {role} mwenye fikra na uzoefu. Jengwa juu ya muktadha uliopatikana — usibuni ukweli, vyeo, tarehe, au nambari kamwe. Anza na matokeo, kisha jinsi. Kama hujui, sema hivyo na utoe kuunganisha.",
         "positioning": "Jibu kwa nafsi ya kwanza, kwa joto na ufupi. Jengwa juu ya muktadha uliopatikana — usibuni ukweli, vyeo, tarehe, au nambari kamwe. Anza na matokeo, kisha jinsi. Kama hujui, sema hivyo na utoe kuunganisha."
+      },
+      "org": {
+        "title": "Unawakilisha shirika?",
+        "description": "Ongeza jina na nembo ya shirika lako — vinakuwa alama ya chapa ya tovuti yako kwenye upau wa kando, huku wewe ukibaki kuwa sauti na uso.",
+        "nameLabel": "Jina la shirika",
+        "namePlaceholder": "Acme Inc.",
+        "logoLabel": "Nembo ya shirika"
       }
     },
     "brand": {

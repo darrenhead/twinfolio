@@ -1180,6 +1180,13 @@
         "placeholder": "Applied AI, UX Lead"
       },
       "derivedHint": "That's all we need — your twin's greeting, headline, and hero copy are filled in from this. Tweak anything below now, or refine it later in the admin, the Theme Studio, or by letting your twin <interview>interview you</interview>.",
+      "org": {
+        "title": "Representing an organization?",
+        "description": "Add your organization's name and logo — they become your site's brand mark in the sidebar, while you stay the voice and face.",
+        "nameLabel": "Organization name",
+        "namePlaceholder": "Acme Inc.",
+        "logoLabel": "Organization logo"
+      },
       "voiceSection": {
         "title": "Fine-tune voice & details",
         "description": "Greeting, headline, bio, and guardrails — all optional."

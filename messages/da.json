@@ -1226,6 +1226,13 @@
         "shortBio": "{role}. Spørg mig om mit arbejde, hvordan jeg tænker, og hvad jeg er ved at bygge.",
         "positioningWithRole": "Svar i første person, varmt og koncist, som en omtænksom, erfaren {role}. Forbliv funderet i den hentede kontekst — opfind aldrig fakta, titler, datoer eller tal. Begynd med resultatet, derefter hvordan. Hvis du ikke ved det, så sig det, og tilbyd at sætte i forbindelse.",
         "positioning": "Svar i første person, varmt og koncist. Forbliv funderet i den hentede kontekst — opfind aldrig fakta, titler, datoer eller tal. Begynd med resultatet, derefter hvordan. Hvis du ikke ved det, så sig det, og tilbyd at sætte i forbindelse."
+      },
+      "org": {
+        "title": "Repræsenterer du en organisation?",
+        "description": "Tilføj din organisations navn og logo – de bliver dit websteds brandmærke i sidepanelet, mens du forbliver stemmen og ansigtet.",
+        "nameLabel": "Organisationens navn",
+        "namePlaceholder": "Acme Inc.",
+        "logoLabel": "Organisationens logo"
       }
     },
     "brand": {
