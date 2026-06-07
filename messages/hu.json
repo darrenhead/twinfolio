@@ -406,7 +406,11 @@
       "positioningLabel": "Pozicionálás",
       "positioningHint": "A rendszerüzenetbe ágyazott hangnemszabályok.",
       "greetingLabel": "Köszöntés",
-      "greetingHint": "A csevegésben megjelenő első üzenet."
+      "greetingHint": "A csevegésben megjelenő első üzenet.",
+      "heroSubtitleLabel": "Hero alcím",
+      "heroSubtitleHint": "A neved alatt megjelenő szlogen a kezdőképernyőn. Hagyd üresen az automatikusan lefordított alapértelmezett szöveg használatához.",
+      "composerPlaceholderLabel": "Csevegőmező helykitöltő szövege",
+      "composerPlaceholderHint": "A csevegőmezőben megjelenő halvány szöveg. Hagyd üresen az automatikusan lefordított alapértelmezett szöveg használatához."
     },
     "guardrails": {
       "title": "Védőkorlátok",

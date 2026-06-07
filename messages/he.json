@@ -406,7 +406,11 @@
       "positioningLabel": "מיצוב",
       "positioningHint": "כללי קול המוזרקים אל הנחיית המערכת.",
       "greetingLabel": "ברכה",
-      "greetingHint": "ההודעה הראשונה המוצגת בצ׳אט."
+      "greetingHint": "ההודעה הראשונה המוצגת בצ׳אט.",
+      "heroSubtitleLabel": "כותרת משנה ראשית",
+      "heroSubtitleHint": "הסלוגן שמתחת לשמך במסך הבית. השאירו ריק כדי להשתמש בברירת המחדל המתורגמת אוטומטית.",
+      "composerPlaceholderLabel": "טקסט מציין מקום בשדה הצ'אט",
+      "composerPlaceholderHint": "טקסט מעומעם המוצג בתיבת הצ'אט. השאירו ריק כדי להשתמש בברירת המחדל המתורגמת אוטומטית."
     },
     "guardrails": {
       "title": "מגבלות",

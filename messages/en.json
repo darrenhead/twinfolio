@@ -406,7 +406,11 @@
       "positioningLabel": "Positioning",
       "positioningHint": "Voice rules injected into the system prompt.",
       "greetingLabel": "Greeting",
-      "greetingHint": "First message shown in the chat."
+      "greetingHint": "First message shown in the chat.",
+      "heroSubtitleLabel": "Hero subtitle",
+      "heroSubtitleHint": "The tagline under your name on the home screen. Leave blank to use the auto-translated default.",
+      "composerPlaceholderLabel": "Chat input placeholder",
+      "composerPlaceholderHint": "Ghost text shown in the chat box. Leave blank to use the auto-translated default."
     },
     "guardrails": {
       "title": "Guardrails",

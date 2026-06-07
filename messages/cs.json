@@ -406,7 +406,11 @@
       "positioningLabel": "Pozicování",
       "positioningHint": "Pravidla hlasu vložená do systémového promptu.",
       "greetingLabel": "Pozdrav",
-      "greetingHint": "První zpráva zobrazená v chatu."
+      "greetingHint": "První zpráva zobrazená v chatu.",
+      "heroSubtitleLabel": "Podtitulek hero",
+      "heroSubtitleHint": "Slogan zobrazený pod vaším jménem na domovské obrazovce. Ponechte prázdné pro použití automaticky přeložené výchozí hodnoty.",
+      "composerPlaceholderLabel": "Zástupný text pole chatu",
+      "composerPlaceholderHint": "Našedlý text zobrazený v poli chatu. Ponechte prázdné pro použití automaticky přeložené výchozí hodnoty."
     },
     "guardrails": {
       "title": "Mantinely",

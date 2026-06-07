@@ -406,7 +406,11 @@
       "positioningLabel": "포지셔닝",
       "positioningHint": "시스템 프롬프트에 주입되는 목소리 규칙.",
       "greetingLabel": "인사말",
-      "greetingHint": "채팅에 표시되는 첫 메시지."
+      "greetingHint": "채팅에 표시되는 첫 메시지.",
+      "heroSubtitleLabel": "히어로 부제목",
+      "heroSubtitleHint": "홈 화면에서 이름 아래에 표시되는 문구입니다. 자동 번역된 기본값을 사용하려면 비워 두세요.",
+      "composerPlaceholderLabel": "채팅 입력란 안내 문구",
+      "composerPlaceholderHint": "채팅 상자에 표시되는 안내 문구입니다. 자동 번역된 기본값을 사용하려면 비워 두세요."
     },
     "guardrails": {
       "title": "가드레일",

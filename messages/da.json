@@ -406,7 +406,11 @@
       "positioningLabel": "Positionering",
       "positioningHint": "Stemmeregler, der indsættes i systemprompten.",
       "greetingLabel": "Hilsen",
-      "greetingHint": "Første besked vist i chatten."
+      "greetingHint": "Første besked vist i chatten.",
+      "heroSubtitleLabel": "Hero-undertitel",
+      "heroSubtitleHint": "Sloganet under dit navn på startskærmen. Lad feltet stå tomt for at bruge den automatisk oversatte standard.",
+      "composerPlaceholderLabel": "Pladsholder til chatfelt",
+      "composerPlaceholderHint": "Svag eksempeltekst i chatfeltet. Lad feltet stå tomt for at bruge den automatisk oversatte standard."
     },
     "guardrails": {
       "title": "Regler",

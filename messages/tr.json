@@ -406,7 +406,11 @@
       "positioningLabel": "Konumlandırma",
       "positioningHint": "Sistem istemine eklenen ses kuralları.",
       "greetingLabel": "Karşılama",
-      "greetingHint": "Sohbette gösterilen ilk mesaj."
+      "greetingHint": "Sohbette gösterilen ilk mesaj.",
+      "heroSubtitleLabel": "Hero alt başlığı",
+      "heroSubtitleHint": "Ana ekranda adınızın altında görünen slogan. Otomatik çevrilen varsayılanı kullanmak için boş bırakın.",
+      "composerPlaceholderLabel": "Sohbet girişi yer tutucusu",
+      "composerPlaceholderHint": "Sohbet kutusunda görünen soluk metin. Otomatik çevrilen varsayılanı kullanmak için boş bırakın."
     },
     "guardrails": {
       "title": "Koruma kuralları",

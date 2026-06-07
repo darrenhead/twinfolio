@@ -406,7 +406,11 @@
       "positioningLabel": "ポジショニング",
       "positioningHint": "システムプロンプトに注入される声のルール。",
       "greetingLabel": "あいさつ",
-      "greetingHint": "チャットに最初に表示されるメッセージ。"
+      "greetingHint": "チャットに最初に表示されるメッセージ。",
+      "heroSubtitleLabel": "ヒーローのサブタイトル",
+      "heroSubtitleHint": "ホーム画面で名前の下に表示されるキャッチコピー。空欄にすると自動翻訳されたデフォルトが使われます。",
+      "composerPlaceholderLabel": "チャット入力欄のプレースホルダー",
+      "composerPlaceholderHint": "チャットボックスに表示されるサンプル文。空欄にすると自動翻訳されたデフォルトが使われます。"
     },
     "guardrails": {
       "title": "ガードレール",

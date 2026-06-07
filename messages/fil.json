@@ -406,7 +406,11 @@
       "positioningLabel": "Positioning",
       "positioningHint": "Mga tuntunin ng boses na inilalagay sa system prompt.",
       "greetingLabel": "Pagbati",
-      "greetingHint": "Unang mensaheng ipinapakita sa chat."
+      "greetingHint": "Unang mensaheng ipinapakita sa chat.",
+      "heroSubtitleLabel": "Subtitle ng hero",
+      "heroSubtitleHint": "Ang tagline sa ilalim ng iyong pangalan sa home screen. Iwanang blangko para gamitin ang awtomatikong isinaling default.",
+      "composerPlaceholderLabel": "Placeholder ng input ng chat",
+      "composerPlaceholderHint": "Malabong tekstong lumalabas sa chat box. Iwanang blangko para gamitin ang awtomatikong isinaling default."
     },
     "guardrails": {
       "title": "Mga Guardrail",

@@ -406,7 +406,11 @@
       "positioningLabel": "การวางตำแหน่ง",
       "positioningHint": "กฎเกี่ยวกับน้ำเสียงที่ใส่เข้าไปใน system prompt",
       "greetingLabel": "คำทักทาย",
-      "greetingHint": "ข้อความแรกที่แสดงในแชท"
+      "greetingHint": "ข้อความแรกที่แสดงในแชท",
+      "heroSubtitleLabel": "คำโปรยหลัก",
+      "heroSubtitleHint": "สโลแกนที่แสดงใต้ชื่อของคุณบนหน้าจอหลัก เว้นว่างไว้เพื่อใช้ค่าเริ่มต้นที่แปลโดยอัตโนมัติ",
+      "composerPlaceholderLabel": "ข้อความตัวอย่างในช่องแชท",
+      "composerPlaceholderHint": "ข้อความจางที่แสดงในกล่องแชท เว้นว่างไว้เพื่อใช้ค่าเริ่มต้นที่แปลโดยอัตโนมัติ"
     },
     "guardrails": {
       "title": "กฎควบคุม",

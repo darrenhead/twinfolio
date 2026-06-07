@@ -13,6 +13,10 @@ import { Button } from "@/components/ui/button";
 
 export default function IdentityPage() {
   const t = useTranslations("adminIdentity");
+  // Used as ghost previews of the auto-translated defaults for the hero
+  // subtitle + composer placeholder (shown when the owner leaves them blank).
+  const tChat = useTranslations("chat");
+  const tHome = useTranslations("home");
   const { config, setConfig, state, error, save } = useConfigEditor();
 
   if (!config) {
@@ -83,6 +87,24 @@ export default function IdentityPage() {
                 value={config.persona.greeting}
                 onChange={(e) => patchPersona({ greeting: e.target.value })}
                 rows={2}
+              />
+            </Field>
+            <Field label={t("persona.heroSubtitleLabel")} hint={t("persona.heroSubtitleHint")}>
+              <Textarea
+                value={config.persona.heroSubtitle}
+                onChange={(e) => patchPersona({ heroSubtitle: e.target.value })}
+                placeholder={tHome("defaultHeroSubtitle")}
+                rows={2}
+              />
+            </Field>
+            <Field
+              label={t("persona.composerPlaceholderLabel")}
+              hint={t("persona.composerPlaceholderHint")}
+            >
+              <Input
+                value={config.persona.composerPlaceholder}
+                onChange={(e) => patchPersona({ composerPlaceholder: e.target.value })}
+                placeholder={tChat("composer.placeholder")}
               />
             </Field>
           </div>

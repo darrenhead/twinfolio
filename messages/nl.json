@@ -406,7 +406,11 @@
       "positioningLabel": "Positionering",
       "positioningHint": "Stemregels die in de systeemprompt worden geïnjecteerd.",
       "greetingLabel": "Begroeting",
-      "greetingHint": "Eerste bericht dat in de chat wordt getoond."
+      "greetingHint": "Eerste bericht dat in de chat wordt getoond.",
+      "heroSubtitleLabel": "Hero-ondertitel",
+      "heroSubtitleHint": "De slogan onder je naam op het startscherm. Laat leeg om de automatisch vertaalde standaardtekst te gebruiken.",
+      "composerPlaceholderLabel": "Tijdelijke tekst chatveld",
+      "composerPlaceholderHint": "Grijze voorbeeldtekst in het chatvak. Laat leeg om de automatisch vertaalde standaardtekst te gebruiken."
     },
     "guardrails": {
       "title": "Richtlijnen",

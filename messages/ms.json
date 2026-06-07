@@ -406,7 +406,11 @@
       "positioningLabel": "Kedudukan",
       "positioningHint": "Peraturan suara yang disuntik ke dalam gesaan sistem.",
       "greetingLabel": "Sapaan",
-      "greetingHint": "Mesej pertama yang dipaparkan dalam sembang."
+      "greetingHint": "Mesej pertama yang dipaparkan dalam sembang.",
+      "heroSubtitleLabel": "Subtajuk hero",
+      "heroSubtitleHint": "Slogan di bawah nama anda pada skrin utama. Biarkan kosong untuk menggunakan lalai yang diterjemah secara automatik.",
+      "composerPlaceholderLabel": "Teks pemegang tempat ruang sembang",
+      "composerPlaceholderHint": "Teks kabur yang dipaparkan dalam kotak sembang. Biarkan kosong untuk menggunakan lalai yang diterjemah secara automatik."
     },
     "guardrails": {
       "title": "Pagar pelindung",

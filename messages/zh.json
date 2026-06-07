@@ -406,7 +406,11 @@
       "positioningLabel": "定位",
       "positioningHint": "注入系统提示词的口吻规则。",
       "greetingLabel": "问候语",
-      "greetingHint": "聊天中显示的第一条消息。"
+      "greetingHint": "聊天中显示的第一条消息。",
+      "heroSubtitleLabel": "主页副标题",
+      "heroSubtitleHint": "主屏幕上显示在你名字下方的标语。留空则使用自动翻译的默认内容。",
+      "composerPlaceholderLabel": "聊天输入框占位文本",
+      "composerPlaceholderHint": "聊天框中显示的提示文字。留空则使用自动翻译的默认内容。"
     },
     "guardrails": {
       "title": "防护规则",

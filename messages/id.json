@@ -406,7 +406,11 @@
       "positioningLabel": "Positioning",
       "positioningHint": "Aturan suara yang disuntikkan ke dalam system prompt.",
       "greetingLabel": "Sapaan",
-      "greetingHint": "Pesan pertama yang ditampilkan di obrolan."
+      "greetingHint": "Pesan pertama yang ditampilkan di obrolan.",
+      "heroSubtitleLabel": "Subjudul hero",
+      "heroSubtitleHint": "Tagline di bawah nama Anda pada layar beranda. Biarkan kosong untuk memakai default yang diterjemahkan otomatis.",
+      "composerPlaceholderLabel": "Teks placeholder kolom chat",
+      "composerPlaceholderHint": "Teks samar yang muncul di kotak chat. Biarkan kosong untuk memakai default yang diterjemahkan otomatis."
     },
     "guardrails": {
       "title": "Guardrail",

@@ -406,7 +406,11 @@
       "positioningLabel": "Định vị",
       "positioningHint": "Các quy tắc về giọng văn được đưa vào system prompt.",
       "greetingLabel": "Lời chào",
-      "greetingHint": "Tin nhắn đầu tiên hiển thị trong phần trò chuyện."
+      "greetingHint": "Tin nhắn đầu tiên hiển thị trong phần trò chuyện.",
+      "heroSubtitleLabel": "Phụ đề chính",
+      "heroSubtitleHint": "Khẩu hiệu hiển thị dưới tên bạn trên màn hình chính. Để trống để dùng giá trị mặc định được dịch tự động.",
+      "composerPlaceholderLabel": "Văn bản gợi ý ô nhập chat",
+      "composerPlaceholderHint": "Văn bản mờ hiển thị trong ô chat. Để trống để dùng giá trị mặc định được dịch tự động."
     },
     "guardrails": {
       "title": "Nguyên tắc bảo vệ",

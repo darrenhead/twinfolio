@@ -406,7 +406,11 @@
       "positioningLabel": "Positionierung",
       "positioningHint": "Stimmregeln, die in den System-Prompt eingefügt werden.",
       "greetingLabel": "Begrüßung",
-      "greetingHint": "Erste Nachricht, die im Chat angezeigt wird."
+      "greetingHint": "Erste Nachricht, die im Chat angezeigt wird.",
+      "heroSubtitleLabel": "Hero-Untertitel",
+      "heroSubtitleHint": "Der Slogan unter Ihrem Namen auf dem Startbildschirm. Leer lassen, um den automatisch übersetzten Standard zu verwenden.",
+      "composerPlaceholderLabel": "Platzhalter für Chat-Eingabe",
+      "composerPlaceholderHint": "Hinweistext im Chat-Feld. Leer lassen, um den automatisch übersetzten Standard zu verwenden."
     },
     "guardrails": {
       "title": "Leitplanken",

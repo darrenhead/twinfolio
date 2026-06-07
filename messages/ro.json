@@ -406,7 +406,11 @@
       "positioningLabel": "Poziționare",
       "positioningHint": "Reguli de ton injectate în promptul de sistem.",
       "greetingLabel": "Salut",
-      "greetingHint": "Primul mesaj afișat în conversație."
+      "greetingHint": "Primul mesaj afișat în conversație.",
+      "heroSubtitleLabel": "Subtitlu principal",
+      "heroSubtitleHint": "Sloganul afișat sub numele tău pe ecranul principal. Lasă necompletat pentru a folosi valoarea implicită tradusă automat.",
+      "composerPlaceholderLabel": "Text orientativ pentru câmpul de chat",
+      "composerPlaceholderHint": "Textul estompat afișat în caseta de chat. Lasă necompletat pentru a folosi valoarea implicită tradusă automat."
     },
     "guardrails": {
       "title": "Reguli de protecție",

@@ -406,7 +406,11 @@
       "positioningLabel": "Positionnement",
       "positioningHint": "Règles de voix injectées dans l’invite système.",
       "greetingLabel": "Message d’accueil",
-      "greetingHint": "Premier message affiché dans la discussion."
+      "greetingHint": "Premier message affiché dans la discussion.",
+      "heroSubtitleLabel": "Sous-titre principal",
+      "heroSubtitleHint": "L'accroche affichée sous votre nom sur l'écran d'accueil. Laissez vide pour utiliser la valeur par défaut traduite automatiquement.",
+      "composerPlaceholderLabel": "Texte indicatif du champ de chat",
+      "composerPlaceholderHint": "Texte fantôme affiché dans la zone de chat. Laissez vide pour utiliser la valeur par défaut traduite automatiquement."
     },
     "guardrails": {
       "title": "Garde-fous",

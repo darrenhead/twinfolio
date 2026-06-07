@@ -406,7 +406,11 @@
       "positioningLabel": "Posicionamento",
       "positioningHint": "Regras de voz injetadas no prompt do sistema.",
       "greetingLabel": "Saudação",
-      "greetingHint": "Primeira mensagem exibida no chat."
+      "greetingHint": "Primeira mensagem exibida no chat.",
+      "heroSubtitleLabel": "Subtítulo de destaque",
+      "heroSubtitleHint": "O slogan abaixo do seu nome na tela inicial. Deixe em branco para usar o padrão traduzido automaticamente.",
+      "composerPlaceholderLabel": "Texto de exemplo do campo de chat",
+      "composerPlaceholderHint": "Texto fantasma exibido na caixa de chat. Deixe em branco para usar o padrão traduzido automaticamente."
     },
     "guardrails": {
       "title": "Diretrizes",

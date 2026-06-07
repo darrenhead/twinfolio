@@ -406,7 +406,11 @@
       "positioningLabel": "Pozycjonowanie",
       "positioningHint": "Zasady głosu wstrzykiwane do promptu systemowego.",
       "greetingLabel": "Powitanie",
-      "greetingHint": "Pierwsza wiadomość wyświetlana na czacie."
+      "greetingHint": "Pierwsza wiadomość wyświetlana na czacie.",
+      "heroSubtitleLabel": "Podtytuł sekcji hero",
+      "heroSubtitleHint": "Hasło wyświetlane pod Twoim imieniem na ekranie głównym. Pozostaw puste, aby użyć automatycznie przetłumaczonej wartości domyślnej.",
+      "composerPlaceholderLabel": "Tekst zastępczy pola czatu",
+      "composerPlaceholderHint": "Podpowiedź wyświetlana w polu czatu. Pozostaw puste, aby użyć automatycznie przetłumaczonej wartości domyślnej."
     },
     "guardrails": {
       "title": "Zasady bezpieczeństwa",

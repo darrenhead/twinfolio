@@ -406,7 +406,11 @@
       "positioningLabel": "ਪੋਜ਼ੀਸ਼ਨਿੰਗ",
       "positioningHint": "ਸਿਸਟਮ ਪ੍ਰੋਮਪਟ ਵਿੱਚ ਪਾਏ ਗਏ ਅਵਾਜ਼ ਨਿਯਮ।",
       "greetingLabel": "ਸਵਾਗਤ",
-      "greetingHint": "ਚੈਟ ਵਿੱਚ ਦਿਖਾਇਆ ਪਹਿਲਾ ਸੁਨੇਹਾ।"
+      "greetingHint": "ਚੈਟ ਵਿੱਚ ਦਿਖਾਇਆ ਪਹਿਲਾ ਸੁਨੇਹਾ।",
+      "heroSubtitleLabel": "ਹੀਰੋ ਉਪ-ਸਿਰਲੇਖ",
+      "heroSubtitleHint": "ਹੋਮ ਸਕਰੀਨ ਉੱਤੇ ਤੁਹਾਡੇ ਨਾਂ ਹੇਠ ਦਿਖਾਈ ਜਾਣ ਵਾਲੀ ਟੈਗਲਾਈਨ। ਆਪਣੇ-ਆਪ ਅਨੁਵਾਦ ਕੀਤੀ ਡਿਫਾਲਟ ਵਰਤਣ ਲਈ ਖਾਲੀ ਛੱਡੋ।",
+      "composerPlaceholderLabel": "ਚੈਟ ਇਨਪੁੱਟ ਪਲੇਸਹੋਲਡਰ",
+      "composerPlaceholderHint": "ਚੈਟ ਬਾਕਸ ਵਿੱਚ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਧੁੰਦਲਾ ਟੈਕਸਟ। ਆਪਣੇ-ਆਪ ਅਨੁਵਾਦ ਕੀਤੀ ਡਿਫਾਲਟ ਵਰਤਣ ਲਈ ਖਾਲੀ ਛੱਡੋ।"
     },
     "guardrails": {
       "title": "ਗਾਰਡਰੇਲ",

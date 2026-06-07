@@ -406,7 +406,11 @@
       "positioningLabel": "Uwekaji",
       "positioningHint": "Kanuni za sauti zinazoingizwa kwenye kidokezo cha mfumo.",
       "greetingLabel": "Salamu",
-      "greetingHint": "Ujumbe wa kwanza unaoonyeshwa kwenye gumzo."
+      "greetingHint": "Ujumbe wa kwanza unaoonyeshwa kwenye gumzo.",
+      "heroSubtitleLabel": "Manukuu makuu",
+      "heroSubtitleHint": "Kaulimbiu inayoonyeshwa chini ya jina lako kwenye skrini ya mwanzo. Acha wazi ili kutumia chaguomsingi lililotafsiriwa kiotomatiki.",
+      "composerPlaceholderLabel": "Maandishi ya mwongozo ya kisanduku cha gumzo",
+      "composerPlaceholderHint": "Maandishi hafifu yanayoonyeshwa kwenye kisanduku cha gumzo. Acha wazi ili kutumia chaguomsingi lililotafsiriwa kiotomatiki."
     },
     "guardrails": {
       "title": "Ulinzi",

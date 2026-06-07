@@ -406,7 +406,11 @@
       "positioningLabel": "አቀማመጥ",
       "positioningHint": "ወደ የሥርዓቱ ጥያቄ የሚገቡ የድምፅ ሕጎች።",
       "greetingLabel": "ሰላምታ",
-      "greetingHint": "በውይይቱ ውስጥ የሚታየው የመጀመሪያ መልዕክት።"
+      "greetingHint": "በውይይቱ ውስጥ የሚታየው የመጀመሪያ መልዕክት።",
+      "heroSubtitleLabel": "ዋና ንዑስ ርዕስ",
+      "heroSubtitleHint": "በመነሻ ማያ ገጹ ላይ ከስምዎ በታች የሚታየው መለያ ቃል። በራስ-ሰር የተተረጎመውን ነባሪ ለመጠቀም ባዶ ይተዉት።",
+      "composerPlaceholderLabel": "የውይይት ማስገቢያ ቦታ ያዢ ጽሑፍ",
+      "composerPlaceholderHint": "በውይይት ሳጥኑ ውስጥ የሚታየው ደብዛዛ ጽሑፍ። በራስ-ሰር የተተረጎመውን ነባሪ ለመጠቀም ባዶ ይተዉት።"
     },
     "guardrails": {
       "title": "መከላከያዎች",

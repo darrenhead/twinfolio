@@ -406,7 +406,11 @@
       "positioningLabel": "Posizionamento",
       "positioningHint": "Regole di voce iniettate nel prompt di sistema.",
       "greetingLabel": "Saluto",
-      "greetingHint": "Primo messaggio mostrato nella chat."
+      "greetingHint": "Primo messaggio mostrato nella chat.",
+      "heroSubtitleLabel": "Sottotitolo hero",
+      "heroSubtitleHint": "Lo slogan sotto il tuo nome nella schermata iniziale. Lascia vuoto per usare il valore predefinito tradotto automaticamente.",
+      "composerPlaceholderLabel": "Segnaposto del campo di chat",
+      "composerPlaceholderHint": "Testo fantasma mostrato nella casella di chat. Lascia vuoto per usare il valore predefinito tradotto automaticamente."
     },
     "guardrails": {
       "title": "Regole di salvaguardia",

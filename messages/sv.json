@@ -406,7 +406,11 @@
       "positioningLabel": "Positionering",
       "positioningHint": "Röstregler som injiceras i systemprompten.",
       "greetingLabel": "Hälsning",
-      "greetingHint": "Första meddelandet som visas i chatten."
+      "greetingHint": "Första meddelandet som visas i chatten.",
+      "heroSubtitleLabel": "Hero-underrubrik",
+      "heroSubtitleHint": "Slogan under ditt namn på startskärmen. Lämna tomt för att använda det automatiskt översatta standardvärdet.",
+      "composerPlaceholderLabel": "Platshållare för chattfält",
+      "composerPlaceholderHint": "Blek exempeltext som visas i chattrutan. Lämna tomt för att använda det automatiskt översatta standardvärdet."
     },
     "guardrails": {
       "title": "Skyddsräcken",
