@@ -36,8 +36,9 @@ export async function SiteHeader() {
   // English default ("Get in touch"). A customized label stays as written.
   const ctaLabel = cta.label === DEFAULT_CONFIG.cta.label ? t("getInTouch") : cta.label
   // Header identity strip = the PERSON (photo + name + title) — the brand/logo
-  // lives in the sidebar. Line 1 is the full name, line 2 the role/headline.
-  const title = persona.headline || persona.role
+  // lives in the sidebar. Line 1 is the full name, line 2 the role (editable
+  // in admin → Identity). persona.headline/subheadline aren't used here.
+  const title = persona.role
   const avatar = persona.avatar
 
   return (
