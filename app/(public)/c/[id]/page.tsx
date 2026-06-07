@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
 import { ChatSurface } from "@/components/chat/chat-surface";
 import { config } from "@/lib/config";
+import {
+  isDefaultComposerPlaceholder,
+  isDefaultHeroSubtitle,
+} from "@/lib/config/persona-copy";
 
 /**
  * `/c/[id]` — ChatGPT-style vanity URL for a specific conversation.
@@ -21,13 +26,25 @@ export default async function ConversationPage({
 }) {
   const { id } = await params;
   const { persona } = config;
+  const tHome = await getTranslations("home");
+  const tChat = await getTranslations("chat");
+
+  // Same default→localized swap as the home page, so a shared conversation URL
+  // shows the visitor's-language placeholder/subtitle (custom copy kept as-is).
+  const heroSubtitle = isDefaultHeroSubtitle(persona.heroSubtitle)
+    ? tHome("defaultHeroSubtitle")
+    : persona.heroSubtitle;
+  const composerPlaceholder = isDefaultComposerPlaceholder(persona.composerPlaceholder)
+    ? tChat("composer.placeholder")
+    : persona.composerPlaceholder;
+
   return (
     <ChatSurface
       conversationId={id}
       name={persona.name}
       avatar={persona.avatar}
-      heroSubtitle={persona.heroSubtitle}
-      composerPlaceholder={persona.composerPlaceholder}
+      heroSubtitle={heroSubtitle}
+      composerPlaceholder={composerPlaceholder}
       greeting={persona.greeting}
     />
   );

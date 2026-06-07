@@ -2,7 +2,10 @@ import { getTranslations } from "next-intl/server";
 
 import { ChatSurface } from "@/components/chat/chat-surface";
 import { config } from "@/lib/config";
-import { DEFAULT_CONFIG } from "@/lib/config/schema";
+import {
+  isDefaultComposerPlaceholder,
+  isDefaultHeroSubtitle,
+} from "@/lib/config/persona-copy";
 
 /**
  * `/` — chat surface entry point (ChatGPT/Claude-style new-chat home).
@@ -28,12 +31,14 @@ export default async function HomePage({
   const tChat = await getTranslations("chat");
 
   // Localize the hero subtitle + composer placeholder when the owner is still
-  // on the English defaults; a customized value (their own voice) is kept as-is.
-  const heroSubtitle =
-    persona.heroSubtitle === DEFAULT_CONFIG.persona.heroSubtitle
-      ? tHome("defaultHeroSubtitle")
-      : persona.heroSubtitle;
-  const composerPlaceholder = persona.composerPlaceholder || tChat("composer.placeholder");
+  // on a shipped default (or left it blank); a customized value (their own
+  // voice) is kept as-is so it never gets machine-swapped per locale.
+  const heroSubtitle = isDefaultHeroSubtitle(persona.heroSubtitle)
+    ? tHome("defaultHeroSubtitle")
+    : persona.heroSubtitle;
+  const composerPlaceholder = isDefaultComposerPlaceholder(persona.composerPlaceholder)
+    ? tChat("composer.placeholder")
+    : persona.composerPlaceholder;
 
   return (
     <ChatSurface
