@@ -21,13 +21,23 @@ const dmSansHeading = DM_Sans({ subsets: ["latin"], variable: "--font-heading", 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
+/** A valid metadataBase even when site.url is blank/invalid — first-run configs
+ *  and the zero-config degrade path must never crash the root layout. */
+function safeMetadataBase(url: string): URL {
+  try {
+    return new URL(url);
+  } catch {
+    return new URL("http://localhost:3000");
+  }
+}
+
 export const metadata: Metadata = {
   title: {
     default: `${config.persona.name} — ${config.persona.role}`,
     template: `%s · ${config.site.name}`,
   },
   description: config.site.description,
-  metadataBase: new URL(config.site.url),
+  metadataBase: safeMetadataBase(config.site.url),
   ...(brandIcon ? { icons: { icon: brandIcon, apple: brandIcon } } : {}),
 };
 
