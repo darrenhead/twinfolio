@@ -23,6 +23,9 @@ type BrandMarkProps = {
   /** Resolved brand mark (from the owner's logo style). Expanded mode renders
    *  this; omit/wordmark -> the glyph + name lockup. */
   brand?: BrandMarkResolved
+  /** Org/brand name shown beside an uploaded logo (the person-at-org case): when
+   *  set and the mark is an image, renders a logo + name lockup, not logo-only. */
+  brandLabel?: string
   className?: string
   /** Size of the avatar/monogram in px (expanded mode). */
   size?: number
@@ -86,7 +89,7 @@ function Glyph({
  * alone in collapsed-icon mode (where it hover-swaps to an "open sidebar" glyph
  * and acts as the expand toggle). Adapted from darrenhead's BrandMark.
  */
-export function BrandMark({ name, avatar, brand, className, size = 32 }: BrandMarkProps) {
+export function BrandMark({ name, avatar, brand, brandLabel, className, size = 32 }: BrandMarkProps) {
   const t = useTranslations("nav")
   const kind = brand?.kind ?? "wordmark"
   const { toggleSidebar, state, isMobile } = useSidebar()
@@ -142,8 +145,18 @@ export function BrandMark({ name, avatar, brand, className, size = 32 }: BrandMa
         // Logo/photo replaces the glyph + name wordmark. Plain <img>: the source
         // is an arbitrary-aspect (often transparent) data URL/path; next/image
         // needs fixed dimensions and chokes on data URLs without unoptimized.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={brand.src} alt={name} className="h-7 w-auto max-w-[170px] object-contain" />
+        brandLabel ? (
+          // Person-at-org: pair the org logo with its name so the rail reads as
+          // the brand (e.g. a compass + "Sigma Mentoring"), not a bare icon.
+          <span className="inline-flex min-w-0 items-center gap-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={brand.src} alt="" className="h-7 w-auto max-w-28 shrink-0 object-contain" />
+            <span className="text-foreground truncate text-sm font-semibold">{brandLabel}</span>
+          </span>
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={brand.src} alt={name} className="h-7 w-auto max-w-[170px] object-contain" />
+        )
       ) : kind === "monogram" ? (
         // Monogram mark: initials on the brand color (no name text).
         <Glyph name={name} size={size} />

@@ -25,6 +25,13 @@ export default async function PublicLayout({
 
   const { name, avatar } = config.persona
   const brand = resolveBrandMark(config.site, config.persona)
+  // Person-at-org: when the site/brand name differs from the person, label the
+  // sidebar logo with the org name (e.g. "Sigma Mentoring"). Solo sites (site
+  // name == persona name) pass nothing and render as before.
+  const brandLabel =
+    config.site.name && config.site.name !== config.persona.name
+      ? config.site.name
+      : undefined
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
@@ -35,6 +42,7 @@ export default async function PublicLayout({
         name={name}
         avatar={avatar}
         brand={brand}
+        brandLabel={brandLabel}
         poweredBy={config.site.poweredBy}
         hasProjects={config.projects.length > 0}
       />

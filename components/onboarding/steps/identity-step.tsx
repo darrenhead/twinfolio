@@ -149,7 +149,13 @@ export function IdentityStep({ draft, update, touched, markTouched }: StepProps)
           />
           <div className="space-y-1.5">
             <Label>{t("identity.org.logoLabel")}</Label>
-            <LogoUpload value={site.logo} onChange={(v) => update("site", { logo: v })} />
+            <LogoUpload
+              value={site.logo}
+              // Uploading an org logo also switches the brand to use it (else it
+              // sits in config unused and the rail keeps showing the persona);
+              // clearing it reverts to the name wordmark.
+              onChange={(v) => update("site", { logo: v, logoStyle: v ? "upload" : "wordmark" })}
+            />
           </div>
         </div>
       </CollapsibleSection>

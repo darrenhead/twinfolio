@@ -75,12 +75,16 @@ export function SiteSidebar({
   name,
   avatar,
   brand,
+  brandLabel,
   poweredBy = false,
   hasProjects = false,
 }: {
   name: string
   avatar?: string
   brand?: BrandMarkResolved
+  /** Org name paired with an uploaded logo when the brand differs from the
+   *  person (person-at-org); undefined for a solo site. */
+  brandLabel?: string
   /** Show the "Powered by Twinfolio" credit badge (config.site.poweredBy). */
   poweredBy?: boolean
   /** Whether the owner has any projects — hides the Projects nav item when none. */
@@ -99,7 +103,7 @@ export function SiteSidebar({
       <SidebarHeader className="pb-0">
         {/* EXPANDED: brand mark on the left, collapse toggle on the right. */}
         <div className="flex items-center justify-between gap-2 px-2 pt-1 group-data-[collapsible=icon]:hidden">
-          <BrandMark name={name} avatar={avatar} brand={brand} />
+          <BrandMark name={name} avatar={avatar} brand={brand} brandLabel={brandLabel} />
           <SidebarToggle
             showWhen="open"
             icon={LayoutAlignLeftIcon}
@@ -109,7 +113,7 @@ export function SiteSidebar({
 
         {/* COLLAPSED: brand mark only (acts as the expand toggle). */}
         <div className="hidden justify-center pt-1 group-data-[collapsible=icon]:flex">
-          <BrandMark name={name} avatar={avatar} brand={brand} />
+          <BrandMark name={name} avatar={avatar} brand={brand} brandLabel={brandLabel} />
         </div>
 
         {/* Sticky-top primary actions — pinned outside SidebarContent so they
