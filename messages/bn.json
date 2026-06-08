@@ -1447,6 +1447,26 @@
       "saveFailed": "সংরক্ষণ ব্যর্থ হয়েছে।",
       "removeFailed": "কী সরানো যায়নি।",
       "serverUnreachable": "সার্ভারে পৌঁছানো যায়নি। আবার চেষ্টা করুন।"
+    },
+    "skipToDemo": "এর পরিবর্তে ডেমো দেখুন",
+    "golive": {
+      "label": "লাইভ করুন",
+      "title": "প্রকাশ করুন ও লাইভ করুন",
+      "blurb": "আপনার টুইনকে GitHub-এ পাঠান, তারপর এখান থেকেই Vercel-এ ডিপ্লয় করুন।",
+      "connectIntro": "প্রথমে GitHub সংযুক্ত করুন যাতে আমরা আপনার রিপো তৈরি করতে পারি:",
+      "publishTitle": "GitHub-এ প্রকাশ করুন",
+      "publishDesc": "আপনার অ্যাকাউন্টে একটি নতুন প্রাইভেট রিপো তৈরি করুন এবং আপনার টুইন সেখানে পাঠান।",
+      "repoNameLabel": "রিপোজিটরির নাম",
+      "publishButton": "রিপো তৈরি করুন ও পাঠান",
+      "publishing": "প্রকাশ হচ্ছে…",
+      "published": "{repo}-এ পাঠানো হয়েছে",
+      "publishError": "প্রকাশ করা যায়নি ({error})। আবার চেষ্টা করুন।",
+      "localOnly": "আপনার লোকাল ডেভ সার্ভার থেকে চলে (npm run dev)।",
+      "needConnect": "প্রথমে উপরে GitHub সংযুক্ত করুন।",
+      "deployTitle": "Vercel-এ ডিপ্লয় করুন",
+      "deployDesc": "একটি লাইভ URL পেতে আপনার নতুন রিপো Vercel-এ ইম্পোর্ট করুন।",
+      "deployButton": "Vercel ইম্পোর্ট খুলুন",
+      "doneNote": "Vercel ডিপ্লয় করার পরে, যেকোনো সময় /admin ← Connect GitHub থেকে আপনার লাইভ সাইট সম্পাদনা করুন।"
     }
   },
   "interview": {

@@ -1447,6 +1447,26 @@
       "saveFailed": "Opslaan mislukt.",
       "removeFailed": "Kon de sleutel niet verwijderen.",
       "serverUnreachable": "Kon de server niet bereiken. Probeer het opnieuw."
+    },
+    "skipToDemo": "Verken in plaats daarvan de demo",
+    "golive": {
+      "label": "Live gaan",
+      "title": "Publiceren en live gaan",
+      "blurb": "Stuur je twin naar GitHub en deploy hem vervolgens naar Vercel, rechtstreeks vanaf hier.",
+      "connectIntro": "Verbind eerst GitHub zodat we je repository kunnen aanmaken:",
+      "publishTitle": "Publiceren naar GitHub",
+      "publishDesc": "Maak een nieuwe privé-repository in je account aan en stuur je twin ernaartoe.",
+      "repoNameLabel": "Repositorynaam",
+      "publishButton": "Repository aanmaken en versturen",
+      "publishing": "Bezig met publiceren…",
+      "published": "Verstuurd naar {repo}",
+      "publishError": "Publiceren mislukt ({error}). Probeer het opnieuw.",
+      "localOnly": "Werkt vanaf je lokale ontwikkelserver (npm run dev).",
+      "needConnect": "Verbind eerst GitHub hierboven.",
+      "deployTitle": "Deployen naar Vercel",
+      "deployDesc": "Importeer je nieuwe repository op Vercel om een live-URL te krijgen.",
+      "deployButton": "Vercel-import openen",
+      "doneNote": "Nadat Vercel heeft gedeployd, kun je je live-site op elk moment bewerken via /admin → GitHub verbinden."
     }
   },
   "interview": {

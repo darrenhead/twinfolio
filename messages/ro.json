@@ -1447,6 +1447,26 @@
       "saveFailed": "Salvarea a eșuat.",
       "removeFailed": "Nu s-a putut elimina cheia.",
       "serverUnreachable": "Nu s-a putut contacta serverul. Încearcă din nou."
+    },
+    "skipToDemo": "Explorează demonstrația în schimb",
+    "golive": {
+      "label": "Pornește",
+      "title": "Publică și pornește",
+      "blurb": "Trimite-ți geamănul pe GitHub, apoi publică-l pe Vercel — direct de aici.",
+      "connectIntro": "Mai întâi, conectează GitHub ca să-ți putem crea depozitul:",
+      "publishTitle": "Publică pe GitHub",
+      "publishDesc": "Creează un depozit privat nou în contul tău și trimite-ți geamănul în el.",
+      "repoNameLabel": "Numele depozitului",
+      "publishButton": "Creează depozitul și trimite",
+      "publishing": "Se publică…",
+      "published": "Trimis în {repo}",
+      "publishError": "Publicarea a eșuat ({error}). Încearcă din nou.",
+      "localOnly": "Rulează din serverul tău local de dezvoltare (npm run dev).",
+      "needConnect": "Conectează mai întâi GitHub mai sus.",
+      "deployTitle": "Publică pe Vercel",
+      "deployDesc": "Importă-ți noul depozit pe Vercel ca să obții un link live.",
+      "deployButton": "Deschide importul Vercel",
+      "doneNote": "După ce Vercel publică, îți poți edita site-ul live oricând din /admin → Conectează GitHub."
     }
   },
   "interview": {

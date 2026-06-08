@@ -1447,6 +1447,26 @@
       "saveFailed": "Sparning misslyckades.",
       "removeFailed": "Kunde inte ta bort nyckeln.",
       "serverUnreachable": "Kunde inte nå servern. Försök igen."
+    },
+    "skipToDemo": "Utforska demon i stället",
+    "golive": {
+      "label": "Gå live",
+      "title": "Publicera och gå live",
+      "blurb": "Skicka din twin till GitHub och distribuera den sedan till Vercel – direkt härifrån.",
+      "connectIntro": "Anslut först GitHub så att vi kan skapa ditt repository:",
+      "publishTitle": "Publicera till GitHub",
+      "publishDesc": "Skapa ett nytt privat repository på ditt konto och skicka din twin dit.",
+      "repoNameLabel": "Repository-namn",
+      "publishButton": "Skapa repository och skicka",
+      "publishing": "Publicerar…",
+      "published": "Skickad till {repo}",
+      "publishError": "Det gick inte att publicera ({error}). Försök igen.",
+      "localOnly": "Körs från din lokala utvecklingsserver (npm run dev).",
+      "needConnect": "Anslut GitHub ovan först.",
+      "deployTitle": "Distribuera till Vercel",
+      "deployDesc": "Importera ditt nya repository på Vercel för att få en live-URL.",
+      "deployButton": "Öppna Vercel-import",
+      "doneNote": "När Vercel har distribuerat kan du redigera din live-webbplats när som helst via /admin → Anslut GitHub."
     }
   },
   "interview": {

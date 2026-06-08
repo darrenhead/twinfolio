@@ -1447,6 +1447,26 @@
       "saveFailed": "Lưu thất bại.",
       "removeFailed": "Không thể gỡ khóa.",
       "serverUnreachable": "Không kết nối được với máy chủ. Hãy thử lại."
+    },
+    "skipToDemo": "Khám phá bản demo thay vì vậy",
+    "golive": {
+      "label": "Phát hành",
+      "title": "Xuất bản & phát hành",
+      "blurb": "Đẩy bản sao của bạn lên GitHub, rồi triển khai lên Vercel — ngay tại đây.",
+      "connectIntro": "Trước tiên, hãy kết nối GitHub để chúng tôi tạo kho lưu trữ cho bạn:",
+      "publishTitle": "Xuất bản lên GitHub",
+      "publishDesc": "Tạo một kho lưu trữ riêng tư mới trong tài khoản của bạn và đẩy bản sao của bạn lên đó.",
+      "repoNameLabel": "Tên kho lưu trữ",
+      "publishButton": "Tạo kho & đẩy lên",
+      "publishing": "Đang xuất bản…",
+      "published": "Đã đẩy lên {repo}",
+      "publishError": "Không thể xuất bản ({error}). Hãy thử lại.",
+      "localOnly": "Chạy từ máy chủ phát triển cục bộ của bạn (npm run dev).",
+      "needConnect": "Hãy kết nối GitHub ở trên trước.",
+      "deployTitle": "Triển khai lên Vercel",
+      "deployDesc": "Nhập kho lưu trữ mới của bạn trên Vercel để có một đường dẫn trực tiếp.",
+      "deployButton": "Mở nhập từ Vercel",
+      "doneNote": "Sau khi Vercel triển khai xong, bạn có thể chỉnh sửa trang trực tiếp bất cứ lúc nào từ /admin → Kết nối GitHub."
     }
   },
   "interview": {

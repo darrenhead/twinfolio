@@ -1447,6 +1447,26 @@
       "saveFailed": "محفوظ کرنا ناکام۔",
       "removeFailed": "کلید ہٹائی نہیں جا سکی۔",
       "serverUnreachable": "سرور تک نہیں پہنچا جا سکا۔ دوبارہ کوشش کریں۔"
+    },
+    "skipToDemo": "اس کے بجائے ڈیمو دیکھیں",
+    "golive": {
+      "label": "لائیو کریں",
+      "title": "شائع کریں اور لائیو کریں",
+      "blurb": "اپنے ٹوئن کو GitHub پر بھیجیں، پھر یہیں سے Vercel پر تعینات کریں۔",
+      "connectIntro": "پہلے GitHub منسلک کریں تاکہ ہم آپ کا ریپو بنا سکیں:",
+      "publishTitle": "GitHub پر شائع کریں",
+      "publishDesc": "اپنے اکاؤنٹ میں ایک نیا نجی ریپو بنائیں اور اپنا ٹوئن اس پر بھیجیں۔",
+      "repoNameLabel": "ریپوزٹری کا نام",
+      "publishButton": "ریپو بنائیں اور بھیجیں",
+      "publishing": "شائع کیا جا رہا ہے…",
+      "published": "{repo} پر بھیج دیا گیا",
+      "publishError": "شائع نہ ہو سکا ({error})۔ دوبارہ کوشش کریں۔",
+      "localOnly": "آپ کے مقامی ڈیولپمنٹ سرور سے چلتا ہے (npm run dev)۔",
+      "needConnect": "پہلے اوپر GitHub منسلک کریں۔",
+      "deployTitle": "Vercel پر تعینات کریں",
+      "deployDesc": "لائیو URL حاصل کرنے کے لیے اپنا نیا ریپو Vercel پر درآمد کریں۔",
+      "deployButton": "Vercel امپورٹ کھولیں",
+      "doneNote": "Vercel کے تعینات ہونے کے بعد، اپنی لائیو سائٹ کو کسی بھی وقت /admin ← Connect GitHub سے ترمیم کریں۔"
     }
   },
   "interview": {

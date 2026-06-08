@@ -1447,6 +1447,26 @@
       "saveFailed": "Kaydetme başarısız.",
       "removeFailed": "Anahtar kaldırılamadı.",
       "serverUnreachable": "Sunucuya ulaşılamadı. Tekrar deneyin."
+    },
+    "skipToDemo": "Bunun yerine demoyu keşfedin",
+    "golive": {
+      "label": "Yayına al",
+      "title": "Yayınla ve yayına al",
+      "blurb": "İkizinizi GitHub’a gönderin, ardından Vercel’e dağıtın — hepsi buradan.",
+      "connectIntro": "Önce deponuzu oluşturabilmemiz için GitHub’ı bağlayın:",
+      "publishTitle": "GitHub’a yayınla",
+      "publishDesc": "Hesabınızda yeni bir özel depo oluşturun ve ikizinizi oraya gönderin.",
+      "repoNameLabel": "Depo adı",
+      "publishButton": "Depo oluştur ve gönder",
+      "publishing": "Yayınlanıyor…",
+      "published": "{repo} deposuna gönderildi",
+      "publishError": "Yayınlanamadı ({error}). Tekrar deneyin.",
+      "localOnly": "Yerel geliştirme sunucunuzdan çalışır (npm run dev).",
+      "needConnect": "Önce yukarıdan GitHub’ı bağlayın.",
+      "deployTitle": "Vercel’e dağıt",
+      "deployDesc": "Canlı bir adres almak için yeni deponuzu Vercel’e içe aktarın.",
+      "deployButton": "Vercel içe aktarmayı aç",
+      "doneNote": "Vercel dağıtımı tamamladıktan sonra, canlı sitenizi istediğiniz zaman /admin → GitHub’ı Bağla üzerinden düzenleyebilirsiniz."
     }
   },
   "interview": {

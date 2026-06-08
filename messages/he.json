@@ -1447,6 +1447,26 @@
       "saveFailed": "השמירה נכשלה.",
       "removeFailed": "לא ניתן להסיר את המפתח.",
       "serverUnreachable": "לא ניתן להגיע לשרת. נסו שוב."
+    },
+    "skipToDemo": "במקום זאת, חקרו את הדמו",
+    "golive": {
+      "label": "עלייה לאוויר",
+      "title": "פרסום ועלייה לאוויר",
+      "blurb": "דחפו את התאום שלכם ל‑GitHub, ואז פרסמו ב‑Vercel — ישירות מכאן.",
+      "connectIntro": "תחילה, חברו את GitHub כדי שנוכל ליצור את המאגר שלכם:",
+      "publishTitle": "פרסום ל‑GitHub",
+      "publishDesc": "צרו מאגר פרטי חדש בחשבון שלכם ודחפו אליו את התאום.",
+      "repoNameLabel": "שם המאגר",
+      "publishButton": "יצירת מאגר ודחיפה",
+      "publishing": "מפרסם…",
+      "published": "נדחף אל {repo}",
+      "publishError": "הפרסום נכשל ({error}). נסו שוב.",
+      "localOnly": "פועל משרת הפיתוח המקומי שלכם (npm run dev).",
+      "needConnect": "חברו תחילה את GitHub למעלה.",
+      "deployTitle": "פרסום ל‑Vercel",
+      "deployDesc": "ייבאו את המאגר החדש ל‑Vercel כדי לקבל כתובת חיה.",
+      "deployButton": "פתיחת ייבוא Vercel",
+      "doneNote": "לאחר ש‑Vercel מפרסם, ערכו את האתר החי בכל עת מתוך /admin ← חיבור GitHub."
     }
   },
   "interview": {

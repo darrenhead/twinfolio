@@ -1447,6 +1447,26 @@
       "saveFailed": "فشل الحفظ.",
       "removeFailed": "تعذّرت إزالة المفتاح.",
       "serverUnreachable": "تعذّر الوصول إلى الخادم. حاول مرة أخرى."
+    },
+    "skipToDemo": "استكشف العرض التوضيحي بدلاً من ذلك",
+    "golive": {
+      "label": "النشر المباشر",
+      "title": "انشر وابدأ التشغيل المباشر",
+      "blurb": "ادفع توأمك إلى GitHub، ثم انشره على Vercel — من هنا مباشرةً.",
+      "connectIntro": "أولاً، اربط GitHub حتى نتمكن من إنشاء مستودعك:",
+      "publishTitle": "النشر إلى GitHub",
+      "publishDesc": "أنشئ مستودعًا خاصًا جديدًا في حسابك وادفع توأمك إليه.",
+      "repoNameLabel": "اسم المستودع",
+      "publishButton": "إنشاء مستودع ودفع",
+      "publishing": "جارٍ النشر…",
+      "published": "تم الدفع إلى {repo}",
+      "publishError": "تعذّر النشر ({error}). حاول مرة أخرى.",
+      "localOnly": "يعمل من خادم التطوير المحلي (npm run dev).",
+      "needConnect": "اربط GitHub أعلاه أولاً.",
+      "deployTitle": "النشر إلى Vercel",
+      "deployDesc": "استورد مستودعك الجديد على Vercel للحصول على رابط مباشر.",
+      "deployButton": "فتح استيراد Vercel",
+      "doneNote": "بعد أن ينشر Vercel، يمكنك تحرير موقعك المباشر في أي وقت من /admin ← ربط GitHub."
     }
   },
   "interview": {

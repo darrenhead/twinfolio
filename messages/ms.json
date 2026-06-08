@@ -1447,6 +1447,26 @@
       "saveFailed": "Simpan gagal.",
       "removeFailed": "Tidak dapat membuang kunci.",
       "serverUnreachable": "Tidak dapat menghubungi pelayan. Cuba lagi."
+    },
+    "skipToDemo": "Terokai demo sahaja",
+    "golive": {
+      "label": "Lancarkan",
+      "title": "Terbitkan & lancarkan",
+      "blurb": "Hantar kembar anda ke GitHub, kemudian deploy ke Vercel — terus dari sini.",
+      "connectIntro": "Mula-mula, sambungkan GitHub supaya kami boleh cipta repo anda:",
+      "publishTitle": "Terbitkan ke GitHub",
+      "publishDesc": "Cipta repo persendirian baharu dalam akaun anda dan hantar kembar anda ke sana.",
+      "repoNameLabel": "Nama repositori",
+      "publishButton": "Cipta repo & hantar",
+      "publishing": "Menerbitkan…",
+      "published": "Dihantar ke {repo}",
+      "publishError": "Gagal menerbitkan ({error}). Cuba lagi.",
+      "localOnly": "Berjalan dari pelayan pembangunan setempat anda (npm run dev).",
+      "needConnect": "Sambungkan GitHub di atas dahulu.",
+      "deployTitle": "Deploy ke Vercel",
+      "deployDesc": "Import repo baharu anda di Vercel untuk mendapatkan URL langsung.",
+      "deployButton": "Buka import Vercel",
+      "doneNote": "Selepas Vercel selesai deploy, edit laman langsung anda bila-bila masa dari /admin → Sambungkan GitHub."
     }
   },
   "interview": {

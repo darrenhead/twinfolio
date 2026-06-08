@@ -1447,6 +1447,26 @@
       "saveFailed": "Speichern fehlgeschlagen.",
       "removeFailed": "Der Schlüssel konnte nicht entfernt werden.",
       "serverUnreachable": "Der Server war nicht erreichbar. Versuche es erneut."
+    },
+    "skipToDemo": "Stattdessen die Demo erkunden",
+    "golive": {
+      "label": "Live gehen",
+      "title": "Veröffentlichen & live gehen",
+      "blurb": "Übertrage deinen Twin zu GitHub und deploye ihn dann zu Vercel – direkt von hier aus.",
+      "connectIntro": "Verbinde zunächst GitHub, damit wir dein Repository erstellen können:",
+      "publishTitle": "Auf GitHub veröffentlichen",
+      "publishDesc": "Erstelle ein neues privates Repository in deinem Konto und übertrage deinen Twin dorthin.",
+      "repoNameLabel": "Repository-Name",
+      "publishButton": "Repository erstellen & übertragen",
+      "publishing": "Wird veröffentlicht…",
+      "published": "Übertragen zu {repo}",
+      "publishError": "Veröffentlichung fehlgeschlagen ({error}). Bitte erneut versuchen.",
+      "localOnly": "Läuft über deinen lokalen Entwicklungsserver (npm run dev).",
+      "needConnect": "Verbinde zuerst GitHub oben.",
+      "deployTitle": "Auf Vercel deployen",
+      "deployDesc": "Importiere dein neues Repository auf Vercel, um eine Live-URL zu erhalten.",
+      "deployButton": "Vercel-Import öffnen",
+      "doneNote": "Nachdem Vercel deployt hat, kannst du deine Live-Seite jederzeit über /admin → GitHub verbinden bearbeiten."
     }
   },
   "interview": {

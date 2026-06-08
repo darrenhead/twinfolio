@@ -1447,6 +1447,26 @@
       "saveFailed": "保存に失敗しました。",
       "removeFailed": "キーを削除できませんでした。",
       "serverUnreachable": "サーバーに接続できませんでした。もう一度お試しください。"
+    },
+    "skipToDemo": "代わりにデモを見る",
+    "golive": {
+      "label": "公開する",
+      "title": "公開して稼働する",
+      "blurb": "ここからツインを GitHub にプッシュし、そのまま Vercel にデプロイできます。",
+      "connectIntro": "まず、リポジトリを作成するために GitHub を連携してください：",
+      "publishTitle": "GitHub に公開",
+      "publishDesc": "あなたのアカウントに新しい非公開リポジトリを作成し、ツインをプッシュします。",
+      "repoNameLabel": "リポジトリ名",
+      "publishButton": "リポジトリを作成してプッシュ",
+      "publishing": "公開中…",
+      "published": "{repo} にプッシュしました",
+      "publishError": "公開できませんでした（{error}）。もう一度お試しください。",
+      "localOnly": "ローカルの開発サーバー（npm run dev）から実行されます。",
+      "needConnect": "まず上で GitHub を連携してください。",
+      "deployTitle": "Vercel にデプロイ",
+      "deployDesc": "新しいリポジトリを Vercel にインポートして、公開 URL を取得します。",
+      "deployButton": "Vercel のインポートを開く",
+      "doneNote": "Vercel のデプロイ後は、/admin →「Connect GitHub」からいつでも公開サイトを編集できます。"
     }
   },
   "interview": {

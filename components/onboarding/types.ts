@@ -24,4 +24,4 @@ export type StepProps = {
   startInterview: (mode: InterviewMode) => void;
 };
 
-export type StepId = "identity" | "brand" | "corpus" | "models" | "usage" | "review";
+export type StepId = "identity" | "brand" | "corpus" | "models" | "usage" | "review" | "golive";

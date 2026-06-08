@@ -1,7 +1,10 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { ChatSurface } from "@/components/chat/chat-surface";
 import { config } from "@/lib/config";
+import { isUnconfigured } from "@/lib/config/is-default";
 import {
   isDefaultComposerPlaceholder,
   isDefaultHeroSubtitle,
@@ -27,6 +30,16 @@ export default async function HomePage({
 }) {
   const { persona } = config;
   const { preview } = await searchParams;
+
+  // Fresh clone, no skip recorded → send the owner into the onboarding wizard.
+  // Only affects "/" (this route), exactly where the welcome nudge belongs.
+  // Skip when embedded as the admin Theme Studio preview (?preview=1) so that
+  // iframe still renders the chat surface, not the wizard.
+  const cookieStore = await cookies();
+  if (!preview && isUnconfigured(config) && !cookieStore.has("tw_welcomed")) {
+    redirect("/welcome");
+  }
+
   const tHome = await getTranslations("home");
   const tChat = await getTranslations("chat");
 

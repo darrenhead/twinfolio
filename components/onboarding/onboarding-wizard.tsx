@@ -39,6 +39,7 @@ import { CorpusStep } from "./steps/corpus-step";
 import { ModelsStep } from "./steps/models-step";
 import { UsageStep } from "./steps/usage-step";
 import { ReviewStep } from "./steps/review-step";
+import { GoLiveStep } from "./steps/golive-step";
 import { PreviewPane } from "./preview-pane";
 import { StepSwitcher } from "./step-switcher";
 
@@ -46,6 +47,9 @@ type StepDef = {
   id: StepId;
   /** i18n key suffix under "onboarding" for this step's label/title/blurb. */
   key: string;
+  /** Override the i18n base for label/title/blurb. Defaults to `steps.<key>`
+   *  (the shared convention); the Go-live step lives at `golive.*` directly. */
+  i18nBase?: string;
   icon: LucideIcon;
   /** Show the live site preview pane alongside this step. Only the steps that
    *  change something visual (Brand's theme, the final Review) earn it — the
@@ -100,7 +104,22 @@ const STEPS: StepDef[] = [
     preview: true,
     Component: ReviewStep,
   },
+  // Go live: publish to GitHub + hand off to Vercel. Its label/title/blurb live
+  // at onboarding.golive.* (not the shared steps.<key>.* namespace).
+  {
+    id: "golive",
+    key: "golive",
+    i18nBase: "golive",
+    icon: Rocket,
+    preview: false,
+    Component: GoLiveStep,
+  },
 ];
+
+/** The i18n base for a step's label/title/blurb (defaults to `steps.<key>`). */
+function stepI18nBase(step: StepDef): string {
+  return step.i18nBase ?? `steps.${step.key}`;
+}
 
 type SaveState = "idle" | "saving" | "saved" | "error";
 
@@ -172,7 +191,11 @@ export function OnboardingWizard({
   const currentIndex = STEPS.findIndex((s) => s.id === stepId);
   const current = STEPS[currentIndex] ?? STEPS[0];
   const isFirst = currentIndex === 0;
-  const isLast = currentIndex === STEPS.length - 1;
+  // Review is the save-config step (its primary action writes twinfolio.json
+  // then advances to Go-live). Go-live is the terminal step; publish + deploy
+  // happen inside the step's own cards, and the footer just exits to the site.
+  const isReview = current.id === "review";
+  const isGoLive = current.id === "golive";
   const showPreview = current.preview;
 
   // The form pane scrolls independently; jump it back to the top on a step
@@ -204,7 +227,12 @@ export function OnboardingWizard({
     startInterview,
   };
 
-  const save = React.useCallback(async () => {
+  // Persist the working draft (twinfolio.json + theme). `onSuccess` decides what
+  // happens after a clean write — the Review step advances to Go-live (so the
+  // published repo contains the owner's edits); the legacy single-finish path
+  // navigates to the live site.
+  const save = React.useCallback(
+    async (onSuccess: "advance" | "site") => {
     setSaveState("saving");
     setSaveError(null);
     // Default the site name to the persona name when the owner never set one.
@@ -257,12 +285,21 @@ export function OnboardingWizard({
 
       setSaveState("saved");
       router.refresh();
-      router.push("/");
+      if (onSuccess === "site") {
+        router.push("/");
+      } else {
+        // Edits are now on disk; reveal the Go-live step so a publish/push picks
+        // them up. Reset the button so it reads "Next" / publish-ready again.
+        setSaveState("idle");
+        goTo("golive");
+      }
     } catch (err) {
       setSaveState("error");
       setSaveError(err instanceof Error ? err.message : t("save.genericError"));
     }
-  }, [draft, themePayload, router, t]);
+    },
+    [draft, themePayload, router, t, goTo],
+  );
 
   const StepComponent = current.Component;
 
@@ -302,7 +339,7 @@ export function OnboardingWizard({
               <StepSwitcher
                 steps={STEPS.map((s) => ({
                   id: s.id,
-                  label: t(`steps.${s.key}.label`),
+                  label: t(`${stepI18nBase(s)}.label`),
                   icon: s.icon,
                 }))}
                 currentIndex={currentIndex}
@@ -333,10 +370,10 @@ export function OnboardingWizard({
         >
           <div className="mb-7">
             <h1 className="font-heading text-2xl font-semibold tracking-tight md:text-3xl">
-              {t(`steps.${current.key}.title`)}
+              {t(`${stepI18nBase(current)}.title`)}
             </h1>
             <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
-              {t(`steps.${current.key}.blurb`)}
+              {t(`${stepI18nBase(current)}.blurb`)}
             </p>
           </div>
 
@@ -411,10 +448,33 @@ export function OnboardingWizard({
               </span>
             ) : null}
 
-            {isLast ? (
+            {isReview ? (
+              /* Review → write twinfolio.json (+ theme), then reveal Go-live so
+                 the published repo carries the owner's edits. */
               <Button
                 type="button"
-                onClick={save}
+                onClick={() => void save("advance")}
+                disabled={saveState === "saving"}
+                size="lg"
+              >
+                {saveState === "saving" ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" aria-hidden />
+                    {t("nav.saving")}
+                  </>
+                ) : (
+                  <>
+                    <Rocket className="size-4" aria-hidden />
+                    {t("nav.finishAndSave")}
+                  </>
+                )}
+              </Button>
+            ) : isGoLive ? (
+              /* Terminal step — publish/deploy happen in the step body; the
+                 footer re-persists (cheap) and exits to the live site. */
+              <Button
+                type="button"
+                onClick={() => void save("site")}
                 disabled={saveState === "saving" || saveState === "saved"}
                 size="lg"
               >
@@ -430,7 +490,7 @@ export function OnboardingWizard({
                   </>
                 ) : (
                   <>
-                    <Rocket className="size-4" aria-hidden />
+                    <Check className="size-4" aria-hidden />
                     {t("nav.finishAndSave")}
                   </>
                 )}

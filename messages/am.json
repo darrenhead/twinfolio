@@ -1447,6 +1447,26 @@
       "saveFailed": "ማስቀመጥ አልተሳካም።",
       "removeFailed": "ቁልፉን ማስወገድ አልተቻለም።",
       "serverUnreachable": "አገልጋዩ ላይ መድረስ አልተቻለም። እንደገና ይሞክሩ።"
+    },
+    "skipToDemo": "ይልቁንም ማሳያውን ይዳስሱ",
+    "golive": {
+      "label": "ይፋ ያድርጉ",
+      "title": "ያትሙና ይፋ ያድርጉ",
+      "blurb": "መንታዎን ወደ GitHub ይግፉ፣ ከዚያም ወደ Vercel ያሰማሩ — በቀጥታ ከዚህ።",
+      "connectIntro": "መጀመሪያ፣ የእርስዎን ሪፖ መፍጠር እንድንችል GitHub ያገናኙ፦",
+      "publishTitle": "ወደ GitHub ያትሙ",
+      "publishDesc": "በመለያዎ ውስጥ አዲስ የግል ሪፖ ይፍጠሩና መንታዎን ወደ እሱ ይግፉ።",
+      "repoNameLabel": "የሪፖዚቶሪ ስም",
+      "publishButton": "ሪፖ ይፍጠሩና ይግፉ",
+      "publishing": "በማተም ላይ…",
+      "published": "ወደ {repo} ተገፍቷል",
+      "publishError": "ማተም አልተቻለም ({error})። እንደገና ይሞክሩ።",
+      "localOnly": "ከእርስዎ የአካባቢ ዴቭ ሰርቨር (npm run dev) ይሠራል።",
+      "needConnect": "መጀመሪያ ከላይ GitHub ያገናኙ።",
+      "deployTitle": "ወደ Vercel ያሰማሩ",
+      "deployDesc": "ቀጥታ URL ለማግኘት አዲሱን ሪፖዎን ወደ Vercel ያስገቡ።",
+      "deployButton": "የVercel ማስገባትን ይክፈቱ",
+      "doneNote": "Vercel ካሰማራ በኋላ፣ የቀጥታ ጣቢያዎን በማንኛውም ጊዜ ከ /admin → Connect GitHub ያስተካክሉ።"
     }
   },
   "interview": {

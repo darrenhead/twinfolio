@@ -1447,6 +1447,26 @@
       "saveFailed": "Save failed.",
       "removeFailed": "Couldn't remove the key.",
       "serverUnreachable": "Couldn't reach the server. Try again."
+    },
+    "skipToDemo": "Explore the demo instead",
+    "golive": {
+      "label": "Go live",
+      "title": "Publish & go live",
+      "blurb": "Push your twin to GitHub, then deploy to Vercel — right from here.",
+      "connectIntro": "First, connect GitHub so we can create your repo:",
+      "publishTitle": "Publish to GitHub",
+      "publishDesc": "Create a new private repo in your account and push your twin to it.",
+      "repoNameLabel": "Repository name",
+      "publishButton": "Create repo & push",
+      "publishing": "Publishing…",
+      "published": "Pushed to {repo}",
+      "publishError": "Couldn’t publish ({error}). Try again.",
+      "localOnly": "Runs from your local dev server (npm run dev).",
+      "needConnect": "Connect GitHub above first.",
+      "deployTitle": "Deploy to Vercel",
+      "deployDesc": "Import your new repo on Vercel to get a live URL.",
+      "deployButton": "Open Vercel import",
+      "doneNote": "After Vercel deploys, edit your live site any time from /admin → Connect GitHub."
     }
   },
   "interview": {

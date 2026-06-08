@@ -1447,6 +1447,26 @@
       "saveFailed": "儲存失敗。",
       "removeFailed": "無法移除密鑰。",
       "serverUnreachable": "無法連線至伺服器，請再試一次。"
+    },
+    "skipToDemo": "先看看示範",
+    "golive": {
+      "label": "上線",
+      "title": "發布並上線",
+      "blurb": "直接在這裡把你的分身推送到 GitHub，再部署到 Vercel。",
+      "connectIntro": "首先連接 GitHub，以便為你建立儲存庫：",
+      "publishTitle": "發布到 GitHub",
+      "publishDesc": "在你的帳戶中建立一個新的私人儲存庫，並把你的分身推送上去。",
+      "repoNameLabel": "儲存庫名稱",
+      "publishButton": "建立儲存庫並推送",
+      "publishing": "正在發布…",
+      "published": "已推送到 {repo}",
+      "publishError": "發布失敗（{error}）。請重試。",
+      "localOnly": "透過你的本機開發伺服器（npm run dev）執行。",
+      "needConnect": "請先在上方連接 GitHub。",
+      "deployTitle": "部署到 Vercel",
+      "deployDesc": "在 Vercel 上匯入你的新儲存庫，取得線上網址。",
+      "deployButton": "開啟 Vercel 匯入",
+      "doneNote": "Vercel 部署完成後，你可以隨時在 /admin → Connect GitHub 編輯已上線的網站。"
     }
   },
   "interview": {

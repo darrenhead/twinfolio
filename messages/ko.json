@@ -1447,6 +1447,26 @@
       "saveFailed": "저장에 실패했습니다.",
       "removeFailed": "키를 제거할 수 없습니다.",
       "serverUnreachable": "서버에 연결할 수 없습니다. 다시 시도하세요."
+    },
+    "skipToDemo": "대신 데모 둘러보기",
+    "golive": {
+      "label": "게시하기",
+      "title": "게시하고 사이트 오픈",
+      "blurb": "여기에서 바로 트윈을 GitHub에 푸시한 뒤 Vercel에 배포하세요.",
+      "connectIntro": "먼저 저장소를 만들 수 있도록 GitHub를 연결하세요:",
+      "publishTitle": "GitHub에 게시",
+      "publishDesc": "내 계정에 새 비공개 저장소를 만들고 트윈을 푸시합니다.",
+      "repoNameLabel": "저장소 이름",
+      "publishButton": "저장소 만들고 푸시",
+      "publishing": "게시 중…",
+      "published": "{repo}에 푸시했습니다",
+      "publishError": "게시하지 못했습니다 ({error}). 다시 시도해 주세요.",
+      "localOnly": "로컬 개발 서버(npm run dev)에서 실행됩니다.",
+      "needConnect": "먼저 위에서 GitHub를 연결하세요.",
+      "deployTitle": "Vercel에 배포",
+      "deployDesc": "새 저장소를 Vercel에 가져와 실제 URL을 받으세요.",
+      "deployButton": "Vercel 가져오기 열기",
+      "doneNote": "Vercel 배포 후에는 /admin → Connect GitHub에서 언제든지 사이트를 수정할 수 있습니다."
     }
   },
   "interview": {

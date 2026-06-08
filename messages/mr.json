@@ -1447,6 +1447,26 @@
       "saveFailed": "जतन अयशस्वी.",
       "removeFailed": "की काढता आली नाही.",
       "serverUnreachable": "सर्व्हरपर्यंत पोहोचता आले नाही. पुन्हा प्रयत्न करा."
+    },
+    "skipToDemo": "त्याऐवजी डेमो पाहा",
+    "golive": {
+      "label": "लाइव्ह करा",
+      "title": "प्रकाशित करा आणि लाइव्ह करा",
+      "blurb": "तुमचा ट्विन GitHub वर पाठवा, मग इथूनच Vercel वर तैनात करा.",
+      "connectIntro": "आधी GitHub जोडा जेणेकरून आम्ही तुमचा रेपो तयार करू शकू:",
+      "publishTitle": "GitHub वर प्रकाशित करा",
+      "publishDesc": "तुमच्या खात्यात एक नवीन खाजगी रेपो तयार करा आणि तुमचा ट्विन त्यावर पाठवा.",
+      "repoNameLabel": "रेपॉझिटरीचे नाव",
+      "publishButton": "रेपो तयार करा आणि पाठवा",
+      "publishing": "प्रकाशित होत आहे…",
+      "published": "{repo} वर पाठवले",
+      "publishError": "प्रकाशित करता आले नाही ({error}). पुन्हा प्रयत्न करा.",
+      "localOnly": "तुमच्या लोकल डेव्ह सर्व्हरवरून चालते (npm run dev).",
+      "needConnect": "आधी वर GitHub जोडा.",
+      "deployTitle": "Vercel वर तैनात करा",
+      "deployDesc": "लाइव्ह URL मिळवण्यासाठी तुमचा नवीन रेपो Vercel वर इम्पोर्ट करा.",
+      "deployButton": "Vercel इम्पोर्ट उघडा",
+      "doneNote": "Vercel तैनात झाल्यावर, कधीही /admin ← Connect GitHub मधून तुमची लाइव्ह साइट संपादित करा."
     }
   },
   "interview": {

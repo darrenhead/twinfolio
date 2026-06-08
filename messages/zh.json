@@ -1447,6 +1447,26 @@
       "saveFailed": "保存失败。",
       "removeFailed": "无法移除该密钥。",
       "serverUnreachable": "无法连接到服务器。请重试。"
+    },
+    "skipToDemo": "先看看演示",
+    "golive": {
+      "label": "上线",
+      "title": "发布并上线",
+      "blurb": "直接在这里把你的分身推送到 GitHub，再部署到 Vercel。",
+      "connectIntro": "首先连接 GitHub，以便为你创建仓库：",
+      "publishTitle": "发布到 GitHub",
+      "publishDesc": "在你的账户中创建一个新的私有仓库，并把你的分身推送上去。",
+      "repoNameLabel": "仓库名称",
+      "publishButton": "创建仓库并推送",
+      "publishing": "正在发布…",
+      "published": "已推送到 {repo}",
+      "publishError": "发布失败（{error}）。请重试。",
+      "localOnly": "通过你的本地开发服务器（npm run dev）运行。",
+      "needConnect": "请先在上方连接 GitHub。",
+      "deployTitle": "部署到 Vercel",
+      "deployDesc": "在 Vercel 上导入你的新仓库，获取在线网址。",
+      "deployButton": "打开 Vercel 导入",
+      "doneNote": "Vercel 部署完成后，你可以随时在 /admin → Connect GitHub 编辑已上线的网站。"
     }
   },
   "interview": {

@@ -1447,6 +1447,26 @@
       "saveFailed": "A mentés sikertelen.",
       "removeFailed": "Nem sikerült eltávolítani a kulcsot.",
       "serverUnreachable": "Nem sikerült elérni a szervert. Próbáld újra."
+    },
+    "skipToDemo": "Inkább nézd meg a demót",
+    "golive": {
+      "label": "Élesítés",
+      "title": "Közzététel és élesítés",
+      "blurb": "Töltsd fel az ikermásodat a GitHubra, majd telepítsd a Vercelre — egyenesen innen.",
+      "connectIntro": "Először csatlakoztasd a GitHubot, hogy létrehozhassuk a tárolódat:",
+      "publishTitle": "Közzététel a GitHubon",
+      "publishDesc": "Hozz létre egy új privát tárolót a fiókodban, és töltsd fel rá az ikermásodat.",
+      "repoNameLabel": "Tároló neve",
+      "publishButton": "Tároló létrehozása és feltöltés",
+      "publishing": "Közzététel…",
+      "published": "Feltöltve ide: {repo}",
+      "publishError": "A közzététel nem sikerült ({error}). Próbáld újra.",
+      "localOnly": "A helyi fejlesztői szerveredről fut (npm run dev).",
+      "needConnect": "Először csatlakoztasd a GitHubot fent.",
+      "deployTitle": "Telepítés a Vercelre",
+      "deployDesc": "Importáld az új tárolódat a Vercelre, hogy élő címet kapj.",
+      "deployButton": "Vercel-import megnyitása",
+      "doneNote": "Miután a Vercel telepít, bármikor szerkesztheted az élő oldaladat innen: /admin → GitHub csatlakoztatása."
     }
   },
   "interview": {

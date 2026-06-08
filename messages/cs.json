@@ -1447,6 +1447,26 @@
       "saveFailed": "Uložení selhalo.",
       "removeFailed": "Klíč se nepodařilo odebrat.",
       "serverUnreachable": "Server je nedostupný. Zkuste to znovu."
+    },
+    "skipToDemo": "Prozkoumat místo toho demo",
+    "golive": {
+      "label": "Spustit naživo",
+      "title": "Publikovat a spustit naživo",
+      "blurb": "Nahrajte svého twina na GitHub a poté ho nasaďte na Vercel – přímo odsud.",
+      "connectIntro": "Nejprve připojte GitHub, abychom mohli vytvořit váš repozitář:",
+      "publishTitle": "Publikovat na GitHub",
+      "publishDesc": "Vytvořte nový soukromý repozitář ve svém účtu a nahrajte do něj svého twina.",
+      "repoNameLabel": "Název repozitáře",
+      "publishButton": "Vytvořit repozitář a nahrát",
+      "publishing": "Publikuji…",
+      "published": "Nahráno do {repo}",
+      "publishError": "Publikování se nezdařilo ({error}). Zkuste to znovu.",
+      "localOnly": "Běží z vašeho místního vývojového serveru (npm run dev).",
+      "needConnect": "Nejprve výše připojte GitHub.",
+      "deployTitle": "Nasadit na Vercel",
+      "deployDesc": "Importujte svůj nový repozitář na Vercel a získejte živou URL.",
+      "deployButton": "Otevřít import Vercel",
+      "doneNote": "Po nasazení na Vercel můžete svůj živý web kdykoli upravit přes /admin → Připojit GitHub."
     }
   },
   "interview": {

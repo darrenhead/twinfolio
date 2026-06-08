@@ -1447,6 +1447,26 @@
       "saveFailed": "ذخیره ناموفق بود.",
       "removeFailed": "حذف کلید ممکن نشد.",
       "serverUnreachable": "دسترسی به سرور ممکن نشد. دوباره تلاش کنید."
+    },
+    "skipToDemo": "در عوض، نسخهٔ نمایشی را کاوش کنید",
+    "golive": {
+      "label": "انتشار زنده",
+      "title": "انتشار و راه‌اندازی زنده",
+      "blurb": "همزاد خود را به GitHub بفرستید، سپس از همین‌جا روی Vercel منتشر کنید.",
+      "connectIntro": "ابتدا GitHub را متصل کنید تا بتوانیم مخزن شما را بسازیم:",
+      "publishTitle": "انتشار در GitHub",
+      "publishDesc": "یک مخزن خصوصی جدید در حساب خود بسازید و همزادتان را به آن بفرستید.",
+      "repoNameLabel": "نام مخزن",
+      "publishButton": "ساخت مخزن و ارسال",
+      "publishing": "در حال انتشار…",
+      "published": "به {repo} ارسال شد",
+      "publishError": "انتشار ممکن نشد ({error}). دوباره تلاش کنید.",
+      "localOnly": "از سرور توسعهٔ محلی شما اجرا می‌شود (npm run dev).",
+      "needConnect": "ابتدا GitHub را در بالا متصل کنید.",
+      "deployTitle": "انتشار در Vercel",
+      "deployDesc": "مخزن جدید خود را در Vercel وارد کنید تا یک نشانی زنده بگیرید.",
+      "deployButton": "باز کردن وارد کردن Vercel",
+      "doneNote": "پس از انتشار Vercel، هر زمان که خواستید سایت زندهٔ خود را از /admin ← اتصال GitHub ویرایش کنید."
     }
   },
   "interview": {

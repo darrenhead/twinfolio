@@ -1447,6 +1447,26 @@
       "saveFailed": "Falha ao salvar.",
       "removeFailed": "Não foi possível remover a chave.",
       "serverUnreachable": "Não foi possível acessar o servidor. Tente novamente."
+    },
+    "skipToDemo": "Explorar a demo em vez disso",
+    "golive": {
+      "label": "Publicar ao vivo",
+      "title": "Publicar e ficar ao vivo",
+      "blurb": "Envie o seu twin para o GitHub e depois faça o deploy na Vercel, tudo a partir daqui.",
+      "connectIntro": "Primeiro, conecte o GitHub para que possamos criar o seu repositório:",
+      "publishTitle": "Publicar no GitHub",
+      "publishDesc": "Crie um novo repositório privado na sua conta e envie o seu twin para ele.",
+      "repoNameLabel": "Nome do repositório",
+      "publishButton": "Criar repositório e enviar",
+      "publishing": "A publicar…",
+      "published": "Enviado para {repo}",
+      "publishError": "Não foi possível publicar ({error}). Tente novamente.",
+      "localOnly": "Funciona a partir do seu servidor de desenvolvimento local (npm run dev).",
+      "needConnect": "Conecte o GitHub acima primeiro.",
+      "deployTitle": "Fazer deploy na Vercel",
+      "deployDesc": "Importe o seu novo repositório na Vercel para obter um URL ao vivo.",
+      "deployButton": "Abrir importação da Vercel",
+      "doneNote": "Depois de a Vercel fazer o deploy, edite o seu site ao vivo a qualquer momento em /admin → Conectar GitHub."
     }
   },
   "interview": {

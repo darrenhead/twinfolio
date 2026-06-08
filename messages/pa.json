@@ -1447,6 +1447,26 @@
       "saveFailed": "ਸੰਭਾਲਣਾ ਅਸਫਲ।",
       "removeFailed": "ਕੁੰਜੀ ਹਟਾ ਨਹੀਂ ਸਕੇ।",
       "serverUnreachable": "ਸਰਵਰ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕੇ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+    },
+    "skipToDemo": "ਇਸ ਦੀ ਥਾਂ ਡੈਮੋ ਵੇਖੋ",
+    "golive": {
+      "label": "ਲਾਈਵ ਕਰੋ",
+      "title": "ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ ਅਤੇ ਲਾਈਵ ਕਰੋ",
+      "blurb": "ਆਪਣੇ ਟਵਿਨ ਨੂੰ GitHub 'ਤੇ ਭੇਜੋ, ਫਿਰ ਇੱਥੋਂ ਹੀ Vercel 'ਤੇ ਤੈਨਾਤ ਕਰੋ।",
+      "connectIntro": "ਪਹਿਲਾਂ GitHub ਜੋੜੋ ਤਾਂ ਜੋ ਅਸੀਂ ਤੁਹਾਡਾ ਰੈਪੋ ਬਣਾ ਸਕੀਏ:",
+      "publishTitle": "GitHub 'ਤੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ",
+      "publishDesc": "ਆਪਣੇ ਖਾਤੇ ਵਿੱਚ ਇੱਕ ਨਵਾਂ ਨਿੱਜੀ ਰੈਪੋ ਬਣਾਓ ਅਤੇ ਆਪਣਾ ਟਵਿਨ ਉਸ 'ਤੇ ਭੇਜੋ।",
+      "repoNameLabel": "ਰੈਪੋਜ਼ਟਰੀ ਦਾ ਨਾਮ",
+      "publishButton": "ਰੈਪੋ ਬਣਾਓ ਅਤੇ ਭੇਜੋ",
+      "publishing": "ਪ੍ਰਕਾਸ਼ਿਤ ਹੋ ਰਿਹਾ ਹੈ…",
+      "published": "{repo} 'ਤੇ ਭੇਜ ਦਿੱਤਾ",
+      "publishError": "ਪ੍ਰਕਾਸ਼ਿਤ ਨਹੀਂ ਹੋ ਸਕਿਆ ({error})। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "localOnly": "ਤੁਹਾਡੇ ਲੋਕਲ ਡੈਵ ਸਰਵਰ ਤੋਂ ਚੱਲਦਾ ਹੈ (npm run dev)।",
+      "needConnect": "ਪਹਿਲਾਂ ਉੱਪਰ GitHub ਜੋੜੋ।",
+      "deployTitle": "Vercel 'ਤੇ ਤੈਨਾਤ ਕਰੋ",
+      "deployDesc": "ਲਾਈਵ URL ਲੈਣ ਲਈ ਆਪਣਾ ਨਵਾਂ ਰੈਪੋ Vercel 'ਤੇ ਇੰਪੋਰਟ ਕਰੋ।",
+      "deployButton": "Vercel ਇੰਪੋਰਟ ਖੋਲ੍ਹੋ",
+      "doneNote": "Vercel ਤੈਨਾਤ ਹੋਣ ਤੋਂ ਬਾਅਦ, ਕਿਸੇ ਵੀ ਵੇਲੇ /admin ← Connect GitHub ਤੋਂ ਆਪਣੀ ਲਾਈਵ ਸਾਈਟ ਸੰਪਾਦਿਤ ਕਰੋ।"
     }
   },
   "interview": {

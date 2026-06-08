@@ -1447,6 +1447,26 @@
       "saveFailed": "Nabigo ang pag-save.",
       "removeFailed": "Hindi maalis ang key.",
       "serverUnreachable": "Hindi maabot ang server. Subukang muli."
+    },
+    "skipToDemo": "Tingnan na lang ang demo",
+    "golive": {
+      "label": "Ilunsad",
+      "title": "I-publish at ilunsad",
+      "blurb": "I-push ang iyong twin sa GitHub, pagkatapos ay i-deploy sa Vercel — diretso mula rito.",
+      "connectIntro": "Una, ikonekta ang GitHub para magawa namin ang iyong repo:",
+      "publishTitle": "I-publish sa GitHub",
+      "publishDesc": "Gumawa ng bagong pribadong repo sa iyong account at i-push doon ang iyong twin.",
+      "repoNameLabel": "Pangalan ng repository",
+      "publishButton": "Gumawa ng repo at i-push",
+      "publishing": "Pinu-publish…",
+      "published": "Na-push sa {repo}",
+      "publishError": "Hindi ma-publish ({error}). Subukan ulit.",
+      "localOnly": "Tumatakbo mula sa iyong lokal na dev server (npm run dev).",
+      "needConnect": "Ikonekta muna ang GitHub sa itaas.",
+      "deployTitle": "I-deploy sa Vercel",
+      "deployDesc": "I-import ang iyong bagong repo sa Vercel para makakuha ng live na URL.",
+      "deployButton": "Buksan ang Vercel import",
+      "doneNote": "Pagkatapos mag-deploy ng Vercel, i-edit ang iyong live na site anumang oras mula sa /admin → Connect GitHub."
     }
   },
   "interview": {

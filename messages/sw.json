@@ -1447,6 +1447,26 @@
       "saveFailed": "Uhifadhi umeshindwa.",
       "removeFailed": "Imeshindwa kuondoa ufunguo.",
       "serverUnreachable": "Imeshindwa kufikia seva. Jaribu tena."
+    },
+    "skipToDemo": "Tazama onyesho la mfano badala yake",
+    "golive": {
+      "label": "Toa mtandaoni",
+      "title": "Chapisha na uende mtandaoni",
+      "blurb": "Sukuma nakala yako hadi GitHub, kisha uipeleke Vercel — moja kwa moja kutoka hapa.",
+      "connectIntro": "Kwanza, unganisha GitHub ili tuweze kutengeneza hazina yako:",
+      "publishTitle": "Chapisha kwenye GitHub",
+      "publishDesc": "Tengeneza hazina mpya ya faragha katika akaunti yako na usukume nakala yako humo.",
+      "repoNameLabel": "Jina la hazina",
+      "publishButton": "Tengeneza hazina na usukume",
+      "publishing": "Inachapisha…",
+      "published": "Imesukumwa hadi {repo}",
+      "publishError": "Imeshindwa kuchapisha ({error}). Jaribu tena.",
+      "localOnly": "Inaendeshwa kutoka kwa seva yako ya ndani ya maendeleo (npm run dev).",
+      "needConnect": "Unganisha GitHub hapo juu kwanza.",
+      "deployTitle": "Peleka kwenye Vercel",
+      "deployDesc": "Leta hazina yako mpya kwenye Vercel ili upate URL ya moja kwa moja.",
+      "deployButton": "Fungua uingizaji wa Vercel",
+      "doneNote": "Baada ya Vercel kupeleka, hariri tovuti yako wakati wowote kutoka /admin → Connect GitHub."
     }
   },
   "interview": {
