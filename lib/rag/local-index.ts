@@ -6,9 +6,10 @@
 // full rebuild — portfolio corpora are small, so this stays simple + correct.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chunkDocument } from "@/lib/rag/chunk";
-import { readCorpusDocs, readCorpusImages } from "@/lib/rag/corpus-store";
+import { readCorpusDocs, readCorpusImages, readCorpusPdfs } from "@/lib/rag/corpus-store";
 import { EMBED_DIM, embedDocuments, resolveEmbedModel } from "@/lib/rag/embeddings";
 import { captionImage } from "@/lib/rag/image-caption";
+import { extractPdfText } from "@/lib/rag/pdf-extract";
 import { saveVectors, type VectorChunk, type VectorsFile } from "@/lib/rag/vectors-file";
 
 /** Round to 6 decimals to keep the JSON compact without hurting cosine accuracy. */
@@ -49,6 +50,29 @@ async function imageInputs(): Promise<IndexInput[]> {
 }
 
 /**
+ * Text-extract every corpus PDF (via unpdf) and chunk it like a normal doc, so
+ * PDFs ground on the local backend without a Gemini key. A PDF with no
+ * extractable text (scanned/image-only) yields nothing (skip). Returns the count
+ * of PDFs that contributed at least one chunk.
+ */
+async function pdfInputs(): Promise<{ inputs: IndexInput[]; fileCount: number }> {
+  const pdfs = await readCorpusPdfs();
+  const inputs: IndexInput[] = [];
+  let fileCount = 0;
+  for (const pdf of pdfs) {
+    const text = await extractPdfText(pdf.bytes);
+    if (!text) continue; // empty / scanned / unreadable — skip
+    const chunks = chunkDocument(text, pdf.name);
+    if (chunks.length === 0) continue;
+    fileCount += 1;
+    for (const c of chunks) {
+      inputs.push({ id: `${c.source}#${c.index}`, source: c.source, text: c.text });
+    }
+  }
+  return { inputs, fileCount };
+}
+
+/**
  * Rebuild the local vectors index from the corpus. Returns a small summary for
  * the caller (admin / CLI) to surface.
  */
@@ -60,8 +84,10 @@ export async function buildLocalIndex(): Promise<LocalIndexResult> {
 
   // Images: caption → embed the caption (same text vector space). Failures skip.
   const imageItems = await imageInputs();
+  // PDFs: text-extract (unpdf) → chunk → embed as plain text. No Gemini needed.
+  const { inputs: pdfItems, fileCount: pdfCount } = await pdfInputs();
 
-  const inputs = [...textInputs, ...imageItems];
+  const inputs = [...textInputs, ...pdfItems, ...imageItems];
   const vectors = await embedDocuments(inputs.map((c) => c.text));
 
   const vectorChunks: VectorChunk[] = inputs.map((c, i) => ({
@@ -81,7 +107,7 @@ export async function buildLocalIndex(): Promise<LocalIndexResult> {
   const { where } = await saveVectors(data);
 
   return {
-    fileCount: docs.length + imageItems.length,
+    fileCount: docs.length + pdfCount + imageItems.length,
     imageCount: imageItems.length,
     chunkCount: vectorChunks.length,
     bytes: Buffer.byteLength(JSON.stringify(data)),

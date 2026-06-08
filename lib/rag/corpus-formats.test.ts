@@ -82,13 +82,15 @@ describe("isIndexable — what actually grounds, per backend", () => {
     expect(isIndexable("a.gif", "filesearch")).toBe(false);
   });
 
-  it("Local indexes text + images, but NOT PDFs/Office docs", () => {
+  it("Local indexes text, images + PDFs (via unpdf), but NOT Office/HTML/CSV docs", () => {
     expect(isIndexable("a.md", "local")).toBe(true);
     expect(isIndexable("a.txt", "local")).toBe(true);
     expect(isIndexable("a.png", "local")).toBe(true);
     expect(isIndexable("a.jpeg", "local")).toBe(true);
-    // The whole point of the honest toast: these are saved but not grounded.
-    expect(isIndexable("resume.pdf", "local")).toBe(false);
+    // PDFs are text-extracted via unpdf and embedded through OpenRouter — no
+    // Gemini key needed, so they ground on the local backend too.
+    expect(isIndexable("resume.pdf", "local")).toBe(true);
+    // Office docs / HTML / CSV are still File-Search-only (no local extractor).
     expect(isIndexable("deck.pptx", "local")).toBe(false);
     expect(isIndexable("data.csv", "local")).toBe(false);
     expect(isIndexable("page.html", "local")).toBe(false);

@@ -70,13 +70,14 @@ export function uploadAccept(canWriteFs: boolean): UploadAccept {
  * Whether a file will actually ground answers on the given backend — the truth
  * the upload toast + row badges report:
  *   • File Search → every supported format (extracted/embedded natively)
- *   • Local       → text + images only (images ground via an AI caption); PDFs
- *                   and Office docs are NOT indexed locally
+ *   • Local       → text, PDFs (text-extracted via unpdf), and images (grounded
+ *                   via an AI caption). Office docs (Word/PowerPoint/Excel) and
+ *                   HTML/CSV/JSON are NOT extracted locally — they need File Search.
  *   • None        → nothing (retrieval is off)
  */
 export function isIndexable(name: string, backend: "local" | "filesearch" | "none"): boolean {
   if (backend === "filesearch") return isCorpusExt(name);
-  if (backend === "local") return isTextExt(name) || isImageExt(name);
+  if (backend === "local") return isTextExt(name) || isImageExt(name) || isPdfExt(name);
   return false;
 }
 
@@ -94,6 +95,11 @@ export function isTextExt(name: string): boolean {
 /** An image (File Search multimodal). */
 export function isImageExt(name: string): boolean {
   return (IMAGE_EXTS as readonly string[]).includes(extOf(name));
+}
+
+/** A PDF — text-extracted via unpdf on the local backend; native on File Search. */
+export function isPdfExt(name: string): boolean {
+  return extOf(name) === ".pdf";
 }
 
 /** A non-text, File-Search-only format (PDF, Office doc, image, …). */

@@ -21,6 +21,8 @@ const CORPUS_BLOB_PREFIX = "twinfolio/content/";
 const TEXT = /\.(md|mdx|txt)$/i;
 /** Image formats the local index captions + embeds (PNG/JPEG). From corpus-formats. */
 const IMAGE = new RegExp(`\\.(${IMAGE_EXTS.map((e) => e.slice(1)).join("|")})$`, "i");
+/** PDFs the local index text-extracts (via unpdf) + embeds as plain text. */
+const PDF = /\.pdf$/i;
 /** Everything the admin lists as corpus data — text + rich (PDF, Office, image)
  *  formats File Search reads. Built from the canonical CORPUS_EXTS set. */
 const LISTABLE = new RegExp(`\\.(${CORPUS_EXTS.map((e) => e.slice(1)).join("|")})$`, "i");
@@ -151,6 +153,43 @@ export async function readCorpusImages(): Promise<{ name: string; bytes: Buffer 
     }
   }
   return [...images.entries()].map(([name, bytes]) => ({ name, bytes }));
+}
+
+/**
+ * Read every PDF corpus file as { name, bytes }. Used by the local index builder
+ * to text-extract (via unpdf) + embed PDFs without a Gemini key. Mirrors
+ * readCorpusImages: bundled content/ merged with Blob, Blob winning by name.
+ * Never throws — a single unreadable PDF is skipped.
+ */
+export async function readCorpusPdfs(): Promise<{ name: string; bytes: Buffer }[]> {
+  const pdfs = new Map<string, Buffer>();
+  for (const f of fsFiles(PDF)) {
+    try {
+      pdfs.set(f.name, readFileSync(join(contentDir(), f.name)));
+    } catch {
+      /* ignore */
+    }
+  }
+  if (blobEnabled()) {
+    try {
+      const { list } = await import("@vercel/blob");
+      const { blobs } = await list({ prefix: CORPUS_BLOB_PREFIX });
+      for (const b of blobs) {
+        const name = b.pathname.slice(CORPUS_BLOB_PREFIX.length);
+        if (name && PDF.test(name)) {
+          try {
+            const res = await fetch(b.url, { cache: "no-store" });
+            if (res.ok) pdfs.set(name, Buffer.from(await res.arrayBuffer()));
+          } catch {
+            /* skip this pdf */
+          }
+        }
+      }
+    } catch (err) {
+      console.error("[rag/corpus] Blob pdf read failed:", err);
+    }
+  }
+  return [...pdfs.entries()].map(([name, bytes]) => ({ name, bytes }));
 }
 
 /**
