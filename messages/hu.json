@@ -869,7 +869,8 @@
         "imageBody": "A képek indexelve vannak és kereshetők, de itt nem tekinthetők meg előnézetben és nem szerkeszthetők.",
         "binaryBody": "Ez a fájl indexelve van és kereshető, de itt nem tekinthető meg előnézetben és nem szerkeszthető szövegként.",
         "replaceHint": "A cseréhez töröld és töltsd fel újra.",
-        "binaryBodyLocal": "A Word-, PowerPoint- és Excel-dokumentumokból a helyi háttérrendszer nem nyer ki szöveget — a megalapozásukhoz válts a Gemini File Search-re. A PDF-ek, a szövegek és a képek megfelelően indexelődnek."
+        "binaryBodyLocal": "A Word-, PowerPoint- és Excel-dokumentumokból a helyi háttérrendszer nem nyer ki szöveget — a megalapozásukhoz válts a Gemini File Search-re. A PDF-ek, a szövegek és a képek megfelelően indexelődnek.",
+        "extractedNote": "Kinyert szöveg — ebben keres az ikred (csak olvasható). A módosításhoz szerkeszd a PDF-et, és töltsd fel újra."
       },
       "toast": {
         "nameRequired": "Adj nevet a jegyzetnek (pl. notes.md).",

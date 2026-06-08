@@ -869,7 +869,8 @@
         "imageBody": "ምስሎች ተጠቁመው ሊፈለጉ ይችላሉ፣ ግን እዚህ ቅድመ-እይታ ወይም አርትዖት ሊደረጉ አይችሉም።",
         "binaryBody": "ይህ ፋይል ተጠቁሞ ሊፈለግ ይችላል፣ ግን እዚህ እንደ ጽሑፍ ቅድመ-እይታ ወይም አርትዖት ሊደረግ አይችልም።",
         "replaceHint": "ለመተካት ይሰርዙ እና እንደገና ይስቀሉ።",
-        "binaryBodyLocal": "Word፣ PowerPoint እና Excel ሰነዶች በአካባቢያዊ ባክኤንድ ላይ ጽሑፋቸው አይወጣም — እነሱን ለመመስረት ወደ Gemini File Search ይቀይሩ። PDF፣ ጽሑፍ እና ምስሎች በደንብ ይጠቆማሉ።"
+        "binaryBodyLocal": "Word፣ PowerPoint እና Excel ሰነዶች በአካባቢያዊ ባክኤንድ ላይ ጽሑፋቸው አይወጣም — እነሱን ለመመስረት ወደ Gemini File Search ይቀይሩ። PDF፣ ጽሑፍ እና ምስሎች በደንብ ይጠቆማሉ።",
+        "extractedNote": "የተወጣ ጽሑፍ — ይህ መንታዎ የሚፈልገው ነው (ለንባብ ብቻ)። ለመለወጥ PDF-ውን አርትዕ አድርገው እንደገና ይስቀሉት።"
       },
       "toast": {
         "nameRequired": "ለማስታወሻው ስም ይስጡ (ለምሳሌ notes.md)።",

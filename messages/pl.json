@@ -869,7 +869,8 @@
         "imageBody": "Obrazy są zindeksowane i przeszukiwalne, ale nie można ich tutaj wyświetlić ani edytować.",
         "binaryBody": "Ten plik jest zindeksowany i przeszukiwalny, ale nie można go tutaj wyświetlić ani edytować jako tekst.",
         "replaceHint": "Usuń i prześlij ponownie, aby go zastąpić.",
-        "binaryBodyLocal": "Dokumenty Word, PowerPoint i Excel nie mają wyodrębnianego tekstu w lokalnym backendzie — przełącz się na Gemini File Search, aby je ugruntować. Pliki PDF, tekstowe i obrazy indeksują się prawidłowo."
+        "binaryBodyLocal": "Dokumenty Word, PowerPoint i Excel nie mają wyodrębnianego tekstu w lokalnym backendzie — przełącz się na Gemini File Search, aby je ugruntować. Pliki PDF, tekstowe i obrazy indeksują się prawidłowo.",
+        "extractedNote": "Wyodrębniony tekst — to właśnie przeszukuje Twój bliźniak (tylko do odczytu). Aby to zmienić, edytuj plik PDF i prześlij go ponownie."
       },
       "toast": {
         "nameRequired": "Nadaj notatce nazwę (np. notes.md).",

@@ -869,7 +869,8 @@
         "imageBody": "Picha zimefahirishwa na zinaweza kutafutwa, lakini haziwezi kuonyeshwa au kuhaririwa hapa.",
         "binaryBody": "Faili hili limefahirishwa na linaweza kutafutwa, lakini haliwezi kuonyeshwa au kuhaririwa kama maandishi hapa.",
         "replaceHint": "Futa na upakie upya ili kuibadilisha.",
-        "binaryBodyLocal": "Hati za Word, PowerPoint na Excel hazitolewi maandishi kwenye backend ya ndani — badilisha hadi Gemini File Search ili kuziweka msingi. PDF, maandishi na picha vinafahirishwa vizuri."
+        "binaryBodyLocal": "Hati za Word, PowerPoint na Excel hazitolewi maandishi kwenye backend ya ndani — badilisha hadi Gemini File Search ili kuziweka msingi. PDF, maandishi na picha vinafahirishwa vizuri.",
+        "extractedNote": "Maandishi yaliyotolewa — hiki ndicho pacha wako anachotafuta (kusoma tu). Hariri PDF na uipakie tena ili kuibadilisha."
       },
       "toast": {
         "nameRequired": "Lipe dokezo jina (k.m. notes.md).",

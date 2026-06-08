@@ -869,7 +869,8 @@
         "imageBody": "Les images sont indexées et consultables, mais ne peuvent pas être prévisualisées ni modifiées ici.",
         "binaryBody": "Ce fichier est indexé et consultable, mais ne peut pas être prévisualisé ni modifié comme du texte ici.",
         "replaceHint": "Supprimez-le et téléversez-le à nouveau pour le remplacer.",
-        "binaryBodyLocal": "Les documents Word, PowerPoint et Excel ne font pas l’objet d’une extraction de texte sur le backend local — passez à Gemini File Search pour les exploiter comme sources. Les PDF, le texte et les images s’indexent sans problème."
+        "binaryBodyLocal": "Les documents Word, PowerPoint et Excel ne font pas l’objet d’une extraction de texte sur le backend local — passez à Gemini File Search pour les exploiter comme sources. Les PDF, le texte et les images s’indexent sans problème.",
+        "extractedNote": "Texte extrait — c’est ce que votre jumeau interroge (lecture seule). Modifiez le PDF et réimportez-le pour le changer."
       },
       "toast": {
         "nameRequired": "Donnez un nom à la note (par ex. notes.md).",

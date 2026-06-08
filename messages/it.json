@@ -869,7 +869,8 @@
         "imageBody": "Le immagini sono indicizzate e ricercabili, ma non possono essere visualizzate in anteprima o modificate qui.",
         "binaryBody": "Questo file è indicizzato e ricercabile, ma non può essere visualizzato in anteprima o modificato come testo qui.",
         "replaceHint": "Elimina e ricarica per sostituirlo.",
-        "binaryBodyLocal": "I documenti Word, PowerPoint ed Excel non vengono sottoposti a estrazione del testo sul backend locale — passa a Gemini File Search per usarli come fonti. I PDF, il testo e le immagini si indicizzano senza problemi."
+        "binaryBodyLocal": "I documenti Word, PowerPoint ed Excel non vengono sottoposti a estrazione del testo sul backend locale — passa a Gemini File Search per usarli come fonti. I PDF, il testo e le immagini si indicizzano senza problemi.",
+        "extractedNote": "Testo estratto — è ciò in cui il tuo twin effettua la ricerca (sola lettura). Modifica il PDF e ricaricalo per cambiarlo."
       },
       "toast": {
         "nameRequired": "Dai un nome alla nota (es. notes.md).",

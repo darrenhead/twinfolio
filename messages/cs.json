@@ -869,7 +869,8 @@
         "imageBody": "Obrázky jsou indexované a vyhledatelné, ale zde je nelze zobrazit v náhledu ani upravit.",
         "binaryBody": "Tento soubor je indexovaný a vyhledatelný, ale zde ho nelze zobrazit v náhledu ani upravit jako text.",
         "replaceHint": "Pro nahrazení ho smažte a nahrajte znovu.",
-        "binaryBodyLocal": "U dokumentů Word, PowerPoint a Excel se na lokálním backendu neextrahuje text — pokud z nich chcete čerpat, přepněte na Gemini File Search. PDF, text a obrázky se indexují bez problémů."
+        "binaryBodyLocal": "U dokumentů Word, PowerPoint a Excel se na lokálním backendu neextrahuje text — pokud z nich chcete čerpat, přepněte na Gemini File Search. PDF, text a obrázky se indexují bez problémů.",
+        "extractedNote": "Extrahovaný text — v něm vyhledává vaše dvojče (jen pro čtení). Chcete-li jej změnit, upravte PDF a nahrajte jej znovu."
       },
       "toast": {
         "nameRequired": "Dejte poznámce název (např. notes.md).",

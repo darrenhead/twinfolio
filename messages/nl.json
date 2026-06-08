@@ -869,7 +869,8 @@
         "imageBody": "Afbeeldingen worden geïndexeerd en zijn doorzoekbaar, maar kunnen hier niet worden bekeken of bewerkt.",
         "binaryBody": "Dit bestand wordt geïndexeerd en is doorzoekbaar, maar kan hier niet als tekst worden bekeken of bewerkt.",
         "replaceHint": "Verwijder het en upload het opnieuw om het te vervangen.",
-        "binaryBodyLocal": "Word-, PowerPoint- en Excel-documenten worden op de lokale backend niet uit tekst geëxtraheerd — schakel over naar Gemini File Search om ze te onderbouwen. Pdf's, tekst en afbeeldingen worden prima geïndexeerd."
+        "binaryBodyLocal": "Word-, PowerPoint- en Excel-documenten worden op de lokale backend niet uit tekst geëxtraheerd — schakel over naar Gemini File Search om ze te onderbouwen. Pdf's, tekst en afbeeldingen worden prima geïndexeerd.",
+        "extractedNote": "Geëxtraheerde tekst — dit is wat je twin doorzoekt (alleen-lezen). Bewerk de PDF en upload deze opnieuw om dit te wijzigen."
       },
       "toast": {
         "nameRequired": "Geef de notitie een naam (bijv. notes.md).",

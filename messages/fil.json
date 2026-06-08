@@ -869,7 +869,8 @@
         "imageBody": "Naiindex at mahahanap ang mga larawan, ngunit hindi mape-preview o ma-edit dito.",
         "binaryBody": "Naiindex at mahahanap ang file na ito, ngunit hindi mape-preview o ma-edit bilang teksto rito.",
         "replaceHint": "I-delete at i-upload muli para palitan ito.",
-        "binaryBodyLocal": "Ang mga dokumentong Word, PowerPoint at Excel ay hindi kinukuhanan ng teksto sa lokal na backend — lumipat sa Gemini File Search para gawing batayan ang mga ito. Maayos na na-iindex ang mga PDF, teksto at larawan."
+        "binaryBodyLocal": "Ang mga dokumentong Word, PowerPoint at Excel ay hindi kinukuhanan ng teksto sa lokal na backend — lumipat sa Gemini File Search para gawing batayan ang mga ito. Maayos na na-iindex ang mga PDF, teksto at larawan.",
+        "extractedNote": "Na-extract na teksto — ito ang hinahanap ng iyong twin (read-only). I-edit ang PDF at i-upload muli para baguhin ito."
       },
       "toast": {
         "nameRequired": "Bigyan ng pangalan ang tala (hal. notes.md).",

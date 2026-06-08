@@ -869,7 +869,8 @@
         "imageBody": "Bilder är indexerade och sökbara, men kan inte förhandsvisas eller redigeras här.",
         "binaryBody": "Den här filen är indexerad och sökbar, men kan inte förhandsvisas eller redigeras som text här.",
         "replaceHint": "Ta bort och ladda upp på nytt för att ersätta den.",
-        "binaryBodyLocal": "Word-, PowerPoint- och Excel-dokument får inte sin text extraherad på den lokala backenden — byt till Gemini File Search för att grunda dem. PDF:er, text och bilder indexeras utan problem."
+        "binaryBodyLocal": "Word-, PowerPoint- och Excel-dokument får inte sin text extraherad på den lokala backenden — byt till Gemini File Search för att grunda dem. PDF:er, text och bilder indexeras utan problem.",
+        "extractedNote": "Extraherad text — det är detta som din tvilling söker i (skrivskyddad). Redigera PDF:en och ladda upp den på nytt för att ändra den."
       },
       "toast": {
         "nameRequired": "Ge anteckningen ett namn (t.ex. notes.md).",

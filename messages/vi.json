@@ -869,7 +869,8 @@
         "imageBody": "Hình ảnh được lập chỉ mục và có thể tìm kiếm, nhưng không thể xem trước hay chỉnh sửa ở đây.",
         "binaryBody": "Tệp này được lập chỉ mục và có thể tìm kiếm, nhưng không thể xem trước hay chỉnh sửa dưới dạng văn bản ở đây.",
         "replaceHint": "Xóa và tải lại để thay thế nó.",
-        "binaryBodyLocal": "Tài liệu Word, PowerPoint và Excel không được trích xuất văn bản trên backend cục bộ — hãy chuyển sang Gemini File Search để dùng chúng làm căn cứ. PDF, văn bản và hình ảnh thì lập chỉ mục tốt."
+        "binaryBodyLocal": "Tài liệu Word, PowerPoint và Excel không được trích xuất văn bản trên backend cục bộ — hãy chuyển sang Gemini File Search để dùng chúng làm căn cứ. PDF, văn bản và hình ảnh thì lập chỉ mục tốt.",
+        "extractedNote": "Văn bản đã trích xuất — đây là nội dung mà bản sao của bạn tìm kiếm (chỉ đọc). Hãy chỉnh sửa PDF rồi tải lên lại để thay đổi."
       },
       "toast": {
         "nameRequired": "Hãy đặt tên cho ghi chú (ví dụ notes.md).",

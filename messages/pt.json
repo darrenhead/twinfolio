@@ -869,7 +869,8 @@
         "imageBody": "As imagens estão indexadas e pesquisáveis, mas não podem ser pré-visualizadas nem editadas aqui.",
         "binaryBody": "Este ficheiro está indexado e pesquisável, mas não pode ser pré-visualizado nem editado como texto aqui.",
         "replaceHint": "Exclua e envie novamente para substituí-lo.",
-        "binaryBodyLocal": "Os documentos Word, PowerPoint e Excel não têm texto extraído no backend local — mude para o Gemini File Search para os fundamentar. PDFs, texto e imagens indexam corretamente."
+        "binaryBodyLocal": "Os documentos Word, PowerPoint e Excel não têm texto extraído no backend local — mude para o Gemini File Search para os fundamentar. PDFs, texto e imagens indexam corretamente.",
+        "extractedNote": "Texto extraído — é isto que o seu gémeo pesquisa (somente leitura). Edite o PDF e carregue-o novamente para alterá-lo."
       },
       "toast": {
         "nameRequired": "Dê um nome à nota (ex.: notes.md).",

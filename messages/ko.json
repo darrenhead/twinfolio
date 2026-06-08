@@ -869,7 +869,8 @@
         "imageBody": "이미지는 색인되어 검색할 수 있지만 여기서는 미리보거나 편집할 수 없습니다.",
         "binaryBody": "이 파일은 색인되어 검색할 수 있지만 여기서는 텍스트로 미리보거나 편집할 수 없습니다.",
         "replaceHint": "교체하려면 삭제 후 다시 업로드하세요.",
-        "binaryBodyLocal": "Word, PowerPoint, Excel 문서는 로컬 백엔드에서 텍스트가 추출되지 않습니다 — 근거로 사용하려면 Gemini File Search로 전환하세요. PDF, 텍스트, 이미지는 문제없이 색인됩니다."
+        "binaryBodyLocal": "Word, PowerPoint, Excel 문서는 로컬 백엔드에서 텍스트가 추출되지 않습니다 — 근거로 사용하려면 Gemini File Search로 전환하세요. PDF, 텍스트, 이미지는 문제없이 색인됩니다.",
+        "extractedNote": "추출된 텍스트 — 트윈이 검색하는 대상입니다(읽기 전용). 변경하려면 PDF를 편집한 후 다시 업로드하세요."
       },
       "toast": {
         "nameRequired": "노트에 이름을 지정하세요(예: notes.md).",

@@ -2,8 +2,9 @@ import { notFound } from "next/navigation";
 
 import { config } from "@/lib/config";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
-import { isTextExt } from "@/lib/rag/corpus-formats";
-import { canWriteCorpus, corpusFileExists, readCorpusFile } from "@/lib/rag/corpus-store";
+import { isPdfExt, isTextExt } from "@/lib/rag/corpus-formats";
+import { canWriteCorpus, corpusFileExists, readCorpusFile, readCorpusPdfs } from "@/lib/rag/corpus-store";
+import { extractPdfText } from "@/lib/rag/pdf-extract";
 import { safeExistingName, DELETABLE_EXT } from "@/lib/rag/corpus-name";
 import { CorpusDocEditor } from "@/components/admin/corpus-doc-editor";
 
@@ -30,11 +31,27 @@ export default async function KnowledgeDocPage({ params }: { params: Promise<{ i
   if (!safe) notFound();
 
   // Rich formats (PDF, Office docs, images) aren't UTF-8 — show the binary notice
-  // instead of the text editor.
+  // instead of the text editor. EXCEPTION: a PDF on the local backend is text-
+  // extracted via unpdf, so surface that extracted text (read-only) — the owner
+  // can SEE exactly what their twin searches instead of a blank "binary" panel.
   if (!isTextExt(safe)) {
     if (!(await corpusFileExists(safe))) notFound();
+    let extractedText = "";
+    if (backend === "local" && isPdfExt(safe)) {
+      const pdf = (await readCorpusPdfs()).find((p) => p.name === safe);
+      if (pdf) extractedText = await extractPdfText(pdf.bytes);
+    }
     return (
-      <CorpusDocEditor creating={false} name={safe} initialText="" mode="binary" canWrite={canWrite} hasGemini={hasGemini} backend={backend} />
+      <CorpusDocEditor
+        creating={false}
+        name={safe}
+        initialText=""
+        mode="binary"
+        canWrite={canWrite}
+        hasGemini={hasGemini}
+        backend={backend}
+        extractedText={extractedText}
+      />
     );
   }
 

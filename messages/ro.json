@@ -869,7 +869,8 @@
         "imageBody": "Imaginile sunt indexate și pot fi căutate, dar nu pot fi previzualizate sau editate aici.",
         "binaryBody": "Acest fișier este indexat și poate fi căutat, dar nu poate fi previzualizat sau editat ca text aici.",
         "replaceHint": "Șterge și reîncarcă pentru a-l înlocui.",
-        "binaryBodyLocal": "Documentele Word, PowerPoint și Excel nu au textul extras pe backendul local — comută la Gemini File Search pentru a le fundamenta. PDF-urile, textul și imaginile se indexează corect."
+        "binaryBodyLocal": "Documentele Word, PowerPoint și Excel nu au textul extras pe backendul local — comută la Gemini File Search pentru a le fundamenta. PDF-urile, textul și imaginile se indexează corect.",
+        "extractedNote": "Text extras — acesta este conținutul pe care îl caută geamănul tău (doar citire). Editează PDF-ul și încarcă-l din nou pentru a-l modifica."
       },
       "toast": {
         "nameRequired": "Dă notiței un nume (de ex. notes.md).",

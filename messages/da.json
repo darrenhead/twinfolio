@@ -869,7 +869,8 @@
         "imageBody": "Billeder er indekseret og søgbare, men kan ikke forhåndsvises eller redigeres her.",
         "binaryBody": "Denne fil er indekseret og søgbar, men kan ikke forhåndsvises eller redigeres som tekst her.",
         "replaceHint": "Slet og upload igen for at erstatte den.",
-        "binaryBodyLocal": "Word-, PowerPoint- og Excel-dokumenter får ikke udtrukket tekst på den lokale backend — skift til Gemini File Search for at bruge dem som grundlag. PDF'er, tekst og billeder indekseres fint."
+        "binaryBodyLocal": "Word-, PowerPoint- og Excel-dokumenter får ikke udtrukket tekst på den lokale backend — skift til Gemini File Search for at bruge dem som grundlag. PDF'er, tekst og billeder indekseres fint.",
+        "extractedNote": "Udtrukket tekst — det er den, din tvilling søger i (skrivebeskyttet). Rediger PDF’en, og upload den igen for at ændre den."
       },
       "toast": {
         "nameRequired": "Giv noten et navn (f.eks. notes.md).",

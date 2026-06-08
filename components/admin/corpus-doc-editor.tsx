@@ -31,6 +31,10 @@ type Props = {
   /** Active retrieval backend — only File Search text-extracts PDFs/Office docs,
    *  so the "binary, can't preview" notice tells the honest truth per backend. */
   backend: "local" | "filesearch" | "none";
+  /** For a PDF on the local backend: the unpdf-extracted text the twin actually
+   *  searches. Shown read-only so the owner can SEE the extraction worked. Empty
+   *  for non-PDFs, File Search (Gemini owns the extraction), or scanned PDFs. */
+  extractedText?: string;
 };
 
 /**
@@ -39,7 +43,7 @@ type Props = {
  * notice for a PDF. Saving (optionally) re-indexes so the twin's memory reflects
  * the change. Degrades to view-only when the corpus isn't writable here.
  */
-export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, hasGemini, backend }: Props) {
+export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, hasGemini, backend, extractedText }: Props) {
   const router = useRouter();
   const t = useTranslations("adminKnowledge");
   const readOnly = !canWrite;
@@ -180,7 +184,16 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
       </div>
 
       {/* Body */}
-      {mode === "binary" ? (
+      {mode === "binary" && extractedText ? (
+        // A PDF on the local backend: show the unpdf-extracted text the twin
+        // searches, read-only, so the owner can SEE the extraction worked.
+        <div className="flex min-h-0 flex-1 flex-col gap-2">
+          <p className="text-muted-foreground text-xs">{t("docEditor.binary.extractedNote")}</p>
+          <div className="bg-muted/20 text-foreground/90 min-h-0 flex-1 overflow-auto rounded-xl border border-border p-4 text-sm leading-relaxed whitespace-pre-wrap">
+            {extractedText}
+          </div>
+        </div>
+      ) : mode === "binary" ? (
         <div className="bg-muted/20 flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-border px-6 py-16 text-center">
           <FileText className="text-muted-foreground/60 size-8" aria-hidden />
           <p className="text-foreground mt-3 text-sm font-medium">

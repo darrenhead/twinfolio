@@ -869,7 +869,8 @@
         "imageBody": "Images are indexed and searchable, but can’t be previewed or edited here.",
         "binaryBody": "This file is indexed and searchable, but can’t be previewed or edited as text here.",
         "replaceHint": "Delete and re-upload to replace it.",
-        "binaryBodyLocal": "Word, PowerPoint & Excel docs aren’t text-extracted on the local backend — switch to Gemini File Search to ground them. PDFs, text & images index fine."
+        "binaryBodyLocal": "Word, PowerPoint & Excel docs aren’t text-extracted on the local backend — switch to Gemini File Search to ground them. PDFs, text & images index fine.",
+        "extractedNote": "Extracted text — this is what your twin searches (read-only). Edit the PDF and re-upload to change it."
       },
       "toast": {
         "nameRequired": "Give the note a name (e.g. notes.md).",

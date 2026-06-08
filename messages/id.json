@@ -869,7 +869,8 @@
         "imageBody": "Gambar diindeks dan dapat dicari, tetapi tidak dapat dipratinjau atau diedit di sini.",
         "binaryBody": "File ini diindeks dan dapat dicari, tetapi tidak dapat dipratinjau atau diedit sebagai teks di sini.",
         "replaceHint": "Hapus dan unggah ulang untuk menggantinya.",
-        "binaryBodyLocal": "Dokumen Word, PowerPoint & Excel tidak diekstrak teksnya di backend lokal — beralihlah ke Gemini File Search untuk menjadikannya dasar jawaban. PDF, teks & gambar terindeks dengan baik."
+        "binaryBodyLocal": "Dokumen Word, PowerPoint & Excel tidak diekstrak teksnya di backend lokal — beralihlah ke Gemini File Search untuk menjadikannya dasar jawaban. PDF, teks & gambar terindeks dengan baik.",
+        "extractedNote": "Teks yang diekstrak — inilah yang dicari oleh twin Anda (hanya-baca). Edit PDF dan unggah ulang untuk mengubahnya."
       },
       "toast": {
         "nameRequired": "Beri nama pada catatan (mis. notes.md).",

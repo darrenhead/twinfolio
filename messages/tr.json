@@ -869,7 +869,8 @@
         "imageBody": "Görseller dizine eklenmiş ve aranabilir durumda, ancak burada önizlenemez veya düzenlenemez.",
         "binaryBody": "Bu dosya dizine eklenmiş ve aranabilir durumda, ancak burada metin olarak önizlenemez veya düzenlenemez.",
         "replaceHint": "Değiştirmek için silip yeniden yükleyin.",
-        "binaryBodyLocal": "Word, PowerPoint ve Excel belgelerinden yerel arka uçta metin çıkarılmaz — bunları temel almak için Gemini File Search’e geçin. PDF, metin ve görseller sorunsuz dizine eklenir."
+        "binaryBodyLocal": "Word, PowerPoint ve Excel belgelerinden yerel arka uçta metin çıkarılmaz — bunları temel almak için Gemini File Search’e geçin. PDF, metin ve görseller sorunsuz dizine eklenir.",
+        "extractedNote": "Çıkarılan metin — ikiziniz bunu arar (salt okunur). Değiştirmek için PDF’i düzenleyip yeniden yükleyin."
       },
       "toast": {
         "nameRequired": "Nota bir ad verin (ör. notes.md).",

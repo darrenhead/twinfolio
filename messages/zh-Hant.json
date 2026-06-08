@@ -869,7 +869,8 @@
         "imageBody": "圖片已建立索引且可供搜尋，但無法在此預覽或編輯。",
         "binaryBody": "此檔案已建立索引且可供搜尋，但無法在此以文字預覽或編輯。",
         "replaceHint": "刪除後重新上傳即可替換。",
-        "binaryBodyLocal": "Word、PowerPoint 與 Excel 文件在本機後端不會進行文字擷取——請切換到 Gemini File Search 以將它們作為依據。PDF、文字與圖片可正常建立索引。"
+        "binaryBodyLocal": "Word、PowerPoint 與 Excel 文件在本機後端不會進行文字擷取——請切換到 Gemini File Search 以將它們作為依據。PDF、文字與圖片可正常建立索引。",
+        "extractedNote": "擷取出的文字——這就是你的分身搜尋的內容（唯讀）。若要修改，請編輯 PDF 後重新上傳。"
       },
       "toast": {
         "nameRequired": "為筆記命名（例如 notes.md）。",

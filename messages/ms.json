@@ -869,7 +869,8 @@
         "imageBody": "Imej diindeks dan boleh dicari, tetapi tidak boleh dipratonton atau disunting di sini.",
         "binaryBody": "Fail ini diindeks dan boleh dicari, tetapi tidak boleh dipratonton atau disunting sebagai teks di sini.",
         "replaceHint": "Padam dan muat naik semula untuk menggantikannya.",
-        "binaryBodyLocal": "Dokumen Word, PowerPoint & Excel tidak diekstrak teksnya pada backend tempatan — tukar kepada Gemini File Search untuk menjadikannya asas grounding. PDF, teks & imej diindeks dengan baik."
+        "binaryBodyLocal": "Dokumen Word, PowerPoint & Excel tidak diekstrak teksnya pada backend tempatan — tukar kepada Gemini File Search untuk menjadikannya asas grounding. PDF, teks & imej diindeks dengan baik.",
+        "extractedNote": "Teks yang diekstrak — inilah yang dicari oleh kembar anda (baca sahaja). Edit PDF dan muat naik semula untuk mengubahnya."
       },
       "toast": {
         "nameRequired": "Beri nota itu nama (cth. notes.md).",

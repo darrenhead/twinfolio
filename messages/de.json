@@ -869,7 +869,8 @@
         "imageBody": "Bilder sind indexiert und durchsuchbar, können hier aber nicht in der Vorschau angezeigt oder bearbeitet werden.",
         "binaryBody": "Diese Datei ist indexiert und durchsuchbar, kann hier aber nicht als Text in der Vorschau angezeigt oder bearbeitet werden.",
         "replaceHint": "Zum Ersetzen löschen und erneut hochladen.",
-        "binaryBodyLocal": "Aus Word-, PowerPoint- und Excel-Dokumenten wird im lokalen Backend kein Text extrahiert — wechsle zu Gemini File Search, um sie als Grundlage zu nutzen. PDFs, Text und Bilder werden problemlos indexiert."
+        "binaryBodyLocal": "Aus Word-, PowerPoint- und Excel-Dokumenten wird im lokalen Backend kein Text extrahiert — wechsle zu Gemini File Search, um sie als Grundlage zu nutzen. PDFs, Text und Bilder werden problemlos indexiert.",
+        "extractedNote": "Extrahierter Text — darin sucht dein Twin (schreibgeschützt). Bearbeite das PDF und lade es erneut hoch, um ihn zu ändern."
       },
       "toast": {
         "nameRequired": "Gib der Notiz einen Namen (z. B. notes.md).",
