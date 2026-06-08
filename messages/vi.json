@@ -115,7 +115,8 @@
     },
     "openSidebar": "Mở thanh bên",
     "closeSidebar": "Đóng thanh bên",
-    "getInTouch": "Liên hệ"
+    "getInTouch": "Liên hệ",
+    "editSite": "Chỉnh sửa trang"
   },
   "adminNav": {
     "dashboard": "Bảng điều khiển",
@@ -1376,6 +1377,13 @@
         "dropzone": "Thả một résumé hoặc tài liệu — hoặc nhấp để duyệt",
         "inCorpus": "{count} trong kho dữ liệu",
         "pdfLocalNote": "Trên trí nhớ cục bộ, PDF và tài liệu Office không được trích xuất văn bản — dán văn bản ở trên, hoặc chuyển sang backend File Search (Gemini) trong Settings để xử lý PDF. Văn bản, Markdown và hình ảnh được lập chỉ mục tốt."
+      },
+      "backend": {
+        "title": "Bộ nhớ nên được lưu ở đâu?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Lập chỉ mục PDF, tài liệu Office và hình ảnh thông qua khóa Gemini của bạn — phạm vi đầy đủ nhất.",
+        "localLabel": "Vector cục bộ",
+        "localDesc": "Văn bản và hình ảnh, được nhúng bằng khóa OpenRouter của bạn — không trích xuất văn bản từ PDF."
       }
     },
     "review": {

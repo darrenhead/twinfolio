@@ -115,7 +115,8 @@
     },
     "openSidebar": "サイドバーを開く",
     "closeSidebar": "サイドバーを閉じる",
-    "getInTouch": "お問い合わせ"
+    "getInTouch": "お問い合わせ",
+    "editSite": "サイトを編集"
   },
   "adminNav": {
     "dashboard": "ダッシュボード",
@@ -1376,6 +1377,13 @@
         "dropzone": "履歴書や文書をドロップ — またはクリックして参照",
         "inCorpus": "コーパスに{count}件",
         "pdfLocalNote": "ローカルの記憶では、PDF や Office 文書はテキスト抽出されません — 上にテキストを貼り付けるか、PDF の場合は設定で File Search バックエンド（Gemini）に切り替えてください。テキスト、Markdown、画像は問題なくインデックス化されます。"
+      },
+      "backend": {
+        "title": "メモリの保存先はどこにしますか？",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Gemini キーで PDF、Office ドキュメント、画像をインデックス化します。最も広い対応範囲です。",
+        "localLabel": "ローカルベクトル",
+        "localDesc": "テキストと画像を OpenRouter キーで埋め込みます。PDF からのテキスト抽出はありません。"
       }
     },
     "review": {

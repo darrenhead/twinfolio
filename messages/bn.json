@@ -115,7 +115,8 @@
     },
     "openSidebar": "সাইডবার খুলুন",
     "closeSidebar": "সাইডবার বন্ধ করুন",
-    "getInTouch": "যোগাযোগ করুন"
+    "getInTouch": "যোগাযোগ করুন",
+    "editSite": "সাইট সম্পাদনা করুন"
   },
   "adminNav": {
     "dashboard": "ড্যাশবোর্ড",
@@ -1376,6 +1377,13 @@
         "dropzone": "একটি রেজ্যুমে বা নথি রাখুন — অথবা ব্রাউজ করতে ক্লিক করুন",
         "inCorpus": "কর্পাসে {count}টি",
         "pdfLocalNote": "স্থানীয় স্মৃতিতে, PDF ও Office ডকুমেন্টের টেক্সট-নিষ্কাশন হয় না — উপরে টেক্সট পেস্ট করুন, অথবা PDF-এর জন্য সেটিংসে File Search ব্যাকএন্ডে (Gemini) পরিবর্তন করুন। টেক্সট, Markdown ও ছবি ঠিকঠাক ইনডেক্স হয়।"
+      },
+      "backend": {
+        "title": "মেমরি কোথায় থাকবে?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "আপনার Gemini কী দিয়ে PDF, Office নথি ও ছবি ইনডেক্স করে — সবচেয়ে পূর্ণ কভারেজ।",
+        "localLabel": "লোকাল ভেক্টর",
+        "localDesc": "টেক্সট ও ছবি, আপনার OpenRouter কী দিয়ে এমবেড করা — কোনো PDF টেক্সট নিষ্কাশন নেই।"
       }
     },
     "review": {

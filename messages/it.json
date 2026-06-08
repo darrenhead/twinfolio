@@ -115,7 +115,8 @@
     },
     "openSidebar": "Apri barra laterale",
     "closeSidebar": "Chiudi barra laterale",
-    "getInTouch": "Contattami"
+    "getInTouch": "Contattami",
+    "editSite": "Modifica sito"
   },
   "adminNav": {
     "dashboard": "Dashboard",
@@ -1376,6 +1377,13 @@
         "dropzone": "Trascina un curriculum o un documento — oppure clicca per sfogliare",
         "inCorpus": "{count} nel corpus",
         "pdfLocalNote": "Con la memoria locale, i PDF e i documenti Office non vengono estratti come testo — incolla il testo qui sopra, oppure passa al backend File Search (Gemini) in Impostazioni per i PDF. Testo, Markdown e immagini si indicizzano senza problemi."
+      },
+      "backend": {
+        "title": "Dove archiviare la memoria?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Indicizza PDF, documenti Office e immagini tramite la tua chiave Gemini: copertura più completa.",
+        "localLabel": "Vettori locali",
+        "localDesc": "Testo e immagini, incorporati con la tua chiave OpenRouter: nessuna estrazione di testo dai PDF."
       }
     },
     "review": {

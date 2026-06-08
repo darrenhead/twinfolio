@@ -115,7 +115,8 @@
     },
     "openSidebar": "Buksan ang sidebar",
     "closeSidebar": "Isara ang sidebar",
-    "getInTouch": "Makipag-ugnayan"
+    "getInTouch": "Makipag-ugnayan",
+    "editSite": "I-edit ang site"
   },
   "adminNav": {
     "dashboard": "Dashboard",
@@ -1376,6 +1377,13 @@
         "dropzone": "Maghulog ng résumé o dokumento — o mag-click para mag-browse",
         "inCorpus": "{count} sa corpus",
         "pdfLocalNote": "Sa lokal na memorya, hindi nakukuha ang teksto ng mga PDF at Office na dokumento — i-paste ang teksto sa itaas, o lumipat sa File Search backend (Gemini) sa Settings para sa mga PDF. Maayos na na-iindex ang Text, Markdown at mga larawan."
+      },
+      "backend": {
+        "title": "Saan dapat manatili ang memorya?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Nag-iindex ng mga PDF, dokumento ng Office at larawan gamit ang iyong Gemini key — ang pinakakumpletong saklaw.",
+        "localLabel": "Lokal na vectors",
+        "localDesc": "Teksto at larawan, naka-embed gamit ang iyong OpenRouter key — walang pag-extract ng teksto mula sa PDF."
       }
     },
     "review": {

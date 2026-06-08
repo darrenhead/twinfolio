@@ -115,7 +115,8 @@
     },
     "openSidebar": "Zijbalk openen",
     "closeSidebar": "Zijbalk sluiten",
-    "getInTouch": "Neem contact op"
+    "getInTouch": "Neem contact op",
+    "editSite": "Site bewerken"
   },
   "adminNav": {
     "dashboard": "Dashboard",
@@ -1376,6 +1377,13 @@
         "dropzone": "Zet een cv of document neer — of klik om te bladeren",
         "inCorpus": "{count} in corpus",
         "pdfLocalNote": "Op lokaal geheugen worden pdf's en Office-documenten niet via tekst geëxtraheerd — plak de tekst hierboven, of schakel in Instellingen over naar de File Search-backend (Gemini) voor pdf's. Tekst, Markdown en afbeeldingen worden prima geïndexeerd."
+      },
+      "backend": {
+        "title": "Waar moet het geheugen wonen?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Indexeert pdf's, Office-documenten en afbeeldingen via je Gemini-sleutel — de volledigste dekking.",
+        "localLabel": "Lokale vectoren",
+        "localDesc": "Tekst en afbeeldingen, ingebed met je OpenRouter-sleutel — geen PDF-tekstextractie."
       }
     },
     "review": {

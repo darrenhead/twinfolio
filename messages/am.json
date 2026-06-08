@@ -115,7 +115,8 @@
     },
     "openSidebar": "የጎን አሞሌ ክፈት",
     "closeSidebar": "የጎን አሞሌ ዝጋ",
-    "getInTouch": "ያግኙን"
+    "getInTouch": "ያግኙን",
+    "editSite": "ጣቢያን አርትዕ"
   },
   "adminNav": {
     "dashboard": "ዳሽቦርድ",
@@ -1376,6 +1377,13 @@
         "dropzone": "résumé ወይም ሰነድ ይጣሉ — ወይም ለማሰስ ይጫኑ",
         "inCorpus": "{count} በኮርፐስ ውስጥ",
         "pdfLocalNote": "በአካባቢ ማስታወስ ላይ፣ PDFs እና የ Office ሰነዶች ጽሑፍ-አይወጣላቸውም — ከላይ ጽሑፉን ይለጥፉ፣ ወይም ለ PDFs በቅንብሮች ውስጥ ወደ File Search backend (Gemini) ይቀይሩ። ጽሑፍ፣ Markdown እና ምስሎች በደንብ ይጠቆማሉ።"
+      },
+      "backend": {
+        "title": "ማስታወሻ የት መኖር አለበት?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "በ Gemini ቁልፍዎ በኩል PDF፣ Office ሰነዶችን እና ምስሎችን ኢንዴክስ ያደርጋል — ሙሉ ሽፋን።",
+        "localLabel": "የአካባቢ ቬክተሮች",
+        "localDesc": "ጽሑፍ እና ምስሎች፣ በ OpenRouter ቁልፍዎ የተካተቱ — የ PDF ጽሑፍ ማውጣት የለም።"
       }
     },
     "review": {

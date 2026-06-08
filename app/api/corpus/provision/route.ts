@@ -38,16 +38,26 @@ export async function POST(req: Request) {
 
   const contentDir = resolve(process.cwd(), config.rag.contentDir);
 
-  // The pasted "your story" from onboarding (not yet persisted to config).
-  const body = (await req.json().catch(() => ({}))) as { seedText?: string };
+  // The pasted "your story" from onboarding (not yet persisted to config), plus
+  // an OPTIONAL backend override so onboarding can provision File Search BEFORE
+  // the chosen backend is saved to twinfolio.json (the owner picked Gemini for
+  // PDFs/docs). Falls back to the persisted config.rag.backend. Owner-gated above.
+  const body = (await req.json().catch(() => ({}))) as {
+    seedText?: string;
+    backend?: "local" | "filesearch";
+  };
   const seed = (body.seedText ?? "").trim();
+  const backend =
+    body.backend === "local" || body.backend === "filesearch"
+      ? body.backend
+      : config.rag.backend;
 
   // ── Local backend: write the seed to the corpus store, rebuild the embeddings
   //    index, and return. Persists to Vercel Blob in prod (updatable with NO
   //    redeploy) or the content dir in dev — never the File Search store.
   //    Embeddings run through OpenRouter, so this branch needs an OpenRouter key
   //    (the same one that powers chat) — NOT a Gemini key.
-  if (config.rag.backend === "local") {
+  if (backend === "local") {
     if (!hasOpenRouter()) {
       return NextResponse.json(
         {

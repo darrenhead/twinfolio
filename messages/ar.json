@@ -115,7 +115,8 @@
     },
     "openSidebar": "فتح الشريط الجانبي",
     "closeSidebar": "إغلاق الشريط الجانبي",
-    "getInTouch": "تواصل معي"
+    "getInTouch": "تواصل معي",
+    "editSite": "تحرير الموقع"
   },
   "adminNav": {
     "dashboard": "لوحة التحكم",
@@ -1376,6 +1377,13 @@
         "dropzone": "أسقِط سيرة ذاتية أو مستندًا — أو انقر للتصفّح",
         "inCorpus": "{count} في المتن",
         "pdfLocalNote": "على الذاكرة المحلية، لا يُستخرَج نص ملفات PDF ومستندات Office — الصق النص أعلاه، أو بدّل إلى خلفية File Search (Gemini) في الإعدادات لملفات PDF. النصوص وMarkdown والصور تُفهرَس جيدًا."
+      },
+      "backend": {
+        "title": "أين يجب أن تُخزَّن الذاكرة؟",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "يفهرس ملفات PDF ومستندات Office والصور عبر مفتاح Gemini الخاص بك — أوسع تغطية.",
+        "localLabel": "متجهات محلية",
+        "localDesc": "النصوص والصور، مضمَّنة بمفتاح OpenRouter الخاص بك — دون استخراج نص PDF."
       }
     },
     "review": {

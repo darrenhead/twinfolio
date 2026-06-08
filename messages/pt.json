@@ -115,7 +115,8 @@
     },
     "openSidebar": "Abrir barra lateral",
     "closeSidebar": "Fechar barra lateral",
-    "getInTouch": "Entre em contato"
+    "getInTouch": "Entre em contato",
+    "editSite": "Editar site"
   },
   "adminNav": {
     "dashboard": "Painel",
@@ -1376,6 +1377,13 @@
         "dropzone": "Solte um currículo ou documento — ou clique para procurar",
         "inCorpus": "{count} no corpus",
         "pdfLocalNote": "Na memória local, PDFs e documentos do Office não têm o texto extraído — cole o texto acima ou troque para o backend File Search (Gemini) em Configurações para PDFs. Texto, Markdown e imagens são indexados normalmente."
+      },
+      "backend": {
+        "title": "Onde a memória deve ficar?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Indexa PDF, documentos do Office e imagens com sua chave do Gemini — a cobertura mais completa.",
+        "localLabel": "Vetores locais",
+        "localDesc": "Texto e imagens, incorporados com sua chave do OpenRouter — sem extração de texto de PDF."
       }
     },
     "review": {

@@ -115,7 +115,8 @@
     },
     "openSidebar": "Seitenleiste öffnen",
     "closeSidebar": "Seitenleiste schließen",
-    "getInTouch": "Kontakt aufnehmen"
+    "getInTouch": "Kontakt aufnehmen",
+    "editSite": "Website bearbeiten"
   },
   "adminNav": {
     "dashboard": "Dashboard",
@@ -1376,6 +1377,13 @@
         "dropzone": "Lege einen Lebenslauf oder ein Dokument ab – oder klicke zum Durchsuchen",
         "inCorpus": "{count} im Korpus",
         "pdfLocalNote": "Im lokalen Gedächtnis werden PDFs & Office-Dokumente nicht per Text extrahiert — füge den Text oben ein oder wechsle in den Einstellungen zum File-Search-Backend (Gemini) für PDFs. Text, Markdown & Bilder werden problemlos indexiert."
+      },
+      "backend": {
+        "title": "Wo soll das Gedächtnis leben?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Indexiert PDFs, Office-Dokumente und Bilder über deinen Gemini-Schlüssel — die vollständigste Abdeckung.",
+        "localLabel": "Lokale Vektoren",
+        "localDesc": "Text und Bilder, eingebettet mit deinem OpenRouter-Schlüssel — keine PDF-Textextraktion."
       }
     },
     "review": {

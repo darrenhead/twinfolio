@@ -115,7 +115,8 @@
     },
     "openSidebar": "Öppna sidofältet",
     "closeSidebar": "Stäng sidofältet",
-    "getInTouch": "Hör av dig"
+    "getInTouch": "Hör av dig",
+    "editSite": "Redigera webbplats"
   },
   "adminNav": {
     "dashboard": "Översikt",
@@ -1376,6 +1377,13 @@
         "dropzone": "Släpp ett CV eller dokument — eller klicka för att bläddra",
         "inCorpus": "{count} i korpusen",
         "pdfLocalNote": "I det lokala minnet textextraheras inte PDF:er och Office-dokument — klistra in texten ovan, eller byt till File Search-backenden (Gemini) i Inställningar för PDF:er. Text, Markdown och bilder indexeras utan problem."
+      },
+      "backend": {
+        "title": "Var ska minnet lagras?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Indexerar PDF, Office-dokument och bilder med din Gemini-nyckel — bredast täckning.",
+        "localLabel": "Lokala vektorer",
+        "localDesc": "Text och bilder, inbäddade med din OpenRouter-nyckel — ingen textextrahering från PDF."
       }
     },
     "review": {

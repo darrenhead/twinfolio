@@ -23,18 +23,30 @@ import { ACCEPT_RICH } from "@/lib/rag/corpus-formats";
 export function CorpusStep({ draft, update, serverFlags, startInterview }: StepProps) {
   const t = useTranslations("onboarding");
   const router = useRouter();
-  const { hasOpenRouter, hasGemini, storeName, contentFiles, ragBackend } = serverFlags;
+  const { hasOpenRouter, hasGemini, storeName, contentFiles } = serverFlags;
+  // The working retrieval backend is the DRAFT's (what gets saved + what we index
+  // into) — NOT the server's persisted one — so a choice made here drives both
+  // indexing and the saved config.
+  const backend = draft.rag.backend;
+  const localBackend = backend === "local";
+  const fileSearchBackend = backend === "filesearch";
+  const noneBackend = backend === "none";
+  // File Search (Gemini) is the more capable store — it text-extracts PDFs &
+  // Office docs, which the local (OpenRouter) backend can't. So the FIRST time a
+  // Gemini key is present we move the owner onto it, so a dropped résumé PDF
+  // actually indexes. They can switch back to Local below.
+  const didDefaultBackend = React.useRef(false);
+  React.useEffect(() => {
+    if (!didDefaultBackend.current && hasGemini && draft.rag.backend === "local") {
+      didDefaultBackend.current = true;
+      update("rag", { backend: "filesearch" });
+    }
+  }, [hasGemini, draft.rag.backend, update]);
   // "store ready" is a File-Search concept — the local backend writes vectors to
   // a file, not a managed Gemini store — so only treat a store as provisioned on
-  // the filesearch backend.
-  const storeProvisioned = ragBackend === "filesearch" && storeName.trim().length > 0;
-  // The index gate follows the BACKEND, not the Gemini key: local memory embeds
-  // through OpenRouter (no Gemini needed), File Search needs Gemini, and the
-  // none backend doesn't retrieve at all. /api/corpus/provision already routes
-  // by backend, so we only have to mirror its requirement here.
-  const localBackend = ragBackend === "local";
-  const fileSearchBackend = ragBackend === "filesearch";
-  const noneBackend = ragBackend === "none";
+  // the filesearch backend. The index gate mirrors /api/corpus/provision's
+  // requirement: local needs OpenRouter, File Search needs Gemini, none is off.
+  const storeProvisioned = fileSearchBackend && storeName.trim().length > 0;
   const canIndex = localBackend ? hasOpenRouter : fileSearchBackend ? hasGemini : false;
   // The interview PRODUCES corpus content, so it doesn't need a pre-provisioned
   // store. Text mode needs OpenRouter; voice mode needs Gemini — either one lets
@@ -53,7 +65,9 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
       const res = await fetch("/api/corpus/provision", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ seedText }),
+        // Send the chosen backend so the route can provision File Search BEFORE
+        // the draft is saved (the owner picked Gemini for PDFs/docs).
+        body: JSON.stringify({ seedText, backend }),
       });
       const data = (await res.json().catch(() => null)) as
         | { storeName?: string; indexed?: number; note?: string; message?: string; error?: string }
@@ -74,7 +88,7 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
     } finally {
       setProvisioning(false);
     }
-  }, [seedText, refresh, t]);
+  }, [seedText, backend, refresh, t]);
 
   const handleStartInterview = React.useCallback(() => {
     // Launch in place — the interview takes over the main area and returns here
@@ -103,6 +117,13 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
           <KeyField provider="gemini" label={t("corpus.keys.geminiLabel")} present={hasGemini} onSaved={refresh} />
         </div>
       </CollapsibleSection>
+
+      {/* Backend choice — only meaningful once Gemini unlocks File Search. File
+          Search text-extracts PDFs/Office docs; Local (OpenRouter) does text +
+          images only. We default Gemini users to File Search above. */}
+      {hasGemini && !noneBackend ? (
+        <BackendChoice value={backend} onChange={(b) => update("rag", { backend: b })} />
+      ) : null}
 
       {/* HERO: the interview — the richest path. The TEXT interview runs on the
           chat key (OpenRouter, set in the Models step); a Gemini key ADDS realtime
@@ -147,7 +168,7 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
           placeholder={t("corpus.manual.storyPlaceholder")}
           rows={4}
         />
-        <StoryFiles contentFiles={contentFiles} onUploaded={refresh} backend={ragBackend} />
+        <StoryFiles contentFiles={contentFiles} onUploaded={refresh} backend={backend} />
 
         {storeProvisioned ? (
           // File-Search-specific: only the Gemini backend has a managed store to
@@ -297,6 +318,62 @@ function StoryFiles({
         </p>
       ) : null}
     </>
+  );
+}
+
+/**
+ * Two-card chooser for the retrieval backend, shown once a Gemini key unlocks
+ * File Search. File Search handles every format (incl. PDFs/Office docs) via the
+ * managed Gemini store; Local embeds text + image captions through OpenRouter.
+ */
+function BackendChoice({
+  value,
+  onChange,
+}: {
+  value: ServerFlags["ragBackend"];
+  onChange: (b: "local" | "filesearch") => void;
+}) {
+  const t = useTranslations("onboarding");
+  const opts = [
+    {
+      key: "filesearch" as const,
+      label: t("corpus.backend.fileSearchLabel"),
+      desc: t("corpus.backend.fileSearchDesc"),
+    },
+    {
+      key: "local" as const,
+      label: t("corpus.backend.localLabel"),
+      desc: t("corpus.backend.localDesc"),
+    },
+  ];
+  return (
+    <section className="space-y-2">
+      <p className="text-sm font-medium">{t("corpus.backend.title")}</p>
+      <div className="grid gap-2 sm:grid-cols-2">
+        {opts.map((o) => {
+          const active = value === o.key;
+          return (
+            <button
+              key={o.key}
+              type="button"
+              onClick={() => onChange(o.key)}
+              aria-pressed={active}
+              className={cn(
+                "rounded-lg border p-3 text-start transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30",
+                active
+                  ? "border-primary bg-primary/[0.04]"
+                  : "border-border hover:border-primary/40",
+              )}
+            >
+              <span className="block text-sm font-medium">{o.label}</span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                {o.desc}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 

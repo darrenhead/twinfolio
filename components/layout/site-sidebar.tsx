@@ -4,6 +4,7 @@ import { useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
+import { SquarePen } from "lucide-react"
 
 import { localeDir } from "@/lib/i18n/config"
 import { HugeiconsIcon } from "@hugeicons/react"
@@ -80,6 +81,7 @@ export function SiteSidebar({
   brandLabel,
   poweredBy = false,
   hasProjects = false,
+  isOwner = false,
 }: {
   name: string
   avatar?: string
@@ -91,6 +93,9 @@ export function SiteSidebar({
   poweredBy?: boolean
   /** Whether the owner has any projects — hides the Projects nav item when none. */
   hasProjects?: boolean
+  /** The authenticated owner (or local dev) — shows the "Edit site" link into
+   *  the Studio. Never set for public visitors. */
+  isOwner?: boolean
 }) {
   const pathname = usePathname()
   const t = useTranslations("nav")
@@ -189,6 +194,22 @@ export function SiteSidebar({
 
       <SidebarFooter className="gap-2 pb-[max(env(safe-area-inset-bottom),16px)]">
         <SidebarMenu>
+          {/* Owner-only: a way back into the Studio to edit content. Hidden
+              from public visitors (isOwner is false for them). */}
+          {isOwner ? (
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                tooltip={t("editSite")}
+                className={MENU_BUTTON_BASE}
+              >
+                <Link href="/admin">
+                  <SquarePen className="size-[22px]" strokeWidth={1.5} />
+                  <span className={COLLAPSED_HIDE}>{t("editSite")}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ) : null}
           <SidebarMenuItem>
             <ThemeToggleRow />
           </SidebarMenuItem>

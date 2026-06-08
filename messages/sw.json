@@ -115,7 +115,8 @@
     },
     "openSidebar": "Fungua kibanio",
     "closeSidebar": "Funga kibanio",
-    "getInTouch": "Wasiliana nami"
+    "getInTouch": "Wasiliana nami",
+    "editSite": "Hariri tovuti"
   },
   "adminNav": {
     "dashboard": "Dashibodi",
@@ -1376,6 +1377,13 @@
         "dropzone": "Dondoa wasifu au hati — au bofya kuvinjari",
         "inCorpus": "{count} katika korasi",
         "pdfLocalNote": "Kwenye kumbukumbu ya ndani, PDF na hati za Office hazitolewi maandishi — bandika maandishi hapo juu, au badilisha kwenda backend ya File Search (Gemini) katika Mipangilio kwa ajili ya PDF. Maandishi, Markdown na picha huorodheshwa vizuri."
+      },
+      "backend": {
+        "title": "Kumbukumbu inapaswa kuhifadhiwa wapi?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Huorodhesha PDF, hati za Office na picha kwa kutumia ufunguo wako wa Gemini — ufikiaji kamili zaidi.",
+        "localLabel": "Vekta za ndani",
+        "localDesc": "Maandishi na picha, zilizopachikwa kwa ufunguo wako wa OpenRouter — bila kutoa maandishi kutoka PDF."
       }
     },
     "review": {

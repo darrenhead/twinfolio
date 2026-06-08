@@ -115,7 +115,8 @@
     },
     "openSidebar": "باز کردن نوار کناری",
     "closeSidebar": "بستن نوار کناری",
-    "getInTouch": "تماس بگیرید"
+    "getInTouch": "تماس بگیرید",
+    "editSite": "ویرایش سایت"
   },
   "adminNav": {
     "dashboard": "داشبورد",
@@ -1376,6 +1377,13 @@
         "dropzone": "یک رزومه یا سند را بیندازید — یا برای مرور کلیک کنید",
         "inCorpus": "{count} در پیکره",
         "pdfLocalNote": "در حافظهٔ محلی، متن PDFها و اسناد Office استخراج نمی‌شود — متن را در بالا جای‌گذاری کنید، یا برای PDFها در تنظیمات به بک‌اند File Search (Gemini) جابه‌جا شوید. متن، Markdown و تصاویر به‌خوبی نمایه‌گذاری می‌شوند."
+      },
+      "backend": {
+        "title": "حافظه کجا باید زندگی کند؟",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "فایل‌های PDF، اسناد Office و تصاویر را با کلید Gemini شما فهرست می‌کند — کامل‌ترین پوشش.",
+        "localLabel": "بردارهای محلی",
+        "localDesc": "متن و تصاویر، جاسازی‌شده با کلید OpenRouter شما — بدون استخراج متن از PDF."
       }
     },
     "review": {

@@ -115,7 +115,8 @@
     },
     "openSidebar": "เปิดแถบด้านข้าง",
     "closeSidebar": "ปิดแถบด้านข้าง",
-    "getInTouch": "ติดต่อ"
+    "getInTouch": "ติดต่อ",
+    "editSite": "แก้ไขเว็บไซต์"
   },
   "adminNav": {
     "dashboard": "แดชบอร์ด",
@@ -1376,6 +1377,13 @@
         "dropzone": "วางเรซูเม่หรือเอกสาร — หรือคลิกเพื่อเรียกดู",
         "inCorpus": "{count} ในคลังข้อมูล",
         "pdfLocalNote": "บนความจำภายในเครื่อง PDF & เอกสาร Office จะไม่ถูกแยกข้อความ — วางข้อความด้านบน หรือสลับไปใช้แบ็กเอนด์ File Search (Gemini) ในการตั้งค่าสำหรับ PDF ข้อความ Markdown & รูปภาพสร้างดัชนีได้ตามปกติ"
+      },
+      "backend": {
+        "title": "ความจำควรอยู่ที่ไหน?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "สร้างดัชนีไฟล์ PDF เอกสาร Office และรูปภาพผ่านคีย์ Gemini ของคุณ — ครอบคลุมมากที่สุด",
+        "localLabel": "เวกเตอร์ในเครื่อง",
+        "localDesc": "ข้อความและรูปภาพ ฝังด้วยคีย์ OpenRouter ของคุณ — ไม่มีการแยกข้อความจาก PDF"
       }
     },
     "review": {

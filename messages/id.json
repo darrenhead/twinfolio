@@ -115,7 +115,8 @@
     },
     "openSidebar": "Buka bilah sisi",
     "closeSidebar": "Tutup bilah sisi",
-    "getInTouch": "Hubungi saya"
+    "getInTouch": "Hubungi saya",
+    "editSite": "Edit situs"
   },
   "adminNav": {
     "dashboard": "Dasbor",
@@ -1376,6 +1377,13 @@
         "dropzone": "Letakkan résumé atau dokumen — atau klik untuk menjelajah",
         "inCorpus": "{count} di korpus",
         "pdfLocalNote": "Pada memori lokal, PDF & dokumen Office tidak diekstrak teksnya — tempel teksnya di atas, atau beralih ke backend File Search (Gemini) di Pengaturan untuk PDF. Teks, Markdown & gambar terindeks dengan baik."
+      },
+      "backend": {
+        "title": "Di mana memori sebaiknya disimpan?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Mengindeks PDF, dokumen Office, dan gambar melalui kunci Gemini Anda — cakupan paling lengkap.",
+        "localLabel": "Vektor lokal",
+        "localDesc": "Teks dan gambar, disematkan dengan kunci OpenRouter Anda — tanpa ekstraksi teks PDF."
       }
     },
     "review": {

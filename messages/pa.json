@@ -115,7 +115,8 @@
     },
     "openSidebar": "ਸਾਈਡਬਾਰ ਖੋਲ੍ਹੋ",
     "closeSidebar": "ਸਾਈਡਬਾਰ ਬੰਦ ਕਰੋ",
-    "getInTouch": "ਸੰਪਰਕ ਕਰੋ"
+    "getInTouch": "ਸੰਪਰਕ ਕਰੋ",
+    "editSite": "ਸਾਈਟ ਸੋਧੋ"
   },
   "adminNav": {
     "dashboard": "ਡੈਸ਼ਬੋਰਡ",
@@ -1376,6 +1377,13 @@
         "dropzone": "ਇੱਕ ਰੈਜ਼ਿਊਮੇ ਜਾਂ ਡੌਕ ਛੱਡੋ — ਜਾਂ ਬ੍ਰਾਊਜ਼ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ",
         "inCorpus": "ਕਾਰਪਸ ਵਿੱਚ {count}",
         "pdfLocalNote": "ਸਥਾਨਕ ਯਾਦਾਸ਼ਤ 'ਤੇ, PDF ਅਤੇ Office ਦਸਤਾਵੇਜ਼ਾਂ ਦਾ ਟੈਕਸਟ ਨਹੀਂ ਕੱਢਿਆ ਜਾਂਦਾ — ਉੱਪਰ ਟੈਕਸਟ ਪੇਸਟ ਕਰੋ, ਜਾਂ PDF ਲਈ ਸੈਟਿੰਗਾਂ ਵਿੱਚ File Search ਬੈਕਐਂਡ (Gemini) 'ਤੇ ਬਦਲੋ। ਟੈਕਸਟ, Markdown ਅਤੇ ਚਿੱਤਰ ਚੰਗੀ ਤਰ੍ਹਾਂ ਇੰਡੈਕਸ ਹੁੰਦੇ ਹਨ।"
+      },
+      "backend": {
+        "title": "ਯਾਦਦਾਸ਼ਤ ਕਿੱਥੇ ਰਹੇ?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "ਤੁਹਾਡੀ Gemini ਕੁੰਜੀ ਰਾਹੀਂ PDF, Office ਦਸਤਾਵੇਜ਼ ਤੇ ਤਸਵੀਰਾਂ ਨੂੰ ਇੰਡੈਕਸ ਕਰਦਾ ਹੈ — ਸਭ ਤੋਂ ਪੂਰਾ ਕਵਰੇਜ।",
+        "localLabel": "ਸਥਾਨਕ ਵੈਕਟਰ",
+        "localDesc": "ਪਾਠ ਤੇ ਤਸਵੀਰਾਂ, ਤੁਹਾਡੀ OpenRouter ਕੁੰਜੀ ਨਾਲ ਏਮਬੈੱਡ — ਕੋਈ PDF ਪਾਠ ਕੱਢਣਾ ਨਹੀਂ।"
       }
     },
     "review": {

@@ -115,7 +115,8 @@
     },
     "openSidebar": "Buka bar sisi",
     "closeSidebar": "Tutup bar sisi",
-    "getInTouch": "Hubungi saya"
+    "getInTouch": "Hubungi saya",
+    "editSite": "Sunting laman"
   },
   "adminNav": {
     "dashboard": "Papan pemuka",
@@ -1376,6 +1377,13 @@
         "dropzone": "Letakkan résumé atau dokumen — atau klik untuk melayari",
         "inCorpus": "{count} dalam korpus",
         "pdfLocalNote": "Pada ingatan setempat, PDF & dokumen Office tidak diekstrak teksnya — tampal teks di atas, atau tukar ke bahagian belakang File Search (Gemini) dalam Tetapan untuk PDF. Teks, Markdown & imej diindeks dengan baik."
+      },
+      "backend": {
+        "title": "Di mana ingatan harus disimpan?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Mengindeks PDF, dokumen Office & imej melalui kunci Gemini anda — liputan paling penuh.",
+        "localLabel": "Vektor setempat",
+        "localDesc": "Teks & imej, dibenamkan dengan kunci OpenRouter anda — tiada pengekstrakan teks PDF."
       }
     },
     "review": {

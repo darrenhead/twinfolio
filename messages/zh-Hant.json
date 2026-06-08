@@ -115,7 +115,8 @@
     },
     "openSidebar": "開啟側邊欄",
     "closeSidebar": "關閉側邊欄",
-    "getInTouch": "與我聯絡"
+    "getInTouch": "與我聯絡",
+    "editSite": "編輯網站"
   },
   "adminNav": {
     "dashboard": "儀表板",
@@ -1376,6 +1377,13 @@
         "dropzone": "放入履歷或文件——或點按以瀏覽",
         "inCorpus": "知識庫中有 {count} 個",
         "pdfLocalNote": "在本機記憶上，PDF 與 Office 文件不會被擷取文字——請在上方貼上文字，或在 Settings 中切換到 File Search 後端（Gemini）以處理 PDF。文字、Markdown 與圖片可正常建立索引。"
+      },
+      "backend": {
+        "title": "記憶應該存放在哪裡？",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "透過你的 Gemini 金鑰為 PDF、Office 文件與圖片建立索引——涵蓋最完整。",
+        "localLabel": "本機向量",
+        "localDesc": "文字與圖片，使用你的 OpenRouter 金鑰嵌入——不會擷取 PDF 文字。"
       }
     },
     "review": {

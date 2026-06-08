@@ -115,7 +115,8 @@
     },
     "openSidebar": "បើករបារចំហៀង",
     "closeSidebar": "បិទរបារចំហៀង",
-    "getInTouch": "ទាក់ទងមក"
+    "getInTouch": "ទាក់ទងមក",
+    "editSite": "កែសម្រួលគេហទំព័រ"
   },
   "adminNav": {
     "dashboard": "ផ្ទាំងគ្រប់គ្រង",
@@ -1376,6 +1377,13 @@
         "dropzone": "ដាក់ résumé ឬឯកសារ — ឬចុចដើម្បីរកមើល",
         "inCorpus": "{count} ក្នុងឃ្លាំងចំណេះដឹង",
         "pdfLocalNote": "នៅលើអង្គចងចាំក្នុងតំបន់ ឯកសារ PDF និងឯកសារ Office មិនត្រូវបានស្រង់អត្ថបទទេ — បិទភ្ជាប់អត្ថបទខាងលើ ឬប្តូរទៅ backend File Search (Gemini) នៅក្នុង Settings សម្រាប់ឯកសារ PDF។ អត្ថបទ Markdown និងរូបភាពធ្វើលិបិក្រមបានល្អ។"
+      },
+      "backend": {
+        "title": "តើគួររក្សាទុកការចងចាំនៅឯណា？",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "ធ្វើលិបិក្រមឯកសារ PDF ឯកសារ Office និងរូបភាព តាមរយៈសោ Gemini របស់អ្នក — គ្របដណ្តប់ពេញលេញបំផុត។",
+        "localLabel": "វ៉ិចទ័រក្នុងម៉ាស៊ីន",
+        "localDesc": "អត្ថបទ និងរូបភាព ដែលបង្កប់ដោយសោ OpenRouter របស់អ្នក — គ្មានការទាញយកអត្ថបទពី PDF ទេ។"
       }
     },
     "review": {

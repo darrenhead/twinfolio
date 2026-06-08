@@ -115,7 +115,8 @@
     },
     "openSidebar": "Deschide bara laterală",
     "closeSidebar": "Închide bara laterală",
-    "getInTouch": "Contactează-mă"
+    "getInTouch": "Contactează-mă",
+    "editSite": "Editează site-ul"
   },
   "adminNav": {
     "dashboard": "Panou de control",
@@ -1376,6 +1377,13 @@
         "dropzone": "Trage un CV sau un document — sau apasă pentru a răsfoi",
         "inCorpus": "{count} în corpus",
         "pdfLocalNote": "Pe memoria locală, PDF-urile și documentele Office nu au textul extras — lipește textul mai sus sau comută la backendul File Search (Gemini) în Setări pentru PDF-uri. Textul, Markdown și imaginile se indexează fără probleme."
+      },
+      "backend": {
+        "title": "Unde ar trebui să fie stocată memoria?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Indexează PDF-uri, documente Office și imagini cu cheia ta Gemini — acoperirea cea mai completă.",
+        "localLabel": "Vectori locali",
+        "localDesc": "Text și imagini, încorporate cu cheia ta OpenRouter — fără extragerea textului din PDF."
       }
     },
     "review": {

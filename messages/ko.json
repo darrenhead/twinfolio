@@ -115,7 +115,8 @@
     },
     "openSidebar": "사이드바 열기",
     "closeSidebar": "사이드바 닫기",
-    "getInTouch": "연락하기"
+    "getInTouch": "연락하기",
+    "editSite": "사이트 편집"
   },
   "adminNav": {
     "dashboard": "대시보드",
@@ -1376,6 +1377,13 @@
         "dropzone": "이력서나 문서를 끌어다 놓거나 — 클릭하여 찾아보세요",
         "inCorpus": "코퍼스에 {count}개",
         "pdfLocalNote": "로컬 메모리에서는 PDF 및 Office 문서의 텍스트가 추출되지 않습니다 — 위에 텍스트를 붙여넣거나, PDF의 경우 설정에서 File Search 백엔드(Gemini)로 전환하세요. 텍스트, Markdown, 이미지는 문제없이 색인됩니다."
+      },
+      "backend": {
+        "title": "메모리를 어디에 저장할까요?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Gemini 키로 PDF, Office 문서, 이미지를 색인합니다 — 가장 폭넓은 범위를 지원합니다.",
+        "localLabel": "로컬 벡터",
+        "localDesc": "텍스트와 이미지를 OpenRouter 키로 임베딩합니다 — PDF 텍스트 추출은 없습니다."
       }
     },
     "review": {

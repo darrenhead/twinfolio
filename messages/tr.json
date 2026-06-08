@@ -115,7 +115,8 @@
     },
     "openSidebar": "Kenar çubuğunu aç",
     "closeSidebar": "Kenar çubuğunu kapat",
-    "getInTouch": "İletişime geç"
+    "getInTouch": "İletişime geç",
+    "editSite": "Siteyi düzenle"
   },
   "adminNav": {
     "dashboard": "Panel",
@@ -1376,6 +1377,13 @@
         "dropzone": "Bir özgeçmiş ya da belge bırakın — veya göz atmak için tıklayın",
         "inCorpus": "külliyatta {count}",
         "pdfLocalNote": "Yerel hafızada PDF'ler ve Office belgeleri metin olarak ayıklanmaz — metni yukarıya yapıştırın ya da PDF'ler için Ayarlar'da File Search arka ucuna (Gemini) geçin. Metin, Markdown ve resimler sorunsuz dizinlenir."
+      },
+      "backend": {
+        "title": "Hafıza nerede tutulsun?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "PDF, Office belgelerini ve görselleri Gemini anahtarınız üzerinden dizinler — en kapsamlı kapsama.",
+        "localLabel": "Yerel vektörler",
+        "localDesc": "Metin ve görseller, OpenRouter anahtarınızla gömülür — PDF metin çıkarma yok."
       }
     },
     "review": {

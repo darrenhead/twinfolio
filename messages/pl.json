@@ -115,7 +115,8 @@
     },
     "openSidebar": "Otwórz panel boczny",
     "closeSidebar": "Zamknij panel boczny",
-    "getInTouch": "Skontaktuj się"
+    "getInTouch": "Skontaktuj się",
+    "editSite": "Edytuj witrynę"
   },
   "adminNav": {
     "dashboard": "Pulpit",
@@ -1376,6 +1377,13 @@
         "dropzone": "Upuść CV lub dokument — albo kliknij, aby przeglądać",
         "inCorpus": "{count} w korpusie",
         "pdfLocalNote": "W pamięci lokalnej pliki PDF i dokumenty Office nie mają wyodrębnianego tekstu — wklej tekst powyżej lub przełącz się na backend File Search (Gemini) w Ustawieniach dla plików PDF. Tekst, Markdown i obrazy indeksują się prawidłowo."
+      },
+      "backend": {
+        "title": "Gdzie ma być przechowywana pamięć?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Indeksuje pliki PDF, dokumenty Office i obrazy za pomocą Twojego klucza Gemini — najpełniejszy zakres.",
+        "localLabel": "Wektory lokalne",
+        "localDesc": "Tekst i obrazy, osadzane Twoim kluczem OpenRouter — bez wyodrębniania tekstu z PDF."
       }
     },
     "review": {

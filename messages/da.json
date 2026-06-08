@@ -115,7 +115,8 @@
     },
     "openSidebar": "Åbn sidepanel",
     "closeSidebar": "Luk sidepanel",
-    "getInTouch": "Kom i kontakt"
+    "getInTouch": "Kom i kontakt",
+    "editSite": "Rediger websted"
   },
   "adminNav": {
     "dashboard": "Dashboard",
@@ -1376,6 +1377,13 @@
         "dropzone": "Slip et CV eller et dokument — eller klik for at gennemse",
         "inCorpus": "{count} i korpus",
         "pdfLocalNote": "På lokal hukommelse tekstudtrækkes PDF'er og Office-dokumenter ikke — indsæt teksten ovenfor, eller skift til File Search-backenden (Gemini) i Indstillinger for PDF'er. Tekst, Markdown og billeder indekseres fint."
+      },
+      "backend": {
+        "title": "Hvor skal hukommelsen ligge?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Indekserer PDF'er, Office-dokumenter og billeder via din Gemini-nøgle — bredeste dækning.",
+        "localLabel": "Lokale vektorer",
+        "localDesc": "Tekst og billeder, indlejret med din OpenRouter-nøgle — ingen PDF-tekstudtrækning."
       }
     },
     "review": {

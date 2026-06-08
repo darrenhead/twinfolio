@@ -115,7 +115,8 @@
     },
     "openSidebar": "साइडबार उघडा",
     "closeSidebar": "साइडबार बंद करा",
-    "getInTouch": "संपर्क साधा"
+    "getInTouch": "संपर्क साधा",
+    "editSite": "साइट संपादित करा"
   },
   "adminNav": {
     "dashboard": "डॅशबोर्ड",
@@ -1376,6 +1377,13 @@
         "dropzone": "एक रेझ्युमे किंवा डॉक टाका — किंवा ब्राउझ करण्यासाठी क्लिक करा",
         "inCorpus": "संग्रहात {count}",
         "pdfLocalNote": "लोकल मेमरीवर, PDF आणि Office दस्तऐवजांमधून मजकूर काढला जात नाही — वरील मजकूर पेस्ट करा, किंवा PDF साठी Settings मध्ये File Search बॅकएंड (Gemini) वर स्विच करा. मजकूर, Markdown आणि प्रतिमा व्यवस्थित इंडेक्स होतात."
+      },
+      "backend": {
+        "title": "मेमरी कुठे साठवायची?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "तुमच्या Gemini की द्वारे PDF, Office दस्तऐवज आणि प्रतिमा अनुक्रमित करते — सर्वात संपूर्ण व्याप्ती.",
+        "localLabel": "स्थानिक व्हेक्टर",
+        "localDesc": "मजकूर आणि प्रतिमा, तुमच्या OpenRouter की सह एम्बेड केलेले — PDF मजकूर काढणे नाही."
       }
     },
     "review": {

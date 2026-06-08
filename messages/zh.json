@@ -115,7 +115,8 @@
     },
     "openSidebar": "打开侧边栏",
     "closeSidebar": "关闭侧边栏",
-    "getInTouch": "联系我"
+    "getInTouch": "联系我",
+    "editSite": "编辑网站"
   },
   "adminNav": {
     "dashboard": "仪表盘",
@@ -1376,6 +1377,13 @@
         "dropzone": "拖入简历或文档——或点击浏览",
         "inCorpus": "语料库中有 {count} 个",
         "pdfLocalNote": "在本地记忆上，PDF 和 Office 文档不会被提取文本——请在上方粘贴文本，或在 Settings 中切换到 File Search 后端（Gemini）以处理 PDF。文本、Markdown 和图片可正常建立索引。"
+      },
+      "backend": {
+        "title": "记忆应该存放在哪里？",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "通过你的 Gemini 密钥为 PDF、Office 文档和图片建立索引——覆盖最全面。",
+        "localLabel": "本地向量",
+        "localDesc": "文本和图片，使用你的 OpenRouter 密钥嵌入——不提取 PDF 文本。"
       }
     },
     "review": {

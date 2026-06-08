@@ -115,7 +115,8 @@
     },
     "openSidebar": "פתיחת סרגל צד",
     "closeSidebar": "סגירת סרגל צד",
-    "getInTouch": "צרו קשר"
+    "getInTouch": "צרו קשר",
+    "editSite": "עריכת האתר"
   },
   "adminNav": {
     "dashboard": "לוח בקרה",
@@ -1376,6 +1377,13 @@
         "dropzone": "שחררו קורות חיים או מסמך — או לחצו לעיון",
         "inCorpus": "{count} במאגר",
         "pdfLocalNote": "בזיכרון המקומי, טקסט מקובצי PDF ומסמכי Office אינו מחולץ — הדביקו את הטקסט למעלה, או החליפו ל-backend של File Search (Gemini) בהגדרות עבור PDF-ים. טקסט, Markdown ותמונות מאונדקסים כראוי."
+      },
+      "backend": {
+        "title": "היכן הזיכרון צריך להישמר?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "מאנדקס קובצי PDF, מסמכי Office ותמונות באמצעות מפתח Gemini שלך — הכיסוי המלא ביותר.",
+        "localLabel": "וקטורים מקומיים",
+        "localDesc": "טקסט ותמונות, מוטמעים עם מפתח OpenRouter שלך — ללא חילוץ טקסט מקובצי PDF."
       }
     },
     "review": {

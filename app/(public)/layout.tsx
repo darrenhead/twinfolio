@@ -6,6 +6,7 @@ import { PreviewThemeBridge } from "@/components/layout/preview-theme-bridge"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { resolveBrandMark } from "@/lib/brand"
 import { config } from "@/lib/config"
+import { ADMIN_COOKIE_NAME, isAdminCookie } from "@/lib/auth/admin"
 
 /**
  * Public-site chrome: a collapsible left rail (brand + nav + chat history) and
@@ -22,6 +23,10 @@ export default async function PublicLayout({
   // flicker between SSR and client mount.
   const cookieStore = await cookies()
   const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false"
+  // The owner (open in local dev, or a matching tw_admin cookie when ADMIN_TOKEN
+  // is set) gets a path back into the Studio from their own site; public
+  // visitors never see it.
+  const isOwner = isAdminCookie(cookieStore.get(ADMIN_COOKIE_NAME)?.value)
 
   const { name, avatar } = config.persona
   const brand = resolveBrandMark(config.site, config.persona)
@@ -45,6 +50,7 @@ export default async function PublicLayout({
         brandLabel={brandLabel}
         poweredBy={config.site.poweredBy}
         hasProjects={config.projects.length > 0}
+        isOwner={isOwner}
       />
       <SidebarInset className="bg-transparent">
         <SiteHeader />

@@ -115,7 +115,8 @@
     },
     "openSidebar": "Oldalsáv megnyitása",
     "closeSidebar": "Oldalsáv bezárása",
-    "getInTouch": "Lépj kapcsolatba"
+    "getInTouch": "Lépj kapcsolatba",
+    "editSite": "Webhely szerkesztése"
   },
   "adminNav": {
     "dashboard": "Irányítópult",
@@ -1376,6 +1377,13 @@
         "dropzone": "Dobj be egy önéletrajzot vagy dokumentumot — vagy kattints a tallózáshoz",
         "inCorpus": "{count} a korpuszban",
         "pdfLocalNote": "Helyi memóriánál a PDF- és Office-dokumentumokból nem kerül kinyerésre a szöveg — illeszd be a szöveget fentebb, vagy válts a File Search backendre (Gemini) a Beállításokban a PDF-ekhez. A szöveg, a Markdown és a képek megfelelően indexelődnek."
+      },
+      "backend": {
+        "title": "Hol legyen a memória?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "PDF-eket, Office-dokumentumokat és képeket indexel a Gemini kulcsoddal — a legteljesebb lefedettség.",
+        "localLabel": "Helyi vektorok",
+        "localDesc": "Szöveg és képek, az OpenRouter kulcsoddal beágyazva — PDF-szövegkinyerés nélkül."
       }
     },
     "review": {

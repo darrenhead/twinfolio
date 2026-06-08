@@ -115,7 +115,8 @@
     },
     "openSidebar": "Open sidebar",
     "closeSidebar": "Close sidebar",
-    "getInTouch": "Get in touch"
+    "getInTouch": "Get in touch",
+    "editSite": "Edit site"
   },
   "adminNav": {
     "dashboard": "Dashboard",
@@ -1376,6 +1377,13 @@
         "dropzone": "Drop a résumé or doc — or click to browse",
         "inCorpus": "{count} in corpus",
         "pdfLocalNote": "On local memory, PDFs & Office docs aren't text-extracted — paste the text above, or switch to the File Search backend (Gemini) in Settings for PDFs. Text, Markdown & images index fine."
+      },
+      "backend": {
+        "title": "Where should memory live?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "Indexes PDFs, Office docs & images via your Gemini key — fullest coverage.",
+        "localLabel": "Local vectors",
+        "localDesc": "Text & images, embedded with your OpenRouter key — no PDF text extraction."
       }
     },
     "review": {

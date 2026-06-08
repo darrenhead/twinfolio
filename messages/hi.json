@@ -115,7 +115,8 @@
     },
     "openSidebar": "साइडबार खोलें",
     "closeSidebar": "साइडबार बंद करें",
-    "getInTouch": "संपर्क करें"
+    "getInTouch": "संपर्क करें",
+    "editSite": "साइट संपादित करें"
   },
   "adminNav": {
     "dashboard": "डैशबोर्ड",
@@ -1376,6 +1377,13 @@
         "dropzone": "एक रिज़्यूमे या दस्तावेज़ छोड़ें — या ब्राउज़ करने के लिए क्लिक करें",
         "inCorpus": "कॉर्पस में {count}",
         "pdfLocalNote": "लोकल स्मृति पर, PDF और Office दस्तावेज़ों से टेक्स्ट नहीं निकाला जाता — ऊपर टेक्स्ट पेस्ट करें, या PDF के लिए Settings में File Search बैकएंड (Gemini) पर स्विच करें। टेक्स्ट, Markdown और इमेज ठीक से अनुक्रमित होती हैं।"
+      },
+      "backend": {
+        "title": "मेमोरी कहाँ रहनी चाहिए?",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "आपकी Gemini कुंजी के माध्यम से PDF, Office दस्तावेज़ और छवियों को इंडेक्स करता है — सबसे पूर्ण कवरेज।",
+        "localLabel": "स्थानीय वेक्टर",
+        "localDesc": "आपकी OpenRouter कुंजी के साथ एम्बेड किया गया टेक्स्ट और छवियाँ — PDF टेक्स्ट निष्कर्षण के बिना।"
       }
     },
     "review": {

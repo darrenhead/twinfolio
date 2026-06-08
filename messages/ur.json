@@ -115,7 +115,8 @@
     },
     "openSidebar": "سائیڈبار کھولیں",
     "closeSidebar": "سائیڈبار بند کریں",
-    "getInTouch": "رابطہ کریں"
+    "getInTouch": "رابطہ کریں",
+    "editSite": "سائٹ میں ترمیم کریں"
   },
   "adminNav": {
     "dashboard": "ڈیش بورڈ",
@@ -1376,6 +1377,13 @@
         "dropzone": "ایک ریزیومے یا دستاویز ڈالیں — یا براؤز کرنے کے لیے کلک کریں",
         "inCorpus": "کارپس میں {count}",
         "pdfLocalNote": "مقامی یادداشت پر، PDF اور Office دستاویزات سے متن نہیں نکالا جاتا — اوپر متن چسپاں کریں، یا PDF کے لیے Settings میں File Search بیک اینڈ (Gemini) پر سوئچ کریں۔ متن، Markdown اور تصاویر ٹھیک انڈیکس ہوتی ہیں۔"
+      },
+      "backend": {
+        "title": "یادداشت کہاں رہنی چاہیے؟",
+        "fileSearchLabel": "Gemini File Search",
+        "fileSearchDesc": "آپ کی Gemini کلید کے ذریعے PDF، Office دستاویزات اور تصاویر کو انڈیکس کرتا ہے — مکمل ترین کوریج۔",
+        "localLabel": "مقامی ویکٹرز",
+        "localDesc": "متن اور تصاویر، آپ کی OpenRouter کلید کے ساتھ ایمبیڈ کیے گئے — PDF متن نکالنے کی سہولت نہیں۔"
       }
     },
     "review": {
