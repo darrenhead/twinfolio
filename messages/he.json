@@ -1378,7 +1378,13 @@
         "uploading": "מעלה…",
         "dropzone": "שחררו קורות חיים או מסמך — או לחצו לעיון",
         "inCorpus": "{count} במאגר",
-        "pdfLocalNote": "בזיכרון המקומי, טקסט ממסמכי Word/PowerPoint/Excel אינו מחולץ — עברו ל-backend של File Search (Gemini) עבורם. קובצי PDF, טקסט, Markdown ותמונות מאונדקסים כראוי."
+        "pdfLocalNote": "בזיכרון המקומי, טקסט ממסמכי Word/PowerPoint/Excel אינו מחולץ — עברו ל-backend של File Search (Gemini) עבורם. קובצי PDF, טקסט, Markdown ותמונות מאונדקסים כראוי.",
+        "autoIndexed": "נוסף לאינדקס אוטומטית",
+        "indexed": "נוספו ונכנסו לאינדקס {count, plural, one {קובץ #} other {# קבצים}} — ניתנים לחיפוש כעת.",
+        "listTitle": "בידע שלך",
+        "removeAria": "הסרת {name}",
+        "removed": "‏„{name}” הוסר.",
+        "removeFailed": "לא ניתן היה להסיר את הקובץ הזה."
       },
       "backend": {
         "title": "היכן הזיכרון צריך להישמר?",

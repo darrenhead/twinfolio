@@ -1378,7 +1378,13 @@
         "uploading": "اپ لوڈ ہو رہا ہے…",
         "dropzone": "ایک ریزیومے یا دستاویز ڈالیں — یا براؤز کرنے کے لیے کلک کریں",
         "inCorpus": "کارپس میں {count}",
-        "pdfLocalNote": "لوکل میموری پر Word/PowerPoint/Excel دستاویزات سے متن اخذ نہیں کیا جاتا — ان کے لیے File Search بیک اینڈ (Gemini) پر منتقل ہوں۔ PDF، متن، Markdown اور تصاویر بخوبی انڈیکس ہو جاتی ہیں۔"
+        "pdfLocalNote": "لوکل میموری پر Word/PowerPoint/Excel دستاویزات سے متن اخذ نہیں کیا جاتا — ان کے لیے File Search بیک اینڈ (Gemini) پر منتقل ہوں۔ PDF، متن، Markdown اور تصاویر بخوبی انڈیکس ہو جاتی ہیں۔",
+        "autoIndexed": "خودکار طور پر انڈیکس کیا گیا",
+        "indexed": "{count, plural, one {# فائل} other {# فائلیں}} شامل کر کے انڈیکس کر دی گئیں — اب قابلِ تلاش ہیں۔",
+        "listTitle": "آپ کے علم میں",
+        "removeAria": "{name} ہٹائیں",
+        "removed": "“{name}” ہٹا دیا گیا۔",
+        "removeFailed": "وہ فائل نہیں ہٹائی جا سکی۔"
       },
       "backend": {
         "title": "یادداشت کہاں رہنی چاہیے؟",

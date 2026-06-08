@@ -1378,7 +1378,13 @@
         "uploading": "अपलोड हो रहा है…",
         "dropzone": "एक रिज़्यूमे या दस्तावेज़ छोड़ें — या ब्राउज़ करने के लिए क्लिक करें",
         "inCorpus": "कॉर्पस में {count}",
-        "pdfLocalNote": "लोकल स्मृति पर, Word/PowerPoint/Excel दस्तावेज़ों से टेक्स्ट नहीं निकाला जाता — उनके लिए File Search बैकएंड (Gemini) पर स्विच करें। PDF, टेक्स्ट, Markdown और इमेज ठीक से इंडेक्स होते हैं।"
+        "pdfLocalNote": "लोकल स्मृति पर, Word/PowerPoint/Excel दस्तावेज़ों से टेक्स्ट नहीं निकाला जाता — उनके लिए File Search बैकएंड (Gemini) पर स्विच करें। PDF, टेक्स्ट, Markdown और इमेज ठीक से इंडेक्स होते हैं।",
+        "autoIndexed": "स्वतः इंडेक्स किया गया",
+        "indexed": "{count, plural, one {# फ़ाइल} other {# फ़ाइलें}} जोड़ी और इंडेक्स की गईं — अब खोजी जा सकती हैं।",
+        "listTitle": "आपके ज्ञान में",
+        "removeAria": "{name} हटाएँ",
+        "removed": "“{name}” हटा दिया गया।",
+        "removeFailed": "वह फ़ाइल नहीं हटा सके।"
       },
       "backend": {
         "title": "मेमोरी कहाँ रहनी चाहिए?",

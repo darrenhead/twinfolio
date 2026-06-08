@@ -1378,7 +1378,13 @@
         "uploading": "Feltöltés…",
         "dropzone": "Dobj be egy önéletrajzot vagy dokumentumot — vagy kattints a tallózáshoz",
         "inCorpus": "{count} a korpuszban",
-        "pdfLocalNote": "Helyi memóriánál a Word/PowerPoint/Excel dokumentumokból nem kerül kinyerésre a szöveg — azokhoz válts a File Search backendre (Gemini). A PDF-ek, a szövegek, a Markdown és a képek megfelelően indexelődnek."
+        "pdfLocalNote": "Helyi memóriánál a Word/PowerPoint/Excel dokumentumokból nem kerül kinyerésre a szöveg — azokhoz válts a File Search backendre (Gemini). A PDF-ek, a szövegek, a Markdown és a képek megfelelően indexelődnek.",
+        "autoIndexed": "automatikusan indexelve",
+        "indexed": "{count, plural, one {# fájl} other {# fájl}} hozzáadva és indexelve — most már kereshető.",
+        "listTitle": "A tudásodban",
+        "removeAria": "{name} eltávolítása",
+        "removed": "„{name}” eltávolítva.",
+        "removeFailed": "Nem sikerült eltávolítani azt a fájlt."
       },
       "backend": {
         "title": "Hol legyen a memória?",

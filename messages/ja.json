@@ -1378,7 +1378,13 @@
         "uploading": "アップロード中…",
         "dropzone": "履歴書や文書をドロップ — またはクリックして参照",
         "inCorpus": "コーパスに{count}件",
-        "pdfLocalNote": "ローカルの記憶では、Word/PowerPoint/Excel 文書はテキスト抽出されません。それらには File Search バックエンド（Gemini）に切り替えてください。PDF、テキスト、Markdown、画像は問題なくインデックス化されます。"
+        "pdfLocalNote": "ローカルの記憶では、Word/PowerPoint/Excel 文書はテキスト抽出されません。それらには File Search バックエンド（Gemini）に切り替えてください。PDF、テキスト、Markdown、画像は問題なくインデックス化されます。",
+        "autoIndexed": "自動的にインデックスされました",
+        "indexed": "{count, plural, other {#件のファイル}}を追加してインデックスしました — すぐに検索できます。",
+        "listTitle": "あなたのナレッジ内",
+        "removeAria": "{name}を削除",
+        "removed": "「{name}」を削除しました。",
+        "removeFailed": "そのファイルを削除できませんでした。"
       },
       "backend": {
         "title": "メモリの保存先はどこにしますか？",

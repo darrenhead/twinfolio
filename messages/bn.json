@@ -1378,7 +1378,13 @@
         "uploading": "আপলোড হচ্ছে…",
         "dropzone": "একটি রেজ্যুমে বা নথি রাখুন — অথবা ব্রাউজ করতে ক্লিক করুন",
         "inCorpus": "কর্পাসে {count}টি",
-        "pdfLocalNote": "স্থানীয় স্মৃতিতে, Word/PowerPoint/Excel ডকুমেন্টের টেক্সট-নিষ্কাশন হয় না — সেগুলোর জন্য File Search ব্যাকএন্ডে (Gemini) পরিবর্তন করুন। PDF, টেক্সট, Markdown ও ছবি ঠিকঠাক ইনডেক্স হয়।"
+        "pdfLocalNote": "স্থানীয় স্মৃতিতে, Word/PowerPoint/Excel ডকুমেন্টের টেক্সট-নিষ্কাশন হয় না — সেগুলোর জন্য File Search ব্যাকএন্ডে (Gemini) পরিবর্তন করুন। PDF, টেক্সট, Markdown ও ছবি ঠিকঠাক ইনডেক্স হয়।",
+        "autoIndexed": "স্বয়ংক্রিয়ভাবে সূচিবদ্ধ হয়েছে",
+        "indexed": "{count, plural, one {# ফাইল} other {# ফাইল}} যোগ ও সূচিবদ্ধ করা হয়েছে — এখন অনুসন্ধানযোগ্য।",
+        "listTitle": "আপনার জ্ঞানে",
+        "removeAria": "{name} সরান",
+        "removed": "“{name}” সরানো হয়েছে।",
+        "removeFailed": "সেই ফাইলটি সরানো যায়নি।"
       },
       "backend": {
         "title": "মেমরি কোথায় থাকবে?",

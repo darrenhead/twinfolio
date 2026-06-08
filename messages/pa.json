@@ -1378,7 +1378,13 @@
         "uploading": "ਅੱਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
         "dropzone": "ਇੱਕ ਰੈਜ਼ਿਊਮੇ ਜਾਂ ਡੌਕ ਛੱਡੋ — ਜਾਂ ਬ੍ਰਾਊਜ਼ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ",
         "inCorpus": "ਕਾਰਪਸ ਵਿੱਚ {count}",
-        "pdfLocalNote": "ਲੋਕਲ ਮੈਮੋਰੀ 'ਤੇ, Word/PowerPoint/Excel ਦਸਤਾਵੇਜ਼ਾਂ ਦਾ ਟੈਕਸਟ ਨਹੀਂ ਕੱਢਿਆ ਜਾਂਦਾ — ਇਹਨਾਂ ਲਈ File Search ਬੈਕਐਂਡ (Gemini) 'ਤੇ ਬਦਲੋ। PDF, ਟੈਕਸਟ, Markdown ਅਤੇ ਚਿੱਤਰ ਚੰਗੀ ਤਰ੍ਹਾਂ ਇੰਡੈਕਸ ਹੁੰਦੇ ਹਨ।"
+        "pdfLocalNote": "ਲੋਕਲ ਮੈਮੋਰੀ 'ਤੇ, Word/PowerPoint/Excel ਦਸਤਾਵੇਜ਼ਾਂ ਦਾ ਟੈਕਸਟ ਨਹੀਂ ਕੱਢਿਆ ਜਾਂਦਾ — ਇਹਨਾਂ ਲਈ File Search ਬੈਕਐਂਡ (Gemini) 'ਤੇ ਬਦਲੋ। PDF, ਟੈਕਸਟ, Markdown ਅਤੇ ਚਿੱਤਰ ਚੰਗੀ ਤਰ੍ਹਾਂ ਇੰਡੈਕਸ ਹੁੰਦੇ ਹਨ।",
+        "autoIndexed": "ਆਪਣੇ-ਆਪ ਇੰਡੈਕਸ ਕੀਤਾ ਗਿਆ",
+        "indexed": "{count, plural, one {# ਫਾਈਲ} other {# ਫਾਈਲਾਂ}} ਸ਼ਾਮਲ ਅਤੇ ਇੰਡੈਕਸ ਕੀਤੀਆਂ — ਹੁਣ ਖੋਜਣਯੋਗ।",
+        "listTitle": "ਤੁਹਾਡੇ ਗਿਆਨ ਵਿੱਚ",
+        "removeAria": "{name} ਹਟਾਓ",
+        "removed": "“{name}” ਹਟਾ ਦਿੱਤੀ।",
+        "removeFailed": "ਉਹ ਫਾਈਲ ਹਟਾ ਨਹੀਂ ਸਕੇ।"
       },
       "backend": {
         "title": "ਯਾਦਦਾਸ਼ਤ ਕਿੱਥੇ ਰਹੇ?",

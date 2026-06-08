@@ -1378,7 +1378,13 @@
         "uploading": "Memuat naik…",
         "dropzone": "Letakkan résumé atau dokumen — atau klik untuk melayari",
         "inCorpus": "{count} dalam korpus",
-        "pdfLocalNote": "Pada ingatan setempat, dokumen Word/PowerPoint/Excel tidak diekstrak teksnya — tukar ke bahagian belakang File Search (Gemini) untuk dokumen tersebut. PDF, teks, Markdown & imej diindeks dengan baik."
+        "pdfLocalNote": "Pada ingatan setempat, dokumen Word/PowerPoint/Excel tidak diekstrak teksnya — tukar ke bahagian belakang File Search (Gemini) untuk dokumen tersebut. PDF, teks, Markdown & imej diindeks dengan baik.",
+        "autoIndexed": "diindeks secara automatik",
+        "indexed": "Menambah & mengindeks {count, plural, other {# fail}} — boleh dicari sekarang.",
+        "listTitle": "Dalam pengetahuan anda",
+        "removeAria": "Buang {name}",
+        "removed": "Membuang “{name}”.",
+        "removeFailed": "Tidak dapat membuang fail tersebut."
       },
       "backend": {
         "title": "Di mana ingatan harus disimpan?",

@@ -1378,7 +1378,13 @@
         "uploading": "Inapakia…",
         "dropzone": "Dondoa wasifu au hati — au bofya kuvinjari",
         "inCorpus": "{count} katika korasi",
-        "pdfLocalNote": "Kwenye kumbukumbu ya ndani, hati za Word/PowerPoint/Excel hazitolewi maandishi — badilisha hadi backend ya File Search (Gemini) kwa hizo. PDF, maandishi, Markdown na picha vinafahirishwa vizuri."
+        "pdfLocalNote": "Kwenye kumbukumbu ya ndani, hati za Word/PowerPoint/Excel hazitolewi maandishi — badilisha hadi backend ya File Search (Gemini) kwa hizo. PDF, maandishi, Markdown na picha vinafahirishwa vizuri.",
+        "autoIndexed": "imeorodheshwa kiotomatiki",
+        "indexed": "Imeongeza na kuorodhesha {count, plural, one {faili #} other {faili #}} — inatafutwa sasa.",
+        "listTitle": "Katika maarifa yako",
+        "removeAria": "Ondoa {name}",
+        "removed": "“{name}” imeondolewa.",
+        "removeFailed": "Imeshindwa kuondoa faili hiyo."
       },
       "backend": {
         "title": "Kumbukumbu inapaswa kuhifadhiwa wapi?",

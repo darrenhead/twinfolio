@@ -1378,7 +1378,13 @@
         "uploading": "Uploading…",
         "dropzone": "Drop a résumé or doc — or click to browse",
         "inCorpus": "{count} in corpus",
-        "pdfLocalNote": "On local memory, Word/PowerPoint/Excel docs aren’t text-extracted — switch to the File Search backend (Gemini) for those. PDFs, text, Markdown & images index fine."
+        "pdfLocalNote": "On local memory, Word/PowerPoint/Excel docs aren’t text-extracted — switch to the File Search backend (Gemini) for those. PDFs, text, Markdown & images index fine.",
+        "autoIndexed": "indexed automatically",
+        "indexed": "Added & indexed {count, plural, one {# file} other {# files}} — searchable now.",
+        "listTitle": "In your knowledge",
+        "removeAria": "Remove {name}",
+        "removed": "Removed “{name}”.",
+        "removeFailed": "Couldn’t remove that file."
       },
       "backend": {
         "title": "Where should memory live?",

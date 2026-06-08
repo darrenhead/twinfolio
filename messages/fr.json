@@ -1378,7 +1378,13 @@
         "uploading": "Téléversement…",
         "dropzone": "Déposez un CV ou un document — ou cliquez pour parcourir",
         "inCorpus": "{count} dans le corpus",
-        "pdfLocalNote": "Avec la mémoire locale, le texte des documents Word/PowerPoint/Excel n’est pas extrait — basculez vers le backend File Search (Gemini) pour ceux-ci. Les PDF, le texte, le Markdown et les images s’indexent sans problème."
+        "pdfLocalNote": "Avec la mémoire locale, le texte des documents Word/PowerPoint/Excel n’est pas extrait — basculez vers le backend File Search (Gemini) pour ceux-ci. Les PDF, le texte, le Markdown et les images s’indexent sans problème.",
+        "autoIndexed": "indexé automatiquement",
+        "indexed": "{count, plural, one {# fichier ajouté} other {# fichiers ajoutés}} et indexé — interrogeable dès maintenant.",
+        "listTitle": "Dans vos connaissances",
+        "removeAria": "Supprimer {name}",
+        "removed": "« {name} » supprimé.",
+        "removeFailed": "Impossible de supprimer ce fichier."
       },
       "backend": {
         "title": "Où la mémoire doit-elle résider ?",

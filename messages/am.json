@@ -1378,7 +1378,13 @@
         "uploading": "በመስቀል ላይ…",
         "dropzone": "résumé ወይም ሰነድ ይጣሉ — ወይም ለማሰስ ይጫኑ",
         "inCorpus": "{count} በኮርፐስ ውስጥ",
-        "pdfLocalNote": "በአካባቢ ማስታወስ ላይ፣ Word/PowerPoint/Excel ሰነዶች ጽሑፋቸው አይወጣም — ለእነሱ ወደ File Search backend (Gemini) ይቀይሩ። PDF፣ ጽሑፍ፣ Markdown እና ምስሎች በደንብ ይጠቆማሉ።"
+        "pdfLocalNote": "በአካባቢ ማስታወስ ላይ፣ Word/PowerPoint/Excel ሰነዶች ጽሑፋቸው አይወጣም — ለእነሱ ወደ File Search backend (Gemini) ይቀይሩ። PDF፣ ጽሑፍ፣ Markdown እና ምስሎች በደንብ ይጠቆማሉ።",
+        "autoIndexed": "በራስ-ሰር ተደራጅቷል",
+        "indexed": "{count, plural, one {# ፋይል} other {# ፋይሎች}} ታክሏል እና ተደራጅቷል — አሁን ሊፈለግ ይችላል።",
+        "listTitle": "በእውቀትህ ውስጥ",
+        "removeAria": "{name}ን አስወግድ",
+        "removed": "“{name}” ተወግዷል።",
+        "removeFailed": "ያንን ፋይል ማስወገድ አልተቻለም።"
       },
       "backend": {
         "title": "ማስታወሻ የት መኖር አለበት?",

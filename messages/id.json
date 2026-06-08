@@ -1378,7 +1378,13 @@
         "uploading": "Mengunggah…",
         "dropzone": "Letakkan résumé atau dokumen — atau klik untuk menjelajah",
         "inCorpus": "{count} di korpus",
-        "pdfLocalNote": "Pada memori lokal, dokumen Word/PowerPoint/Excel tidak diekstrak teksnya — beralihlah ke backend File Search (Gemini) untuk dokumen tersebut. PDF, teks, Markdown & gambar terindeks dengan baik."
+        "pdfLocalNote": "Pada memori lokal, dokumen Word/PowerPoint/Excel tidak diekstrak teksnya — beralihlah ke backend File Search (Gemini) untuk dokumen tersebut. PDF, teks, Markdown & gambar terindeks dengan baik.",
+        "autoIndexed": "diindeks otomatis",
+        "indexed": "Menambahkan & mengindeks {count, plural, other {# file}} — dapat dicari sekarang.",
+        "listTitle": "Dalam pengetahuan Anda",
+        "removeAria": "Hapus {name}",
+        "removed": "“{name}” dihapus.",
+        "removeFailed": "Tidak dapat menghapus file itu."
       },
       "backend": {
         "title": "Di mana memori sebaiknya disimpan?",

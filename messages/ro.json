@@ -1378,7 +1378,13 @@
         "uploading": "Se încarcă…",
         "dropzone": "Trage un CV sau un document — sau apasă pentru a răsfoi",
         "inCorpus": "{count} în corpus",
-        "pdfLocalNote": "În memoria locală, documentelor Word/PowerPoint/Excel nu li se extrage textul — comută la backendul File Search (Gemini) pentru acestea. PDF-urile, textul, Markdown și imaginile se indexează corect."
+        "pdfLocalNote": "În memoria locală, documentelor Word/PowerPoint/Excel nu li se extrage textul — comută la backendul File Search (Gemini) pentru acestea. PDF-urile, textul, Markdown și imaginile se indexează corect.",
+        "autoIndexed": "indexat automat",
+        "indexed": "{count, plural, one {# fișier adăugat și indexat} few {# fișiere adăugate și indexate} other {# de fișiere adăugate și indexate}} — acum poate fi căutat.",
+        "listTitle": "În cunoștințele tale",
+        "removeAria": "Elimină {name}",
+        "removed": "„{name}” eliminat.",
+        "removeFailed": "Nu s-a putut elimina acel fișier."
       },
       "backend": {
         "title": "Unde ar trebui să fie stocată memoria?",

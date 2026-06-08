@@ -1378,7 +1378,13 @@
         "uploading": "上傳中…",
         "dropzone": "放入履歷或文件——或點按以瀏覽",
         "inCorpus": "知識庫中有 {count} 個",
-        "pdfLocalNote": "在本機記憶上，Word/PowerPoint/Excel 文件不會被擷取文字——請切換到 File Search 後端（Gemini）來處理這些檔案。PDF、文字、Markdown 與圖片可正常建立索引。"
+        "pdfLocalNote": "在本機記憶上，Word/PowerPoint/Excel 文件不會被擷取文字——請切換到 File Search 後端（Gemini）來處理這些檔案。PDF、文字、Markdown 與圖片可正常建立索引。",
+        "autoIndexed": "自動建立索引",
+        "indexed": "已新增並建立索引 {count, plural, one {# 個檔案} other {# 個檔案}}——立即可搜尋。",
+        "listTitle": "在你的知識中",
+        "removeAria": "移除 {name}",
+        "removed": "已移除「{name}」。",
+        "removeFailed": "無法移除該檔案。"
       },
       "backend": {
         "title": "記憶應該存放在哪裡？",

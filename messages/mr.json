@@ -1378,7 +1378,13 @@
         "uploading": "अपलोड होत आहे…",
         "dropzone": "एक रेझ्युमे किंवा डॉक टाका — किंवा ब्राउझ करण्यासाठी क्लिक करा",
         "inCorpus": "संग्रहात {count}",
-        "pdfLocalNote": "लोकल मेमरीवर Word/PowerPoint/Excel दस्तऐवजांमधून मजकूर काढला जात नाही — त्यांच्यासाठी File Search बॅकएंड (Gemini) वर स्विच करा. PDF, मजकूर, Markdown व प्रतिमा व्यवस्थित इंडेक्स होतात."
+        "pdfLocalNote": "लोकल मेमरीवर Word/PowerPoint/Excel दस्तऐवजांमधून मजकूर काढला जात नाही — त्यांच्यासाठी File Search बॅकएंड (Gemini) वर स्विच करा. PDF, मजकूर, Markdown व प्रतिमा व्यवस्थित इंडेक्स होतात.",
+        "autoIndexed": "आपोआप इंडेक्स केले",
+        "indexed": "{count, plural, one {# फाइल} other {# फाइल्स}} जोडली व इंडेक्स केली — आता शोधण्यायोग्य.",
+        "listTitle": "तुमच्या ज्ञानात",
+        "removeAria": "{name} काढा",
+        "removed": "“{name}” काढले.",
+        "removeFailed": "ती फाइल काढता आली नाही."
       },
       "backend": {
         "title": "मेमरी कुठे साठवायची?",

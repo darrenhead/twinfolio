@@ -1378,7 +1378,13 @@
         "uploading": "上传中…",
         "dropzone": "拖入简历或文档——或点击浏览",
         "inCorpus": "语料库中有 {count} 个",
-        "pdfLocalNote": "在本地记忆上，Word/PowerPoint/Excel 文档不会被提取文本——请切换到 File Search 后端（Gemini）来处理这些文件。PDF、文本、Markdown 和图片可正常建立索引。"
+        "pdfLocalNote": "在本地记忆上，Word/PowerPoint/Excel 文档不会被提取文本——请切换到 File Search 后端（Gemini）来处理这些文件。PDF、文本、Markdown 和图片可正常建立索引。",
+        "autoIndexed": "自动建立索引",
+        "indexed": "已添加并建立索引 {count, plural, one {# 个文件} other {# 个文件}}——立即可搜索。",
+        "listTitle": "在你的知识中",
+        "removeAria": "移除 {name}",
+        "removed": "已移除“{name}”。",
+        "removeFailed": "无法移除该文件。"
       },
       "backend": {
         "title": "记忆应该存放在哪里？",

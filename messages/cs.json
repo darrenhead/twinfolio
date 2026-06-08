@@ -1378,7 +1378,13 @@
         "uploading": "Nahrávání…",
         "dropzone": "Přetáhněte životopis nebo dokument — nebo klikněte pro procházení",
         "inCorpus": "{count} v korpusu",
-        "pdfLocalNote": "V lokální paměti se u dokumentů Word/PowerPoint/Excel text neextrahuje — pro ně přepněte na backend File Search (Gemini). PDF, text, Markdown a obrázky se indexují bez problémů."
+        "pdfLocalNote": "V lokální paměti se u dokumentů Word/PowerPoint/Excel text neextrahuje — pro ně přepněte na backend File Search (Gemini). PDF, text, Markdown a obrázky se indexují bez problémů.",
+        "autoIndexed": "automaticky zaindexováno",
+        "indexed": "Přidáno a zaindexováno {count, plural, one {# soubor} other {# souborů}} — nyní k vyhledání.",
+        "listTitle": "Ve vašich znalostech",
+        "removeAria": "Odebrat {name}",
+        "removed": "Soubor „{name}“ byl odebrán.",
+        "removeFailed": "Tento soubor se nepodařilo odebrat."
       },
       "backend": {
         "title": "Kde má být uložena paměť?",

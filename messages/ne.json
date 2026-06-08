@@ -1378,7 +1378,13 @@
         "uploading": "अपलोड गर्दै…",
         "dropzone": "रिज्युमे वा कागजात हाल्नुहोस् — वा ब्राउज गर्न क्लिक गर्नुहोस्",
         "inCorpus": "कर्पसमा {count}",
-        "pdfLocalNote": "स्थानीय मेमोरीमा, Word/PowerPoint/Excel कागजातहरूको पाठ निकालिँदैन — तीका लागि File Search ब्याकएन्ड (Gemini) मा स्विच गर्नुहोस्। PDF, पाठ, Markdown र छविहरू राम्रोसँग अनुक्रमित हुन्छन्।"
+        "pdfLocalNote": "स्थानीय मेमोरीमा, Word/PowerPoint/Excel कागजातहरूको पाठ निकालिँदैन — तीका लागि File Search ब्याकएन्ड (Gemini) मा स्विच गर्नुहोस्। PDF, पाठ, Markdown र छविहरू राम्रोसँग अनुक्रमित हुन्छन्।",
+        "autoIndexed": "स्वचालित रूपमा अनुक्रमित",
+        "indexed": "{count, plural, one {# फाइल} other {# फाइलहरू}} थपियो र अनुक्रमित गरियो — अब खोज्न मिल्छ।",
+        "listTitle": "तपाईंको ज्ञानमा",
+        "removeAria": "{name} हटाउनुहोस्",
+        "removed": "“{name}” हटाइयो।",
+        "removeFailed": "त्यो फाइल हटाउन सकिएन।"
       },
       "backend": {
         "title": "मेमोरी कहाँ राख्ने?",

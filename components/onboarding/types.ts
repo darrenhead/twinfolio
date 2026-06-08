@@ -6,7 +6,8 @@ export type ServerFlags = {
   hasGemini: boolean; // a Gemini key is set (resolveGeminiApiKey())
   hasOpenRouter: boolean; // OPENROUTER_API_KEY is set
   storeName: string; // config.rag.storeName ("" if not provisioned)
-  contentFiles: number; // count of indexable files in content/
+  contentFiles: number; // count of the owner's indexable files (excludes demo samples)
+  contentList: { name: string; ext: string }[]; // the owner's corpus files (excludes demo samples)
   storeLabel: string; // ConfigStore label ("Local files" / "GitHub: …")
   ragBackend: TwinfolioConfig["rag"]["backend"]; // "local" | "filesearch" | "none"
   hasAdminToken: boolean; // ADMIN_TOKEN is set (admin gated in prod)

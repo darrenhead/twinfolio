@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
-import { CheckCircle2, Database, Loader2, MessagesSquare, Sparkles, Upload } from "lucide-react";
+import { CheckCircle2, Database, FileText, Loader2, MessagesSquare, Sparkles, Upload, X } from "lucide-react";
 
 import type { ServerFlags, StepProps } from "@/components/onboarding/types";
 import { KeyField } from "@/components/onboarding/key-field";
@@ -23,7 +23,7 @@ import { ACCEPT_RICH } from "@/lib/rag/corpus-formats";
 export function CorpusStep({ draft, update, serverFlags, startInterview }: StepProps) {
   const t = useTranslations("onboarding");
   const router = useRouter();
-  const { hasOpenRouter, hasGemini, storeName, contentFiles } = serverFlags;
+  const { hasOpenRouter, hasGemini, storeName, contentList } = serverFlags;
   // The working retrieval backend is the DRAFT's (what gets saved + what we index
   // into) — NOT the server's persisted one — so a choice made here drives both
   // indexing and the saved config.
@@ -155,117 +155,156 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
         )}
       </section>
 
-      {/* Or add it yourself — collapsible to keep the step calm. */}
+      {/* Add your content — uploading leads (the primary path); the typed story
+          is the smaller fallback below it. */}
       <CollapsibleSection
         title={t("corpus.manual.title")}
         description={t("corpus.manual.description")}
       >
-        <TextAreaField
-          id="corpus-seed"
-          label={t("corpus.manual.storyLabel")}
-          value={seedText}
-          onChange={(v) => update("rag", { seedText: v })}
-          placeholder={t("corpus.manual.storyPlaceholder")}
-          rows={4}
-        />
-        <StoryFiles contentFiles={contentFiles} onUploaded={refresh} backend={backend} />
+        {/* PRIMARY: drop files — they auto-index — and see what's in your corpus. */}
+        <StoryFiles files={contentList} onChanged={refresh} backend={backend} />
 
-        {storeProvisioned ? (
-          // File-Search-specific: only the Gemini backend has a managed store to
-          // name. Local vectors live in a file; none doesn't retrieve.
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <CheckCircle2 className="size-4 shrink-0 text-primary" aria-hidden />
-            <span>
-              {t("corpus.manual.storeReady")}{" "}
-              <span className="font-mono text-xs text-foreground">{storeName}</span>
-            </span>
-          </div>
-        ) : noneBackend ? (
-          // Retrieval is off — indexing does nothing until it's turned back on.
-          <p className="text-xs text-muted-foreground">{t("corpus.manual.indexNoneOff")}</p>
-        ) : (
-          <div className="space-y-1.5">
-            <Button type="button" size="sm" onClick={provision} disabled={!canIndex || provisioning} className="w-fit">
-              {provisioning ? (
-                <>
-                  <Loader2 className="size-4 animate-spin" aria-hidden />
-                  {t("corpus.manual.indexing")}
-                </>
-              ) : (
-                <>
-                  <Database className="size-4" aria-hidden />
-                  {t("corpus.manual.indexButton")}
-                </>
-              )}
-            </Button>
-            <p className="text-xs text-muted-foreground">
-              {localBackend
-                ? hasOpenRouter
-                  ? t("corpus.manual.indexHintLocal")
-                  : t("corpus.manual.indexNeedKeyLocal")
-                : hasGemini
-                  ? t("corpus.manual.indexHint")
-                  : t("corpus.manual.indexNeedKey")}
-            </p>
-          </div>
-        )}
+        {/* SECONDARY: or just type a few lines, then index it. */}
+        <div className="space-y-2 border-t border-border/50 pt-5">
+          <TextAreaField
+            id="corpus-seed"
+            label={t("corpus.manual.storyLabel")}
+            value={seedText}
+            onChange={(v) => update("rag", { seedText: v })}
+            placeholder={t("corpus.manual.storyPlaceholder")}
+            rows={3}
+          />
+
+          {storeProvisioned ? (
+            // File-Search-specific: only the Gemini backend has a managed store to
+            // name. Local vectors live in a file; none doesn't retrieve.
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <CheckCircle2 className="size-4 shrink-0 text-primary" aria-hidden />
+              <span>
+                {t("corpus.manual.storeReady")}{" "}
+                <span className="font-mono text-xs text-foreground">{storeName}</span>
+              </span>
+            </div>
+          ) : noneBackend ? (
+            // Retrieval is off — indexing does nothing until it's turned back on.
+            <p className="text-xs text-muted-foreground">{t("corpus.manual.indexNoneOff")}</p>
+          ) : (
+            <div className="space-y-1.5">
+              <Button type="button" size="sm" onClick={provision} disabled={!canIndex || provisioning} className="w-fit">
+                {provisioning ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" aria-hidden />
+                    {t("corpus.manual.indexing")}
+                  </>
+                ) : (
+                  <>
+                    <Database className="size-4" aria-hidden />
+                    {t("corpus.manual.indexButton")}
+                  </>
+                )}
+              </Button>
+              <p className="text-xs text-muted-foreground">
+                {localBackend
+                  ? hasOpenRouter
+                    ? t("corpus.manual.indexHintLocal")
+                    : t("corpus.manual.indexNeedKeyLocal")
+                  : hasGemini
+                    ? t("corpus.manual.indexHint")
+                    : t("corpus.manual.indexNeedKey")}
+              </p>
+            </div>
+          )}
+        </div>
       </CollapsibleSection>
     </div>
   );
 }
 
 /**
- * Compact dropzone that uploads into the corpus dir — accepts every format the
- * admin Knowledge section does (markdown, text, PDF, Office docs, PNG/JPEG) via
- * ACCEPT_RICH, so onboarding and admin stay in lockstep.
+ * The PRIMARY add-content path: a prominent dropzone (accepts every format the
+ * admin Knowledge section does via ACCEPT_RICH) plus the live list of what's
+ * already in the corpus, each removable. Uploads INDEX AUTOMATICALLY (the upload
+ * route auto-provisions + embeds) — no separate "Index" click needed for files.
  */
 function StoryFiles({
-  contentFiles,
-  onUploaded,
+  files,
+  onChanged,
   backend,
 }: {
-  contentFiles: number;
-  onUploaded: () => void;
+  files: { name: string; ext: string }[];
+  onChanged: () => void;
   backend: ServerFlags["ragBackend"];
 }) {
   const t = useTranslations("onboarding");
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const [removing, setRemoving] = React.useState<string | null>(null);
 
   const upload = React.useCallback(
-    async (files: FileList | null) => {
-      if (!files || files.length === 0) return;
+    async (fileList: FileList | null) => {
+      if (!fileList || fileList.length === 0) return;
       const form = new FormData();
-      Array.from(files).forEach((f) => form.append("files", f));
+      Array.from(fileList).forEach((f) => form.append("files", f));
       setBusy(true);
       try {
         // Pass the DRAFT backend so an onboarding upload indexes into the chosen
-      // store even before the config is saved (auto-provisions File Search).
-      const res = await fetch(`/api/corpus/upload?backend=${encodeURIComponent(backend)}`, {
-        method: "POST",
-        body: form,
-      });
+        // store even before the config is saved (auto-provisions File Search).
+        const res = await fetch(`/api/corpus/upload?backend=${encodeURIComponent(backend)}`, {
+          method: "POST",
+          body: form,
+        });
         const data = (await res.json().catch(() => null)) as
-          | { count?: number; message?: string; error?: string }
+          | { count?: number; indexed?: boolean; unindexableNote?: string; message?: string; error?: string }
           | null;
         if (!res.ok) {
           toast.error(data?.message ?? data?.error ?? t("corpus.upload.addFailed"));
           return;
         }
-        toast.success(t("corpus.upload.added", { count: data?.count ?? 0 }));
-        onUploaded();
+        const count = data?.count ?? 0;
+        // Reflect the truth: did it actually index, or just save?
+        toast.success(
+          data?.indexed ? t("corpus.upload.indexed", { count }) : t("corpus.upload.added", { count }),
+          { description: data?.unindexableNote || undefined },
+        );
+        onChanged();
       } catch {
         toast.error(t("corpus.upload.networkError"));
       } finally {
         setBusy(false);
       }
     },
-    [onUploaded, t, backend],
+    [onChanged, t, backend],
+  );
+
+  const remove = React.useCallback(
+    async (name: string) => {
+      setRemoving(name);
+      try {
+        const res = await fetch("/api/corpus/files", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name }),
+        });
+        if (!res.ok) {
+          const data = (await res.json().catch(() => null)) as { message?: string; error?: string } | null;
+          toast.error(data?.message ?? data?.error ?? t("corpus.upload.removeFailed"));
+          return;
+        }
+        toast.success(t("corpus.upload.removed", { name }));
+        onChanged();
+      } catch {
+        toast.error(t("corpus.upload.removeFailed"));
+      } finally {
+        setRemoving(null);
+      }
+    },
+    [onChanged, t],
   );
 
   return (
-    <>
+    <div className="space-y-3">
+      {/* Prominent dropzone — the lead action. */}
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
@@ -280,26 +319,22 @@ function StoryFiles({
           void upload(e.dataTransfer.files);
         }}
         className={cn(
-          "flex w-full items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-xs transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30",
+          "flex w-full flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed px-4 py-8 text-center transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30",
           dragging
             ? "border-primary bg-primary/5 text-primary"
             : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
         )}
       >
         {busy ? (
-          <Loader2 className="size-4 animate-spin" aria-hidden />
+          <Loader2 className="size-6 animate-spin" aria-hidden />
         ) : (
-          <Upload className="size-4" aria-hidden />
+          <Upload className="size-6" aria-hidden />
         )}
-        <span>
+        <span className="text-foreground text-sm font-medium">
           {busy ? t("corpus.upload.uploading") : t("corpus.upload.dropzone")}
-          <span className="text-muted-foreground/70"> · docs · PDF · images</span>
-          {contentFiles > 0 ? (
-            <span className="text-muted-foreground/70">
-              {" · "}
-              {t("corpus.upload.inCorpus", { count: contentFiles })}
-            </span>
-          ) : null}
+        </span>
+        <span className="text-muted-foreground/70 text-xs">
+          docs · PDF · images · {t("corpus.upload.autoIndexed")}
         </span>
       </button>
       <input
@@ -313,16 +348,48 @@ function StoryFiles({
           e.target.value = "";
         }}
       />
+
+      {/* What's in the corpus — so you can SEE (and remove) what you've added. */}
+      {files.length > 0 ? (
+        <div className="space-y-1.5">
+          <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+            {t("corpus.upload.listTitle")}
+          </p>
+          <ul className="space-y-1.5">
+            {files.map((f) => (
+              <li
+                key={f.name}
+                className="border-border bg-card/40 flex items-center gap-2.5 rounded-lg border px-3 py-2"
+              >
+                <FileText className="text-primary/70 size-4 shrink-0" aria-hidden />
+                <span className="min-w-0 flex-1 truncate font-mono text-xs">{f.name}</span>
+                <button
+                  type="button"
+                  onClick={() => void remove(f.name)}
+                  disabled={removing === f.name}
+                  aria-label={t("corpus.upload.removeAria", { name: f.name })}
+                  className="text-muted-foreground hover:text-destructive flex size-6 shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-50"
+                >
+                  {removing === f.name ? (
+                    <Loader2 className="size-3.5 animate-spin" aria-hidden />
+                  ) : (
+                    <X className="size-3.5" aria-hidden />
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       {backend === "local" ? (
-        // Honest about the local backend's reach: it text-extracts text/markdown
-        // and captions images, but does NOT pull text out of PDFs/Office docs —
-        // that needs the File Search (Gemini) backend. The dropzone still accepts
-        // them (upload always works); they just won't ground on local.
+        // Honest about the local backend's reach: text, Markdown, PDFs (unpdf) and
+        // images all ground; Office docs need the File Search (Gemini) backend.
         <p className="text-xs leading-relaxed text-muted-foreground/80">
           {t("corpus.upload.pdfLocalNote")}
         </p>
       ) : null}
-    </>
+    </div>
   );
 }
 

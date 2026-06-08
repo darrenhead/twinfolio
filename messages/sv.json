@@ -1378,7 +1378,13 @@
         "uploading": "Laddar upp…",
         "dropzone": "Släpp ett CV eller dokument — eller klicka för att bläddra",
         "inCorpus": "{count} i korpusen",
-        "pdfLocalNote": "I lokalt minne får Word/PowerPoint/Excel-dokument inte sin text extraherad — byt till File Search-backenden (Gemini) för dem. PDF:er, text, Markdown och bilder indexeras utan problem."
+        "pdfLocalNote": "I lokalt minne får Word/PowerPoint/Excel-dokument inte sin text extraherad — byt till File Search-backenden (Gemini) för dem. PDF:er, text, Markdown och bilder indexeras utan problem.",
+        "autoIndexed": "indexeras automatiskt",
+        "indexed": "Lade till och indexerade {count, plural, one {# fil} other {# filer}} — sökbar nu.",
+        "listTitle": "I din kunskap",
+        "removeAria": "Ta bort {name}",
+        "removed": "Tog bort ”{name}”.",
+        "removeFailed": "Kunde inte ta bort den filen."
       },
       "backend": {
         "title": "Var ska minnet lagras?",

@@ -1378,7 +1378,13 @@
         "uploading": "جارٍ الرفع…",
         "dropzone": "أسقِط سيرة ذاتية أو مستندًا — أو انقر للتصفّح",
         "inCorpus": "{count} في المتن",
-        "pdfLocalNote": "على الذاكرة المحلية، لا يُستخرَج النص من مستندات Word/PowerPoint/Excel — بدّل إلى خلفية File Search (Gemini) لتلك الملفات. أما ملفات PDF والنصوص وMarkdown والصور فتُفهرَس جيدًا."
+        "pdfLocalNote": "على الذاكرة المحلية، لا يُستخرَج النص من مستندات Word/PowerPoint/Excel — بدّل إلى خلفية File Search (Gemini) لتلك الملفات. أما ملفات PDF والنصوص وMarkdown والصور فتُفهرَس جيدًا.",
+        "autoIndexed": "تمت الفهرسة تلقائيًا",
+        "indexed": "تمت إضافة وفهرسة {count, plural, one {# ملف} other {# ملفات}} — قابلة للبحث الآن.",
+        "listTitle": "في معرفتك",
+        "removeAria": "إزالة {name}",
+        "removed": "تمت إزالة ”{name}“.",
+        "removeFailed": "تعذّرت إزالة هذا الملف."
       },
       "backend": {
         "title": "أين يجب أن تُخزَّن الذاكرة؟",

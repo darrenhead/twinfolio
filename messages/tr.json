@@ -1378,7 +1378,13 @@
         "uploading": "Yükleniyor…",
         "dropzone": "Bir özgeçmiş ya da belge bırakın — veya göz atmak için tıklayın",
         "inCorpus": "külliyatta {count}",
-        "pdfLocalNote": "Yerel bellekte Word/PowerPoint/Excel belgelerinden metin çıkarılmaz — bunlar için File Search arka ucuna (Gemini) geçin. PDF, metin, Markdown ve görseller sorunsuz dizine eklenir."
+        "pdfLocalNote": "Yerel bellekte Word/PowerPoint/Excel belgelerinden metin çıkarılmaz — bunlar için File Search arka ucuna (Gemini) geçin. PDF, metin, Markdown ve görseller sorunsuz dizine eklenir.",
+        "autoIndexed": "otomatik olarak dizine eklendi",
+        "indexed": "{count, plural, one {# dosya} other {# dosya}} eklendi ve dizine eklendi — artık aranabilir.",
+        "listTitle": "Bilgi tabanınızda",
+        "removeAria": "{name} dosyasını kaldır",
+        "removed": "“{name}” kaldırıldı.",
+        "removeFailed": "O dosya kaldırılamadı."
       },
       "backend": {
         "title": "Hafıza nerede tutulsun?",

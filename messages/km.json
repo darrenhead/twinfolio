@@ -1378,7 +1378,13 @@
         "uploading": "កំពុងផ្ទុកឡើង…",
         "dropzone": "ដាក់ résumé ឬឯកសារ — ឬចុចដើម្បីរកមើល",
         "inCorpus": "{count} ក្នុងឃ្លាំងចំណេះដឹង",
-        "pdfLocalNote": "នៅលើអង្គចងចាំក្នុងតំបន់ ឯកសារ Word/PowerPoint/Excel មិនត្រូវបានស្រង់អត្ថបទទេ — សូមប្ដូរទៅ backend File Search (Gemini) សម្រាប់ឯកសារទាំងនោះ។ ឯកសារ PDF អត្ថបទ Markdown និងរូបភាពធ្វើលិបិក្រមបានល្អ។"
+        "pdfLocalNote": "នៅលើអង្គចងចាំក្នុងតំបន់ ឯកសារ Word/PowerPoint/Excel មិនត្រូវបានស្រង់អត្ថបទទេ — សូមប្ដូរទៅ backend File Search (Gemini) សម្រាប់ឯកសារទាំងនោះ។ ឯកសារ PDF អត្ថបទ Markdown និងរូបភាពធ្វើលិបិក្រមបានល្អ។",
+        "autoIndexed": "បានធ្វើលិបិក្រមដោយស្វ័យប្រវត្តិ",
+        "indexed": "បានបន្ថែម និងធ្វើលិបិក្រម {count, plural, one {# ឯកសារ} other {# ឯកសារ}} — អាចស្វែងរកបានឥឡូវនេះ។",
+        "listTitle": "ក្នុងចំណេះដឹងរបស់អ្នក",
+        "removeAria": "លុប {name}",
+        "removed": "បានលុប “{name}” ។",
+        "removeFailed": "មិនអាចលុបឯកសារនោះបានទេ។"
       },
       "backend": {
         "title": "តើគួររក្សាទុកការចងចាំនៅឯណា？",

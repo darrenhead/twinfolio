@@ -1378,7 +1378,13 @@
         "uploading": "Uploaden…",
         "dropzone": "Zet een cv of document neer — of klik om te bladeren",
         "inCorpus": "{count} in corpus",
-        "pdfLocalNote": "Op lokaal geheugen worden Word-/PowerPoint-/Excel-documenten niet uit tekst geëxtraheerd — schakel hiervoor over naar de File Search-backend (Gemini). Pdf's, tekst, Markdown en afbeeldingen worden prima geïndexeerd."
+        "pdfLocalNote": "Op lokaal geheugen worden Word-/PowerPoint-/Excel-documenten niet uit tekst geëxtraheerd — schakel hiervoor over naar de File Search-backend (Gemini). Pdf's, tekst, Markdown en afbeeldingen worden prima geïndexeerd.",
+        "autoIndexed": "automatisch geïndexeerd",
+        "indexed": "{count, plural, one {# bestand} other {# bestanden}} toegevoegd en geïndexeerd — nu doorzoekbaar.",
+        "listTitle": "In je kennis",
+        "removeAria": "{name} verwijderen",
+        "removed": "“{name}” verwijderd.",
+        "removeFailed": "Kon dat bestand niet verwijderen."
       },
       "backend": {
         "title": "Waar moet het geheugen wonen?",

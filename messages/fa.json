@@ -1378,7 +1378,13 @@
         "uploading": "در حال بارگذاری…",
         "dropzone": "یک رزومه یا سند را بیندازید — یا برای مرور کلیک کنید",
         "inCorpus": "{count} در پیکره",
-        "pdfLocalNote": "در حافظهٔ محلی، متن اسناد Word/PowerPoint/Excel استخراج نمی‌شود — برای آن‌ها به بک‌اند File Search (Gemini) جابه‌جا شوید. فایل‌های PDF، متن، Markdown و تصاویر به‌خوبی نمایه‌گذاری می‌شوند."
+        "pdfLocalNote": "در حافظهٔ محلی، متن اسناد Word/PowerPoint/Excel استخراج نمی‌شود — برای آن‌ها به بک‌اند File Search (Gemini) جابه‌جا شوید. فایل‌های PDF، متن، Markdown و تصاویر به‌خوبی نمایه‌گذاری می‌شوند.",
+        "autoIndexed": "به‌طور خودکار نمایه‌سازی شد",
+        "indexed": "{count, plural, one {# فایل} other {# فایل}} افزوده و نمایه‌سازی شد — اکنون قابل جست‌وجو است.",
+        "listTitle": "در دانش شما",
+        "removeAria": "حذف {name}",
+        "removed": "«{name}» حذف شد.",
+        "removeFailed": "حذف آن فایل ممکن نشد."
       },
       "backend": {
         "title": "حافظه کجا باید زندگی کند؟",

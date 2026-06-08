@@ -1378,7 +1378,13 @@
         "uploading": "Przesyłanie…",
         "dropzone": "Upuść CV lub dokument — albo kliknij, aby przeglądać",
         "inCorpus": "{count} w korpusie",
-        "pdfLocalNote": "W pamięci lokalnej dokumenty Word/PowerPoint/Excel nie mają wyodrębnianego tekstu — w ich przypadku przełącz się na backend File Search (Gemini). Pliki PDF, tekstowe, Markdown i obrazy indeksują się prawidłowo."
+        "pdfLocalNote": "W pamięci lokalnej dokumenty Word/PowerPoint/Excel nie mają wyodrębnianego tekstu — w ich przypadku przełącz się na backend File Search (Gemini). Pliki PDF, tekstowe, Markdown i obrazy indeksują się prawidłowo.",
+        "autoIndexed": "zindeksowano automatycznie",
+        "indexed": "Dodano i zindeksowano {count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}} — już można wyszukiwać.",
+        "listTitle": "W Twojej wiedzy",
+        "removeAria": "Usuń {name}",
+        "removed": "Usunięto „{name}”.",
+        "removeFailed": "Nie udało się usunąć tego pliku."
       },
       "backend": {
         "title": "Gdzie ma być przechowywana pamięć?",

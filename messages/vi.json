@@ -1378,7 +1378,13 @@
         "uploading": "Đang tải lên…",
         "dropzone": "Thả một résumé hoặc tài liệu — hoặc nhấp để duyệt",
         "inCorpus": "{count} trong kho dữ liệu",
-        "pdfLocalNote": "Trên trí nhớ cục bộ, tài liệu Word/PowerPoint/Excel không được trích xuất văn bản — hãy chuyển sang backend File Search (Gemini) để xử lý chúng. PDF, văn bản, Markdown và hình ảnh thì lập chỉ mục tốt."
+        "pdfLocalNote": "Trên trí nhớ cục bộ, tài liệu Word/PowerPoint/Excel không được trích xuất văn bản — hãy chuyển sang backend File Search (Gemini) để xử lý chúng. PDF, văn bản, Markdown và hình ảnh thì lập chỉ mục tốt.",
+        "autoIndexed": "tự động được lập chỉ mục",
+        "indexed": "Đã thêm & lập chỉ mục {count, plural, one {# tệp} other {# tệp}} — có thể tìm kiếm ngay.",
+        "listTitle": "Trong kho kiến thức của bạn",
+        "removeAria": "Gỡ {name}",
+        "removed": "Đã gỡ “{name}”.",
+        "removeFailed": "Không thể gỡ tệp đó."
       },
       "backend": {
         "title": "Bộ nhớ nên được lưu ở đâu?",

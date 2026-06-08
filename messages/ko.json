@@ -1378,7 +1378,13 @@
         "uploading": "업로드하는 중…",
         "dropzone": "이력서나 문서를 끌어다 놓거나 — 클릭하여 찾아보세요",
         "inCorpus": "코퍼스에 {count}개",
-        "pdfLocalNote": "로컬 메모리에서는 Word/PowerPoint/Excel 문서의 텍스트가 추출되지 않습니다 — 이러한 파일은 File Search 백엔드(Gemini)로 전환하세요. PDF, 텍스트, Markdown, 이미지는 문제없이 색인됩니다."
+        "pdfLocalNote": "로컬 메모리에서는 Word/PowerPoint/Excel 문서의 텍스트가 추출되지 않습니다 — 이러한 파일은 File Search 백엔드(Gemini)로 전환하세요. PDF, 텍스트, Markdown, 이미지는 문제없이 색인됩니다.",
+        "autoIndexed": "자동으로 색인됨",
+        "indexed": "{count, plural, other {파일 #개}}을(를) 추가하고 색인했습니다 — 이제 검색할 수 있습니다.",
+        "listTitle": "내 지식",
+        "removeAria": "{name} 제거",
+        "removed": "“{name}”을(를) 제거했습니다.",
+        "removeFailed": "해당 파일을 제거할 수 없습니다."
       },
       "backend": {
         "title": "메모리를 어디에 저장할까요?",

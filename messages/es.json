@@ -1378,7 +1378,13 @@
         "uploading": "Subiendo…",
         "dropzone": "Suelta un currículum o documento, o haz clic para explorar",
         "inCorpus": "{count} en el corpus",
-        "pdfLocalNote": "En la memoria local, los documentos de Word/PowerPoint/Excel no se extraen como texto — cambia al backend de File Search (Gemini) para esos. Los PDF, el texto, Markdown e imágenes se indexan sin problema."
+        "pdfLocalNote": "En la memoria local, los documentos de Word/PowerPoint/Excel no se extraen como texto — cambia al backend de File Search (Gemini) para esos. Los PDF, el texto, Markdown e imágenes se indexan sin problema.",
+        "autoIndexed": "indexado automáticamente",
+        "indexed": "Se añadieron e indexaron {count, plural, one {# archivo} other {# archivos}} — ya se pueden buscar.",
+        "listTitle": "En tu conocimiento",
+        "removeAria": "Eliminar {name}",
+        "removed": "Se eliminó «{name}».",
+        "removeFailed": "No se pudo eliminar ese archivo."
       },
       "backend": {
         "title": "¿Dónde debe vivir la memoria?",

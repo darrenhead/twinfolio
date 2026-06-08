@@ -1378,7 +1378,13 @@
         "uploading": "Wird hochgeladen…",
         "dropzone": "Lege einen Lebenslauf oder ein Dokument ab – oder klicke zum Durchsuchen",
         "inCorpus": "{count} im Korpus",
-        "pdfLocalNote": "Im lokalen Gedächtnis wird aus Word-/PowerPoint-/Excel-Dokumenten kein Text extrahiert — wechsle für diese zum File-Search-Backend (Gemini). PDFs, Text, Markdown und Bilder werden problemlos indexiert."
+        "pdfLocalNote": "Im lokalen Gedächtnis wird aus Word-/PowerPoint-/Excel-Dokumenten kein Text extrahiert — wechsle für diese zum File-Search-Backend (Gemini). PDFs, Text, Markdown und Bilder werden problemlos indexiert.",
+        "autoIndexed": "automatisch indexiert",
+        "indexed": "{count, plural, one {# Datei} other {# Dateien}} hinzugefügt und indexiert — jetzt durchsuchbar.",
+        "listTitle": "In deinem Wissen",
+        "removeAria": "{name} entfernen",
+        "removed": "„{name}“ entfernt.",
+        "removeFailed": "Diese Datei konnte nicht entfernt werden."
       },
       "backend": {
         "title": "Wo soll das Gedächtnis leben?",

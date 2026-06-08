@@ -1378,7 +1378,13 @@
         "uploading": "Uploader…",
         "dropzone": "Slip et CV eller et dokument — eller klik for at gennemse",
         "inCorpus": "{count} i korpus",
-        "pdfLocalNote": "På lokal hukommelse tekstudtrækkes Word-/PowerPoint-/Excel-dokumenter ikke — skift til File Search-backenden (Gemini) for dem. PDF'er, tekst, Markdown og billeder indekseres fint."
+        "pdfLocalNote": "På lokal hukommelse tekstudtrækkes Word-/PowerPoint-/Excel-dokumenter ikke — skift til File Search-backenden (Gemini) for dem. PDF'er, tekst, Markdown og billeder indekseres fint.",
+        "autoIndexed": "indekseret automatisk",
+        "indexed": "Tilføjede og indekserede {count, plural, one {# fil} other {# filer}} — kan søges nu.",
+        "listTitle": "I din viden",
+        "removeAria": "Fjern {name}",
+        "removed": "“{name}” blev fjernet.",
+        "removeFailed": "Kunne ikke fjerne den fil."
       },
       "backend": {
         "title": "Hvor skal hukommelsen ligge?",

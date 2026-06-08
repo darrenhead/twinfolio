@@ -1378,7 +1378,13 @@
         "uploading": "Nag-a-upload…",
         "dropzone": "Maghulog ng résumé o dokumento — o mag-click para mag-browse",
         "inCorpus": "{count} sa corpus",
-        "pdfLocalNote": "Sa lokal na memorya, hindi nakukuha ang teksto ng mga dokumentong Word/PowerPoint/Excel — lumipat sa File Search backend (Gemini) para sa mga iyon. Maayos na na-iindex ang mga PDF, teksto, Markdown at larawan."
+        "pdfLocalNote": "Sa lokal na memorya, hindi nakukuha ang teksto ng mga dokumentong Word/PowerPoint/Excel — lumipat sa File Search backend (Gemini) para sa mga iyon. Maayos na na-iindex ang mga PDF, teksto, Markdown at larawan.",
+        "autoIndexed": "awtomatikong na-index",
+        "indexed": "Naidagdag at na-index ang {count, plural, one {# file} other {# (na) file}} — masesearch na ngayon.",
+        "listTitle": "Sa iyong kaalaman",
+        "removeAria": "Alisin ang {name}",
+        "removed": "Inalis ang “{name}”.",
+        "removeFailed": "Hindi maalis ang file na iyon."
       },
       "backend": {
         "title": "Saan dapat manatili ang memorya?",
