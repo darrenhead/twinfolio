@@ -164,6 +164,9 @@ export function OnboardingWizard({
             logoStyle: "wordmark",
             social: {},
           },
+          // Drop the shipped example projects ("The Predictive Mind", …) so a
+          // from-scratch twin starts with none, matching the cleared corpus.
+          projects: [],
         }
       : initialConfig,
   );
