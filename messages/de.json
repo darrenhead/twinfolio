@@ -149,7 +149,10 @@
     "adminDashboardAria": "Admin-Dashboard",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "Seitenleiste öffnen"
+    "openSidebar": "Seitenleiste öffnen",
+    "nameProjectHint": "Benenne dein Projekt — auf dem nächsten Bildschirm kannst du alles verfeinern.",
+    "projectNamePlaceholder": "z. B. Predictive Mind",
+    "createProject": "Projekt erstellen"
   },
   "adminChrome": {
     "ownerMenu": "Inhaber-Menü",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Interview über {name}",
-    "interviewAboutThis": "Interview hierüber"
+    "interviewAboutThis": "Interview hierüber",
+    "projectContent": {
+      "title": "Erzähle deinem Twin von diesem Projekt",
+      "description": "Interviewe dich selbst dazu oder füge Notizen und Dateien hinzu — das untermauert, was dein Twin über dieses Projekt sagt."
+    }
   },
   "themeStudio": {
     "toastRandomized": "Zufällig erzeugt · {label}",

@@ -149,7 +149,10 @@
     "adminDashboardAria": "Dashibodi ya msimamizi",
     "studioBrand": "Studio",
     "adminBrand": "Msimamizi",
-    "openSidebar": "Fungua kibanio"
+    "openSidebar": "Fungua kibanio",
+    "nameProjectHint": "Lipe mradi wako jina — unaweza kuboresha kila kitu kwenye skrini inayofuata.",
+    "projectNamePlaceholder": "mf. Predictive Mind",
+    "createProject": "Tengeneza mradi"
   },
   "adminChrome": {
     "ownerMenu": "Menyu ya mmiliki",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Mahojiano kuhusu {name}",
-    "interviewAboutThis": "Mahojiano kuhusu hili"
+    "interviewAboutThis": "Mahojiano kuhusu hili",
+    "projectContent": {
+      "title": "Mweleze pacha wako kuhusu mradi huu",
+      "description": "Jihoji kuhusu mradi huu, au ongeza maelezo na faili — hayo ndiyo yanayoegemeza kile pacha wako anachosema kuhusu mradi huu."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Alama ya ufikivu {score} kati ya 100",

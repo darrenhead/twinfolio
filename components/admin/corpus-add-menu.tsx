@@ -64,11 +64,11 @@ export function CorpusAddMenu({ upload }: { upload: UploadAccept }) {
             {t("addMenu.add")}
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-56">
+        <DropdownMenuContent align="end" className="w-72">
           <DropdownMenuItem onSelect={() => setTimeout(() => fileInputRef.current?.click(), 0)}>
-            <Upload className="size-4" aria-hidden />
-            {t("addMenu.uploadFiles")}
-            <span className="text-muted-foreground/70 ms-auto text-[11px]">
+            <Upload className="size-4 shrink-0" aria-hidden />
+            <span className="whitespace-nowrap">{t("addMenu.uploadFiles")}</span>
+            <span className="text-muted-foreground/70 ms-auto shrink-0 whitespace-nowrap text-[11px]">
               {upload.hint}
             </span>
           </DropdownMenuItem>

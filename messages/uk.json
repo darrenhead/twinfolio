@@ -149,7 +149,10 @@
     "adminDashboardAria": "Панель адміністратора",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "Відкрити бічну панель"
+    "openSidebar": "Відкрити бічну панель",
+    "nameProjectHint": "Назвіть свій проєкт — усе можна доопрацювати на наступному екрані.",
+    "projectNamePlaceholder": "напр. Predictive Mind",
+    "createProject": "Створити проєкт"
   },
   "adminChrome": {
     "ownerMenu": "Меню власника",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Інтерв’ю про {name}",
-    "interviewAboutThis": "Інтерв’ю про це"
+    "interviewAboutThis": "Інтерв’ю про це",
+    "projectContent": {
+      "title": "Розкажіть своєму двійнику про цей проєкт",
+      "description": "Проведіть собі інтерв’ю про нього або додайте нотатки й файли — це стане основою для того, що ваш двійник говоритиме про цей проєкт."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Оцінка доступності {score} зі 100",

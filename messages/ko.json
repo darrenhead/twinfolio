@@ -149,7 +149,10 @@
     "adminDashboardAria": "관리자 대시보드",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "사이드바 열기"
+    "openSidebar": "사이드바 열기",
+    "nameProjectHint": "프로젝트 이름을 지정하세요 — 나머지는 다음 화면에서 다듬을 수 있습니다.",
+    "projectNamePlaceholder": "예: Predictive Mind",
+    "createProject": "프로젝트 만들기"
   },
   "adminChrome": {
     "ownerMenu": "소유자 메뉴",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "{name}에 대한 인터뷰",
-    "interviewAboutThis": "이 항목에 대한 인터뷰"
+    "interviewAboutThis": "이 항목에 대한 인터뷰",
+    "projectContent": {
+      "title": "이 프로젝트에 대해 트윈에게 알려주세요",
+      "description": "직접 인터뷰하거나 메모와 파일을 넣어보세요 — 트윈이 이 프로젝트에 대해 말하는 내용의 근거가 됩니다."
+    }
   },
   "themeStudio": {
     "toastRandomized": "무작위 생성됨 · {label}",

@@ -149,7 +149,10 @@
     "adminDashboardAria": "管理后台",
     "studioBrand": "工作室",
     "adminBrand": "管理",
-    "openSidebar": "打开侧边栏"
+    "openSidebar": "打开侧边栏",
+    "nameProjectHint": "为你的项目命名——所有细节都可以在下一个界面再调整。",
+    "projectNamePlaceholder": "例如：Predictive Mind",
+    "createProject": "创建项目"
   },
   "adminChrome": {
     "ownerMenu": "所有者菜单",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "访谈关于 {name}",
-    "interviewAboutThis": "访谈关于此内容"
+    "interviewAboutThis": "访谈关于此内容",
+    "projectContent": {
+      "title": "向你的数字分身介绍这个项目",
+      "description": "就它访谈你自己，或放入笔记和文件——这会成为你数字分身谈论这个项目时的依据。"
+    }
   },
   "themeStudio": {
     "toastRandomized": "已随机生成 · {label}",

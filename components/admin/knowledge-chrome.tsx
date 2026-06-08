@@ -1,14 +1,16 @@
 "use client";
 
-import { createContext, useCallback, useContext, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Maximize2, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Popover } from "radix-ui";
 
 import { cn } from "@/lib/utils";
-import { nextProjectSlug } from "@/lib/projects/slug";
+import { projectSlugFromName } from "@/lib/projects/slug";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { type UploadAccept } from "@/lib/rag/corpus-formats";
 import { useConfigEditor } from "@/app/admin/_lib";
 import { CorpusAddMenu } from "@/components/admin/corpus-add-menu";
@@ -71,28 +73,38 @@ function KnowledgeTabShell({
   children: ReactNode;
 }) {
   const t = useTranslations("adminKnowledge");
+  const tn = useTranslations("adminNav");
   const router = useRouter();
   const editor = useConfigEditor();
   const onDocuments = pathname === "/admin/knowledge";
   const onProjects = pathname === "/admin/knowledge/projects";
 
+  // Name-first: the operator titles the project, then drops into its editor —
+  // so it's never an "Untitled" with a project-N slug. A small popover on Add.
+  const [addOpen, setAddOpen] = useState(false);
+  const [projectName, setProjectName] = useState("");
+
   const addProject = useCallback(() => {
     const cfg = editor.config;
-    if (!cfg) return;
-    // `project-N` by count, bumped past any existing slug so a prior delete
-    // can't make the new project collide with (and shadow) an existing one.
-    const slug = nextProjectSlug(cfg.projects.map((p) => p.slug));
+    const name = projectName.trim();
+    if (!cfg || !name) return;
+    // Slug from the name (unique; project-N fallback if it slugifies to empty).
+    const slug = projectSlugFromName(name, cfg.projects.map((p) => p.slug));
     const next = {
       ...cfg,
-      projects: [...cfg.projects, { slug, name: "", description: "", tags: [] }],
+      projects: [...cfg.projects, { slug, name, description: "", tags: [] }],
     };
     // Persist before navigating: the detail editor (and its server route) read
     // the on-disk config via a fresh useConfigEditor, so the new project must be
     // saved first or the detail page 404s. Drop into its detail on success.
     void editor.save(next).then((ok) => {
-      if (ok) router.push(`/admin/knowledge/projects/${slug}`);
+      if (ok) {
+        setAddOpen(false);
+        setProjectName("");
+        router.push(`/admin/knowledge/projects/${slug}`);
+      }
     });
-  }, [editor, router]);
+  }, [editor, router, projectName]);
 
   return (
     <KnowledgeEditorContext.Provider value={editor}>
@@ -115,10 +127,51 @@ function KnowledgeTabShell({
             ) : null}
             {onDocuments && canWrite ? <CorpusAddMenu upload={upload} /> : null}
             {onProjects ? (
-              <Button type="button" size="sm" onClick={addProject} disabled={!editor.config}>
-                <Plus className="size-4" aria-hidden />
-                {t("add")}
-              </Button>
+              <Popover.Root
+                open={addOpen}
+                onOpenChange={(o) => {
+                  setAddOpen(o);
+                  if (!o) setProjectName("");
+                }}
+              >
+                <Popover.Trigger asChild>
+                  <Button type="button" size="sm" disabled={!editor.config}>
+                    <Plus className="size-4" aria-hidden />
+                    {t("add")}
+                  </Button>
+                </Popover.Trigger>
+                <Popover.Portal>
+                  <Popover.Content
+                    align="end"
+                    sideOffset={8}
+                    className="bg-popover text-popover-foreground z-50 w-80 rounded-lg border border-border p-3 shadow-md outline-none"
+                  >
+                    <div className="flex flex-col gap-2">
+                      <p className="text-muted-foreground px-0.5 text-xs">{tn("nameProjectHint")}</p>
+                      <Input
+                        value={projectName}
+                        onChange={(e) => setProjectName(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") addProject();
+                        }}
+                        placeholder={tn("projectNamePlaceholder")}
+                        autoFocus
+                        className="h-9"
+                      />
+                      <div className="flex items-center justify-end">
+                        <Button
+                          type="button"
+                          size="sm"
+                          onClick={addProject}
+                          disabled={!editor.config || !projectName.trim() || editor.state === "saving"}
+                        >
+                          {tn("createProject")}
+                        </Button>
+                      </div>
+                    </div>
+                  </Popover.Content>
+                </Popover.Portal>
+              </Popover.Root>
             ) : null}
           </div>
         </header>

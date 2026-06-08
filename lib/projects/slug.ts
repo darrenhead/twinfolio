@@ -14,3 +14,27 @@ export function nextProjectSlug(existingSlugs: string[]): string {
   while (taken.has(`project-${n}`)) n += 1;
   return `project-${n}`;
 }
+
+/** URL-safe, kebab-case slug from a project name (mirrors the editor's rule). */
+export function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * A unique slug for a NEW project named by the owner: slugify the name, then
+ * suffix -2, -3, … on collision. Returns `nextProjectSlug` (project-N) when the
+ * name slugifies to empty — so creation always yields a valid, unique slug.
+ */
+export function projectSlugFromName(name: string, existingSlugs: string[]): string {
+  const base = slugify(name);
+  if (!base) return nextProjectSlug(existingSlugs);
+  const taken = new Set(existingSlugs);
+  if (!taken.has(base)) return base;
+  for (let i = 2; i < 1000; i++) {
+    if (!taken.has(`${base}-${i}`)) return `${base}-${i}`;
+  }
+  return nextProjectSlug(existingSlugs);
+}

@@ -149,7 +149,10 @@
     "adminDashboardAria": "ਐਡਮਿਨ ਡੈਸ਼ਬੋਰਡ",
     "studioBrand": "ਸਟੂਡੀਓ",
     "adminBrand": "ਐਡਮਿਨ",
-    "openSidebar": "ਸਾਈਡਬਾਰ ਖੋਲ੍ਹੋ"
+    "openSidebar": "ਸਾਈਡਬਾਰ ਖੋਲ੍ਹੋ",
+    "nameProjectHint": "ਆਪਣੇ ਪ੍ਰੋਜੈਕਟ ਨੂੰ ਨਾਂ ਦਿਓ — ਤੁਸੀਂ ਅਗਲੀ ਸਕ੍ਰੀਨ 'ਤੇ ਸਭ ਕੁਝ ਨਿਖਾਰ ਸਕਦੇ ਹੋ।",
+    "projectNamePlaceholder": "ਜਿਵੇਂ Predictive Mind",
+    "createProject": "ਪ੍ਰੋਜੈਕਟ ਬਣਾਓ"
   },
   "adminChrome": {
     "ownerMenu": "ਮਾਲਕ ਮੀਨੂ",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "{name} ਬਾਰੇ ਇੰਟਰਵਿਊ",
-    "interviewAboutThis": "ਇਸ ਬਾਰੇ ਇੰਟਰਵਿਊ"
+    "interviewAboutThis": "ਇਸ ਬਾਰੇ ਇੰਟਰਵਿਊ",
+    "projectContent": {
+      "title": "ਇਸ ਪ੍ਰੋਜੈਕਟ ਬਾਰੇ ਆਪਣੇ ਟਵਿਨ ਨੂੰ ਦੱਸੋ",
+      "description": "ਇਸ ਬਾਰੇ ਆਪਣਾ ਇੰਟਰਵਿਊ ਕਰੋ, ਜਾਂ ਨੋਟਸ ਅਤੇ ਫਾਈਲਾਂ ਪਾਓ — ਇਹ ਉਸ ਗੱਲ ਨੂੰ ਆਧਾਰ ਦਿੰਦਾ ਹੈ ਜੋ ਤੁਹਾਡਾ ਟਵਿਨ ਇਸ ਪ੍ਰੋਜੈਕਟ ਬਾਰੇ ਕਹਿੰਦਾ ਹੈ।"
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "ਪਹੁੰਚਯੋਗਤਾ ਸਕੋਰ 100 ਵਿੱਚੋਂ {score}",

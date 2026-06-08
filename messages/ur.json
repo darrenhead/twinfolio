@@ -149,7 +149,10 @@
     "adminDashboardAria": "ایڈمن ڈیش بورڈ",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "سائیڈبار کھولیں"
+    "openSidebar": "سائیڈبار کھولیں",
+    "nameProjectHint": "اپنے پروجیکٹ کو نام دیں — اگلی اسکرین پر آپ ہر چیز کو بہتر بنا سکتے ہیں۔",
+    "projectNamePlaceholder": "مثلاً Predictive Mind",
+    "createProject": "پروجیکٹ بنائیں"
   },
   "adminChrome": {
     "ownerMenu": "مالک کا مینو",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "{name} کے بارے میں انٹرویو",
-    "interviewAboutThis": "اس کے بارے میں انٹرویو"
+    "interviewAboutThis": "اس کے بارے میں انٹرویو",
+    "projectContent": {
+      "title": "اپنے ٹوِن کو اس پروجیکٹ کے بارے میں بتائیں",
+      "description": "اس کے بارے میں خود سے انٹرویو کریں، یا نوٹس اور فائلیں شامل کریں — یہ اس کی بنیاد بنتا ہے کہ آپ کا ٹوِن اس پروجیکٹ کے بارے میں کیا کہتا ہے۔"
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "رسائی اسکور 100 میں سے {score}",

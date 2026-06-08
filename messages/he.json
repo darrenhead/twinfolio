@@ -149,7 +149,10 @@
     "adminDashboardAria": "לוח בקרה לניהול",
     "studioBrand": "סטודיו",
     "adminBrand": "ניהול",
-    "openSidebar": "פתיחת סרגל צד"
+    "openSidebar": "פתיחת סרגל צד",
+    "nameProjectHint": "תנו שם לפרויקט שלכם — תוכלו לדייק את הכול במסך הבא.",
+    "projectNamePlaceholder": "לדוגמה Predictive Mind",
+    "createProject": "יצירת פרויקט"
   },
   "adminChrome": {
     "ownerMenu": "תפריט בעלים",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "ראיון על {name}",
-    "interviewAboutThis": "ראיון על זה"
+    "interviewAboutThis": "ראיון על זה",
+    "projectContent": {
+      "title": "ספרו לתאום שלכם על הפרויקט הזה",
+      "description": "ראיינו את עצמכם עליו, או הוסיפו הערות וקבצים — זה מבסס את מה שהתאום שלכם אומר על הפרויקט הזה."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "ציון נגישות {score} מתוך 100",

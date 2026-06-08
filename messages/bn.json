@@ -149,7 +149,10 @@
     "adminDashboardAria": "অ্যাডমিন ড্যাশবোর্ড",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "সাইডবার খুলুন"
+    "openSidebar": "সাইডবার খুলুন",
+    "nameProjectHint": "আপনার প্রকল্পের নাম দিন — পরবর্তী স্ক্রিনে আপনি সবকিছু পরিমার্জন করতে পারবেন।",
+    "projectNamePlaceholder": "যেমন Predictive Mind",
+    "createProject": "প্রকল্প তৈরি করুন"
   },
   "adminChrome": {
     "ownerMenu": "মালিক মেনু",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "{name} সম্পর্কে সাক্ষাৎকার নিন",
-    "interviewAboutThis": "এটি সম্পর্কে সাক্ষাৎকার নিন"
+    "interviewAboutThis": "এটি সম্পর্কে সাক্ষাৎকার নিন",
+    "projectContent": {
+      "title": "এই প্রকল্প সম্পর্কে আপনার টুইনকে জানান",
+      "description": "এটি সম্পর্কে নিজের সাক্ষাৎকার নিন, অথবা নোট ও ফাইল যোগ করুন — এটি এই প্রকল্প সম্পর্কে আপনার টুইন যা বলে তার ভিত্তি গড়ে।"
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "অ্যাক্সেসিবিলিটি স্কোর ১০০-র মধ্যে {score}",

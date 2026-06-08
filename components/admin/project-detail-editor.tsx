@@ -194,22 +194,37 @@ export function ProjectDetailEditor({
           />
         </Field>
 
-        {/* 3. Metadata: tags, year, status, icon */}
+        {/* 3. Tell the twin about this project — the prominent content path,
+            lifted ABOVE the structured metadata so it reads as the main action
+            (interview, then drop in notes/files), not an afterthought. */}
+        <section className="border-border bg-muted/20 space-y-3 rounded-xl border p-4">
+          <div className="space-y-0.5">
+            <h2 className="text-sm font-semibold">{t("projectContent.title")}</h2>
+            <p className="text-muted-foreground text-xs leading-relaxed">
+              {t("projectContent.description")}
+            </p>
+          </div>
+          <ProjectInterviewLaunch slug={proj.slug} name={proj.name} />
+          <ProjectFiles slug={proj.slug} onRefresh={() => router.refresh()} />
+        </section>
+
+        {/* 4. Details — tags full-width (they run long); year + status paired;
+            the icon uploader on its own row so the grid stays even. */}
+        <Field label={t("fields.tags")} hint={t("fields.tagsHint")}>
+          <Input
+            value={proj.tags.join(", ")}
+            onChange={(e) =>
+              patch({
+                tags: e.target.value
+                  .split(",")
+                  .map((tag) => tag.trim())
+                  .filter(Boolean),
+              })
+            }
+            placeholder={t("fields.tagsPlaceholder")}
+          />
+        </Field>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label={t("fields.tags")} hint={t("fields.tagsHint")}>
-            <Input
-              value={proj.tags.join(", ")}
-              onChange={(e) =>
-                patch({
-                  tags: e.target.value
-                    .split(",")
-                    .map((tag) => tag.trim())
-                    .filter(Boolean),
-                })
-              }
-              placeholder={t("fields.tagsPlaceholder")}
-            />
-          </Field>
           <Field label={t("fields.year")}>
             <Input
               type="number"
@@ -235,15 +250,15 @@ export function ProjectDetailEditor({
               ))}
             </select>
           </Field>
-          <Field label={t("fields.icon")} hint={t("fields.iconHint")}>
-            <ProjectIconUpload
-              value={proj.iconPath}
-              onChange={(path) => patch({ iconPath: path || undefined })}
-            />
-          </Field>
         </div>
+        <Field label={t("fields.icon")} hint={t("fields.iconHint")}>
+          <ProjectIconUpload
+            value={proj.iconPath}
+            onChange={(path) => patch({ iconPath: path || undefined })}
+          />
+        </Field>
 
-        {/* 4. Links */}
+        {/* 5. Links */}
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label={t("fields.liveUrl")} hint={t("fields.liveUrlHint")}>
             <Input
@@ -261,16 +276,6 @@ export function ProjectDetailEditor({
               placeholder={t("fields.repoUrlPlaceholder")}
             />
           </Field>
-        </div>
-
-        {/* 5. Interview + files (per project) */}
-        <div className="flex flex-wrap items-start gap-3 rounded-lg border border-border bg-muted/20 p-3">
-          <div className="shrink-0">
-            <ProjectInterviewLaunch slug={proj.slug} name={proj.name} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <ProjectFiles slug={proj.slug} onRefresh={() => router.refresh()} />
-          </div>
         </div>
 
         {/* 6. Case study (collapsed by default) */}

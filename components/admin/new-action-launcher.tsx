@@ -36,7 +36,7 @@ import { useSidebar } from "@/components/ui/sidebar";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { type UploadAccept } from "@/lib/rag/corpus-formats";
 import { uploadCorpusFiles, importCorpusUrl } from "@/lib/corpus/client";
-import { nextProjectSlug } from "@/lib/projects/slug";
+import { projectSlugFromName } from "@/lib/projects/slug";
 import type { TwinfolioConfig } from "@/lib/config/schema";
 import { cn } from "@/lib/utils";
 
@@ -75,8 +75,9 @@ export function NewActionLauncher({
 
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const [open, setOpen] = React.useState(false);
-  const [view, setView] = React.useState<"menu" | "url">("menu");
+  const [view, setView] = React.useState<"menu" | "url" | "project">("menu");
   const [url, setUrl] = React.useState("");
+  const [projectName, setProjectName] = React.useState("");
   const [busy, setBusy] = React.useState(false);
 
   const onOpenChange = React.useCallback((next: boolean) => {
@@ -85,6 +86,7 @@ export function NewActionLauncher({
       // Reset the sub-view so the next open always starts on the menu.
       setView("menu");
       setUrl("");
+      setProjectName("");
     }
   }, []);
 
@@ -130,19 +132,22 @@ export function NewActionLauncher({
   }, [close, router]);
 
   const createProject = React.useCallback(async () => {
+    const name = projectName.trim();
+    if (!name) return;
     setBusy(true);
     try {
       // Lazy GET→PUT so the always-mounted launcher doesn't fetch config on
-      // every admin page — only on demand. Mirrors KnowledgeChrome.addProject:
-      // a `project-N` slug bumped past any existing one, saved before navigating
-      // (the detail page reads the persisted config or 404s).
+      // every admin page — only on demand. The owner names the project FIRST, so
+      // it lands titled (not "Untitled") with a slug derived from that name —
+      // unique against existing slugs, falling back to project-N if it's blank
+      // after slugifying. Saved before navigating (the detail page reads config).
       const res = await fetch("/api/config", { cache: "no-store" });
       if (!res.ok) throw new Error("load");
       const { config: cfg } = (await res.json()) as { config: TwinfolioConfig };
-      const slug = nextProjectSlug(cfg.projects.map((p) => p.slug));
+      const slug = projectSlugFromName(name, cfg.projects.map((p) => p.slug));
       const next: TwinfolioConfig = {
         ...cfg,
-        projects: [...cfg.projects, { slug, name: "", description: "", tags: [] }],
+        projects: [...cfg.projects, { slug, name, description: "", tags: [] }],
       };
       const put = await fetch("/api/config", {
         method: "PUT",
@@ -157,7 +162,7 @@ export function NewActionLauncher({
     } finally {
       setBusy(false);
     }
-  }, [close, router, t]);
+  }, [projectName, close, router, t]);
 
   // --- Trigger -------------------------------------------------------------
 
@@ -200,7 +205,32 @@ export function NewActionLauncher({
         </>
       ) : null}
       <Divider />
-      <ActionRow icon={FolderPlus} label={t("addProject")} disabled={busy} onClick={createProject} />
+      <ActionRow icon={FolderPlus} label={t("addProject")} disabled={busy} onClick={() => setView("project")} />
+    </div>
+  );
+
+  const projectView = (
+    <div className="flex flex-col gap-2 p-3">
+      <p className="text-muted-foreground px-1 text-xs">{t("nameProjectHint")}</p>
+      <Input
+        value={projectName}
+        onChange={(e) => setProjectName(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") void createProject();
+        }}
+        placeholder={t("projectNamePlaceholder")}
+        autoFocus
+        className="h-9"
+      />
+      <div className="flex items-center justify-end gap-2">
+        <Button type="button" size="sm" variant="ghost" onClick={() => setView("menu")} disabled={busy}>
+          {t("back")}
+        </Button>
+        <Button type="button" size="sm" onClick={() => void createProject()} disabled={busy || !projectName.trim()}>
+          {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
+          {t("createProject")}
+        </Button>
+      </div>
     </div>
   );
 
@@ -253,13 +283,15 @@ export function NewActionLauncher({
           <DrawerTrigger asChild>{trigger}</DrawerTrigger>
           <DrawerContent>
             <DrawerHeader className="pb-0">
-              <DrawerTitle>{view === "url" ? t("importFromUrl") : t("new")}</DrawerTitle>
+              <DrawerTitle>
+                {view === "url" ? t("importFromUrl") : view === "project" ? t("addProject") : t("new")}
+              </DrawerTitle>
               <DrawerDescription className="sr-only">
                 {t("drawerDescription")}
               </DrawerDescription>
             </DrawerHeader>
             <div className="px-2 pb-[max(env(safe-area-inset-bottom),12px)]">
-              {view === "url" ? urlView : menu}
+              {view === "url" ? urlView : view === "project" ? projectView : menu}
             </div>
           </DrawerContent>
         </Drawer>
@@ -288,9 +320,9 @@ export function NewActionLauncher({
             side={collapsed ? "right" : "bottom"}
             align="start"
             sideOffset={collapsed ? 10 : 8}
-            className="z-50 w-64 overflow-hidden rounded-3xl bg-popover text-popover-foreground shadow-xl ring-1 ring-border/60 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95"
+            className="z-50 w-72 overflow-hidden rounded-3xl bg-popover text-popover-foreground shadow-xl ring-1 ring-border/60 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95"
           >
-            {view === "url" ? urlView : menu}
+            {view === "url" ? urlView : view === "project" ? projectView : menu}
           </Popover.Content>
         </Popover.Portal>
       </Popover.Root>
@@ -330,8 +362,10 @@ function ActionRow({
         strokeWidth={1.75}
         aria-hidden
       />
-      <span className="flex-1">{label}</span>
-      {hint ? <span className="text-muted-foreground/70 text-[11px]">{hint}</span> : null}
+      <span className="flex-1 whitespace-nowrap">{label}</span>
+      {hint ? (
+        <span className="text-muted-foreground/70 shrink-0 whitespace-nowrap text-[11px]">{hint}</span>
+      ) : null}
     </button>
   );
 }

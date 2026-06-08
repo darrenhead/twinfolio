@@ -149,7 +149,10 @@
     "adminDashboardAria": "管理儀表板",
     "studioBrand": "工作室",
     "adminBrand": "管理",
-    "openSidebar": "開啟側邊欄"
+    "openSidebar": "開啟側邊欄",
+    "nameProjectHint": "為你的專案命名——所有細節都可以在下一個畫面再調整。",
+    "projectNamePlaceholder": "例如：Predictive Mind",
+    "createProject": "建立專案"
   },
   "adminChrome": {
     "ownerMenu": "擁有者選單",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "訪談關於 {name}",
-    "interviewAboutThis": "訪談關於這個"
+    "interviewAboutThis": "訪談關於這個",
+    "projectContent": {
+      "title": "向你的分身介紹這個專案",
+      "description": "針對它訪談自己，或放入筆記與檔案——這會成為你分身談論這個專案時的依據。"
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "無障礙評分 100 分中的 {score} 分",

@@ -149,7 +149,10 @@
     "adminDashboardAria": "Pulpit administratora",
     "studioBrand": "Studio",
     "adminBrand": "Administrator",
-    "openSidebar": "Otwórz panel boczny"
+    "openSidebar": "Otwórz panel boczny",
+    "nameProjectHint": "Nazwij swój projekt — wszystko dopracujesz na następnym ekranie.",
+    "projectNamePlaceholder": "np. Predictive Mind",
+    "createProject": "Utwórz projekt"
   },
   "adminChrome": {
     "ownerMenu": "Menu właściciela",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Wywiad o {name}",
-    "interviewAboutThis": "Wywiad o tym"
+    "interviewAboutThis": "Wywiad o tym",
+    "projectContent": {
+      "title": "Opowiedz swojemu bliźniakowi o tym projekcie",
+      "description": "Przeprowadź wywiad ze sobą na jego temat albo dodaj notatki i pliki — to one stanowią podstawę tego, co Twój bliźniak mówi o tym projekcie."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Wynik dostępności {score} na 100",

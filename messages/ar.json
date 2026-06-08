@@ -149,7 +149,10 @@
     "adminDashboardAria": "لوحة تحكم الإدارة",
     "studioBrand": "الاستوديو",
     "adminBrand": "الإدارة",
-    "openSidebar": "فتح الشريط الجانبي"
+    "openSidebar": "فتح الشريط الجانبي",
+    "nameProjectHint": "سمِّ مشروعك — يمكنك تحسين كل شيء في الشاشة التالية.",
+    "projectNamePlaceholder": "مثل Predictive Mind",
+    "createProject": "إنشاء مشروع"
   },
   "adminChrome": {
     "ownerMenu": "قائمة المالك",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "مقابلة عن {name}",
-    "interviewAboutThis": "مقابلة عن هذا"
+    "interviewAboutThis": "مقابلة عن هذا",
+    "projectContent": {
+      "title": "أخبر توأمك عن هذا المشروع",
+      "description": "أجرِ مقابلة مع نفسك حوله، أو أضف ملاحظات وملفات — فهي تؤسس ما يقوله توأمك عن هذا المشروع."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "درجة الوصولية {score} من 100",

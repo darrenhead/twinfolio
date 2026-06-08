@@ -149,7 +149,10 @@
     "adminDashboardAria": "የአስተዳዳሪ ዳሽቦርድ",
     "studioBrand": "ስቱዲዮ",
     "adminBrand": "አስተዳዳሪ",
-    "openSidebar": "የጎን አሞሌ ክፈት"
+    "openSidebar": "የጎን አሞሌ ክፈት",
+    "nameProjectHint": "ፕሮጀክትዎን ይሰይሙ — በሚቀጥለው ማያ ገጽ ላይ ሁሉንም ነገር ማስተካከል ይችላሉ።",
+    "projectNamePlaceholder": "ለምሳሌ Predictive Mind",
+    "createProject": "ፕሮጀክት ይፍጠሩ"
   },
   "adminChrome": {
     "ownerMenu": "የባለቤት ምናሌ",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "ስለ {name} ቃለ መጠይቅ",
-    "interviewAboutThis": "ስለዚህ ቃለ መጠይቅ"
+    "interviewAboutThis": "ስለዚህ ቃለ መጠይቅ",
+    "projectContent": {
+      "title": "መንታዎ ስለዚህ ፕሮጀክት ይንገሩት",
+      "description": "ስለ ፕሮጀክቱ ራስዎን ቃለ መጠይቅ ያድርጉ፣ ወይም ማስታወሻዎችን እና ፋይሎችን ይጨምሩ — መንታዎ ስለዚህ ፕሮጀክት የሚናገረውን ይመሠርታል።"
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "የተደራሽነት ነጥብ ከ100 {score}",

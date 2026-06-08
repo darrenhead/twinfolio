@@ -149,7 +149,10 @@
     "adminDashboardAria": "Panou de administrare",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "Deschide bara laterală"
+    "openSidebar": "Deschide bara laterală",
+    "nameProjectHint": "Denumește-ți proiectul — poți ajusta totul pe ecranul următor.",
+    "projectNamePlaceholder": "de ex. Predictive Mind",
+    "createProject": "Creează proiect"
   },
   "adminChrome": {
     "ownerMenu": "Meniul proprietarului",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Interviu despre {name}",
-    "interviewAboutThis": "Interviu despre acesta"
+    "interviewAboutThis": "Interviu despre acesta",
+    "projectContent": {
+      "title": "Spune-i geamănului tău despre acest proiect",
+      "description": "Intervievează-te despre el sau adaugă notițe și fișiere — acestea fundamentează ceea ce spune geamănul tău despre acest proiect."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Scor de accesibilitate {score} din 100",

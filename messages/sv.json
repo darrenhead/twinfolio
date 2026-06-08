@@ -149,7 +149,10 @@
     "adminDashboardAria": "Adminöversikt",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "Öppna sidofältet"
+    "openSidebar": "Öppna sidofältet",
+    "nameProjectHint": "Namnge ditt projekt — du kan finjustera allt på nästa skärm.",
+    "projectNamePlaceholder": "t.ex. Predictive Mind",
+    "createProject": "Skapa projekt"
   },
   "adminChrome": {
     "ownerMenu": "Ägarmeny",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Intervju om {name}",
-    "interviewAboutThis": "Intervju om detta"
+    "interviewAboutThis": "Intervju om detta",
+    "projectContent": {
+      "title": "Berätta för din tvilling om det här projektet",
+      "description": "Intervjua dig själv om det, eller lägg till anteckningar och filer — det ligger till grund för vad din tvilling säger om det här projektet."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Tillgänglighetspoäng {score} av 100",

@@ -149,7 +149,10 @@
     "adminDashboardAria": "Nástěnka administrátora",
     "studioBrand": "Studio",
     "adminBrand": "Administrace",
-    "openSidebar": "Otevřít postranní panel"
+    "openSidebar": "Otevřít postranní panel",
+    "nameProjectHint": "Pojmenujte svůj projekt — na další obrazovce můžete vše doladit.",
+    "projectNamePlaceholder": "např. Predictive Mind",
+    "createProject": "Vytvořit projekt"
   },
   "adminChrome": {
     "ownerMenu": "Menu vlastníka",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Rozhovor o {name}",
-    "interviewAboutThis": "Rozhovor o tomto"
+    "interviewAboutThis": "Rozhovor o tomto",
+    "projectContent": {
+      "title": "Řekněte svému dvojčeti o tomto projektu",
+      "description": "Veďte se sebou rozhovor o něm, nebo vložte poznámky a soubory — ukotví to, co vaše dvojče o tomto projektu říká."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Skóre přístupnosti {score} ze 100",

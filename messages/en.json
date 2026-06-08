@@ -149,7 +149,10 @@
     "adminDashboardAria": "Admin dashboard",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "Open sidebar"
+    "openSidebar": "Open sidebar",
+    "nameProjectHint": "Name your project — you can refine everything on the next screen.",
+    "projectNamePlaceholder": "e.g. Predictive Mind",
+    "createProject": "Create project"
   },
   "adminChrome": {
     "ownerMenu": "Owner menu",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Interview about {name}",
-    "interviewAboutThis": "Interview about this"
+    "interviewAboutThis": "Interview about this",
+    "projectContent": {
+      "title": "Tell your twin about this project",
+      "description": "Interview yourself about it, or drop in notes & files — it grounds what your twin says about this project."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Accessibility score {score} out of 100",

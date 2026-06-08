@@ -149,7 +149,10 @@
     "adminDashboardAria": "Bảng điều khiển quản trị",
     "studioBrand": "Studio",
     "adminBrand": "Quản trị",
-    "openSidebar": "Mở thanh bên"
+    "openSidebar": "Mở thanh bên",
+    "nameProjectHint": "Đặt tên cho dự án — bạn có thể tinh chỉnh mọi thứ ở màn hình tiếp theo.",
+    "projectNamePlaceholder": "ví dụ: Predictive Mind",
+    "createProject": "Tạo dự án"
   },
   "adminChrome": {
     "ownerMenu": "Menu chủ sở hữu",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Phỏng vấn về {name}",
-    "interviewAboutThis": "Phỏng vấn về dự án này"
+    "interviewAboutThis": "Phỏng vấn về dự án này",
+    "projectContent": {
+      "title": "Kể cho bản sao của bạn về dự án này",
+      "description": "Tự phỏng vấn về nó, hoặc bỏ vào ghi chú & tệp — đây là cơ sở cho những gì bản sao của bạn nói về dự án này."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Điểm trợ năng {score} trên 100",

@@ -149,7 +149,10 @@
     "adminDashboardAria": "ផ្ទាំងគ្រប់គ្រងអ្នកគ្រប់គ្រង",
     "studioBrand": "ស្ទូឌីយោ",
     "adminBrand": "អ្នកគ្រប់គ្រង",
-    "openSidebar": "បើករបារចំហៀង"
+    "openSidebar": "បើករបារចំហៀង",
+    "nameProjectHint": "ដាក់ឈ្មោះគម្រោងរបស់អ្នក — អ្នកអាចកែលម្អអ្វីៗគ្រប់យ៉ាងនៅអេក្រង់បន្ទាប់។",
+    "projectNamePlaceholder": "ឧ. Predictive Mind",
+    "createProject": "បង្កើតគម្រោង"
   },
   "adminChrome": {
     "ownerMenu": "ម៉ឺនុយម្ចាស់",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "សម្ភាសន៍អំពី {name}",
-    "interviewAboutThis": "សម្ភាសន៍អំពីរឿងនេះ"
+    "interviewAboutThis": "សម្ភាសន៍អំពីរឿងនេះ",
+    "projectContent": {
+      "title": "ប្រាប់ភ្លោះរបស់អ្នកអំពីគម្រោងនេះ",
+      "description": "សម្ភាសខ្លួនឯងអំពីវា ឬបញ្ចូលកំណត់ចំណាំ និងឯកសារ — វាជាមូលដ្ឋានសម្រាប់អ្វីដែលភ្លោះរបស់អ្នកនិយាយអំពីគម្រោងនេះ។"
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "ពិន្ទុភាពងាយស្រួលប្រើ {score} ក្នុងចំណោម 100",

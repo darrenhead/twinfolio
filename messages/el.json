@@ -149,7 +149,10 @@
     "adminDashboardAria": "Πίνακας ελέγχου διαχειριστή",
     "studioBrand": "Studio",
     "adminBrand": "Διαχείριση",
-    "openSidebar": "Άνοιγμα πλαϊνής μπάρας"
+    "openSidebar": "Άνοιγμα πλαϊνής μπάρας",
+    "nameProjectHint": "Δώστε όνομα στο έργο σας — μπορείτε να τα τελειοποιήσετε όλα στην επόμενη οθόνη.",
+    "projectNamePlaceholder": "π.χ. Predictive Mind",
+    "createProject": "Δημιουργία έργου"
   },
   "adminChrome": {
     "ownerMenu": "Μενού ιδιοκτήτη",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Συνέντευξη για το {name}",
-    "interviewAboutThis": "Συνέντευξη για αυτό"
+    "interviewAboutThis": "Συνέντευξη για αυτό",
+    "projectContent": {
+      "title": "Πείτε στον δίδυμό σας για αυτό το έργο",
+      "description": "Πάρτε συνέντευξη από τον εαυτό σας γι’ αυτό ή προσθέστε σημειώσεις και αρχεία — δίνει βάση σε όσα λέει ο δίδυμός σας για αυτό το έργο."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Βαθμολογία προσβασιμότητας {score} στα 100",

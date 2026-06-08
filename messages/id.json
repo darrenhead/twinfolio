@@ -149,7 +149,10 @@
     "adminDashboardAria": "Dasbor admin",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "Buka bilah sisi"
+    "openSidebar": "Buka bilah sisi",
+    "nameProjectHint": "Beri nama proyek Anda — Anda dapat menyempurnakan semuanya di layar berikutnya.",
+    "projectNamePlaceholder": "mis. Predictive Mind",
+    "createProject": "Buat proyek"
   },
   "adminChrome": {
     "ownerMenu": "Menu pemilik",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Wawancara tentang {name}",
-    "interviewAboutThis": "Wawancara tentang ini"
+    "interviewAboutThis": "Wawancara tentang ini",
+    "projectContent": {
+      "title": "Ceritakan tentang proyek ini kepada kembaran Anda",
+      "description": "Wawancarai diri Anda tentang proyek ini, atau tambahkan catatan & berkas — ini menjadi dasar apa yang dikatakan kembaran Anda tentang proyek ini."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Skor aksesibilitas {score} dari 100",

@@ -149,7 +149,10 @@
     "adminDashboardAria": "Admin dashboard",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "Buksan ang sidebar"
+    "openSidebar": "Buksan ang sidebar",
+    "nameProjectHint": "Pangalanan ang iyong proyekto — mapipino mo ang lahat sa susunod na screen.",
+    "projectNamePlaceholder": "hal. Predictive Mind",
+    "createProject": "Gumawa ng proyekto"
   },
   "adminChrome": {
     "ownerMenu": "Menu ng may-ari",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Mag-interbyu tungkol sa {name}",
-    "interviewAboutThis": "Mag-interbyu tungkol dito"
+    "interviewAboutThis": "Mag-interbyu tungkol dito",
+    "projectContent": {
+      "title": "Sabihin sa iyong twin ang tungkol sa proyektong ito",
+      "description": "Pag-usapan mo ito sa sarili mong panayam, o maglagay ng mga tala at file — ito ang pundasyon ng sinasabi ng iyong twin tungkol sa proyektong ito."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Iskor sa accessibility na {score} sa 100",

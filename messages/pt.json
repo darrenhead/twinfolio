@@ -149,7 +149,10 @@
     "adminDashboardAria": "Painel de administração",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "Abrir barra lateral"
+    "openSidebar": "Abrir barra lateral",
+    "nameProjectHint": "Dê um nome ao seu projeto — você pode ajustar tudo na próxima tela.",
+    "projectNamePlaceholder": "ex.: Predictive Mind",
+    "createProject": "Criar projeto"
   },
   "adminChrome": {
     "ownerMenu": "Menu do proprietário",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Entrevistar sobre {name}",
-    "interviewAboutThis": "Entrevistar sobre isto"
+    "interviewAboutThis": "Entrevistar sobre isto",
+    "projectContent": {
+      "title": "Conte ao seu gêmeo sobre este projeto",
+      "description": "Entreviste-se sobre ele ou adicione anotações e arquivos — é isso que fundamenta o que seu gêmeo diz sobre este projeto."
+    }
   },
   "themeStudio": {
     "toastRandomized": "Aleatorizado · {label}",

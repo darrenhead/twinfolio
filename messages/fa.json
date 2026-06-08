@@ -149,7 +149,10 @@
     "adminDashboardAria": "داشبورد مدیریت",
     "studioBrand": "Studio",
     "adminBrand": "مدیریت",
-    "openSidebar": "باز کردن نوار کناری"
+    "openSidebar": "باز کردن نوار کناری",
+    "nameProjectHint": "برای پروژه‌تان نامی بگذارید — همه‌چیز را می‌توانید در صفحهٔ بعد دقیق‌تر کنید.",
+    "projectNamePlaceholder": "مثلاً Predictive Mind",
+    "createProject": "ساخت پروژه"
   },
   "adminChrome": {
     "ownerMenu": "منوی مالک",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "مصاحبه درباره {name}",
-    "interviewAboutThis": "مصاحبه درباره این"
+    "interviewAboutThis": "مصاحبه درباره این",
+    "projectContent": {
+      "title": "دربارهٔ این پروژه به همزادتان بگویید",
+      "description": "از خودتان دربارهٔ آن مصاحبه بگیرید یا یادداشت‌ها و فایل‌ها را بیفزایید — این کار به آنچه همزادتان دربارهٔ این پروژه می‌گوید پایه می‌دهد."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "امتیاز دسترس‌پذیری {score} از ۱۰۰",

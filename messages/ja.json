@@ -149,7 +149,10 @@
     "adminDashboardAria": "管理ダッシュボード",
     "studioBrand": "スタジオ",
     "adminBrand": "管理",
-    "openSidebar": "サイドバーを開く"
+    "openSidebar": "サイドバーを開く",
+    "nameProjectHint": "プロジェクトに名前を付けましょう — 詳細は次の画面ですべて調整できます。",
+    "projectNamePlaceholder": "例: Predictive Mind",
+    "createProject": "プロジェクトを作成"
   },
   "adminChrome": {
     "ownerMenu": "オーナーメニュー",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "{name} についてインタビュー",
-    "interviewAboutThis": "これについてインタビュー"
+    "interviewAboutThis": "これについてインタビュー",
+    "projectContent": {
+      "title": "このプロジェクトについてツインに伝えましょう",
+      "description": "このプロジェクトについて自分にインタビューするか、メモやファイルを追加してください — ツインがこのプロジェクトについて語る内容の土台になります。"
+    }
   },
   "themeStudio": {
     "toastRandomized": "ランダム化 · {label}",

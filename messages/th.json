@@ -149,7 +149,10 @@
     "adminDashboardAria": "แดชบอร์ดผู้ดูแล",
     "studioBrand": "สตูดิโอ",
     "adminBrand": "ผู้ดูแล",
-    "openSidebar": "เปิดแถบด้านข้าง"
+    "openSidebar": "เปิดแถบด้านข้าง",
+    "nameProjectHint": "ตั้งชื่อโปรเจกต์ของคุณ — คุณสามารถปรับแต่งทุกอย่างได้ในหน้าจอถัดไป",
+    "projectNamePlaceholder": "เช่น Predictive Mind",
+    "createProject": "สร้างโปรเจกต์"
   },
   "adminChrome": {
     "ownerMenu": "เมนูเจ้าของ",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "สัมภาษณ์เกี่ยวกับ {name}",
-    "interviewAboutThis": "สัมภาษณ์เกี่ยวกับสิ่งนี้"
+    "interviewAboutThis": "สัมภาษณ์เกี่ยวกับสิ่งนี้",
+    "projectContent": {
+      "title": "เล่าให้ทวินของคุณฟังเกี่ยวกับโปรเจกต์นี้",
+      "description": "สัมภาษณ์ตัวเองเกี่ยวกับเรื่องนี้ หรือใส่บันทึกและไฟล์เข้ามา — มันจะเป็นพื้นฐานให้กับสิ่งที่ทวินของคุณพูดเกี่ยวกับโปรเจกต์นี้"
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "คะแนนการเข้าถึง {score} จาก 100",

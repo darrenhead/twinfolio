@@ -149,7 +149,10 @@
     "adminDashboardAria": "अॅडमिन डॅशबोर्ड",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "साइडबार उघडा"
+    "openSidebar": "साइडबार उघडा",
+    "nameProjectHint": "तुमच्या प्रकल्पाला नाव द्या — पुढच्या स्क्रीनवर तुम्ही सर्व काही परिष्कृत करू शकता.",
+    "projectNamePlaceholder": "उदा. Predictive Mind",
+    "createProject": "प्रकल्प तयार करा"
   },
   "adminChrome": {
     "ownerMenu": "मालक मेन्यू",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "{name} बद्दल मुलाखत",
-    "interviewAboutThis": "याबद्दल मुलाखत"
+    "interviewAboutThis": "याबद्दल मुलाखत",
+    "projectContent": {
+      "title": "या प्रकल्पाबद्दल तुमच्या ट्विनला सांगा",
+      "description": "त्याबद्दल स्वतःची मुलाखत घ्या, किंवा नोंदी आणि फाइल्स टाका — तुमचा ट्विन या प्रकल्पाबद्दल जे सांगतो त्याला हे आधार देते."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "प्रवेशयोग्यता गुण 100 पैकी {score}",

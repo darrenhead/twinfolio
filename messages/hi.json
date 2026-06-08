@@ -149,7 +149,10 @@
     "adminDashboardAria": "एडमिन डैशबोर्ड",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "साइडबार खोलें"
+    "openSidebar": "साइडबार खोलें",
+    "nameProjectHint": "अपनी परियोजना को नाम दें — अगली स्क्रीन पर आप सब कुछ बेहतर बना सकते हैं।",
+    "projectNamePlaceholder": "जैसे, Predictive Mind",
+    "createProject": "परियोजना बनाएँ"
   },
   "adminChrome": {
     "ownerMenu": "स्वामी मेनू",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "{name} के बारे में साक्षात्कार",
-    "interviewAboutThis": "इसके बारे में साक्षात्कार"
+    "interviewAboutThis": "इसके बारे में साक्षात्कार",
+    "projectContent": {
+      "title": "अपने ट्विन को इस परियोजना के बारे में बताएँ",
+      "description": "इसके बारे में खुद का साक्षात्कार लें, या नोट्स और फ़ाइलें जोड़ें — यह तय करता है कि आपका ट्विन इस परियोजना के बारे में क्या कहता है।"
+    }
   },
   "themeStudio": {
     "toastRandomized": "यादृच्छिक · {label}",

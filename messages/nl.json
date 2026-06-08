@@ -149,7 +149,10 @@
     "adminDashboardAria": "Beheerdersdashboard",
     "studioBrand": "Studio",
     "adminBrand": "Beheer",
-    "openSidebar": "Zijbalk openen"
+    "openSidebar": "Zijbalk openen",
+    "nameProjectHint": "Geef je project een naam — je kunt op het volgende scherm alles verfijnen.",
+    "projectNamePlaceholder": "bijv. Predictive Mind",
+    "createProject": "Project aanmaken"
   },
   "adminChrome": {
     "ownerMenu": "Eigenaarmenu",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Interview over {name}",
-    "interviewAboutThis": "Interview hierover"
+    "interviewAboutThis": "Interview hierover",
+    "projectContent": {
+      "title": "Vertel je twin over dit project",
+      "description": "Interview jezelf erover, of zet er notities & bestanden in — het vormt de basis voor wat je twin over dit project zegt."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Toegankelijkheidsscore {score} van 100",

@@ -149,7 +149,10 @@
     "adminDashboardAria": "Admin irányítópult",
     "studioBrand": "Stúdió",
     "adminBrand": "Admin",
-    "openSidebar": "Oldalsáv megnyitása"
+    "openSidebar": "Oldalsáv megnyitása",
+    "nameProjectHint": "Adj nevet a projektnek — a következő képernyőn mindent finomíthatsz.",
+    "projectNamePlaceholder": "pl. Predictive Mind",
+    "createProject": "Projekt létrehozása"
   },
   "adminChrome": {
     "ownerMenu": "Tulajdonosi menü",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Interjú erről: {name}",
-    "interviewAboutThis": "Interjú erről"
+    "interviewAboutThis": "Interjú erről",
+    "projectContent": {
+      "title": "Mesélj az ikrednek erről a projektről",
+      "description": "Készíts magaddal interjút róla, vagy adj hozzá jegyzeteket és fájlokat — ez alapozza meg, mit mond az ikred erről a projektről."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Akadálymentességi pontszám: {score} a 100-ból",

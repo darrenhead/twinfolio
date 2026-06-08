@@ -149,7 +149,10 @@
     "adminDashboardAria": "Панель администратора",
     "studioBrand": "Студия",
     "adminBrand": "Админ",
-    "openSidebar": "Открыть боковую панель"
+    "openSidebar": "Открыть боковую панель",
+    "nameProjectHint": "Назовите свой проект — всё остальное можно настроить на следующем экране.",
+    "projectNamePlaceholder": "напр. Predictive Mind",
+    "createProject": "Создать проект"
   },
   "adminChrome": {
     "ownerMenu": "Меню владельца",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Интервью о {name}",
-    "interviewAboutThis": "Интервью об этом"
+    "interviewAboutThis": "Интервью об этом",
+    "projectContent": {
+      "title": "Расскажите своему двойнику об этом проекте",
+      "description": "Возьмите у себя интервью о нём или добавьте заметки и файлы — на этом будет основано то, что ваш двойник говорит об этом проекте."
+    }
   },
   "themeStudio": {
     "toastRandomized": "Случайно · {label}",

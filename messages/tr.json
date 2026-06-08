@@ -149,7 +149,10 @@
     "adminDashboardAria": "Yönetici paneli",
     "studioBrand": "Stüdyo",
     "adminBrand": "Yönetici",
-    "openSidebar": "Kenar çubuğunu aç"
+    "openSidebar": "Kenar çubuğunu aç",
+    "nameProjectHint": "Projenize bir ad verin — her şeyi bir sonraki ekranda ince ayarlayabilirsiniz.",
+    "projectNamePlaceholder": "ör. Predictive Mind",
+    "createProject": "Proje oluştur"
   },
   "adminChrome": {
     "ownerMenu": "Sahip menüsü",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "{name} hakkında röportaj",
-    "interviewAboutThis": "Bu konuda röportaj"
+    "interviewAboutThis": "Bu konuda röportaj",
+    "projectContent": {
+      "title": "İkizinize bu projeden bahsedin",
+      "description": "Bu konuda kendinizle röportaj yapın ya da notlar ve dosyalar ekleyin — bu, ikizinizin bu proje hakkında söyleyeceklerine temel oluşturur."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Erişilebilirlik puanı 100 üzerinden {score}",

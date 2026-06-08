@@ -149,7 +149,10 @@
     "adminDashboardAria": "Papan pemuka admin",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "Buka bar sisi"
+    "openSidebar": "Buka bar sisi",
+    "nameProjectHint": "Namakan projek anda — anda boleh memperhalus segalanya pada skrin seterusnya.",
+    "projectNamePlaceholder": "cth. Predictive Mind",
+    "createProject": "Cipta projek"
   },
   "adminChrome": {
     "ownerMenu": "Menu pemilik",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "Temu bual tentang {name}",
-    "interviewAboutThis": "Temu bual tentang ini"
+    "interviewAboutThis": "Temu bual tentang ini",
+    "projectContent": {
+      "title": "Beritahu twin anda tentang projek ini",
+      "description": "Temu bual diri anda tentangnya, atau letakkan nota & fail — ia menjadi asas apa yang dikatakan twin anda tentang projek ini."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "Skor kebolehcapaian {score} daripada 100",

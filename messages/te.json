@@ -149,7 +149,10 @@
     "adminDashboardAria": "అడ్మిన్ డాష్‌బోర్డ్",
     "studioBrand": "Studio",
     "adminBrand": "Admin",
-    "openSidebar": "సైడ్‌బార్ తెరువు"
+    "openSidebar": "సైడ్‌బార్ తెరువు",
+    "nameProjectHint": "మీ ప్రాజెక్ట్‌కు పేరు పెట్టండి — తదుపరి స్క్రీన్‌లో మీరు అన్నింటినీ సరిచేయవచ్చు.",
+    "projectNamePlaceholder": "ఉదా. Predictive Mind",
+    "createProject": "ప్రాజెక్ట్‌ను సృష్టించండి"
   },
   "adminChrome": {
     "ownerMenu": "యజమాని మెను",
@@ -970,7 +973,11 @@
       }
     },
     "interviewAbout": "{name} గురించి ఇంటర్వ్యూ",
-    "interviewAboutThis": "దీని గురించి ఇంటర్వ్యూ"
+    "interviewAboutThis": "దీని గురించి ఇంటర్వ్యూ",
+    "projectContent": {
+      "title": "ఈ ప్రాజెక్ట్ గురించి మీ ట్విన్‌కు చెప్పండి",
+      "description": "దీని గురించి మిమ్మల్ని మీరే ఇంటర్వ్యూ చేసుకోండి, లేదా గమనికలు & ఫైళ్లను జోడించండి — ఈ ప్రాజెక్ట్ గురించి మీ ట్విన్ చెప్పేదానికి ఇది ఆధారం అవుతుంది."
+    }
   },
   "themeStudio": {
     "a11yBadgeAriaLabel": "యాక్సెసిబిలిటీ స్కోర్ 100లో {score}",
