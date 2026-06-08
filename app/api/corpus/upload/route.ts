@@ -237,7 +237,7 @@ export async function POST(req: Request) {
         ? undefined
         : effectiveBackend === "none"
           ? "Retrieval is off — turn on Local or File Search in Settings to ground your corpus."
-          : "Local memory grounds text & images. PDFs and Office docs need the File Search backend.";
+          : "Local memory grounds text, PDFs & images. Word/PowerPoint/Excel docs need the File Search backend.";
     return NextResponse.json({
       ok: true,
       written,

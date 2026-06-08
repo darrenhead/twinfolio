@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Det här är en bild",
         "binaryTitle": "Det här är ett binärt dokument",
-        "imageBody": "Bilder indexeras via Gemini File Search (multimodal) men kan inte förhandsvisas eller redigeras här.",
-        "binaryBody": "Den här filen indexeras via Gemini File Search men kan inte förhandsvisas eller redigeras som text här.",
+        "imageBody": "Bilder är indexerade och sökbara, men kan inte förhandsvisas eller redigeras här.",
+        "binaryBody": "Den här filen är indexerad och sökbar, men kan inte förhandsvisas eller redigeras som text här.",
         "replaceHint": "Ta bort och ladda upp på nytt för att ersätta den.",
-        "binaryBodyLocal": "PDF- och Office-dokument textextraheras inte i den lokala backend-tjänsten — växla till Gemini File Search i Settings för att grunda dem."
+        "binaryBodyLocal": "Word-, PowerPoint- och Excel-dokument får inte sin text extraherad på den lokala backenden — byt till Gemini File Search för att grunda dem. PDF:er, text och bilder indexeras utan problem."
       },
       "toast": {
         "nameRequired": "Ge anteckningen ett namn (t.ex. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Laddar upp…",
         "dropzone": "Släpp ett CV eller dokument — eller klicka för att bläddra",
         "inCorpus": "{count} i korpusen",
-        "pdfLocalNote": "I det lokala minnet textextraheras inte PDF:er och Office-dokument — klistra in texten ovan, eller byt till File Search-backenden (Gemini) i Inställningar för PDF:er. Text, Markdown och bilder indexeras utan problem."
+        "pdfLocalNote": "I lokalt minne får Word/PowerPoint/Excel-dokument inte sin text extraherad — byt till File Search-backenden (Gemini) för dem. PDF:er, text, Markdown och bilder indexeras utan problem."
       },
       "backend": {
         "title": "Var ska minnet lagras?",

@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Toto je obrázek",
         "binaryTitle": "Toto je binární dokument",
-        "imageBody": "Obrázky se indexují přes Gemini File Search (multimodální), ale zde je nelze zobrazit v náhledu ani upravit.",
-        "binaryBody": "Tento soubor se indexuje přes Gemini File Search, ale zde ho nelze zobrazit v náhledu ani upravit jako text.",
+        "imageBody": "Obrázky jsou indexované a vyhledatelné, ale zde je nelze zobrazit v náhledu ani upravit.",
+        "binaryBody": "Tento soubor je indexovaný a vyhledatelný, ale zde ho nelze zobrazit v náhledu ani upravit jako text.",
         "replaceHint": "Pro nahrazení ho smažte a nahrajte znovu.",
-        "binaryBodyLocal": "PDF a dokumenty Office se na lokálním backendu nezpracovávají na text — pokud z nich chcete čerpat, přepněte v Settings na Gemini File Search."
+        "binaryBodyLocal": "U dokumentů Word, PowerPoint a Excel se na lokálním backendu neextrahuje text — pokud z nich chcete čerpat, přepněte na Gemini File Search. PDF, text a obrázky se indexují bez problémů."
       },
       "toast": {
         "nameRequired": "Dejte poznámce název (např. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Nahrávání…",
         "dropzone": "Přetáhněte životopis nebo dokument — nebo klikněte pro procházení",
         "inCorpus": "{count} v korpusu",
-        "pdfLocalNote": "V lokální paměti se u PDF a dokumentů Office text neextrahuje — vložte text výše, nebo v Nastavení přepněte na backend File Search (Gemini) pro PDF. Text, Markdown a obrázky se indexují bez problémů."
+        "pdfLocalNote": "V lokální paměti se u dokumentů Word/PowerPoint/Excel text neextrahuje — pro ně přepněte na backend File Search (Gemini). PDF, text, Markdown a obrázky se indexují bez problémů."
       },
       "backend": {
         "title": "Kde má být uložena paměť?",

@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "이것은 이미지입니다",
         "binaryTitle": "이것은 바이너리 문서입니다",
-        "imageBody": "이미지는 Gemini File Search(멀티모달)로 색인되지만 여기서는 미리보거나 편집할 수 없습니다.",
-        "binaryBody": "이 파일은 Gemini File Search로 색인되지만 여기서는 텍스트로 미리보거나 편집할 수 없습니다.",
+        "imageBody": "이미지는 색인되어 검색할 수 있지만 여기서는 미리보거나 편집할 수 없습니다.",
+        "binaryBody": "이 파일은 색인되어 검색할 수 있지만 여기서는 텍스트로 미리보거나 편집할 수 없습니다.",
         "replaceHint": "교체하려면 삭제 후 다시 업로드하세요.",
-        "binaryBodyLocal": "PDF 및 Office 문서는 로컬 백엔드에서 텍스트가 추출되지 않습니다 — 근거로 사용하려면 Settings에서 Gemini File Search로 전환하세요."
+        "binaryBodyLocal": "Word, PowerPoint, Excel 문서는 로컬 백엔드에서 텍스트가 추출되지 않습니다 — 근거로 사용하려면 Gemini File Search로 전환하세요. PDF, 텍스트, 이미지는 문제없이 색인됩니다."
       },
       "toast": {
         "nameRequired": "노트에 이름을 지정하세요(예: notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "업로드하는 중…",
         "dropzone": "이력서나 문서를 끌어다 놓거나 — 클릭하여 찾아보세요",
         "inCorpus": "코퍼스에 {count}개",
-        "pdfLocalNote": "로컬 메모리에서는 PDF 및 Office 문서의 텍스트가 추출되지 않습니다 — 위에 텍스트를 붙여넣거나, PDF의 경우 설정에서 File Search 백엔드(Gemini)로 전환하세요. 텍스트, Markdown, 이미지는 문제없이 색인됩니다."
+        "pdfLocalNote": "로컬 메모리에서는 Word/PowerPoint/Excel 문서의 텍스트가 추출되지 않습니다 — 이러한 파일은 File Search 백엔드(Gemini)로 전환하세요. PDF, 텍스트, Markdown, 이미지는 문제없이 색인됩니다."
       },
       "backend": {
         "title": "메모리를 어디에 저장할까요?",

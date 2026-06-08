@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "This is an image",
         "binaryTitle": "This is a binary document",
-        "imageBody": "Images are indexed via Gemini File Search (multimodal) but can’t be previewed or edited here.",
-        "binaryBody": "This file is indexed via Gemini File Search but can’t be previewed or edited as text here.",
+        "imageBody": "Images are indexed and searchable, but can’t be previewed or edited here.",
+        "binaryBody": "This file is indexed and searchable, but can’t be previewed or edited as text here.",
         "replaceHint": "Delete and re-upload to replace it.",
-        "binaryBodyLocal": "PDFs & Office docs aren’t text-extracted on the local backend — switch to Gemini File Search in Settings to ground them."
+        "binaryBodyLocal": "Word, PowerPoint & Excel docs aren’t text-extracted on the local backend — switch to Gemini File Search to ground them. PDFs, text & images index fine."
       },
       "toast": {
         "nameRequired": "Give the note a name (e.g. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Uploading…",
         "dropzone": "Drop a résumé or doc — or click to browse",
         "inCorpus": "{count} in corpus",
-        "pdfLocalNote": "On local memory, PDFs & Office docs aren't text-extracted — paste the text above, or switch to the File Search backend (Gemini) in Settings for PDFs. Text, Markdown & images index fine."
+        "pdfLocalNote": "On local memory, Word/PowerPoint/Excel docs aren’t text-extracted — switch to the File Search backend (Gemini) for those. PDFs, text, Markdown & images index fine."
       },
       "backend": {
         "title": "Where should memory live?",

@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "這是一張圖片",
         "binaryTitle": "這是一份二進位文件",
-        "imageBody": "圖片透過 Gemini File Search（多模態）建立索引，但無法在此預覽或編輯。",
-        "binaryBody": "此檔案透過 Gemini File Search 建立索引，但無法在此以文字預覽或編輯。",
+        "imageBody": "圖片已建立索引且可供搜尋，但無法在此預覽或編輯。",
+        "binaryBody": "此檔案已建立索引且可供搜尋，但無法在此以文字預覽或編輯。",
         "replaceHint": "刪除後重新上傳即可替換。",
-        "binaryBodyLocal": "PDF 與 Office 文件在本機後端不會進行文字擷取——請在 Settings 中切換到 Gemini File Search 以將它們作為依據。"
+        "binaryBodyLocal": "Word、PowerPoint 與 Excel 文件在本機後端不會進行文字擷取——請切換到 Gemini File Search 以將它們作為依據。PDF、文字與圖片可正常建立索引。"
       },
       "toast": {
         "nameRequired": "為筆記命名（例如 notes.md）。",
@@ -1377,7 +1377,7 @@
         "uploading": "上傳中…",
         "dropzone": "放入履歷或文件——或點按以瀏覽",
         "inCorpus": "知識庫中有 {count} 個",
-        "pdfLocalNote": "在本機記憶上，PDF 與 Office 文件不會被擷取文字——請在上方貼上文字，或在 Settings 中切換到 File Search 後端（Gemini）以處理 PDF。文字、Markdown 與圖片可正常建立索引。"
+        "pdfLocalNote": "在本機記憶上，Word/PowerPoint/Excel 文件不會被擷取文字——請切換到 File Search 後端（Gemini）來處理這些檔案。PDF、文字、Markdown 與圖片可正常建立索引。"
       },
       "backend": {
         "title": "記憶應該存放在哪裡？",

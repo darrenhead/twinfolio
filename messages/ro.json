@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Aceasta este o imagine",
         "binaryTitle": "Acesta este un document binar",
-        "imageBody": "Imaginile sunt indexate prin Gemini File Search (multimodal), dar nu pot fi previzualizate sau editate aici.",
-        "binaryBody": "Acest fișier este indexat prin Gemini File Search, dar nu poate fi previzualizat sau editat ca text aici.",
+        "imageBody": "Imaginile sunt indexate și pot fi căutate, dar nu pot fi previzualizate sau editate aici.",
+        "binaryBody": "Acest fișier este indexat și poate fi căutat, dar nu poate fi previzualizat sau editat ca text aici.",
         "replaceHint": "Șterge și reîncarcă pentru a-l înlocui.",
-        "binaryBodyLocal": "Fișierele PDF și documentele Office nu au textul extras în backendul local — comută la Gemini File Search în Settings pentru a le fundamenta."
+        "binaryBodyLocal": "Documentele Word, PowerPoint și Excel nu au textul extras pe backendul local — comută la Gemini File Search pentru a le fundamenta. PDF-urile, textul și imaginile se indexează corect."
       },
       "toast": {
         "nameRequired": "Dă notiței un nume (de ex. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Se încarcă…",
         "dropzone": "Trage un CV sau un document — sau apasă pentru a răsfoi",
         "inCorpus": "{count} în corpus",
-        "pdfLocalNote": "Pe memoria locală, PDF-urile și documentele Office nu au textul extras — lipește textul mai sus sau comută la backendul File Search (Gemini) în Setări pentru PDF-uri. Textul, Markdown și imaginile se indexează fără probleme."
+        "pdfLocalNote": "În memoria locală, documentelor Word/PowerPoint/Excel nu li se extrage textul — comută la backendul File Search (Gemini) pentru acestea. PDF-urile, textul, Markdown și imaginile se indexează corect."
       },
       "backend": {
         "title": "Unde ar trebui să fie stocată memoria?",

@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Ini ialah imej",
         "binaryTitle": "Ini ialah dokumen binari",
-        "imageBody": "Imej diindeks melalui Gemini File Search (multimodal) tetapi tidak boleh dipratonton atau disunting di sini.",
-        "binaryBody": "Fail ini diindeks melalui Gemini File Search tetapi tidak boleh dipratonton atau disunting sebagai teks di sini.",
+        "imageBody": "Imej diindeks dan boleh dicari, tetapi tidak boleh dipratonton atau disunting di sini.",
+        "binaryBody": "Fail ini diindeks dan boleh dicari, tetapi tidak boleh dipratonton atau disunting sebagai teks di sini.",
         "replaceHint": "Padam dan muat naik semula untuk menggantikannya.",
-        "binaryBodyLocal": "Dokumen PDF & Office tidak diekstrak teksnya pada backend tempatan — tukar kepada Gemini File Search dalam Settings untuk menjadikannya asas grounding."
+        "binaryBodyLocal": "Dokumen Word, PowerPoint & Excel tidak diekstrak teksnya pada backend tempatan — tukar kepada Gemini File Search untuk menjadikannya asas grounding. PDF, teks & imej diindeks dengan baik."
       },
       "toast": {
         "nameRequired": "Beri nota itu nama (cth. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Memuat naik…",
         "dropzone": "Letakkan résumé atau dokumen — atau klik untuk melayari",
         "inCorpus": "{count} dalam korpus",
-        "pdfLocalNote": "Pada ingatan setempat, PDF & dokumen Office tidak diekstrak teksnya — tampal teks di atas, atau tukar ke bahagian belakang File Search (Gemini) dalam Tetapan untuk PDF. Teks, Markdown & imej diindeks dengan baik."
+        "pdfLocalNote": "Pada ingatan setempat, dokumen Word/PowerPoint/Excel tidak diekstrak teksnya — tukar ke bahagian belakang File Search (Gemini) untuk dokumen tersebut. PDF, teks, Markdown & imej diindeks dengan baik."
       },
       "backend": {
         "title": "Di mana ingatan harus disimpan?",

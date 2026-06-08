@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "זוהי תמונה",
         "binaryTitle": "זהו מסמך בינארי",
-        "imageBody": "תמונות מאונדקסות באמצעות Gemini File Search (מולטימודלי) אך לא ניתן להציגן בתצוגה מקדימה או לערוך אותן כאן.",
-        "binaryBody": "קובץ זה מאונדקס באמצעות Gemini File Search אך לא ניתן להציגו בתצוגה מקדימה או לערוך אותו כטקסט כאן.",
+        "imageBody": "תמונות מאונדקסות וניתנות לחיפוש, אך לא ניתן להציגן בתצוגה מקדימה או לערוך אותן כאן.",
+        "binaryBody": "קובץ זה מאונדקס וניתן לחיפוש, אך לא ניתן להציגו בתצוגה מקדימה או לערוך אותו כטקסט כאן.",
         "replaceHint": "מחקו והעלו מחדש כדי להחליף אותו.",
-        "binaryBodyLocal": "קובצי PDF ומסמכי Office אינם עוברים חילוץ טקסט ב-backend המקומי — עברו אל Gemini File Search ב-Settings כדי לבסס עליהם תשובות."
+        "binaryBodyLocal": "מסמכי Word, PowerPoint ו-Excel אינם עוברים חילוץ טקסט ב-backend המקומי — עברו אל Gemini File Search כדי לבסס עליהם תשובות. קובצי PDF, טקסט ותמונות מאונדקסים כראוי."
       },
       "toast": {
         "nameRequired": "תנו לפתק שם (למשל notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "מעלה…",
         "dropzone": "שחררו קורות חיים או מסמך — או לחצו לעיון",
         "inCorpus": "{count} במאגר",
-        "pdfLocalNote": "בזיכרון המקומי, טקסט מקובצי PDF ומסמכי Office אינו מחולץ — הדביקו את הטקסט למעלה, או החליפו ל-backend של File Search (Gemini) בהגדרות עבור PDF-ים. טקסט, Markdown ותמונות מאונדקסים כראוי."
+        "pdfLocalNote": "בזיכרון המקומי, טקסט ממסמכי Word/PowerPoint/Excel אינו מחולץ — עברו ל-backend של File Search (Gemini) עבורם. קובצי PDF, טקסט, Markdown ותמונות מאונדקסים כראוי."
       },
       "backend": {
         "title": "היכן הזיכרון צריך להישמר?",

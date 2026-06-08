@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Esto es una imagen",
         "binaryTitle": "Esto es un documento binario",
-        "imageBody": "Las imágenes se indexan mediante Gemini File Search (multimodal), pero no se pueden previsualizar ni editar aquí.",
-        "binaryBody": "Este archivo se indexa mediante Gemini File Search, pero no se puede previsualizar ni editar como texto aquí.",
+        "imageBody": "Las imágenes se indexan y se pueden buscar, pero no se pueden previsualizar ni editar aquí.",
+        "binaryBody": "Este archivo se indexa y se puede buscar, pero no se puede previsualizar ni editar como texto aquí.",
         "replaceHint": "Elimínalo y vuelve a subirlo para reemplazarlo.",
-        "binaryBodyLocal": "Los PDF y documentos de Office no se procesan para extraer texto en el backend local — cambia a Gemini File Search en Settings para usarlos como base."
+        "binaryBodyLocal": "Los documentos de Word, PowerPoint y Excel no se procesan para extraer texto en el backend local — cambia a Gemini File Search para usarlos como base. Los PDF, el texto y las imágenes se indexan sin problema."
       },
       "toast": {
         "nameRequired": "Ponle un nombre a la nota (p. ej. notas.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Subiendo…",
         "dropzone": "Suelta un currículum o documento, o haz clic para explorar",
         "inCorpus": "{count} en el corpus",
-        "pdfLocalNote": "En la memoria local, los PDF y los documentos de Office no se extraen como texto — pega el texto arriba o cambia al backend File Search (Gemini) en Ajustes para los PDF. El texto, Markdown e imágenes se indexan sin problema."
+        "pdfLocalNote": "En la memoria local, los documentos de Word/PowerPoint/Excel no se extraen como texto — cambia al backend de File Search (Gemini) para esos. Los PDF, el texto, Markdown e imágenes se indexan sin problema."
       },
       "backend": {
         "title": "¿Dónde debe vivir la memoria?",

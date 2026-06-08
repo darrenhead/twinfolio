@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Questa è un’immagine",
         "binaryTitle": "Questo è un documento binario",
-        "imageBody": "Le immagini vengono indicizzate tramite Gemini File Search (multimodale) ma non possono essere visualizzate in anteprima o modificate qui.",
-        "binaryBody": "Questo file viene indicizzato tramite Gemini File Search ma non può essere visualizzato in anteprima o modificato come testo qui.",
+        "imageBody": "Le immagini sono indicizzate e ricercabili, ma non possono essere visualizzate in anteprima o modificate qui.",
+        "binaryBody": "Questo file è indicizzato e ricercabile, ma non può essere visualizzato in anteprima o modificato come testo qui.",
         "replaceHint": "Elimina e ricarica per sostituirlo.",
-        "binaryBodyLocal": "I PDF e i documenti Office non vengono sottoposti a estrazione del testo sul backend locale — passa a Gemini File Search in Settings per usarli come fonti."
+        "binaryBodyLocal": "I documenti Word, PowerPoint ed Excel non vengono sottoposti a estrazione del testo sul backend locale — passa a Gemini File Search per usarli come fonti. I PDF, il testo e le immagini si indicizzano senza problemi."
       },
       "toast": {
         "nameRequired": "Dai un nome alla nota (es. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Caricamento…",
         "dropzone": "Trascina un curriculum o un documento — oppure clicca per sfogliare",
         "inCorpus": "{count} nel corpus",
-        "pdfLocalNote": "Con la memoria locale, i PDF e i documenti Office non vengono estratti come testo — incolla il testo qui sopra, oppure passa al backend File Search (Gemini) in Impostazioni per i PDF. Testo, Markdown e immagini si indicizzano senza problemi."
+        "pdfLocalNote": "Con la memoria locale, i documenti Word/PowerPoint/Excel non vengono estratti come testo — per quelli passa al backend File Search (Gemini). PDF, testo, Markdown e immagini si indicizzano senza problemi."
       },
       "backend": {
         "title": "Dove archiviare la memoria?",

@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Ceci est une image",
         "binaryTitle": "Ceci est un document binaire",
-        "imageBody": "Les images sont indexées via Gemini File Search (multimodal) mais ne peuvent pas être prévisualisées ni modifiées ici.",
-        "binaryBody": "Ce fichier est indexé via Gemini File Search mais ne peut pas être prévisualisé ni modifié comme du texte ici.",
+        "imageBody": "Les images sont indexées et consultables, mais ne peuvent pas être prévisualisées ni modifiées ici.",
+        "binaryBody": "Ce fichier est indexé et consultable, mais ne peut pas être prévisualisé ni modifié comme du texte ici.",
         "replaceHint": "Supprimez-le et téléversez-le à nouveau pour le remplacer.",
-        "binaryBodyLocal": "Les PDF et documents Office ne font pas l’objet d’une extraction de texte sur le backend local — passez à Gemini File Search dans Settings pour les exploiter comme sources."
+        "binaryBodyLocal": "Les documents Word, PowerPoint et Excel ne font pas l’objet d’une extraction de texte sur le backend local — passez à Gemini File Search pour les exploiter comme sources. Les PDF, le texte et les images s’indexent sans problème."
       },
       "toast": {
         "nameRequired": "Donnez un nom à la note (par ex. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Téléversement…",
         "dropzone": "Déposez un CV ou un document — ou cliquez pour parcourir",
         "inCorpus": "{count} dans le corpus",
-        "pdfLocalNote": "Avec la mémoire locale, le texte des PDF et des documents Office n’est pas extrait — collez le texte ci-dessus, ou basculez vers le backend File Search (Gemini) dans les Paramètres pour les PDF. Le texte, le Markdown et les images s’indexent sans problème."
+        "pdfLocalNote": "Avec la mémoire locale, le texte des documents Word/PowerPoint/Excel n’est pas extrait — basculez vers le backend File Search (Gemini) pour ceux-ci. Les PDF, le texte, le Markdown et les images s’indexent sans problème."
       },
       "backend": {
         "title": "Où la mémoire doit-elle résider ?",

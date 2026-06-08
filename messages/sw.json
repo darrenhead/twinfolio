@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Hii ni picha",
         "binaryTitle": "Hii ni hati ya binary",
-        "imageBody": "Picha zinaorodheshwa kupitia Gemini File Search (multimodal) lakini haziwezi kuhakikishwa au kuhaririwa hapa.",
-        "binaryBody": "Faili hii inaorodheshwa kupitia Gemini File Search lakini haiwezi kuhakikishwa au kuhaririwa kama maandishi hapa.",
+        "imageBody": "Picha zimefahirishwa na zinaweza kutafutwa, lakini haziwezi kuonyeshwa au kuhaririwa hapa.",
+        "binaryBody": "Faili hili limefahirishwa na linaweza kutafutwa, lakini haliwezi kuonyeshwa au kuhaririwa kama maandishi hapa.",
         "replaceHint": "Futa na upakie upya ili kuibadilisha.",
-        "binaryBodyLocal": "PDF na hati za Office hazitolewi maandishi katika backend ya ndani — badilisha hadi Gemini File Search katika Settings ili kuzitumia kama msingi."
+        "binaryBodyLocal": "Hati za Word, PowerPoint na Excel hazitolewi maandishi kwenye backend ya ndani — badilisha hadi Gemini File Search ili kuziweka msingi. PDF, maandishi na picha vinafahirishwa vizuri."
       },
       "toast": {
         "nameRequired": "Lipe dokezo jina (k.m. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Inapakia…",
         "dropzone": "Dondoa wasifu au hati — au bofya kuvinjari",
         "inCorpus": "{count} katika korasi",
-        "pdfLocalNote": "Kwenye kumbukumbu ya ndani, PDF na hati za Office hazitolewi maandishi — bandika maandishi hapo juu, au badilisha kwenda backend ya File Search (Gemini) katika Mipangilio kwa ajili ya PDF. Maandishi, Markdown na picha huorodheshwa vizuri."
+        "pdfLocalNote": "Kwenye kumbukumbu ya ndani, hati za Word/PowerPoint/Excel hazitolewi maandishi — badilisha hadi backend ya File Search (Gemini) kwa hizo. PDF, maandishi, Markdown na picha vinafahirishwa vizuri."
       },
       "backend": {
         "title": "Kumbukumbu inapaswa kuhifadhiwa wapi?",

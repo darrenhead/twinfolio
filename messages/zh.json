@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "这是一张图片",
         "binaryTitle": "这是一个二进制文档",
-        "imageBody": "图片通过 Gemini File Search（多模态）建立索引，但无法在此预览或编辑。",
-        "binaryBody": "此文件通过 Gemini File Search 建立索引，但无法在此以文本形式预览或编辑。",
+        "imageBody": "图片已建立索引且可供搜索，但无法在此预览或编辑。",
+        "binaryBody": "此文件已建立索引且可供搜索，但无法在此以文本形式预览或编辑。",
         "replaceHint": "删除后重新上传以替换它。",
-        "binaryBodyLocal": "PDF 和 Office 文档在本地后端不会进行文本提取——请在 Settings 中切换到 Gemini File Search 以将它们作为依据。"
+        "binaryBodyLocal": "Word、PowerPoint 和 Excel 文档在本地后端不会进行文本提取——请切换到 Gemini File Search 以将它们作为依据。PDF、文本和图片可正常建立索引。"
       },
       "toast": {
         "nameRequired": "请为笔记命名（如 notes.md）。",
@@ -1377,7 +1377,7 @@
         "uploading": "上传中…",
         "dropzone": "拖入简历或文档——或点击浏览",
         "inCorpus": "语料库中有 {count} 个",
-        "pdfLocalNote": "在本地记忆上，PDF 和 Office 文档不会被提取文本——请在上方粘贴文本，或在 Settings 中切换到 File Search 后端（Gemini）以处理 PDF。文本、Markdown 和图片可正常建立索引。"
+        "pdfLocalNote": "在本地记忆上，Word/PowerPoint/Excel 文档不会被提取文本——请切换到 File Search 后端（Gemini）来处理这些文件。PDF、文本、Markdown 和图片可正常建立索引。"
       },
       "backend": {
         "title": "记忆应该存放在哪里？",

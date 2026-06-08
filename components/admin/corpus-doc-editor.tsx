@@ -15,7 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { fieldControlClass } from "@/components/onboarding/fields";
-import { isImageExt } from "@/lib/rag/corpus-formats";
+import { isImageExt, isIndexable } from "@/lib/rag/corpus-formats";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -189,7 +189,7 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
           <p className="text-muted-foreground mt-1 max-w-md text-sm">
             {isImageExt(name)
               ? t("docEditor.binary.imageBody")
-              : backend === "filesearch"
+              : isIndexable(name, backend)
                 ? t("docEditor.binary.binaryBody")
                 : t("docEditor.binary.binaryBodyLocal")}{" "}
             {t("docEditor.binary.replaceHint")}

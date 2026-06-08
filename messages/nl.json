@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Dit is een afbeelding",
         "binaryTitle": "Dit is een binair document",
-        "imageBody": "Afbeeldingen worden geïndexeerd via Gemini File Search (multimodaal) maar kunnen hier niet worden bekeken of bewerkt.",
-        "binaryBody": "Dit bestand wordt geïndexeerd via Gemini File Search maar kan hier niet als tekst worden bekeken of bewerkt.",
+        "imageBody": "Afbeeldingen worden geïndexeerd en zijn doorzoekbaar, maar kunnen hier niet worden bekeken of bewerkt.",
+        "binaryBody": "Dit bestand wordt geïndexeerd en is doorzoekbaar, maar kan hier niet als tekst worden bekeken of bewerkt.",
         "replaceHint": "Verwijder het en upload het opnieuw om het te vervangen.",
-        "binaryBodyLocal": "PDF's en Office-documenten worden op de lokale backend niet uit tekst geëxtraheerd — schakel in Settings over naar Gemini File Search om ze te onderbouwen."
+        "binaryBodyLocal": "Word-, PowerPoint- en Excel-documenten worden op de lokale backend niet uit tekst geëxtraheerd — schakel over naar Gemini File Search om ze te onderbouwen. Pdf's, tekst en afbeeldingen worden prima geïndexeerd."
       },
       "toast": {
         "nameRequired": "Geef de notitie een naam (bijv. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Uploaden…",
         "dropzone": "Zet een cv of document neer — of klik om te bladeren",
         "inCorpus": "{count} in corpus",
-        "pdfLocalNote": "Op lokaal geheugen worden pdf's en Office-documenten niet via tekst geëxtraheerd — plak de tekst hierboven, of schakel in Instellingen over naar de File Search-backend (Gemini) voor pdf's. Tekst, Markdown en afbeeldingen worden prima geïndexeerd."
+        "pdfLocalNote": "Op lokaal geheugen worden Word-/PowerPoint-/Excel-documenten niet uit tekst geëxtraheerd — schakel hiervoor over naar de File Search-backend (Gemini). Pdf's, tekst, Markdown en afbeeldingen worden prima geïndexeerd."
       },
       "backend": {
         "title": "Waar moet het geheugen wonen?",

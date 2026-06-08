@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "To jest obraz",
         "binaryTitle": "To jest dokument binarny",
-        "imageBody": "Obrazy są indeksowane przez Gemini File Search (multimodalnie), ale nie można ich tu podejrzeć ani edytować.",
-        "binaryBody": "Ten plik jest indeksowany przez Gemini File Search, ale nie można go tu podejrzeć ani edytować jako tekst.",
+        "imageBody": "Obrazy są zindeksowane i przeszukiwalne, ale nie można ich tutaj wyświetlić ani edytować.",
+        "binaryBody": "Ten plik jest zindeksowany i przeszukiwalny, ale nie można go tutaj wyświetlić ani edytować jako tekst.",
         "replaceHint": "Usuń i prześlij ponownie, aby go zastąpić.",
-        "binaryBodyLocal": "Pliki PDF i dokumenty Office nie są przetwarzane na tekst w lokalnym backendzie — przełącz się na Gemini File Search w Settings, aby je ugruntować."
+        "binaryBodyLocal": "Dokumenty Word, PowerPoint i Excel nie mają wyodrębnianego tekstu w lokalnym backendzie — przełącz się na Gemini File Search, aby je ugruntować. Pliki PDF, tekstowe i obrazy indeksują się prawidłowo."
       },
       "toast": {
         "nameRequired": "Nadaj notatce nazwę (np. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Przesyłanie…",
         "dropzone": "Upuść CV lub dokument — albo kliknij, aby przeglądać",
         "inCorpus": "{count} w korpusie",
-        "pdfLocalNote": "W pamięci lokalnej pliki PDF i dokumenty Office nie mają wyodrębnianego tekstu — wklej tekst powyżej lub przełącz się na backend File Search (Gemini) w Ustawieniach dla plików PDF. Tekst, Markdown i obrazy indeksują się prawidłowo."
+        "pdfLocalNote": "W pamięci lokalnej dokumenty Word/PowerPoint/Excel nie mają wyodrębnianego tekstu — w ich przypadku przełącz się na backend File Search (Gemini). Pliki PDF, tekstowe, Markdown i obrazy indeksują się prawidłowo."
       },
       "backend": {
         "title": "Gdzie ma być przechowywana pamięć?",

@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { cn } from "@/lib/utils";
-import { isImageExt, isTextExt, type UploadAccept } from "@/lib/rag/corpus-formats";
+import { isImageExt, isIndexable, isTextExt, type UploadAccept } from "@/lib/rag/corpus-formats";
 import { uploadCorpusFiles, importCorpusUrl, renameCorpusFile } from "@/lib/corpus/client";
 
 export type CorpusRow = { name: string; sizeKb: number; ext: string };
@@ -320,8 +320,8 @@ export function CorpusTable({
                 const href = `/admin/knowledge/${encodeURIComponent(f.name)}`;
                 // How a non-text file grounds answers, by backend:
                 //  • File Search → everything is indexed natively (no badge)
-                //  • Local → images index via an AI caption (an approximation);
-                //    PDFs/Office docs aren't indexed at all
+                //  • Local → text + PDFs (text-extracted) + images (AI caption,
+                //    an approximation) ground; Office/HTML/CSV/JSON don't
                 //  • None → nothing is indexed
                 const indexNote =
                   isText || backend === "filesearch"
@@ -332,11 +332,13 @@ export function CorpusTable({
                           amber: false,
                           tip: t("indexNote.aiCaption.tip"),
                         }
-                      : {
-                          label: t("indexNote.notIndexed.label"),
-                          amber: true,
-                          tip: t("indexNote.notIndexed.tip"),
-                        };
+                      : isIndexable(f.name, backend)
+                        ? null
+                        : {
+                            label: t("indexNote.notIndexed.label"),
+                            amber: true,
+                            tip: t("indexNote.notIndexed.tip"),
+                          };
                 // Renamable: writable, a text doc, and not an auto-managed file.
                 const canRename = canWrite && isText && !isConventionFile(f.name);
                 const isRenaming = renaming === f.name;

@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Dette er et billede",
         "binaryTitle": "Dette er et binært dokument",
-        "imageBody": "Billeder indekseres via Gemini File Search (multimodalt), men kan ikke forhåndsvises eller redigeres her.",
-        "binaryBody": "Denne fil indekseres via Gemini File Search, men kan ikke forhåndsvises eller redigeres som tekst her.",
+        "imageBody": "Billeder er indekseret og søgbare, men kan ikke forhåndsvises eller redigeres her.",
+        "binaryBody": "Denne fil er indekseret og søgbar, men kan ikke forhåndsvises eller redigeres som tekst her.",
         "replaceHint": "Slet og upload igen for at erstatte den.",
-        "binaryBodyLocal": "PDF- og Office-dokumenter får ikke udtrukket tekst på den lokale backend — skift til Gemini File Search i Settings for at bruge dem som grundlag."
+        "binaryBodyLocal": "Word-, PowerPoint- og Excel-dokumenter får ikke udtrukket tekst på den lokale backend — skift til Gemini File Search for at bruge dem som grundlag. PDF'er, tekst og billeder indekseres fint."
       },
       "toast": {
         "nameRequired": "Giv noten et navn (f.eks. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Uploader…",
         "dropzone": "Slip et CV eller et dokument — eller klik for at gennemse",
         "inCorpus": "{count} i korpus",
-        "pdfLocalNote": "På lokal hukommelse tekstudtrækkes PDF'er og Office-dokumenter ikke — indsæt teksten ovenfor, eller skift til File Search-backenden (Gemini) i Indstillinger for PDF'er. Tekst, Markdown og billeder indekseres fint."
+        "pdfLocalNote": "På lokal hukommelse tekstudtrækkes Word-/PowerPoint-/Excel-dokumenter ikke — skift til File Search-backenden (Gemini) for dem. PDF'er, tekst, Markdown og billeder indekseres fint."
       },
       "backend": {
         "title": "Hvor skal hukommelsen ligge?",

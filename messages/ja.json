@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "これは画像です",
         "binaryTitle": "これはバイナリドキュメントです",
-        "imageBody": "画像は Gemini File Search（マルチモーダル）でインデックスされますが、ここではプレビューや編集はできません。",
-        "binaryBody": "このファイルは Gemini File Search でインデックスされますが、ここではテキストとしてプレビューや編集はできません。",
+        "imageBody": "画像はインデックス化され検索できますが、ここではプレビューや編集はできません。",
+        "binaryBody": "このファイルはインデックス化され検索できますが、ここではテキストとしてプレビューや編集はできません。",
         "replaceHint": "削除して再アップロードすると置き換えられます。",
-        "binaryBodyLocal": "PDF や Office ドキュメントはローカルバックエンドではテキスト抽出されません。グラウンディングするには Settings で Gemini File Search に切り替えてください。"
+        "binaryBodyLocal": "Word・PowerPoint・Excel ドキュメントはローカルバックエンドではテキスト抽出されません。グラウンディングするには Gemini File Search に切り替えてください。PDF、テキスト、画像は問題なくインデックス化されます。"
       },
       "toast": {
         "nameRequired": "ノートに名前を付けてください（例: notes.md）。",
@@ -1377,7 +1377,7 @@
         "uploading": "アップロード中…",
         "dropzone": "履歴書や文書をドロップ — またはクリックして参照",
         "inCorpus": "コーパスに{count}件",
-        "pdfLocalNote": "ローカルの記憶では、PDF や Office 文書はテキスト抽出されません — 上にテキストを貼り付けるか、PDF の場合は設定で File Search バックエンド（Gemini）に切り替えてください。テキスト、Markdown、画像は問題なくインデックス化されます。"
+        "pdfLocalNote": "ローカルの記憶では、Word/PowerPoint/Excel 文書はテキスト抽出されません。それらには File Search バックエンド（Gemini）に切り替えてください。PDF、テキスト、Markdown、画像は問題なくインデックス化されます。"
       },
       "backend": {
         "title": "メモリの保存先はどこにしますか？",

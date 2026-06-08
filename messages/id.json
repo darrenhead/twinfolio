@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Ini adalah gambar",
         "binaryTitle": "Ini adalah dokumen biner",
-        "imageBody": "Gambar diindeks melalui Gemini File Search (multimodal) tetapi tidak dapat dipratinjau atau diedit di sini.",
-        "binaryBody": "File ini diindeks melalui Gemini File Search tetapi tidak dapat dipratinjau atau diedit sebagai teks di sini.",
+        "imageBody": "Gambar diindeks dan dapat dicari, tetapi tidak dapat dipratinjau atau diedit di sini.",
+        "binaryBody": "File ini diindeks dan dapat dicari, tetapi tidak dapat dipratinjau atau diedit sebagai teks di sini.",
         "replaceHint": "Hapus dan unggah ulang untuk menggantinya.",
-        "binaryBodyLocal": "PDF dan dokumen Office tidak diekstrak teksnya di backend lokal — beralihlah ke Gemini File Search di Settings untuk menjadikannya dasar jawaban."
+        "binaryBodyLocal": "Dokumen Word, PowerPoint & Excel tidak diekstrak teksnya di backend lokal — beralihlah ke Gemini File Search untuk menjadikannya dasar jawaban. PDF, teks & gambar terindeks dengan baik."
       },
       "toast": {
         "nameRequired": "Beri nama pada catatan (mis. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Mengunggah…",
         "dropzone": "Letakkan résumé atau dokumen — atau klik untuk menjelajah",
         "inCorpus": "{count} di korpus",
-        "pdfLocalNote": "Pada memori lokal, PDF & dokumen Office tidak diekstrak teksnya — tempel teksnya di atas, atau beralih ke backend File Search (Gemini) di Pengaturan untuk PDF. Teks, Markdown & gambar terindeks dengan baik."
+        "pdfLocalNote": "Pada memori lokal, dokumen Word/PowerPoint/Excel tidak diekstrak teksnya — beralihlah ke backend File Search (Gemini) untuk dokumen tersebut. PDF, teks, Markdown & gambar terindeks dengan baik."
       },
       "backend": {
         "title": "Di mana memori sebaiknya disimpan?",

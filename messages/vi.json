@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Đây là một hình ảnh",
         "binaryTitle": "Đây là một tài liệu nhị phân",
-        "imageBody": "Hình ảnh được lập chỉ mục qua Gemini File Search (đa phương thức) nhưng không thể xem trước hay chỉnh sửa ở đây.",
-        "binaryBody": "Tệp này được lập chỉ mục qua Gemini File Search nhưng không thể xem trước hay chỉnh sửa dưới dạng văn bản ở đây.",
+        "imageBody": "Hình ảnh được lập chỉ mục và có thể tìm kiếm, nhưng không thể xem trước hay chỉnh sửa ở đây.",
+        "binaryBody": "Tệp này được lập chỉ mục và có thể tìm kiếm, nhưng không thể xem trước hay chỉnh sửa dưới dạng văn bản ở đây.",
         "replaceHint": "Xóa và tải lại để thay thế nó.",
-        "binaryBodyLocal": "Tệp PDF và tài liệu Office không được trích xuất văn bản trên backend cục bộ — hãy chuyển sang Gemini File Search trong Settings để dùng chúng làm căn cứ."
+        "binaryBodyLocal": "Tài liệu Word, PowerPoint và Excel không được trích xuất văn bản trên backend cục bộ — hãy chuyển sang Gemini File Search để dùng chúng làm căn cứ. PDF, văn bản và hình ảnh thì lập chỉ mục tốt."
       },
       "toast": {
         "nameRequired": "Hãy đặt tên cho ghi chú (ví dụ notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Đang tải lên…",
         "dropzone": "Thả một résumé hoặc tài liệu — hoặc nhấp để duyệt",
         "inCorpus": "{count} trong kho dữ liệu",
-        "pdfLocalNote": "Trên trí nhớ cục bộ, PDF và tài liệu Office không được trích xuất văn bản — dán văn bản ở trên, hoặc chuyển sang backend File Search (Gemini) trong Settings để xử lý PDF. Văn bản, Markdown và hình ảnh được lập chỉ mục tốt."
+        "pdfLocalNote": "Trên trí nhớ cục bộ, tài liệu Word/PowerPoint/Excel không được trích xuất văn bản — hãy chuyển sang backend File Search (Gemini) để xử lý chúng. PDF, văn bản, Markdown và hình ảnh thì lập chỉ mục tốt."
       },
       "backend": {
         "title": "Bộ nhớ nên được lưu ở đâu?",

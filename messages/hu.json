@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Ez egy kép",
         "binaryTitle": "Ez egy bináris dokumentum",
-        "imageBody": "A képek a Gemini File Search (multimodális) révén indexelődnek, de itt nem tekinthetők meg előnézetben és nem szerkeszthetők.",
-        "binaryBody": "Ez a fájl a Gemini File Search révén indexelődik, de itt nem tekinthető meg előnézetben és nem szerkeszthető szövegként.",
+        "imageBody": "A képek indexelve vannak és kereshetők, de itt nem tekinthetők meg előnézetben és nem szerkeszthetők.",
+        "binaryBody": "Ez a fájl indexelve van és kereshető, de itt nem tekinthető meg előnézetben és nem szerkeszthető szövegként.",
         "replaceHint": "A cseréhez töröld és töltsd fel újra.",
-        "binaryBodyLocal": "A PDF- és Office-dokumentumokból a helyi háttérrendszer nem nyer ki szöveget — a megalapozásukhoz válts a Gemini File Search-re a Settings menüben."
+        "binaryBodyLocal": "A Word-, PowerPoint- és Excel-dokumentumokból a helyi háttérrendszer nem nyer ki szöveget — a megalapozásukhoz válts a Gemini File Search-re. A PDF-ek, a szövegek és a képek megfelelően indexelődnek."
       },
       "toast": {
         "nameRequired": "Adj nevet a jegyzetnek (pl. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Feltöltés…",
         "dropzone": "Dobj be egy önéletrajzot vagy dokumentumot — vagy kattints a tallózáshoz",
         "inCorpus": "{count} a korpuszban",
-        "pdfLocalNote": "Helyi memóriánál a PDF- és Office-dokumentumokból nem kerül kinyerésre a szöveg — illeszd be a szöveget fentebb, vagy válts a File Search backendre (Gemini) a Beállításokban a PDF-ekhez. A szöveg, a Markdown és a képek megfelelően indexelődnek."
+        "pdfLocalNote": "Helyi memóriánál a Word/PowerPoint/Excel dokumentumokból nem kerül kinyerésre a szöveg — azokhoz válts a File Search backendre (Gemini). A PDF-ek, a szövegek, a Markdown és a képek megfelelően indexelődnek."
       },
       "backend": {
         "title": "Hol legyen a memória?",

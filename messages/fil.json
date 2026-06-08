@@ -866,10 +866,10 @@
       "binary": {
         "imageTitle": "Isa itong larawan",
         "binaryTitle": "Isa itong binary na dokumento",
-        "imageBody": "Naiindex ang mga larawan sa pamamagitan ng Gemini File Search (multimodal) ngunit hindi mape-preview o ma-edit dito.",
-        "binaryBody": "Naiindex ang file na ito sa pamamagitan ng Gemini File Search ngunit hindi mape-preview o ma-edit bilang teksto rito.",
+        "imageBody": "Naiindex at mahahanap ang mga larawan, ngunit hindi mape-preview o ma-edit dito.",
+        "binaryBody": "Naiindex at mahahanap ang file na ito, ngunit hindi mape-preview o ma-edit bilang teksto rito.",
         "replaceHint": "I-delete at i-upload muli para palitan ito.",
-        "binaryBodyLocal": "Ang mga PDF at Office na dokumento ay hindi kinukuhanan ng teksto sa lokal na backend — lumipat sa Gemini File Search sa Settings para gawing batayan ang mga ito."
+        "binaryBodyLocal": "Ang mga dokumentong Word, PowerPoint at Excel ay hindi kinukuhanan ng teksto sa lokal na backend — lumipat sa Gemini File Search para gawing batayan ang mga ito. Maayos na na-iindex ang mga PDF, teksto at larawan."
       },
       "toast": {
         "nameRequired": "Bigyan ng pangalan ang tala (hal. notes.md).",
@@ -1377,7 +1377,7 @@
         "uploading": "Nag-a-upload…",
         "dropzone": "Maghulog ng résumé o dokumento — o mag-click para mag-browse",
         "inCorpus": "{count} sa corpus",
-        "pdfLocalNote": "Sa lokal na memorya, hindi nakukuha ang teksto ng mga PDF at Office na dokumento — i-paste ang teksto sa itaas, o lumipat sa File Search backend (Gemini) sa Settings para sa mga PDF. Maayos na na-iindex ang Text, Markdown at mga larawan."
+        "pdfLocalNote": "Sa lokal na memorya, hindi nakukuha ang teksto ng mga dokumentong Word/PowerPoint/Excel — lumipat sa File Search backend (Gemini) para sa mga iyon. Maayos na na-iindex ang mga PDF, teksto, Markdown at larawan."
       },
       "backend": {
         "title": "Saan dapat manatili ang memorya?",
