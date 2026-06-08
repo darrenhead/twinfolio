@@ -8,6 +8,7 @@
 import { chunkDocument } from "@/lib/rag/chunk";
 import { readCorpusDocs, readCorpusImages, readCorpusPdfs } from "@/lib/rag/corpus-store";
 import { EMBED_DIM, embedDocuments, resolveEmbedModel } from "@/lib/rag/embeddings";
+import { SAMPLE_SENTINEL } from "@/lib/rag/example-corpus";
 import { captionImage } from "@/lib/rag/image-caption";
 import { extractPdfText } from "@/lib/rag/pdf-extract";
 import { saveVectors, type VectorChunk, type VectorsFile } from "@/lib/rag/vectors-file";
@@ -79,6 +80,9 @@ async function pdfInputs(): Promise<{ inputs: IndexInput[]; fileCount: number }>
 export async function buildLocalIndex(): Promise<LocalIndexResult> {
   const docs = await readCorpusDocs();
   const textInputs: IndexInput[] = docs
+    // Exclude shipped DEMO samples (sentinel-marked) so the example owner's bio
+    // never grounds a real twin — even before it's cleared from content/ on save.
+    .filter((d) => !d.text.includes(SAMPLE_SENTINEL))
     .flatMap((d) => chunkDocument(d.text, d.name))
     .map((c) => ({ id: `${c.source}#${c.index}`, source: c.source, text: c.text }));
 

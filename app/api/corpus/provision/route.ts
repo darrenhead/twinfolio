@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { NextResponse } from "next/server";
@@ -13,7 +13,19 @@ import { getOrCreateStore, uploadFilesToStore, walkCorpus } from "@/lib/rag/file
 import { buildLocalIndex } from "@/lib/rag/local-index";
 import { canWriteVectors } from "@/lib/rag/vectors-file";
 import { writeCorpusFile } from "@/lib/rag/corpus-store";
+import { SAMPLE_SENTINEL } from "@/lib/rag/example-corpus";
 import { canWriteEnv, setEnvLocalKeys } from "@/lib/keys/env-file";
+
+/** A shipped DEMO sample (sentinel-marked) — excluded from indexing so the
+ *  example owner's bio never grounds a real twin. Text files only; never throws. */
+function isSampleFile(path: string): boolean {
+  if (!/\.(md|mdx|txt)$/i.test(path)) return false;
+  try {
+    return readFileSync(path, "utf8").includes(SAMPLE_SENTINEL);
+  } catch {
+    return false;
+  }
+}
 
 // Creates a File Search store + uploads files — server-only, can run long.
 export const runtime = "nodejs";
@@ -130,7 +142,7 @@ export async function POST(req: Request) {
     }
   }
 
-  const files = [...walkCorpus(contentDir), ...extraFiles];
+  const files = [...walkCorpus(contentDir).filter((f) => !isSampleFile(f)), ...extraFiles];
   if (files.length === 0) {
     return NextResponse.json(
       {
