@@ -6,6 +6,7 @@ import { config } from "@/lib/config";
 import { listCorpus, readCorpusDocs, readCorpusPdfs } from "@/lib/rag/corpus-store";
 import { extractPdfText } from "@/lib/rag/pdf-extract";
 import { buildCorpusGraph } from "@/lib/corpus/graph";
+import { topicsForDocs } from "@/lib/corpus/extract-topics";
 import { CorpusGraph } from "@/components/admin/corpus-graph";
 
 export const runtime = "nodejs";
@@ -32,10 +33,22 @@ export default async function KnowledgeMapPage() {
     if (text) textByName.set(pdf.name, text);
   }
 
+  // Enrich with LLM-extracted entities (cached) so heading-less docs — a résumé,
+  // a plain PDF — still web through their skills/employers/languages. Degrade-
+  // safe: no OpenRouter key → empty map of topics → heading-only graph.
+  const topicsByName = await topicsForDocs(
+    [...textByName].map(([name, text]) => ({ name, text })),
+  );
+
   const graph = buildCorpusGraph({
     ownerName: config.persona.name,
     ownerAvatar: config.persona.avatar,
-    docs: files.map((f) => ({ name: f.name, ext: f.ext, text: textByName.get(f.name) ?? null })),
+    docs: files.map((f) => ({
+      name: f.name,
+      ext: f.ext,
+      text: textByName.get(f.name) ?? null,
+      topics: topicsByName.get(f.name) ?? [],
+    })),
     projects: config.projects.map((p) => ({
       slug: p.slug,
       name: p.name,

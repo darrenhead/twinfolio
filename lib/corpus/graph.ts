@@ -35,8 +35,10 @@ export type GraphEdge = { source: string; target: string };
 
 export type CorpusGraph = { nodes: GraphNode[]; edges: GraphEdge[] };
 
-/** A corpus document as the builder needs it. `text` is null for binaries (PDF). */
-export type GraphDoc = { name: string; ext: string; text: string | null };
+/** A corpus document as the builder needs it. `text` is null for binaries (PDF);
+ *  `topics` are optional LLM-extracted entities (roles, employers, skills, …)
+ *  used in addition to markdown headings, so a heading-less doc still webs. */
+export type GraphDoc = { name: string; ext: string; text: string | null; topics?: string[] };
 
 /** A project as the builder needs it (subset of the config project shape). */
 export type GraphProject = {
@@ -123,6 +125,33 @@ export function extractHeadings(markdown: string): string[] {
   return out;
 }
 
+/** Does a candidate topic label pass the quality bar? Mutates `seen` to dedupe.
+ *  Shared by heading extraction and the LLM entity pass so both feed one set. */
+function acceptTopic(title: string, seen: Set<string>): boolean {
+  const key = norm(title);
+  if (key.length < TOPIC_MIN_LEN || title.length > TOPIC_MAX_LEN) return false;
+  if (/^\d+$/.test(key)) return false;
+  if (TOPIC_STOPLIST.has(key)) return false;
+  if (seen.has(key)) return false;
+  seen.add(key);
+  return true;
+}
+
+/** Per-doc topic labels: markdown H2/H3 headings PLUS any LLM-extracted entities,
+ *  cleaned, de-duplicated, and capped. Lets a heading-less PDF (a résumé) still
+ *  contribute topic nodes (its skills/employers/languages). */
+function collectTopics(doc: GraphDoc): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  const headings = doc.text ? extractHeadings(doc.text) : [];
+  const entities = (doc.topics ?? []).map(cleanHeading);
+  for (const title of [...headings, ...entities]) {
+    if (out.length >= MAX_TOPICS_PER_DOC) break;
+    if (acceptTopic(title, seen)) out.push(title);
+  }
+  return out;
+}
+
 /** A short plain-text blurb from a markdown doc — first prose, for the panel. */
 export function excerpt(text: string, max = 220): string {
   const body = text
@@ -196,11 +225,12 @@ export function buildCorpusGraph(input: {
     addEdge(SELF, id);
   }
 
-  // Topics: H2/H3 headings, merged across docs by normalized label.
+  // Topics: H2/H3 headings + LLM-extracted entities, merged across docs by
+  // normalized label (so a PDF résumé with no headings still webs through its
+  // skills/employers/languages, and shared topics collapse into one node).
   let topicCount = 0;
   for (const doc of docs) {
-    if (!doc.text) continue;
-    for (const title of extractHeadings(doc.text)) {
+    for (const title of collectTopics(doc)) {
       const topicId = `topic:${norm(title)}`;
       if (!nodeIds.has(topicId)) {
         if (topicCount >= MAX_TOPICS_TOTAL) continue;

@@ -44,6 +44,7 @@ yarn-error.log*
 /twinfolio.local.json
 /content.local/
 /content/.vectors.json
+/content/.topics.json
 /content/.interview-history/
 
 # claude-in-chrome / playwright MCP browser artifacts
