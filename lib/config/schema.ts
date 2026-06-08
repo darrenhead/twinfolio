@@ -167,7 +167,7 @@ export const DEFAULT_CONFIG: TwinfolioConfig = {
   },
   cta: { label: "Get in touch", href: "/contact" },
   models: {
-    default: "google/gemini-2.0-flash-001",
+    default: "google/gemini-3.5-flash",
     fallbacks: ["google/gemini-2.0-flash-001", "anthropic/claude-3.5-haiku", "openai/gpt-4o-mini"],
     // allow_fallbacks defaults OFF so a free/cheap default can never SILENTLY
     // bill the owner via a paid fallback when it's rate-limited. The admin can
