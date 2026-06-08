@@ -10,11 +10,25 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { DEFAULT_CONFIG, type TwinfolioConfig } from "@/lib/config/schema";
 
+/** The example persona shipped in twinfolio.json (the "demo" owner). A fresh
+ *  clone carries this until the owner makes the site theirs. */
+export const EXAMPLE_PERSONA_NAME = "Dr. Lena Hoffmann";
+
+/** Names that mean "not yet configured": blank, the schema placeholder
+ *  ("Your Name"), or the shipped twinfolio.json example. NOTE: the example in
+ *  twinfolio.json differs from DEFAULT_CONFIG, so both must be listed. */
+const PLACEHOLDER_NAMES = new Set([
+  "",
+  DEFAULT_CONFIG.persona.name.trim(),
+  EXAMPLE_PERSONA_NAME,
+]);
+
 /**
  * True when the config still carries the shipped example persona — i.e. the
- * owner hasn't set their own name yet (it's blank or still the default).
+ * owner hasn't set their own name yet (blank, the schema placeholder, or the
+ * bundled example). Drives the first-run `/` → `/welcome` auto-redirect and the
+ * blank-start of the onboarding wizard.
  */
 export function isUnconfigured(config: TwinfolioConfig): boolean {
-  const name = config.persona.name.trim();
-  return name === "" || name === DEFAULT_CONFIG.persona.name;
+  return PLACEHOLDER_NAMES.has(config.persona.name.trim());
 }

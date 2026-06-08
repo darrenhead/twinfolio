@@ -8,6 +8,7 @@ import type { StepProps } from "@/components/onboarding/types";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ModelPicker, type ModelOption } from "@/components/models/model-picker";
+import { KeyField } from "@/components/onboarding/key-field";
 
 type ModelsResponse = {
   models?: ModelOption[];
@@ -19,11 +20,14 @@ type ModelsResponse = {
  * default model via a branded {@link ModelPicker}. Degrades to a plain text
  * input if the fetch fails.
  */
-export function ModelsStep({ draft, update }: StepProps) {
+export function ModelsStep({ draft, update, serverFlags }: StepProps) {
   const t = useTranslations("onboarding");
   const [models, setModels] = React.useState<ModelOption[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [failed, setFailed] = React.useState(false);
+  // Optimistic "saved" so the field flips to connected without a full reload
+  // (serverFlags is server-rendered and static for this mount).
+  const [savedKey, setSavedKey] = React.useState(false);
 
   React.useEffect(() => {
     let active = true;
@@ -90,6 +94,18 @@ export function ModelsStep({ draft, update }: StepProps) {
             strong: (chunks) => <span className="font-medium text-foreground">{chunks}</span>,
           })}
         </p>
+      </section>
+
+      {/* OpenRouter key — the chat brain. Entering it here saves to .env.local
+          (dev) just like the Knowledge step; pairing it with the model picker
+          is the natural place to add it. */}
+      <section className="space-y-2.5 border-t border-border pt-6">
+        <KeyField
+          provider="openrouter"
+          label={t("corpus.keys.openrouterLabel")}
+          present={serverFlags.hasOpenRouter || savedKey}
+          onSaved={() => setSavedKey(true)}
+        />
       </section>
     </div>
   );

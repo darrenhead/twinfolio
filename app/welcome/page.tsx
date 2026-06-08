@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { getConfigStore } from "@/lib/config/get-store";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
 import { OnboardingWizard } from "@/components/onboarding/onboarding-wizard";
-import { SkipToDemo } from "@/components/onboarding/skip-to-demo";
 import type { ServerFlags } from "@/components/onboarding/types";
 
 export const runtime = "nodejs";
@@ -31,12 +30,7 @@ export default async function WelcomePage() {
     storeLabel: store.label,
   };
 
-  return (
-    <>
-      <div className="flex justify-end px-4 pt-4 sm:px-6">
-        <SkipToDemo />
-      </div>
-      <OnboardingWizard initialConfig={initialConfig} serverFlags={flags} />
-    </>
-  );
+  // The "Explore the demo instead" escape lives inside the wizard header now
+  // (it added height here and forced a page scrollbar).
+  return <OnboardingWizard initialConfig={initialConfig} serverFlags={flags} />;
 }

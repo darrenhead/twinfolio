@@ -42,6 +42,8 @@ import { ReviewStep } from "./steps/review-step";
 import { GoLiveStep } from "./steps/golive-step";
 import { OnboardingPreview } from "./onboarding-preview";
 import { StepSwitcher } from "./step-switcher";
+import { SkipToDemo } from "./skip-to-demo";
+import { isUnconfigured } from "@/lib/config/is-default";
 
 type StepDef = {
   id: StepId;
@@ -133,7 +135,29 @@ export function OnboardingWizard({
   const router = useRouter();
   const t = useTranslations("onboarding");
 
-  const [draft, setDraft] = React.useState<TwinfolioConfig>(initialConfig);
+  // Fresh clone (still the bundled example persona) → start the wizard BLANK so
+  // the owner enters THEIR identity rather than editing the demo's. Keep
+  // structural fields (guardrails); clear only the example's display text.
+  const [draft, setDraft] = React.useState<TwinfolioConfig>(() =>
+    isUnconfigured(initialConfig)
+      ? {
+          ...initialConfig,
+          persona: {
+            ...initialConfig.persona,
+            name: "",
+            role: "",
+            shortBio: "",
+            positioning: "",
+            greeting: "",
+            avatar: "",
+            headline: "",
+            subheadline: "",
+            heroSubtitle: "",
+            composerPlaceholder: "",
+          },
+        }
+      : initialConfig,
+  );
   const [themePayload, setThemePayload] = React.useState<ThemePayload | null>(null);
   const [stepId, setStepId] = React.useState<StepId>("identity");
   // When set, the interview takes over the main area in place (the header stays);
@@ -336,15 +360,18 @@ export function OnboardingWizard({
                   </span>
                 </div>
               </div>
-              <StepSwitcher
-                steps={STEPS.map((s) => ({
-                  id: s.id,
-                  label: t(`${stepI18nBase(s)}.label`),
-                  icon: s.icon,
-                }))}
-                currentIndex={currentIndex}
-                onJump={(id) => goTo(id as StepId)}
-              />
+              <div className="flex items-center gap-3">
+                <SkipToDemo className="hidden sm:inline-flex" />
+                <StepSwitcher
+                  steps={STEPS.map((s) => ({
+                    id: s.id,
+                    label: t(`${stepI18nBase(s)}.label`),
+                    icon: s.icon,
+                  }))}
+                  currentIndex={currentIndex}
+                  onJump={(id) => goTo(id as StepId)}
+                />
+              </div>
             </div>
           </header>
 
