@@ -48,14 +48,41 @@ export function formatContextBlock(chunks: RagChunk[]): string {
 export function buildSystemPrompt(
   contextBlock: string,
   project?: Project,
-  opts?: { cite?: boolean; localeName?: string },
+  opts?: {
+    cite?: boolean;
+    localeName?: string;
+    /** Owner-only DRAFT persona from the onboarding preview. When omitted the
+     *  prompt reads config.persona, so default behavior is byte-identical. The
+     *  caller is responsible for gating this to the authenticated owner — a
+     *  public visitor must never be able to pass this through. */
+    persona?: {
+      name: string;
+      role: string;
+      positioning: string;
+      guardrails: string;
+    };
+  },
 ): string {
   const cite = opts?.cite ?? true;
   // English name of the visitor's UI language (e.g. "Spanish") — the fallback
   // when their message language is ambiguous. The twin still mirrors whatever
   // language they actually write in.
   const localeName = opts?.localeName?.trim() || "English";
-  const { name, role, positioning, guardrails } = config.persona;
+
+  // Owner-only DRAFT persona (from the onboarding preview) takes precedence when
+  // supplied; otherwise read the committed config. The override's guardrails are
+  // a single string (one rule per line) — normalize to the same string[] the
+  // config uses so the rendering below stays identical for the default path.
+  const persona = opts?.persona;
+  const name = persona ? persona.name : config.persona.name;
+  const role = persona ? persona.role : config.persona.role;
+  const positioning = persona ? persona.positioning : config.persona.positioning;
+  const guardrails: string[] = persona
+    ? persona.guardrails
+        .split("\n")
+        .map((g) => g.trim().replace(/^[-•*]\s*/, ""))
+        .filter(Boolean)
+    : config.persona.guardrails;
 
   const guardrailList =
     guardrails.length > 0

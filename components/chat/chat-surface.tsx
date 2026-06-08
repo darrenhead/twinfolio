@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useTranslations } from "next-intl";
 import { Chat, useChat } from "@ai-sdk/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -18,6 +25,21 @@ import {
   getConversation,
   upsertConversation,
 } from "@/lib/conversations/store";
+
+/**
+ * Draft identity pushed from the onboarding/admin preview parent into the
+ * embedded public site (`?preview=1` iframe). Mirrors the postMessage contract
+ * used by {@link PreviewThemeBridge} but carries persona fields instead of a
+ * theme. Same-origin only; only ever populated inside a preview iframe.
+ */
+type PreviewIdentity = {
+  name: string;
+  heroSubtitle: string;
+  avatar: string;
+  role: string;
+  positioning: string;
+  guardrails: string;
+};
 
 type ChatSurfaceProps = {
   /** The conversation route param, or null on a fresh new-chat surface. */
@@ -93,6 +115,53 @@ export function ChatSurface({
   // it without wanting to re-create the Chat instance.
   const liveIdRef = useRef<string | null>(conversationId);
 
+  // Preview-only draft identity, postMessaged from the parent (onboarding/admin)
+  // into this iframe. Stays null for every normal visitor — only the `preview`
+  // path ever populates it (see the effect below), so the public surface is
+  // byte-for-byte unchanged when not previewing.
+  const [previewIdentity, setPreviewIdentity] = useState<PreviewIdentity | null>(
+    null,
+  );
+  // Mirror into a ref so the once-created transport closure (empty-dep useMemo
+  // below) can read the latest draft without re-instantiating the Chat. Synced
+  // in an effect (not during render) so the ref write is React-safe.
+  const previewIdentityRef = useRef<PreviewIdentity | null>(null);
+  useEffect(() => {
+    previewIdentityRef.current = previewIdentity;
+  }, [previewIdentity]);
+
+  // Preview bridge: when embedded as a `?preview=1` iframe, accept same-origin
+  // draft-identity messages and announce readiness so the parent pushes the
+  // current draft. Strictly gated to `preview` + same-origin — never wired up
+  // for normal visitors. Mirrors components/layout/preview-theme-bridge.tsx.
+  useEffect(() => {
+    if (!preview) return;
+    if (typeof window === "undefined") return;
+
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin) return;
+      const d = e.data as { type?: string; payload?: PreviewIdentity };
+      if (d?.type !== "twinfolio-preview-identity" || !d.payload) return;
+      const p = d.payload;
+      setPreviewIdentity({
+        name: p.name,
+        heroSubtitle: p.heroSubtitle,
+        avatar: p.avatar,
+        role: p.role,
+        positioning: p.positioning,
+        guardrails: p.guardrails,
+      });
+    };
+
+    window.addEventListener("message", onMessage);
+    // Ask the parent to push the current draft now that we're listening.
+    window.parent.postMessage(
+      { type: "twinfolio-preview-ready" },
+      window.location.origin,
+    );
+    return () => window.removeEventListener("message", onMessage);
+  }, [preview]);
+
   // Seed initial messages once, at mount, from the store. The page keys the
   // surface by conversationId, so a switch forces a remount + fresh seed.
   const chat = useMemo(() => {
@@ -101,12 +170,38 @@ export function ChatSurface({
       : [];
     return new Chat<UIMessage>({
       messages: seeded,
+      // The transport's prepareSendMessagesRequest reads previewIdentityRef at
+      // send-time (not during render), so this ref access is safe; the rule
+      // can't distinguish the deferred closure from render-time access.
+      // eslint-disable-next-line react-hooks/refs
       transport: new DefaultChatTransport({
         api: "/api/chat",
         // Scope the turn to a project when this surface is a portfolio chat.
-        prepareSendMessagesRequest: ({ messages: m, body }) => ({
-          body: { ...body, messages: m, projectSlug: projectSlug ?? null },
-        }),
+        // In preview mode only, attach the postMessaged draft persona so the
+        // embedded twin chats *as the draft* (read live from the ref). For
+        // normal visitors `preview` is false → body is unchanged.
+        prepareSendMessagesRequest: ({ messages: m, body }) => {
+          // Runs at send-time (not during render), so reading the ref here is
+          // safe — the lint rule can't see that this closure executes later.
+          const draft = previewIdentityRef.current;
+          return {
+            body: {
+              ...body,
+              messages: m,
+              projectSlug: projectSlug ?? null,
+              ...(preview && draft
+                ? {
+                    previewPersona: {
+                      name: draft.name,
+                      role: draft.role,
+                      positioning: draft.positioning,
+                      guardrails: draft.guardrails,
+                    },
+                  }
+                : {}),
+            },
+          };
+        },
       }),
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -185,7 +280,13 @@ export function ChatSurface({
         monogram={monogramOf(projectName ?? "")}
       />
     ) : (
-      <Hero name={name} avatar={avatar} subtitle={heroSubtitle} />
+      <Hero
+        name={preview && previewIdentity ? previewIdentity.name : name}
+        avatar={preview && previewIdentity ? previewIdentity.avatar : avatar}
+        subtitle={
+          preview && previewIdentity ? previewIdentity.heroSubtitle : heroSubtitle
+        }
+      />
     ));
 
   const chipButtons =

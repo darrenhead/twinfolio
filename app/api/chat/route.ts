@@ -45,9 +45,20 @@ function lastUserText(messages: UIMessage[]): string {
 }
 
 export async function POST(req: Request): Promise<Response> {
-  let body: { messages?: UIMessage[]; projectSlug?: string };
+  let body: {
+    messages?: UIMessage[];
+    projectSlug?: string;
+    // Owner-only DRAFT persona from the onboarding preview iframe. Ignored
+    // entirely for non-owners (prompt-injection guard).
+    previewPersona?: {
+      name?: unknown;
+      role?: unknown;
+      positioning?: unknown;
+      guardrails?: unknown;
+    };
+  };
   try {
-    body = (await req.json()) as { messages?: UIMessage[]; projectSlug?: string };
+    body = (await req.json()) as typeof body;
   } catch {
     return Response.json({ error: "Invalid JSON body." }, { status: 400 });
   }
@@ -65,6 +76,12 @@ export async function POST(req: Request): Promise<Response> {
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
 
+  // ── Owner gate ───────────────────────────────────────────────────────────────
+  // Computed once: drives both metering (owner is unmetered) and whether the
+  // DRAFT preview persona is honored. A public visitor is never the owner, so
+  // their previewPersona is ignored below — they cannot override the persona.
+  const isOwner = isAdminRequest(req);
+
   // ── Usage metering ──────────────────────────────────────────────────────────
   const userText = lastUserText(messages);
   const estimatedTokens = estimateTokenCost(userText);
@@ -72,7 +89,7 @@ export async function POST(req: Request): Promise<Response> {
     visitorKey,
     ip,
     userEmail: null,
-    isOwner: isAdminRequest(req),
+    isOwner,
     estimatedTokens,
   });
   if (charge.blocked) {
@@ -93,9 +110,29 @@ export async function POST(req: Request): Promise<Response> {
   // The visitor's UI language is the fallback reply language; the twin still
   // mirrors whatever language they actually type in.
   const localeName = localeEnglishName(cookieStore.get(LOCALE_COOKIE)?.value ?? "en");
+
+  // ── DRAFT persona override (owner-only) ──────────────────────────────────────
+  // The onboarding preview iframe posts an in-progress persona so the owner can
+  // see their twin react before committing. Honor it ONLY for the authenticated
+  // owner, and ONLY when a real `name` string is present — otherwise ignore the
+  // whole override (a public visitor hitting /?preview=1 can never reach here).
+  const preview = body.previewPersona;
+  const personaOverride =
+    isOwner && preview && typeof preview.name === "string"
+      ? {
+          name: preview.name,
+          role: typeof preview.role === "string" ? preview.role : "",
+          positioning:
+            typeof preview.positioning === "string" ? preview.positioning : "",
+          guardrails:
+            typeof preview.guardrails === "string" ? preview.guardrails : "",
+        }
+      : undefined;
+
   const system = buildSystemPrompt(formatContextBlock(chunks), project, {
     cite: showSources,
     localeName,
+    persona: personaOverride,
   });
 
   const live = hasOpenRouter();

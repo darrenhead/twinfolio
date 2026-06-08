@@ -1,4 +1,6 @@
 import { execFile } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { promisify } from "node:util";
 
 import { NextResponse } from "next/server";
@@ -108,6 +110,25 @@ export async function POST(req: Request): Promise<Response> {
   } catch (err) {
     const message = scrub(err instanceof Error ? err.message : "network", token);
     return NextResponse.json({ error: "publish_failed", message }, { status: 500 });
+  }
+
+  // 5b) Tidy: rename package.json "name" to match the new repo, so the published
+  // project doesn't say "twinfolio" internally. Cosmetic (the Vercel URL comes
+  // from the repo name, not this) and best-effort — a failure never blocks the
+  // publish. Targeted line replace to avoid reformatting the whole file.
+  try {
+    const slug = repoName
+      .toLowerCase()
+      .replace(/[^a-z0-9._-]/g, "-")
+      .replace(/^[-_.]+|[-_.]+$/g, "");
+    if (slug) {
+      const pkgPath = join(process.cwd(), "package.json");
+      const raw = readFileSync(pkgPath, "utf-8");
+      const next = raw.replace(/^(\s*"name":\s*)"[^"]*"/m, `$1"${slug}"`);
+      if (next !== raw) writeFileSync(pkgPath, next);
+    }
+  } catch {
+    /* leave package.json as-is */
   }
 
   // 6) Ensure a git repo + commit current content, then push to the new repo.

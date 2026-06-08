@@ -40,7 +40,7 @@ import { ModelsStep } from "./steps/models-step";
 import { UsageStep } from "./steps/usage-step";
 import { ReviewStep } from "./steps/review-step";
 import { GoLiveStep } from "./steps/golive-step";
-import { PreviewPane } from "./preview-pane";
+import { OnboardingPreview } from "./onboarding-preview";
 import { StepSwitcher } from "./step-switcher";
 
 type StepDef = {
@@ -398,7 +398,7 @@ export function OnboardingWizard({
               </Button>
               {showPreviewMobile ? (
                 <div className="mt-4 h-[28rem] overflow-hidden rounded-xl">
-                  <PreviewPane draft={draft} />
+                  <OnboardingPreview draft={draft} themePayload={themePayload} mode={resolvedMode} />
                 </div>
               ) : null}
             </div>
@@ -420,7 +420,7 @@ export function OnboardingWizard({
                 <PreviewModeSwitch mode={previewMode} onChange={setPreviewMode} />
               </div>
               <div className="min-h-0 flex-1 overflow-hidden">
-                <PreviewPane draft={draft} />
+                <OnboardingPreview draft={draft} themePayload={themePayload} mode={resolvedMode} />
               </div>
             </div>
           </aside>
