@@ -741,6 +741,7 @@
       "networkError": "Помилка мережі — не вдалося видалити."
     },
     "addMenu": {
+      "startInterview": "Почати інтерв'ю",
       "uploadFiles": "Завантажити файли",
       "importFromUrl": "Імпортувати з URL",
       "writeNote": "Написати нотатку",

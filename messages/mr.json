@@ -741,6 +741,7 @@
       "networkError": "नेटवर्क त्रुटी — हटवता आले नाही."
     },
     "addMenu": {
+      "startInterview": "मुलाखत सुरू करा",
       "uploadFiles": "फाइल्स अपलोड करा",
       "importFromUrl": "URL वरून आयात करा",
       "writeNote": "नोंद लिहा",

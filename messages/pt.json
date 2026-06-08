@@ -741,6 +741,7 @@
       "networkError": "Erro de rede — não foi possível excluir."
     },
     "addMenu": {
+      "startInterview": "Iniciar uma entrevista",
       "uploadFiles": "Enviar arquivos",
       "importFromUrl": "Importar de URL",
       "writeNote": "Escrever uma nota",

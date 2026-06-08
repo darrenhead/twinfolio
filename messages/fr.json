@@ -741,6 +741,7 @@
       "networkError": "Erreur réseau — suppression impossible."
     },
     "addMenu": {
+      "startInterview": "Démarrer un entretien",
       "uploadFiles": "Téléverser des fichiers",
       "importFromUrl": "Importer depuis une URL",
       "writeNote": "Écrire une note",

@@ -741,6 +741,7 @@
       "networkError": "Błąd sieci — nie udało się usunąć."
     },
     "addMenu": {
+      "startInterview": "Rozpocznij wywiad",
       "uploadFiles": "Prześlij pliki",
       "importFromUrl": "Importuj z adresu URL",
       "writeNote": "Napisz notatkę",

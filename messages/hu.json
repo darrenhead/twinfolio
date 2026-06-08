@@ -741,6 +741,7 @@
       "networkError": "Hálózati hiba — nem sikerült törölni."
     },
     "addMenu": {
+      "startInterview": "Interjú indítása",
       "uploadFiles": "Fájlok feltöltése",
       "importFromUrl": "Importálás URL-ből",
       "writeNote": "Jegyzet írása",

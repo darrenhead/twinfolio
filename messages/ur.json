@@ -741,6 +741,7 @@
       "networkError": "نیٹ ورک خرابی — حذف نہیں کیا جا سکا۔"
     },
     "addMenu": {
+      "startInterview": "انٹرویو شروع کریں",
       "uploadFiles": "فائلیں اپ لوڈ کریں",
       "importFromUrl": "URL سے درآمد کریں",
       "writeNote": "ایک نوٹ لکھیں",

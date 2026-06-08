@@ -741,6 +741,7 @@
       "networkError": "Chyba sítě — nepodařilo se smazat."
     },
     "addMenu": {
+      "startInterview": "Zahájit rozhovor",
       "uploadFiles": "Nahrát soubory",
       "importFromUrl": "Importovat z URL",
       "writeNote": "Napsat poznámku",

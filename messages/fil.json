@@ -741,6 +741,7 @@
       "networkError": "Network error — hindi ma-delete."
     },
     "addMenu": {
+      "startInterview": "Magsimula ng panayam",
       "uploadFiles": "Mag-upload ng mga file",
       "importFromUrl": "Mag-import mula sa URL",
       "writeNote": "Sumulat ng tala",

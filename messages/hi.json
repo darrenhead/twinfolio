@@ -741,6 +741,7 @@
       "networkError": "नेटवर्क त्रुटि — नहीं हटा सके।"
     },
     "addMenu": {
+      "startInterview": "साक्षात्कार शुरू करें",
       "uploadFiles": "फ़ाइलें अपलोड करें",
       "importFromUrl": "URL से आयात करें",
       "writeNote": "एक नोट लिखें",

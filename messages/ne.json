@@ -741,6 +741,7 @@
       "networkError": "नेटवर्क त्रुटि — मेटाउन सकिएन।"
     },
     "addMenu": {
+      "startInterview": "अन्तर्वार्ता सुरु गर्नुहोस्",
       "uploadFiles": "फाइलहरू अपलोड गर्नुहोस्",
       "importFromUrl": "URL बाट आयात गर्नुहोस्",
       "writeNote": "नोट लेख्नुहोस्",

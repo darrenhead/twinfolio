@@ -741,6 +741,7 @@
       "networkError": "Netværksfejl — kunne ikke slette."
     },
     "addMenu": {
+      "startInterview": "Start et interview",
       "uploadFiles": "Upload filer",
       "importFromUrl": "Importér fra URL",
       "writeNote": "Skriv en note",

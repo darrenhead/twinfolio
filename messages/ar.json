@@ -741,6 +741,7 @@
       "networkError": "خطأ في الشبكة — تعذّر الحذف."
     },
     "addMenu": {
+      "startInterview": "بدء مقابلة",
       "uploadFiles": "رفع ملفات",
       "importFromUrl": "استيراد من رابط",
       "writeNote": "اكتب ملاحظة",

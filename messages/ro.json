@@ -741,6 +741,7 @@
       "networkError": "Eroare de rețea — nu s-a putut șterge."
     },
     "addMenu": {
+      "startInterview": "Începe un interviu",
       "uploadFiles": "Încarcă fișiere",
       "importFromUrl": "Importă dintr-un URL",
       "writeNote": "Scrie o notiță",

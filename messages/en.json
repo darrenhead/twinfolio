@@ -741,6 +741,7 @@
       "networkError": "Network error — couldn't delete."
     },
     "addMenu": {
+      "startInterview": "Start an interview",
       "uploadFiles": "Upload files",
       "importFromUrl": "Import from URL",
       "writeNote": "Write a note",

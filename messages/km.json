@@ -741,6 +741,7 @@
       "networkError": "កំហុសបណ្ដាញ — មិនអាចលុបបានទេ។"
     },
     "addMenu": {
+      "startInterview": "ចាប់ផ្ដើមសម្ភាសន៍",
       "uploadFiles": "ផ្ទុកឯកសារឡើង",
       "importFromUrl": "នាំចូលពី URL",
       "writeNote": "សរសេរកំណត់ត្រា",

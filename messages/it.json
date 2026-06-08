@@ -741,6 +741,7 @@
       "networkError": "Errore di rete — impossibile eliminare."
     },
     "addMenu": {
+      "startInterview": "Avvia un'intervista",
       "uploadFiles": "Carica file",
       "importFromUrl": "Importa da URL",
       "writeNote": "Scrivi una nota",

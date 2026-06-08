@@ -741,6 +741,7 @@
       "networkError": "Galat jaringan — tidak dapat menghapus."
     },
     "addMenu": {
+      "startInterview": "Mulai wawancara",
       "uploadFiles": "Unggah file",
       "importFromUrl": "Impor dari URL",
       "writeNote": "Tulis catatan",

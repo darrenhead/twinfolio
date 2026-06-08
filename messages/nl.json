@@ -741,6 +741,7 @@
       "networkError": "Netwerkfout — verwijderen mislukt."
     },
     "addMenu": {
+      "startInterview": "Een interview starten",
       "uploadFiles": "Bestanden uploaden",
       "importFromUrl": "Importeren vanuit URL",
       "writeNote": "Een notitie schrijven",

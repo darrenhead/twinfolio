@@ -741,6 +741,7 @@
       "networkError": "네트워크 오류 — 삭제할 수 없습니다."
     },
     "addMenu": {
+      "startInterview": "인터뷰 시작",
       "uploadFiles": "파일 업로드",
       "importFromUrl": "URL에서 가져오기",
       "writeNote": "노트 작성",

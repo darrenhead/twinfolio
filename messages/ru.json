@@ -741,6 +741,7 @@
       "networkError": "Сетевая ошибка — не удалось удалить."
     },
     "addMenu": {
+      "startInterview": "Начать интервью",
       "uploadFiles": "Загрузить файлы",
       "importFromUrl": "Импортировать из URL",
       "writeNote": "Написать заметку",

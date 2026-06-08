@@ -741,6 +741,7 @@
       "networkError": "網路錯誤——無法刪除。"
     },
     "addMenu": {
+      "startInterview": "開始訪談",
       "uploadFiles": "上傳檔案",
       "importFromUrl": "從網址匯入",
       "writeNote": "撰寫筆記",

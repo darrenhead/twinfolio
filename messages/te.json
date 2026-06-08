@@ -741,6 +741,7 @@
       "networkError": "నెట్‌వర్క్ లోపం — తొలగించలేకపోయాం."
     },
     "addMenu": {
+      "startInterview": "ఇంటర్వ్యూ ప్రారంభించండి",
       "uploadFiles": "ఫైళ్లను అప్‌లోడ్ చేయండి",
       "importFromUrl": "URL నుండి దిగుమతి చేయండి",
       "writeNote": "ఒక గమనిక వ్రాయండి",

@@ -741,6 +741,7 @@
       "networkError": "ネットワークエラー — 削除できませんでした。"
     },
     "addMenu": {
+      "startInterview": "インタビューを開始",
       "uploadFiles": "ファイルをアップロード",
       "importFromUrl": "URL からインポート",
       "writeNote": "ノートを書く",

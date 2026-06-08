@@ -741,6 +741,7 @@
       "networkError": "Ağ hatası — silinemedi."
     },
     "addMenu": {
+      "startInterview": "Görüşme başlat",
       "uploadFiles": "Dosya yükle",
       "importFromUrl": "URL'den içe aktar",
       "writeNote": "Not yaz",

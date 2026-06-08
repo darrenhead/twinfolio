@@ -741,6 +741,7 @@
       "networkError": "Ralat rangkaian — tidak dapat memadam."
     },
     "addMenu": {
+      "startInterview": "Mulakan temu bual",
       "uploadFiles": "Muat naik fail",
       "importFromUrl": "Import daripada URL",
       "writeNote": "Tulis nota",

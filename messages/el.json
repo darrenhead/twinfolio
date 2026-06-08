@@ -741,6 +741,7 @@
       "networkError": "Σφάλμα δικτύου — δεν ήταν δυνατή η διαγραφή."
     },
     "addMenu": {
+      "startInterview": "Έναρξη συνέντευξης",
       "uploadFiles": "Μεταφόρτωση αρχείων",
       "importFromUrl": "Εισαγωγή από URL",
       "writeNote": "Γράψτε μια σημείωση",

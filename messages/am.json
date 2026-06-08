@@ -741,6 +741,7 @@
       "networkError": "የአውታረ መረብ ስህተት — መሰረዝ አልተቻለም።"
     },
     "addMenu": {
+      "startInterview": "ቃለ መጠይቅ ጀምር",
       "uploadFiles": "ፋይሎች ይስቀሉ",
       "importFromUrl": "ከ URL አስመጣ",
       "writeNote": "ማስታወሻ ጻፍ",

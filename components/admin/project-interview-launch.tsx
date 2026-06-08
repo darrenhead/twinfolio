@@ -20,19 +20,23 @@ import { Button } from "@/components/ui/button";
 export function ProjectInterviewLaunch({
   slug,
   name,
+  variant = "outline",
 }: {
   /** Project slug — becomes `?project=<slug>`. Validated server-side on the
    *  interview page (an unknown slug just runs the interview unscoped). */
   slug: string;
   /** Project name — for the accessible label/tooltip. */
   name: string;
+  /** Button emphasis — `default` (primary) when it's the header's lead action,
+   *  `outline` when it sits inline among other secondary controls. */
+  variant?: "default" | "outline";
 }) {
   const t = useTranslations("adminKnowledge");
   return (
     <Button
       asChild
       type="button"
-      variant="outline"
+      variant={variant}
       size="sm"
       title={t("interviewAbout", { name })}
     >

@@ -741,6 +741,7 @@
       "networkError": "Error de red: no se pudo eliminar."
     },
     "addMenu": {
+      "startInterview": "Iniciar una entrevista",
       "uploadFiles": "Subir archivos",
       "importFromUrl": "Importar desde URL",
       "writeNote": "Escribir una nota",

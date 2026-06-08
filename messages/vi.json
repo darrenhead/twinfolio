@@ -741,6 +741,7 @@
       "networkError": "Lỗi mạng — không thể xóa."
     },
     "addMenu": {
+      "startInterview": "Bắt đầu phỏng vấn",
       "uploadFiles": "Tải tệp lên",
       "importFromUrl": "Nhập từ URL",
       "writeNote": "Viết ghi chú",

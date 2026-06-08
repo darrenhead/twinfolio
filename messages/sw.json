@@ -741,6 +741,7 @@
       "networkError": "Hitilafu ya mtandao — imeshindwa kufuta."
     },
     "addMenu": {
+      "startInterview": "Anza mahojiano",
       "uploadFiles": "Pakia faili",
       "importFromUrl": "Leta kutoka URL",
       "writeNote": "Andika dokezo",

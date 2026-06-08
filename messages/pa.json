@@ -741,6 +741,7 @@
       "networkError": "ਨੈੱਟਵਰਕ ਗਲਤੀ — ਮਿਟਾ ਨਹੀਂ ਸਕੇ।"
     },
     "addMenu": {
+      "startInterview": "ਇੰਟਰਵਿਊ ਸ਼ੁਰੂ ਕਰੋ",
       "uploadFiles": "ਫਾਈਲਾਂ ਅੱਪਲੋਡ ਕਰੋ",
       "importFromUrl": "URL ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ",
       "writeNote": "ਨੋਟ ਲਿਖੋ",

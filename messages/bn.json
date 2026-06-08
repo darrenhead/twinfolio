@@ -741,6 +741,7 @@
       "networkError": "নেটওয়ার্ক ত্রুটি — মুছে ফেলা যায়নি।"
     },
     "addMenu": {
+      "startInterview": "একটি সাক্ষাৎকার শুরু করুন",
       "uploadFiles": "ফাইল আপলোড করুন",
       "importFromUrl": "URL থেকে আমদানি করুন",
       "writeNote": "একটি নোট লিখুন",

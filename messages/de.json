@@ -741,6 +741,7 @@
       "networkError": "Netzwerkfehler – konnte nicht gelöscht werden."
     },
     "addMenu": {
+      "startInterview": "Interview starten",
       "uploadFiles": "Dateien hochladen",
       "importFromUrl": "Aus URL importieren",
       "writeNote": "Notiz schreiben",

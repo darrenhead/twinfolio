@@ -741,6 +741,7 @@
       "networkError": "خطای شبکه — حذف ممکن نشد."
     },
     "addMenu": {
+      "startInterview": "شروع مصاحبه",
       "uploadFiles": "بارگذاری فایل‌ها",
       "importFromUrl": "وارد کردن از نشانی اینترنتی",
       "writeNote": "نوشتن یادداشت",

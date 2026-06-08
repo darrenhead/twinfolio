@@ -741,6 +741,7 @@
       "networkError": "Nätverksfel — kunde inte ta bort."
     },
     "addMenu": {
+      "startInterview": "Starta en intervju",
       "uploadFiles": "Ladda upp filer",
       "importFromUrl": "Importera från URL",
       "writeNote": "Skriv en anteckning",

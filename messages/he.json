@@ -741,6 +741,7 @@
       "networkError": "שגיאת רשת — לא ניתן למחוק."
     },
     "addMenu": {
+      "startInterview": "התחל ראיון",
       "uploadFiles": "העלאת קבצים",
       "importFromUrl": "ייבוא מכתובת URL",
       "writeNote": "כתיבת פתק",

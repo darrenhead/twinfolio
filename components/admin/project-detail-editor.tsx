@@ -145,27 +145,45 @@ export function ProjectDetailEditor({
 
   return (
     <div className="flex flex-1 flex-col gap-6">
-      {/* Header */}
+      {/* Header — title on the left; the two primary actions on the right.
+          "Interview about this" is the lead action (primary), Delete sits beside
+          it (outline) so the destructive control reads as secondary. */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <BackLink />
           <h1 className="truncate text-lg font-medium">{proj.name || t("untitledProject")}</h1>
         </div>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          aria-label={t("deleteProjectAria")}
-          onClick={() => setConfirmingDelete(true)}
-          disabled={state === "saving"}
-        >
-          <Trash2 className="size-4" aria-hidden />
-          {t("delete")}
-        </Button>
+        <div className="flex shrink-0 items-center gap-2">
+          <ProjectInterviewLaunch slug={proj.slug} name={proj.name} variant="default" />
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            aria-label={t("deleteProjectAria")}
+            onClick={() => setConfirmingDelete(true)}
+            disabled={state === "saving"}
+          >
+            <Trash2 className="size-4" aria-hidden />
+            {t("delete")}
+          </Button>
+        </div>
       </div>
 
       <div className="space-y-6">
-        {/* 1. Basics */}
+        {/* 1. Content first — lead with the dropzone so adding notes/files (what
+            actually grounds the twin) is the obvious first move, ahead of the
+            structured metadata. The interview action lives in the header now. */}
+        <section className="border-border bg-muted/20 space-y-3 rounded-xl border p-4">
+          <div className="space-y-0.5">
+            <h2 className="text-sm font-semibold">{t("projectContent.title")}</h2>
+            <p className="text-muted-foreground text-xs leading-relaxed">
+              {t("projectContent.description")}
+            </p>
+          </div>
+          <ProjectFiles slug={proj.slug} onRefresh={() => router.refresh()} />
+        </section>
+
+        {/* 2. Basics */}
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label={t("fields.name")}>
             <Input value={proj.name} onChange={(e) => onName(e.target.value)} />
@@ -185,7 +203,7 @@ export function ProjectDetailEditor({
           </Field>
         </div>
 
-        {/* 2. Description */}
+        {/* 3. Description */}
         <Field label={t("fields.description")}>
           <Textarea
             value={proj.description}
@@ -193,20 +211,6 @@ export function ProjectDetailEditor({
             rows={2}
           />
         </Field>
-
-        {/* 3. Tell the twin about this project — the prominent content path,
-            lifted ABOVE the structured metadata so it reads as the main action
-            (interview, then drop in notes/files), not an afterthought. */}
-        <section className="border-border bg-muted/20 space-y-3 rounded-xl border p-4">
-          <div className="space-y-0.5">
-            <h2 className="text-sm font-semibold">{t("projectContent.title")}</h2>
-            <p className="text-muted-foreground text-xs leading-relaxed">
-              {t("projectContent.description")}
-            </p>
-          </div>
-          <ProjectInterviewLaunch slug={proj.slug} name={proj.name} />
-          <ProjectFiles slug={proj.slug} onRefresh={() => router.refresh()} />
-        </section>
 
         {/* 4. Details — tags full-width (they run long); year + status paired;
             the icon uploader on its own row so the grid stays even. */}

@@ -741,6 +741,7 @@
       "networkError": "ข้อผิดพลาดเครือข่าย — ลบไม่สำเร็จ"
     },
     "addMenu": {
+      "startInterview": "เริ่มการสัมภาษณ์",
       "uploadFiles": "อัปโหลดไฟล์",
       "importFromUrl": "นำเข้าจาก URL",
       "writeNote": "เขียนบันทึก",

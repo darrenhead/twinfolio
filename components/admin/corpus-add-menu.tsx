@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Link2, Loader2, Pencil, Plus, Upload } from "lucide-react";
+import { Link2, Loader2, Mic, Pencil, Plus, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -65,6 +65,13 @@ export function CorpusAddMenu({ upload }: { upload: UploadAccept }) {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-72">
+          {/* Interview first — the highest-signal way to add knowledge: the twin
+              draws the story out of you, rather than you hunting for a file. */}
+          <DropdownMenuItem onSelect={() => router.push("/interview")}>
+            <Mic className="size-4 shrink-0" aria-hidden />
+            <span className="whitespace-nowrap">{t("addMenu.startInterview")}</span>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => setTimeout(() => fileInputRef.current?.click(), 0)}>
             <Upload className="size-4 shrink-0" aria-hidden />
             <span className="whitespace-nowrap">{t("addMenu.uploadFiles")}</span>

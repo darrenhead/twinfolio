@@ -741,6 +741,7 @@
       "networkError": "网络错误——无法删除。"
     },
     "addMenu": {
+      "startInterview": "开始访谈",
       "uploadFiles": "上传文件",
       "importFromUrl": "从 URL 导入",
       "writeNote": "撰写笔记",
