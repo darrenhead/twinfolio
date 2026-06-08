@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Conectar Gemini",
-        "description": "Impulsa la memoria que se puede buscar y la entrevista por voz opcional — se guarda en tu entorno, no se vuelve a mostrar. Opcional: tu gemelo funciona igual sin ella.",
-        "intro": "Gemini File Search es la forma en que tu gemelo <remembers>recuerda</remembers> — un almacén gestionado, sin base de datos. La misma clave también desbloquea la entrevista por voz en tiempo real.",
+        "description": "Opcional. En el backend local predeterminado, la memoria de tu gemelo funciona con tu clave de OpenRouter — una clave de Gemini solo añade la entrevista por voz en tiempo real y el backend File Search. Se guarda en tu entorno, no se vuelve a mostrar.",
+        "intro": "Una clave de Gemini es <optional>opcional</optional> aquí. La memoria local ya funciona con tu clave de OpenRouter — Gemini añade la voz en tiempo real y el almacén gestionado File Search (sin base de datos). Tu gemelo funciona sin ella.",
         "openrouterLabel": "Clave de API de OpenRouter",
         "geminiLabel": "Clave de API de Gemini"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Indexando…",
         "indexButton": "Indexar lo que he añadido",
         "indexHint": "Indexa tu historia pegada + los archivos subidos.",
-        "indexNeedKey": "Añade una clave de Gemini arriba para indexar."
+        "indexNeedKey": "Añade una clave de Gemini arriba para indexar.",
+        "indexHintLocal": "Indexa con tu clave de OpenRouter — no se necesita Gemini.",
+        "indexNeedKeyLocal": "Añade una clave de OpenRouter (paso «Modelos») para indexar.",
+        "indexNoneOff": "La recuperación está desactivada. Actívala en Ajustes para indexar y fundamentar a tu gemelo."
       },
       "toast": {
         "indexFailed": "No se pudo indexar tu historia.",
@@ -1371,7 +1374,8 @@
         "networkError": "Error de red: no se pudo subir.",
         "uploading": "Subiendo…",
         "dropzone": "Suelta un currículum o documento, o haz clic para explorar",
-        "inCorpus": "{count} en el corpus"
+        "inCorpus": "{count} en el corpus",
+        "pdfLocalNote": "En la memoria local, los PDF y los documentos de Office no se extraen como texto — pega el texto arriba o cambia al backend File Search (Gemini) en Ajustes para los PDF. El texto, Markdown e imágenes se indexan sin problema."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Se guarda en tu .env.local local como ADMIN_TOKEN (ignorado por git). En producción, establece ADMIN_TOKEN en las variables de entorno de tu host en su lugar.",
         "showLabel": "Mostrar contraseña",
         "hideLabel": "Ocultar contraseña"
-      }
+      },
+      "needAdmin": "Establece primero una contraseña de administrador arriba — de lo contrario, cualquiera puede abrir /admin en tu sitio en vivo.",
+      "needConnectFirst": "Conecta GitHub primero."
     }
   },
   "interview": {

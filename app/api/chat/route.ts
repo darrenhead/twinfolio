@@ -99,23 +99,13 @@ export async function POST(req: Request): Promise<Response> {
     );
   }
 
-  // ── Retrieve grounding (degrade-safe) ────────────────────────────────────────
-  const ragQuery = project ? `${project.name}: ${userText}` : userText;
-  const chunks: RagChunk[] = await getRagBackend()
-    .retrieve(ragQuery)
-    .catch(() => []);
-  // Privacy: when sources are hidden, the twin still grounds in the corpus but
-  // emits no [N] markers (prompt) and no citation receipts (stream, below).
-  const showSources = config.site.showSources;
-  // The visitor's UI language is the fallback reply language; the twin still
-  // mirrors whatever language they actually type in.
-  const localeName = localeEnglishName(cookieStore.get(LOCALE_COOKIE)?.value ?? "en");
-
   // ── DRAFT persona override (owner-only) ──────────────────────────────────────
   // The onboarding preview iframe posts an in-progress persona so the owner can
   // see their twin react before committing. Honor it ONLY for the authenticated
   // owner, and ONLY when a real `name` string is present — otherwise ignore the
   // whole override (a public visitor hitting /?preview=1 can never reach here).
+  // Computed BEFORE retrieval: an active override means we must NOT ground on the
+  // shipped example corpus (it belongs to the example owner, not the draft).
   const preview = body.previewPersona;
   const personaOverride =
     isOwner && preview && typeof preview.name === "string"
@@ -128,6 +118,25 @@ export async function POST(req: Request): Promise<Response> {
             typeof preview.guardrails === "string" ? preview.guardrails : "",
         }
       : undefined;
+
+  // ── Retrieve grounding (degrade-safe) ────────────────────────────────────────
+  // Skip retrieval entirely under an active DRAFT preview: grounding on the
+  // on-disk example corpus would make the onboarding twin answer as the example
+  // owner and cite their sources. The draft answers from persona/voice only.
+  // Public visitors and the saved site never have an override, so they retrieve
+  // as normal.
+  const ragQuery = project ? `${project.name}: ${userText}` : userText;
+  const chunks: RagChunk[] = personaOverride
+    ? []
+    : await getRagBackend()
+        .retrieve(ragQuery)
+        .catch(() => []);
+  // Privacy: when sources are hidden, the twin still grounds in the corpus but
+  // emits no [N] markers (prompt) and no citation receipts (stream, below).
+  const showSources = config.site.showSources;
+  // The visitor's UI language is the fallback reply language; the twin still
+  // mirrors whatever language they actually type in.
+  const localeName = localeEnglishName(cookieStore.get(LOCALE_COOKIE)?.value ?? "en");
 
   const system = buildSystemPrompt(formatContextBlock(chunks), project, {
     cite: showSources,

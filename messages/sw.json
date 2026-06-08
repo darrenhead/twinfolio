@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Unganisha Gemini",
-        "description": "Huwezesha kumbukumbu inayoweza kutafutwa na mahojiano ya sauti ya hiari — yamehifadhiwa katika mazingira yako, hayaonyeshwi tena kamwe. Si lazima: kasha lako bado linafanya kazi bila huo.",
-        "intro": "Gemini File Search ndiyo jinsi kasha lako <remembers>linakumbuka</remembers> — hifadhi inayosimamiwa, bila hifadhidata. Ufunguo huo huo pia unafungua mahojiano ya sauti ya wakati halisi.",
+        "description": "Si lazima. Kwenye backend chaguo-msingi ya kawaida, kumbukumbu ya kasha lako hutumia ufunguo wako wa OpenRouter — ufunguo wa Gemini huongeza tu mahojiano ya sauti ya wakati halisi na backend ya File Search. Umehifadhiwa katika mazingira yako, hauonyeshwi tena kamwe.",
+        "intro": "Ufunguo wa Gemini ni <optional>wa hiari</optional> hapa. Kumbukumbu ya ndani tayari hutumia ufunguo wako wa OpenRouter — Gemini huongeza sauti ya wakati halisi na hifadhi inayosimamiwa ya File Search (bila hifadhidata). Kasha lako hufanya kazi bila huo.",
         "openrouterLabel": "Ufunguo wa API wa OpenRouter",
         "geminiLabel": "Ufunguo wa API wa Gemini"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Inaorodhesha…",
         "indexButton": "Orodhesha nilichoongeza",
         "indexHint": "Huorodhesha hadithi yako iliyobandikwa + faili zozote zilizopakiwa.",
-        "indexNeedKey": "Ongeza ufunguo wa Gemini hapo juu ili kuorodhesha."
+        "indexNeedKey": "Ongeza ufunguo wa Gemini hapo juu ili kuorodhesha.",
+        "indexHintLocal": "Huorodhesha kwa ufunguo wako wa OpenRouter — Gemini haihitajiki.",
+        "indexNeedKeyLocal": "Ongeza ufunguo wa OpenRouter (hatua ya Modeli) ili kuorodhesha.",
+        "indexNoneOff": "Uchotaji umezimwa. Uwashe katika Mipangilio ili kuorodhesha na kuimarisha kasha lako."
       },
       "toast": {
         "indexFailed": "Imeshindwa kuorodhesha hadithi yako.",
@@ -1371,7 +1374,8 @@
         "networkError": "Hitilafu ya mtandao — imeshindwa kupakia.",
         "uploading": "Inapakia…",
         "dropzone": "Dondoa wasifu au hati — au bofya kuvinjari",
-        "inCorpus": "{count} katika korasi"
+        "inCorpus": "{count} katika korasi",
+        "pdfLocalNote": "Kwenye kumbukumbu ya ndani, PDF na hati za Office hazitolewi maandishi — bandika maandishi hapo juu, au badilisha kwenda backend ya File Search (Gemini) katika Mipangilio kwa ajili ya PDF. Maandishi, Markdown na picha huorodheshwa vizuri."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Imehifadhiwa katika .env.local yako ya ndani kama ADMIN_TOKEN (imepuuzwa na git). Katika uzalishaji, weka ADMIN_TOKEN katika viambajengo vya mazingira vya mwenyeji wako badala yake.",
         "showLabel": "Onyesha nenosiri",
         "hideLabel": "Ficha nenosiri"
-      }
+      },
+      "needAdmin": "Weka nenosiri la msimamizi hapo juu kwanza — vinginevyo mtu yeyote anaweza kufungua /admin kwenye tovuti yako ya moja kwa moja.",
+      "needConnectFirst": "Unganisha GitHub kwanza."
     }
   },
   "interview": {

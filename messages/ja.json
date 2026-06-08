@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Gemini を接続",
-        "description": "検索可能なメモリとオプションの音声インタビューを支えます。環境に保存され、二度と表示されません。任意です：これがなくてもツインは動作します。",
-        "intro": "Gemini File Search は、ツインが<remembers>記憶する</remembers>仕組みです。データベース不要のマネージドストアです。同じキーでリアルタイム音声インタビューも利用できます。",
+        "description": "任意です。デフォルトのローカルバックエンドでは、ツインの記憶はあなたの OpenRouter キーで動作します — Gemini キーはリアルタイムの音声インタビューと File Search バックエンドを追加するだけです。環境に保存され、二度と表示されません。",
+        "intro": "ここでは Gemini キーは<optional>任意</optional>です。ローカルの記憶はすでにあなたの OpenRouter キーで動作しています — Gemini はリアルタイム音声とマネージドな File Search ストア（データベース不要）を追加します。なくてもツインは動作します。",
         "openrouterLabel": "OpenRouter APIキー",
         "geminiLabel": "Gemini APIキー"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "インデックス中…",
         "indexButton": "追加した内容をインデックス",
         "indexHint": "貼り付けたストーリー + アップロードしたファイルをインデックスします。",
-        "indexNeedKey": "インデックスするには上でGeminiキーを追加してください。"
+        "indexNeedKey": "インデックスするには上でGeminiキーを追加してください。",
+        "indexHintLocal": "あなたの OpenRouter キーでインデックス化します — Gemini は不要です。",
+        "indexNeedKeyLocal": "インデックス化するには OpenRouter キーを追加してください（モデルのステップ）。",
+        "indexNoneOff": "検索はオフです。インデックス化してツインの根拠とするには、設定でオンにしてください。"
       },
       "toast": {
         "indexFailed": "ストーリーをインデックスできませんでした。",
@@ -1371,7 +1374,8 @@
         "networkError": "ネットワークエラー — アップロードできませんでした。",
         "uploading": "アップロード中…",
         "dropzone": "履歴書や文書をドロップ — またはクリックして参照",
-        "inCorpus": "コーパスに{count}件"
+        "inCorpus": "コーパスに{count}件",
+        "pdfLocalNote": "ローカルの記憶では、PDF や Office 文書はテキスト抽出されません — 上にテキストを貼り付けるか、PDF の場合は設定で File Search バックエンド（Gemini）に切り替えてください。テキスト、Markdown、画像は問題なくインデックス化されます。"
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "ローカルの .env.local に ADMIN_TOKEN として保存されます（git の対象外）。本番環境では、代わりにホストの環境変数で ADMIN_TOKEN を設定してください。",
         "showLabel": "パスワードを表示",
         "hideLabel": "パスワードを隠す"
-      }
+      },
+      "needAdmin": "先に上で管理者パスワードを設定してください — そうしないと、誰でもあなたのライブサイトの /admin を開けてしまいます。",
+      "needConnectFirst": "先に GitHub を接続してください。"
     }
   },
   "interview": {

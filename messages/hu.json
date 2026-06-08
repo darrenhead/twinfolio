@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Gemini csatlakoztatása",
-        "description": "A kereshető memóriát és az opcionális hangos interjút működteti — a környezetedbe mentve, soha többé nem jelenik meg. Opcionális: az ikermásod nélküle is működik.",
-        "intro": "A Gemini File Search az, ahogyan az ikermásod <remembers>emlékezik</remembers> — egy kezelt, adatbázis nélküli tárhely. Ugyanaz a kulcs a valós idejű hangos interjút is feloldja.",
+        "description": "Opcionális. Az alapértelmezett helyi backenden az ikermásod memóriája az OpenRouter kulcsoddal működik — egy Gemini kulcs csak a valós idejű hangos interjút és a File Search backendet adja hozzá. A környezetedbe mentve, soha többé nem jelenik meg.",
+        "intro": "Egy Gemini kulcs itt <optional>opcionális</optional>. A helyi memória már az OpenRouter kulcsoddal működik — a Gemini valós idejű hangot és a kezelt File Search tárhelyet (adatbázis nélkül) ad hozzá. Az ikermásod nélküle is működik.",
         "openrouterLabel": "OpenRouter API-kulcs",
         "geminiLabel": "Gemini API-kulcs"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Indexelés…",
         "indexButton": "Indexeld, amit hozzáadtam",
         "indexHint": "Indexeli a beillesztett történetedet + a feltöltött fájlokat.",
-        "indexNeedKey": "Adj hozzá egy Gemini kulcsot fentebb az indexeléshez."
+        "indexNeedKey": "Adj hozzá egy Gemini kulcsot fentebb az indexeléshez.",
+        "indexHintLocal": "Az OpenRouter kulcsoddal indexel — nincs szükség Geminire.",
+        "indexNeedKeyLocal": "Adj hozzá egy OpenRouter kulcsot (Modellek lépés) az indexeléshez.",
+        "indexNoneOff": "A visszakeresés ki van kapcsolva. Kapcsold be a Beállításokban az indexeléshez és az ikermásod megalapozásához."
       },
       "toast": {
         "indexFailed": "Nem sikerült indexelni a történetedet.",
@@ -1371,7 +1374,8 @@
         "networkError": "Hálózati hiba — nem sikerült feltölteni.",
         "uploading": "Feltöltés…",
         "dropzone": "Dobj be egy önéletrajzot vagy dokumentumot — vagy kattints a tallózáshoz",
-        "inCorpus": "{count} a korpuszban"
+        "inCorpus": "{count} a korpuszban",
+        "pdfLocalNote": "Helyi memóriánál a PDF- és Office-dokumentumokból nem kerül kinyerésre a szöveg — illeszd be a szöveget fentebb, vagy válts a File Search backendre (Gemini) a Beállításokban a PDF-ekhez. A szöveg, a Markdown és a képek megfelelően indexelődnek."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "A helyi .env.local fájlodba mentve ADMIN_TOKEN néven (gitignored). Éles környezetben ehelyett állítsd be az ADMIN_TOKEN értékét a tárhelyed környezeti változói között.",
         "showLabel": "Jelszó megjelenítése",
         "hideLabel": "Jelszó elrejtése"
-      }
+      },
+      "needAdmin": "Először állíts be fentebb egy adminjelszót — különben bárki megnyithatja a /admin felületet az élő oldaladon.",
+      "needConnectFirst": "Először csatlakoztasd a GitHubot."
     }
   },
   "interview": {

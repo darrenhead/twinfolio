@@ -10,24 +10,28 @@ import { cn } from "@/lib/utils";
  * `/welcome` onboarding flow.
  *
  * Sets a long-lived `tw_welcomed` cookie so the home page (`/`) stops
- * auto-redirecting back here, then navigates to the public site so the visitor
- * lands on the live (example) demo.
+ * auto-redirecting back here, then navigates to `to` (the public site by
+ * default; the footer points a developer at "/admin" instead).
  */
 export function SkipToDemo({
   className,
   labelKey = "skipToDemo",
+  to = "/",
 }: {
   className?: string;
   /** i18n key (under "onboarding") for the link text. Defaults to the header's
    *  "Explore the demo instead"; the footer reuses this with "nav.skip". */
   labelKey?: string;
+  /** Where to land after setting the cookie. Defaults to the public site ("/");
+   *  the footer skip passes "/admin" so a developer drops into their Studio. */
+  to?: string;
 }) {
   const t = useTranslations("onboarding");
   const router = useRouter();
 
   function skip() {
     document.cookie = "tw_welcomed=1; path=/; max-age=31536000";
-    router.push("/");
+    router.push(to);
   }
 
   return (

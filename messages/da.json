@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Forbind Gemini",
-        "description": "Driver søgbar hukommelse og det valgfrie stemmeinterview — gemmes i dit miljø, vises aldrig igen. Valgfrit: din twin virker stadig uden den.",
-        "intro": "Gemini File Search er måden, din twin <remembers>husker</remembers> på — et administreret lager uden database. Den samme nøgle låser også op for stemmeinterviewet i realtid.",
+        "description": "Valgfri. På den lokale standard-backend kører din twins hukommelse på din OpenRouter-nøgle — en Gemini-nøgle tilføjer kun det realtids stemmeinterview og File Search-backenden. Gemmes i dit miljø og vises aldrig igen.",
+        "intro": "En Gemini-nøgle er <optional>valgfri</optional> her. Lokal hukommelse kører allerede på din OpenRouter-nøgle — Gemini tilføjer realtidsstemme og det administrerede File Search-lager (ingen database). Din twin fungerer uden den.",
         "openrouterLabel": "OpenRouter API-nøgle",
         "geminiLabel": "Gemini API-nøgle"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Indekserer…",
         "indexButton": "Indeksér det, jeg har tilføjet",
         "indexHint": "Indekserer din indsatte historie + eventuelle uploadede filer.",
-        "indexNeedKey": "Tilføj en Gemini-nøgle ovenfor for at indeksere."
+        "indexNeedKey": "Tilføj en Gemini-nøgle ovenfor for at indeksere.",
+        "indexHintLocal": "Indekserer med din OpenRouter-nøgle — Gemini er ikke nødvendig.",
+        "indexNeedKeyLocal": "Tilføj en OpenRouter-nøgle (Modeller-trinnet) for at indeksere.",
+        "indexNoneOff": "Søgning er slået fra. Slå den til i Indstillinger for at indeksere og fundere din twin."
       },
       "toast": {
         "indexFailed": "Kunne ikke indeksere din historie.",
@@ -1371,7 +1374,8 @@
         "networkError": "Netværksfejl — kunne ikke uploade.",
         "uploading": "Uploader…",
         "dropzone": "Slip et CV eller et dokument — eller klik for at gennemse",
-        "inCorpus": "{count} i korpus"
+        "inCorpus": "{count} i korpus",
+        "pdfLocalNote": "På lokal hukommelse tekstudtrækkes PDF'er og Office-dokumenter ikke — indsæt teksten ovenfor, eller skift til File Search-backenden (Gemini) i Indstillinger for PDF'er. Tekst, Markdown og billeder indekseres fint."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Gemmes i din lokale .env.local som ADMIN_TOKEN (gitignored). I produktion skal du i stedet angive ADMIN_TOKEN i dit hosts miljøvariabler.",
         "showLabel": "Vis adgangskode",
         "hideLabel": "Skjul adgangskode"
-      }
+      },
+      "needAdmin": "Sæt en admin-adgangskode ovenfor først — ellers kan hvem som helst åbne /admin på dit live-website.",
+      "needConnectFirst": "Forbind GitHub først."
     }
   },
   "interview": {

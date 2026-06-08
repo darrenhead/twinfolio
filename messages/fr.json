@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Connecter Gemini",
-        "description": "Alimente la mémoire consultable et l’entretien vocal facultatif — enregistrée dans votre environnement, jamais affichée à nouveau. Facultatif : votre jumeau fonctionne quand même sans elle.",
-        "intro": "Gemini File Search est la façon dont votre jumeau <remembers>se souvient</remembers> — un store géré, sans base de données. La même clé débloque aussi l’entretien vocal en temps réel.",
+        "description": "Facultatif. Sur le backend local par défaut, la mémoire de votre jumeau fonctionne avec votre clé OpenRouter — une clé Gemini ne fait qu’ajouter l’entretien vocal en temps réel et le backend File Search. Enregistrée dans votre environnement, jamais affichée à nouveau.",
+        "intro": "Une clé Gemini est <optional>facultative</optional> ici. La mémoire locale fonctionne déjà avec votre clé OpenRouter — Gemini ajoute la voix en temps réel et le store File Search géré (sans base de données). Votre jumeau fonctionne sans elle.",
         "openrouterLabel": "Clé API OpenRouter",
         "geminiLabel": "Clé API Gemini"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Indexation…",
         "indexButton": "Indexer ce que j’ai ajouté",
         "indexHint": "Indexe votre histoire collée + tous les fichiers téléversés.",
-        "indexNeedKey": "Ajoutez une clé Gemini ci-dessus pour indexer."
+        "indexNeedKey": "Ajoutez une clé Gemini ci-dessus pour indexer.",
+        "indexHintLocal": "Indexe avec votre clé OpenRouter — aucun Gemini requis.",
+        "indexNeedKeyLocal": "Ajoutez une clé OpenRouter (étape Modèles) pour indexer.",
+        "indexNoneOff": "La récupération est désactivée. Activez-la dans les Paramètres pour indexer et fonder votre jumeau."
       },
       "toast": {
         "indexFailed": "Impossible d’indexer votre histoire.",
@@ -1371,7 +1374,8 @@
         "networkError": "Erreur réseau — téléversement impossible.",
         "uploading": "Téléversement…",
         "dropzone": "Déposez un CV ou un document — ou cliquez pour parcourir",
-        "inCorpus": "{count} dans le corpus"
+        "inCorpus": "{count} dans le corpus",
+        "pdfLocalNote": "Avec la mémoire locale, le texte des PDF et des documents Office n’est pas extrait — collez le texte ci-dessus, ou basculez vers le backend File Search (Gemini) dans les Paramètres pour les PDF. Le texte, le Markdown et les images s’indexent sans problème."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Enregistré dans votre .env.local local sous ADMIN_TOKEN (gitignored). En production, définissez plutôt ADMIN_TOKEN dans les variables d’environnement de votre hébergeur.",
         "showLabel": "Afficher le mot de passe",
         "hideLabel": "Masquer le mot de passe"
-      }
+      },
+      "needAdmin": "Définissez d’abord un mot de passe administrateur ci-dessus — sinon n’importe qui peut ouvrir /admin sur votre site en ligne.",
+      "needConnectFirst": "Connectez d’abord GitHub."
     }
   },
   "interview": {

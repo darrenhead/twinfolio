@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Sambungkan Gemini",
-        "description": "Menguasakan ingatan yang boleh dicari dan temu bual suara pilihan — disimpan ke persekitaran anda, tidak ditunjukkan lagi. Pilihan: twin anda tetap berfungsi tanpanya.",
-        "intro": "Gemini File Search ialah cara twin anda <remembers>mengingati</remembers> — stor terurus, tanpa pangkalan data. Kunci yang sama juga membuka temu bual suara masa nyata.",
+        "description": "Pilihan. Pada bahagian belakang setempat lalai, ingatan twin anda berjalan pada kunci OpenRouter anda — kunci Gemini hanya menambah temu bual suara masa nyata dan bahagian belakang File Search. Disimpan ke persekitaran anda, tidak ditunjukkan lagi.",
+        "intro": "Kunci Gemini adalah <optional>pilihan</optional> di sini. Ingatan setempat sudah berjalan pada kunci OpenRouter anda — Gemini menambah suara masa nyata dan stor File Search terurus (tiada pangkalan data). Twin anda berfungsi tanpanya.",
         "openrouterLabel": "Kunci API OpenRouter",
         "geminiLabel": "Kunci API Gemini"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Mengindeks…",
         "indexButton": "Indeks apa yang saya tambah",
         "indexHint": "Mengindeks cerita yang anda tampal + sebarang fail yang dimuat naik.",
-        "indexNeedKey": "Tambah kunci Gemini di atas untuk mengindeks."
+        "indexNeedKey": "Tambah kunci Gemini di atas untuk mengindeks.",
+        "indexHintLocal": "Mengindeks dengan kunci OpenRouter anda — tiada Gemini diperlukan.",
+        "indexNeedKeyLocal": "Tambah kunci OpenRouter (langkah Model) untuk mengindeks.",
+        "indexNoneOff": "Capaian semula dimatikan. Hidupkannya dalam Tetapan untuk mengindeks dan menjadikan twin anda berasaskan korpus."
       },
       "toast": {
         "indexFailed": "Tidak dapat mengindeks cerita anda.",
@@ -1371,7 +1374,8 @@
         "networkError": "Ralat rangkaian — tidak dapat memuat naik.",
         "uploading": "Memuat naik…",
         "dropzone": "Letakkan résumé atau dokumen — atau klik untuk melayari",
-        "inCorpus": "{count} dalam korpus"
+        "inCorpus": "{count} dalam korpus",
+        "pdfLocalNote": "Pada ingatan setempat, PDF & dokumen Office tidak diekstrak teksnya — tampal teks di atas, atau tukar ke bahagian belakang File Search (Gemini) dalam Tetapan untuk PDF. Teks, Markdown & imej diindeks dengan baik."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Disimpan ke .env.local setempat anda sebagai ADMIN_TOKEN (gitignored). Dalam produksi, tetapkan ADMIN_TOKEN dalam pemboleh ubah persekitaran hos anda sebaliknya.",
         "showLabel": "Tunjukkan kata laluan",
         "hideLabel": "Sembunyikan kata laluan"
-      }
+      },
+      "needAdmin": "Tetapkan kata laluan admin di atas dahulu — jika tidak, sesiapa sahaja boleh membuka /admin pada laman langsung anda.",
+      "needConnectFirst": "Sambung GitHub dahulu."
     }
   },
   "interview": {

@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "חיבור Gemini",
-        "description": "מפעיל זיכרון שניתן לחיפוש ואת הראיון הקולי האופציונלי — נשמר לסביבה שלכם, לעולם לא יוצג שוב. אופציונלי: התאום שלכם עובד גם בלעדיו.",
-        "intro": "Gemini File Search הוא הדרך שבה התאום שלכם <remembers>זוכר</remembers> — מאגר מנוהל וללא מסד נתונים. אותו מפתח גם פותח את הראיון הקולי בזמן אמת.",
+        "description": "אופציונלי. ב-backend המקומי המוגדר כברירת מחדל, זיכרון התאום שלכם פועל על מפתח ה-OpenRouter שלכם — מפתח Gemini רק מוסיף את הראיון הקולי בזמן אמת ואת backend ה-File Search. נשמר לסביבה שלכם, לעולם לא יוצג שוב.",
+        "intro": "מפתח Gemini הוא <optional>אופציונלי</optional> כאן. הזיכרון המקומי כבר פועל על מפתח ה-OpenRouter שלכם — Gemini מוסיף קול בזמן אמת ואת מאגר ה-File Search המנוהל (ללא מסד נתונים). התאום שלכם עובד גם בלעדיו.",
         "openrouterLabel": "מפתח API של OpenRouter",
         "geminiLabel": "מפתח API של Gemini"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "מבצע אינדקס…",
         "indexButton": "אינדקס את מה שהוספתי",
         "indexHint": "מאנדקס את הסיפור שהדבקתם + כל קובץ שהועלה.",
-        "indexNeedKey": "הוסיפו מפתח Gemini למעלה כדי לבצע אינדקס."
+        "indexNeedKey": "הוסיפו מפתח Gemini למעלה כדי לבצע אינדקס.",
+        "indexHintLocal": "מאנדקס עם מפתח ה-OpenRouter שלכם — ללא צורך ב-Gemini.",
+        "indexNeedKeyLocal": "הוסיפו מפתח OpenRouter (שלב המודלים) כדי לבצע אינדקס.",
+        "indexNoneOff": "האחזור כבוי. הפעילו אותו בהגדרות כדי לבצע אינדקס ולבסס את התאום שלכם."
       },
       "toast": {
         "indexFailed": "לא ניתן לאנדקס את הסיפור שלכם.",
@@ -1371,7 +1374,8 @@
         "networkError": "שגיאת רשת — לא ניתן להעלות.",
         "uploading": "מעלה…",
         "dropzone": "שחררו קורות חיים או מסמך — או לחצו לעיון",
-        "inCorpus": "{count} במאגר"
+        "inCorpus": "{count} במאגר",
+        "pdfLocalNote": "בזיכרון המקומי, טקסט מקובצי PDF ומסמכי Office אינו מחולץ — הדביקו את הטקסט למעלה, או החליפו ל-backend של File Search (Gemini) בהגדרות עבור PDF-ים. טקסט, Markdown ותמונות מאונדקסים כראוי."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "נשמר ל-.env.local המקומי שלכם בתור ADMIN_TOKEN (gitignored). בייצור, הגדירו את ADMIN_TOKEN במשתני הסביבה של המארח שלכם במקום זאת.",
         "showLabel": "הצגת סיסמה",
         "hideLabel": "הסתרת סיסמה"
-      }
+      },
+      "needAdmin": "הגדירו תחילה סיסמת ניהול למעלה — אחרת כל אחד יוכל לפתוח את /admin באתר החי שלכם.",
+      "needConnectFirst": "חברו תחילה את GitHub."
     }
   },
   "interview": {

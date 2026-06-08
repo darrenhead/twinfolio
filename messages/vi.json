@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Kết nối Gemini",
-        "description": "Vận hành trí nhớ có thể tìm kiếm và buổi phỏng vấn bằng giọng nói tùy chọn — được lưu vào môi trường của bạn, không bao giờ hiển thị lại. Tùy chọn: bản sao của bạn vẫn hoạt động mà không cần nó.",
-        "intro": "Gemini File Search là cách bản sao của bạn <remembers>ghi nhớ</remembers> — một kho được quản lý, không cần cơ sở dữ liệu. Cùng một khóa cũng mở khóa buổi phỏng vấn bằng giọng nói thời gian thực.",
+        "description": "Tùy chọn. Trên backend cục bộ mặc định, trí nhớ của bản sao chạy bằng khóa OpenRouter của bạn — khóa Gemini chỉ thêm buổi phỏng vấn bằng giọng nói thời gian thực và backend File Search. Được lưu vào môi trường của bạn, không bao giờ hiển thị lại.",
+        "intro": "Khóa Gemini ở đây là <optional>tùy chọn</optional>. Trí nhớ cục bộ đã chạy bằng khóa OpenRouter của bạn — Gemini thêm giọng nói thời gian thực và kho File Search được quản lý (không cần cơ sở dữ liệu). Bản sao của bạn vẫn hoạt động mà không cần nó.",
         "openrouterLabel": "Khóa API OpenRouter",
         "geminiLabel": "Khóa API Gemini"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Đang lập chỉ mục…",
         "indexButton": "Lập chỉ mục những gì tôi đã thêm",
         "indexHint": "Lập chỉ mục câu chuyện bạn đã dán + bất kỳ tệp nào đã tải lên.",
-        "indexNeedKey": "Thêm khóa Gemini ở trên để lập chỉ mục."
+        "indexNeedKey": "Thêm khóa Gemini ở trên để lập chỉ mục.",
+        "indexHintLocal": "Lập chỉ mục bằng khóa OpenRouter của bạn — không cần Gemini.",
+        "indexNeedKeyLocal": "Thêm khóa OpenRouter (bước Models) để lập chỉ mục.",
+        "indexNoneOff": "Truy xuất đang tắt. Bật nó trong Settings để lập chỉ mục và làm nền tảng cho bản sao của bạn."
       },
       "toast": {
         "indexFailed": "Không thể lập chỉ mục câu chuyện của bạn.",
@@ -1371,7 +1374,8 @@
         "networkError": "Lỗi mạng — không thể tải lên.",
         "uploading": "Đang tải lên…",
         "dropzone": "Thả một résumé hoặc tài liệu — hoặc nhấp để duyệt",
-        "inCorpus": "{count} trong kho dữ liệu"
+        "inCorpus": "{count} trong kho dữ liệu",
+        "pdfLocalNote": "Trên trí nhớ cục bộ, PDF và tài liệu Office không được trích xuất văn bản — dán văn bản ở trên, hoặc chuyển sang backend File Search (Gemini) trong Settings để xử lý PDF. Văn bản, Markdown và hình ảnh được lập chỉ mục tốt."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Được lưu vào .env.local cục bộ của bạn dưới dạng ADMIN_TOKEN (gitignored). Khi sản xuất, hãy đặt ADMIN_TOKEN trong biến môi trường của máy chủ thay vào đó.",
         "showLabel": "Hiện mật khẩu",
         "hideLabel": "Ẩn mật khẩu"
-      }
+      },
+      "needAdmin": "Hãy đặt mật khẩu quản trị ở trên trước — nếu không, bất kỳ ai cũng có thể mở /admin trên trang web trực tuyến của bạn.",
+      "needConnectFirst": "Kết nối GitHub trước."
     }
   },
   "interview": {

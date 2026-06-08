@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Conectează Gemini",
-        "description": "Alimentează memoria căutabilă și interviul vocal opțional — salvat în mediul tău, nu mai este afișat niciodată. Opțional: geamănul tău funcționează și fără ea.",
-        "intro": "Gemini File Search este modul în care geamănul tău <remembers>își amintește</remembers> — un store gestionat, fără bază de date. Aceeași cheie deblochează și interviul vocal în timp real.",
+        "description": "Opțional. Pe backendul local implicit, memoria geamănului tău rulează pe cheia ta OpenRouter — o cheie Gemini adaugă doar interviul vocal în timp real și backendul File Search. Salvată în mediul tău, nu mai este afișată niciodată.",
+        "intro": "O cheie Gemini este <optional>opțională</optional> aici. Memoria locală rulează deja pe cheia ta OpenRouter — Gemini adaugă voce în timp real și store-ul gestionat File Search (fără bază de date). Geamănul tău funcționează și fără ea.",
         "openrouterLabel": "Cheie API OpenRouter",
         "geminiLabel": "Cheie API Gemini"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Se indexează…",
         "indexButton": "Indexează ce am adăugat",
         "indexHint": "Indexează povestea lipită + orice fișiere încărcate.",
-        "indexNeedKey": "Adaugă o cheie Gemini mai sus pentru a indexa."
+        "indexNeedKey": "Adaugă o cheie Gemini mai sus pentru a indexa.",
+        "indexHintLocal": "Indexează cu cheia ta OpenRouter — fără Gemini.",
+        "indexNeedKeyLocal": "Adaugă o cheie OpenRouter (pasul Modele) pentru a indexa.",
+        "indexNoneOff": "Recuperarea este oprită. Activeaz-o în Setări pentru a indexa și a-ți fundamenta geamănul."
       },
       "toast": {
         "indexFailed": "Nu s-a putut indexa povestea ta.",
@@ -1371,7 +1374,8 @@
         "networkError": "Eroare de rețea — nu s-a putut încărca.",
         "uploading": "Se încarcă…",
         "dropzone": "Trage un CV sau un document — sau apasă pentru a răsfoi",
-        "inCorpus": "{count} în corpus"
+        "inCorpus": "{count} în corpus",
+        "pdfLocalNote": "Pe memoria locală, PDF-urile și documentele Office nu au textul extras — lipește textul mai sus sau comută la backendul File Search (Gemini) în Setări pentru PDF-uri. Textul, Markdown și imaginile se indexează fără probleme."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Salvat în .env.local local ca ADMIN_TOKEN (ignorat de git). În producție, setează ADMIN_TOKEN în variabilele de mediu ale gazdei tale.",
         "showLabel": "Arată parola",
         "hideLabel": "Ascunde parola"
-      }
+      },
+      "needAdmin": "Setează mai întâi o parolă de administrator mai sus — altfel oricine poate deschide /admin pe site-ul tău live.",
+      "needConnectFirst": "Conectează mai întâi GitHub."
     }
   },
   "interview": {

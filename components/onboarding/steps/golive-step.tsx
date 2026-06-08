@@ -37,7 +37,7 @@ function slugifyRepoName(name: string | undefined): string {
   return slug || "my-twinfolio";
 }
 
-export function GoLiveStep({ draft }: StepProps) {
+export function GoLiveStep({ draft, serverFlags }: StepProps) {
   const t = useTranslations("onboarding");
 
   const defaultRepoName = useMemo(
@@ -50,9 +50,14 @@ export function GoLiveStep({ draft }: StepProps) {
   const [errorKey, setErrorKey] = useState<string>("");
   const [repo, setRepo] = useState<string>("");
   const [repoUrl, setRepoUrl] = useState<string>("");
-  // ServerFlags doesn't carry an admin flag, so track "set" optimistically —
-  // flips true after a successful save (same approach the models step uses).
+  // ServerFlags carries hasAdminToken from the server, but we also track "set"
+  // optimistically so the gate clears the moment the owner saves (same approach
+  // the models step uses) — admin-is-set = server flag OR local optimistic.
   const [adminSet, setAdminSet] = useState<boolean>(false);
+  // GitHub connection state, mirrored from <GitHubConnect/> via onConnectedChange.
+  const [ghConnected, setGhConnected] = useState<boolean>(false);
+
+  const adminIsSet = serverFlags.hasAdminToken || adminSet;
 
   const publish = useCallback(async () => {
     const name = repoName.trim();
@@ -111,7 +116,7 @@ export function GoLiveStep({ draft }: StepProps) {
         <p className="text-sm text-muted-foreground leading-relaxed">
           {t("golive.connectIntro")}
         </p>
-        <GitHubConnect />
+        <GitHubConnect onConnectedChange={setGhConnected} />
       </div>
 
       {/* 2) Publish to GitHub. */}
@@ -151,18 +156,31 @@ export function GoLiveStep({ draft }: StepProps) {
               </a>
             </div>
           ) : (
-            <Button
-              type="button"
-              onClick={publish}
-              disabled={state === "publishing" || !repoName.trim()}
-            >
-              {state === "publishing" ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Github className="h-4 w-4" />
-              )}
-              {state === "publishing" ? t("golive.publishing") : t("golive.publishButton")}
-            </Button>
+            <div className="space-y-2">
+              <Button
+                type="button"
+                onClick={publish}
+                disabled={
+                  !adminIsSet ||
+                  !ghConnected ||
+                  state === "publishing" ||
+                  !repoName.trim()
+                }
+              >
+                {state === "publishing" ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Github className="h-4 w-4" />
+                )}
+                {state === "publishing" ? t("golive.publishing") : t("golive.publishButton")}
+              </Button>
+              {/* Most-informative hint wins: admin-not-set → connect-first. */}
+              {!adminIsSet ? (
+                <p className="text-xs text-muted-foreground">{t("golive.needAdmin")}</p>
+              ) : !ghConnected ? (
+                <p className="text-xs text-muted-foreground">{t("golive.needConnectFirst")}</p>
+              ) : null}
+            </div>
           )}
 
           {state === "error" ? (
@@ -186,7 +204,7 @@ export function GoLiveStep({ draft }: StepProps) {
           <CardDescription>{t("golive.deployDesc")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
-          {published ? (
+          {published && adminIsSet ? (
             <Button asChild>
               <a href={vercelImportUrl} target="_blank" rel="noreferrer">
                 <ExternalLink className="h-4 w-4" /> {t("golive.deployButton")}
@@ -197,6 +215,10 @@ export function GoLiveStep({ draft }: StepProps) {
               <ExternalLink className="h-4 w-4" /> {t("golive.deployButton")}
             </Button>
           )}
+          {/* An unprotected /admin on a live URL is wide open — block deploy too. */}
+          {!adminIsSet ? (
+            <p className="text-xs text-muted-foreground">{t("golive.needAdmin")}</p>
+          ) : null}
           <p className="text-xs text-muted-foreground">{t("golive.doneNote")}</p>
         </CardContent>
       </Card>

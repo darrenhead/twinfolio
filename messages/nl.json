@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Gemini verbinden",
-        "description": "Drijft doorzoekbaar geheugen en het optionele spraakinterview aan — opgeslagen in je omgeving, nooit meer getoond. Optioneel: je twin werkt ook zonder.",
-        "intro": "Gemini File Search is hoe je twin <remembers>onthoudt</remembers> — een beheerde store zonder database. Diezelfde sleutel ontgrendelt ook het realtime spraakinterview.",
+        "description": "Optioneel. Op de standaard lokale backend draait het geheugen van je twin op je OpenRouter-sleutel — een Gemini-sleutel voegt alleen het realtime spraakinterview en de File Search-backend toe. Opgeslagen in je omgeving, wordt nooit meer getoond.",
+        "intro": "Een Gemini-sleutel is hier <optional>optioneel</optional>. Het lokale geheugen draait al op je OpenRouter-sleutel — Gemini voegt realtime spraak en de beheerde File Search-store toe (geen database). Je twin werkt ook zonder.",
         "openrouterLabel": "OpenRouter API-sleutel",
         "geminiLabel": "Gemini API-sleutel"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Indexeren…",
         "indexButton": "Indexeer wat ik heb toegevoegd",
         "indexHint": "Indexeert je geplakte verhaal + eventuele geüploade bestanden.",
-        "indexNeedKey": "Voeg hierboven een Gemini-sleutel toe om te indexeren."
+        "indexNeedKey": "Voeg hierboven een Gemini-sleutel toe om te indexeren.",
+        "indexHintLocal": "Indexeert met je OpenRouter-sleutel — geen Gemini nodig.",
+        "indexNeedKeyLocal": "Voeg een OpenRouter-sleutel toe (stap Modellen) om te indexeren.",
+        "indexNoneOff": "Ophalen staat uit. Zet het aan in Instellingen om te indexeren en je twin te onderbouwen."
       },
       "toast": {
         "indexFailed": "Kon je verhaal niet indexeren.",
@@ -1371,7 +1374,8 @@
         "networkError": "Netwerkfout — uploaden mislukt.",
         "uploading": "Uploaden…",
         "dropzone": "Zet een cv of document neer — of klik om te bladeren",
-        "inCorpus": "{count} in corpus"
+        "inCorpus": "{count} in corpus",
+        "pdfLocalNote": "Op lokaal geheugen worden pdf's en Office-documenten niet via tekst geëxtraheerd — plak de tekst hierboven, of schakel in Instellingen over naar de File Search-backend (Gemini) voor pdf's. Tekst, Markdown en afbeeldingen worden prima geïndexeerd."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Opgeslagen in je lokale .env.local als ADMIN_TOKEN (gitignored). Stel in productie in plaats daarvan ADMIN_TOKEN in bij de omgevingsvariabelen van je host.",
         "showLabel": "Wachtwoord tonen",
         "hideLabel": "Wachtwoord verbergen"
-      }
+      },
+      "needAdmin": "Stel eerst hierboven een beheerderswachtwoord in — anders kan iedereen /admin op je live site openen.",
+      "needConnectFirst": "Verbind eerst GitHub."
     }
   },
   "interview": {

@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Gemini'yi bağla",
-        "description": "Aranabilir hafızayı ve isteğe bağlı sesli röportajı çalıştırır — ortamınıza kaydedilir, bir daha asla gösterilmez. İsteğe bağlı: ikiziniz bu olmadan da çalışır.",
-        "intro": "Gemini File Search, ikizinizin nasıl <remembers>hatırladığıdır</remembers> — yönetilen, veritabanı gerektirmeyen bir depo. Aynı anahtar gerçek zamanlı sesli röportajın da kilidini açar.",
+        "description": "İsteğe bağlı. Varsayılan yerel arka uçta ikizinizin hafızası OpenRouter anahtarınızla çalışır — bir Gemini anahtarı yalnızca gerçek zamanlı sesli röportajı ve File Search arka ucunu ekler. Ortamınıza kaydedilir, bir daha gösterilmez.",
+        "intro": "Burada Gemini anahtarı <optional>isteğe bağlıdır</optional>. Yerel hafıza zaten OpenRouter anahtarınızla çalışıyor — Gemini gerçek zamanlı sesi ve yönetilen File Search deposunu (veritabanı yok) ekler. İkiziniz onsuz da çalışır.",
         "openrouterLabel": "OpenRouter API anahtarı",
         "geminiLabel": "Gemini API anahtarı"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Dizinleniyor…",
         "indexButton": "Eklediklerimi dizinle",
         "indexHint": "Yapıştırdığınız hikâyeyi + yüklenen dosyaları dizinler.",
-        "indexNeedKey": "Dizinlemek için yukarıya bir Gemini anahtarı ekleyin."
+        "indexNeedKey": "Dizinlemek için yukarıya bir Gemini anahtarı ekleyin.",
+        "indexHintLocal": "OpenRouter anahtarınızla dizinler — Gemini gerekmez.",
+        "indexNeedKeyLocal": "Dizinlemek için bir OpenRouter anahtarı ekleyin (Modeller adımı).",
+        "indexNoneOff": "Erişim kapalı. Dizinlemek ve ikizinizi temellendirmek için Ayarlar'da açın."
       },
       "toast": {
         "indexFailed": "Hikâyeniz dizinlenemedi.",
@@ -1371,7 +1374,8 @@
         "networkError": "Ağ hatası — yüklenemedi.",
         "uploading": "Yükleniyor…",
         "dropzone": "Bir özgeçmiş ya da belge bırakın — veya göz atmak için tıklayın",
-        "inCorpus": "külliyatta {count}"
+        "inCorpus": "külliyatta {count}",
+        "pdfLocalNote": "Yerel hafızada PDF'ler ve Office belgeleri metin olarak ayıklanmaz — metni yukarıya yapıştırın ya da PDF'ler için Ayarlar'da File Search arka ucuna (Gemini) geçin. Metin, Markdown ve resimler sorunsuz dizinlenir."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Yerel .env.local dosyanıza ADMIN_TOKEN olarak kaydedilir (gitignore'da). Üretimde bunun yerine ADMIN_TOKEN değerini sunucunuzun ortam değişkenlerinde ayarlayın.",
         "showLabel": "Parolayı göster",
         "hideLabel": "Parolayı gizle"
-      }
+      },
+      "needAdmin": "Önce yukarıdan bir yönetici parolası ayarlayın — aksi halde canlı sitenizde herkes /admin'i açabilir.",
+      "needConnectFirst": "Önce GitHub'ı bağlayın."
     }
   },
   "interview": {

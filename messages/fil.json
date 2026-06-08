@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Ikonekta ang Gemini",
-        "description": "Nagpapagana sa masusuring memorya at sa opsyonal na voice interview — naka-save sa iyong environment, hindi na muling ipapakita. Opsyonal: gumagana pa rin ang iyong twin kahit wala ito.",
-        "intro": "Ang Gemini File Search ang paraan kung paano <remembers>nakakaalala</remembers> ang iyong twin — isang pinamamahalaang store na walang database. Ang parehong key ay nagbubukas din ng realtime na voice interview.",
+        "description": "Opsyonal. Sa default na lokal na backend, tumatakbo ang memorya ng iyong twin gamit ang iyong OpenRouter key — nagdaragdag lang ang Gemini key ng realtime na voice interview at ng File Search backend. Naka-save sa iyong environment, hindi na muling ipapakita.",
+        "intro": "Ang Gemini key ay <optional>opsyonal</optional> dito. Tumatakbo na ang lokal na memorya gamit ang iyong OpenRouter key — nagdaragdag ang Gemini ng realtime na boses at ng pinamamahalaang File Search store (walang database). Gumagana ang iyong twin kahit wala ito.",
         "openrouterLabel": "OpenRouter API key",
         "geminiLabel": "Gemini API key"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Nag-iindex…",
         "indexButton": "I-index ang aking idinagdag",
         "indexHint": "Iniindex ang iyong na-paste na kuwento + anumang na-upload na file.",
-        "indexNeedKey": "Magdagdag ng Gemini key sa itaas para mag-index."
+        "indexNeedKey": "Magdagdag ng Gemini key sa itaas para mag-index.",
+        "indexHintLocal": "Nag-iindex gamit ang iyong OpenRouter key — hindi kailangan ng Gemini.",
+        "indexNeedKeyLocal": "Magdagdag ng OpenRouter key (hakbang na Models) para mag-index.",
+        "indexNoneOff": "Naka-off ang retrieval. I-on ito sa Settings para mag-index at patibayan ang iyong twin."
       },
       "toast": {
         "indexFailed": "Hindi ma-index ang iyong kuwento.",
@@ -1371,7 +1374,8 @@
         "networkError": "Network error — hindi ma-upload.",
         "uploading": "Nag-a-upload…",
         "dropzone": "Maghulog ng résumé o dokumento — o mag-click para mag-browse",
-        "inCorpus": "{count} sa corpus"
+        "inCorpus": "{count} sa corpus",
+        "pdfLocalNote": "Sa lokal na memorya, hindi nakukuha ang teksto ng mga PDF at Office na dokumento — i-paste ang teksto sa itaas, o lumipat sa File Search backend (Gemini) sa Settings para sa mga PDF. Maayos na na-iindex ang Text, Markdown at mga larawan."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Naka-save sa iyong lokal na .env.local bilang ADMIN_TOKEN (gitignored). Sa production, itakda ang ADMIN_TOKEN sa mga environment variable ng iyong host sa halip.",
         "showLabel": "Ipakita ang password",
         "hideLabel": "Itago ang password"
-      }
+      },
+      "needAdmin": "Magtakda muna ng admin password sa itaas — kung hindi, kahit sino ay makakabukas ng /admin sa iyong live na site.",
+      "needConnectFirst": "Ikonekta muna ang GitHub."
     }
   },
   "interview": {

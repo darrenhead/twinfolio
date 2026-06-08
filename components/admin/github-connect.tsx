@@ -30,7 +30,12 @@ type StartResponse = {
   expiresIn: number;
 };
 
-export function GitHubConnect() {
+type GitHubConnectProps = {
+  /** Fires whenever the resolved `status.connected` changes (on load + after the device flow). */
+  onConnectedChange?: (connected: boolean) => void;
+};
+
+export function GitHubConnect({ onConnectedChange }: GitHubConnectProps = {}) {
   const t = useTranslations("adminDeploy.connect");
   const [status, setStatus] = useState<GitHubStatus | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -38,6 +43,14 @@ export function GitHubConnect() {
   const [error, setError] = useState<string>("");
   const [copied, setCopied] = useState(false);
   const polling = useRef(false);
+  // Keep the latest callback in a ref so the notify-effect can depend only on
+  // status.connected (not the parent's possibly-unstable function identity).
+  // Sync in an effect (never during render) so a mid-render ref write can't
+  // trip react-hooks/refs.
+  const onConnectedChangeRef = useRef(onConnectedChange);
+  useEffect(() => {
+    onConnectedChangeRef.current = onConnectedChange;
+  });
 
   const loadStatus = useCallback(async () => {
     try {
@@ -62,6 +75,13 @@ export function GitHubConnect() {
       polling.current = false;
     };
   }, []);
+
+  // Notify the parent whenever the resolved connected-state changes — covers
+  // initial load and the moment the device flow completes (loadStatus refetch).
+  useEffect(() => {
+    if (!status) return;
+    onConnectedChangeRef.current?.(status.connected);
+  }, [status?.connected, status]);
 
   const handleConnect = useCallback(async () => {
     setPhase("starting");

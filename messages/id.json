@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Hubungkan Gemini",
-        "description": "Menjalankan memori yang dapat dicari dan wawancara suara opsional — disimpan ke lingkungan Anda, tidak pernah ditampilkan lagi. Opsional: twin Anda tetap berfungsi tanpanya.",
-        "intro": "Gemini File Search adalah cara twin Anda <remembers>mengingat</remembers> — store terkelola tanpa basis data. Kunci yang sama juga membuka wawancara suara secara langsung.",
+        "description": "Opsional. Pada backend lokal default, memori twin Anda berjalan dengan kunci OpenRouter Anda — kunci Gemini hanya menambahkan wawancara suara langsung dan backend File Search. Disimpan ke lingkungan Anda, tidak pernah ditampilkan lagi.",
+        "intro": "Kunci Gemini bersifat <optional>opsional</optional> di sini. Memori lokal sudah berjalan dengan kunci OpenRouter Anda — Gemini menambahkan suara langsung dan store File Search terkelola (tanpa basis data). Twin Anda berfungsi tanpanya.",
         "openrouterLabel": "Kunci API OpenRouter",
         "geminiLabel": "Kunci API Gemini"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Mengindeks…",
         "indexButton": "Indeks apa yang telah saya tambahkan",
         "indexHint": "Mengindeks cerita yang Anda tempel + file yang diunggah.",
-        "indexNeedKey": "Tambahkan kunci Gemini di atas untuk mengindeks."
+        "indexNeedKey": "Tambahkan kunci Gemini di atas untuk mengindeks.",
+        "indexHintLocal": "Mengindeks dengan kunci OpenRouter Anda — tidak perlu Gemini.",
+        "indexNeedKeyLocal": "Tambahkan kunci OpenRouter (langkah Model) untuk mengindeks.",
+        "indexNoneOff": "Pengambilan mati. Aktifkan di Pengaturan untuk mengindeks dan mendasari twin Anda."
       },
       "toast": {
         "indexFailed": "Tidak dapat mengindeks cerita Anda.",
@@ -1371,7 +1374,8 @@
         "networkError": "Galat jaringan — tidak dapat mengunggah.",
         "uploading": "Mengunggah…",
         "dropzone": "Letakkan résumé atau dokumen — atau klik untuk menjelajah",
-        "inCorpus": "{count} di korpus"
+        "inCorpus": "{count} di korpus",
+        "pdfLocalNote": "Pada memori lokal, PDF & dokumen Office tidak diekstrak teksnya — tempel teksnya di atas, atau beralih ke backend File Search (Gemini) di Pengaturan untuk PDF. Teks, Markdown & gambar terindeks dengan baik."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Disimpan ke .env.local lokal Anda sebagai ADMIN_TOKEN (gitignored). Di produksi, setel ADMIN_TOKEN di variabel lingkungan host Anda sebagai gantinya.",
         "showLabel": "Tampilkan kata sandi",
         "hideLabel": "Sembunyikan kata sandi"
-      }
+      },
+      "needAdmin": "Atur kata sandi admin di atas terlebih dahulu — jika tidak, siapa pun dapat membuka /admin di situs langsung Anda.",
+      "needConnectFirst": "Hubungkan GitHub terlebih dahulu."
     }
   },
   "interview": {

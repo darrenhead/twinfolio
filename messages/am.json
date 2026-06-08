@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Gemini ያገናኙ",
-        "description": "ሊፈለግ የሚችል ማስታወስን እና አማራጭ የድምፅ ቃለ መጠይቅን ያጎለብታል — ወደ አካባቢዎ ይቀመጣል፣ ፈጽሞ እንደገና አይታይም። አማራጭ፦ ትዊንዎ ያለ እሱም ይሠራል።",
-        "intro": "Gemini File Search ትዊንዎ <remembers>የሚያስታውስበት</remembers> መንገድ ነው — የሚተዳደር፣ ያለ-የውሂብ-ጎታ ማከማቻ። ያው ቁልፍ የቀጥታ የድምፅ ቃለ መጠይቁንም ይከፍታል።",
+        "description": "አማራጭ። በነባሪው የአካባቢ backend ላይ የትዊንዎ ማስታወስ በ OpenRouter ቁልፍዎ ይሠራል — የ Gemini ቁልፍ የቀጥታ የድምፅ ቃለ መጠይቅን እና የ File Search backendን ብቻ ይጨምራል። ወደ አካባቢዎ ይቀመጣል፣ ዳግመኛ አይታይም።",
+        "intro": "የ Gemini ቁልፍ እዚህ <optional>አማራጭ</optional> ነው። የአካባቢ ማስታወስ ቀድሞውኑ በ OpenRouter ቁልፍዎ ይሠራል — Gemini የቀጥታ ድምፅን እና የሚተዳደረውን የ File Search ማከማቻ (ምንም የውሂብ ጎታ የለም) ይጨምራል። ትዊንዎ ያለ እሱ ይሠራል።",
         "openrouterLabel": "የ OpenRouter API ቁልፍ",
         "geminiLabel": "የ Gemini API ቁልፍ"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "በመጠቆም ላይ…",
         "indexButton": "ያከልኩትን ጠቁም",
         "indexHint": "የለጠፉትን ታሪክ + ማናቸውም የተሰቀሉ ፋይሎችን ይጠቁማል።",
-        "indexNeedKey": "ለመጠቆም ከላይ Gemini ቁልፍ ያክሉ።"
+        "indexNeedKey": "ለመጠቆም ከላይ Gemini ቁልፍ ያክሉ።",
+        "indexHintLocal": "በ OpenRouter ቁልፍዎ ይጠቁማል — Gemini አያስፈልግም።",
+        "indexNeedKeyLocal": "ለመጠቆም የ OpenRouter ቁልፍ ያክሉ (የሞዴሎች ደረጃ)።",
+        "indexNoneOff": "መልሶ ማግኘት ዝግ ነው። ለመጠቆም እና ትዊንዎን ለመመስረት በቅንብሮች ውስጥ ያብሩት።"
       },
       "toast": {
         "indexFailed": "ታሪክዎን መጠቆም አልተቻለም።",
@@ -1371,7 +1374,8 @@
         "networkError": "የአውታረ መረብ ስህተት — መስቀል አልተቻለም።",
         "uploading": "በመስቀል ላይ…",
         "dropzone": "résumé ወይም ሰነድ ይጣሉ — ወይም ለማሰስ ይጫኑ",
-        "inCorpus": "{count} በኮርፐስ ውስጥ"
+        "inCorpus": "{count} በኮርፐስ ውስጥ",
+        "pdfLocalNote": "በአካባቢ ማስታወስ ላይ፣ PDFs እና የ Office ሰነዶች ጽሑፍ-አይወጣላቸውም — ከላይ ጽሑፉን ይለጥፉ፣ ወይም ለ PDFs በቅንብሮች ውስጥ ወደ File Search backend (Gemini) ይቀይሩ። ጽሑፍ፣ Markdown እና ምስሎች በደንብ ይጠቆማሉ።"
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "በአካባቢዎ .env.local ውስጥ እንደ ADMIN_TOKEN ይቀመጣል (gitignored)። በምርት ውስጥ፣ በምትኩ በአስተናጋጅዎ የአካባቢ ተለዋዋጮች ውስጥ ADMIN_TOKEN ያዘጋጁ።",
         "showLabel": "የይለፍ ቃል አሳይ",
         "hideLabel": "የይለፍ ቃል ደብቅ"
-      }
+      },
+      "needAdmin": "መጀመሪያ ከላይ የአስተዳዳሪ የይለፍ ቃል ያዘጋጁ — ካልሆነ በቀጥታ ጣቢያዎ ላይ ማንኛውም ሰው /admin ሊከፍት ይችላል።",
+      "needConnectFirst": "መጀመሪያ GitHub ያገናኙ።"
     }
   },
   "interview": {

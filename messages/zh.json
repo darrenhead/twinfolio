@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "连接 Gemini",
-        "description": "驱动可搜索的记忆和可选的语音访谈——保存到你的环境，且不会再次显示。可选：没有它，你的数字分身也能正常工作。",
-        "intro": "Gemini File Search 是你数字分身<remembers>记忆</remembers>的方式——一个托管的、无数据库的存储。同一把密钥还会解锁实时语音访谈。",
+        "description": "可选。在默认的本地后端上，你数字分身的记忆以你的 OpenRouter 密钥运行——Gemini 密钥仅增加实时语音访谈和 File Search 后端。保存到你的环境，且不会再次显示。",
+        "intro": "此处的 Gemini 密钥是<optional>可选的</optional>。本地记忆已经以你的 OpenRouter 密钥运行——Gemini 增加实时语音和托管的 File Search 存储（无数据库）。没有它，你的数字分身也能正常工作。",
         "openrouterLabel": "OpenRouter API 密钥",
         "geminiLabel": "Gemini API 密钥"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "正在索引…",
         "indexButton": "索引我添加的内容",
         "indexHint": "索引你粘贴的故事 + 任何上传的文件。",
-        "indexNeedKey": "在上方添加 Gemini 密钥以进行索引。"
+        "indexNeedKey": "在上方添加 Gemini 密钥以进行索引。",
+        "indexHintLocal": "以你的 OpenRouter 密钥建立索引——无需 Gemini。",
+        "indexNeedKeyLocal": "添加 OpenRouter 密钥（Models 步骤）以建立索引。",
+        "indexNoneOff": "检索已关闭。在 Settings 中开启它，以建立索引并为你的数字分身提供依据。"
       },
       "toast": {
         "indexFailed": "无法索引你的故事。",
@@ -1371,7 +1374,8 @@
         "networkError": "网络错误——无法上传。",
         "uploading": "上传中…",
         "dropzone": "拖入简历或文档——或点击浏览",
-        "inCorpus": "语料库中有 {count} 个"
+        "inCorpus": "语料库中有 {count} 个",
+        "pdfLocalNote": "在本地记忆上，PDF 和 Office 文档不会被提取文本——请在上方粘贴文本，或在 Settings 中切换到 File Search 后端（Gemini）以处理 PDF。文本、Markdown 和图片可正常建立索引。"
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "以 ADMIN_TOKEN 保存到你本地的 .env.local（已被 gitignore）。在生产环境中，请改为在主机的环境变量中设置 ADMIN_TOKEN。",
         "showLabel": "显示密码",
         "hideLabel": "隐藏密码"
-      }
+      },
+      "needAdmin": "请先在上方设置管理员密码——否则任何人都能在你的线上网站打开 /admin。",
+      "needConnectFirst": "请先连接 GitHub。"
     }
   },
   "interview": {

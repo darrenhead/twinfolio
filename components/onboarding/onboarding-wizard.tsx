@@ -345,6 +345,14 @@ export function OnboardingWizard({
         <InterviewExperience
           variant="embedded"
           name={draft.persona.name?.trim() || t("interview.defaultName")}
+          // Feed the DRAFT persona to the interview so its questions are about
+          // the owner's real identity (overrides the bundled example in config).
+          persona={{
+            name: draft.persona.name,
+            role: draft.persona.role,
+            positioning: draft.persona.positioning,
+            guardrails: draft.persona.guardrails.join("\n"),
+          }}
           hasOpenRouter={serverFlags.hasOpenRouter}
           hasGemini={serverFlags.hasGemini}
           voiceEnabled={draft.interview.voiceEnabled}
@@ -391,10 +399,23 @@ export function OnboardingWizard({
            page itself never scrolls. ──────────────────────────────────────── */}
       <div
         className={cn(
-          "mx-auto grid min-h-0 w-full max-w-[1400px] flex-1 grid-cols-1",
+          "relative mx-auto grid min-h-0 w-full max-w-[1400px] flex-1 grid-cols-1",
           showPreview && "md:grid-cols-[minmax(0,560px)_1fr] md:gap-8 md:px-8",
         )}
       >
+        {/* Decorative brand mark filling the otherwise-empty right half on
+            single-column steps. Soft, faded, behind the form; desktop only and
+            inert (aria-hidden + pointer-events-none) so it never affects layout
+            or assistive tech. */}
+        {!showPreview ? (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-1/2 items-center justify-center overflow-hidden md:flex"
+          >
+            <Sparkles className="text-primary/[0.04] size-[26rem]" strokeWidth={0.75} />
+          </div>
+        ) : null}
+
         {/* LEFT: active step form — its own scrollbar. Single-column steps are
              left-aligned with the header (md:px-8) and width-capped, leaving
              room on the right for art later. On mobile, a top Edit | Preview tab
@@ -494,12 +515,14 @@ export function OnboardingWizard({
               </span>
             ) : null}
 
-            {/* Bail out of setup → demo, same cookie + redirect as the header's
-                "Explore the demo instead". A plain underline link keeps it
-                distinct from the ghost Back button and the solid primary CTA;
-                it shows on normal mobile and up (the demo escape hatch should
-                never be hard to reach). */}
-            <SkipToDemo labelKey="nav.skip" />
+            {/* Bail out of setup → straight into the Studio (admin is open in
+                local dev; gated in prod). Same `tw_welcomed` cookie as the
+                header's "Explore the demo instead", but a developer skipping
+                setup wants their /admin, not the public demo. A plain underline
+                link keeps it distinct from the ghost Back button and the solid
+                primary CTA; it shows on normal mobile and up (the escape hatch
+                should never be hard to reach). */}
+            <SkipToDemo labelKey="nav.skip" to="/admin" />
 
             {isReview ? (
               /* Review → write twinfolio.json (+ theme), then reveal Go-live so

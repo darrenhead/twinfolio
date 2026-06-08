@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Gemini verbinden",
-        "description": "Treibt das durchsuchbare Gedächtnis und das optionale Sprach-Interview an — wird in deiner Umgebung gespeichert und nie wieder angezeigt. Optional: Dein Twin funktioniert auch ohne ihn.",
-        "intro": "Gemini File Search ist die Art, wie sich dein Twin <remembers>erinnert</remembers> — ein verwalteter Speicher ohne Datenbank. Derselbe Schlüssel schaltet auch das Echtzeit-Sprach-Interview frei.",
+        "description": "Optional. Im standardmäßigen lokalen Backend läuft das Gedächtnis deines Twins über deinen OpenRouter-Schlüssel — ein Gemini-Schlüssel ergänzt nur das Echtzeit-Sprach-Interview und das File-Search-Backend. Wird in deiner Umgebung gespeichert und nie wieder angezeigt.",
+        "intro": "Ein Gemini-Schlüssel ist hier <optional>optional</optional>. Das lokale Gedächtnis läuft bereits über deinen OpenRouter-Schlüssel — Gemini ergänzt Echtzeit-Sprache und den verwalteten File-Search-Store (keine Datenbank). Dein Twin funktioniert auch ohne ihn.",
         "openrouterLabel": "OpenRouter-API-Schlüssel",
         "geminiLabel": "Gemini-API-Schlüssel"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Wird indexiert…",
         "indexButton": "Indexieren, was ich hinzugefügt habe",
         "indexHint": "Indexiert deine eingefügte Geschichte + alle hochgeladenen Dateien.",
-        "indexNeedKey": "Füge oben einen Gemini-Schlüssel zum Indexieren hinzu."
+        "indexNeedKey": "Füge oben einen Gemini-Schlüssel zum Indexieren hinzu.",
+        "indexHintLocal": "Indexiert mit deinem OpenRouter-Schlüssel — kein Gemini nötig.",
+        "indexNeedKeyLocal": "Füge einen OpenRouter-Schlüssel (Schritt „Modelle“) hinzu, um zu indexieren.",
+        "indexNoneOff": "Der Abruf ist aus. Schalte ihn in den Einstellungen ein, um zu indexieren und deinen Twin zu fundieren."
       },
       "toast": {
         "indexFailed": "Deine Geschichte konnte nicht indexiert werden.",
@@ -1371,7 +1374,8 @@
         "networkError": "Netzwerkfehler – konnte nicht hochgeladen werden.",
         "uploading": "Wird hochgeladen…",
         "dropzone": "Lege einen Lebenslauf oder ein Dokument ab – oder klicke zum Durchsuchen",
-        "inCorpus": "{count} im Korpus"
+        "inCorpus": "{count} im Korpus",
+        "pdfLocalNote": "Im lokalen Gedächtnis werden PDFs & Office-Dokumente nicht per Text extrahiert — füge den Text oben ein oder wechsle in den Einstellungen zum File-Search-Backend (Gemini) für PDFs. Text, Markdown & Bilder werden problemlos indexiert."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "In deiner lokalen .env.local als ADMIN_TOKEN gespeichert (gitignoriert). Setze in der Produktion stattdessen ADMIN_TOKEN in den Umgebungsvariablen deines Hosts.",
         "showLabel": "Passwort anzeigen",
         "hideLabel": "Passwort verbergen"
-      }
+      },
+      "needAdmin": "Lege zuerst oben ein Admin-Passwort fest — sonst kann jeder /admin auf deiner Live-Seite öffnen.",
+      "needConnectFirst": "Verbinde zuerst GitHub."
     }
   },
   "interview": {

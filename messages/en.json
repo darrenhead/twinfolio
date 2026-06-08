@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Connect Gemini",
-        "description": "Powers searchable memory and the optional voice interview — saved to your environment, never shown again. Optional: your twin still works without it.",
-        "intro": "Gemini File Search is how your twin <remembers>remembers</remembers> — a managed, no-database store. The same key also unlocks the realtime voice interview.",
+        "description": "Optional. On the default local backend your twin's memory runs on your OpenRouter key — a Gemini key only adds the realtime voice interview and the File Search backend. Saved to your environment, never shown again.",
+        "intro": "A Gemini key is <optional>optional</optional> here. Local memory already runs on your OpenRouter key — Gemini adds realtime voice and the managed File Search store (no database). Your twin works without it.",
         "openrouterLabel": "OpenRouter API key",
         "geminiLabel": "Gemini API key"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Indexing…",
         "indexButton": "Index what I've added",
         "indexHint": "Indexes your pasted story + any uploaded files.",
-        "indexNeedKey": "Add a Gemini key above to index."
+        "indexNeedKey": "Add a Gemini key above to index.",
+        "indexHintLocal": "Indexes with your OpenRouter key — no Gemini needed.",
+        "indexNeedKeyLocal": "Add an OpenRouter key (Models step) to index.",
+        "indexNoneOff": "Retrieval is off. Turn it on in Settings to index and ground your twin."
       },
       "toast": {
         "indexFailed": "Couldn't index your story.",
@@ -1371,7 +1374,8 @@
         "networkError": "Network error — couldn't upload.",
         "uploading": "Uploading…",
         "dropzone": "Drop a résumé or doc — or click to browse",
-        "inCorpus": "{count} in corpus"
+        "inCorpus": "{count} in corpus",
+        "pdfLocalNote": "On local memory, PDFs & Office docs aren't text-extracted — paste the text above, or switch to the File Search backend (Gemini) in Settings for PDFs. Text, Markdown & images index fine."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Saved to your local .env.local as ADMIN_TOKEN (gitignored). In production, set ADMIN_TOKEN in your host's environment variables instead.",
         "showLabel": "Show password",
         "hideLabel": "Hide password"
-      }
+      },
+      "needAdmin": "Set an admin password above first — otherwise anyone can open /admin on your live site.",
+      "needConnectFirst": "Connect GitHub first."
     }
   },
   "interview": {

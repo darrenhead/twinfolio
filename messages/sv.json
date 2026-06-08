@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Anslut Gemini",
-        "description": "Driver sökbart minne och den valfria röstintervjun — sparas i din miljö, visas aldrig igen. Valfritt: din tvilling fungerar ändå utan den.",
-        "intro": "Gemini File Search är hur din tvilling <remembers>minns</remembers> — ett hanterat lager utan databas. Samma nyckel låser även upp röstintervjun i realtid.",
+        "description": "Valfritt. På den lokala standardbackenden körs din tvillings minne på din OpenRouter-nyckel — en Gemini-nyckel lägger bara till röstintervjun i realtid och File Search-backenden. Sparas i din miljö, visas aldrig igen.",
+        "intro": "En Gemini-nyckel är <optional>valfri</optional> här. Det lokala minnet körs redan på din OpenRouter-nyckel — Gemini lägger till röst i realtid och det hanterade File Search-lagret (ingen databas). Din tvilling fungerar utan den.",
         "openrouterLabel": "OpenRouter API-nyckel",
         "geminiLabel": "Gemini API-nyckel"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Indexerar…",
         "indexButton": "Indexera det jag har lagt till",
         "indexHint": "Indexerar din inklistrade berättelse + eventuella uppladdade filer.",
-        "indexNeedKey": "Lägg till en Gemini-nyckel ovan för att indexera."
+        "indexNeedKey": "Lägg till en Gemini-nyckel ovan för att indexera.",
+        "indexHintLocal": "Indexerar med din OpenRouter-nyckel — ingen Gemini behövs.",
+        "indexNeedKeyLocal": "Lägg till en OpenRouter-nyckel (steget Modeller) för att indexera.",
+        "indexNoneOff": "Hämtning är avstängd. Slå på den i Inställningar för att indexera och förankra din tvilling."
       },
       "toast": {
         "indexFailed": "Kunde inte indexera din berättelse.",
@@ -1371,7 +1374,8 @@
         "networkError": "Nätverksfel — kunde inte ladda upp.",
         "uploading": "Laddar upp…",
         "dropzone": "Släpp ett CV eller dokument — eller klicka för att bläddra",
-        "inCorpus": "{count} i korpusen"
+        "inCorpus": "{count} i korpusen",
+        "pdfLocalNote": "I det lokala minnet textextraheras inte PDF:er och Office-dokument — klistra in texten ovan, eller byt till File Search-backenden (Gemini) i Inställningar för PDF:er. Text, Markdown och bilder indexeras utan problem."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Sparas i din lokala .env.local som ADMIN_TOKEN (ignoreras av git). I produktion anger du ADMIN_TOKEN i din värds miljövariabler i stället.",
         "showLabel": "Visa lösenord",
         "hideLabel": "Dölj lösenord"
-      }
+      },
+      "needAdmin": "Ange ett administratörslösenord ovan först — annars kan vem som helst öppna /admin på din live-webbplats.",
+      "needConnectFirst": "Anslut GitHub först."
     }
   },
   "interview": {

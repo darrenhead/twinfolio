@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Połącz Gemini",
-        "description": "Zasila przeszukiwalną pamięć i opcjonalny wywiad głosowy — zapisywane w Twoim środowisku, nigdy więcej nie pokazywane. Opcjonalnie: Twój bliźniak działa również bez tego.",
-        "intro": "Gemini File Search to sposób, w jaki Twój bliźniak <remembers>pamięta</remembers> — zarządzany magazyn bez bazy danych. Ten sam klucz odblokowuje też wywiad głosowy w czasie rzeczywistym.",
+        "description": "Opcjonalne. W domyślnym lokalnym backendzie pamięć Twojego bliźniaka działa na Twoim kluczu OpenRouter — klucz Gemini dodaje jedynie wywiad głosowy w czasie rzeczywistym oraz backend File Search. Zapisany w Twoim środowisku, nigdy więcej nie wyświetlany.",
+        "intro": "Klucz Gemini jest tutaj <optional>opcjonalny</optional>. Pamięć lokalna już działa na Twoim kluczu OpenRouter — Gemini dodaje głos w czasie rzeczywistym i zarządzany magazyn File Search (bez bazy danych). Twój bliźniak działa również bez niego.",
         "openrouterLabel": "Klucz API OpenRouter",
         "geminiLabel": "Klucz API Gemini"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Indeksowanie…",
         "indexButton": "Zindeksuj to, co dodałem",
         "indexHint": "Indeksuje Twoją wklejoną historię + wszelkie przesłane pliki.",
-        "indexNeedKey": "Dodaj powyżej klucz Gemini, aby zindeksować."
+        "indexNeedKey": "Dodaj powyżej klucz Gemini, aby zindeksować.",
+        "indexHintLocal": "Indeksuje za pomocą Twojego klucza OpenRouter — Gemini nie jest potrzebny.",
+        "indexNeedKeyLocal": "Dodaj klucz OpenRouter (krok Modele), aby indeksować.",
+        "indexNoneOff": "Wyszukiwanie jest wyłączone. Włącz je w Ustawieniach, aby indeksować i ugruntować swojego bliźniaka."
       },
       "toast": {
         "indexFailed": "Nie udało się zindeksować Twojej historii.",
@@ -1371,7 +1374,8 @@
         "networkError": "Błąd sieci — nie udało się przesłać.",
         "uploading": "Przesyłanie…",
         "dropzone": "Upuść CV lub dokument — albo kliknij, aby przeglądać",
-        "inCorpus": "{count} w korpusie"
+        "inCorpus": "{count} w korpusie",
+        "pdfLocalNote": "W pamięci lokalnej pliki PDF i dokumenty Office nie mają wyodrębnianego tekstu — wklej tekst powyżej lub przełącz się na backend File Search (Gemini) w Ustawieniach dla plików PDF. Tekst, Markdown i obrazy indeksują się prawidłowo."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Zapisywane w Twoim lokalnym pliku .env.local jako ADMIN_TOKEN (gitignored). W produkcji ustaw zamiast tego ADMIN_TOKEN w zmiennych środowiskowych Twojego hosta.",
         "showLabel": "Pokaż hasło",
         "hideLabel": "Ukryj hasło"
-      }
+      },
+      "needAdmin": "Najpierw ustaw powyżej hasło administratora — w przeciwnym razie każdy może otworzyć /admin na Twojej działającej stronie.",
+      "needConnectFirst": "Najpierw połącz GitHub."
     }
   },
   "interview": {

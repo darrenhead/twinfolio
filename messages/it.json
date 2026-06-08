@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Collega Gemini",
-        "description": "Alimenta la memoria ricercabile e l'intervista vocale opzionale — salvata nel tuo ambiente, mai più mostrata. Facoltativa: il tuo gemello funziona comunque senza.",
-        "intro": "Gemini File Search è il modo in cui il tuo gemello <remembers>ricorda</remembers> — un archivio gestito, senza database. La stessa chiave sblocca anche l'intervista vocale in tempo reale.",
+        "description": "Facoltativo. Sul backend locale predefinito la memoria del tuo gemello gira con la tua chiave OpenRouter — una chiave Gemini aggiunge solo l'intervista vocale in tempo reale e il backend File Search. Salvata nel tuo ambiente, non viene più mostrata.",
+        "intro": "Una chiave Gemini è <optional>facoltativa</optional> qui. La memoria locale gira già con la tua chiave OpenRouter — Gemini aggiunge la voce in tempo reale e l'archivio gestito File Search (senza database). Il tuo gemello funziona anche senza.",
         "openrouterLabel": "Chiave API OpenRouter",
         "geminiLabel": "Chiave API Gemini"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Indicizzazione…",
         "indexButton": "Indicizza ciò che ho aggiunto",
         "indexHint": "Indicizza la tua storia incollata + eventuali file caricati.",
-        "indexNeedKey": "Aggiungi una chiave Gemini qui sopra per indicizzare."
+        "indexNeedKey": "Aggiungi una chiave Gemini qui sopra per indicizzare.",
+        "indexHintLocal": "Indicizza con la tua chiave OpenRouter — nessun Gemini necessario.",
+        "indexNeedKeyLocal": "Aggiungi una chiave OpenRouter (passaggio Modelli) per indicizzare.",
+        "indexNoneOff": "Il recupero è disattivato. Attivalo in Impostazioni per indicizzare e fondare il tuo gemello."
       },
       "toast": {
         "indexFailed": "Impossibile indicizzare la tua storia.",
@@ -1371,7 +1374,8 @@
         "networkError": "Errore di rete — impossibile caricare.",
         "uploading": "Caricamento…",
         "dropzone": "Trascina un curriculum o un documento — oppure clicca per sfogliare",
-        "inCorpus": "{count} nel corpus"
+        "inCorpus": "{count} nel corpus",
+        "pdfLocalNote": "Con la memoria locale, i PDF e i documenti Office non vengono estratti come testo — incolla il testo qui sopra, oppure passa al backend File Search (Gemini) in Impostazioni per i PDF. Testo, Markdown e immagini si indicizzano senza problemi."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Salvata nel tuo .env.local locale come ADMIN_TOKEN (ignorato da git). In produzione, imposta invece ADMIN_TOKEN nelle variabili d'ambiente del tuo host.",
         "showLabel": "Mostra password",
         "hideLabel": "Nascondi password"
-      }
+      },
+      "needAdmin": "Imposta prima una password di amministratore qui sopra — altrimenti chiunque può aprire /admin sul tuo sito live.",
+      "needConnectFirst": "Collega prima GitHub."
     }
   },
   "interview": {

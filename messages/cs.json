@@ -1333,8 +1333,8 @@
     "corpus": {
       "keys": {
         "title": "Připojit Gemini",
-        "description": "Pohání prohledávatelnou paměť a volitelný hlasový rozhovor — ukládá se do vašeho prostředí, už se nikdy nezobrazí. Volitelné: váš dvojník funguje i bez něj.",
-        "intro": "Gemini File Search je způsob, jak si váš dvojník <remembers>pamatuje</remembers> — spravované úložiště bez databáze. Stejný klíč odemkne i hlasový rozhovor v reálném čase.",
+        "description": "Volitelné. Na výchozím lokálním backendu běží paměť vašeho dvojníka na vašem klíči OpenRouter — klíč Gemini přidává jen hlasový rozhovor v reálném čase a backend File Search. Uloží se do vašeho prostředí a už se nikdy nezobrazí.",
+        "intro": "Klíč Gemini je zde <optional>volitelný</optional>. Lokální paměť už běží na vašem klíči OpenRouter — Gemini přidává hlas v reálném čase a spravované úložiště File Search (žádná databáze). Váš dvojník funguje i bez něj.",
         "openrouterLabel": "API klíč OpenRouter",
         "geminiLabel": "API klíč Gemini"
       },
@@ -1357,7 +1357,10 @@
         "indexing": "Indexování…",
         "indexButton": "Indexovat, co jsem přidal",
         "indexHint": "Indexuje váš vložený příběh + jakékoli nahrané soubory.",
-        "indexNeedKey": "Pro indexaci přidejte výše klíč Gemini."
+        "indexNeedKey": "Pro indexaci přidejte výše klíč Gemini.",
+        "indexHintLocal": "Indexuje s vaším klíčem OpenRouter — Gemini není potřeba.",
+        "indexNeedKeyLocal": "Pro indexaci přidejte klíč OpenRouter (krok Modely).",
+        "indexNoneOff": "Vyhledávání je vypnuté. Zapněte ho v Nastavení, abyste indexovali a ukotvili svého dvojníka."
       },
       "toast": {
         "indexFailed": "Váš příběh se nepodařilo indexovat.",
@@ -1371,7 +1374,8 @@
         "networkError": "Chyba sítě — nepodařilo se nahrát.",
         "uploading": "Nahrávání…",
         "dropzone": "Přetáhněte životopis nebo dokument — nebo klikněte pro procházení",
-        "inCorpus": "{count} v korpusu"
+        "inCorpus": "{count} v korpusu",
+        "pdfLocalNote": "V lokální paměti se u PDF a dokumentů Office text neextrahuje — vložte text výše, nebo v Nastavení přepněte na backend File Search (Gemini) pro PDF. Text, Markdown a obrázky se indexují bez problémů."
       }
     },
     "review": {
@@ -1485,7 +1489,9 @@
         "note": "Uloženo do vašeho místního .env.local jako ADMIN_TOKEN (gitignored). V produkci místo toho nastavte ADMIN_TOKEN v proměnných prostředí vašeho hostingu.",
         "showLabel": "Zobrazit heslo",
         "hideLabel": "Skrýt heslo"
-      }
+      },
+      "needAdmin": "Nejprve nastavte heslo administrátora výše — jinak může /admin na vašem živém webu otevřít kdokoli.",
+      "needConnectFirst": "Nejprve připojte GitHub."
     }
   },
   "interview": {

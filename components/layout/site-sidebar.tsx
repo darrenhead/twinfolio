@@ -111,8 +111,14 @@ export function SiteSidebar({
   return (
     <Sidebar side={side} collapsible="icon" className="border-e-0">
       <SidebarHeader className="pb-0">
-        {/* EXPANDED: brand mark on the left, collapse toggle on the right. */}
-        <div className="flex items-center justify-between gap-2 px-2 pt-1 group-data-[collapsible=icon]:hidden">
+        {/* EXPANDED: brand mark on the left, collapse toggle on the right.
+            The wrapper carries data-brand-name so the preview bridge can swap the
+            wordmark to the draft identity in the onboarding iframe (preview-only,
+            ephemeral DOM sync — no effect on the live site). */}
+        <div
+          data-brand-name
+          className="flex items-center justify-between gap-2 px-2 pt-1 group-data-[collapsible=icon]:hidden"
+        >
           <BrandMark name={name} avatar={avatar} brand={brand} brandLabel={brandLabel} />
           <SidebarToggle
             showWhen="open"

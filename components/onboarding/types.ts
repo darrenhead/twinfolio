@@ -8,6 +8,8 @@ export type ServerFlags = {
   storeName: string; // config.rag.storeName ("" if not provisioned)
   contentFiles: number; // count of indexable files in content/
   storeLabel: string; // ConfigStore label ("Local files" / "GitHub: …")
+  ragBackend: TwinfolioConfig["rag"]["backend"]; // "local" | "filesearch" | "none"
+  hasAdminToken: boolean; // ADMIN_TOKEN is set (admin gated in prod)
 };
 
 export type StepProps = {

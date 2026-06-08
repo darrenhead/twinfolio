@@ -2,6 +2,7 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
 import { getConfigStore } from "@/lib/config/get-store";
+import { adminTokenConfigured } from "@/lib/auth/admin";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
 import { OnboardingWizard } from "@/components/onboarding/onboarding-wizard";
 import type { ServerFlags } from "@/components/onboarding/types";
@@ -28,6 +29,8 @@ export default async function WelcomePage() {
     storeName: initialConfig.rag.storeName,
     contentFiles: countContentFiles(initialConfig.rag.contentDir),
     storeLabel: store.label,
+    ragBackend: initialConfig.rag.backend,
+    hasAdminToken: adminTokenConfigured(),
   };
 
   // The "Explore the demo instead" escape lives inside the wizard header now

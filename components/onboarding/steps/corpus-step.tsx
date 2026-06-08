@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { CheckCircle2, Database, Loader2, MessagesSquare, Sparkles, Upload } from "lucide-react";
 
-import type { StepProps } from "@/components/onboarding/types";
+import type { ServerFlags, StepProps } from "@/components/onboarding/types";
 import { KeyField } from "@/components/onboarding/key-field";
 import { CollapsibleSection, TextAreaField } from "@/components/onboarding/fields";
 import { Badge } from "@/components/ui/badge";
@@ -23,8 +23,19 @@ import { ACCEPT_RICH } from "@/lib/rag/corpus-formats";
 export function CorpusStep({ draft, update, serverFlags, startInterview }: StepProps) {
   const t = useTranslations("onboarding");
   const router = useRouter();
-  const { hasOpenRouter, hasGemini, storeName, contentFiles } = serverFlags;
-  const storeProvisioned = storeName.trim().length > 0;
+  const { hasOpenRouter, hasGemini, storeName, contentFiles, ragBackend } = serverFlags;
+  // "store ready" is a File-Search concept — the local backend writes vectors to
+  // a file, not a managed Gemini store — so only treat a store as provisioned on
+  // the filesearch backend.
+  const storeProvisioned = ragBackend === "filesearch" && storeName.trim().length > 0;
+  // The index gate follows the BACKEND, not the Gemini key: local memory embeds
+  // through OpenRouter (no Gemini needed), File Search needs Gemini, and the
+  // none backend doesn't retrieve at all. /api/corpus/provision already routes
+  // by backend, so we only have to mirror its requirement here.
+  const localBackend = ragBackend === "local";
+  const fileSearchBackend = ragBackend === "filesearch";
+  const noneBackend = ragBackend === "none";
+  const canIndex = localBackend ? hasOpenRouter : fileSearchBackend ? hasGemini : false;
   // The interview PRODUCES corpus content, so it doesn't need a pre-provisioned
   // store. Text mode needs OpenRouter; voice mode needs Gemini — either one lets
   // you start (the interview page offers whichever modes are available).
@@ -74,9 +85,10 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
 
   return (
     <div className="space-y-7">
-      {/* Gemini, open by default — it powers searchable memory (File Search) and
-          the optional realtime voice interview. The chat key (OpenRouter) is
-          collected in the Models step, so this section is Gemini-only now. */}
+      {/* Gemini is OPTIONAL: on the default local backend, memory runs on your
+          OpenRouter key — Gemini only ADDS realtime voice (and the File Search
+          backend). The chat key (OpenRouter) is collected in the Models step, so
+          this section is Gemini-only. Open by default so the bonus is visible. */}
       <CollapsibleSection
         title={t("corpus.keys.title")}
         description={t("corpus.keys.description")}
@@ -84,7 +96,7 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
       >
         <p className="text-xs leading-relaxed text-muted-foreground">
           {t.rich("corpus.keys.intro", {
-            remembers: (chunks) => <span className="font-medium text-foreground">{chunks}</span>,
+            optional: (chunks) => <span className="font-medium text-foreground">{chunks}</span>,
           })}
         </p>
         <div className="space-y-2">
@@ -135,9 +147,11 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
           placeholder={t("corpus.manual.storyPlaceholder")}
           rows={4}
         />
-        <StoryFiles contentFiles={contentFiles} onUploaded={refresh} />
+        <StoryFiles contentFiles={contentFiles} onUploaded={refresh} backend={ragBackend} />
 
         {storeProvisioned ? (
+          // File-Search-specific: only the Gemini backend has a managed store to
+          // name. Local vectors live in a file; none doesn't retrieve.
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <CheckCircle2 className="size-4 shrink-0 text-primary" aria-hidden />
             <span>
@@ -145,9 +159,12 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
               <span className="font-mono text-xs text-foreground">{storeName}</span>
             </span>
           </div>
+        ) : noneBackend ? (
+          // Retrieval is off — indexing does nothing until it's turned back on.
+          <p className="text-xs text-muted-foreground">{t("corpus.manual.indexNoneOff")}</p>
         ) : (
           <div className="space-y-1.5">
-            <Button type="button" size="sm" onClick={provision} disabled={!hasGemini || provisioning} className="w-fit">
+            <Button type="button" size="sm" onClick={provision} disabled={!canIndex || provisioning} className="w-fit">
               {provisioning ? (
                 <>
                   <Loader2 className="size-4 animate-spin" aria-hidden />
@@ -161,9 +178,13 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
               )}
             </Button>
             <p className="text-xs text-muted-foreground">
-              {hasGemini
-                ? t("corpus.manual.indexHint")
-                : t("corpus.manual.indexNeedKey")}
+              {localBackend
+                ? hasOpenRouter
+                  ? t("corpus.manual.indexHintLocal")
+                  : t("corpus.manual.indexNeedKeyLocal")
+                : hasGemini
+                  ? t("corpus.manual.indexHint")
+                  : t("corpus.manual.indexNeedKey")}
             </p>
           </div>
         )}
@@ -180,9 +201,11 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
 function StoryFiles({
   contentFiles,
   onUploaded,
+  backend,
 }: {
   contentFiles: number;
   onUploaded: () => void;
+  backend: ServerFlags["ragBackend"];
 }) {
   const t = useTranslations("onboarding");
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -264,6 +287,15 @@ function StoryFiles({
           e.target.value = "";
         }}
       />
+      {backend === "local" ? (
+        // Honest about the local backend's reach: it text-extracts text/markdown
+        // and captions images, but does NOT pull text out of PDFs/Office docs —
+        // that needs the File Search (Gemini) backend. The dropzone still accepts
+        // them (upload always works); they just won't ground on local.
+        <p className="text-xs leading-relaxed text-muted-foreground/80">
+          {t("corpus.upload.pdfLocalNote")}
+        </p>
+      ) : null}
     </>
   );
 }
