@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/auth/admin";
-import { twinfolioConfigSchema } from "@/lib/config/schema";
+import { twinfolioConfigSchema, type TwinfolioConfig } from "@/lib/config/schema";
 import { getConfigStore, storePublishes } from "@/lib/config/get-store";
 import { githubAuthFromCookie } from "@/lib/config/github-auth";
+import { isUnconfigured } from "@/lib/config/is-default";
+import { canWriteEnv } from "@/lib/keys/env-file";
+import { removeExampleCorpus } from "@/lib/rag/example-corpus";
 
 export const runtime = "nodejs";
 
@@ -48,8 +51,31 @@ export async function PUT(req: Request) {
   try {
     const auth = githubAuthFromCookie(req.headers.get("cookie"));
     const store = getConfigStore(auth);
+
+    // First-real-save detection: read the CURRENT on-disk config BEFORE writing.
+    // The shipped clone carries the example persona ("Dr. Lena Hoffmann"); when
+    // the owner transitions from that to a real identity, the sample corpus must
+    // go (else the twin keeps grounding on Lena). Best-effort — a read failure
+    // must not block the save.
+    let current: TwinfolioConfig | null = null;
+    try {
+      current = await store.readConfig();
+    } catch {
+      current = null;
+    }
+
     await store.writeConfig(parsed.data);
-    return NextResponse.json({ ok: true, store: store.label });
+
+    // Fires exactly once, on the first real save from onboarding (local FS only,
+    // never on a GitHub-publishing store or in production) — NOT on ordinary
+    // admin edits, which already carry a real persona (isUnconfigured(current)
+    // is false). canWriteEnv() also guards inside removeExampleCorpus().
+    let removedSample: string[] | undefined;
+    if (current && isUnconfigured(current) && !isUnconfigured(parsed.data) && canWriteEnv()) {
+      removedSample = removeExampleCorpus().removed;
+    }
+
+    return NextResponse.json({ ok: true, store: store.label, ...(removedSample ? { removedSample } : {}) });
   } catch (err) {
     return NextResponse.json(
       { error: "write_failed", message: err instanceof Error ? err.message : String(err) },

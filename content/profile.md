@@ -1,3 +1,4 @@
+<!-- twinfolio:sample -->
 # Lena Hoffmann
 
 I'm a cognitive scientist. I study how minds — biological and artificial — build models of the world and update them when the world pushes back. Most of my work sits at the seam between perception, learning, and the question that won't leave me alone: what does it actually mean for something to *understand*?

@@ -1,3 +1,4 @@
+<!-- twinfolio:sample -->
 # The Predictive Mind
 
 This is my ongoing research project on predictive processing as a unifying account of perception, action, and learning.
