@@ -22,11 +22,24 @@ export function buildInterviewerPrompt(opts?: {
    *  about it rather than the owner's story in general). Already validated
    *  against config.projects by the caller. */
   projectName?: string;
+  /** Owner-supplied DRAFT identity (from onboarding) to interview ABOUT, instead
+   *  of the on-disk config.persona. Used when set and `name` is non-empty — so a
+   *  brand-new clone interviews the real new owner, not the shipped example. Each
+   *  field falls back to config.persona individually when blank. */
+  persona?: { name: string; role: string; positioning: string };
 }): string {
   const spoken = opts?.spoken ?? false;
   const language = opts?.languageName?.trim();
   const project = opts?.projectName?.trim();
-  const { name, role, positioning } = config.persona;
+  // Prefer the draft identity when it carries a non-empty name; otherwise read
+  // the on-disk persona. Per-field fallback keeps role/positioning sane if the
+  // draft left one blank. Only the interviewer prompt uses this override —
+  // merge/distill/routing still read config.persona directly.
+  const draft = opts?.persona;
+  const useDraft = typeof draft?.name === "string" && draft.name.trim().length > 0;
+  const name = useDraft ? draft.name.trim() : config.persona.name;
+  const role = (useDraft ? draft.role?.trim() : "") || config.persona.role;
+  const positioning = (useDraft ? draft.positioning?.trim() : "") || config.persona.positioning;
   const { min, max } = QUESTION_TARGET;
 
   const who = `${name}${role ? `, ${role}` : ""}`;

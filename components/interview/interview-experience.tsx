@@ -50,6 +50,7 @@ export function InterviewExperience({
   avatarUrl,
   defaultMode,
   projectScope,
+  persona,
   variant = "standalone",
   onClose,
 }: {
@@ -65,6 +66,10 @@ export function InterviewExperience({
   /** When set, the interview is scoped to one project: the interviewer prompt
    *  focuses on it and the save target is pre-selected to it. */
   projectScope?: ProjectScope;
+  /** Owner-supplied DRAFT identity from the onboarding wizard. When present it's
+   *  forwarded to the text/voice panels and POSTed to the interview routes, so a
+   *  fresh clone interviews the real new owner — not the shipped example persona. */
+  persona?: { name: string; role: string; positioning: string; guardrails: string };
   variant?: "standalone" | "embedded";
   onClose?: () => void;
 }) {
@@ -131,6 +136,7 @@ export function InterviewExperience({
           voiceLanguage={voiceLanguage}
           avatarUrl={avatarUrl}
           projectScope={projectScope}
+          persona={persona}
           onExit={() => setPhase({ kind: "choose" })}
           onCanEndChange={setCanEnd}
           onEnd={({ transcript, usage, language }) =>
@@ -144,6 +150,7 @@ export function InterviewExperience({
           ref={panelRef}
           twinName={name}
           projectScope={projectScope}
+          persona={persona}
           onCanEndChange={setCanEnd}
           onEnd={({ transcript }) =>
             setPhase({ kind: "review", mode: "text", transcript, usage: null, language: "" })

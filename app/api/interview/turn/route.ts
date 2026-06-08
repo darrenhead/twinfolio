@@ -48,6 +48,11 @@ interface TurnRequestBody {
   /** Optional project scope (from `/interview?project=<slug>`). The slug is
    *  validated against config.projects below; an unknown slug is ignored. */
   projectScope?: { slug?: string; name?: string };
+  /** Optional owner-supplied DRAFT identity (from the onboarding wizard), so a
+   *  fresh clone interviews the real new owner rather than the shipped example
+   *  config.persona. Owner-gated + same-origin, so honoring it is safe. Each
+   *  field is string-validated below; ignored entirely unless `name` is set. */
+  persona?: { name?: unknown; role?: unknown; positioning?: unknown; guardrails?: unknown };
 }
 
 /**
@@ -87,10 +92,29 @@ export async function POST(req: Request): Promise<Response> {
       ? config.projects.find((p) => p.slug === body.projectScope?.slug)
       : undefined;
 
+  // Optional owner-supplied DRAFT identity (onboarding wizard). String-validated
+  // like /api/chat's previewPersona: only honor it when `name` is a non-empty
+  // string; role/positioning coerce to "" if not strings (the prompt builder
+  // then falls back to config.persona per field). Ignored otherwise.
+  const draftPersona =
+    typeof body.persona?.name === "string" && body.persona.name.trim().length > 0
+      ? {
+          name: body.persona.name,
+          role: typeof body.persona.role === "string" ? body.persona.role : "",
+          positioning:
+            typeof body.persona.positioning === "string" ? body.persona.positioning : "",
+        }
+      : undefined;
+
   // The interviewer persona (text variant — `spoken:false` allows a short ack
-  // plus a single question per turn). Reads config.persona server-side. When a
+  // plus a single question per turn). Reads config.persona server-side, unless
+  // a valid draft identity is supplied (then it interviews about that). When a
   // valid project scope is present, the prompt focuses on that one project.
-  const system = buildInterviewerPrompt({ spoken: false, projectName: scopedProject?.name });
+  const system = buildInterviewerPrompt({
+    spoken: false,
+    projectName: scopedProject?.name,
+    persona: draftPersona,
+  });
 
   // ── Real path: stream the next question from the model via OpenRouter ────────
   if (hasOpenRouter()) {

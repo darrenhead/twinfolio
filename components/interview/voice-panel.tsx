@@ -28,6 +28,10 @@ type VoicePanelProps = {
   /** When set, the interview is scoped to one project — sent in the ephemeral
    *  token request so the server tailors the Live system instruction to it. */
   projectScope?: ProjectScope;
+  /** Owner-supplied DRAFT identity (onboarding wizard). When present it's sent in
+   *  the ephemeral-token request so the voice interview asks about the real new
+   *  owner instead of the shipped example config.persona. */
+  persona?: { name: string; role: string; positioning: string; guardrails: string };
   onEnd: (payload: {
     transcript: TranscriptEntry[];
     usage: LiveUsage | null;
@@ -47,7 +51,17 @@ type VoicePanelProps = {
  */
 export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps>(
   function VoicePanel(
-    { twinName, liveModel, voiceLanguage, avatarUrl, projectScope, onEnd, onExit, onCanEndChange },
+    {
+      twinName,
+      liveModel,
+      voiceLanguage,
+      avatarUrl,
+      projectScope,
+      persona,
+      onEnd,
+      onExit,
+      onCanEndChange,
+    },
     ref,
   ) {
     const t = useTranslations("interview");
@@ -135,10 +149,13 @@ export const VoicePanel = React.forwardRef<InterviewPanelHandle, VoicePanelProps
         },
         language,
         projectScope,
+        // The owner's draft identity (onboarding) — the session forwards it in the
+        // token-mint POST so the voice interview asks about the real new owner.
+        ...(persona ? { persona } : {}),
       });
       sessionRef.current = session;
       await session.start();
-    }, [language, projectScope]);
+    }, [language, projectScope, persona]);
 
     const toggleMute = React.useCallback(() => {
       setMuted((m) => {

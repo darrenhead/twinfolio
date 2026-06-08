@@ -51,14 +51,20 @@ export async function POST(req: Request): Promise<NextResponse> {
   let requestedLanguage = "";
   // Optional project scope (from `/interview?project=<slug>`); validated below.
   let requestedScopeSlug = "";
+  // Optional owner-supplied DRAFT identity (onboarding wizard); validated below.
+  let requestedPersona: { name?: unknown; role?: unknown; positioning?: unknown } | undefined;
   try {
     const reqBody = (await req.json()) as {
       language?: string;
       projectScope?: { slug?: string; name?: string };
+      persona?: { name?: unknown; role?: unknown; positioning?: unknown };
     };
     if (typeof reqBody?.language === "string") requestedLanguage = reqBody.language.trim();
     if (typeof reqBody?.projectScope?.slug === "string") {
       requestedScopeSlug = reqBody.projectScope.slug.trim();
+    }
+    if (reqBody?.persona && typeof reqBody.persona === "object") {
+      requestedPersona = reqBody.persona;
     }
   } catch {
     /* no/invalid body — fall back to config */
@@ -70,10 +76,24 @@ export async function POST(req: Request): Promise<NextResponse> {
   const scopedProject = requestedScopeSlug
     ? config.projects.find((p) => p.slug === requestedScopeSlug)
     : undefined;
+  // String-validate the owner's draft identity: honor it only when `name` is a
+  // non-empty string (role/positioning coerce to "" → the prompt builder falls
+  // back to config.persona per field). So the voice interview, like the text
+  // one, asks about the real new owner rather than the shipped example.
+  const draftPersona =
+    typeof requestedPersona?.name === "string" && requestedPersona.name.trim().length > 0
+      ? {
+          name: requestedPersona.name,
+          role: typeof requestedPersona.role === "string" ? requestedPersona.role : "",
+          positioning:
+            typeof requestedPersona.positioning === "string" ? requestedPersona.positioning : "",
+        }
+      : undefined;
   const systemInstruction = buildInterviewerPrompt({
     spoken: true,
     languageName: languageNameForCode(language),
     projectName: scopedProject?.name,
+    persona: draftPersona,
   });
   const expiresAt = new Date(Date.now() + TOKEN_TTL_MS).toISOString();
 
