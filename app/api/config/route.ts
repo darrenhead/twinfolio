@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/auth/admin";
 import { twinfolioConfigSchema } from "@/lib/config/schema";
 import { getConfigStore, storePublishes } from "@/lib/config/get-store";
+import { githubAuthFromCookie } from "@/lib/config/github-auth";
 
 export const runtime = "nodejs";
 
@@ -11,9 +12,10 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "admin_locked" }, { status: 401 });
   }
   try {
-    const store = getConfigStore();
+    const auth = githubAuthFromCookie(req.headers.get("cookie"));
+    const store = getConfigStore(auth);
     const config = await store.readConfig();
-    return NextResponse.json({ config, store: store.label, publishes: storePublishes() });
+    return NextResponse.json({ config, store: store.label, publishes: storePublishes(auth) });
   } catch (err) {
     return NextResponse.json(
       { error: "read_failed", message: err instanceof Error ? err.message : String(err) },
@@ -44,7 +46,8 @@ export async function PUT(req: Request) {
   }
 
   try {
-    const store = getConfigStore();
+    const auth = githubAuthFromCookie(req.headers.get("cookie"));
+    const store = getConfigStore(auth);
     await store.writeConfig(parsed.data);
     return NextResponse.json({ ok: true, store: store.label });
   } catch (err) {

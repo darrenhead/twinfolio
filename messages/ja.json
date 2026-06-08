@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "コピー",
       "copied": "コピーしました"
+    },
+    "connect": {
+      "cardTitle": "公開中のサイトを編集",
+      "cardDescription": "GitHubを接続すると、Studioの保存がリポジトリにコミットされ再デプロイされます — トークンも環境変数も不要です。",
+      "connectButton": "GitHubを接続",
+      "connecting": "開始中…",
+      "yourRepo": "あなたのリポジトリ",
+      "connected": "GitHub接続済み",
+      "connectedAs": "{login} として接続中",
+      "committingTo": "保存が {repo} にコミットされ再デプロイされます",
+      "committingHint": "接続後、Studioの保存が {repo} にコミットされ再デプロイされます — 約1分で公開されます。",
+      "disconnect": "接続を解除",
+      "envMode": "環境変数によりGit-modeが有効です — 保存は {repo} にコミットされます。",
+      "unavailableTitle": "このデプロイではGitHub接続が有効になっていません",
+      "unavailable": "ワンクリック接続を有効にするには <code>GITHUB_OAUTH_CLIENT_ID</code>（共有のGitHub OAuth AppのクライアントID）を設定してください。それまでは下のGITHUB_*環境変数を使用してください。",
+      "step1": "{link} を開いてこのコードを入力してください:",
+      "openGithub": "GitHubを開く",
+      "copyCode": "コピー",
+      "copied": "コピーしました",
+      "waiting": "認証をお待ちしています…",
+      "cancel": "キャンセル",
+      "error": "接続できませんでした（{error}）。もう一度お試しください。",
+      "expired": "このコードは期限切れです。もう一度お試しください。"
     }
   },
   "adminKnowledge": {

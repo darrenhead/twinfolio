@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Kopyahin",
       "copied": "Nakopya na"
+    },
+    "connect": {
+      "cardTitle": "I-edit ang iyong live na site",
+      "cardDescription": "Ikonekta ang GitHub at ang mga save ng iyong Studio ay maico-commit sa iyong repo at muling ide-deploy — walang token, walang env vars na itatakda.",
+      "connectButton": "Ikonekta ang GitHub",
+      "connecting": "Sinisimulan…",
+      "yourRepo": "iyong repo",
+      "connected": "Nakakonekta ang GitHub",
+      "connectedAs": "Nakakonekta bilang {login}",
+      "committingTo": "ang mga save ay naico-commit sa {repo} at muling ide-deploy",
+      "committingHint": "Pagkatapos kumonekta, ang mga save ng Studio ay naico-commit sa {repo} at muling ide-deploy — live sa loob ng halos isang minuto.",
+      "disconnect": "Idiskonekta",
+      "envMode": "Naka-on ang Git-mode sa pamamagitan ng environment variables — ang mga save ay naico-commit sa {repo}.",
+      "unavailableTitle": "Hindi naka-enable ang GitHub connect sa deploy na ito",
+      "unavailable": "Itakda ang <code>GITHUB_OAUTH_CLIENT_ID</code> (isang shared na GitHub OAuth App client id) para i-enable ang one-click connect. Hanggang doon, gamitin ang mga GITHUB_* env vars sa ibaba.",
+      "step1": "Buksan ang {link} at ilagay ang code na ito:",
+      "openGithub": "Buksan ang GitHub",
+      "copyCode": "Kopyahin",
+      "copied": "Nakopya",
+      "waiting": "Hinihintay kang mag-authorize…",
+      "cancel": "Kanselahin",
+      "error": "Hindi makakonekta ({error}). Subukan ulit.",
+      "expired": "Nag-expire na ang code na iyon. Subukan ulit."
     }
   },
   "adminKnowledge": {

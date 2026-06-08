@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "העתקה",
       "copied": "הועתק"
+    },
+    "connect": {
+      "cardTitle": "עריכת האתר החי שלך",
+      "cardDescription": "חברו את GitHub והשמירות ב‑Studio יתבצעו כקומיט למאגר שלכם עם פריסה מחדש — בלי טוקן ובלי משתני סביבה להגדיר.",
+      "connectButton": "חיבור GitHub",
+      "connecting": "מתחיל…",
+      "yourRepo": "המאגר שלך",
+      "connected": "GitHub מחובר",
+      "connectedAs": "מחובר בתור {login}",
+      "committingTo": "השמירות מתבצעות כקומיט ל‑{repo} עם פריסה מחדש",
+      "committingHint": "אחרי החיבור, השמירות ב‑Studio מתבצעות כקומיט ל‑{repo} עם פריסה מחדש — באוויר תוך כדקה.",
+      "disconnect": "ניתוק",
+      "envMode": "מצב Git‑mode פעיל דרך משתני סביבה — השמירות מתבצעות כקומיט ל‑{repo}.",
+      "unavailableTitle": "חיבור GitHub אינו מופעל בפריסה זו",
+      "unavailable": "הגדירו את <code>GITHUB_OAUTH_CLIENT_ID</code> (מזהה לקוח של OAuth App משותף ב‑GitHub) כדי לאפשר חיבור בלחיצה אחת. עד אז, השתמשו במשתני הסביבה GITHUB_* שלהלן.",
+      "step1": "פתחו את {link} והזינו קוד זה:",
+      "openGithub": "פתיחת GitHub",
+      "copyCode": "העתקה",
+      "copied": "הועתק",
+      "waiting": "ממתינים לאישור שלכם…",
+      "cancel": "ביטול",
+      "error": "החיבור נכשל ({error}). נסו שוב.",
+      "expired": "הקוד פג תוקף. נסו שוב."
     }
   },
   "adminKnowledge": {

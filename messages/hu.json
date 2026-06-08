@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Másolás",
       "copied": "Másolva"
+    },
+    "connect": {
+      "cardTitle": "Szerkeszd az élő oldalad",
+      "cardDescription": "Csatlakoztasd a GitHubot, és a Studio mentései commitolnak a repódba és újra deployolnak — nincs token, nincs beállítandó környezeti változó.",
+      "connectButton": "GitHub csatlakoztatása",
+      "connecting": "Indítás…",
+      "yourRepo": "a repód",
+      "connected": "GitHub csatlakoztatva",
+      "connectedAs": "Csatlakozva mint {login}",
+      "committingTo": "a mentések commitolnak ide: {repo}, majd újra deployolnak",
+      "committingHint": "Csatlakozás után a Studio mentései commitolnak ide: {repo}, és újra deployolnak — kb. egy perc múlva élő.",
+      "disconnect": "Leválasztás",
+      "envMode": "A Git-mode bekapcsolva környezeti változókkal — a mentések ide commitolnak: {repo}.",
+      "unavailableTitle": "A GitHub-csatlakozás nincs engedélyezve ezen a deployon",
+      "unavailable": "Állítsd be a <code>GITHUB_OAUTH_CLIENT_ID</code> értéket (egy megosztott GitHub OAuth App kliensazonosítója) az egykattintásos csatlakozáshoz. Addig használd az alábbi GITHUB_* környezeti változókat.",
+      "step1": "Nyisd meg ezt: {link}, és add meg ezt a kódot:",
+      "openGithub": "GitHub megnyitása",
+      "copyCode": "Másolás",
+      "copied": "Másolva",
+      "waiting": "Várakozás az engedélyezésedre…",
+      "cancel": "Mégse",
+      "error": "Nem sikerült csatlakozni ({error}). Próbáld újra.",
+      "expired": "A kód lejárt. Próbáld újra."
     }
   },
   "adminKnowledge": {

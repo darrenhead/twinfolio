@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Copia",
       "copied": "Copiato"
+    },
+    "connect": {
+      "cardTitle": "Modifica il tuo sito live",
+      "cardDescription": "Collega GitHub e i salvataggi dello Studio verranno committati nel tuo repository e ridistribuiti. Nessun token, nessuna variabile d’ambiente da impostare.",
+      "connectButton": "Collega GitHub",
+      "connecting": "Avvio…",
+      "yourRepo": "il tuo repository",
+      "connected": "GitHub collegato",
+      "connectedAs": "Collegato come {login}",
+      "committingTo": "i salvataggi vengono committati in {repo} e ridistribuiti",
+      "committingHint": "Dopo il collegamento, i salvataggi dello Studio vengono committati in {repo} e ridistribuiti: online in circa un minuto.",
+      "disconnect": "Scollega",
+      "envMode": "La modalità Git è attiva tramite variabili d’ambiente: i salvataggi vengono committati in {repo}.",
+      "unavailableTitle": "La connessione a GitHub non è abilitata su questo deploy",
+      "unavailable": "Imposta <code>GITHUB_OAUTH_CLIENT_ID</code> (il client id di una GitHub OAuth App condivisa) per abilitare la connessione con un clic. Fino ad allora, usa le variabili d’ambiente GITHUB_* qui sotto.",
+      "step1": "Apri {link} e inserisci questo codice:",
+      "openGithub": "Apri GitHub",
+      "copyCode": "Copia",
+      "copied": "Copiato",
+      "waiting": "In attesa della tua autorizzazione…",
+      "cancel": "Annulla",
+      "error": "Connessione non riuscita ({error}). Riprova.",
+      "expired": "Questo codice è scaduto. Riprova."
     }
   },
   "adminKnowledge": {

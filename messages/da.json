@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Kopiér",
       "copied": "Kopieret"
+    },
+    "connect": {
+      "cardTitle": "Rediger dit live-website",
+      "cardDescription": "Forbind GitHub, så committer dine gem i Studio til din repo og deployer igen. Ingen token, ingen miljøvariabler at sætte.",
+      "connectButton": "Forbind GitHub",
+      "connecting": "Starter…",
+      "yourRepo": "din repo",
+      "connected": "GitHub forbundet",
+      "connectedAs": "Forbundet som {login}",
+      "committingTo": "gem committer til {repo} og deployer igen",
+      "committingHint": "Når du har forbundet, committer gem i Studio til {repo} og deployer igen – live på cirka et minut.",
+      "disconnect": "Afbryd forbindelse",
+      "envMode": "Git-tilstand er slået til via miljøvariabler – gem committer til {repo}.",
+      "unavailableTitle": "GitHub-forbindelse er ikke aktiveret på denne deploy",
+      "unavailable": "Angiv <code>GITHUB_OAUTH_CLIENT_ID</code> (client-id for en delt GitHub OAuth App) for at aktivere forbindelse med ét klik. Indtil da kan du bruge GITHUB_*-miljøvariablerne nedenfor.",
+      "step1": "Åbn {link}, og indtast denne kode:",
+      "openGithub": "Åbn GitHub",
+      "copyCode": "Kopiér",
+      "copied": "Kopieret",
+      "waiting": "Venter på, at du godkender…",
+      "cancel": "Annuller",
+      "error": "Kunne ikke forbinde ({error}). Prøv igen.",
+      "expired": "Den kode er udløbet. Prøv igen."
     }
   },
   "adminKnowledge": {

@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Salin",
       "copied": "Disalin"
+    },
+    "connect": {
+      "cardTitle": "Edit laman langsung anda",
+      "cardDescription": "Sambungkan GitHub dan simpanan Studio akan di-commit ke repo anda lalu di-deploy semula — tanpa token, tanpa pemboleh ubah persekitaran untuk ditetapkan.",
+      "connectButton": "Sambung GitHub",
+      "connecting": "Memulakan…",
+      "yourRepo": "repo anda",
+      "connected": "GitHub disambung",
+      "connectedAs": "Disambung sebagai {login}",
+      "committingTo": "simpanan di-commit ke {repo} lalu di-deploy semula",
+      "committingHint": "Selepas disambung, simpanan Studio di-commit ke {repo} lalu di-deploy semula — langsung dalam kira-kira seminit.",
+      "disconnect": "Putuskan",
+      "envMode": "Git-mode dihidupkan melalui pemboleh ubah persekitaran — simpanan di-commit ke {repo}.",
+      "unavailableTitle": "Sambungan GitHub tidak didayakan pada deploy ini",
+      "unavailable": "Tetapkan <code>GITHUB_OAUTH_CLIENT_ID</code> (client id sebuah GitHub OAuth App dikongsi) untuk mendayakan sambungan satu klik. Sehingga itu, gunakan pemboleh ubah persekitaran GITHUB_* di bawah.",
+      "step1": "Buka {link} dan masukkan kod ini:",
+      "openGithub": "Buka GitHub",
+      "copyCode": "Salin",
+      "copied": "Disalin",
+      "waiting": "Menunggu kebenaran anda…",
+      "cancel": "Batal",
+      "error": "Tidak dapat menyambung ({error}). Cuba lagi.",
+      "expired": "Kod itu telah tamat tempoh. Cuba lagi."
     }
   },
   "adminKnowledge": {

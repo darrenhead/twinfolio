@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "کپی",
       "copied": "کپی شد"
+    },
+    "connect": {
+      "cardTitle": "ویرایش سایت زنده‌تان",
+      "cardDescription": "GitHub را متصل کنید تا ذخیره‌های Studio به‌صورت کامیت در مخزن شما ثبت و دوباره منتشر شود — بدون توکن و بدون تنظیم متغیرهای محیطی.",
+      "connectButton": "اتصال GitHub",
+      "connecting": "در حال شروع…",
+      "yourRepo": "مخزن شما",
+      "connected": "GitHub متصل شد",
+      "connectedAs": "متصل به‌عنوان {login}",
+      "committingTo": "ذخیره‌ها به‌صورت کامیت در {repo} ثبت و دوباره منتشر می‌شود",
+      "committingHint": "پس از اتصال، ذخیره‌های Studio به‌صورت کامیت در {repo} ثبت و دوباره منتشر می‌شود — تا حدود یک دقیقه زنده می‌شود.",
+      "disconnect": "قطع اتصال",
+      "envMode": "حالت Git‑mode از طریق متغیرهای محیطی فعال است — ذخیره‌ها در {repo} کامیت می‌شود.",
+      "unavailableTitle": "اتصال GitHub در این انتشار فعال نیست",
+      "unavailable": "برای فعال‌سازی اتصال تک‌کلیکی، <code>GITHUB_OAUTH_CLIENT_ID</code> (شناسهٔ کلاینت یک OAuth App مشترک GitHub) را تنظیم کنید. تا آن زمان، از متغیرهای محیطی GITHUB_* زیر استفاده کنید.",
+      "step1": "{link} را باز کنید و این کد را وارد کنید:",
+      "openGithub": "باز کردن GitHub",
+      "copyCode": "کپی",
+      "copied": "کپی شد",
+      "waiting": "در انتظار تأیید شما…",
+      "cancel": "لغو",
+      "error": "اتصال ممکن نشد ({error}). دوباره تلاش کنید.",
+      "expired": "این کد منقضی شد. دوباره تلاش کنید."
     }
   },
   "adminKnowledge": {

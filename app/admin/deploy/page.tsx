@@ -5,6 +5,7 @@ import { resolveGeminiApiKey } from "@/lib/rag/types";
 import { getConfigStore } from "@/lib/config/get-store";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { GitHubConnect } from "@/components/admin/github-connect";
 import { CopyButton } from "./copy-button";
 
 export const runtime = "nodejs";
@@ -148,6 +149,8 @@ export default function DeployPage() {
           </ul>
         </CardContent>
       </Card>
+
+      <GitHubConnect />
 
       <Card>
         <CardHeader>

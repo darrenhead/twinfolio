@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Nakili",
       "copied": "Imenakiliwa"
+    },
+    "connect": {
+      "cardTitle": "Hariri tovuti yako iliyo hewani",
+      "cardDescription": "Unganisha GitHub na mabadiliko yako ya Studio yatawekwa (commit) kwenye repo yako na kusambazwa upya — bila tokeni wala vigezo vya mazingira kuweka.",
+      "connectButton": "Unganisha GitHub",
+      "connecting": "Inaanza…",
+      "yourRepo": "repo yako",
+      "connected": "GitHub imeunganishwa",
+      "connectedAs": "Umeunganishwa kama {login}",
+      "committingTo": "mabadiliko yatawekwa kwenye {repo} na kusambazwa upya",
+      "committingHint": "Baada ya kuunganisha, mabadiliko ya Studio yatawekwa kwenye {repo} na kusambazwa upya — hewani ndani ya takriban dakika moja.",
+      "disconnect": "Tenganisha",
+      "envMode": "Git-mode imewashwa kupitia vigezo vya mazingira — mabadiliko yatawekwa kwenye {repo}.",
+      "unavailableTitle": "Uunganishaji wa GitHub haujawashwa kwenye usambazaji huu",
+      "unavailable": "Weka <code>GITHUB_OAUTH_CLIENT_ID</code> (kitambulisho cha mteja cha GitHub OAuth App kinachoshirikiwa) ili kuwasha uunganishaji wa mbofyo-mmoja. Hadi wakati huo, tumia vigezo vya mazingira vya GITHUB_* hapa chini.",
+      "step1": "Fungua {link} na uweke msimbo huu:",
+      "openGithub": "Fungua GitHub",
+      "copyCode": "Nakili",
+      "copied": "Imenakiliwa",
+      "waiting": "Inasubiri uidhinishe…",
+      "cancel": "Ghairi",
+      "error": "Imeshindwa kuunganisha ({error}). Jaribu tena.",
+      "expired": "Msimbo huo umeisha muda. Jaribu tena."
     }
   },
   "adminKnowledge": {

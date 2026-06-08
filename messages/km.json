@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "ចម្លង",
       "copied": "បានចម្លង"
+    },
+    "connect": {
+      "cardTitle": "កែសម្រួលគេហទំព័រផ្សាយផ្ទាល់របស់អ្នក",
+      "cardDescription": "ភ្ជាប់ GitHub រួចការរក្សាទុករបស់ Studio នឹងត្រូវ commit ទៅ repo របស់អ្នក និងដាក់ផ្សាយឡើងវិញ — មិនត្រូវការ token ឬ env vars ឡើយ។",
+      "connectButton": "ភ្ជាប់ GitHub",
+      "connecting": "កំពុងចាប់ផ្តើម…",
+      "yourRepo": "repo របស់អ្នក",
+      "connected": "GitHub បានភ្ជាប់",
+      "connectedAs": "បានភ្ជាប់ជា {login}",
+      "committingTo": "ការរក្សាទុកនឹង commit ទៅ {repo} និងដាក់ផ្សាយឡើងវិញ",
+      "committingHint": "បន្ទាប់ពីភ្ជាប់ ការរក្សាទុករបស់ Studio នឹង commit ទៅ {repo} និងដាក់ផ្សាយឡើងវិញ — ផ្សាយផ្ទាល់ក្នុងរយៈពេលប្រហែលមួយនាទី។",
+      "disconnect": "ផ្តាច់ការភ្ជាប់",
+      "envMode": "Git-mode បានបើកតាមរយៈ environment variables — ការរក្សាទុកនឹង commit ទៅ {repo}។",
+      "unavailableTitle": "ការភ្ជាប់ GitHub មិនត្រូវបានបើកនៅលើការដាក់ផ្សាយនេះទេ",
+      "unavailable": "កំណត់ <code>GITHUB_OAUTH_CLIENT_ID</code> (លេខសម្គាល់ client របស់ GitHub OAuth App ដែលចែករំលែក) ដើម្បីបើកការភ្ជាប់ដោយចុចតែម្តង។ រហូតដល់ពេលនោះ សូមប្រើ env vars GITHUB_* ខាងក្រោម។",
+      "step1": "បើក {link} រួចបញ្ចូលកូដនេះ៖",
+      "openGithub": "បើក GitHub",
+      "copyCode": "ចម្លង",
+      "copied": "បានចម្លង",
+      "waiting": "កំពុងរង់ចាំឱ្យអ្នកអនុញ្ញាត…",
+      "cancel": "បោះបង់",
+      "error": "មិនអាចភ្ជាប់បានទេ ({error})។ សូមព្យាយាមម្តងទៀត។",
+      "expired": "កូដនោះផុតកំណត់ហើយ។ សូមព្យាយាមម្តងទៀត។"
     }
   },
   "adminKnowledge": {

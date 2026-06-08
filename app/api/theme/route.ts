@@ -1,5 +1,6 @@
 import { isAdminRequest } from "@/lib/auth/admin";
 import { getConfigStore, storePublishes } from "@/lib/config/get-store";
+import { githubAuthFromCookie } from "@/lib/config/github-auth";
 import { generateThemeCss, parseThemeCss } from "@/lib/theme/css-generator";
 import { themePayloadSchema } from "@/lib/theme/schema";
 import { DEFAULT_PRESET } from "@/lib/theme/presets";
@@ -17,10 +18,11 @@ export async function GET(req: Request) {
     return Response.json({ error: "unauthorized" }, { status: 401 });
   }
   try {
-    const store = getConfigStore();
+    const auth = githubAuthFromCookie(req.headers.get("cookie"));
+    const store = getConfigStore(auth);
     const css = await store.readThemeCss();
     const payload = parseThemeCss(css) ?? DEFAULT_PRESET.payload;
-    return Response.json({ payload, publishes: storePublishes() });
+    return Response.json({ payload, publishes: storePublishes(auth) });
   } catch (err) {
     console.error("[api/theme] readThemeCss failed", err);
     return Response.json({ payload: DEFAULT_PRESET.payload });
@@ -54,7 +56,8 @@ export async function POST(req: Request) {
   }
 
   try {
-    const store = getConfigStore();
+    const auth = githubAuthFromCookie(req.headers.get("cookie"));
+    const store = getConfigStore(auth);
     await store.writeThemeCss(generateThemeCss(parsed.data));
     return Response.json({ ok: true });
   } catch (err) {

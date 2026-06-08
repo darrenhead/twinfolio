@@ -24,11 +24,16 @@ export class GitHubConfigStore implements ConfigStore {
   private readonly repo: string;
   private readonly branch: string;
 
-  constructor() {
-    this.owner = process.env.GITHUB_OWNER ?? "";
-    this.repo = process.env.GITHUB_REPO ?? "";
-    this.branch = process.env.GITHUB_BRANCH || "main";
-    this.octokit = new Octokit({ auth: process.env.GITHUB_TOKEN });
+  /**
+   * Auth comes either from an injected connection (the "Connect GitHub" device
+   * flow — token in a cookie, owner/repo resolved per-request) or, when omitted,
+   * from the legacy GITHUB_* env vars (the fine-grained-PAT path).
+   */
+  constructor(auth?: { token?: string; owner?: string; repo?: string; branch?: string }) {
+    this.owner = auth?.owner ?? process.env.GITHUB_OWNER ?? "";
+    this.repo = auth?.repo ?? process.env.GITHUB_REPO ?? "";
+    this.branch = auth?.branch || process.env.GITHUB_BRANCH || "main";
+    this.octokit = new Octokit({ auth: auth?.token ?? process.env.GITHUB_TOKEN });
     this.label = `GitHub: ${this.owner || "?"}/${this.repo || "?"}`;
   }
 

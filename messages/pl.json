@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Kopiuj",
       "copied": "Skopiowano"
+    },
+    "connect": {
+      "cardTitle": "Edytuj swoją działającą stronę",
+      "cardDescription": "Połącz GitHub, a zapisy w Studiu będą commitowane do Twojego repozytorium i ponownie wdrażane. Bez tokena, bez zmiennych środowiskowych.",
+      "connectButton": "Połącz GitHub",
+      "connecting": "Uruchamianie…",
+      "yourRepo": "Twoje repozytorium",
+      "connected": "GitHub połączony",
+      "connectedAs": "Połączono jako {login}",
+      "committingTo": "zapisy są commitowane do {repo} i ponownie wdrażane",
+      "committingHint": "Po połączeniu zapisy w Studiu są commitowane do {repo} i ponownie wdrażane – na żywo w około minutę.",
+      "disconnect": "Rozłącz",
+      "envMode": "Tryb Git jest włączony przez zmienne środowiskowe – zapisy są commitowane do {repo}.",
+      "unavailableTitle": "Połączenie z GitHubem nie jest włączone w tym wdrożeniu",
+      "unavailable": "Ustaw <code>GITHUB_OAUTH_CLIENT_ID</code> (client id współdzielonej aplikacji GitHub OAuth App), aby włączyć łączenie jednym kliknięciem. Do tego czasu użyj zmiennych środowiskowych GITHUB_* poniżej.",
+      "step1": "Otwórz {link} i wpisz ten kod:",
+      "openGithub": "Otwórz GitHub",
+      "copyCode": "Kopiuj",
+      "copied": "Skopiowano",
+      "waiting": "Czekam na Twoją autoryzację…",
+      "cancel": "Anuluj",
+      "error": "Nie udało się połączyć ({error}). Spróbuj ponownie.",
+      "expired": "Ten kod wygasł. Spróbuj ponownie."
     }
   },
   "adminKnowledge": {

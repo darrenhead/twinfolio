@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "ቅዳ",
       "copied": "ተቀድቷል"
+    },
+    "connect": {
+      "cardTitle": "የቀጥታ ጣቢያዎን ያስተካክሉ",
+      "cardDescription": "GitHub ያገናኙ፣ የStudio ቁጠባዎችም ወደ ሪፖዎ commit ሆነው እንደገና ይሰማራሉ — ምንም token ወይም env vars ማስቀመጥ አያስፈልግም።",
+      "connectButton": "GitHub ያገናኙ",
+      "connecting": "በመጀመር ላይ…",
+      "yourRepo": "የእርስዎ ሪፖ",
+      "connected": "GitHub ተገናኝቷል",
+      "connectedAs": "እንደ {login} ተገናኝቷል",
+      "committingTo": "ቁጠባዎች ወደ {repo} commit ሆነው እንደገና ይሰማራሉ",
+      "committingHint": "ካገናኙ በኋላ የStudio ቁጠባዎች ወደ {repo} commit ሆነው እንደገና ይሰማራሉ — በግምት በአንድ ደቂቃ ውስጥ በቀጥታ ይታያል።",
+      "disconnect": "ግንኙነት አቋርጥ",
+      "envMode": "Git-mode በenvironment variables በኩል በርቷል — ቁጠባዎች ወደ {repo} commit ይሆናሉ።",
+      "unavailableTitle": "በዚህ ስምሪት ላይ GitHub ግንኙነት አልነቃም",
+      "unavailable": "የአንድ-ጠቅታ ግንኙነትን ለማንቃት <code>GITHUB_OAUTH_CLIENT_ID</code> (የተጋራ የGitHub OAuth App client id) ያዘጋጁ። እስከዚያው ድረስ ከታች ያሉትን GITHUB_* env vars ይጠቀሙ።",
+      "step1": "{link} ይክፈቱ እና ይህን ኮድ ያስገቡ፦",
+      "openGithub": "GitHub ይክፈቱ",
+      "copyCode": "ቅዳ",
+      "copied": "ተቀድቷል",
+      "waiting": "እርስዎ እንዲፈቅዱ በመጠበቅ ላይ…",
+      "cancel": "ሰርዝ",
+      "error": "መገናኘት አልተቻለም ({error})። እንደገና ይሞክሩ።",
+      "expired": "ያ ኮድ ጊዜው አልፎበታል። እንደገና ይሞክሩ።"
     }
   },
   "adminKnowledge": {

@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Kopyala",
       "copied": "Kopyalandı"
+    },
+    "connect": {
+      "cardTitle": "Canlı sitenizi düzenleyin",
+      "cardDescription": "GitHub'ı bağlayın; Studio kayıtları repo'nuza commit edilir ve yeniden deploy edilir — token yok, ayarlanacak ortam değişkeni yok.",
+      "connectButton": "GitHub'ı bağla",
+      "connecting": "Başlatılıyor…",
+      "yourRepo": "repo'nuz",
+      "connected": "GitHub bağlandı",
+      "connectedAs": "{login} olarak bağlandı",
+      "committingTo": "kayıtlar {repo} deposuna commit edilir ve yeniden deploy edilir",
+      "committingHint": "Bağlandıktan sonra Studio kayıtları {repo} deposuna commit edilir ve yeniden deploy edilir — yaklaşık bir dakikada canlı olur.",
+      "disconnect": "Bağlantıyı kes",
+      "envMode": "Git-mode ortam değişkenleriyle açık — kayıtlar {repo} deposuna commit edilir.",
+      "unavailableTitle": "GitHub bağlantısı bu deploy'da etkin değil",
+      "unavailable": "Tek tıklamayla bağlanmayı etkinleştirmek için <code>GITHUB_OAUTH_CLIENT_ID</code> değerini (paylaşılan bir GitHub OAuth App istemci kimliği) ayarlayın. O zamana kadar aşağıdaki GITHUB_* ortam değişkenlerini kullanın.",
+      "step1": "{link} adresini açın ve bu kodu girin:",
+      "openGithub": "GitHub'ı aç",
+      "copyCode": "Kopyala",
+      "copied": "Kopyalandı",
+      "waiting": "Yetkilendirmeniz bekleniyor…",
+      "cancel": "İptal",
+      "error": "Bağlanılamadı ({error}). Tekrar deneyin.",
+      "expired": "Bu kodun süresi doldu. Tekrar deneyin."
     }
   },
   "adminKnowledge": {

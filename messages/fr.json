@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Copier",
       "copied": "Copié"
+    },
+    "connect": {
+      "cardTitle": "Modifier votre site en ligne",
+      "cardDescription": "Connectez GitHub et les enregistrements du Studio seront commités dans votre dépôt puis redéployés. Aucun jeton, aucune variable d’environnement à définir.",
+      "connectButton": "Connecter GitHub",
+      "connecting": "Démarrage…",
+      "yourRepo": "votre dépôt",
+      "connected": "GitHub connecté",
+      "connectedAs": "Connecté en tant que {login}",
+      "committingTo": "les enregistrements sont commités dans {repo} et redéployés",
+      "committingHint": "Une fois connecté, les enregistrements du Studio sont commités dans {repo} et redéployés – en ligne en une minute environ.",
+      "disconnect": "Déconnecter",
+      "envMode": "Le mode Git est activé via des variables d’environnement – les enregistrements sont commités dans {repo}.",
+      "unavailableTitle": "La connexion GitHub n’est pas activée sur ce déploiement",
+      "unavailable": "Définissez <code>GITHUB_OAUTH_CLIENT_ID</code> (le client id d’une GitHub OAuth App partagée) pour activer la connexion en un clic. En attendant, utilisez les variables d’environnement GITHUB_* ci-dessous.",
+      "step1": "Ouvrez {link} et saisissez ce code :",
+      "openGithub": "Ouvrir GitHub",
+      "copyCode": "Copier",
+      "copied": "Copié",
+      "waiting": "En attente de votre autorisation…",
+      "cancel": "Annuler",
+      "error": "Connexion impossible ({error}). Réessayez.",
+      "expired": "Ce code a expiré. Réessayez."
     }
   },
   "adminKnowledge": {

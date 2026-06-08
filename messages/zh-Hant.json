@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "複製",
       "copied": "已複製"
+    },
+    "connect": {
+      "cardTitle": "編輯你的線上網站",
+      "cardDescription": "連接 GitHub 後，Studio 的儲存會提交到你的儲存庫並重新部署——無需設定權杖或環境變數。",
+      "connectButton": "連接 GitHub",
+      "connecting": "正在開始…",
+      "yourRepo": "你的儲存庫",
+      "connected": "GitHub 已連接",
+      "connectedAs": "已以 {login} 身分連接",
+      "committingTo": "儲存會提交到 {repo} 並重新部署",
+      "committingHint": "連接後，Studio 的儲存會提交到 {repo} 並重新部署——約一分鐘後上線。",
+      "disconnect": "中斷連接",
+      "envMode": "已透過環境變數啟用 Git-mode——儲存會提交到 {repo}。",
+      "unavailableTitle": "此部署未啟用 GitHub 連接",
+      "unavailable": "設定 <code>GITHUB_OAUTH_CLIENT_ID</code>（共用的 GitHub OAuth App 用戶端 ID）即可啟用一鍵連接。在此之前，請使用下方的 GITHUB_* 環境變數。",
+      "step1": "開啟 {link} 並輸入此代碼：",
+      "openGithub": "開啟 GitHub",
+      "copyCode": "複製",
+      "copied": "已複製",
+      "waiting": "正在等待你授權…",
+      "cancel": "取消",
+      "error": "無法連接（{error}）。請重試。",
+      "expired": "該代碼已過期。請重試。"
     }
   },
   "adminKnowledge": {

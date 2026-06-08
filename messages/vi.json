@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Sao chép",
       "copied": "Đã sao chép"
+    },
+    "connect": {
+      "cardTitle": "Chỉnh sửa trang web đang chạy của bạn",
+      "cardDescription": "Kết nối GitHub và các lần lưu trong Studio sẽ commit vào repo của bạn rồi deploy lại — không cần token, không cần thiết lập biến môi trường.",
+      "connectButton": "Kết nối GitHub",
+      "connecting": "Đang khởi động…",
+      "yourRepo": "repo của bạn",
+      "connected": "Đã kết nối GitHub",
+      "connectedAs": "Đã kết nối với tư cách {login}",
+      "committingTo": "các lần lưu commit vào {repo} rồi deploy lại",
+      "committingHint": "Sau khi kết nối, các lần lưu trong Studio sẽ commit vào {repo} rồi deploy lại — hoạt động sau khoảng một phút.",
+      "disconnect": "Ngắt kết nối",
+      "envMode": "Git-mode đã bật qua biến môi trường — các lần lưu commit vào {repo}.",
+      "unavailableTitle": "Kết nối GitHub chưa được bật trên bản deploy này",
+      "unavailable": "Đặt <code>GITHUB_OAUTH_CLIENT_ID</code> (client id của một GitHub OAuth App dùng chung) để bật kết nối một lần nhấp. Trong lúc đó, hãy dùng các biến môi trường GITHUB_* bên dưới.",
+      "step1": "Mở {link} và nhập mã này:",
+      "openGithub": "Mở GitHub",
+      "copyCode": "Sao chép",
+      "copied": "Đã sao chép",
+      "waiting": "Đang chờ bạn cấp quyền…",
+      "cancel": "Hủy",
+      "error": "Không thể kết nối ({error}). Hãy thử lại.",
+      "expired": "Mã đó đã hết hạn. Hãy thử lại."
     }
   },
   "adminKnowledge": {

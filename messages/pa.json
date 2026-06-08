@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "ਕਾਪੀ ਕਰੋ",
       "copied": "ਕਾਪੀ ਹੋ ਗਿਆ"
+    },
+    "connect": {
+      "cardTitle": "ਆਪਣੀ ਲਾਈਵ ਸਾਈਟ ਸੰਪਾਦਿਤ ਕਰੋ",
+      "cardDescription": "GitHub ਕਨੈਕਟ ਕਰੋ ਤੇ Studio ਦੀਆਂ ਸੇਵਾਂ ਤੁਹਾਡੇ ਰੈਪੋ ਵਿੱਚ ਕਮਿਟ ਹੋ ਕੇ ਮੁੜ ਡਿਪਲੌਏ ਹੋ ਜਾਂਦੀਆਂ ਹਨ — ਨਾ ਟੋਕਨ, ਨਾ env ਵੇਰੀਏਬਲ ਸੈੱਟ ਕਰਨੇ।",
+      "connectButton": "GitHub ਕਨੈਕਟ ਕਰੋ",
+      "connecting": "ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ…",
+      "yourRepo": "ਤੁਹਾਡਾ ਰੈਪੋ",
+      "connected": "GitHub ਕਨੈਕਟ ਹੋ ਗਿਆ",
+      "connectedAs": "{login} ਵਜੋਂ ਕਨੈਕਟ",
+      "committingTo": "ਸੇਵਾਂ {repo} ਵਿੱਚ ਕਮਿਟ ਹੋ ਕੇ ਮੁੜ ਡਿਪਲੌਏ ਹੁੰਦੀਆਂ ਹਨ",
+      "committingHint": "ਕਨੈਕਟ ਕਰਨ ਤੋਂ ਬਾਅਦ, Studio ਦੀਆਂ ਸੇਵਾਂ {repo} ਵਿੱਚ ਕਮਿਟ ਹੋ ਕੇ ਮੁੜ ਡਿਪਲੌਏ ਹੁੰਦੀਆਂ ਹਨ — ਲਗਭਗ ਇੱਕ ਮਿੰਟ ਵਿੱਚ ਲਾਈਵ।",
+      "disconnect": "ਡਿਸਕਨੈਕਟ ਕਰੋ",
+      "envMode": "ਵਾਤਾਵਰਨ ਵੇਰੀਏਬਲਾਂ ਰਾਹੀਂ Git‑mode ਚਾਲੂ ਹੈ — ਸੇਵਾਂ {repo} ਵਿੱਚ ਕਮਿਟ ਹੁੰਦੀਆਂ ਹਨ।",
+      "unavailableTitle": "ਇਸ ਡਿਪਲੌਏ ਉੱਤੇ GitHub ਕਨੈਕਟ ਸਮਰੱਥ ਨਹੀਂ ਹੈ",
+      "unavailable": "ਇੱਕ-ਕਲਿੱਕ ਕਨੈਕਟ ਸਮਰੱਥ ਕਰਨ ਲਈ <code>GITHUB_OAUTH_CLIENT_ID</code> (ਇੱਕ ਸਾਂਝਾ GitHub OAuth App ਕਲਾਇੰਟ ਆਈਡੀ) ਸੈੱਟ ਕਰੋ। ਉਦੋਂ ਤੱਕ, ਹੇਠਾਂ ਦਿੱਤੇ GITHUB_* env ਵੇਰੀਏਬਲ ਵਰਤੋ।",
+      "step1": "{link} ਖੋਲ੍ਹੋ ਅਤੇ ਇਹ ਕੋਡ ਦਾਖਲ ਕਰੋ:",
+      "openGithub": "GitHub ਖੋਲ੍ਹੋ",
+      "copyCode": "ਕਾਪੀ",
+      "copied": "ਕਾਪੀ ਹੋ ਗਿਆ",
+      "waiting": "ਤੁਹਾਡੀ ਮਨਜ਼ੂਰੀ ਦੀ ਉਡੀਕ ਹੈ…",
+      "cancel": "ਰੱਦ ਕਰੋ",
+      "error": "ਕਨੈਕਟ ਨਹੀਂ ਹੋ ਸਕਿਆ ({error})। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "expired": "ਉਹ ਕੋਡ ਮਿਆਦ ਪੁੱਗ ਗਿਆ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
     }
   },
   "adminKnowledge": {

@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Kopiëren",
       "copied": "Gekopieerd"
+    },
+    "connect": {
+      "cardTitle": "Bewerk je live site",
+      "cardDescription": "Verbind GitHub en je opslagacties in de Studio committen naar je repo en deployen opnieuw. Geen token, geen omgevingsvariabelen nodig.",
+      "connectButton": "GitHub verbinden",
+      "connecting": "Starten…",
+      "yourRepo": "je repo",
+      "connected": "GitHub verbonden",
+      "connectedAs": "Verbonden als {login}",
+      "committingTo": "opslaan commit naar {repo} en deployt opnieuw",
+      "committingHint": "Na verbinden commit opslaan in de Studio naar {repo} en deployt opnieuw – binnen ongeveer een minuut live.",
+      "disconnect": "Verbinding verbreken",
+      "envMode": "Git-modus staat aan via omgevingsvariabelen – opslaan commit naar {repo}.",
+      "unavailableTitle": "GitHub-verbinding is niet ingeschakeld op deze deploy",
+      "unavailable": "Stel <code>GITHUB_OAUTH_CLIENT_ID</code> in (de client-id van een gedeelde GitHub OAuth App) om verbinden met één klik in te schakelen. Gebruik tot die tijd de GITHUB_*-omgevingsvariabelen hieronder.",
+      "step1": "Open {link} en voer deze code in:",
+      "openGithub": "GitHub openen",
+      "copyCode": "Kopiëren",
+      "copied": "Gekopieerd",
+      "waiting": "Wachten tot je autoriseert…",
+      "cancel": "Annuleren",
+      "error": "Verbinden mislukt ({error}). Probeer het opnieuw.",
+      "expired": "Die code is verlopen. Probeer het opnieuw."
     }
   },
   "adminKnowledge": {

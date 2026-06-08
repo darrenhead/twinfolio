@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "复制",
       "copied": "已复制"
+    },
+    "connect": {
+      "cardTitle": "编辑你的在线站点",
+      "cardDescription": "连接 GitHub 后，Studio 的保存会提交到你的仓库并重新部署——无需设置令牌或环境变量。",
+      "connectButton": "连接 GitHub",
+      "connecting": "正在开始…",
+      "yourRepo": "你的仓库",
+      "connected": "GitHub 已连接",
+      "connectedAs": "已以 {login} 身份连接",
+      "committingTo": "保存会提交到 {repo} 并重新部署",
+      "committingHint": "连接后，Studio 的保存会提交到 {repo} 并重新部署——约一分钟后上线。",
+      "disconnect": "断开连接",
+      "envMode": "已通过环境变量启用 Git-mode——保存会提交到 {repo}。",
+      "unavailableTitle": "此部署未启用 GitHub 连接",
+      "unavailable": "设置 <code>GITHUB_OAUTH_CLIENT_ID</code>（共享的 GitHub OAuth App 客户端 ID）即可启用一键连接。在此之前，请使用下方的 GITHUB_* 环境变量。",
+      "step1": "打开 {link} 并输入此代码：",
+      "openGithub": "打开 GitHub",
+      "copyCode": "复制",
+      "copied": "已复制",
+      "waiting": "正在等待你授权…",
+      "cancel": "取消",
+      "error": "无法连接（{error}）。请重试。",
+      "expired": "该代码已过期。请重试。"
     }
   },
   "adminKnowledge": {

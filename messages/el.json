@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Αντιγραφή",
       "copied": "Αντιγράφηκε"
+    },
+    "connect": {
+      "cardTitle": "Επεξεργαστείτε τον ζωντανό σας ιστότοπο",
+      "cardDescription": "Συνδέστε το GitHub και οι αποθηκεύσεις του Studio γίνονται commit στο repo σας και redeploy — χωρίς token, χωρίς μεταβλητές περιβάλλοντος.",
+      "connectButton": "Σύνδεση GitHub",
+      "connecting": "Εκκίνηση…",
+      "yourRepo": "το repo σας",
+      "connected": "Το GitHub συνδέθηκε",
+      "connectedAs": "Συνδεδεμένος ως {login}",
+      "committingTo": "οι αποθηκεύσεις γίνονται commit στο {repo} και redeploy",
+      "committingHint": "Μετά τη σύνδεση, οι αποθηκεύσεις του Studio γίνονται commit στο {repo} και redeploy — ζωντανά σε περίπου ένα λεπτό.",
+      "disconnect": "Αποσύνδεση",
+      "envMode": "Το Git-mode είναι ενεργό μέσω μεταβλητών περιβάλλοντος — οι αποθηκεύσεις γίνονται commit στο {repo}.",
+      "unavailableTitle": "Η σύνδεση GitHub δεν είναι ενεργοποιημένη σε αυτό το deploy",
+      "unavailable": "Ορίστε το <code>GITHUB_OAUTH_CLIENT_ID</code> (το client id μιας κοινόχρηστης GitHub OAuth App) για να ενεργοποιήσετε τη σύνδεση με ένα κλικ. Μέχρι τότε, χρησιμοποιήστε τις μεταβλητές περιβάλλοντος GITHUB_* παρακάτω.",
+      "step1": "Ανοίξτε το {link} και εισαγάγετε αυτόν τον κωδικό:",
+      "openGithub": "Άνοιγμα GitHub",
+      "copyCode": "Αντιγραφή",
+      "copied": "Αντιγράφηκε",
+      "waiting": "Αναμονή για την εξουσιοδότησή σας…",
+      "cancel": "Άκυρο",
+      "error": "Δεν ήταν δυνατή η σύνδεση ({error}). Δοκιμάστε ξανά.",
+      "expired": "Ο κωδικός έληξε. Δοκιμάστε ξανά."
     }
   },
   "adminKnowledge": {

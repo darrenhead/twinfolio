@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "कॉपी करें",
       "copied": "कॉपी हो गया"
+    },
+    "connect": {
+      "cardTitle": "अपनी लाइव साइट संपादित करें",
+      "cardDescription": "GitHub कनेक्ट करें और Studio की सेव आपके रिपॉज़िटरी में कमिट होकर फिर से डिप्लॉय हो जाती हैं — न कोई टोकन, न कोई env वेरिएबल सेट करना।",
+      "connectButton": "GitHub कनेक्ट करें",
+      "connecting": "शुरू हो रहा है…",
+      "yourRepo": "आपका रिपॉज़िटरी",
+      "connected": "GitHub कनेक्ट हुआ",
+      "connectedAs": "{login} के रूप में कनेक्ट",
+      "committingTo": "सेव {repo} में कमिट होकर फिर से डिप्लॉय होती हैं",
+      "committingHint": "कनेक्ट करने के बाद, Studio की सेव {repo} में कमिट होकर फिर से डिप्लॉय होती हैं — लगभग एक मिनट में लाइव।",
+      "disconnect": "डिस्कनेक्ट करें",
+      "envMode": "Git‑mode एनवायरनमेंट वेरिएबल्स के ज़रिए चालू है — सेव {repo} में कमिट होती हैं।",
+      "unavailableTitle": "इस डिप्लॉय पर GitHub कनेक्ट सक्षम नहीं है",
+      "unavailable": "एक-क्लिक कनेक्ट सक्षम करने के लिए <code>GITHUB_OAUTH_CLIENT_ID</code> (एक साझा GitHub OAuth App क्लाइंट आईडी) सेट करें। तब तक, नीचे दिए गए GITHUB_* env वेरिएबल्स का उपयोग करें।",
+      "step1": "{link} खोलें और यह कोड दर्ज करें:",
+      "openGithub": "GitHub खोलें",
+      "copyCode": "कॉपी करें",
+      "copied": "कॉपी हो गया",
+      "waiting": "आपकी अनुमति की प्रतीक्षा है…",
+      "cancel": "रद्द करें",
+      "error": "कनेक्ट नहीं हो सका ({error})। फिर से प्रयास करें।",
+      "expired": "वह कोड समाप्त हो गया। फिर से प्रयास करें।"
     }
   },
   "adminKnowledge": {

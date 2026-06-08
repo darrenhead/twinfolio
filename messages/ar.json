@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "نسخ",
       "copied": "تم النسخ"
+    },
+    "connect": {
+      "cardTitle": "تحرير موقعك المباشر",
+      "cardDescription": "اربط GitHub فتُحفظ تعديلات Studio في مستودعك ويُعاد النشر — دون رمز ولا متغيرات بيئة لضبطها.",
+      "connectButton": "ربط GitHub",
+      "connecting": "جارٍ البدء…",
+      "yourRepo": "مستودعك",
+      "connected": "تم ربط GitHub",
+      "connectedAs": "متصل باسم {login}",
+      "committingTo": "تُحفظ التعديلات في {repo} ويُعاد النشر",
+      "committingHint": "بعد الربط، تُحفظ تعديلات Studio في {repo} ويُعاد النشر — يصبح مباشرًا خلال دقيقة تقريبًا.",
+      "disconnect": "قطع الاتصال",
+      "envMode": "وضع Git مُفعَّل عبر متغيرات البيئة — تُحفظ التعديلات في {repo}.",
+      "unavailableTitle": "ربط GitHub غير مُفعَّل في هذا النشر",
+      "unavailable": "اضبط <code>GITHUB_OAUTH_CLIENT_ID</code> (معرّف عميل تطبيق OAuth App مشترك على GitHub) لتفعيل الربط بنقرة واحدة. حتى ذلك الحين، استخدم متغيرات بيئة GITHUB_* أدناه.",
+      "step1": "افتح {link} وأدخل هذا الرمز:",
+      "openGithub": "فتح GitHub",
+      "copyCode": "نسخ",
+      "copied": "تم النسخ",
+      "waiting": "بانتظار منحك الإذن…",
+      "cancel": "إلغاء",
+      "error": "تعذّر الاتصال ({error}). حاول مجددًا.",
+      "expired": "انتهت صلاحية هذا الرمز. حاول مجددًا."
     }
   },
   "adminKnowledge": {

@@ -101,8 +101,9 @@ exactly. Set them in **Vercel → Settings → Environment Variables** (or `verc
 | `USAGE_SALT` | Salts per-visitor quota keys. Rotate it to reset all in-flight visitor quotas (abuse valve). Absent → falls back to the dev default. | Recommended | Any long random string |
 | `USAGE_BYPASS_IPS` | Comma-separated IPs that skip visitor caps. **Leave empty in production** — `x-forwarded-for` is spoofable on some hosts. | Optional (dev) | Trusted local/NAT IPs |
 | `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` | Make usage counts **persistent and shared across instances** (§5c) so visitor caps actually hold on serverless. Set **both**. Absent → counts live per serverless instance (reset on cold start, approximate). | For accurate caps | [Upstash](https://upstash.com) or Vercel → Storage → Upstash |
-| `CONFIG_STORE` | `github` makes the deployed `/admin` commit edits back to your repo (git-mode admin, §5a). Absent / `file` → local file writes (dev only). | For git-mode admin | You set: `github` |
-| `GITHUB_TOKEN` | Fine-grained GitHub PAT with **Contents: Read & Write** on the repo. Required when `CONFIG_STORE=github`. | For git-mode admin | [GitHub → Settings → Developer settings](https://github.com/settings/tokens?type=beta) |
+| `GITHUB_OAUTH_CLIENT_ID` | Public client id of a shared "Twinfolio" GitHub OAuth App — powers the one-click **"Connect GitHub"** button (device flow) for git-mode admin, with no PAT (§5a, Option A). Safe to expose. Absent → the Connect button shows a setup note; use the PAT path instead. | For 1-click git-mode | Register an OAuth App once (§5a) |
+| `CONFIG_STORE` | `github` makes the deployed `/admin` commit edits back to your repo (git-mode admin via the **PAT** path, §5a Option B). Not needed for the Connect-GitHub path. Absent / `file` → local file writes (dev only). | For PAT git-mode | You set: `github` |
+| `GITHUB_TOKEN` | Fine-grained GitHub PAT with **Contents: Read & Write** on the repo. Required for the PAT path (`CONFIG_STORE=github`); not needed if you use Connect GitHub. | For PAT git-mode | [GitHub → Settings → Developer settings](https://github.com/settings/tokens?type=beta) |
 | `GITHUB_OWNER` | Repo owner (your username or org). | For git-mode admin | Your GitHub handle |
 | `GITHUB_REPO` | Repo name. | For git-mode admin | Your repo name |
 | `GITHUB_BRANCH` | Branch to commit to. Absent → `main`. | Optional | e.g. `main` |
@@ -146,7 +147,38 @@ and you can use either or both.
 
 This is the "git is the database" path. With it, saving in the `/admin` Studio
 commits `twinfolio.json` and/or `app/theme.css` straight to your repo via the
-GitHub API, and Vercel redeploys from that commit.
+GitHub API, and Vercel redeploys from that commit. There are **two ways** to turn
+it on — pick one.
+
+#### Option A — Connect GitHub (recommended, no token)
+
+The Studio's **Deploy** tab has a **"Connect GitHub"** button (GitHub *Device
+Flow*): click it, open `github.com/login/device`, enter the shown code, authorize
+— done. The token is stored only in **your browser cookie on your own deploy**
+(never in env, never in a database), `owner`/`repo`/`branch` are auto-detected
+from Vercel's git env, and saves start committing immediately. A non-technical
+owner can do this themselves; no PAT, no env vars.
+
+It needs **one** thing set on the deploy — a shared OAuth App's **public** client
+id (no secret):
+
+```
+GITHUB_OAUTH_CLIENT_ID=<the Twinfolio OAuth App client id>
+```
+
+> **Maintainer / first deployer — register the shared OAuth App once (≈5 min):**
+> GitHub → **Settings → Developer settings → OAuth Apps → New OAuth App**. Name it
+> "Twinfolio", set any Homepage URL (a callback URL is *not used* by device flow,
+> so put anything, e.g. your site). Create it, then on the app's page **enable
+> "Device Flow"** and copy the **Client ID**. That client id is public and safe to
+> share — set it as `GITHUB_OAUTH_CLIENT_ID` on every deploy (or bake it in as the
+> repo's default). One app serves all your sites. *(It's also the seed for a future
+> hosted version.)* The classic-OAuth token it issues carries `repo` scope; a
+> GitHub App would scope per-repo — a heavier future upgrade.
+
+#### Option B — Fine-grained PAT (manual fallback)
+
+No OAuth App to register, but you create + paste a token and set owner/repo:
 
 1. **Create a fine-grained GitHub PAT.** GitHub → Settings → Developer settings →
    **Fine-grained tokens**. Scope it to **only your Twinfolio repo**, and grant
@@ -161,11 +193,13 @@ GitHub API, and Vercel redeploys from that commit.
    GITHUB_BRANCH=main
    ```
 
-3. **Set `ADMIN_TOKEN`** (§6) so only you can reach the Studio in production.
-4. Redeploy. Now every save in the Studio commits the file and Vercel rebuilds —
-   no database, no server state. If the GitHub env is incomplete, the store
-   degrades safely to local file writes (a no-op on serverless) rather than
-   crashing the admin.
+#### Either way
+
+- **Set `ADMIN_TOKEN`** (§6) so only you can reach the Studio in production.
+- Redeploy. Now every save in the Studio commits the file and Vercel rebuilds —
+  no database, no server state. If neither path is configured, the store degrades
+  safely to local file writes (a no-op on serverless) rather than crashing the
+  admin — saves just won't persist until you connect.
 
 ### 5b · Vercel Blob (live corpus + re-index, no redeploy)
 

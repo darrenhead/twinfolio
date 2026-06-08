@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "کاپی کریں",
       "copied": "کاپی ہو گیا"
+    },
+    "connect": {
+      "cardTitle": "اپنی لائیو سائٹ میں ترمیم کریں",
+      "cardDescription": "GitHub منسلک کریں تاکہ Studio کی محفوظ کردہ تبدیلیاں آپ کے ریپو میں کمیٹ ہو کر دوبارہ ڈپلائے ہوں — نہ کوئی ٹوکن، نہ env متغیرات سیٹ کرنے کی ضرورت۔",
+      "connectButton": "GitHub منسلک کریں",
+      "connecting": "شروع ہو رہا ہے…",
+      "yourRepo": "آپ کا ریپو",
+      "connected": "GitHub منسلک ہو گیا",
+      "connectedAs": "{login} کے طور پر منسلک",
+      "committingTo": "تبدیلیاں {repo} میں کمیٹ ہو کر دوبارہ ڈپلائے ہوتی ہیں",
+      "committingHint": "منسلک ہونے کے بعد، Studio کی تبدیلیاں {repo} میں کمیٹ ہو کر دوبارہ ڈپلائے ہوتی ہیں — تقریباً ایک منٹ میں لائیو۔",
+      "disconnect": "منقطع کریں",
+      "envMode": "Git‑mode ماحولیاتی متغیرات کے ذریعے فعال ہے — تبدیلیاں {repo} میں کمیٹ ہوتی ہیں۔",
+      "unavailableTitle": "اس ڈپلائے پر GitHub کنیکٹ فعال نہیں ہے",
+      "unavailable": "ایک کلک کنکشن فعال کرنے کے لیے <code>GITHUB_OAUTH_CLIENT_ID</code> (ایک مشترکہ GitHub OAuth App کلائنٹ آئی ڈی) سیٹ کریں۔ تب تک، نیچے دیے گئے GITHUB_* env متغیرات استعمال کریں۔",
+      "step1": "{link} کھولیں اور یہ کوڈ درج کریں:",
+      "openGithub": "GitHub کھولیں",
+      "copyCode": "کاپی",
+      "copied": "کاپی ہو گیا",
+      "waiting": "آپ کی اجازت کا انتظار ہے…",
+      "cancel": "منسوخ کریں",
+      "error": "منسلک نہیں ہو سکا ({error})۔ دوبارہ کوشش کریں۔",
+      "expired": "یہ کوڈ ختم ہو گیا۔ دوبارہ کوشش کریں۔"
     }
   },
   "adminKnowledge": {

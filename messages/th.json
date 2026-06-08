@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "คัดลอก",
       "copied": "คัดลอกแล้ว"
+    },
+    "connect": {
+      "cardTitle": "แก้ไขเว็บไซต์ที่ใช้งานจริงของคุณ",
+      "cardDescription": "เชื่อมต่อ GitHub แล้วการบันทึกใน Studio จะ commit ไปยัง repo ของคุณและ deploy ใหม่ — ไม่ต้องใช้โทเคน ไม่ต้องตั้งค่าตัวแปรสภาพแวดล้อม",
+      "connectButton": "เชื่อมต่อ GitHub",
+      "connecting": "กำลังเริ่ม…",
+      "yourRepo": "repo ของคุณ",
+      "connected": "เชื่อมต่อ GitHub แล้ว",
+      "connectedAs": "เชื่อมต่อในชื่อ {login}",
+      "committingTo": "การบันทึกจะ commit ไปยัง {repo} และ deploy ใหม่",
+      "committingHint": "หลังเชื่อมต่อแล้ว การบันทึกใน Studio จะ commit ไปยัง {repo} และ deploy ใหม่ — ใช้งานได้ภายในประมาณหนึ่งนาที",
+      "disconnect": "ตัดการเชื่อมต่อ",
+      "envMode": "เปิดใช้ Git-mode ผ่านตัวแปรสภาพแวดล้อม — การบันทึกจะ commit ไปยัง {repo}",
+      "unavailableTitle": "การเชื่อมต่อ GitHub ยังไม่ได้เปิดใช้งานบน deploy นี้",
+      "unavailable": "ตั้งค่า <code>GITHUB_OAUTH_CLIENT_ID</code> (client id ของ GitHub OAuth App ที่ใช้ร่วมกัน) เพื่อเปิดใช้การเชื่อมต่อแบบคลิกเดียว จนกว่าจะถึงตอนนั้น ให้ใช้ตัวแปรสภาพแวดล้อม GITHUB_* ด้านล่าง",
+      "step1": "เปิด {link} แล้วป้อนรหัสนี้:",
+      "openGithub": "เปิด GitHub",
+      "copyCode": "คัดลอก",
+      "copied": "คัดลอกแล้ว",
+      "waiting": "กำลังรอให้คุณอนุญาต…",
+      "cancel": "ยกเลิก",
+      "error": "เชื่อมต่อไม่ได้ ({error}) ลองอีกครั้ง",
+      "expired": "รหัสนี้หมดอายุแล้ว ลองอีกครั้ง"
     }
   },
   "adminKnowledge": {

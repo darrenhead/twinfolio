@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Kopiera",
       "copied": "Kopierat"
+    },
+    "connect": {
+      "cardTitle": "Redigera din liveplats",
+      "cardDescription": "Anslut GitHub så committar dina sparningar i Studio till din repo och deployar om. Ingen token, inga miljövariabler att ställa in.",
+      "connectButton": "Anslut GitHub",
+      "connecting": "Startar…",
+      "yourRepo": "din repo",
+      "connected": "GitHub anslutet",
+      "connectedAs": "Ansluten som {login}",
+      "committingTo": "sparningar committas till {repo} och deployas om",
+      "committingHint": "Efter anslutning committas sparningar i Studio till {repo} och deployas om – live på ungefär en minut.",
+      "disconnect": "Koppla från",
+      "envMode": "Git-läge är på via miljövariabler – sparningar committas till {repo}.",
+      "unavailableTitle": "GitHub-anslutning är inte aktiverad i den här deployen",
+      "unavailable": "Ange <code>GITHUB_OAUTH_CLIENT_ID</code> (client-id för en delad GitHub OAuth App) för att aktivera anslutning med ett klick. Tills dess, använd GITHUB_*-miljövariablerna nedan.",
+      "step1": "Öppna {link} och ange den här koden:",
+      "openGithub": "Öppna GitHub",
+      "copyCode": "Kopiera",
+      "copied": "Kopierat",
+      "waiting": "Väntar på att du ska godkänna…",
+      "cancel": "Avbryt",
+      "error": "Det gick inte att ansluta ({error}). Försök igen.",
+      "expired": "Koden har upphört att gälla. Försök igen."
     }
   },
   "adminKnowledge": {

@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Copiar",
       "copied": "Copiado"
+    },
+    "connect": {
+      "cardTitle": "Edite o seu site ao vivo",
+      "cardDescription": "Conecte o GitHub e os salvamentos do Studio passam a fazer commit no seu repositório e reimplantar. Sem token, sem variáveis de ambiente para definir.",
+      "connectButton": "Conectar GitHub",
+      "connecting": "Iniciando…",
+      "yourRepo": "seu repositório",
+      "connected": "GitHub conectado",
+      "connectedAs": "Conectado como {login}",
+      "committingTo": "salvar faz commit em {repo} e reimplanta",
+      "committingHint": "Após conectar, salvar no Studio faz commit em {repo} e reimplanta — no ar em cerca de um minuto.",
+      "disconnect": "Desconectar",
+      "envMode": "O modo Git está ativo via variáveis de ambiente — salvar faz commit em {repo}.",
+      "unavailableTitle": "A conexão com o GitHub não está habilitada neste deploy",
+      "unavailable": "Defina <code>GITHUB_OAUTH_CLIENT_ID</code> (o client id de um GitHub OAuth App compartilhado) para habilitar a conexão com um clique. Até lá, use as variáveis de ambiente GITHUB_* abaixo.",
+      "step1": "Abra {link} e digite este código:",
+      "openGithub": "Abrir GitHub",
+      "copyCode": "Copiar",
+      "copied": "Copiado",
+      "waiting": "Aguardando sua autorização…",
+      "cancel": "Cancelar",
+      "error": "Não foi possível conectar ({error}). Tente novamente.",
+      "expired": "Esse código expirou. Tente novamente."
     }
   },
   "adminKnowledge": {

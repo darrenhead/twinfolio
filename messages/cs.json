@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Kopírovat",
       "copied": "Zkopírováno"
+    },
+    "connect": {
+      "cardTitle": "Upravte svůj živý web",
+      "cardDescription": "Připojte GitHub a uložení ve Studiu se commitnou do vašeho repozitáře a znovu nasadí. Žádný token, žádné proměnné prostředí.",
+      "connectButton": "Připojit GitHub",
+      "connecting": "Spouštění…",
+      "yourRepo": "váš repozitář",
+      "connected": "GitHub připojen",
+      "connectedAs": "Připojeno jako {login}",
+      "committingTo": "uložení se commitnou do {repo} a znovu nasadí",
+      "committingHint": "Po připojení se uložení ve Studiu commitnou do {repo} a znovu nasadí – naživo asi za minutu.",
+      "disconnect": "Odpojit",
+      "envMode": "Režim Git je zapnutý přes proměnné prostředí – uložení se commitnou do {repo}.",
+      "unavailableTitle": "Připojení GitHubu není na tomto nasazení povoleno",
+      "unavailable": "Nastavte <code>GITHUB_OAUTH_CLIENT_ID</code> (client id sdílené GitHub OAuth App), abyste povolili připojení jedním kliknutím. Do té doby použijte proměnné prostředí GITHUB_* níže.",
+      "step1": "Otevřete {link} a zadejte tento kód:",
+      "openGithub": "Otevřít GitHub",
+      "copyCode": "Kopírovat",
+      "copied": "Zkopírováno",
+      "waiting": "Čekání na vaše schválení…",
+      "cancel": "Zrušit",
+      "error": "Připojení se nezdařilo ({error}). Zkuste to znovu.",
+      "expired": "Tento kód vypršel. Zkuste to znovu."
     }
   },
   "adminKnowledge": {

@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Salin",
       "copied": "Tersalin"
+    },
+    "connect": {
+      "cardTitle": "Edit situs live Anda",
+      "cardDescription": "Hubungkan GitHub dan penyimpanan di Studio akan di-commit ke repo Anda lalu di-deploy ulang — tanpa token, tanpa variabel lingkungan yang perlu diatur.",
+      "connectButton": "Hubungkan GitHub",
+      "connecting": "Memulai…",
+      "yourRepo": "repo Anda",
+      "connected": "GitHub terhubung",
+      "connectedAs": "Terhubung sebagai {login}",
+      "committingTo": "penyimpanan di-commit ke {repo} lalu di-deploy ulang",
+      "committingHint": "Setelah terhubung, penyimpanan di Studio di-commit ke {repo} lalu di-deploy ulang — live sekitar satu menit.",
+      "disconnect": "Putuskan",
+      "envMode": "Git-mode aktif melalui variabel lingkungan — penyimpanan di-commit ke {repo}.",
+      "unavailableTitle": "Koneksi GitHub tidak diaktifkan pada deploy ini",
+      "unavailable": "Atur <code>GITHUB_OAUTH_CLIENT_ID</code> (client id sebuah GitHub OAuth App bersama) untuk mengaktifkan koneksi satu klik. Sampai saat itu, gunakan variabel lingkungan GITHUB_* di bawah.",
+      "step1": "Buka {link} dan masukkan kode ini:",
+      "openGithub": "Buka GitHub",
+      "copyCode": "Salin",
+      "copied": "Tersalin",
+      "waiting": "Menunggu otorisasi Anda…",
+      "cancel": "Batal",
+      "error": "Tidak dapat terhubung ({error}). Coba lagi.",
+      "expired": "Kode itu kedaluwarsa. Coba lagi."
     }
   },
   "adminKnowledge": {

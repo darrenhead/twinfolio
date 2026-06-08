@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Copy",
       "copied": "Copied"
+    },
+    "connect": {
+      "cardTitle": "Edit your live site",
+      "cardDescription": "Connect GitHub and your Studio saves commit to your repo and redeploy — no token, no env vars to set.",
+      "connectButton": "Connect GitHub",
+      "connecting": "Starting…",
+      "yourRepo": "your repo",
+      "connected": "GitHub connected",
+      "connectedAs": "Connected as {login}",
+      "committingTo": "saves commit to {repo} and redeploy",
+      "committingHint": "After connecting, Studio saves commit to {repo} and redeploy — live in about a minute.",
+      "disconnect": "Disconnect",
+      "envMode": "Git-mode is on via environment variables — saves commit to {repo}.",
+      "unavailableTitle": "GitHub connect isn’t enabled on this deploy",
+      "unavailable": "Set <code>GITHUB_OAUTH_CLIENT_ID</code> (a shared GitHub OAuth App client id) to enable one-click connect. Until then, use the GITHUB_* env vars below.",
+      "step1": "Open {link} and enter this code:",
+      "openGithub": "Open GitHub",
+      "copyCode": "Copy",
+      "copied": "Copied",
+      "waiting": "Waiting for you to authorize…",
+      "cancel": "Cancel",
+      "error": "Couldn’t connect ({error}). Try again.",
+      "expired": "That code expired. Try again."
     }
   },
   "adminKnowledge": {

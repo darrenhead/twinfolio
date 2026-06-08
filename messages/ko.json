@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "복사",
       "copied": "복사됨"
+    },
+    "connect": {
+      "cardTitle": "라이브 사이트 편집",
+      "cardDescription": "GitHub를 연결하면 Studio 저장 내용이 저장소에 커밋되어 재배포됩니다 — 토큰도 환경 변수도 설정할 필요가 없습니다.",
+      "connectButton": "GitHub 연결",
+      "connecting": "시작 중…",
+      "yourRepo": "내 저장소",
+      "connected": "GitHub 연결됨",
+      "connectedAs": "{login}(으)로 연결됨",
+      "committingTo": "저장 내용이 {repo}에 커밋되어 재배포됩니다",
+      "committingHint": "연결하면 Studio 저장 내용이 {repo}에 커밋되어 재배포됩니다 — 약 1분 후 게시됩니다.",
+      "disconnect": "연결 해제",
+      "envMode": "환경 변수를 통해 Git-mode가 켜져 있습니다 — 저장 내용은 {repo}에 커밋됩니다.",
+      "unavailableTitle": "이 배포에서는 GitHub 연결이 활성화되어 있지 않습니다",
+      "unavailable": "원클릭 연결을 사용하려면 <code>GITHUB_OAUTH_CLIENT_ID</code>(공유 GitHub OAuth App 클라이언트 ID)를 설정하세요. 그 전까지는 아래의 GITHUB_* 환경 변수를 사용하세요.",
+      "step1": "{link}을(를) 열고 이 코드를 입력하세요:",
+      "openGithub": "GitHub 열기",
+      "copyCode": "복사",
+      "copied": "복사됨",
+      "waiting": "승인을 기다리는 중…",
+      "cancel": "취소",
+      "error": "연결할 수 없습니다 ({error}). 다시 시도하세요.",
+      "expired": "코드가 만료되었습니다. 다시 시도하세요."
     }
   },
   "adminKnowledge": {

@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Copiază",
       "copied": "Copiat"
+    },
+    "connect": {
+      "cardTitle": "Editează-ți site-ul live",
+      "cardDescription": "Conectează GitHub, iar salvările din Studio se comit în repo-ul tău și redeployează — fără token, fără variabile de mediu de setat.",
+      "connectButton": "Conectează GitHub",
+      "connecting": "Se pornește…",
+      "yourRepo": "repo-ul tău",
+      "connected": "GitHub conectat",
+      "connectedAs": "Conectat ca {login}",
+      "committingTo": "salvările se comit în {repo} și redeployează",
+      "committingHint": "După conectare, salvările din Studio se comit în {repo} și redeployează — live în aproximativ un minut.",
+      "disconnect": "Deconectează",
+      "envMode": "Modul Git-mode e activat prin variabile de mediu — salvările se comit în {repo}.",
+      "unavailableTitle": "Conectarea la GitHub nu e activată pe acest deploy",
+      "unavailable": "Setează <code>GITHUB_OAUTH_CLIENT_ID</code> (id-ul de client al unei aplicații GitHub OAuth App partajate) ca să activezi conectarea cu un clic. Până atunci, folosește variabilele de mediu GITHUB_* de mai jos.",
+      "step1": "Deschide {link} și introdu acest cod:",
+      "openGithub": "Deschide GitHub",
+      "copyCode": "Copiază",
+      "copied": "Copiat",
+      "waiting": "Se așteaptă autorizarea ta…",
+      "cancel": "Anulează",
+      "error": "Conectarea a eșuat ({error}). Încearcă din nou.",
+      "expired": "Codul a expirat. Încearcă din nou."
     }
   },
   "adminKnowledge": {

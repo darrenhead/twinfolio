@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Copiar",
       "copied": "Copiado"
+    },
+    "connect": {
+      "cardTitle": "Edita tu sitio en vivo",
+      "cardDescription": "Conecta GitHub y, al guardar en el Studio, se hará commit en tu repositorio y se volverá a desplegar. Sin token ni variables de entorno.",
+      "connectButton": "Conectar GitHub",
+      "connecting": "Iniciando…",
+      "yourRepo": "tu repositorio",
+      "connected": "GitHub conectado",
+      "connectedAs": "Conectado como {login}",
+      "committingTo": "guardar hace commit en {repo} y vuelve a desplegar",
+      "committingHint": "Tras conectar, guardar en el Studio hace commit en {repo} y vuelve a desplegar: en vivo en aproximadamente un minuto.",
+      "disconnect": "Desconectar",
+      "envMode": "El modo Git está activo mediante variables de entorno: guardar hace commit en {repo}.",
+      "unavailableTitle": "La conexión con GitHub no está habilitada en este despliegue",
+      "unavailable": "Define <code>GITHUB_OAUTH_CLIENT_ID</code> (el client id de una GitHub OAuth App compartida) para habilitar la conexión con un clic. Hasta entonces, usa las variables de entorno GITHUB_* de abajo.",
+      "step1": "Abre {link} e introduce este código:",
+      "openGithub": "Abrir GitHub",
+      "copyCode": "Copiar",
+      "copied": "Copiado",
+      "waiting": "Esperando a que autorices…",
+      "cancel": "Cancelar",
+      "error": "No se pudo conectar ({error}). Inténtalo de nuevo.",
+      "expired": "Ese código caducó. Inténtalo de nuevo."
     }
   },
   "adminKnowledge": {

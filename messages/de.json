@@ -678,6 +678,29 @@
     "copyButton": {
       "copy": "Kopieren",
       "copied": "Kopiert"
+    },
+    "connect": {
+      "cardTitle": "Deine Live-Seite bearbeiten",
+      "cardDescription": "Verbinde GitHub – dann committen die Speicherungen im Studio in dein Repo und deployen neu. Kein Token, keine Umgebungsvariablen nötig.",
+      "connectButton": "GitHub verbinden",
+      "connecting": "Wird gestartet…",
+      "yourRepo": "dein Repo",
+      "connected": "GitHub verbunden",
+      "connectedAs": "Verbunden als {login}",
+      "committingTo": "Speicherungen committen in {repo} und deployen neu",
+      "committingHint": "Nach dem Verbinden committen Studio-Speicherungen in {repo} und deployen neu – live in etwa einer Minute.",
+      "disconnect": "Trennen",
+      "envMode": "Git-Modus ist über Umgebungsvariablen aktiv – Speicherungen committen in {repo}.",
+      "unavailableTitle": "GitHub-Verbindung ist bei diesem Deploy nicht aktiviert",
+      "unavailable": "Setze <code>GITHUB_OAUTH_CLIENT_ID</code> (die Client-ID einer geteilten GitHub OAuth App), um die Ein-Klick-Verbindung zu aktivieren. Bis dahin nutze die GITHUB_*-Umgebungsvariablen unten.",
+      "step1": "Öffne {link} und gib diesen Code ein:",
+      "openGithub": "GitHub öffnen",
+      "copyCode": "Kopieren",
+      "copied": "Kopiert",
+      "waiting": "Warte auf deine Autorisierung…",
+      "cancel": "Abbrechen",
+      "error": "Verbindung fehlgeschlagen ({error}). Versuche es erneut.",
+      "expired": "Dieser Code ist abgelaufen. Versuche es erneut."
     }
   },
   "adminKnowledge": {
