@@ -6,10 +6,10 @@ import { GoogleGenAI } from "@google/genai";
 import { isAdminRequest } from "@/lib/auth/admin";
 import { isSameOrigin } from "@/lib/auth/same-origin";
 import { config } from "@/lib/config";
-import { canWriteEnv } from "@/lib/keys/env-file";
+import { canWriteEnv, setEnvLocalKeys } from "@/lib/keys/env-file";
 import { CORPUS_EXTS, isIndexable, isRichExt } from "@/lib/rag/corpus-formats";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
-import { uploadFilesToStore } from "@/lib/rag/file-search-index";
+import { getOrCreateStore, uploadFilesToStore } from "@/lib/rag/file-search-index";
 import { buildLocalIndex } from "@/lib/rag/local-index";
 import { blobEnabled, canWriteVectors } from "@/lib/rag/vectors-file";
 import { writeCorpusFile } from "@/lib/rag/corpus-store";
@@ -39,17 +39,36 @@ const MAX_TOTAL_BYTES = 100 * 1024 * 1024; // 100MB aggregate
  *     Blob path (prod) can't incrementally index here.
  *   • none backend / no key / read-only → nothing to do.
  */
-async function autoIndex(newFilePaths: string[], useBlob: boolean): Promise<boolean> {
-  if (config.rag.backend === "local") {
+async function autoIndex(
+  newFilePaths: string[],
+  useBlob: boolean,
+  backend: "local" | "filesearch" | "none",
+): Promise<boolean> {
+  if (backend === "local") {
     if (!canWriteVectors()) return false;
     await buildLocalIndex();
     return true;
   }
-  if (config.rag.backend === "filesearch") {
+  if (backend === "filesearch") {
     const apiKey = resolveGeminiApiKey();
-    const storeName = config.rag.storeName.trim();
-    if (!apiKey || !storeName || useBlob || newFilePaths.length === 0) return false;
+    if (!apiKey || useBlob || newFilePaths.length === 0) return false;
     const ai = new GoogleGenAI({ apiKey });
+    // Auto-provision on the FIRST upload so a dropped PDF/doc indexes with no
+    // separate "Re-index" trip. getOrCreateStore reuses the configured store
+    // when present and creates one otherwise; we persist the name AND set it on
+    // process.env so the running dev server uses it immediately (config.rag
+    // reads env), which also prevents a second upload from leaking a duplicate
+    // store before an .env reload. Persistence is dev-only (read-only fs in prod).
+    let storeName = config.rag.storeName.trim();
+    if (!storeName) {
+      const created = await getOrCreateStore(ai, `${config.site.name}-corpus`, "");
+      storeName = created.storeName.trim();
+      if (storeName && canWriteEnv()) {
+        setEnvLocalKeys({ GEMINI_FILE_SEARCH_STORE_NAME: storeName });
+        process.env.GEMINI_FILE_SEARCH_STORE_NAME = storeName;
+      }
+    }
+    if (!storeName) return false;
     await uploadFilesToStore(ai, storeName, newFilePaths);
     return true;
   }
@@ -121,6 +140,15 @@ export async function POST(req: Request) {
   // `project-<slug>-<name>.md` so the public project page can list them. Absent
   // → a normal global corpus upload (unchanged path).
   const slug = sanitizeSlug(new URL(req.url).searchParams.get("slug") ?? "");
+
+  // Optional ?backend= override (local|filesearch): onboarding uploads happen
+  // BEFORE the chosen backend is saved to twinfolio.json, so the dropzone passes
+  // the draft backend to index immediately. Falls back to the persisted config.
+  const backendParam = new URL(req.url).searchParams.get("backend");
+  const effectiveBackend: "local" | "filesearch" | "none" =
+    backendParam === "local" || backendParam === "filesearch"
+      ? backendParam
+      : config.rag.backend;
 
   let form: FormData;
   try {
@@ -196,18 +224,18 @@ export async function POST(req: Request) {
       );
     }
     // Refresh the twin's memory immediately (best-effort — never fail the upload).
-    const indexed = await autoIndex(writtenPaths, useBlob).catch((err) => {
+    const indexed = await autoIndex(writtenPaths, useBlob, effectiveBackend).catch((err) => {
       console.warn("[api/corpus/upload] auto-index failed:", err);
       return false;
     });
     // Honesty: which just-saved files won't actually GROUND on the current backend
     // (e.g. a PDF on the Local backend)? The client surfaces these + a nudge so the
     // success toast never claims a file is in memory when it isn't.
-    const unindexable = written.filter((n) => !isIndexable(n, config.rag.backend));
+    const unindexable = written.filter((n) => !isIndexable(n, effectiveBackend));
     const unindexableNote =
       unindexable.length === 0
         ? undefined
-        : config.rag.backend === "none"
+        : effectiveBackend === "none"
           ? "Retrieval is off — turn on Local or File Search in Settings to ground your corpus."
           : "Local memory grounds text & images. PDFs and Office docs need the File Search backend.";
     return NextResponse.json({

@@ -165,7 +165,12 @@ export async function POST(req: Request) {
     // Dev: persist so the store is wired up with no restart. Prod: read-only fs,
     // so return the name with a note to set the env var on the host.
     if (canWriteEnv()) {
-      if (!reused) setEnvLocalKeys({ GEMINI_FILE_SEARCH_STORE_NAME: storeName });
+      if (!reused) {
+        setEnvLocalKeys({ GEMINI_FILE_SEARCH_STORE_NAME: storeName });
+        // Make the new store live in THIS process so retrieval + further uploads
+        // use it right away (config.rag.storeName reads env) — no restart needed.
+        process.env.GEMINI_FILE_SEARCH_STORE_NAME = storeName;
+      }
       return NextResponse.json({
         ok: true,
         storeName,

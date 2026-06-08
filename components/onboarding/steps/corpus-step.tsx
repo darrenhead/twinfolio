@@ -240,7 +240,12 @@ function StoryFiles({
       Array.from(files).forEach((f) => form.append("files", f));
       setBusy(true);
       try {
-        const res = await fetch("/api/corpus/upload", { method: "POST", body: form });
+        // Pass the DRAFT backend so an onboarding upload indexes into the chosen
+      // store even before the config is saved (auto-provisions File Search).
+      const res = await fetch(`/api/corpus/upload?backend=${encodeURIComponent(backend)}`, {
+        method: "POST",
+        body: form,
+      });
         const data = (await res.json().catch(() => null)) as
           | { count?: number; message?: string; error?: string }
           | null;
@@ -256,7 +261,7 @@ function StoryFiles({
         setBusy(false);
       }
     },
-    [onUploaded, t],
+    [onUploaded, t, backend],
   );
 
   return (
