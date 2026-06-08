@@ -1134,11 +1134,11 @@
       "next": "Next",
       "saving": "Saving…",
       "saved": "Saved",
-      "finishAndSave": "Finish & save"
+      "finishAndSave": "Finish & save",
+      "saveAndContinue": "Save & continue",
+      "skip": "Skip onboarding"
     },
     "preview": {
-      "show": "Preview your site",
-      "hide": "Hide preview",
       "liveLabel": "Live preview",
       "defaultName": "Your Name",
       "defaultRole": "Your Role",
@@ -1151,7 +1151,10 @@
       "projects": "Projects",
       "recent": "Recent",
       "recentChatExample": "What have you built recently?",
-      "heroGreeting": "Hey, I'm {firstName}."
+      "heroGreeting": "Hey, I'm {firstName}.",
+      "tabEdit": "Edit",
+      "tabPreview": "Preview",
+      "tabsLabel": "Switch between editing and preview"
     },
     "previewMode": {
       "light": "Light",
@@ -1191,9 +1194,9 @@
         "blurb": "Daily caps so your AI budget stays in your control."
       },
       "corpus": {
-        "label": "Memory",
+        "label": "Knowledge",
         "title": "Give it your story",
-        "blurb": "Let your twin interview you — or paste / upload a few things. You can skip this."
+        "blurb": "Upload documents or let your twin interview you — it all becomes searchable knowledge. You can skip this and add it later."
       },
       "review": {
         "label": "Review",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Loading catalog…",
       "catalogFailed": "Couldn't load the live catalog — enter an OpenRouter model id directly.",
       "pickerPlaceholder": "Select the default model…",
-      "freeNote": "<strong>Free models work great here.</strong> OpenRouter's $0 models run over the same chat API (rate-limited — roughly 20/min and 50/day, ~1,000/day once you've added $10 in credits). Your twin's memory runs on Gemini File Search either way, so a free model has no effect on retrieval."
+      "freeNote": "<strong>Free models work great here.</strong> OpenRouter's $0 models run over the same chat API (rate-limited — roughly 20/min and 50/day, ~1,000/day once you've added $10 in credits). Your twin's memory runs on Gemini File Search either way, so a free model has no effect on retrieval.",
+      "whyKey": "<strong>Your twin thinks through OpenRouter.</strong> One key unlocks hundreds of models — many free (start at openrouter.ai/keys). Without it, chat still works with a friendly demo reply, but your twin can't actually answer as you."
     },
     "usage": {
       "intro": "Your twin runs on <your>your</your> AI budget. These caps stop a single visitor — or a busy day — from running it dry.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Connect your keys",
-        "description": "Needed for the interview, chat, and memory — saved to your environment, never shown again.",
-        "intro": "Your twin <talks>talks</talks> through OpenRouter and <remembers>remembers</remembers> through Gemini File Search — a managed, no-database store.",
+        "title": "Connect Gemini",
+        "description": "Powers searchable memory and the optional voice interview — saved to your environment, never shown again. Optional: your twin still works without it.",
+        "intro": "Gemini File Search is how your twin <remembers>remembers</remembers> — a managed, no-database store. The same key also unlocks the realtime voice interview.",
         "openrouterLabel": "OpenRouter API key",
         "geminiLabel": "Gemini API key"
       },
       "interview": {
         "title": "Let your twin interview you",
         "recommended": "Recommended",
-        "descriptionVoice": "A realtime voice chat (or type instead) — it asks about your work and turns your answers into rich corpus entries, right here in a few minutes.",
-        "descriptionText": "It asks about your work and turns your answers into rich corpus entries — the most context you can give it, in a few minutes.",
+        "descriptionVoice": "A realtime voice chat (or type instead) that asks about your work and turns your answers into rich knowledge entries, right here in a few minutes.",
+        "descriptionText": "A text chat that asks about your work and turns your answers into rich knowledge entries — the most context you can give it, in a few minutes. Add a Gemini key for realtime voice.",
         "startButton": "Start interview",
-        "needKey": "Add an OpenRouter key (text) or a Gemini key (voice) above to enable it.",
-        "textReady": "Text interview ready. Add a Gemini key above for realtime voice."
+        "needKey": "Add an OpenRouter key in the Models step to start the text interview — a Gemini key here adds realtime voice.",
+        "textReady": "Text interview ready. Add a Gemini key above for realtime voice.",
+        "voiceReady": "Voice and text are both ready — start whenever you like."
       },
       "manual": {
         "title": "Or add it yourself",
@@ -1376,7 +1381,7 @@
         "identity": "Identity",
         "look": "Look",
         "models": "Models",
-        "memoryAndKeys": "Memory & keys"
+        "memoryAndKeys": "Knowledge & keys"
       },
       "rows": {
         "name": "Name",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Deploy to Vercel",
       "deployDesc": "Import your new repo on Vercel to get a live URL.",
       "deployButton": "Open Vercel import",
-      "doneNote": "After Vercel deploys, edit your live site any time from /admin → Connect GitHub."
+      "doneNote": "After Vercel deploys, edit your live site any time from /admin → Connect GitHub.",
+      "admin": {
+        "title": "Protect your admin",
+        "description": "Set a password so only you can open /admin on your live site. Without it, anyone who visits /admin can edit your content.",
+        "label": "Admin password",
+        "placeholder": "Choose a strong password",
+        "save": "Save password",
+        "saving": "Saving…",
+        "saved": "Password set",
+        "remove": "Remove",
+        "removing": "Removing…",
+        "note": "Saved to your local .env.local as ADMIN_TOKEN (gitignored). In production, set ADMIN_TOKEN in your host's environment variables instead.",
+        "showLabel": "Show password",
+        "hideLabel": "Hide password"
+      }
     }
   },
   "interview": {

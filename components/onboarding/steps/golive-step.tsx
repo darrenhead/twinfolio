@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { CheckCircle2, ExternalLink, Github, Loader2, Rocket } from "lucide-react";
+import { CheckCircle2, ExternalLink, Github, Loader2, Lock, Rocket } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import type { StepProps } from "@/components/onboarding/types";
+import { AdminTokenField } from "@/components/onboarding/admin-token-field";
 import { GitHubConnect } from "@/components/admin/github-connect";
 import { Button } from "@/components/ui/button";
 import {
@@ -49,6 +50,9 @@ export function GoLiveStep({ draft }: StepProps) {
   const [errorKey, setErrorKey] = useState<string>("");
   const [repo, setRepo] = useState<string>("");
   const [repoUrl, setRepoUrl] = useState<string>("");
+  // ServerFlags doesn't carry an admin flag, so track "set" optimistically —
+  // flips true after a successful save (same approach the models step uses).
+  const [adminSet, setAdminSet] = useState<boolean>(false);
 
   const publish = useCallback(async () => {
     const name = repoName.trim();
@@ -88,6 +92,20 @@ export function GoLiveStep({ draft }: StepProps) {
 
   return (
     <div className="space-y-8">
+      {/* 0) Protect /admin — set a password BEFORE going live so the deployed
+          Studio isn't open to everyone. */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Lock className="h-4 w-4" /> {t("golive.admin.title")}
+          </CardTitle>
+          <CardDescription>{t("golive.admin.description")}</CardDescription>
+        </CardHeader>
+        <CardContent className="text-sm">
+          <AdminTokenField present={adminSet} onSaved={() => setAdminSet(true)} />
+        </CardContent>
+      </Card>
+
       {/* 1) Connect GitHub — reuse the Studio's device-flow island. */}
       <div className="space-y-3">
         <p className="text-sm text-muted-foreground leading-relaxed">

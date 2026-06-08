@@ -1134,11 +1134,11 @@
       "next": "Tiếp",
       "saving": "Đang lưu…",
       "saved": "Đã lưu",
-      "finishAndSave": "Hoàn tất & lưu"
+      "finishAndSave": "Hoàn tất & lưu",
+      "saveAndContinue": "Lưu & tiếp tục",
+      "skip": "Bỏ qua thiết lập"
     },
     "preview": {
-      "show": "Xem trước trang web của bạn",
-      "hide": "Ẩn bản xem trước",
       "liveLabel": "Xem trước trực tiếp",
       "defaultName": "Tên của bạn",
       "defaultRole": "Vai trò của bạn",
@@ -1151,7 +1151,10 @@
       "projects": "Dự án",
       "recent": "Gần đây",
       "recentChatExample": "Gần đây bạn đã xây dựng gì?",
-      "heroGreeting": "Chào bạn, tôi là {firstName}."
+      "heroGreeting": "Chào bạn, tôi là {firstName}.",
+      "tabEdit": "Sửa",
+      "tabPreview": "Xem trước",
+      "tabsLabel": "Chuyển giữa chỉnh sửa và xem trước"
     },
     "previewMode": {
       "light": "Sáng",
@@ -1191,9 +1194,9 @@
         "blurb": "Hạn mức hằng ngày để ngân sách AI của bạn luôn nằm trong tầm kiểm soát."
       },
       "corpus": {
-        "label": "Trí nhớ",
+        "label": "Kiến thức",
         "title": "Trao cho nó câu chuyện của bạn",
-        "blurb": "Để bản sao phỏng vấn bạn — hoặc dán / tải lên vài thứ. Bạn có thể bỏ qua bước này."
+        "blurb": "Tải tài liệu lên hoặc để bản sao phỏng vấn bạn — tất cả đều trở thành kiến thức có thể tìm kiếm. Bạn có thể bỏ qua bước này và thêm sau."
       },
       "review": {
         "label": "Xem lại",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Đang tải danh mục…",
       "catalogFailed": "Không tải được danh mục trực tiếp — hãy nhập trực tiếp một model id của OpenRouter.",
       "pickerPlaceholder": "Chọn mô hình mặc định…",
-      "freeNote": "<strong>Các mô hình miễn phí hoạt động rất tốt ở đây.</strong> Các mô hình $0 của OpenRouter chạy trên cùng API trò chuyện (có giới hạn tốc độ — khoảng 20/phút và 50/ngày, ~1.000/ngày khi bạn đã nạp $10 tín dụng). Trí nhớ của bản sao chạy trên Gemini File Search dù thế nào, nên một mô hình miễn phí không ảnh hưởng đến việc truy xuất."
+      "freeNote": "<strong>Các mô hình miễn phí hoạt động rất tốt ở đây.</strong> Các mô hình $0 của OpenRouter chạy trên cùng API trò chuyện (có giới hạn tốc độ — khoảng 20/phút và 50/ngày, ~1.000/ngày khi bạn đã nạp $10 tín dụng). Trí nhớ của bản sao chạy trên Gemini File Search dù thế nào, nên một mô hình miễn phí không ảnh hưởng đến việc truy xuất.",
+      "whyKey": "<strong>Bản sao của bạn suy nghĩ thông qua OpenRouter.</strong> Một khóa mở khóa hàng trăm mô hình — nhiều mô hình miễn phí (bắt đầu tại openrouter.ai/keys). Nếu thiếu nó, phần trò chuyện vẫn hoạt động với một câu trả lời demo thân thiện, nhưng bản sao của bạn không thể thực sự trả lời thay bạn."
     },
     "usage": {
       "intro": "Bản sao của bạn chạy bằng <your>ngân sách AI của bạn</your>. Các hạn mức này ngăn một khách truy cập đơn lẻ — hoặc một ngày bận rộn — làm cạn kiệt nó.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Kết nối các khóa của bạn",
-        "description": "Cần cho phỏng vấn, trò chuyện và trí nhớ — được lưu vào môi trường của bạn, không bao giờ hiển thị lại.",
-        "intro": "Bản sao của bạn <talks>nói</talks> qua OpenRouter và <remembers>ghi nhớ</remembers> qua Gemini File Search — một kho được quản lý, không cần cơ sở dữ liệu.",
+        "title": "Kết nối Gemini",
+        "description": "Vận hành trí nhớ có thể tìm kiếm và buổi phỏng vấn bằng giọng nói tùy chọn — được lưu vào môi trường của bạn, không bao giờ hiển thị lại. Tùy chọn: bản sao của bạn vẫn hoạt động mà không cần nó.",
+        "intro": "Gemini File Search là cách bản sao của bạn <remembers>ghi nhớ</remembers> — một kho được quản lý, không cần cơ sở dữ liệu. Cùng một khóa cũng mở khóa buổi phỏng vấn bằng giọng nói thời gian thực.",
         "openrouterLabel": "Khóa API OpenRouter",
         "geminiLabel": "Khóa API Gemini"
       },
       "interview": {
         "title": "Để bản sao phỏng vấn bạn",
         "recommended": "Khuyến nghị",
-        "descriptionVoice": "Một cuộc trò chuyện bằng giọng nói thời gian thực (hoặc gõ thay thế) — nó hỏi về công việc của bạn và biến câu trả lời của bạn thành các mục dữ liệu phong phú, ngay tại đây trong vài phút.",
-        "descriptionText": "Nó hỏi về công việc của bạn và biến câu trả lời của bạn thành các mục dữ liệu phong phú — ngữ cảnh nhiều nhất bạn có thể trao cho nó, trong vài phút.",
+        "descriptionVoice": "Một cuộc trò chuyện bằng giọng nói thời gian thực (hoặc gõ thay thế) hỏi về công việc của bạn và biến câu trả lời của bạn thành các mục kiến thức phong phú, ngay tại đây trong vài phút.",
+        "descriptionText": "Một cuộc trò chuyện bằng văn bản hỏi về công việc của bạn và biến câu trả lời của bạn thành các mục kiến thức phong phú — ngữ cảnh nhiều nhất bạn có thể trao cho nó, trong vài phút. Thêm khóa Gemini để có giọng nói thời gian thực.",
         "startButton": "Bắt đầu phỏng vấn",
-        "needKey": "Thêm khóa OpenRouter (văn bản) hoặc khóa Gemini (giọng nói) ở trên để bật nó.",
-        "textReady": "Phỏng vấn văn bản đã sẵn sàng. Thêm khóa Gemini ở trên để có giọng nói thời gian thực."
+        "needKey": "Thêm khóa OpenRouter ở bước Mô hình để bắt đầu phỏng vấn văn bản — một khóa Gemini ở đây sẽ thêm giọng nói thời gian thực.",
+        "textReady": "Phỏng vấn văn bản đã sẵn sàng. Thêm khóa Gemini ở trên để có giọng nói thời gian thực.",
+        "voiceReady": "Cả giọng nói và văn bản đều đã sẵn sàng — bắt đầu bất cứ khi nào bạn muốn."
       },
       "manual": {
         "title": "Hoặc tự thêm",
@@ -1376,7 +1381,7 @@
         "identity": "Danh tính",
         "look": "Diện mạo",
         "models": "Mô hình",
-        "memoryAndKeys": "Trí nhớ & khóa"
+        "memoryAndKeys": "Kiến thức & khóa"
       },
       "rows": {
         "name": "Tên",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Triển khai lên Vercel",
       "deployDesc": "Nhập kho lưu trữ mới của bạn trên Vercel để có một đường dẫn trực tiếp.",
       "deployButton": "Mở nhập từ Vercel",
-      "doneNote": "Sau khi Vercel triển khai xong, bạn có thể chỉnh sửa trang trực tiếp bất cứ lúc nào từ /admin → Kết nối GitHub."
+      "doneNote": "Sau khi Vercel triển khai xong, bạn có thể chỉnh sửa trang trực tiếp bất cứ lúc nào từ /admin → Kết nối GitHub.",
+      "admin": {
+        "title": "Bảo vệ trang quản trị của bạn",
+        "description": "Đặt mật khẩu để chỉ mình bạn có thể mở /admin trên trang web đang chạy của bạn. Nếu thiếu nó, bất kỳ ai truy cập /admin đều có thể chỉnh sửa nội dung của bạn.",
+        "label": "Mật khẩu quản trị",
+        "placeholder": "Chọn một mật khẩu mạnh",
+        "save": "Lưu mật khẩu",
+        "saving": "Đang lưu…",
+        "saved": "Đã đặt mật khẩu",
+        "remove": "Gỡ bỏ",
+        "removing": "Đang gỡ bỏ…",
+        "note": "Được lưu vào .env.local cục bộ của bạn dưới dạng ADMIN_TOKEN (gitignored). Khi sản xuất, hãy đặt ADMIN_TOKEN trong biến môi trường của máy chủ thay vào đó.",
+        "showLabel": "Hiện mật khẩu",
+        "hideLabel": "Ẩn mật khẩu"
+      }
     }
   },
   "interview": {

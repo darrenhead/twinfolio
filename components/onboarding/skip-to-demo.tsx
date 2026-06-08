@@ -13,7 +13,15 @@ import { cn } from "@/lib/utils";
  * auto-redirecting back here, then navigates to the public site so the visitor
  * lands on the live (example) demo.
  */
-export function SkipToDemo({ className }: { className?: string }) {
+export function SkipToDemo({
+  className,
+  labelKey = "skipToDemo",
+}: {
+  className?: string;
+  /** i18n key (under "onboarding") for the link text. Defaults to the header's
+   *  "Explore the demo instead"; the footer reuses this with "nav.skip". */
+  labelKey?: string;
+}) {
   const t = useTranslations("onboarding");
   const router = useRouter();
 
@@ -31,7 +39,7 @@ export function SkipToDemo({ className }: { className?: string }) {
         className,
       )}
     >
-      {t("skipToDemo")}
+      {t(labelKey)}
     </button>
   );
 }

@@ -1134,11 +1134,11 @@
       "next": "Næste",
       "saving": "Gemmer…",
       "saved": "Gemt",
-      "finishAndSave": "Afslut & gem"
+      "finishAndSave": "Afslut & gem",
+      "saveAndContinue": "Gem og fortsæt",
+      "skip": "Spring onboarding over"
     },
     "preview": {
-      "show": "Forhåndsvis din side",
-      "hide": "Skjul forhåndsvisning",
       "liveLabel": "Live-forhåndsvisning",
       "defaultName": "Dit navn",
       "defaultRole": "Din rolle",
@@ -1151,7 +1151,10 @@
       "projects": "Projekter",
       "recent": "Seneste",
       "recentChatExample": "Hvad har du bygget for nylig?",
-      "heroGreeting": "Hej, jeg er {firstName}."
+      "heroGreeting": "Hej, jeg er {firstName}.",
+      "tabEdit": "Rediger",
+      "tabPreview": "Forhåndsvisning",
+      "tabsLabel": "Skift mellem redigering og forhåndsvisning"
     },
     "previewMode": {
       "light": "Lys",
@@ -1191,9 +1194,9 @@
         "blurb": "Daglige lofter, så dit AI-budget forbliver under din kontrol."
       },
       "corpus": {
-        "label": "Hukommelse",
+        "label": "Viden",
         "title": "Giv den din historie",
-        "blurb": "Lad din twin interviewe dig — eller indsæt / upload nogle få ting. Du kan springe dette over."
+        "blurb": "Upload dokumenter eller lad din twin interviewe dig — det hele bliver til søgbar viden. Du kan springe dette over og tilføje det senere."
       },
       "review": {
         "label": "Gennemgang",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Indlæser katalog…",
       "catalogFailed": "Kunne ikke indlæse live-kataloget — indtast et OpenRouter-model-id direkte.",
       "pickerPlaceholder": "Vælg standardmodellen…",
-      "freeNote": "<strong>Gratis modeller fungerer fint her.</strong> OpenRouters $0-modeller kører over den samme chat-API (ratebegrænset — ca. 20/min og 50/dag, ~1.000/dag når du har tilføjet $10 i kredit). Din twins hukommelse kører på Gemini File Search uanset hvad, så en gratis model har ingen effekt på søgningen."
+      "freeNote": "<strong>Gratis modeller fungerer fint her.</strong> OpenRouters $0-modeller kører over den samme chat-API (ratebegrænset — ca. 20/min og 50/dag, ~1.000/dag når du har tilføjet $10 i kredit). Din twins hukommelse kører på Gemini File Search uanset hvad, så en gratis model har ingen effekt på søgningen.",
+      "whyKey": "<strong>Din twin tænker gennem OpenRouter.</strong> Én nøgle låser op for hundredvis af modeller — mange gratis (start på openrouter.ai/keys). Uden den virker chatten stadig med et venligt demo-svar, men din twin kan ikke faktisk svare som dig."
     },
     "usage": {
       "intro": "Din twin kører på <your>dit</your> AI-budget. Disse lofter forhindrer en enkelt besøgende — eller en travl dag — i at tømme det.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Forbind dine nøgler",
-        "description": "Nødvendigt til interviewet, chatten og hukommelsen — gemmes i dit miljø, vises aldrig igen.",
-        "intro": "Din twin <talks>taler</talks> gennem OpenRouter og <remembers>husker</remembers> gennem Gemini File Search — et administreret lager uden database.",
+        "title": "Forbind Gemini",
+        "description": "Driver søgbar hukommelse og det valgfrie stemmeinterview — gemmes i dit miljø, vises aldrig igen. Valgfrit: din twin virker stadig uden den.",
+        "intro": "Gemini File Search er måden, din twin <remembers>husker</remembers> på — et administreret lager uden database. Den samme nøgle låser også op for stemmeinterviewet i realtid.",
         "openrouterLabel": "OpenRouter API-nøgle",
         "geminiLabel": "Gemini API-nøgle"
       },
       "interview": {
         "title": "Lad din twin interviewe dig",
         "recommended": "Anbefalet",
-        "descriptionVoice": "En stemmechat i realtid (eller skriv i stedet) — den spørger om dit arbejde og forvandler dine svar til rige korpusposter, lige her på få minutter.",
-        "descriptionText": "Den spørger om dit arbejde og forvandler dine svar til rige korpusposter — den mest kontekst, du kan give den, på få minutter.",
+        "descriptionVoice": "En stemmechat i realtid (eller skriv i stedet), der spørger om dit arbejde og forvandler dine svar til rige videnposter, lige her på få minutter.",
+        "descriptionText": "En tekstchat, der spørger om dit arbejde og forvandler dine svar til rige videnposter — den mest kontekst, du kan give den, på få minutter. Tilføj en Gemini-nøgle for stemme i realtid.",
         "startButton": "Start interview",
-        "needKey": "Tilføj en OpenRouter-nøgle (tekst) eller en Gemini-nøgle (stemme) ovenfor for at aktivere det.",
-        "textReady": "Tekstinterview klar. Tilføj en Gemini-nøgle ovenfor for stemme i realtid."
+        "needKey": "Tilføj en OpenRouter-nøgle i Modeller-trinnet for at starte tekstinterviewet — en Gemini-nøgle her tilføjer stemme i realtid.",
+        "textReady": "Tekstinterview klar. Tilføj en Gemini-nøgle ovenfor for stemme i realtid.",
+        "voiceReady": "Stemme og tekst er begge klar — start, når du vil."
       },
       "manual": {
         "title": "Eller tilføj det selv",
@@ -1376,7 +1381,7 @@
         "identity": "Identitet",
         "look": "Udseende",
         "models": "Modeller",
-        "memoryAndKeys": "Hukommelse & nøgler"
+        "memoryAndKeys": "Viden & nøgler"
       },
       "rows": {
         "name": "Navn",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Deploy til Vercel",
       "deployDesc": "Importér dit nye repository på Vercel for at få en live-URL.",
       "deployButton": "Åbn Vercel-import",
-      "doneNote": "Når Vercel har deployet, kan du redigere dit live-site når som helst via /admin → Forbind GitHub."
+      "doneNote": "Når Vercel har deployet, kan du redigere dit live-site når som helst via /admin → Forbind GitHub.",
+      "admin": {
+        "title": "Beskyt din admin",
+        "description": "Angiv en adgangskode, så kun du kan åbne /admin på dit live-site. Uden den kan enhver, der besøger /admin, redigere dit indhold.",
+        "label": "Admin-adgangskode",
+        "placeholder": "Vælg en stærk adgangskode",
+        "save": "Gem adgangskode",
+        "saving": "Gemmer…",
+        "saved": "Adgangskode angivet",
+        "remove": "Fjern",
+        "removing": "Fjerner…",
+        "note": "Gemmes i din lokale .env.local som ADMIN_TOKEN (gitignored). I produktion skal du i stedet angive ADMIN_TOKEN i dit hosts miljøvariabler.",
+        "showLabel": "Vis adgangskode",
+        "hideLabel": "Skjul adgangskode"
+      }
     }
   },
   "interview": {

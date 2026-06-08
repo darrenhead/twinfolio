@@ -1134,11 +1134,11 @@
       "next": "Suivant",
       "saving": "Enregistrement…",
       "saved": "Enregistré",
-      "finishAndSave": "Terminer et enregistrer"
+      "finishAndSave": "Terminer et enregistrer",
+      "saveAndContinue": "Enregistrer et continuer",
+      "skip": "Passer l’intégration"
     },
     "preview": {
-      "show": "Prévisualiser votre site",
-      "hide": "Masquer l’aperçu",
       "liveLabel": "Aperçu en direct",
       "defaultName": "Votre nom",
       "defaultRole": "Votre rôle",
@@ -1151,7 +1151,10 @@
       "projects": "Projets",
       "recent": "Récent",
       "recentChatExample": "Qu’avez-vous créé récemment ?",
-      "heroGreeting": "Bonjour, je suis {firstName}."
+      "heroGreeting": "Bonjour, je suis {firstName}.",
+      "tabEdit": "Modifier",
+      "tabPreview": "Aperçu",
+      "tabsLabel": "Basculer entre l’édition et l’aperçu"
     },
     "previewMode": {
       "light": "Clair",
@@ -1191,9 +1194,9 @@
         "blurb": "Des plafonds quotidiens pour garder votre budget IA sous contrôle."
       },
       "corpus": {
-        "label": "Mémoire",
+        "label": "Connaissances",
         "title": "Donnez-lui votre histoire",
-        "blurb": "Laissez votre jumeau vous interviewer — ou collez / téléversez quelques éléments. Vous pouvez passer cette étape."
+        "blurb": "Téléversez des documents ou laissez votre jumeau vous interviewer — tout devient des connaissances consultables. Vous pouvez passer cette étape et l’ajouter plus tard."
       },
       "review": {
         "label": "Vérification",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Chargement du catalogue…",
       "catalogFailed": "Impossible de charger le catalogue en direct — saisissez directement un identifiant de modèle OpenRouter.",
       "pickerPlaceholder": "Sélectionnez le modèle par défaut…",
-      "freeNote": "<strong>Les modèles gratuits fonctionnent très bien ici.</strong> Les modèles à 0 $ d’OpenRouter passent par la même API de discussion (avec limite de débit — environ 20/min et 50/jour, ~1 000/jour une fois que vous avez ajouté 10 $ de crédits). La mémoire de votre jumeau tourne de toute façon sur Gemini File Search, donc un modèle gratuit n’a aucun effet sur la recherche."
+      "freeNote": "<strong>Les modèles gratuits fonctionnent très bien ici.</strong> Les modèles à 0 $ d’OpenRouter passent par la même API de discussion (avec limite de débit — environ 20/min et 50/jour, ~1 000/jour une fois que vous avez ajouté 10 $ de crédits). La mémoire de votre jumeau tourne de toute façon sur Gemini File Search, donc un modèle gratuit n’a aucun effet sur la recherche.",
+      "whyKey": "<strong>Votre jumeau réfléchit via OpenRouter.</strong> Une seule clé débloque des centaines de modèles — beaucoup gratuits (commencez sur openrouter.ai/keys). Sans elle, la discussion fonctionne quand même avec une réponse de démo conviviale, mais votre jumeau ne peut pas vraiment répondre en votre nom."
     },
     "usage": {
       "intro": "Votre jumeau tourne sur <your>votre</your> budget IA. Ces plafonds empêchent un seul visiteur — ou une journée chargée — de l’épuiser.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Connectez vos clés",
-        "description": "Nécessaires pour l’entretien, la discussion et la mémoire — enregistrées dans votre environnement, jamais affichées à nouveau.",
-        "intro": "Votre jumeau <talks>parle</talks> via OpenRouter et <remembers>se souvient</remembers> via Gemini File Search — un store géré, sans base de données.",
+        "title": "Connecter Gemini",
+        "description": "Alimente la mémoire consultable et l’entretien vocal facultatif — enregistrée dans votre environnement, jamais affichée à nouveau. Facultatif : votre jumeau fonctionne quand même sans elle.",
+        "intro": "Gemini File Search est la façon dont votre jumeau <remembers>se souvient</remembers> — un store géré, sans base de données. La même clé débloque aussi l’entretien vocal en temps réel.",
         "openrouterLabel": "Clé API OpenRouter",
         "geminiLabel": "Clé API Gemini"
       },
       "interview": {
         "title": "Laissez votre jumeau vous interviewer",
         "recommended": "Recommandé",
-        "descriptionVoice": "Une discussion vocale en temps réel (ou tapez à la place) — il vous interroge sur votre travail et transforme vos réponses en riches entrées de corpus, ici même en quelques minutes.",
-        "descriptionText": "Il vous interroge sur votre travail et transforme vos réponses en riches entrées de corpus — le plus de contexte que vous puissiez lui donner, en quelques minutes.",
+        "descriptionVoice": "Une discussion vocale en temps réel (ou tapez à la place) qui vous interroge sur votre travail et transforme vos réponses en riches entrées de connaissances, ici même en quelques minutes.",
+        "descriptionText": "Une discussion textuelle qui vous interroge sur votre travail et transforme vos réponses en riches entrées de connaissances — le plus de contexte que vous puissiez lui donner, en quelques minutes. Ajoutez une clé Gemini pour la voix en temps réel.",
         "startButton": "Démarrer l’entretien",
-        "needKey": "Ajoutez une clé OpenRouter (texte) ou une clé Gemini (voix) ci-dessus pour l’activer.",
-        "textReady": "Entretien textuel prêt. Ajoutez une clé Gemini ci-dessus pour la voix en temps réel."
+        "needKey": "Ajoutez une clé OpenRouter à l’étape Modèles pour démarrer l’entretien textuel — une clé Gemini ici ajoute la voix en temps réel.",
+        "textReady": "Entretien textuel prêt. Ajoutez une clé Gemini ci-dessus pour la voix en temps réel.",
+        "voiceReady": "La voix et le texte sont tous deux prêts — démarrez quand vous voulez."
       },
       "manual": {
         "title": "Ou ajoutez-le vous-même",
@@ -1376,7 +1381,7 @@
         "identity": "Identité",
         "look": "Apparence",
         "models": "Modèles",
-        "memoryAndKeys": "Mémoire et clés"
+        "memoryAndKeys": "Connaissances et clés"
       },
       "rows": {
         "name": "Nom",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Déployer sur Vercel",
       "deployDesc": "Importez votre nouveau dépôt sur Vercel pour obtenir une URL en ligne.",
       "deployButton": "Ouvrir l’import Vercel",
-      "doneNote": "Une fois Vercel déployé, modifiez votre site en ligne à tout moment depuis /admin → Connecter GitHub."
+      "doneNote": "Une fois Vercel déployé, modifiez votre site en ligne à tout moment depuis /admin → Connecter GitHub.",
+      "admin": {
+        "title": "Protégez votre administration",
+        "description": "Définissez un mot de passe pour que vous seul puissiez ouvrir /admin sur votre site en ligne. Sans lui, quiconque visite /admin peut modifier votre contenu.",
+        "label": "Mot de passe administrateur",
+        "placeholder": "Choisissez un mot de passe fort",
+        "save": "Enregistrer le mot de passe",
+        "saving": "Enregistrement…",
+        "saved": "Mot de passe défini",
+        "remove": "Retirer",
+        "removing": "Suppression…",
+        "note": "Enregistré dans votre .env.local local sous ADMIN_TOKEN (gitignored). En production, définissez plutôt ADMIN_TOKEN dans les variables d’environnement de votre hébergeur.",
+        "showLabel": "Afficher le mot de passe",
+        "hideLabel": "Masquer le mot de passe"
+      }
     }
   },
   "interview": {

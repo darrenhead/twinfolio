@@ -1134,11 +1134,11 @@
       "next": "Susunod",
       "saving": "Nise-save…",
       "saved": "Na-save",
-      "finishAndSave": "Tapusin at i-save"
+      "finishAndSave": "Tapusin at i-save",
+      "saveAndContinue": "I-save at magpatuloy",
+      "skip": "Laktawan ang onboarding"
     },
     "preview": {
-      "show": "I-preview ang iyong site",
-      "hide": "Itago ang preview",
       "liveLabel": "Live na preview",
       "defaultName": "Ang Iyong Pangalan",
       "defaultRole": "Ang Iyong Tungkulin",
@@ -1151,7 +1151,10 @@
       "projects": "Mga Proyekto",
       "recent": "Kamakailan",
       "recentChatExample": "Ano ang ginawa mo kamakailan?",
-      "heroGreeting": "Kumusta, ako si {firstName}."
+      "heroGreeting": "Kumusta, ako si {firstName}.",
+      "tabEdit": "I-edit",
+      "tabPreview": "Preview",
+      "tabsLabel": "Magpalipat-lipat sa pagitan ng pag-edit at preview"
     },
     "previewMode": {
       "light": "Light",
@@ -1191,9 +1194,9 @@
         "blurb": "Mga pang-araw-araw na limitasyon para manatili sa kontrol mo ang iyong AI budget."
       },
       "corpus": {
-        "label": "Memorya",
+        "label": "Kaalaman",
         "title": "Ibigay ang iyong kuwento",
-        "blurb": "Hayaang interbyuhin ka ng iyong twin — o mag-paste / mag-upload ng ilang bagay. Maaari mo itong laktawan."
+        "blurb": "Mag-upload ng mga dokumento o hayaang i-interview ka ng iyong twin — lahat ito ay nagiging kaalamang masusuri. Maaari mo itong laktawan at idagdag mamaya."
       },
       "review": {
         "label": "Suriin",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Naglo-load ng katalogo…",
       "catalogFailed": "Hindi ma-load ang live na katalogo — maglagay ng OpenRouter model id nang direkta.",
       "pickerPlaceholder": "Piliin ang default na modelo…",
-      "freeNote": "<strong>Mahusay gumana ang mga libreng modelo rito.</strong> Ang $0 na mga modelo ng OpenRouter ay tumatakbo sa parehong chat API (may rate-limit — humigit-kumulang 20/min at 50/araw, ~1,000/araw kapag nakadagdag ka na ng $10 sa credits). Tumatakbo ang memorya ng iyong twin sa Gemini File Search alinmang paraan, kaya walang epekto sa pagkuha ang isang libreng modelo."
+      "freeNote": "<strong>Mahusay gumana ang mga libreng modelo rito.</strong> Ang $0 na mga modelo ng OpenRouter ay tumatakbo sa parehong chat API (may rate-limit — humigit-kumulang 20/min at 50/araw, ~1,000/araw kapag nakadagdag ka na ng $10 sa credits). Tumatakbo ang memorya ng iyong twin sa Gemini File Search alinmang paraan, kaya walang epekto sa pagkuha ang isang libreng modelo.",
+      "whyKey": "<strong>Nag-iisip ang iyong twin sa pamamagitan ng OpenRouter.</strong> Isang key ang nagbubukas ng daan-daang modelo — marami sa mga ito ay libre (magsimula sa openrouter.ai/keys). Kung wala nito, gumagana pa rin ang chat na may magiliw na demo na sagot, pero hindi talaga makakasagot ang iyong twin bilang ikaw."
     },
     "usage": {
       "intro": "Tumatakbo ang iyong twin sa <your>iyong</your> AI budget. Pinipigilan ng mga limitasyong ito ang iisang bisita — o isang abalang araw — na maubos ito.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Ikonekta ang iyong mga key",
-        "description": "Kailangan para sa interbyu, chat, at memorya — naka-save sa iyong environment, hindi na muling ipapakita.",
-        "intro": "Ang iyong twin ay <talks>nagsasalita</talks> sa pamamagitan ng OpenRouter at <remembers>naaalala</remembers> sa pamamagitan ng Gemini File Search — isang managed at walang-database na store.",
+        "title": "Ikonekta ang Gemini",
+        "description": "Nagpapagana sa masusuring memorya at sa opsyonal na voice interview — naka-save sa iyong environment, hindi na muling ipapakita. Opsyonal: gumagana pa rin ang iyong twin kahit wala ito.",
+        "intro": "Ang Gemini File Search ang paraan kung paano <remembers>nakakaalala</remembers> ang iyong twin — isang pinamamahalaang store na walang database. Ang parehong key ay nagbubukas din ng realtime na voice interview.",
         "openrouterLabel": "OpenRouter API key",
         "geminiLabel": "Gemini API key"
       },
       "interview": {
         "title": "Hayaang interbyuhin ka ng iyong twin",
         "recommended": "Inirerekomenda",
-        "descriptionVoice": "Isang realtime na boses na chat (o mag-type na lang) — nagtatanong ito tungkol sa iyong gawa at ginagawang masaganang entry sa corpus ang iyong mga sagot, rito mismo sa loob ng ilang minuto.",
-        "descriptionText": "Nagtatanong ito tungkol sa iyong gawa at ginagawang masaganang entry sa corpus ang iyong mga sagot — ang pinakamaraming konteksto na maibibigay mo, sa loob ng ilang minuto.",
+        "descriptionVoice": "Isang realtime na voice chat (o mag-type na lang) na nagtatanong tungkol sa iyong trabaho at ginagawang mayamang mga entry ng kaalaman ang iyong mga sagot, dito mismo sa loob ng ilang minuto.",
+        "descriptionText": "Isang text chat na nagtatanong tungkol sa iyong trabaho at ginagawang mayamang mga entry ng kaalaman ang iyong mga sagot — ang pinakamaraming konteksto na maibibigay mo rito, sa loob ng ilang minuto. Magdagdag ng Gemini key para sa realtime na boses.",
         "startButton": "Magsimula ng interbyu",
-        "needKey": "Magdagdag ng OpenRouter key (teksto) o Gemini key (boses) sa itaas para paganahin ito.",
-        "textReady": "Handa na ang text interview. Magdagdag ng Gemini key sa itaas para sa realtime na boses."
+        "needKey": "Magdagdag ng OpenRouter key sa hakbang na Models para simulan ang text interview — ang Gemini key dito ay nagdaragdag ng realtime na boses.",
+        "textReady": "Handa na ang text interview. Magdagdag ng Gemini key sa itaas para sa realtime na boses.",
+        "voiceReady": "Handa na ang boses at teksto — magsimula kahit kailan mo gusto."
       },
       "manual": {
         "title": "O idagdag mo mismo",
@@ -1376,7 +1381,7 @@
         "identity": "Pagkakakilanlan",
         "look": "Itsura",
         "models": "Mga Modelo",
-        "memoryAndKeys": "Memorya at mga key"
+        "memoryAndKeys": "Kaalaman at mga key"
       },
       "rows": {
         "name": "Pangalan",
@@ -1466,7 +1471,21 @@
       "deployTitle": "I-deploy sa Vercel",
       "deployDesc": "I-import ang iyong bagong repo sa Vercel para makakuha ng live na URL.",
       "deployButton": "Buksan ang Vercel import",
-      "doneNote": "Pagkatapos mag-deploy ng Vercel, i-edit ang iyong live na site anumang oras mula sa /admin → Connect GitHub."
+      "doneNote": "Pagkatapos mag-deploy ng Vercel, i-edit ang iyong live na site anumang oras mula sa /admin → Connect GitHub.",
+      "admin": {
+        "title": "Protektahan ang iyong admin",
+        "description": "Magtakda ng password para ikaw lang ang makakabukas ng /admin sa iyong live na site. Kung wala nito, kahit sino na bumisita sa /admin ay maaaring mag-edit ng iyong nilalaman.",
+        "label": "Password ng admin",
+        "placeholder": "Pumili ng matibay na password",
+        "save": "I-save ang password",
+        "saving": "Sine-save…",
+        "saved": "Naitakda ang password",
+        "remove": "Alisin",
+        "removing": "Inaalis…",
+        "note": "Naka-save sa iyong lokal na .env.local bilang ADMIN_TOKEN (gitignored). Sa production, itakda ang ADMIN_TOKEN sa mga environment variable ng iyong host sa halip.",
+        "showLabel": "Ipakita ang password",
+        "hideLabel": "Itago ang password"
+      }
     }
   },
   "interview": {

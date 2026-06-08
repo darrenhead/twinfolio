@@ -1134,11 +1134,11 @@
       "next": "Avançar",
       "saving": "Salvando…",
       "saved": "Salvo",
-      "finishAndSave": "Concluir e salvar"
+      "finishAndSave": "Concluir e salvar",
+      "saveAndContinue": "Salvar e continuar",
+      "skip": "Pular integração"
     },
     "preview": {
-      "show": "Pré-visualizar seu site",
-      "hide": "Ocultar prévia",
       "liveLabel": "Prévia ao vivo",
       "defaultName": "Seu Nome",
       "defaultRole": "Seu Cargo",
@@ -1151,7 +1151,10 @@
       "projects": "Projetos",
       "recent": "Recentes",
       "recentChatExample": "O que você construiu recentemente?",
-      "heroGreeting": "Oi, eu sou {firstName}."
+      "heroGreeting": "Oi, eu sou {firstName}.",
+      "tabEdit": "Editar",
+      "tabPreview": "Pré-visualizar",
+      "tabsLabel": "Alternar entre edição e prévia"
     },
     "previewMode": {
       "light": "Claro",
@@ -1191,9 +1194,9 @@
         "blurb": "Limites diários para que seu orçamento de IA fique sob seu controle."
       },
       "corpus": {
-        "label": "Memória",
+        "label": "Conhecimento",
         "title": "Dê a ele a sua história",
-        "blurb": "Deixe seu twin entrevistar você — ou cole / envie algumas coisas. Você pode pular esta etapa."
+        "blurb": "Envie documentos ou deixe seu twin entrevistar você — tudo vira conhecimento pesquisável. Você pode pular esta etapa e adicioná-lo depois."
       },
       "review": {
         "label": "Revisão",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Carregando catálogo…",
       "catalogFailed": "Não foi possível carregar o catálogo ao vivo — insira um model id da OpenRouter diretamente.",
       "pickerPlaceholder": "Selecione o modelo padrão…",
-      "freeNote": "<strong>Modelos gratuitos funcionam muito bem aqui.</strong> Os modelos de US$ 0 da OpenRouter rodam sobre a mesma API de chat (com limite de taxa — cerca de 20/min e 50/dia, ~1.000/dia depois que você adicionar US$ 10 em créditos). A memória do seu twin roda no Gemini File Search de qualquer forma, então um modelo gratuito não tem efeito sobre a recuperação."
+      "freeNote": "<strong>Modelos gratuitos funcionam muito bem aqui.</strong> Os modelos de US$ 0 da OpenRouter rodam sobre a mesma API de chat (com limite de taxa — cerca de 20/min e 50/dia, ~1.000/dia depois que você adicionar US$ 10 em créditos). A memória do seu twin roda no Gemini File Search de qualquer forma, então um modelo gratuito não tem efeito sobre a recuperação.",
+      "whyKey": "<strong>Seu twin pensa pela OpenRouter.</strong> Uma chave libera centenas de modelos — muitos gratuitos (comece em openrouter.ai/keys). Sem ela, o chat ainda funciona com uma resposta de demonstração amigável, mas seu twin não consegue de fato responder como você."
     },
     "usage": {
       "intro": "Seu twin roda com o <your>seu</your> orçamento de IA. Esses limites impedem que um único visitante — ou um dia movimentado — o esgote.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Conecte suas chaves",
-        "description": "Necessárias para a entrevista, o chat e a memória — salvas no seu ambiente, nunca exibidas novamente.",
-        "intro": "Seu twin <talks>fala</talks> pela OpenRouter e <remembers>lembra</remembers> pelo Gemini File Search — um store gerenciado e sem banco de dados.",
+        "title": "Conectar o Gemini",
+        "description": "Habilita a memória pesquisável e a entrevista por voz opcional — salvo no seu ambiente, nunca exibido novamente. Opcional: seu twin funciona mesmo sem ela.",
+        "intro": "O Gemini File Search é como seu twin <remembers>lembra</remembers> — um store gerenciado e sem banco de dados. A mesma chave também libera a entrevista por voz em tempo real.",
         "openrouterLabel": "Chave de API da OpenRouter",
         "geminiLabel": "Chave de API do Gemini"
       },
       "interview": {
         "title": "Deixe seu twin entrevistar você",
         "recommended": "Recomendado",
-        "descriptionVoice": "Um chat de voz em tempo real (ou digite no lugar) — ele pergunta sobre seu trabalho e transforma suas respostas em entradas ricas no corpus, aqui mesmo, em poucos minutos.",
-        "descriptionText": "Ele pergunta sobre seu trabalho e transforma suas respostas em entradas ricas no corpus — o máximo de contexto que você pode dar, em poucos minutos.",
+        "descriptionVoice": "Um chat de voz em tempo real (ou digite no lugar) que pergunta sobre seu trabalho e transforma suas respostas em entradas ricas de conhecimento, aqui mesmo, em poucos minutos.",
+        "descriptionText": "Um chat de texto que pergunta sobre seu trabalho e transforma suas respostas em entradas ricas de conhecimento — o máximo de contexto que você pode dar, em poucos minutos. Adicione uma chave do Gemini para voz em tempo real.",
         "startButton": "Iniciar entrevista",
-        "needKey": "Adicione uma chave da OpenRouter (texto) ou uma chave do Gemini (voz) acima para habilitar.",
-        "textReady": "Entrevista por texto pronta. Adicione uma chave do Gemini acima para voz em tempo real."
+        "needKey": "Adicione uma chave da OpenRouter na etapa Modelos para iniciar a entrevista por texto — uma chave do Gemini aqui adiciona voz em tempo real.",
+        "textReady": "Entrevista por texto pronta. Adicione uma chave do Gemini acima para voz em tempo real.",
+        "voiceReady": "Voz e texto estão prontos — comece quando quiser."
       },
       "manual": {
         "title": "Ou adicione você mesmo",
@@ -1376,7 +1381,7 @@
         "identity": "Identidade",
         "look": "Visual",
         "models": "Modelos",
-        "memoryAndKeys": "Memória e chaves"
+        "memoryAndKeys": "Conhecimento e chaves"
       },
       "rows": {
         "name": "Nome",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Fazer deploy na Vercel",
       "deployDesc": "Importe o seu novo repositório na Vercel para obter um URL ao vivo.",
       "deployButton": "Abrir importação da Vercel",
-      "doneNote": "Depois de a Vercel fazer o deploy, edite o seu site ao vivo a qualquer momento em /admin → Conectar GitHub."
+      "doneNote": "Depois de a Vercel fazer o deploy, edite o seu site ao vivo a qualquer momento em /admin → Conectar GitHub.",
+      "admin": {
+        "title": "Proteja sua administração",
+        "description": "Defina uma senha para que só você possa abrir /admin no seu site ao vivo. Sem ela, qualquer um que visite /admin pode editar seu conteúdo.",
+        "label": "Senha de administrador",
+        "placeholder": "Escolha uma senha forte",
+        "save": "Salvar senha",
+        "saving": "Salvando…",
+        "saved": "Senha definida",
+        "remove": "Remover",
+        "removing": "Removendo…",
+        "note": "Salvo no seu .env.local local como ADMIN_TOKEN (ignorado pelo git). Em produção, defina ADMIN_TOKEN nas variáveis de ambiente do seu host.",
+        "showLabel": "Mostrar senha",
+        "hideLabel": "Ocultar senha"
+      }
     }
   },
   "interview": {

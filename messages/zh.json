@@ -1134,11 +1134,11 @@
       "next": "下一步",
       "saving": "保存中…",
       "saved": "已保存",
-      "finishAndSave": "完成并保存"
+      "finishAndSave": "完成并保存",
+      "saveAndContinue": "保存并继续",
+      "skip": "跳过引导设置"
     },
     "preview": {
-      "show": "预览你的网站",
-      "hide": "隐藏预览",
       "liveLabel": "实时预览",
       "defaultName": "你的姓名",
       "defaultRole": "你的角色",
@@ -1151,7 +1151,10 @@
       "projects": "项目",
       "recent": "最近",
       "recentChatExample": "你最近做了什么？",
-      "heroGreeting": "嘿，我是 {firstName}。"
+      "heroGreeting": "嘿，我是 {firstName}。",
+      "tabEdit": "编辑",
+      "tabPreview": "预览",
+      "tabsLabel": "在编辑与预览之间切换"
     },
     "previewMode": {
       "light": "浅色",
@@ -1191,9 +1194,9 @@
         "blurb": "每日上限，让你的 AI 预算始终在你的掌控之中。"
       },
       "corpus": {
-        "label": "记忆",
+        "label": "知识库",
         "title": "把你的故事告诉它",
-        "blurb": "让你的数字分身访谈你——或粘贴 / 上传一些内容。你可以跳过这一步。"
+        "blurb": "上传文档，或让你的数字分身访谈你——这些都会变成可搜索的知识。你可以跳过这一步，稍后再添加。"
       },
       "review": {
         "label": "检查",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "正在加载目录…",
       "catalogFailed": "无法加载实时目录——请直接输入 OpenRouter 模型 id。",
       "pickerPlaceholder": "选择默认模型…",
-      "freeNote": "<strong>免费模型在这里也很好用。</strong>OpenRouter 的 $0 模型通过同一套聊天 API 运行（有速率限制——大约每分钟 20 次、每天 50 次，充值 $10 额度后约为每天 1,000 次）。你数字分身的记忆无论如何都运行在 Gemini File Search 上，因此免费模型对检索没有影响。"
+      "freeNote": "<strong>免费模型在这里也很好用。</strong>OpenRouter 的 $0 模型通过同一套聊天 API 运行（有速率限制——大约每分钟 20 次、每天 50 次，充值 $10 额度后约为每天 1,000 次）。你数字分身的记忆无论如何都运行在 Gemini File Search 上，因此免费模型对检索没有影响。",
+      "whyKey": "<strong>你的数字分身通过 OpenRouter 思考。</strong>一把密钥即可解锁数百个模型——许多是免费的（从 openrouter.ai/keys 开始）。若没有它，聊天仍可凭友好的演示回复运行，但你的数字分身无法真正代你作答。"
     },
     "usage": {
       "intro": "你的数字分身运行在<your>你的</your> AI 预算上。这些上限可防止单个访客——或繁忙的一天——把它耗尽。",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "连接你的密钥",
-        "description": "访谈、聊天和记忆所必需——保存到你的环境，且不会再次显示。",
-        "intro": "你的数字分身通过 OpenRouter <talks>对话</talks>，通过 Gemini File Search <remembers>记忆</remembers>——一个托管的、无数据库的存储。",
+        "title": "连接 Gemini",
+        "description": "驱动可搜索的记忆和可选的语音访谈——保存到你的环境，且不会再次显示。可选：没有它，你的数字分身也能正常工作。",
+        "intro": "Gemini File Search 是你数字分身<remembers>记忆</remembers>的方式——一个托管的、无数据库的存储。同一把密钥还会解锁实时语音访谈。",
         "openrouterLabel": "OpenRouter API 密钥",
         "geminiLabel": "Gemini API 密钥"
       },
       "interview": {
         "title": "让你的数字分身访谈你",
         "recommended": "推荐",
-        "descriptionVoice": "一场实时语音对话（也可改为打字）——它会询问你的工作，并将你的回答化为丰富的语料库条目，就在这里，几分钟即可完成。",
-        "descriptionText": "它会询问你的工作，并将你的回答化为丰富的语料库条目——这是你能给它的最多上下文，几分钟即可完成。",
+        "descriptionVoice": "一场实时语音对话（也可改为打字），询问你的工作，并将你的回答化为丰富的知识条目，就在这里，几分钟即可完成。",
+        "descriptionText": "一段文本对话，询问你的工作，并将你的回答化为丰富的知识条目——这是你能给它的最多上下文，几分钟即可完成。添加 Gemini 密钥即可使用实时语音。",
         "startButton": "开始访谈",
-        "needKey": "在上方添加 OpenRouter 密钥（文本）或 Gemini 密钥（语音）以启用。",
-        "textReady": "文本访谈已就绪。在上方添加 Gemini 密钥以使用实时语音。"
+        "needKey": "在「模型」步骤添加 OpenRouter 密钥即可开始文本访谈——在此添加 Gemini 密钥则可加上实时语音。",
+        "textReady": "文本访谈已就绪。在上方添加 Gemini 密钥以使用实时语音。",
+        "voiceReady": "语音和文本均已就绪——随时都可以开始。"
       },
       "manual": {
         "title": "或自己添加",
@@ -1376,7 +1381,7 @@
         "identity": "身份",
         "look": "外观",
         "models": "模型",
-        "memoryAndKeys": "记忆与密钥"
+        "memoryAndKeys": "知识库与密钥"
       },
       "rows": {
         "name": "姓名",
@@ -1466,7 +1471,21 @@
       "deployTitle": "部署到 Vercel",
       "deployDesc": "在 Vercel 上导入你的新仓库，获取在线网址。",
       "deployButton": "打开 Vercel 导入",
-      "doneNote": "Vercel 部署完成后，你可以随时在 /admin → Connect GitHub 编辑已上线的网站。"
+      "doneNote": "Vercel 部署完成后，你可以随时在 /admin → Connect GitHub 编辑已上线的网站。",
+      "admin": {
+        "title": "保护你的管理后台",
+        "description": "设置一个密码，让只有你能在你的线上站点打开 /admin。若没有它，任何访问 /admin 的人都能编辑你的内容。",
+        "label": "管理员密码",
+        "placeholder": "选择一个强密码",
+        "save": "保存密码",
+        "saving": "保存中…",
+        "saved": "密码已设置",
+        "remove": "移除",
+        "removing": "移除中…",
+        "note": "以 ADMIN_TOKEN 保存到你本地的 .env.local（已被 gitignore）。在生产环境中，请改为在主机的环境变量中设置 ADMIN_TOKEN。",
+        "showLabel": "显示密码",
+        "hideLabel": "隐藏密码"
+      }
     }
   },
   "interview": {

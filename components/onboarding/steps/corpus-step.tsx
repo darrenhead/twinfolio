@@ -12,6 +12,7 @@ import { CollapsibleSection, TextAreaField } from "@/components/onboarding/field
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ACCEPT_RICH } from "@/lib/rag/corpus-formats";
 
 /**
  * Corpus step — deliberately calm. The fast path is "your story": paste text or
@@ -73,8 +74,9 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
 
   return (
     <div className="space-y-7">
-      {/* Keys first AND open — they're the prerequisite for the interview, chat,
-          and memory, so the fields must be visible/actionable, not hidden. */}
+      {/* Gemini, open by default — it powers searchable memory (File Search) and
+          the optional realtime voice interview. The chat key (OpenRouter) is
+          collected in the Models step, so this section is Gemini-only now. */}
       <CollapsibleSection
         title={t("corpus.keys.title")}
         description={t("corpus.keys.description")}
@@ -82,17 +84,18 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
       >
         <p className="text-xs leading-relaxed text-muted-foreground">
           {t.rich("corpus.keys.intro", {
-            talks: (chunks) => <span className="font-medium text-foreground">{chunks}</span>,
             remembers: (chunks) => <span className="font-medium text-foreground">{chunks}</span>,
           })}
         </p>
         <div className="space-y-2">
-          <KeyField provider="openrouter" label={t("corpus.keys.openrouterLabel")} present={hasOpenRouter} onSaved={refresh} />
           <KeyField provider="gemini" label={t("corpus.keys.geminiLabel")} present={hasGemini} onSaved={refresh} />
         </div>
       </CollapsibleSection>
 
-      {/* HERO: the interview — the richest path. */}
+      {/* HERO: the interview — the richest path. The TEXT interview runs on the
+          chat key (OpenRouter, set in the Models step); a Gemini key ADDS realtime
+          voice. Voice is a bonus, never a requirement — so when neither key is
+          present we invite, not block. */}
       <section className="border-primary/30 bg-primary/[0.04] space-y-3 rounded-xl border p-4">
         <div className="space-y-1">
           <h3 className="flex flex-wrap items-center gap-2 text-sm font-semibold">
@@ -114,7 +117,9 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
           <p className="text-xs text-muted-foreground">{t("corpus.interview.needKey")}</p>
         ) : !canVoice ? (
           <p className="text-xs text-muted-foreground">{t("corpus.interview.textReady")}</p>
-        ) : null}
+        ) : (
+          <p className="text-xs text-muted-foreground">{t("corpus.interview.voiceReady")}</p>
+        )}
       </section>
 
       {/* Or add it yourself — collapsible to keep the step calm. */}
@@ -167,7 +172,11 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
   );
 }
 
-/** Compact dropzone that uploads .md / .txt / .pdf into the corpus dir. */
+/**
+ * Compact dropzone that uploads into the corpus dir — accepts every format the
+ * admin Knowledge section does (markdown, text, PDF, Office docs, PNG/JPEG) via
+ * ACCEPT_RICH, so onboarding and admin stay in lockstep.
+ */
 function StoryFiles({
   contentFiles,
   onUploaded,
@@ -235,7 +244,7 @@ function StoryFiles({
         )}
         <span>
           {busy ? t("corpus.upload.uploading") : t("corpus.upload.dropzone")}
-          <span className="text-muted-foreground/70"> · .md, .txt, .pdf</span>
+          <span className="text-muted-foreground/70"> · docs · PDF · images</span>
           {contentFiles > 0 ? (
             <span className="text-muted-foreground/70">
               {" · "}
@@ -247,7 +256,7 @@ function StoryFiles({
       <input
         ref={inputRef}
         type="file"
-        accept=".md,.mdx,.txt,.pdf"
+        accept={ACCEPT_RICH}
         multiple
         className="hidden"
         onChange={(e) => {

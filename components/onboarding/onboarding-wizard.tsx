@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Eye,
-  EyeOff,
   Loader2,
   Monitor,
   Moon,
@@ -89,7 +88,7 @@ const STEPS: StepDef[] = [
     preview: false,
     Component: UsageStep,
   },
-  // Memory comes near the end: the interview is the longest, richest step and
+  // Knowledge comes near the end: the interview is the longest, richest step and
   // needs the brain (Models) already chosen — and Review follows it so the owner
   // can test the result before publishing.
   {
@@ -137,7 +136,10 @@ export function OnboardingWizard({
 
   // Fresh clone (still the bundled example persona) → start the wizard BLANK so
   // the owner enters THEIR identity rather than editing the demo's. Keep
-  // structural fields (guardrails); clear only the example's display text.
+  // structural fields (guardrails); clear only the example's display text — both
+  // the persona copy AND the brand/org + links so Step 1's "Representing an
+  // organization?" and "Where to find you" expanders open empty (save() re-
+  // derives site.name from persona.name when it's left blank, so this is safe).
   const [draft, setDraft] = React.useState<TwinfolioConfig>(() =>
     isUnconfigured(initialConfig)
       ? {
@@ -155,6 +157,13 @@ export function OnboardingWizard({
             heroSubtitle: "",
             composerPlaceholder: "",
           },
+          site: {
+            ...initialConfig.site,
+            name: "",
+            logo: "",
+            logoStyle: "wordmark",
+            social: {},
+          },
         }
       : initialConfig,
   );
@@ -165,8 +174,9 @@ export function OnboardingWizard({
   const [interviewMode, setInterviewMode] = React.useState<InterviewMode | null>(null);
   const [saveState, setSaveState] = React.useState<SaveState>("idle");
   const [saveError, setSaveError] = React.useState<string | null>(null);
-  // Mobile: peek the live preview without leaving the form.
-  const [showPreviewMobile, setShowPreviewMobile] = React.useState(false);
+  // Mobile: an Edit | Preview tab swaps the form for the live preview in place
+  // (desktop keeps both columns). Resets to "form" on every step change.
+  const [mobileView, setMobileView] = React.useState<"form" | "preview">("form");
   // Persona fields the owner has explicitly edited (across step remounts), so
   // name/role auto-derivation never clobbers a hand-written greeting/headline.
   const [touched, setTouched] = React.useState<ReadonlySet<string>>(() => new Set());
@@ -228,7 +238,7 @@ export function OnboardingWizard({
 
   const goTo = React.useCallback((id: StepId) => {
     setStepId(id);
-    setShowPreviewMobile(false); // each step starts with the mobile peek collapsed
+    setMobileView("form"); // each step starts on the Edit tab (mobile)
     formScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
@@ -387,14 +397,27 @@ export function OnboardingWizard({
       >
         {/* LEFT: active step form — its own scrollbar. Single-column steps are
              left-aligned with the header (md:px-8) and width-capped, leaving
-             room on the right for art later. */}
+             room on the right for art later. On mobile, a top Edit | Preview tab
+             swaps this form for a full-height preview (preview steps only); the
+             form stays mounted but hidden so scroll/draft state survives. */}
         <main
           ref={formScrollRef}
           className={cn(
             "flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain px-4 py-6 md:py-10",
             !showPreview && "max-w-2xl md:px-8",
+            // Mobile "Preview" tab active → the preview sibling takes over; keep
+            // the form mounted but out of the layout (desktop always shows it).
+            showPreview && mobileView === "preview" && "hidden md:flex",
           )}
         >
+          {/* Mobile Edit | Preview tabs — preview steps only; desktop has the
+              persistent side pane so it never needs this. */}
+          {showPreview ? (
+            <div className="mb-7 md:hidden">
+              <MobileViewTabs view={mobileView} onChange={setMobileView} />
+            </div>
+          ) : null}
+
           <div className="mb-7">
             <h1 className="font-heading text-2xl font-semibold tracking-tight md:text-3xl">
               {t(`${stepI18nBase(current)}.title`)}
@@ -405,32 +428,28 @@ export function OnboardingWizard({
           </div>
 
           <StepComponent {...stepProps} />
-
-          {/* Mobile preview toggle + peek — desktop has the persistent pane. */}
-          {showPreview ? (
-            <div className="mt-10 md:hidden">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setShowPreviewMobile((v) => !v)}
-                className="w-full"
-              >
-                {showPreviewMobile ? (
-                  <EyeOff className="size-4" aria-hidden />
-                ) : (
-                  <Eye className="size-4" aria-hidden />
-                )}
-                {showPreviewMobile ? t("preview.hide") : t("preview.show")}
-              </Button>
-              {showPreviewMobile ? (
-                <div className="mt-4 h-[28rem] overflow-hidden rounded-xl">
-                  <OnboardingPreview draft={draft} themePayload={themePayload} mode={resolvedMode} />
-                </div>
-              ) : null}
-            </div>
-          ) : null}
         </main>
+
+        {/* MOBILE preview — fills the single column when the Preview tab is
+             active; hidden on desktop, which uses the persistent <aside>. */}
+        {showPreview ? (
+          <section
+            className={cn(
+              "min-h-0 flex-col px-4 py-6 md:hidden",
+              mobileView === "preview" ? "flex" : "hidden",
+            )}
+          >
+            <div className="mb-7">
+              <MobileViewTabs view={mobileView} onChange={setMobileView} />
+            </div>
+            <div className="mb-3 flex shrink-0 items-center justify-end">
+              <PreviewModeSwitch mode={previewMode} onChange={setPreviewMode} />
+            </div>
+            <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-border">
+              <OnboardingPreview draft={draft} themePayload={themePayload} mode={resolvedMode} />
+            </div>
+          </section>
+        ) : null}
 
         {/* RIGHT: live preview — a fixed region that fills its column and never
              scrolls; the preview itself fills it. Desktop only, preview steps. */}
@@ -446,7 +465,7 @@ export function OnboardingWizard({
                 </span>
                 <PreviewModeSwitch mode={previewMode} onChange={setPreviewMode} />
               </div>
-              <div className="min-h-0 flex-1 overflow-hidden">
+              <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-border">
                 <OnboardingPreview draft={draft} themePayload={themePayload} mode={resolvedMode} />
               </div>
             </div>
@@ -475,6 +494,13 @@ export function OnboardingWizard({
               </span>
             ) : null}
 
+            {/* Bail out of setup → demo, same cookie + redirect as the header's
+                "Explore the demo instead". A plain underline link keeps it
+                distinct from the ghost Back button and the solid primary CTA;
+                it shows on normal mobile and up (the demo escape hatch should
+                never be hard to reach). */}
+            <SkipToDemo labelKey="nav.skip" />
+
             {isReview ? (
               /* Review → write twinfolio.json (+ theme), then reveal Go-live so
                  the published repo carries the owner's edits. */
@@ -492,7 +518,7 @@ export function OnboardingWizard({
                 ) : (
                   <>
                     <Rocket className="size-4" aria-hidden />
-                    {t("nav.finishAndSave")}
+                    {t("nav.saveAndContinue")}
                   </>
                 )}
               </Button>
@@ -589,6 +615,47 @@ function PreviewModeSwitch({
           )}
         >
           <Icon className="size-3.5" aria-hidden />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Mobile-only Edit | Preview segmented control. Swaps the form for the live
+ *  preview in place (desktop keeps both columns, so it never renders there). */
+function MobileViewTabs({
+  view,
+  onChange,
+}: {
+  view: "form" | "preview";
+  onChange: (v: "form" | "preview") => void;
+}) {
+  const t = useTranslations("onboarding");
+  const tabs = [
+    { key: "form", label: t("preview.tabEdit") },
+    { key: "preview", label: t("preview.tabPreview") },
+  ] as const;
+  return (
+    <div
+      role="tablist"
+      aria-label={t("preview.tabsLabel")}
+      className="border-border/60 bg-muted/40 grid grid-cols-2 gap-0.5 rounded-full border p-0.5"
+    >
+      {tabs.map(({ key, label }) => (
+        <button
+          key={key}
+          type="button"
+          role="tab"
+          aria-selected={view === key}
+          onClick={() => onChange(key)}
+          className={cn(
+            "rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
+            view === key
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          {label}
         </button>
       ))}
     </div>

@@ -1134,11 +1134,11 @@
       "next": "Dalej",
       "saving": "Zapisywanie…",
       "saved": "Zapisano",
-      "finishAndSave": "Zakończ i zapisz"
+      "finishAndSave": "Zakończ i zapisz",
+      "saveAndContinue": "Zapisz i kontynuuj",
+      "skip": "Pomiń wdrażanie"
     },
     "preview": {
-      "show": "Podejrzyj swoją stronę",
-      "hide": "Ukryj podgląd",
       "liveLabel": "Podgląd na żywo",
       "defaultName": "Twoje imię",
       "defaultRole": "Twoja rola",
@@ -1151,7 +1151,10 @@
       "projects": "Projekty",
       "recent": "Ostatnie",
       "recentChatExample": "Co ostatnio zbudowałeś?",
-      "heroGreeting": "Cześć, jestem {firstName}."
+      "heroGreeting": "Cześć, jestem {firstName}.",
+      "tabEdit": "Edytuj",
+      "tabPreview": "Podgląd",
+      "tabsLabel": "Przełączaj między edycją a podglądem"
     },
     "previewMode": {
       "light": "Jasny",
@@ -1191,9 +1194,9 @@
         "blurb": "Dzienne limity, dzięki którym Twój budżet na AI pozostaje pod Twoją kontrolą."
       },
       "corpus": {
-        "label": "Pamięć",
+        "label": "Wiedza",
         "title": "Opowiedz mu swoją historię",
-        "blurb": "Pozwól bliźniakowi przeprowadzić z Tobą wywiad — albo wklej / prześlij kilka rzeczy. Możesz to pominąć."
+        "blurb": "Prześlij dokumenty lub pozwól bliźniakowi przeprowadzić z Tobą wywiad — wszystko staje się przeszukiwalną wiedzą. Możesz to pominąć i dodać później."
       },
       "review": {
         "label": "Przegląd",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Wczytywanie katalogu…",
       "catalogFailed": "Nie udało się wczytać aktualnego katalogu — wprowadź identyfikator modelu OpenRouter bezpośrednio.",
       "pickerPlaceholder": "Wybierz model domyślny…",
-      "freeNote": "<strong>Darmowe modele świetnie się tu sprawdzają.</strong> Modele OpenRouter za 0 $ działają przez to samo API czatu (z limitem szybkości — mniej więcej 20/min i 50/dzień, ~1000/dzień, gdy dodasz 10 $ kredytów). Pamięć Twojego bliźniaka i tak działa na Gemini File Search, więc darmowy model nie wpływa na wyszukiwanie."
+      "freeNote": "<strong>Darmowe modele świetnie się tu sprawdzają.</strong> Modele OpenRouter za 0 $ działają przez to samo API czatu (z limitem szybkości — mniej więcej 20/min i 50/dzień, ~1000/dzień, gdy dodasz 10 $ kredytów). Pamięć Twojego bliźniaka i tak działa na Gemini File Search, więc darmowy model nie wpływa na wyszukiwanie.",
+      "whyKey": "<strong>Twój bliźniak myśli przez OpenRouter.</strong> Jeden klucz odblokowuje setki modeli — wiele za darmo (zacznij na openrouter.ai/keys). Bez niego czat nadal działa z przyjazną odpowiedzią demo, ale Twój bliźniak nie może naprawdę odpowiadać jako Ty."
     },
     "usage": {
       "intro": "Twój bliźniak działa na <your>Twoim</your> budżecie na AI. Te limity powstrzymują pojedynczego odwiedzającego — albo ruchliwy dzień — przed wyczerpaniem go.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Połącz swoje klucze",
-        "description": "Potrzebne do wywiadu, czatu i pamięci — zapisywane w Twoim środowisku, nigdy nie pokazywane ponownie.",
-        "intro": "Twój bliźniak <talks>mówi</talks> przez OpenRouter i <remembers>pamięta</remembers> przez Gemini File Search — zarządzany magazyn bez bazy danych.",
+        "title": "Połącz Gemini",
+        "description": "Zasila przeszukiwalną pamięć i opcjonalny wywiad głosowy — zapisywane w Twoim środowisku, nigdy więcej nie pokazywane. Opcjonalnie: Twój bliźniak działa również bez tego.",
+        "intro": "Gemini File Search to sposób, w jaki Twój bliźniak <remembers>pamięta</remembers> — zarządzany magazyn bez bazy danych. Ten sam klucz odblokowuje też wywiad głosowy w czasie rzeczywistym.",
         "openrouterLabel": "Klucz API OpenRouter",
         "geminiLabel": "Klucz API Gemini"
       },
       "interview": {
         "title": "Pozwól bliźniakowi przeprowadzić z Tobą wywiad",
         "recommended": "Zalecane",
-        "descriptionVoice": "Rozmowa głosowa w czasie rzeczywistym (lub pisanie zamiast tego) — pyta o Twoją pracę i zamienia Twoje odpowiedzi w bogate wpisy do korpusu, tu i teraz, w kilka minut.",
-        "descriptionText": "Pyta o Twoją pracę i zamienia Twoje odpowiedzi w bogate wpisy do korpusu — to najwięcej kontekstu, jaki możesz mu dać, w kilka minut.",
+        "descriptionVoice": "Czat głosowy w czasie rzeczywistym (lub pisz zamiast tego), który pyta o Twoją pracę i zamienia Twoje odpowiedzi w bogate wpisy wiedzy, tutaj w kilka minut.",
+        "descriptionText": "Czat tekstowy, który pyta o Twoją pracę i zamienia Twoje odpowiedzi w bogate wpisy wiedzy — najwięcej kontekstu, jaki możesz mu dać, w kilka minut. Dodaj klucz Gemini, aby uzyskać głos w czasie rzeczywistym.",
         "startButton": "Rozpocznij wywiad",
-        "needKey": "Dodaj powyżej klucz OpenRouter (tekst) lub klucz Gemini (głos), aby to włączyć.",
-        "textReady": "Wywiad tekstowy gotowy. Dodaj powyżej klucz Gemini, aby uzyskać głos w czasie rzeczywistym."
+        "needKey": "Dodaj klucz OpenRouter w kroku Modele, aby rozpocząć wywiad tekstowy — klucz Gemini tutaj dodaje głos w czasie rzeczywistym.",
+        "textReady": "Wywiad tekstowy gotowy. Dodaj klucz Gemini powyżej, aby uzyskać głos w czasie rzeczywistym.",
+        "voiceReady": "Głos i tekst są gotowe — zacznij, kiedy chcesz."
       },
       "manual": {
         "title": "Albo dodaj to samodzielnie",
@@ -1376,7 +1381,7 @@
         "identity": "Tożsamość",
         "look": "Wygląd",
         "models": "Modele",
-        "memoryAndKeys": "Pamięć i klucze"
+        "memoryAndKeys": "Wiedza i klucze"
       },
       "rows": {
         "name": "Imię",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Wdróż na Vercel",
       "deployDesc": "Zaimportuj swoje nowe repozytorium na Vercel, aby uzyskać działający adres URL.",
       "deployButton": "Otwórz import Vercel",
-      "doneNote": "Po wdrożeniu przez Vercel możesz w każdej chwili edytować swoją działającą stronę w /admin → Połącz GitHub."
+      "doneNote": "Po wdrożeniu przez Vercel możesz w każdej chwili edytować swoją działającą stronę w /admin → Połącz GitHub.",
+      "admin": {
+        "title": "Chroń swojego administratora",
+        "description": "Ustaw hasło, aby tylko Ty mógł otwierać /admin na swojej działającej stronie. Bez niego każdy, kto odwiedzi /admin, może edytować Twoją treść.",
+        "label": "Hasło administratora",
+        "placeholder": "Wybierz silne hasło",
+        "save": "Zapisz hasło",
+        "saving": "Zapisywanie…",
+        "saved": "Hasło ustawione",
+        "remove": "Usuń",
+        "removing": "Usuwanie…",
+        "note": "Zapisywane w Twoim lokalnym pliku .env.local jako ADMIN_TOKEN (gitignored). W produkcji ustaw zamiast tego ADMIN_TOKEN w zmiennych środowiskowych Twojego hosta.",
+        "showLabel": "Pokaż hasło",
+        "hideLabel": "Ukryj hasło"
+      }
     }
   },
   "interview": {

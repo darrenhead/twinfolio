@@ -1134,11 +1134,11 @@
       "next": "Nästa",
       "saving": "Sparar…",
       "saved": "Sparat",
-      "finishAndSave": "Slutför och spara"
+      "finishAndSave": "Slutför och spara",
+      "saveAndContinue": "Spara och fortsätt",
+      "skip": "Hoppa över introduktionen"
     },
     "preview": {
-      "show": "Förhandsvisa din webbplats",
-      "hide": "Dölj förhandsvisning",
       "liveLabel": "Live-förhandsvisning",
       "defaultName": "Ditt namn",
       "defaultRole": "Din roll",
@@ -1151,7 +1151,10 @@
       "projects": "Projekt",
       "recent": "Senaste",
       "recentChatExample": "Vad har du byggt på sistone?",
-      "heroGreeting": "Hej, jag är {firstName}."
+      "heroGreeting": "Hej, jag är {firstName}.",
+      "tabEdit": "Redigera",
+      "tabPreview": "Förhandsvisa",
+      "tabsLabel": "Växla mellan redigering och förhandsvisning"
     },
     "previewMode": {
       "light": "Ljust",
@@ -1191,9 +1194,9 @@
         "blurb": "Dagliga tak så att din AI-budget förblir under din kontroll."
       },
       "corpus": {
-        "label": "Minne",
+        "label": "Kunskap",
         "title": "Ge den din berättelse",
-        "blurb": "Låt din tvilling intervjua dig — eller klistra in / ladda upp några saker. Du kan hoppa över detta."
+        "blurb": "Ladda upp dokument eller låt din tvilling intervjua dig — allt blir sökbar kunskap. Du kan hoppa över detta och lägga till det senare."
       },
       "review": {
         "label": "Granska",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Laddar katalog…",
       "catalogFailed": "Kunde inte läsa in den live-katalogen — ange ett OpenRouter-modell-id direkt.",
       "pickerPlaceholder": "Välj standardmodellen…",
-      "freeNote": "<strong>Gratismodeller fungerar utmärkt här.</strong> OpenRouters $0-modeller körs över samma chatt-API (hastighetsbegränsade — ungefär 20/min och 50/dag, ~1 000/dag när du har lagt till $10 i krediter). Din tvillings minne körs på Gemini File Search oavsett, så en gratismodell har ingen effekt på hämtningen."
+      "freeNote": "<strong>Gratismodeller fungerar utmärkt här.</strong> OpenRouters $0-modeller körs över samma chatt-API (hastighetsbegränsade — ungefär 20/min och 50/dag, ~1 000/dag när du har lagt till $10 i krediter). Din tvillings minne körs på Gemini File Search oavsett, så en gratismodell har ingen effekt på hämtningen.",
+      "whyKey": "<strong>Din tvilling tänker via OpenRouter.</strong> En nyckel låser upp hundratals modeller — många gratis (börja på openrouter.ai/keys). Utan den fungerar chatten ändå med ett vänligt demosvar, men din tvilling kan inte faktiskt svara som dig."
     },
     "usage": {
       "intro": "Din tvilling körs på <your>din</your> AI-budget. Dessa tak hindrar en enskild besökare — eller en hektisk dag — från att tömma den.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Anslut dina nycklar",
-        "description": "Behövs för intervjun, chatten och minnet — sparas i din miljö, visas aldrig igen.",
-        "intro": "Din tvilling <talks>talar</talks> via OpenRouter och <remembers>minns</remembers> via Gemini File Search — en hanterad butik utan databas.",
+        "title": "Anslut Gemini",
+        "description": "Driver sökbart minne och den valfria röstintervjun — sparas i din miljö, visas aldrig igen. Valfritt: din tvilling fungerar ändå utan den.",
+        "intro": "Gemini File Search är hur din tvilling <remembers>minns</remembers> — ett hanterat lager utan databas. Samma nyckel låser även upp röstintervjun i realtid.",
         "openrouterLabel": "OpenRouter API-nyckel",
         "geminiLabel": "Gemini API-nyckel"
       },
       "interview": {
         "title": "Låt din tvilling intervjua dig",
         "recommended": "Rekommenderas",
-        "descriptionVoice": "En röstchatt i realtid (eller skriv istället) — den frågar om ditt arbete och förvandlar dina svar till rika korpusposter, direkt här på några minuter.",
-        "descriptionText": "Den frågar om ditt arbete och förvandlar dina svar till rika korpusposter — den mesta kontexten du kan ge den, på några minuter.",
+        "descriptionVoice": "En röstchatt i realtid (eller skriv i stället) som frågar om ditt arbete och förvandlar dina svar till rika kunskapsposter, direkt här, på några minuter.",
+        "descriptionText": "En textchatt som frågar om ditt arbete och förvandlar dina svar till rika kunskapsposter — det mesta sammanhang du kan ge den, på några minuter. Lägg till en Gemini-nyckel för röst i realtid.",
         "startButton": "Starta intervju",
-        "needKey": "Lägg till en OpenRouter-nyckel (text) eller en Gemini-nyckel (röst) ovan för att aktivera den.",
-        "textReady": "Textintervju klar. Lägg till en Gemini-nyckel ovan för realtidsröst."
+        "needKey": "Lägg till en OpenRouter-nyckel i steget Modeller för att starta textintervjun — en Gemini-nyckel här lägger till röst i realtid.",
+        "textReady": "Textintervjun är klar. Lägg till en Gemini-nyckel ovan för röst i realtid.",
+        "voiceReady": "Både röst och text är klara — börja när du vill."
       },
       "manual": {
         "title": "Eller lägg till det själv",
@@ -1376,7 +1381,7 @@
         "identity": "Identitet",
         "look": "Utseende",
         "models": "Modeller",
-        "memoryAndKeys": "Minne och nycklar"
+        "memoryAndKeys": "Kunskap och nycklar"
       },
       "rows": {
         "name": "Namn",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Distribuera till Vercel",
       "deployDesc": "Importera ditt nya repository på Vercel för att få en live-URL.",
       "deployButton": "Öppna Vercel-import",
-      "doneNote": "När Vercel har distribuerat kan du redigera din live-webbplats när som helst via /admin → Anslut GitHub."
+      "doneNote": "När Vercel har distribuerat kan du redigera din live-webbplats när som helst via /admin → Anslut GitHub.",
+      "admin": {
+        "title": "Skydda din administration",
+        "description": "Ange ett lösenord så att bara du kan öppna /admin på din liveplats. Utan det kan vem som helst som besöker /admin redigera ditt innehåll.",
+        "label": "Administratörslösenord",
+        "placeholder": "Välj ett starkt lösenord",
+        "save": "Spara lösenord",
+        "saving": "Sparar…",
+        "saved": "Lösenord angivet",
+        "remove": "Ta bort",
+        "removing": "Tar bort…",
+        "note": "Sparas i din lokala .env.local som ADMIN_TOKEN (ignoreras av git). I produktion anger du ADMIN_TOKEN i din värds miljövariabler i stället.",
+        "showLabel": "Visa lösenord",
+        "hideLabel": "Dölj lösenord"
+      }
     }
   },
   "interview": {

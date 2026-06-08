@@ -1134,11 +1134,11 @@
       "next": "Înainte",
       "saving": "Se salvează…",
       "saved": "Salvat",
-      "finishAndSave": "Finalizează și salvează"
+      "finishAndSave": "Finalizează și salvează",
+      "saveAndContinue": "Salvează și continuă",
+      "skip": "Sari peste configurare"
     },
     "preview": {
-      "show": "Previzualizează-ți site-ul",
-      "hide": "Ascunde previzualizarea",
       "liveLabel": "Previzualizare live",
       "defaultName": "Numele tău",
       "defaultRole": "Rolul tău",
@@ -1151,7 +1151,10 @@
       "projects": "Proiecte",
       "recent": "Recente",
       "recentChatExample": "Ce ai construit recent?",
-      "heroGreeting": "Salut, sunt {firstName}."
+      "heroGreeting": "Salut, sunt {firstName}.",
+      "tabEdit": "Editează",
+      "tabPreview": "Previzualizare",
+      "tabsLabel": "Comută între editare și previzualizare"
     },
     "previewMode": {
       "light": "Luminos",
@@ -1191,9 +1194,9 @@
         "blurb": "Plafoane zilnice pentru ca bugetul tău AI să rămână sub controlul tău."
       },
       "corpus": {
-        "label": "Memorie",
+        "label": "Cunoștințe",
         "title": "Dă-i povestea ta",
-        "blurb": "Lasă-ți geamănul să te intervieveze — sau lipește / încarcă câteva lucruri. Poți sări peste asta."
+        "blurb": "Încarcă documente sau lasă-ți geamănul să te intervieveze — totul devine cunoștințe care pot fi căutate. Poți sări peste asta și o poți adăuga mai târziu."
       },
       "review": {
         "label": "Revizuire",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Se încarcă catalogul…",
       "catalogFailed": "Nu s-a putut încărca catalogul live — introdu direct un id de model OpenRouter.",
       "pickerPlaceholder": "Selectează modelul implicit…",
-      "freeNote": "<strong>Modelele gratuite funcționează excelent aici.</strong> Modelele de 0 $ ale OpenRouter rulează prin același API de conversație (cu limită de rată — aproximativ 20/min și 50/zi, ~1.000/zi după ce ai adăugat 10 $ în credite). Memoria geamănului tău rulează oricum pe Gemini File Search, deci un model gratuit nu are niciun efect asupra regăsirii."
+      "freeNote": "<strong>Modelele gratuite funcționează excelent aici.</strong> Modelele de 0 $ ale OpenRouter rulează prin același API de conversație (cu limită de rată — aproximativ 20/min și 50/zi, ~1.000/zi după ce ai adăugat 10 $ în credite). Memoria geamănului tău rulează oricum pe Gemini File Search, deci un model gratuit nu are niciun efect asupra regăsirii.",
+      "whyKey": "<strong>Geamănul tău gândește prin OpenRouter.</strong> O singură cheie deblochează sute de modele — multe gratuite (începe la openrouter.ai/keys). Fără ea, chatul funcționează totuși cu un răspuns prietenos de demonstrație, dar geamănul tău nu poate răspunde cu adevărat în numele tău."
     },
     "usage": {
       "intro": "Geamănul tău rulează pe bugetul AI <your>al tău</your>. Aceste plafoane împiedică un singur vizitator — sau o zi aglomerată — să-l golească.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Conectează-ți cheile",
-        "description": "Necesare pentru interviu, conversație și memorie — salvate în mediul tău, niciodată afișate din nou.",
-        "intro": "Geamănul tău <talks>vorbește</talks> prin OpenRouter și <remembers>își amintește</remembers> prin Gemini File Search — un magazin gestionat, fără bază de date.",
+        "title": "Conectează Gemini",
+        "description": "Alimentează memoria căutabilă și interviul vocal opțional — salvat în mediul tău, nu mai este afișat niciodată. Opțional: geamănul tău funcționează și fără ea.",
+        "intro": "Gemini File Search este modul în care geamănul tău <remembers>își amintește</remembers> — un store gestionat, fără bază de date. Aceeași cheie deblochează și interviul vocal în timp real.",
         "openrouterLabel": "Cheie API OpenRouter",
         "geminiLabel": "Cheie API Gemini"
       },
       "interview": {
         "title": "Lasă-ți geamănul să te intervieveze",
         "recommended": "Recomandat",
-        "descriptionVoice": "O conversație vocală în timp real (sau scrie în schimb) — întreabă despre munca ta și transformă răspunsurile tale în intrări bogate de corpus, chiar aici, în câteva minute.",
-        "descriptionText": "Întreabă despre munca ta și transformă răspunsurile tale în intrări bogate de corpus — cel mai mult context pe care i-l poți da, în câteva minute.",
+        "descriptionVoice": "Un chat vocal în timp real (sau scrie în schimb) care întreabă despre munca ta și transformă răspunsurile tale în intrări bogate de cunoștințe, chiar aici, în câteva minute.",
+        "descriptionText": "Un chat text care întreabă despre munca ta și transformă răspunsurile tale în intrări bogate de cunoștințe — cel mai mult context pe care i-l poți oferi, în câteva minute. Adaugă o cheie Gemini pentru voce în timp real.",
         "startButton": "Începe interviul",
-        "needKey": "Adaugă o cheie OpenRouter (text) sau o cheie Gemini (voce) mai sus pentru a-l activa.",
-        "textReady": "Interviul text este pregătit. Adaugă o cheie Gemini mai sus pentru voce în timp real."
+        "needKey": "Adaugă o cheie OpenRouter la pasul Modele pentru a începe interviul text — o cheie Gemini aici adaugă voce în timp real.",
+        "textReady": "Interviul text este gata. Adaugă o cheie Gemini mai sus pentru voce în timp real.",
+        "voiceReady": "Vocea și textul sunt ambele gata — începe oricând dorești."
       },
       "manual": {
         "title": "Sau adaugă-l singur",
@@ -1376,7 +1381,7 @@
         "identity": "Identitate",
         "look": "Aspect",
         "models": "Modele",
-        "memoryAndKeys": "Memorie și chei"
+        "memoryAndKeys": "Cunoștințe și chei"
       },
       "rows": {
         "name": "Nume",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Publică pe Vercel",
       "deployDesc": "Importă-ți noul depozit pe Vercel ca să obții un link live.",
       "deployButton": "Deschide importul Vercel",
-      "doneNote": "După ce Vercel publică, îți poți edita site-ul live oricând din /admin → Conectează GitHub."
+      "doneNote": "După ce Vercel publică, îți poți edita site-ul live oricând din /admin → Conectează GitHub.",
+      "admin": {
+        "title": "Protejează-ți zona de administrare",
+        "description": "Setează o parolă astfel încât doar tu să poți deschide /admin pe site-ul tău live. Fără ea, oricine vizitează /admin îți poate edita conținutul.",
+        "label": "Parolă de administrator",
+        "placeholder": "Alege o parolă puternică",
+        "save": "Salvează parola",
+        "saving": "Se salvează…",
+        "saved": "Parolă setată",
+        "remove": "Elimină",
+        "removing": "Se elimină…",
+        "note": "Salvat în .env.local local ca ADMIN_TOKEN (ignorat de git). În producție, setează ADMIN_TOKEN în variabilele de mediu ale gazdei tale.",
+        "showLabel": "Arată parola",
+        "hideLabel": "Ascunde parola"
+      }
     }
   },
   "interview": {

@@ -1134,11 +1134,11 @@
       "next": "İleri",
       "saving": "Kaydediliyor…",
       "saved": "Kaydedildi",
-      "finishAndSave": "Bitir ve kaydet"
+      "finishAndSave": "Bitir ve kaydet",
+      "saveAndContinue": "Kaydet ve devam et",
+      "skip": "Başlangıcı atla"
     },
     "preview": {
-      "show": "Sitenizi önizleyin",
-      "hide": "Önizlemeyi gizle",
       "liveLabel": "Canlı önizleme",
       "defaultName": "Adınız",
       "defaultRole": "Rolünüz",
@@ -1151,7 +1151,10 @@
       "projects": "Projeler",
       "recent": "Son kullanılanlar",
       "recentChatExample": "Son zamanlarda neler inşa ettin?",
-      "heroGreeting": "Merhaba, ben {firstName}."
+      "heroGreeting": "Merhaba, ben {firstName}.",
+      "tabEdit": "Düzenle",
+      "tabPreview": "Önizleme",
+      "tabsLabel": "Düzenleme ve önizleme arasında geçiş yap"
     },
     "previewMode": {
       "light": "Açık",
@@ -1191,9 +1194,9 @@
         "blurb": "Yapay zekâ bütçeniz kontrolünüzde kalsın diye günlük üst sınırlar."
       },
       "corpus": {
-        "label": "Hafıza",
+        "label": "Bilgi",
         "title": "Ona hikâyenizi verin",
-        "blurb": "İkizinizin sizinle röportaj yapmasına izin verin — ya da birkaç şey yapıştırın / yükleyin. Bunu atlayabilirsiniz."
+        "blurb": "Belgeler yükleyin ya da ikizinizin sizinle röportaj yapmasına izin verin — hepsi aranabilir bilgiye dönüşür. Bunu atlayıp sonra ekleyebilirsiniz."
       },
       "review": {
         "label": "Gözden geçir",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Katalog yükleniyor…",
       "catalogFailed": "Canlı katalog yüklenemedi — bir OpenRouter model kimliğini doğrudan girin.",
       "pickerPlaceholder": "Varsayılan modeli seçin…",
-      "freeNote": "<strong>Ücretsiz modeller burada harika çalışır.</strong> OpenRouter'ın 0 ABD doları maliyetli modelleri aynı sohbet API'si üzerinden çalışır (hız sınırlı — kabaca dakikada 20 ve günde 50, 10 ABD doları kredi ekledikten sonra günde ~1.000). İkizinizin hafızası her durumda Gemini File Search üzerinde çalışır, dolayısıyla ücretsiz bir modelin getirme üzerinde etkisi yoktur."
+      "freeNote": "<strong>Ücretsiz modeller burada harika çalışır.</strong> OpenRouter'ın 0 ABD doları maliyetli modelleri aynı sohbet API'si üzerinden çalışır (hız sınırlı — kabaca dakikada 20 ve günde 50, 10 ABD doları kredi ekledikten sonra günde ~1.000). İkizinizin hafızası her durumda Gemini File Search üzerinde çalışır, dolayısıyla ücretsiz bir modelin getirme üzerinde etkisi yoktur.",
+      "whyKey": "<strong>İkiziniz OpenRouter üzerinden düşünür.</strong> Tek bir anahtar yüzlerce modelin kilidini açar — birçoğu ücretsiz (openrouter.ai/keys ile başlayın). Bu olmadan da sohbet, dostane bir demo yanıtıyla çalışmaya devam eder, ancak ikiziniz gerçekten sizin yerinize yanıt veremez."
     },
     "usage": {
       "intro": "İkiziniz <your>sizin</your> yapay zekâ bütçenizle çalışır. Bu üst sınırlar, tek bir ziyaretçinin — ya da yoğun bir günün — onu tüketmesini engeller.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Anahtarlarınızı bağlayın",
-        "description": "Röportaj, sohbet ve hafıza için gereklidir — ortamınıza kaydedilir, bir daha asla gösterilmez.",
-        "intro": "İkiziniz OpenRouter üzerinden <talks>konuşur</talks> ve Gemini File Search üzerinden <remembers>hatırlar</remembers> — yönetilen, veritabanı gerektirmeyen bir depo.",
+        "title": "Gemini'yi bağla",
+        "description": "Aranabilir hafızayı ve isteğe bağlı sesli röportajı çalıştırır — ortamınıza kaydedilir, bir daha asla gösterilmez. İsteğe bağlı: ikiziniz bu olmadan da çalışır.",
+        "intro": "Gemini File Search, ikizinizin nasıl <remembers>hatırladığıdır</remembers> — yönetilen, veritabanı gerektirmeyen bir depo. Aynı anahtar gerçek zamanlı sesli röportajın da kilidini açar.",
         "openrouterLabel": "OpenRouter API anahtarı",
         "geminiLabel": "Gemini API anahtarı"
       },
       "interview": {
         "title": "İkizinizin sizinle röportaj yapmasına izin verin",
         "recommended": "Önerilen",
-        "descriptionVoice": "Gerçek zamanlı bir sesli sohbet (ya da bunun yerine yazın) — işiniz hakkında sorular sorar ve yanıtlarınızı zengin külliyat girdilerine dönüştürür, tam burada birkaç dakikada.",
-        "descriptionText": "İşiniz hakkında sorular sorar ve yanıtlarınızı zengin külliyat girdilerine dönüştürür — ona verebileceğiniz en fazla bağlam, birkaç dakikada.",
+        "descriptionVoice": "İşiniz hakkında sorular soran ve yanıtlarınızı zengin bilgi girdilerine dönüştüren, gerçek zamanlı bir sesli sohbet (ya da bunun yerine yazın), tam burada birkaç dakikada.",
+        "descriptionText": "İşiniz hakkında sorular soran ve yanıtlarınızı zengin bilgi girdilerine dönüştüren bir metin sohbeti — birkaç dakikada ona verebileceğiniz en fazla bağlam. Gerçek zamanlı ses için bir Gemini anahtarı ekleyin.",
         "startButton": "Röportajı başlat",
-        "needKey": "Etkinleştirmek için yukarıya bir OpenRouter anahtarı (metin) veya bir Gemini anahtarı (ses) ekleyin.",
-        "textReady": "Metin röportajı hazır. Gerçek zamanlı ses için yukarıya bir Gemini anahtarı ekleyin."
+        "needKey": "Metin röportajını başlatmak için Modeller adımında bir OpenRouter anahtarı ekleyin — buradaki bir Gemini anahtarı gerçek zamanlı ses ekler.",
+        "textReady": "Metin röportajı hazır. Gerçek zamanlı ses için yukarıya bir Gemini anahtarı ekleyin.",
+        "voiceReady": "Ses ve metin ikisi de hazır — istediğiniz zaman başlayın."
       },
       "manual": {
         "title": "Ya da kendiniz ekleyin",
@@ -1376,7 +1381,7 @@
         "identity": "Kimlik",
         "look": "Görünüm",
         "models": "Modeller",
-        "memoryAndKeys": "Hafıza ve anahtarlar"
+        "memoryAndKeys": "Bilgi ve anahtarlar"
       },
       "rows": {
         "name": "Ad",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Vercel’e dağıt",
       "deployDesc": "Canlı bir adres almak için yeni deponuzu Vercel’e içe aktarın.",
       "deployButton": "Vercel içe aktarmayı aç",
-      "doneNote": "Vercel dağıtımı tamamladıktan sonra, canlı sitenizi istediğiniz zaman /admin → GitHub’ı Bağla üzerinden düzenleyebilirsiniz."
+      "doneNote": "Vercel dağıtımı tamamladıktan sonra, canlı sitenizi istediğiniz zaman /admin → GitHub’ı Bağla üzerinden düzenleyebilirsiniz.",
+      "admin": {
+        "title": "Yöneticinizi koruyun",
+        "description": "Yayındaki sitenizde /admin sayfasını yalnızca sizin açabilmeniz için bir parola belirleyin. Bu olmadan, /admin sayfasını ziyaret eden herkes içeriğinizi düzenleyebilir.",
+        "label": "Yönetici parolası",
+        "placeholder": "Güçlü bir parola seçin",
+        "save": "Parolayı kaydet",
+        "saving": "Kaydediliyor…",
+        "saved": "Parola belirlendi",
+        "remove": "Kaldır",
+        "removing": "Kaldırılıyor…",
+        "note": "Yerel .env.local dosyanıza ADMIN_TOKEN olarak kaydedilir (gitignore'da). Üretimde bunun yerine ADMIN_TOKEN değerini sunucunuzun ortam değişkenlerinde ayarlayın.",
+        "showLabel": "Parolayı göster",
+        "hideLabel": "Parolayı gizle"
+      }
     }
   },
   "interview": {

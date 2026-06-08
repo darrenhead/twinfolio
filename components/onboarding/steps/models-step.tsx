@@ -98,8 +98,14 @@ export function ModelsStep({ draft, update, serverFlags }: StepProps) {
 
       {/* OpenRouter key — the chat brain. Entering it here saves to .env.local
           (dev) just like the Knowledge step; pairing it with the model picker
-          is the natural place to add it. */}
+          is the natural place to add it. The blurb above explains *why* the key
+          matters before we ask for it. */}
       <section className="space-y-2.5 border-t border-border pt-6">
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {t.rich("models.whyKey", {
+            strong: (chunks) => <span className="font-medium text-foreground">{chunks}</span>,
+          })}
+        </p>
         <KeyField
           provider="openrouter"
           label={t("corpus.keys.openrouterLabel")}

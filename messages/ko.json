@@ -1134,11 +1134,11 @@
       "next": "다음",
       "saving": "저장 중…",
       "saved": "저장됨",
-      "finishAndSave": "완료 및 저장"
+      "finishAndSave": "완료 및 저장",
+      "saveAndContinue": "저장하고 계속",
+      "skip": "온보딩 건너뛰기"
     },
     "preview": {
-      "show": "사이트 미리보기",
-      "hide": "미리보기 숨기기",
       "liveLabel": "실시간 미리보기",
       "defaultName": "당신의 이름",
       "defaultRole": "당신의 역할",
@@ -1151,7 +1151,10 @@
       "projects": "프로젝트",
       "recent": "최근",
       "recentChatExample": "최근에 무엇을 만들었나요?",
-      "heroGreeting": "안녕하세요, 저는 {firstName}입니다."
+      "heroGreeting": "안녕하세요, 저는 {firstName}입니다.",
+      "tabEdit": "편집",
+      "tabPreview": "미리보기",
+      "tabsLabel": "편집과 미리보기 전환"
     },
     "previewMode": {
       "light": "라이트",
@@ -1191,9 +1194,9 @@
         "blurb": "AI 예산을 통제할 수 있도록 일일 한도를 설정하세요."
       },
       "corpus": {
-        "label": "기억",
+        "label": "지식",
         "title": "당신의 이야기 들려주기",
-        "blurb": "트윈이 당신을 인터뷰하게 하거나 — 몇 가지를 붙여넣거나 업로드하세요. 건너뛸 수 있습니다."
+        "blurb": "문서를 업로드하거나 트윈이 인터뷰하도록 하세요 — 모두 검색 가능한 지식이 됩니다. 이 단계는 건너뛰고 나중에 추가할 수 있습니다."
       },
       "review": {
         "label": "검토",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "카탈로그를 불러오는 중…",
       "catalogFailed": "실시간 카탈로그를 불러올 수 없습니다 — OpenRouter 모델 id를 직접 입력하세요.",
       "pickerPlaceholder": "기본 모델을 선택하세요…",
-      "freeNote": "<strong>무료 모델도 여기서 훌륭하게 작동합니다.</strong> OpenRouter의 $0 모델은 동일한 채팅 API를 통해 실행됩니다(속도 제한 있음 — 대략 분당 20회, 일당 50회, $10 크레딧을 추가하면 일당 약 1,000회). 트윈의 기억은 어느 쪽이든 Gemini File Search에서 실행되므로, 무료 모델은 검색에 영향을 주지 않습니다."
+      "freeNote": "<strong>무료 모델도 여기서 훌륭하게 작동합니다.</strong> OpenRouter의 $0 모델은 동일한 채팅 API를 통해 실행됩니다(속도 제한 있음 — 대략 분당 20회, 일당 50회, $10 크레딧을 추가하면 일당 약 1,000회). 트윈의 기억은 어느 쪽이든 Gemini File Search에서 실행되므로, 무료 모델은 검색에 영향을 주지 않습니다.",
+      "whyKey": "<strong>당신의 트윈은 OpenRouter를 통해 생각합니다.</strong> 키 하나로 수백 개의 모델이 열립니다 — 상당수가 무료입니다(openrouter.ai/keys에서 시작하세요). 키가 없어도 채팅은 친근한 데모 응답으로 작동하지만, 트윈이 실제로 당신처럼 답할 수는 없습니다."
     },
     "usage": {
       "intro": "트윈은 <your>당신의</your> AI 예산으로 실행됩니다. 이 한도는 단일 방문자 — 또는 바쁜 하루 — 가 예산을 소진시키는 것을 막아줍니다.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "키 연결",
-        "description": "인터뷰, 채팅, 기억에 필요합니다 — 환경에 저장되며 다시 표시되지 않습니다.",
-        "intro": "트윈은 OpenRouter를 통해 <talks>말하고</talks> Gemini File Search를 통해 <remembers>기억합니다</remembers> — 관리형, 데이터베이스 없는 스토어입니다.",
+        "title": "Gemini 연결",
+        "description": "검색 가능한 메모리와 선택적 음성 인터뷰를 지원합니다 — 환경에 저장되며 다시 표시되지 않습니다. 선택 사항입니다: 키가 없어도 트윈은 작동합니다.",
+        "intro": "Gemini File Search는 트윈이 <remembers>기억하는</remembers> 방식입니다 — 데이터베이스 없는 관리형 저장소입니다. 같은 키로 실시간 음성 인터뷰도 사용할 수 있습니다.",
         "openrouterLabel": "OpenRouter API 키",
         "geminiLabel": "Gemini API 키"
       },
       "interview": {
         "title": "트윈이 당신을 인터뷰하게 하기",
         "recommended": "추천",
-        "descriptionVoice": "실시간 음성 채팅(또는 대신 입력) — 당신의 작업에 대해 묻고 답변을 풍부한 코퍼스 항목으로 바꿉니다. 바로 여기서 몇 분 만에.",
-        "descriptionText": "당신의 작업에 대해 묻고 답변을 풍부한 코퍼스 항목으로 바꿉니다 — 몇 분 만에 줄 수 있는 가장 많은 맥락입니다.",
+        "descriptionVoice": "당신의 일에 대해 묻고 답변을 풍부한 지식 항목으로 바꾸는 실시간 음성 채팅(또는 입력)입니다. 바로 여기서 몇 분 만에 끝납니다.",
+        "descriptionText": "당신의 일에 대해 묻고 답변을 풍부한 지식 항목으로 바꾸는 텍스트 채팅입니다 — 몇 분 만에 줄 수 있는 가장 많은 맥락입니다. 실시간 음성을 사용하려면 Gemini 키를 추가하세요.",
         "startButton": "인터뷰 시작",
-        "needKey": "활성화하려면 위에 OpenRouter 키(텍스트) 또는 Gemini 키(음성)를 추가하세요.",
-        "textReady": "텍스트 인터뷰 준비됨. 실시간 음성을 원하면 위에 Gemini 키를 추가하세요."
+        "needKey": "텍스트 인터뷰를 시작하려면 Models 단계에서 OpenRouter 키를 추가하세요 — 여기에 Gemini 키를 추가하면 실시간 음성이 더해집니다.",
+        "textReady": "텍스트 인터뷰가 준비되었습니다. 실시간 음성을 사용하려면 위에 Gemini 키를 추가하세요.",
+        "voiceReady": "음성과 텍스트 모두 준비되었습니다 — 원하실 때 시작하세요."
       },
       "manual": {
         "title": "또는 직접 추가하기",
@@ -1376,7 +1381,7 @@
         "identity": "정체성",
         "look": "스타일",
         "models": "모델",
-        "memoryAndKeys": "기억 및 키"
+        "memoryAndKeys": "지식 및 키"
       },
       "rows": {
         "name": "이름",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Vercel에 배포",
       "deployDesc": "새 저장소를 Vercel에 가져와 실제 URL을 받으세요.",
       "deployButton": "Vercel 가져오기 열기",
-      "doneNote": "Vercel 배포 후에는 /admin → Connect GitHub에서 언제든지 사이트를 수정할 수 있습니다."
+      "doneNote": "Vercel 배포 후에는 /admin → Connect GitHub에서 언제든지 사이트를 수정할 수 있습니다.",
+      "admin": {
+        "title": "관리자 보호",
+        "description": "비밀번호를 설정하면 라이브 사이트에서 당신만 /admin을 열 수 있습니다. 설정하지 않으면 /admin에 접속하는 누구나 콘텐츠를 편집할 수 있습니다.",
+        "label": "관리자 비밀번호",
+        "placeholder": "강력한 비밀번호를 선택하세요",
+        "save": "비밀번호 저장",
+        "saving": "저장 중…",
+        "saved": "비밀번호 설정됨",
+        "remove": "제거",
+        "removing": "제거 중…",
+        "note": "로컬 .env.local에 ADMIN_TOKEN으로 저장됩니다(git에서 제외됨). 프로덕션에서는 대신 호스트의 환경 변수에 ADMIN_TOKEN을 설정하세요.",
+        "showLabel": "비밀번호 표시",
+        "hideLabel": "비밀번호 숨기기"
+      }
     }
   },
   "interview": {

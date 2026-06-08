@@ -1134,11 +1134,11 @@
       "next": "Berikutnya",
       "saving": "Menyimpan…",
       "saved": "Tersimpan",
-      "finishAndSave": "Selesai & simpan"
+      "finishAndSave": "Selesai & simpan",
+      "saveAndContinue": "Simpan & lanjutkan",
+      "skip": "Lewati orientasi"
     },
     "preview": {
-      "show": "Pratinjau situs Anda",
-      "hide": "Sembunyikan pratinjau",
       "liveLabel": "Pratinjau langsung",
       "defaultName": "Nama Anda",
       "defaultRole": "Peran Anda",
@@ -1151,7 +1151,10 @@
       "projects": "Proyek",
       "recent": "Terbaru",
       "recentChatExample": "Apa yang Anda bangun belakangan ini?",
-      "heroGreeting": "Hai, saya {firstName}."
+      "heroGreeting": "Hai, saya {firstName}.",
+      "tabEdit": "Edit",
+      "tabPreview": "Pratinjau",
+      "tabsLabel": "Beralih antara mengedit dan pratinjau"
     },
     "previewMode": {
       "light": "Terang",
@@ -1191,9 +1194,9 @@
         "blurb": "Batas harian agar anggaran AI Anda tetap dalam kendali Anda."
       },
       "corpus": {
-        "label": "Memori",
+        "label": "Pengetahuan",
         "title": "Berikan ceritanya",
-        "blurb": "Biarkan twin Anda mewawancarai Anda — atau tempel / unggah beberapa hal. Anda dapat melewatinya."
+        "blurb": "Unggah dokumen atau biarkan twin Anda mewawancarai Anda — semuanya menjadi pengetahuan yang dapat dicari. Anda dapat melewatinya dan menambahkannya nanti."
       },
       "review": {
         "label": "Tinjau",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Memuat katalog…",
       "catalogFailed": "Tidak dapat memuat katalog langsung — masukkan id model OpenRouter langsung.",
       "pickerPlaceholder": "Pilih model default…",
-      "freeNote": "<strong>Model gratis bekerja dengan baik di sini.</strong> Model $0 dari OpenRouter berjalan melalui API obrolan yang sama (dibatasi laju — kira-kira 20/menit dan 50/hari, ~1.000/hari setelah Anda menambahkan kredit $10). Memori twin Anda berjalan di Gemini File Search, jadi model gratis tidak berpengaruh pada pengambilan."
+      "freeNote": "<strong>Model gratis bekerja dengan baik di sini.</strong> Model $0 dari OpenRouter berjalan melalui API obrolan yang sama (dibatasi laju — kira-kira 20/menit dan 50/hari, ~1.000/hari setelah Anda menambahkan kredit $10). Memori twin Anda berjalan di Gemini File Search, jadi model gratis tidak berpengaruh pada pengambilan.",
+      "whyKey": "<strong>Twin Anda berpikir melalui OpenRouter.</strong> Satu kunci membuka ratusan model — banyak yang gratis (mulai di openrouter.ai/keys). Tanpanya, obrolan tetap berfungsi dengan balasan demo yang ramah, tetapi twin Anda tidak benar-benar dapat menjawab sebagai Anda."
     },
     "usage": {
       "intro": "Twin Anda berjalan pada anggaran AI <your>Anda</your>. Batas-batas ini mencegah satu pengunjung — atau hari yang sibuk — menghabiskannya.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Hubungkan kunci Anda",
-        "description": "Dibutuhkan untuk wawancara, obrolan, dan memori — disimpan ke lingkungan Anda, tidak pernah ditampilkan lagi.",
-        "intro": "Twin Anda <talks>berbicara</talks> melalui OpenRouter dan <remembers>mengingat</remembers> melalui Gemini File Search — store terkelola tanpa basis data.",
+        "title": "Hubungkan Gemini",
+        "description": "Menjalankan memori yang dapat dicari dan wawancara suara opsional — disimpan ke lingkungan Anda, tidak pernah ditampilkan lagi. Opsional: twin Anda tetap berfungsi tanpanya.",
+        "intro": "Gemini File Search adalah cara twin Anda <remembers>mengingat</remembers> — store terkelola tanpa basis data. Kunci yang sama juga membuka wawancara suara secara langsung.",
         "openrouterLabel": "Kunci API OpenRouter",
         "geminiLabel": "Kunci API Gemini"
       },
       "interview": {
         "title": "Biarkan twin Anda mewawancarai Anda",
         "recommended": "Disarankan",
-        "descriptionVoice": "Obrolan suara secara langsung (atau ketik saja) — ia menanyakan tentang pekerjaan Anda dan mengubah jawaban Anda menjadi entri korpus yang kaya, langsung di sini dalam beberapa menit.",
-        "descriptionText": "Ia menanyakan tentang pekerjaan Anda dan mengubah jawaban Anda menjadi entri korpus yang kaya — konteks terbanyak yang dapat Anda berikan, dalam beberapa menit.",
+        "descriptionVoice": "Obrolan suara secara langsung (atau ketik saja) yang menanyakan tentang pekerjaan Anda dan mengubah jawaban Anda menjadi entri pengetahuan yang kaya, langsung di sini dalam beberapa menit.",
+        "descriptionText": "Obrolan teks yang menanyakan tentang pekerjaan Anda dan mengubah jawaban Anda menjadi entri pengetahuan yang kaya — konteks terbanyak yang dapat Anda berikan, dalam beberapa menit. Tambahkan kunci Gemini untuk suara secara langsung.",
         "startButton": "Mulai wawancara",
-        "needKey": "Tambahkan kunci OpenRouter (teks) atau kunci Gemini (suara) di atas untuk mengaktifkannya.",
-        "textReady": "Wawancara teks siap. Tambahkan kunci Gemini di atas untuk suara secara langsung."
+        "needKey": "Tambahkan kunci OpenRouter di langkah Model untuk memulai wawancara teks — kunci Gemini di sini menambahkan suara secara langsung.",
+        "textReady": "Wawancara teks siap. Tambahkan kunci Gemini di atas untuk suara secara langsung.",
+        "voiceReady": "Suara dan teks keduanya siap — mulailah kapan pun Anda mau."
       },
       "manual": {
         "title": "Atau tambahkan sendiri",
@@ -1376,7 +1381,7 @@
         "identity": "Identitas",
         "look": "Tampilan",
         "models": "Model",
-        "memoryAndKeys": "Memori & kunci"
+        "memoryAndKeys": "Pengetahuan & kunci"
       },
       "rows": {
         "name": "Nama",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Deploy ke Vercel",
       "deployDesc": "Impor repo baru Anda di Vercel untuk mendapatkan URL langsung.",
       "deployButton": "Buka impor Vercel",
-      "doneNote": "Setelah Vercel selesai deploy, edit situs langsung Anda kapan saja dari /admin → Hubungkan GitHub."
+      "doneNote": "Setelah Vercel selesai deploy, edit situs langsung Anda kapan saja dari /admin → Hubungkan GitHub.",
+      "admin": {
+        "title": "Lindungi admin Anda",
+        "description": "Atur kata sandi agar hanya Anda yang dapat membuka /admin di situs langsung Anda. Tanpanya, siapa pun yang mengunjungi /admin dapat mengedit konten Anda.",
+        "label": "Kata sandi admin",
+        "placeholder": "Pilih kata sandi yang kuat",
+        "save": "Simpan kata sandi",
+        "saving": "Menyimpan…",
+        "saved": "Kata sandi disetel",
+        "remove": "Hapus",
+        "removing": "Menghapus…",
+        "note": "Disimpan ke .env.local lokal Anda sebagai ADMIN_TOKEN (gitignored). Di produksi, setel ADMIN_TOKEN di variabel lingkungan host Anda sebagai gantinya.",
+        "showLabel": "Tampilkan kata sandi",
+        "hideLabel": "Sembunyikan kata sandi"
+      }
     }
   },
   "interview": {

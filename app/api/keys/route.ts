@@ -12,6 +12,8 @@ import {
 const ENV_BY_PROVIDER: Record<string, string> = {
   openrouter: "OPENROUTER_API_KEY",
   gemini: "GEMINI_API_KEY",
+  // Not a provider API key — the admin password that gates the deployed /admin.
+  admin: "ADMIN_TOKEN",
 };
 
 // Writes the filesystem + reads process.env — server-only.
@@ -20,6 +22,8 @@ export const runtime = "nodejs";
 type SaveKeysBody = {
   openrouter?: string;
   gemini?: string;
+  // The admin password (ADMIN_TOKEN) — gates the deployed /admin, not a provider key.
+  admin?: string;
 };
 
 /**
@@ -54,6 +58,9 @@ export async function POST(req: Request) {
   }
   if (typeof body.gemini === "string" && body.gemini.trim()) {
     updates.GEMINI_API_KEY = body.gemini.trim();
+  }
+  if (typeof body.admin === "string" && body.admin.trim()) {
+    updates.ADMIN_TOKEN = body.admin.trim();
   }
 
   if (Object.keys(updates).length === 0) {

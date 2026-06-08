@@ -1134,11 +1134,11 @@
       "next": "Volgende",
       "saving": "Opslaan…",
       "saved": "Opgeslagen",
-      "finishAndSave": "Afronden & opslaan"
+      "finishAndSave": "Afronden & opslaan",
+      "saveAndContinue": "Opslaan & doorgaan",
+      "skip": "Onboarding overslaan"
     },
     "preview": {
-      "show": "Bekijk je site",
-      "hide": "Voorvertoning verbergen",
       "liveLabel": "Live voorvertoning",
       "defaultName": "Je naam",
       "defaultRole": "Je rol",
@@ -1151,7 +1151,10 @@
       "projects": "Projecten",
       "recent": "Recent",
       "recentChatExample": "Wat heb je onlangs gebouwd?",
-      "heroGreeting": "Hoi, ik ben {firstName}."
+      "heroGreeting": "Hoi, ik ben {firstName}.",
+      "tabEdit": "Bewerken",
+      "tabPreview": "Voorvertoning",
+      "tabsLabel": "Wisselen tussen bewerken en voorvertoning"
     },
     "previewMode": {
       "light": "Licht",
@@ -1191,9 +1194,9 @@
         "blurb": "Dagelijkse limieten zodat je AI-budget in jouw controle blijft."
       },
       "corpus": {
-        "label": "Geheugen",
+        "label": "Kennis",
         "title": "Geef het je verhaal",
-        "blurb": "Laat je twin je interviewen — of plak / upload een paar dingen. Je kunt dit overslaan."
+        "blurb": "Upload documenten of laat je twin je interviewen — het wordt allemaal doorzoekbare kennis. Je kunt dit overslaan en het later toevoegen."
       },
       "review": {
         "label": "Controle",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Catalogus laden…",
       "catalogFailed": "Kon de live catalogus niet laden — voer direct een OpenRouter-model-id in.",
       "pickerPlaceholder": "Selecteer het standaardmodel…",
-      "freeNote": "<strong>Gratis modellen werken hier uitstekend.</strong> De $0-modellen van OpenRouter draaien via dezelfde chat-API (met snelheidslimiet — ongeveer 20/min en 50/dag, ~1.000/dag zodra je $10 aan krediet hebt toegevoegd). Het geheugen van je twin draait hoe dan ook op Gemini File Search, dus een gratis model heeft geen effect op het ophalen."
+      "freeNote": "<strong>Gratis modellen werken hier uitstekend.</strong> De $0-modellen van OpenRouter draaien via dezelfde chat-API (met snelheidslimiet — ongeveer 20/min en 50/dag, ~1.000/dag zodra je $10 aan krediet hebt toegevoegd). Het geheugen van je twin draait hoe dan ook op Gemini File Search, dus een gratis model heeft geen effect op het ophalen.",
+      "whyKey": "<strong>Je twin denkt via OpenRouter.</strong> Eén sleutel ontgrendelt honderden modellen — veel gratis (begin op openrouter.ai/keys). Zonder die sleutel werkt de chat nog steeds met een vriendelijk demo-antwoord, maar je twin kan niet echt als jou antwoorden."
     },
     "usage": {
       "intro": "Je twin draait op <your>jouw</your> AI-budget. Deze limieten voorkomen dat één bezoeker — of een drukke dag — het droogtrekt.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Verbind je sleutels",
-        "description": "Nodig voor het interview, de chat en het geheugen — opgeslagen in je omgeving, nooit meer getoond.",
-        "intro": "Je twin <talks>praat</talks> via OpenRouter en <remembers>onthoudt</remembers> via Gemini File Search — een beheerde store zonder database.",
+        "title": "Gemini verbinden",
+        "description": "Drijft doorzoekbaar geheugen en het optionele spraakinterview aan — opgeslagen in je omgeving, nooit meer getoond. Optioneel: je twin werkt ook zonder.",
+        "intro": "Gemini File Search is hoe je twin <remembers>onthoudt</remembers> — een beheerde store zonder database. Diezelfde sleutel ontgrendelt ook het realtime spraakinterview.",
         "openrouterLabel": "OpenRouter API-sleutel",
         "geminiLabel": "Gemini API-sleutel"
       },
       "interview": {
         "title": "Laat je twin je interviewen",
         "recommended": "Aanbevolen",
-        "descriptionVoice": "Een realtime spraakgesprek (of typ in plaats daarvan) — het vraagt naar je werk en zet je antwoorden om in rijke corpusinvoer, hier in een paar minuten.",
-        "descriptionText": "Het vraagt naar je werk en zet je antwoorden om in rijke corpusinvoer — de meeste context die je het kunt geven, in een paar minuten.",
+        "descriptionVoice": "Een realtime spraakchat (of typ in plaats daarvan) die naar je werk vraagt en je antwoorden omzet in rijke kennisitems, hier in een paar minuten.",
+        "descriptionText": "Een tekstchat die naar je werk vraagt en je antwoorden omzet in rijke kennisitems — de meeste context die je het kunt geven, in een paar minuten. Voeg een Gemini-sleutel toe voor realtime spraak.",
         "startButton": "Interview starten",
-        "needKey": "Voeg hierboven een OpenRouter-sleutel (tekst) of een Gemini-sleutel (spraak) toe om het in te schakelen.",
-        "textReady": "Tekstinterview gereed. Voeg hierboven een Gemini-sleutel toe voor realtime spraak."
+        "needKey": "Voeg een OpenRouter-sleutel toe in de stap Modellen om het tekstinterview te starten — een Gemini-sleutel hier voegt realtime spraak toe.",
+        "textReady": "Tekstinterview is klaar. Voeg hierboven een Gemini-sleutel toe voor realtime spraak.",
+        "voiceReady": "Spraak en tekst zijn allebei klaar — begin wanneer je wilt."
       },
       "manual": {
         "title": "Of voeg het zelf toe",
@@ -1376,7 +1381,7 @@
         "identity": "Identiteit",
         "look": "Look",
         "models": "Modellen",
-        "memoryAndKeys": "Geheugen & sleutels"
+        "memoryAndKeys": "Kennis & sleutels"
       },
       "rows": {
         "name": "Naam",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Deployen naar Vercel",
       "deployDesc": "Importeer je nieuwe repository op Vercel om een live-URL te krijgen.",
       "deployButton": "Vercel-import openen",
-      "doneNote": "Nadat Vercel heeft gedeployd, kun je je live-site op elk moment bewerken via /admin → GitHub verbinden."
+      "doneNote": "Nadat Vercel heeft gedeployd, kun je je live-site op elk moment bewerken via /admin → GitHub verbinden.",
+      "admin": {
+        "title": "Bescherm je beheer",
+        "description": "Stel een wachtwoord in zodat alleen jij /admin op je live site kunt openen. Zonder wachtwoord kan iedereen die /admin bezoekt je inhoud bewerken.",
+        "label": "Beheerderswachtwoord",
+        "placeholder": "Kies een sterk wachtwoord",
+        "save": "Wachtwoord opslaan",
+        "saving": "Opslaan…",
+        "saved": "Wachtwoord ingesteld",
+        "remove": "Verwijderen",
+        "removing": "Verwijderen…",
+        "note": "Opgeslagen in je lokale .env.local als ADMIN_TOKEN (gitignored). Stel in productie in plaats daarvan ADMIN_TOKEN in bij de omgevingsvariabelen van je host.",
+        "showLabel": "Wachtwoord tonen",
+        "hideLabel": "Wachtwoord verbergen"
+      }
     }
   },
   "interview": {

@@ -1134,11 +1134,11 @@
       "next": "Avanti",
       "saving": "Salvataggio…",
       "saved": "Salvato",
-      "finishAndSave": "Completa e salva"
+      "finishAndSave": "Completa e salva",
+      "saveAndContinue": "Salva e continua",
+      "skip": "Salta l'onboarding"
     },
     "preview": {
-      "show": "Anteprima del tuo sito",
-      "hide": "Nascondi anteprima",
       "liveLabel": "Anteprima dal vivo",
       "defaultName": "Il tuo nome",
       "defaultRole": "Il tuo ruolo",
@@ -1151,7 +1151,10 @@
       "projects": "Progetti",
       "recent": "Recenti",
       "recentChatExample": "Cosa hai costruito di recente?",
-      "heroGreeting": "Ciao, sono {firstName}."
+      "heroGreeting": "Ciao, sono {firstName}.",
+      "tabEdit": "Modifica",
+      "tabPreview": "Anteprima",
+      "tabsLabel": "Passa da modifica ad anteprima"
     },
     "previewMode": {
       "light": "Chiaro",
@@ -1191,9 +1194,9 @@
         "blurb": "Tetti giornalieri così il tuo budget di IA resta sotto il tuo controllo."
       },
       "corpus": {
-        "label": "Memoria",
+        "label": "Conoscenza",
         "title": "Raccontagli la tua storia",
-        "blurb": "Lascia che il tuo twin ti intervisti — oppure incolla / carica qualche elemento. Puoi saltare questo passaggio."
+        "blurb": "Carica documenti o lascia che il tuo gemello ti intervisti — tutto diventa conoscenza ricercabile. Puoi saltare questo passaggio e aggiungerla in seguito."
       },
       "review": {
         "label": "Revisione",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Caricamento del catalogo…",
       "catalogFailed": "Impossibile caricare il catalogo live — inserisci direttamente un id di modello OpenRouter.",
       "pickerPlaceholder": "Seleziona il modello predefinito…",
-      "freeNote": "<strong>I modelli gratuiti funzionano benissimo qui.</strong> I modelli a $0 di OpenRouter girano sulla stessa API di chat (con limiti di frequenza — all'incirca 20/min e 50/giorno, ~1.000/giorno una volta aggiunti $10 di credito). La memoria del tuo twin gira comunque su Gemini File Search, quindi un modello gratuito non ha alcun effetto sul recupero."
+      "freeNote": "<strong>I modelli gratuiti funzionano benissimo qui.</strong> I modelli a $0 di OpenRouter girano sulla stessa API di chat (con limiti di frequenza — all'incirca 20/min e 50/giorno, ~1.000/giorno una volta aggiunti $10 di credito). La memoria del tuo twin gira comunque su Gemini File Search, quindi un modello gratuito non ha alcun effetto sul recupero.",
+      "whyKey": "<strong>Il tuo gemello ragiona tramite OpenRouter.</strong> Una sola chiave sblocca centinaia di modelli — molti gratuiti (inizia da openrouter.ai/keys). Senza, la chat funziona comunque con una cordiale risposta demo, ma il tuo gemello non può davvero rispondere al posto tuo."
     },
     "usage": {
       "intro": "Il tuo twin gira sul <your>tuo</your> budget di IA. Questi tetti impediscono a un singolo visitatore — o a una giornata intensa — di prosciugarlo.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Connetti le tue chiavi",
-        "description": "Necessarie per l'intervista, la chat e la memoria — salvate nel tuo ambiente, mai più mostrate.",
-        "intro": "Il tuo twin <talks>parla</talks> tramite OpenRouter e <remembers>ricorda</remembers> tramite Gemini File Search — uno store gestito, senza database.",
+        "title": "Collega Gemini",
+        "description": "Alimenta la memoria ricercabile e l'intervista vocale opzionale — salvata nel tuo ambiente, mai più mostrata. Facoltativa: il tuo gemello funziona comunque senza.",
+        "intro": "Gemini File Search è il modo in cui il tuo gemello <remembers>ricorda</remembers> — un archivio gestito, senza database. La stessa chiave sblocca anche l'intervista vocale in tempo reale.",
         "openrouterLabel": "Chiave API OpenRouter",
         "geminiLabel": "Chiave API Gemini"
       },
       "interview": {
         "title": "Lascia che il tuo twin ti intervisti",
         "recommended": "Consigliato",
-        "descriptionVoice": "Una chat vocale in tempo reale (o scrivi invece) — ti fa domande sul tuo lavoro e trasforma le tue risposte in ricchi elementi del corpus, proprio qui in pochi minuti.",
-        "descriptionText": "Ti fa domande sul tuo lavoro e trasforma le tue risposte in ricchi elementi del corpus — il massimo contesto che puoi dargli, in pochi minuti.",
+        "descriptionVoice": "Una chat vocale in tempo reale (o scrivi invece) che ti chiede del tuo lavoro e trasforma le tue risposte in ricche voci di conoscenza, proprio qui in pochi minuti.",
+        "descriptionText": "Una chat testuale che ti chiede del tuo lavoro e trasforma le tue risposte in ricche voci di conoscenza — il massimo contesto che puoi dargli, in pochi minuti. Aggiungi una chiave Gemini per la voce in tempo reale.",
         "startButton": "Avvia intervista",
-        "needKey": "Aggiungi una chiave OpenRouter (testo) o una chiave Gemini (voce) qui sopra per abilitarla.",
-        "textReady": "Intervista testuale pronta. Aggiungi una chiave Gemini qui sopra per la voce in tempo reale."
+        "needKey": "Aggiungi una chiave OpenRouter nel passaggio Modelli per avviare l'intervista testuale — una chiave Gemini qui aggiunge la voce in tempo reale.",
+        "textReady": "Intervista testuale pronta. Aggiungi una chiave Gemini sopra per la voce in tempo reale.",
+        "voiceReady": "Voce e testo sono entrambi pronti — inizia quando vuoi."
       },
       "manual": {
         "title": "Oppure aggiungilo tu",
@@ -1376,7 +1381,7 @@
         "identity": "Identità",
         "look": "Look",
         "models": "Modelli",
-        "memoryAndKeys": "Memoria e chiavi"
+        "memoryAndKeys": "Conoscenza e chiavi"
       },
       "rows": {
         "name": "Nome",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Distribuisci su Vercel",
       "deployDesc": "Importa il tuo nuovo repository su Vercel per ottenere un URL online.",
       "deployButton": "Apri importazione Vercel",
-      "doneNote": "Dopo la distribuzione su Vercel, modifica il tuo sito online in qualsiasi momento da /admin → Collega GitHub."
+      "doneNote": "Dopo la distribuzione su Vercel, modifica il tuo sito online in qualsiasi momento da /admin → Collega GitHub.",
+      "admin": {
+        "title": "Proteggi il tuo admin",
+        "description": "Imposta una password così solo tu puoi aprire /admin sul tuo sito live. Senza, chiunque visiti /admin può modificare i tuoi contenuti.",
+        "label": "Password admin",
+        "placeholder": "Scegli una password robusta",
+        "save": "Salva password",
+        "saving": "Salvataggio…",
+        "saved": "Password impostata",
+        "remove": "Rimuovi",
+        "removing": "Rimozione…",
+        "note": "Salvata nel tuo .env.local locale come ADMIN_TOKEN (ignorato da git). In produzione, imposta invece ADMIN_TOKEN nelle variabili d'ambiente del tuo host.",
+        "showLabel": "Mostra password",
+        "hideLabel": "Nascondi password"
+      }
     }
   },
   "interview": {

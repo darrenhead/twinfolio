@@ -1134,11 +1134,11 @@
       "next": "Weiter",
       "saving": "Wird gespeichert…",
       "saved": "Gespeichert",
-      "finishAndSave": "Abschließen & speichern"
+      "finishAndSave": "Abschließen & speichern",
+      "saveAndContinue": "Speichern & weiter",
+      "skip": "Onboarding überspringen"
     },
     "preview": {
-      "show": "Seitenvorschau anzeigen",
-      "hide": "Vorschau ausblenden",
       "liveLabel": "Live-Vorschau",
       "defaultName": "Dein Name",
       "defaultRole": "Deine Rolle",
@@ -1151,7 +1151,10 @@
       "projects": "Projekte",
       "recent": "Zuletzt verwendet",
       "recentChatExample": "Was hast du in letzter Zeit gebaut?",
-      "heroGreeting": "Hey, ich bin {firstName}."
+      "heroGreeting": "Hey, ich bin {firstName}.",
+      "tabEdit": "Bearbeiten",
+      "tabPreview": "Vorschau",
+      "tabsLabel": "Zwischen Bearbeiten und Vorschau wechseln"
     },
     "previewMode": {
       "light": "Hell",
@@ -1191,9 +1194,9 @@
         "blurb": "Tägliche Obergrenzen, damit dein KI-Budget in deiner Kontrolle bleibt."
       },
       "corpus": {
-        "label": "Gedächtnis",
+        "label": "Wissen",
         "title": "Gib ihm deine Geschichte",
-        "blurb": "Lass deinen Twin dich interviewen – oder füge ein paar Dinge ein bzw. lade sie hoch. Du kannst dies überspringen."
+        "blurb": "Lade Dokumente hoch oder lass dich von deinem Twin interviewen — alles wird zu durchsuchbarem Wissen. Du kannst dies überspringen und später hinzufügen."
       },
       "review": {
         "label": "Überprüfung",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Katalog wird geladen…",
       "catalogFailed": "Der aktuelle Katalog konnte nicht geladen werden – gib eine OpenRouter-Modell-ID direkt ein.",
       "pickerPlaceholder": "Standardmodell auswählen…",
-      "freeNote": "<strong>Kostenlose Modelle funktionieren hier hervorragend.</strong> Die 0-Dollar-Modelle von OpenRouter laufen über dieselbe Chat-API (mit Ratenbegrenzung – etwa 20/Min. und 50/Tag, ~1.000/Tag, sobald du 10 $ Guthaben hinzugefügt hast). Das Gedächtnis deines Twins läuft ohnehin über Gemini File Search, daher hat ein kostenloses Modell keinen Einfluss auf den Abruf."
+      "freeNote": "<strong>Kostenlose Modelle funktionieren hier hervorragend.</strong> Die 0-Dollar-Modelle von OpenRouter laufen über dieselbe Chat-API (mit Ratenbegrenzung – etwa 20/Min. und 50/Tag, ~1.000/Tag, sobald du 10 $ Guthaben hinzugefügt hast). Das Gedächtnis deines Twins läuft ohnehin über Gemini File Search, daher hat ein kostenloses Modell keinen Einfluss auf den Abruf.",
+      "whyKey": "<strong>Dein Twin denkt über OpenRouter.</strong> Ein Schlüssel schaltet Hunderte von Modellen frei — viele davon kostenlos (beginne unter openrouter.ai/keys). Ohne ihn funktioniert der Chat weiterhin mit einer freundlichen Demo-Antwort, aber dein Twin kann nicht wirklich als du antworten."
     },
     "usage": {
       "intro": "Dein Twin läuft auf <your>deinem</your> KI-Budget. Diese Obergrenzen verhindern, dass ein einzelner Besucher – oder ein arbeitsreicher Tag – es leerläuft.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Verbinde deine Schlüssel",
-        "description": "Nötig für Interview, Chat und Gedächtnis – in deiner Umgebung gespeichert, nie wieder angezeigt.",
-        "intro": "Dein Twin <talks>spricht</talks> über OpenRouter und <remembers>erinnert sich</remembers> über Gemini File Search – einen verwalteten Store ohne Datenbank.",
+        "title": "Gemini verbinden",
+        "description": "Treibt das durchsuchbare Gedächtnis und das optionale Sprach-Interview an — wird in deiner Umgebung gespeichert und nie wieder angezeigt. Optional: Dein Twin funktioniert auch ohne ihn.",
+        "intro": "Gemini File Search ist die Art, wie sich dein Twin <remembers>erinnert</remembers> — ein verwalteter Speicher ohne Datenbank. Derselbe Schlüssel schaltet auch das Echtzeit-Sprach-Interview frei.",
         "openrouterLabel": "OpenRouter-API-Schlüssel",
         "geminiLabel": "Gemini-API-Schlüssel"
       },
       "interview": {
         "title": "Lass deinen Twin dich interviewen",
         "recommended": "Empfohlen",
-        "descriptionVoice": "Ein Echtzeit-Sprachchat (oder tippe stattdessen) – er fragt nach deiner Arbeit und verwandelt deine Antworten in reichhaltige Korpus-Einträge, gleich hier in wenigen Minuten.",
-        "descriptionText": "Er fragt nach deiner Arbeit und verwandelt deine Antworten in reichhaltige Korpus-Einträge – der meiste Kontext, den du ihm geben kannst, in wenigen Minuten.",
+        "descriptionVoice": "Ein Echtzeit-Sprach-Chat (oder tippe stattdessen), der nach deiner Arbeit fragt und deine Antworten in reichhaltige Wissenseinträge verwandelt, direkt hier in wenigen Minuten.",
+        "descriptionText": "Ein Text-Chat, der nach deiner Arbeit fragt und deine Antworten in reichhaltige Wissenseinträge verwandelt — der meiste Kontext, den du ihm in wenigen Minuten geben kannst. Füge einen Gemini-Schlüssel für Echtzeit-Sprache hinzu.",
         "startButton": "Interview starten",
-        "needKey": "Füge oben einen OpenRouter-Schlüssel (Text) oder einen Gemini-Schlüssel (Sprache) hinzu, um es zu aktivieren.",
-        "textReady": "Text-Interview bereit. Füge oben einen Gemini-Schlüssel für Echtzeit-Sprache hinzu."
+        "needKey": "Füge im Schritt „Modelle“ einen OpenRouter-Schlüssel hinzu, um das Text-Interview zu starten — ein Gemini-Schlüssel hier ergänzt Echtzeit-Sprache.",
+        "textReady": "Text-Interview bereit. Füge oben einen Gemini-Schlüssel für Echtzeit-Sprache hinzu.",
+        "voiceReady": "Sprache und Text sind beide bereit — starte, wann immer du möchtest."
       },
       "manual": {
         "title": "Oder füge es selbst hinzu",
@@ -1376,7 +1381,7 @@
         "identity": "Identität",
         "look": "Look",
         "models": "Modelle",
-        "memoryAndKeys": "Gedächtnis & Schlüssel"
+        "memoryAndKeys": "Wissen & Schlüssel"
       },
       "rows": {
         "name": "Name",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Auf Vercel deployen",
       "deployDesc": "Importiere dein neues Repository auf Vercel, um eine Live-URL zu erhalten.",
       "deployButton": "Vercel-Import öffnen",
-      "doneNote": "Nachdem Vercel deployt hat, kannst du deine Live-Seite jederzeit über /admin → GitHub verbinden bearbeiten."
+      "doneNote": "Nachdem Vercel deployt hat, kannst du deine Live-Seite jederzeit über /admin → GitHub verbinden bearbeiten.",
+      "admin": {
+        "title": "Schütze deinen Admin",
+        "description": "Lege ein Passwort fest, damit nur du /admin auf deiner Live-Seite öffnen kannst. Ohne es kann jeder, der /admin besucht, deine Inhalte bearbeiten.",
+        "label": "Admin-Passwort",
+        "placeholder": "Wähle ein starkes Passwort",
+        "save": "Passwort speichern",
+        "saving": "Wird gespeichert…",
+        "saved": "Passwort gesetzt",
+        "remove": "Entfernen",
+        "removing": "Wird entfernt…",
+        "note": "In deiner lokalen .env.local als ADMIN_TOKEN gespeichert (gitignoriert). Setze in der Produktion stattdessen ADMIN_TOKEN in den Umgebungsvariablen deines Hosts.",
+        "showLabel": "Passwort anzeigen",
+        "hideLabel": "Passwort verbergen"
+      }
     }
   },
   "interview": {

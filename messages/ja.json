@@ -1134,11 +1134,11 @@
       "next": "次へ",
       "saving": "保存中…",
       "saved": "保存しました",
-      "finishAndSave": "完了して保存"
+      "finishAndSave": "完了して保存",
+      "saveAndContinue": "保存して続行",
+      "skip": "オンボーディングをスキップ"
     },
     "preview": {
-      "show": "サイトをプレビュー",
-      "hide": "プレビューを隠す",
       "liveLabel": "ライブプレビュー",
       "defaultName": "あなたの名前",
       "defaultRole": "あなたの役割",
@@ -1151,7 +1151,10 @@
       "projects": "プロジェクト",
       "recent": "最近",
       "recentChatExample": "最近何を作りましたか？",
-      "heroGreeting": "こんにちは、{firstName} です。"
+      "heroGreeting": "こんにちは、{firstName} です。",
+      "tabEdit": "編集",
+      "tabPreview": "プレビュー",
+      "tabsLabel": "編集とプレビューを切り替える"
     },
     "previewMode": {
       "light": "ライト",
@@ -1191,9 +1194,9 @@
         "blurb": "1日あたりの上限で、AI予算を自分の管理下に保ちます。"
       },
       "corpus": {
-        "label": "記憶",
+        "label": "知識",
         "title": "あなたのストーリーを伝える",
-        "blurb": "ツインにインタビューしてもらうか、いくつか貼り付け / アップロードしましょう。これはスキップできます。"
+        "blurb": "ドキュメントをアップロードするか、ツインにインタビューしてもらいましょう。すべてが検索可能な知識になります。これはスキップして後で追加することもできます。"
       },
       "review": {
         "label": "確認",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "カタログを読み込み中…",
       "catalogFailed": "ライブカタログを読み込めませんでした — OpenRouterのモデルidを直接入力してください。",
       "pickerPlaceholder": "デフォルトモデルを選択…",
-      "freeNote": "<strong>無料モデルでも十分に使えます。</strong>OpenRouterの$0モデルは同じチャットAPI上で動作します（レート制限あり — おおよそ毎分20回・毎日50回、$10分のクレジットを追加すると約1,000回/日）。ツインの記憶はどちらにせよGemini File Searchで動作するため、無料モデルでも検索には影響しません。"
+      "freeNote": "<strong>無料モデルでも十分に使えます。</strong>OpenRouterの$0モデルは同じチャットAPI上で動作します（レート制限あり — おおよそ毎分20回・毎日50回、$10分のクレジットを追加すると約1,000回/日）。ツインの記憶はどちらにせよGemini File Searchで動作するため、無料モデルでも検索には影響しません。",
+      "whyKey": "<strong>あなたのツインは OpenRouter を通じて考えます。</strong>キー1つで数百のモデルが使えるようになり、その多くは無料です（openrouter.ai/keys から始めましょう）。キーがなくてもチャットは親しみやすいデモ返信で動作しますが、ツインがあなたとして実際に答えることはできません。"
     },
     "usage": {
       "intro": "ツインは<your>あなたの</your>AI予算で動きます。これらの上限は、1人の訪問者や — 忙しい日が — 予算を使い果たすのを防ぎます。",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "キーを接続",
-        "description": "インタビュー、チャット、記憶に必要です — あなたの環境に保存され、二度と表示されません。",
-        "intro": "ツインはOpenRouterを通じて<talks>話し</talks>、Gemini File Search — マネージドでデータベース不要のストア — を通じて<remembers>記憶します</remembers>。",
+        "title": "Gemini を接続",
+        "description": "検索可能なメモリとオプションの音声インタビューを支えます。環境に保存され、二度と表示されません。任意です：これがなくてもツインは動作します。",
+        "intro": "Gemini File Search は、ツインが<remembers>記憶する</remembers>仕組みです。データベース不要のマネージドストアです。同じキーでリアルタイム音声インタビューも利用できます。",
         "openrouterLabel": "OpenRouter APIキー",
         "geminiLabel": "Gemini APIキー"
       },
       "interview": {
         "title": "ツインにインタビューしてもらう",
         "recommended": "おすすめ",
-        "descriptionVoice": "リアルタイムの音声チャット（または代わりにタイプ）— あなたの仕事について尋ね、あなたの答えを豊かなコーパスエントリに変換します。ここで数分のうちに。",
-        "descriptionText": "あなたの仕事について尋ね、あなたの答えを豊かなコーパスエントリに変換します — 数分で与えられる最も多くの文脈です。",
+        "descriptionVoice": "あなたの仕事について尋ね、回答を充実した知識エントリーに変えるリアルタイム音声チャット（または代わりに入力）です。ここで数分で完了します。",
+        "descriptionText": "あなたの仕事について尋ね、回答を充実した知識エントリーに変えるテキストチャットです。数分で最大限のコンテキストを与えられます。リアルタイム音声を使うには Gemini キーを追加してください。",
         "startButton": "インタビューを開始",
-        "needKey": "有効にするには、上でOpenRouterキー（テキスト）またはGeminiキー（音声）を追加してください。",
-        "textReady": "テキストインタビューの準備ができました。リアルタイム音声には上でGeminiキーを追加してください。"
+        "needKey": "テキストインタビューを始めるには、Models ステップで OpenRouter キーを追加してください。ここで Gemini キーを追加するとリアルタイム音声が使えます。",
+        "textReady": "テキストインタビューの準備ができました。リアルタイム音声を使うには上で Gemini キーを追加してください。",
+        "voiceReady": "音声とテキストの両方が準備できました。お好きなときに始めてください。"
       },
       "manual": {
         "title": "または自分で追加",
@@ -1376,7 +1381,7 @@
         "identity": "アイデンティティ",
         "look": "見た目",
         "models": "モデル",
-        "memoryAndKeys": "記憶とキー"
+        "memoryAndKeys": "知識とキー"
       },
       "rows": {
         "name": "名前",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Vercel にデプロイ",
       "deployDesc": "新しいリポジトリを Vercel にインポートして、公開 URL を取得します。",
       "deployButton": "Vercel のインポートを開く",
-      "doneNote": "Vercel のデプロイ後は、/admin →「Connect GitHub」からいつでも公開サイトを編集できます。"
+      "doneNote": "Vercel のデプロイ後は、/admin →「Connect GitHub」からいつでも公開サイトを編集できます。",
+      "admin": {
+        "title": "管理画面を保護する",
+        "description": "パスワードを設定すれば、公開サイトの /admin を開けるのはあなただけになります。設定しないと、/admin を訪れた誰もがコンテンツを編集できてしまいます。",
+        "label": "管理者パスワード",
+        "placeholder": "強力なパスワードを選んでください",
+        "save": "パスワードを保存",
+        "saving": "保存中…",
+        "saved": "パスワードを設定しました",
+        "remove": "削除",
+        "removing": "削除中…",
+        "note": "ローカルの .env.local に ADMIN_TOKEN として保存されます（git の対象外）。本番環境では、代わりにホストの環境変数で ADMIN_TOKEN を設定してください。",
+        "showLabel": "パスワードを表示",
+        "hideLabel": "パスワードを隠す"
+      }
     }
   },
   "interview": {

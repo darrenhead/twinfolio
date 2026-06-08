@@ -1134,11 +1134,11 @@
       "next": "Další",
       "saving": "Ukládání…",
       "saved": "Uloženo",
-      "finishAndSave": "Dokončit a uložit"
+      "finishAndSave": "Dokončit a uložit",
+      "saveAndContinue": "Uložit a pokračovat",
+      "skip": "Přeskočit nastavení"
     },
     "preview": {
-      "show": "Náhled vašeho webu",
-      "hide": "Skrýt náhled",
       "liveLabel": "Živý náhled",
       "defaultName": "Vaše jméno",
       "defaultRole": "Vaše role",
@@ -1151,7 +1151,10 @@
       "projects": "Projekty",
       "recent": "Nedávné",
       "recentChatExample": "Co jsi v poslední době postavil?",
-      "heroGreeting": "Ahoj, jsem {firstName}."
+      "heroGreeting": "Ahoj, jsem {firstName}.",
+      "tabEdit": "Upravit",
+      "tabPreview": "Náhled",
+      "tabsLabel": "Přepínat mezi úpravami a náhledem"
     },
     "previewMode": {
       "light": "Světlý",
@@ -1191,9 +1194,9 @@
         "blurb": "Denní limity, aby váš rozpočet na AI zůstal pod kontrolou."
       },
       "corpus": {
-        "label": "Paměť",
+        "label": "Znalosti",
         "title": "Dejte mu svůj příběh",
-        "blurb": "Nechte svého dvojníka zpovídat vás — nebo vložte / nahrajte pár věcí. Tento krok můžete přeskočit."
+        "blurb": "Nahrajte dokumenty nebo nechte svého dvojníka, ať vás zpovídá — vše se stane prohledávatelnými znalostmi. Tento krok můžete přeskočit a doplnit jej později."
       },
       "review": {
         "label": "Kontrola",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Načítání katalogu…",
       "catalogFailed": "Živý katalog se nepodařilo načíst — zadejte id modelu OpenRouter přímo.",
       "pickerPlaceholder": "Vyberte výchozí model…",
-      "freeNote": "<strong>Bezplatné modely zde fungují skvěle.</strong> Modely za $0 od OpenRouteru běží přes stejné chat API (s omezením frekvence — zhruba 20/min a 50/den, ~1 000/den jakmile přidáte $10 kreditu). Paměť vašeho dvojníka běží na Gemini File Search tak jako tak, takže bezplatný model nemá na vyhledávání vliv."
+      "freeNote": "<strong>Bezplatné modely zde fungují skvěle.</strong> Modely za $0 od OpenRouteru běží přes stejné chat API (s omezením frekvence — zhruba 20/min a 50/den, ~1 000/den jakmile přidáte $10 kreditu). Paměť vašeho dvojníka běží na Gemini File Search tak jako tak, takže bezplatný model nemá na vyhledávání vliv.",
+      "whyKey": "<strong>Váš dvojník přemýšlí přes OpenRouter.</strong> Jeden klíč odemkne stovky modelů — mnoho z nich zdarma (začněte na openrouter.ai/keys). Bez něj chat stále funguje s přátelskou ukázkovou odpovědí, ale váš dvojník nemůže skutečně odpovídat za vás."
     },
     "usage": {
       "intro": "Váš dvojník běží na <your>vašem</your> rozpočtu na AI. Tyto limity zabrání jednomu návštěvníkovi — nebo rušnému dni — vyčerpat ho do dna.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Připojte své klíče",
-        "description": "Potřebné pro rozhovor, chat a paměť — ukládají se do vašeho prostředí, už se nikdy nezobrazí.",
-        "intro": "Váš dvojník <talks>mluví</talks> přes OpenRouter a <remembers>pamatuje si</remembers> přes Gemini File Search — spravované úložiště bez databáze.",
+        "title": "Připojit Gemini",
+        "description": "Pohání prohledávatelnou paměť a volitelný hlasový rozhovor — ukládá se do vašeho prostředí, už se nikdy nezobrazí. Volitelné: váš dvojník funguje i bez něj.",
+        "intro": "Gemini File Search je způsob, jak si váš dvojník <remembers>pamatuje</remembers> — spravované úložiště bez databáze. Stejný klíč odemkne i hlasový rozhovor v reálném čase.",
         "openrouterLabel": "API klíč OpenRouter",
         "geminiLabel": "API klíč Gemini"
       },
       "interview": {
         "title": "Nechte svého dvojníka zpovídat vás",
         "recommended": "Doporučeno",
-        "descriptionVoice": "Hlasový chat v reálném čase (nebo místo toho pište) — ptá se na vaši práci a mění vaše odpovědi na bohaté záznamy v korpusu, přímo tady za pár minut.",
-        "descriptionText": "Ptá se na vaši práci a mění vaše odpovědi na bohaté záznamy v korpusu — nejvíc kontextu, co mu můžete dát, za pár minut.",
+        "descriptionVoice": "Hlasový chat v reálném čase (nebo místo toho pište), který se ptá na vaši práci a mění vaše odpovědi na bohaté záznamy znalostí, přímo tady za pár minut.",
+        "descriptionText": "Textový chat, který se ptá na vaši práci a mění vaše odpovědi na bohaté záznamy znalostí — nejvíc kontextu, co mu můžete dát, za pár minut. Pro hlas v reálném čase přidejte klíč Gemini.",
         "startButton": "Zahájit rozhovor",
-        "needKey": "Pro zapnutí přidejte výše klíč OpenRouter (text) nebo klíč Gemini (hlas).",
-        "textReady": "Textový rozhovor připraven. Pro hlas v reálném čase přidejte výše klíč Gemini."
+        "needKey": "Pro spuštění textového rozhovoru přidejte v kroku Modely klíč OpenRouter — klíč Gemini zde přidá hlas v reálném čase.",
+        "textReady": "Textový rozhovor připraven. Pro hlas v reálném čase přidejte výše klíč Gemini.",
+        "voiceReady": "Hlas i text jsou připraveny — začněte, kdykoli chcete."
       },
       "manual": {
         "title": "Nebo to přidejte sami",
@@ -1376,7 +1381,7 @@
         "identity": "Identita",
         "look": "Vzhled",
         "models": "Modely",
-        "memoryAndKeys": "Paměť a klíče"
+        "memoryAndKeys": "Znalosti a klíče"
       },
       "rows": {
         "name": "Jméno",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Nasadit na Vercel",
       "deployDesc": "Importujte svůj nový repozitář na Vercel a získejte živou URL.",
       "deployButton": "Otevřít import Vercel",
-      "doneNote": "Po nasazení na Vercel můžete svůj živý web kdykoli upravit přes /admin → Připojit GitHub."
+      "doneNote": "Po nasazení na Vercel můžete svůj živý web kdykoli upravit přes /admin → Připojit GitHub.",
+      "admin": {
+        "title": "Ochraňte svého správce",
+        "description": "Nastavte heslo, aby jen vy mohli otevřít /admin na vašem živém webu. Bez něj může váš obsah upravovat kdokoli, kdo navštíví /admin.",
+        "label": "Heslo správce",
+        "placeholder": "Zvolte silné heslo",
+        "save": "Uložit heslo",
+        "saving": "Ukládání…",
+        "saved": "Heslo nastaveno",
+        "remove": "Odebrat",
+        "removing": "Odebírání…",
+        "note": "Uloženo do vašeho místního .env.local jako ADMIN_TOKEN (gitignored). V produkci místo toho nastavte ADMIN_TOKEN v proměnných prostředí vašeho hostingu.",
+        "showLabel": "Zobrazit heslo",
+        "hideLabel": "Skrýt heslo"
+      }
     }
   },
   "interview": {

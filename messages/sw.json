@@ -1134,11 +1134,11 @@
       "next": "Endelea",
       "saving": "Inahifadhi…",
       "saved": "Imehifadhiwa",
-      "finishAndSave": "Maliza na uhifadhi"
+      "finishAndSave": "Maliza na uhifadhi",
+      "saveAndContinue": "Hifadhi na uendelee",
+      "skip": "Ruka usanidi"
     },
     "preview": {
-      "show": "Hakiki tovuti yako",
-      "hide": "Ficha hakikisho",
       "liveLabel": "Hakikisho hai",
       "defaultName": "Jina Lako",
       "defaultRole": "Jukumu Lako",
@@ -1151,7 +1151,10 @@
       "projects": "Miradi",
       "recent": "Ya hivi karibuni",
       "recentChatExample": "Umejenga nini hivi karibuni?",
-      "heroGreeting": "Hujambo, mimi ni {firstName}."
+      "heroGreeting": "Hujambo, mimi ni {firstName}.",
+      "tabEdit": "Hariri",
+      "tabPreview": "Onyesho la awali",
+      "tabsLabel": "Badilisha kati ya kuhariri na onyesho la awali"
     },
     "previewMode": {
       "light": "Mwanga",
@@ -1191,9 +1194,9 @@
         "blurb": "Vikomo vya kila siku ili bajeti yako ya AI ibaki chini ya udhibiti wako."
       },
       "corpus": {
-        "label": "Kumbukumbu",
+        "label": "Maarifa",
         "title": "Lipe hadithi yako",
-        "blurb": "Ruhusu kasha lako likuhoji — au bandika / pakia vitu vichache. Unaweza kuruka hatua hii."
+        "blurb": "Pakia hati au ruhusu kasha lako likuhoji — vyote vinakuwa maarifa yanayoweza kutafutwa. Unaweza kuruka hatua hii na kuiongeza baadaye."
       },
       "review": {
         "label": "Pitia",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Inapakia katalogi…",
       "catalogFailed": "Imeshindwa kupakia katalogi hai — ingiza kitambulisho cha modeli ya OpenRouter moja kwa moja.",
       "pickerPlaceholder": "Chagua modeli chaguo-msingi…",
-      "freeNote": "<strong>Modeli za bure hufanya kazi vizuri hapa.</strong> Modeli za $0 za OpenRouter huendeshwa kupitia API ile ile ya gumzo (zenye kikomo cha kasi — takriban 20/dakika na 50/siku, ~1,000/siku ukishaongeza mkopo wa $10). Kumbukumbu ya kasha lako huendeshwa kwenye Gemini File Search hata hivyo, hivyo modeli ya bure haina athari kwa upataji."
+      "freeNote": "<strong>Modeli za bure hufanya kazi vizuri hapa.</strong> Modeli za $0 za OpenRouter huendeshwa kupitia API ile ile ya gumzo (zenye kikomo cha kasi — takriban 20/dakika na 50/siku, ~1,000/siku ukishaongeza mkopo wa $10). Kumbukumbu ya kasha lako huendeshwa kwenye Gemini File Search hata hivyo, hivyo modeli ya bure haina athari kwa upataji.",
+      "whyKey": "<strong>Kasha lako linafikiri kupitia OpenRouter.</strong> Ufunguo mmoja unafungua mamia ya modeli — nyingi ni bure (anza kwenye openrouter.ai/keys). Bila huo, gumzo bado linafanya kazi kwa jibu la onyesho la urafiki, lakini kasha lako haliwezi kweli kujibu kama wewe."
     },
     "usage": {
       "intro": "Kasha lako huendeshwa kwenye bajeti yako ya AI <your>yako</your>. Vikomo hivi huzuia mgeni mmoja — au siku yenye shughuli nyingi — kuikausha.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Unganisha funguo zako",
-        "description": "Zinahitajika kwa mahojiano, gumzo, na kumbukumbu — zimehifadhiwa kwenye mazingira yako, hazitaonyeshwa tena.",
-        "intro": "Kasha lako <talks>huzungumza</talks> kupitia OpenRouter na <remembers>hukumbuka</remembers> kupitia Gemini File Search — hifadhi inayosimamiwa, isiyo na hifadhidata.",
+        "title": "Unganisha Gemini",
+        "description": "Huwezesha kumbukumbu inayoweza kutafutwa na mahojiano ya sauti ya hiari — yamehifadhiwa katika mazingira yako, hayaonyeshwi tena kamwe. Si lazima: kasha lako bado linafanya kazi bila huo.",
+        "intro": "Gemini File Search ndiyo jinsi kasha lako <remembers>linakumbuka</remembers> — hifadhi inayosimamiwa, bila hifadhidata. Ufunguo huo huo pia unafungua mahojiano ya sauti ya wakati halisi.",
         "openrouterLabel": "Ufunguo wa API wa OpenRouter",
         "geminiLabel": "Ufunguo wa API wa Gemini"
       },
       "interview": {
         "title": "Ruhusu kasha lako likuhoji",
         "recommended": "Inapendekezwa",
-        "descriptionVoice": "Gumzo la sauti la wakati halisi (au andika badala yake) — huuliza kuhusu kazi yako na hugeuza majibu yako kuwa maingizo tajiri ya korasi, hapa hapa katika dakika chache.",
-        "descriptionText": "Huuliza kuhusu kazi yako na hugeuza majibu yako kuwa maingizo tajiri ya korasi — muktadha mkubwa zaidi unaoweza kulipa, katika dakika chache.",
+        "descriptionVoice": "Gumzo la sauti la wakati halisi (au andika badala yake) linalouliza kuhusu kazi yako na kubadilisha majibu yako kuwa maingizo tajiri ya maarifa, hapa hapa, ndani ya dakika chache.",
+        "descriptionText": "Gumzo la maandishi linalouliza kuhusu kazi yako na kubadilisha majibu yako kuwa maingizo tajiri ya maarifa — muktadha mkubwa zaidi unaoweza kulipa, ndani ya dakika chache. Ongeza ufunguo wa Gemini kwa sauti ya wakati halisi.",
         "startButton": "Anzisha mahojiano",
-        "needKey": "Ongeza ufunguo wa OpenRouter (maandishi) au ufunguo wa Gemini (sauti) hapo juu ili kuiwezesha.",
-        "textReady": "Mahojiano ya maandishi yako tayari. Ongeza ufunguo wa Gemini hapo juu kwa sauti ya wakati halisi."
+        "needKey": "Ongeza ufunguo wa OpenRouter katika hatua ya Modeli ili kuanza mahojiano ya maandishi — ufunguo wa Gemini hapa unaongeza sauti ya wakati halisi.",
+        "textReady": "Mahojiano ya maandishi yapo tayari. Ongeza ufunguo wa Gemini hapo juu kwa sauti ya wakati halisi.",
+        "voiceReady": "Sauti na maandishi vyote viko tayari — anza wakati wowote unaopenda."
       },
       "manual": {
         "title": "Au iongeze mwenyewe",
@@ -1376,7 +1381,7 @@
         "identity": "Utambulisho",
         "look": "Muonekano",
         "models": "Modeli",
-        "memoryAndKeys": "Kumbukumbu na funguo"
+        "memoryAndKeys": "Maarifa na funguo"
       },
       "rows": {
         "name": "Jina",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Peleka kwenye Vercel",
       "deployDesc": "Leta hazina yako mpya kwenye Vercel ili upate URL ya moja kwa moja.",
       "deployButton": "Fungua uingizaji wa Vercel",
-      "doneNote": "Baada ya Vercel kupeleka, hariri tovuti yako wakati wowote kutoka /admin → Connect GitHub."
+      "doneNote": "Baada ya Vercel kupeleka, hariri tovuti yako wakati wowote kutoka /admin → Connect GitHub.",
+      "admin": {
+        "title": "Linda usimamizi wako",
+        "description": "Weka nenosiri ili wewe pekee uweze kufungua /admin kwenye tovuti yako iliyo hewani. Bila hilo, mtu yeyote anayetembelea /admin anaweza kuhariri maudhui yako.",
+        "label": "Nenosiri la msimamizi",
+        "placeholder": "Chagua nenosiri imara",
+        "save": "Hifadhi nenosiri",
+        "saving": "Inahifadhi…",
+        "saved": "Nenosiri limewekwa",
+        "remove": "Ondoa",
+        "removing": "Inaondoa…",
+        "note": "Imehifadhiwa katika .env.local yako ya ndani kama ADMIN_TOKEN (imepuuzwa na git). Katika uzalishaji, weka ADMIN_TOKEN katika viambajengo vya mazingira vya mwenyeji wako badala yake.",
+        "showLabel": "Onyesha nenosiri",
+        "hideLabel": "Ficha nenosiri"
+      }
     }
   },
   "interview": {

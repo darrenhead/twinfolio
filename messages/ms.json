@@ -1134,11 +1134,11 @@
       "next": "Seterusnya",
       "saving": "Menyimpan…",
       "saved": "Disimpan",
-      "finishAndSave": "Selesai & simpan"
+      "finishAndSave": "Selesai & simpan",
+      "saveAndContinue": "Simpan & teruskan",
+      "skip": "Langkau penyediaan"
     },
     "preview": {
-      "show": "Pratonton laman anda",
-      "hide": "Sembunyikan pratonton",
       "liveLabel": "Pratonton langsung",
       "defaultName": "Nama Anda",
       "defaultRole": "Peranan Anda",
@@ -1151,7 +1151,10 @@
       "projects": "Projek",
       "recent": "Terkini",
       "recentChatExample": "Apa yang telah anda bina baru-baru ini?",
-      "heroGreeting": "Hai, saya {firstName}."
+      "heroGreeting": "Hai, saya {firstName}.",
+      "tabEdit": "Sunting",
+      "tabPreview": "Pratonton",
+      "tabsLabel": "Bertukar antara penyuntingan dan pratonton"
     },
     "previewMode": {
       "light": "Cerah",
@@ -1191,9 +1194,9 @@
         "blurb": "Had harian supaya bajet AI anda kekal dalam kawalan anda."
       },
       "corpus": {
-        "label": "Ingatan",
+        "label": "Pengetahuan",
         "title": "Beri ia cerita anda",
-        "blurb": "Biarkan twin anda menemu bual anda — atau tampal / muat naik beberapa perkara. Anda boleh melangkau ini."
+        "blurb": "Muat naik dokumen atau biarkan twin anda menemu bual anda — semuanya menjadi pengetahuan yang boleh dicari. Anda boleh melangkau ini dan menambahnya kemudian."
       },
       "review": {
         "label": "Semakan",
@@ -1290,7 +1293,8 @@
       "loadingCatalog": "Memuatkan katalog…",
       "catalogFailed": "Tidak dapat memuatkan katalog langsung — masukkan id model OpenRouter secara terus.",
       "pickerPlaceholder": "Pilih model lalai…",
-      "freeNote": "<strong>Model percuma berfungsi dengan baik di sini.</strong> Model $0 OpenRouter berjalan melalui API sembang yang sama (dihadkan kadar — lebih kurang 20/min dan 50/hari, ~1,000/hari setelah anda menambah $10 kredit). Ingatan twin anda berjalan pada Gemini File Search dalam apa jua keadaan, jadi model percuma tidak memberi kesan pada capaian semula."
+      "freeNote": "<strong>Model percuma berfungsi dengan baik di sini.</strong> Model $0 OpenRouter berjalan melalui API sembang yang sama (dihadkan kadar — lebih kurang 20/min dan 50/hari, ~1,000/hari setelah anda menambah $10 kredit). Ingatan twin anda berjalan pada Gemini File Search dalam apa jua keadaan, jadi model percuma tidak memberi kesan pada capaian semula.",
+      "whyKey": "<strong>Twin anda berfikir melalui OpenRouter.</strong> Satu kunci membuka ratusan model — kebanyakannya percuma (mulakan di openrouter.ai/keys). Tanpanya, sembang masih berfungsi dengan respons demo yang mesra, tetapi twin anda tidak dapat benar-benar menjawab sebagai anda."
     },
     "usage": {
       "intro": "Twin anda berjalan pada bajet AI <your>anda</your>. Had ini menghentikan seorang pelawat tunggal — atau hari yang sibuk — daripada menghabiskannya.",
@@ -1328,20 +1332,21 @@
     },
     "corpus": {
       "keys": {
-        "title": "Sambungkan kunci anda",
-        "description": "Diperlukan untuk temu bual, sembang, dan ingatan — disimpan ke persekitaran anda, tidak ditunjukkan lagi.",
-        "intro": "Twin anda <talks>bercakap</talks> melalui OpenRouter dan <remembers>mengingati</remembers> melalui Gemini File Search — stor terurus, tanpa pangkalan data.",
+        "title": "Sambungkan Gemini",
+        "description": "Menguasakan ingatan yang boleh dicari dan temu bual suara pilihan — disimpan ke persekitaran anda, tidak ditunjukkan lagi. Pilihan: twin anda tetap berfungsi tanpanya.",
+        "intro": "Gemini File Search ialah cara twin anda <remembers>mengingati</remembers> — stor terurus, tanpa pangkalan data. Kunci yang sama juga membuka temu bual suara masa nyata.",
         "openrouterLabel": "Kunci API OpenRouter",
         "geminiLabel": "Kunci API Gemini"
       },
       "interview": {
         "title": "Biarkan twin anda menemu bual anda",
         "recommended": "Disyorkan",
-        "descriptionVoice": "Sembang suara masa nyata (atau taip sebaliknya) — ia bertanya tentang kerja anda dan menukar jawapan anda menjadi entri korpus yang kaya, di sini dalam beberapa minit.",
-        "descriptionText": "Ia bertanya tentang kerja anda dan menukar jawapan anda menjadi entri korpus yang kaya — konteks paling banyak yang anda boleh berikan, dalam beberapa minit.",
+        "descriptionVoice": "Sembang suara masa nyata (atau taip sebaliknya) yang bertanya tentang kerja anda dan menukar jawapan anda menjadi entri pengetahuan yang kaya, di sini dalam beberapa minit.",
+        "descriptionText": "Sembang teks yang bertanya tentang kerja anda dan menukar jawapan anda menjadi entri pengetahuan yang kaya — konteks paling banyak yang boleh anda berikan, dalam beberapa minit. Tambah kunci Gemini untuk suara masa nyata.",
         "startButton": "Mulakan temu bual",
-        "needKey": "Tambah kunci OpenRouter (teks) atau kunci Gemini (suara) di atas untuk membolehkannya.",
-        "textReady": "Temu bual teks sedia. Tambah kunci Gemini di atas untuk suara masa nyata."
+        "needKey": "Tambah kunci OpenRouter dalam langkah Model untuk memulakan temu bual teks — kunci Gemini di sini menambah suara masa nyata.",
+        "textReady": "Temu bual teks sedia. Tambah kunci Gemini di atas untuk suara masa nyata.",
+        "voiceReady": "Suara dan teks kedua-duanya sedia — mulakan bila-bila anda suka."
       },
       "manual": {
         "title": "Atau tambah sendiri",
@@ -1376,7 +1381,7 @@
         "identity": "Identiti",
         "look": "Penampilan",
         "models": "Model",
-        "memoryAndKeys": "Ingatan & kunci"
+        "memoryAndKeys": "Pengetahuan & kunci"
       },
       "rows": {
         "name": "Nama",
@@ -1466,7 +1471,21 @@
       "deployTitle": "Deploy ke Vercel",
       "deployDesc": "Import repo baharu anda di Vercel untuk mendapatkan URL langsung.",
       "deployButton": "Buka import Vercel",
-      "doneNote": "Selepas Vercel selesai deploy, edit laman langsung anda bila-bila masa dari /admin → Sambungkan GitHub."
+      "doneNote": "Selepas Vercel selesai deploy, edit laman langsung anda bila-bila masa dari /admin → Sambungkan GitHub.",
+      "admin": {
+        "title": "Lindungi admin anda",
+        "description": "Tetapkan kata laluan supaya hanya anda boleh membuka /admin pada laman langsung anda. Tanpanya, sesiapa yang melawat /admin boleh menyunting kandungan anda.",
+        "label": "Kata laluan admin",
+        "placeholder": "Pilih kata laluan yang kukuh",
+        "save": "Simpan kata laluan",
+        "saving": "Menyimpan…",
+        "saved": "Kata laluan ditetapkan",
+        "remove": "Buang",
+        "removing": "Membuang…",
+        "note": "Disimpan ke .env.local setempat anda sebagai ADMIN_TOKEN (gitignored). Dalam produksi, tetapkan ADMIN_TOKEN dalam pemboleh ubah persekitaran hos anda sebaliknya.",
+        "showLabel": "Tunjukkan kata laluan",
+        "hideLabel": "Sembunyikan kata laluan"
+      }
     }
   },
   "interview": {
