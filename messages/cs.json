@@ -868,7 +868,8 @@
         "binaryTitle": "Toto je binární dokument",
         "imageBody": "Obrázky se indexují přes Gemini File Search (multimodální), ale zde je nelze zobrazit v náhledu ani upravit.",
         "binaryBody": "Tento soubor se indexuje přes Gemini File Search, ale zde ho nelze zobrazit v náhledu ani upravit jako text.",
-        "replaceHint": "Pro nahrazení ho smažte a nahrajte znovu."
+        "replaceHint": "Pro nahrazení ho smažte a nahrajte znovu.",
+        "binaryBodyLocal": "PDF a dokumenty Office se na lokálním backendu nezpracovávají na text — pokud z nich chcete čerpat, přepněte v Settings na Gemini File Search."
       },
       "toast": {
         "nameRequired": "Dejte poznámce název (např. notes.md).",

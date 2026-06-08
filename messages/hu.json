@@ -868,7 +868,8 @@
         "binaryTitle": "Ez egy bináris dokumentum",
         "imageBody": "A képek a Gemini File Search (multimodális) révén indexelődnek, de itt nem tekinthetők meg előnézetben és nem szerkeszthetők.",
         "binaryBody": "Ez a fájl a Gemini File Search révén indexelődik, de itt nem tekinthető meg előnézetben és nem szerkeszthető szövegként.",
-        "replaceHint": "A cseréhez töröld és töltsd fel újra."
+        "replaceHint": "A cseréhez töröld és töltsd fel újra.",
+        "binaryBodyLocal": "A PDF- és Office-dokumentumokból a helyi háttérrendszer nem nyer ki szöveget — a megalapozásukhoz válts a Gemini File Search-re a Settings menüben."
       },
       "toast": {
         "nameRequired": "Adj nevet a jegyzetnek (pl. notes.md).",

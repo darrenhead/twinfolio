@@ -868,7 +868,8 @@
         "binaryTitle": "Ceci est un document binaire",
         "imageBody": "Les images sont indexées via Gemini File Search (multimodal) mais ne peuvent pas être prévisualisées ni modifiées ici.",
         "binaryBody": "Ce fichier est indexé via Gemini File Search mais ne peut pas être prévisualisé ni modifié comme du texte ici.",
-        "replaceHint": "Supprimez-le et téléversez-le à nouveau pour le remplacer."
+        "replaceHint": "Supprimez-le et téléversez-le à nouveau pour le remplacer.",
+        "binaryBodyLocal": "Les PDF et documents Office ne font pas l’objet d’une extraction de texte sur le backend local — passez à Gemini File Search dans Settings pour les exploiter comme sources."
       },
       "toast": {
         "nameRequired": "Donnez un nom à la note (par ex. notes.md).",

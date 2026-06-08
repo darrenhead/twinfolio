@@ -868,7 +868,8 @@
         "binaryTitle": "To jest dokument binarny",
         "imageBody": "Obrazy są indeksowane przez Gemini File Search (multimodalnie), ale nie można ich tu podejrzeć ani edytować.",
         "binaryBody": "Ten plik jest indeksowany przez Gemini File Search, ale nie można go tu podejrzeć ani edytować jako tekst.",
-        "replaceHint": "Usuń i prześlij ponownie, aby go zastąpić."
+        "replaceHint": "Usuń i prześlij ponownie, aby go zastąpić.",
+        "binaryBodyLocal": "Pliki PDF i dokumenty Office nie są przetwarzane na tekst w lokalnym backendzie — przełącz się na Gemini File Search w Settings, aby je ugruntować."
       },
       "toast": {
         "nameRequired": "Nadaj notatce nazwę (np. notes.md).",

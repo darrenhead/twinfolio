@@ -868,7 +868,8 @@
         "binaryTitle": "Hii ni hati ya binary",
         "imageBody": "Picha zinaorodheshwa kupitia Gemini File Search (multimodal) lakini haziwezi kuhakikishwa au kuhaririwa hapa.",
         "binaryBody": "Faili hii inaorodheshwa kupitia Gemini File Search lakini haiwezi kuhakikishwa au kuhaririwa kama maandishi hapa.",
-        "replaceHint": "Futa na upakie upya ili kuibadilisha."
+        "replaceHint": "Futa na upakie upya ili kuibadilisha.",
+        "binaryBodyLocal": "PDF na hati za Office hazitolewi maandishi katika backend ya ndani — badilisha hadi Gemini File Search katika Settings ili kuzitumia kama msingi."
       },
       "toast": {
         "nameRequired": "Lipe dokezo jina (k.m. notes.md).",

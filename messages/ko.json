@@ -868,7 +868,8 @@
         "binaryTitle": "이것은 바이너리 문서입니다",
         "imageBody": "이미지는 Gemini File Search(멀티모달)로 색인되지만 여기서는 미리보거나 편집할 수 없습니다.",
         "binaryBody": "이 파일은 Gemini File Search로 색인되지만 여기서는 텍스트로 미리보거나 편집할 수 없습니다.",
-        "replaceHint": "교체하려면 삭제 후 다시 업로드하세요."
+        "replaceHint": "교체하려면 삭제 후 다시 업로드하세요.",
+        "binaryBodyLocal": "PDF 및 Office 문서는 로컬 백엔드에서 텍스트가 추출되지 않습니다 — 근거로 사용하려면 Settings에서 Gemini File Search로 전환하세요."
       },
       "toast": {
         "nameRequired": "노트에 이름을 지정하세요(예: notes.md).",

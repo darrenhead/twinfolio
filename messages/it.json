@@ -868,7 +868,8 @@
         "binaryTitle": "Questo è un documento binario",
         "imageBody": "Le immagini vengono indicizzate tramite Gemini File Search (multimodale) ma non possono essere visualizzate in anteprima o modificate qui.",
         "binaryBody": "Questo file viene indicizzato tramite Gemini File Search ma non può essere visualizzato in anteprima o modificato come testo qui.",
-        "replaceHint": "Elimina e ricarica per sostituirlo."
+        "replaceHint": "Elimina e ricarica per sostituirlo.",
+        "binaryBodyLocal": "I PDF e i documenti Office non vengono sottoposti a estrazione del testo sul backend locale — passa a Gemini File Search in Settings per usarli come fonti."
       },
       "toast": {
         "nameRequired": "Dai un nome alla nota (es. notes.md).",

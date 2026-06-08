@@ -868,7 +868,8 @@
         "binaryTitle": "זהו מסמך בינארי",
         "imageBody": "תמונות מאונדקסות באמצעות Gemini File Search (מולטימודלי) אך לא ניתן להציגן בתצוגה מקדימה או לערוך אותן כאן.",
         "binaryBody": "קובץ זה מאונדקס באמצעות Gemini File Search אך לא ניתן להציגו בתצוגה מקדימה או לערוך אותו כטקסט כאן.",
-        "replaceHint": "מחקו והעלו מחדש כדי להחליף אותו."
+        "replaceHint": "מחקו והעלו מחדש כדי להחליף אותו.",
+        "binaryBodyLocal": "קובצי PDF ומסמכי Office אינם עוברים חילוץ טקסט ב-backend המקומי — עברו אל Gemini File Search ב-Settings כדי לבסס עליהם תשובות."
       },
       "toast": {
         "nameRequired": "תנו לפתק שם (למשל notes.md).",

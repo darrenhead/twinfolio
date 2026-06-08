@@ -28,6 +28,9 @@ type Props = {
   mode: "text" | "binary";
   canWrite: boolean;
   hasGemini: boolean;
+  /** Active retrieval backend — only File Search text-extracts PDFs/Office docs,
+   *  so the "binary, can't preview" notice tells the honest truth per backend. */
+  backend: "local" | "filesearch" | "none";
 };
 
 /**
@@ -36,7 +39,7 @@ type Props = {
  * notice for a PDF. Saving (optionally) re-indexes so the twin's memory reflects
  * the change. Degrades to view-only when the corpus isn't writable here.
  */
-export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, hasGemini }: Props) {
+export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, hasGemini, backend }: Props) {
   const router = useRouter();
   const t = useTranslations("adminKnowledge");
   const readOnly = !canWrite;
@@ -186,7 +189,9 @@ export function CorpusDocEditor({ creating, name, initialText, mode, canWrite, h
           <p className="text-muted-foreground mt-1 max-w-md text-sm">
             {isImageExt(name)
               ? t("docEditor.binary.imageBody")
-              : t("docEditor.binary.binaryBody")}{" "}
+              : backend === "filesearch"
+                ? t("docEditor.binary.binaryBody")
+                : t("docEditor.binary.binaryBodyLocal")}{" "}
             {t("docEditor.binary.replaceHint")}
           </p>
         </div>

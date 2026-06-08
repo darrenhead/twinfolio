@@ -868,7 +868,8 @@
         "binaryTitle": "Dit is een binair document",
         "imageBody": "Afbeeldingen worden geïndexeerd via Gemini File Search (multimodaal) maar kunnen hier niet worden bekeken of bewerkt.",
         "binaryBody": "Dit bestand wordt geïndexeerd via Gemini File Search maar kan hier niet als tekst worden bekeken of bewerkt.",
-        "replaceHint": "Verwijder het en upload het opnieuw om het te vervangen."
+        "replaceHint": "Verwijder het en upload het opnieuw om het te vervangen.",
+        "binaryBodyLocal": "PDF's en Office-documenten worden op de lokale backend niet uit tekst geëxtraheerd — schakel in Settings over naar Gemini File Search om ze te onderbouwen."
       },
       "toast": {
         "nameRequired": "Geef de notitie een naam (bijv. notes.md).",

@@ -868,7 +868,8 @@
         "binaryTitle": "Dies ist ein binäres Dokument",
         "imageBody": "Bilder werden über Gemini File Search (multimodal) indexiert, können hier aber nicht in der Vorschau angezeigt oder bearbeitet werden.",
         "binaryBody": "Diese Datei wird über Gemini File Search indexiert, kann hier aber nicht als Text in der Vorschau angezeigt oder bearbeitet werden.",
-        "replaceHint": "Zum Ersetzen löschen und erneut hochladen."
+        "replaceHint": "Zum Ersetzen löschen und erneut hochladen.",
+        "binaryBodyLocal": "Aus PDFs und Office-Dokumenten wird im lokalen Backend kein Text extrahiert — wechsle in den Settings zu Gemini File Search, um sie als Grundlage zu nutzen."
       },
       "toast": {
         "nameRequired": "Gib der Notiz einen Namen (z. B. notes.md).",

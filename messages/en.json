@@ -868,7 +868,8 @@
         "binaryTitle": "This is a binary document",
         "imageBody": "Images are indexed via Gemini File Search (multimodal) but can’t be previewed or edited here.",
         "binaryBody": "This file is indexed via Gemini File Search but can’t be previewed or edited as text here.",
-        "replaceHint": "Delete and re-upload to replace it."
+        "replaceHint": "Delete and re-upload to replace it.",
+        "binaryBodyLocal": "PDFs & Office docs aren’t text-extracted on the local backend — switch to Gemini File Search in Settings to ground them."
       },
       "toast": {
         "nameRequired": "Give the note a name (e.g. notes.md).",

@@ -868,7 +868,8 @@
         "binaryTitle": "Dette er et binært dokument",
         "imageBody": "Billeder indekseres via Gemini File Search (multimodalt), men kan ikke forhåndsvises eller redigeres her.",
         "binaryBody": "Denne fil indekseres via Gemini File Search, men kan ikke forhåndsvises eller redigeres som tekst her.",
-        "replaceHint": "Slet og upload igen for at erstatte den."
+        "replaceHint": "Slet og upload igen for at erstatte den.",
+        "binaryBodyLocal": "PDF- og Office-dokumenter får ikke udtrukket tekst på den lokale backend — skift til Gemini File Search i Settings for at bruge dem som grundlag."
       },
       "toast": {
         "nameRequired": "Giv noten et navn (f.eks. notes.md).",

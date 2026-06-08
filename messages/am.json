@@ -868,7 +868,8 @@
         "binaryTitle": "ይህ ሁለትዮሽ ሰነድ ነው",
         "imageBody": "ምስሎች በ Gemini File Search (ብዙ-ሞዳል) በኩል ይጠቁማሉ ግን እዚህ ቅድመ-እይታ ወይም አርትዖት ሊደረጉ አይችሉም።",
         "binaryBody": "ይህ ፋይል በ Gemini File Search በኩል ይጠቁማል ግን እዚህ እንደ ጽሑፍ ቅድመ-እይታ ወይም አርትዖት ሊደረግ አይችልም።",
-        "replaceHint": "ለመተካት ይሰርዙ እና እንደገና ይስቀሉ።"
+        "replaceHint": "ለመተካት ይሰርዙ እና እንደገና ይስቀሉ።",
+        "binaryBodyLocal": "PDF እና Office ሰነዶች በአካባቢያዊ ባክኤንድ ላይ ጽሑፋቸው አይወጣም — እነሱን ለመመስረት በSettings ውስጥ ወደ Gemini File Search ይቀይሩ።"
       },
       "toast": {
         "nameRequired": "ለማስታወሻው ስም ይስጡ (ለምሳሌ notes.md)።",

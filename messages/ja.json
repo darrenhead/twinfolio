@@ -868,7 +868,8 @@
         "binaryTitle": "これはバイナリドキュメントです",
         "imageBody": "画像は Gemini File Search（マルチモーダル）でインデックスされますが、ここではプレビューや編集はできません。",
         "binaryBody": "このファイルは Gemini File Search でインデックスされますが、ここではテキストとしてプレビューや編集はできません。",
-        "replaceHint": "削除して再アップロードすると置き換えられます。"
+        "replaceHint": "削除して再アップロードすると置き換えられます。",
+        "binaryBodyLocal": "PDF や Office ドキュメントはローカルバックエンドではテキスト抽出されません。グラウンディングするには Settings で Gemini File Search に切り替えてください。"
       },
       "toast": {
         "nameRequired": "ノートに名前を付けてください（例: notes.md）。",

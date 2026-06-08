@@ -868,7 +868,8 @@
         "binaryTitle": "Acesta este un document binar",
         "imageBody": "Imaginile sunt indexate prin Gemini File Search (multimodal), dar nu pot fi previzualizate sau editate aici.",
         "binaryBody": "Acest fișier este indexat prin Gemini File Search, dar nu poate fi previzualizat sau editat ca text aici.",
-        "replaceHint": "Șterge și reîncarcă pentru a-l înlocui."
+        "replaceHint": "Șterge și reîncarcă pentru a-l înlocui.",
+        "binaryBodyLocal": "Fișierele PDF și documentele Office nu au textul extras în backendul local — comută la Gemini File Search în Settings pentru a le fundamenta."
       },
       "toast": {
         "nameRequired": "Dă notiței un nume (de ex. notes.md).",

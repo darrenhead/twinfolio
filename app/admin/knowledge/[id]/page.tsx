@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { config } from "@/lib/config";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
 import { isTextExt } from "@/lib/rag/corpus-formats";
 import { canWriteCorpus, corpusFileExists, readCorpusFile } from "@/lib/rag/corpus-store";
@@ -17,10 +18,11 @@ export default async function KnowledgeDocPage({ params }: { params: Promise<{ i
   const decoded = safeDecode(id);
   const hasGemini = Boolean(resolveGeminiApiKey());
   const canWrite = canWriteCorpus();
+  const backend = config.rag.backend;
 
   if (decoded === "new") {
     return (
-      <CorpusDocEditor creating name="" initialText="" mode="text" canWrite={canWrite} hasGemini={hasGemini} />
+      <CorpusDocEditor creating name="" initialText="" mode="text" canWrite={canWrite} hasGemini={hasGemini} backend={backend} />
     );
   }
 
@@ -32,7 +34,7 @@ export default async function KnowledgeDocPage({ params }: { params: Promise<{ i
   if (!isTextExt(safe)) {
     if (!(await corpusFileExists(safe))) notFound();
     return (
-      <CorpusDocEditor creating={false} name={safe} initialText="" mode="binary" canWrite={canWrite} hasGemini={hasGemini} />
+      <CorpusDocEditor creating={false} name={safe} initialText="" mode="binary" canWrite={canWrite} hasGemini={hasGemini} backend={backend} />
     );
   }
 
@@ -47,6 +49,7 @@ export default async function KnowledgeDocPage({ params }: { params: Promise<{ i
       mode="text"
       canWrite={canWrite}
       hasGemini={hasGemini}
+      backend={backend}
     />
   );
 }

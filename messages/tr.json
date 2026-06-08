@@ -868,7 +868,8 @@
         "binaryTitle": "Bu bir ikili belge",
         "imageBody": "Görseller Gemini File Search (çok kipli) üzerinden dizinlenir ancak burada önizlenemez veya düzenlenemez.",
         "binaryBody": "Bu dosya Gemini File Search üzerinden dizinlenir ancak burada metin olarak önizlenemez veya düzenlenemez.",
-        "replaceHint": "Değiştirmek için silip yeniden yükleyin."
+        "replaceHint": "Değiştirmek için silip yeniden yükleyin.",
+        "binaryBodyLocal": "PDF ve Office belgeleri yerel arka uçta metin olarak çıkarılmaz — bunları temel almak için Settings içinden Gemini File Search’e geçin."
       },
       "toast": {
         "nameRequired": "Nota bir ad verin (ör. notes.md).",

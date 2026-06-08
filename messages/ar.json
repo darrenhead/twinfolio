@@ -868,7 +868,8 @@
         "binaryTitle": "هذا مستند ثنائي",
         "imageBody": "تُفهرس الصور عبر Gemini File Search (متعدد الوسائط) لكن لا يمكن معاينتها أو تعديلها هنا.",
         "binaryBody": "يُفهرس هذا الملف عبر Gemini File Search لكن لا يمكن معاينته أو تعديله كنص هنا.",
-        "replaceHint": "احذف وأعد الرفع لاستبداله."
+        "replaceHint": "احذف وأعد الرفع لاستبداله.",
+        "binaryBodyLocal": "لا يتم استخراج النص من ملفات PDF ومستندات Office على الخلفية المحلية — بدّل إلى Gemini File Search في Settings لاعتمادها كمصدر."
       },
       "toast": {
         "nameRequired": "أعطِ الملاحظة اسمًا (مثل notes.md).",

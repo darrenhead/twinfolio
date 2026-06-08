@@ -868,7 +868,8 @@
         "binaryTitle": "这是一个二进制文档",
         "imageBody": "图片通过 Gemini File Search（多模态）建立索引，但无法在此预览或编辑。",
         "binaryBody": "此文件通过 Gemini File Search 建立索引，但无法在此以文本形式预览或编辑。",
-        "replaceHint": "删除后重新上传以替换它。"
+        "replaceHint": "删除后重新上传以替换它。",
+        "binaryBodyLocal": "PDF 和 Office 文档在本地后端不会进行文本提取——请在 Settings 中切换到 Gemini File Search 以将它们作为依据。"
       },
       "toast": {
         "nameRequired": "请为笔记命名（如 notes.md）。",
