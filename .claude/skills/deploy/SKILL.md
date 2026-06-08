@@ -3,77 +3,131 @@ name: deploy
 description: >-
   Ship a Twinfolio site live on Vercel. Use when the user says "/deploy", "put
   this online", "deploy to Vercel", "go live", or "set up my production env".
-  Walks the full path — push to GitHub, import to Vercel, set env vars, optional
-  custom domain and git-mode admin — referencing docs/deploy.md.
-allowed-tools: Read Bash(git status) Bash(git remote -v) Bash(git rev-parse *)
+  Owns the whole path — create a GitHub repo from the local clone, push, import
+  to Vercel, set env vars, then point at /admin → Connect GitHub for live edits.
+  Referencing docs/deploy.md.
+allowed-tools: Read, Bash(git:*), Bash(gh:*), Bash(vercel:*), Bash(npm:*)
 ---
 
 # Deploy to Vercel
 
-Get the user's Twinfolio live. The canonical reference is **`docs/deploy.md`** —
-`Read` it first and follow it; this skill is the conversational driver. Twinfolio
-is a standard Next.js app with **no database**, so deployment is just env vars +
-a push.
+Get the user's Twinfolio live. Canonical reference: **`docs/deploy.md`** — `Read`
+it first. Twinfolio is a standard Next.js app with **no database**; the only hard
+requirement is *"you can't deploy to Vercel until your code is a GitHub repo."*
+So the spine of this skill is: **local clone → your GitHub repo → Vercel.**
 
-## 1. Pre-flight
+The site runs with **zero keys** (demo mode), so you can ship first and add keys
+after. Never block a deploy on missing keys.
+
+> **Confirm before outward actions.** Creating a repo and pushing publishes code.
+> Before `gh repo create` / `git push`, confirm the **repo name** and
+> **private/public** with the user. Auth steps (`gh auth login`, `vercel login`)
+> are the *user's* to run — have them type `! gh auth login` so it runs in this
+> session; never enter their credentials yourself.
+
+## 1 · Detect the current state
 
 ```bash
-git status --short     # working tree should be clean before deploy
-git remote -v          # is there a GitHub remote already?
+git rev-parse --is-inside-work-tree 2>/dev/null   # is this a git repo at all?
+git remote -v                                      # any remote? whose?
+git status --short                                 # clean tree?
+gh auth status 2>&1 | head -3                       # is the gh CLI installed + logged in?
 ```
 
-Confirm:
-- The repo is pushed to GitHub (Vercel imports from a git repo). If there's no remote, walk them through creating a repo and pushing `main`.
-- `.env.local` is **gitignored** (it is by default) — secrets must never be committed. They go into Vercel's env settings instead.
+Branch on what you find:
+- **Not a git repo** (downloaded as a zip) → `git init && git add -A && git commit -m "Initial Twinfolio"`.
+- **A remote already pointing at the *upstream* Twinfolio** (e.g. `…/twinfolio` you don't own) → rename it so it isn't the push target: `git remote rename origin upstream`. The user's own repo becomes `origin` in step 2.
+- **A remote that's already the user's repo** → skip to step 3 (you're on GitHub already).
 
-## 2. Decide the deployment shape (from docs/deploy.md)
+## 2 · Get it onto GitHub (the step people get stuck on)
 
-Ask two questions:
+The user needs **their own** repo. Two ways — prefer the `gh` CLI.
 
-1. **Real chat?** Needs `OPENROUTER_API_KEY` in Vercel. Without it the live site runs demo mode — fine for a first deploy.
-2. **RAG on?** Needs `GEMINI_API_KEY` **and** a provisioned store. The store is created by `npm run provision-store` (run locally, since it reads `content/`), which prints `GEMINI_FILE_SEARCH_STORE_NAME` — that value goes into Vercel env. The File Search store lives on Google's side, so production just needs the name + key.
+### Preferred — GitHub CLI (`gh`)
 
-## 3. Import to Vercel + set env vars
+If `gh auth status` shows logged in:
 
-Direct them to https://vercel.com/new, import the GitHub repo, framework
-auto-detects as Next.js. Then set environment variables (see the table in
-`docs/deploy.md`). The essential ones:
+```bash
+# Suggest a name (slug of their site/persona, or the folder name); confirm first.
+gh repo create <name> --private --source=. --remote=origin --push
+```
+
+That creates the repo **in their account**, wires it as `origin`, and pushes
+`main` — one command. If `gh` isn't logged in, have them run **`! gh auth login`**
+(choose GitHub.com → HTTPS → authenticate in browser), then re-run the create.
+If `gh` isn't installed, either install it (`! brew install gh`) or use the
+fallback.
+
+### Fallback — no `gh`
+
+1. Have the user create an **empty** repo at **https://github.com/new** (no
+   README/.gitignore/license — the local repo already has them). Ask for the URL.
+2. Wire + push:
+   ```bash
+   git remote add origin https://github.com/<user>/<repo>.git
+   git branch -M main
+   git push -u origin main
+   ```
+   (If push asks for credentials, the user authenticates — don't enter their token.)
+
+Either way, end this step with: **the user's content is now a GitHub repo they own.**
+
+## 3 · Import to Vercel (git-connected)
+
+**Import the repo at https://vercel.com/new** (not a raw CLI deploy) — importing
+sets up the **git connection** that powers two things the user wants: every
+`git push` auto-redeploys, **and** the live "Connect GitHub" editor works
+(it reads `VERCEL_GIT_REPO_OWNER`/`SLUG` from that connection). Framework
+auto-detects as Next.js; no build config needed.
+
+> CLI alternative: `vercel link` then `vercel git connect` to attach the repo,
+> then `vercel --prod`. The dashboard import is simpler and the default.
+
+Set environment variables (full table in `docs/deploy.md`). Essentials:
 
 | Variable | Purpose |
 | --- | --- |
 | `OPENROUTER_API_KEY` | Real chat brain (omit → demo mode) |
 | `GEMINI_API_KEY` | RAG retrieval (omit → no citations) |
-| `GEMINI_FILE_SEARCH_STORE_NAME` | The store name printed by `provision-store` |
-| `NEXT_PUBLIC_SITE_NAME` / `NEXT_PUBLIC_SITE_URL` | Public identity |
-| `ADMIN_TOKEN` | **Gates `/admin` in production** — unlock by visiting with a `tw_admin` cookie equal to this value (open in local dev) |
-| `USAGE_SALT` | Set a unique value (rotates visitor quotas) |
+| `GEMINI_FILE_SEARCH_STORE_NAME` | Store name from `npm run provision-store` (run locally; it reads `content/`) |
+| `NEXT_PUBLIC_SITE_NAME` / `NEXT_PUBLIC_SITE_URL` | Public identity (set URL to the live domain) |
+| `ADMIN_TOKEN` | **Gates `/admin` in production.** Set a long random value; unlock by visiting with a `tw_admin` cookie equal to it. Without it, `/admin` is locked in prod. |
+| `USAGE_SALT` | A unique value (rotates visitor quotas) |
 
-Optional **git-mode admin** (edit the live site with no database — the Studio
-commits `twinfolio.json` / `app/theme.css` back to GitHub via the API):
+Vercel builds + deploys on import. The user now has a **live URL**.
 
-| Variable | Purpose |
-| --- | --- |
-| `CONFIG_STORE` | Set to `github` to enable commits from `/admin` |
-| `GITHUB_TOKEN` | Fine-grained PAT, **Contents: Read & Write** on the repo |
-| `GITHUB_OWNER` / `GITHUB_REPO` / `GITHUB_BRANCH` | Repo coordinates (branch defaults to `main`) |
+## 4 · Turn on live editing — Connect GitHub (no token)
 
-## 4. Deploy + verify
+This is how the owner edits the live site afterward, with **no PAT and no env
+vars**:
 
-Vercel builds and deploys on import (and on every push to `main` after). When
-it's live, have the user:
+1. Open **`/admin` → Deploy tab**.
+2. Click **Connect GitHub** → open `github.com/login/device`, enter the shown
+   code, authorize. The card flips to **"Connected as @you."**
+3. From now on, saving in the Studio (identity, theme, models…) **commits to the
+   repo and redeploys** — live in ~1 minute. `owner`/`repo` are auto-detected
+   from the Vercel git connection; nothing to configure.
 
-- Open the deployment URL and test the chat.
-- Visit `/admin` — in production it's gated by `ADMIN_TOKEN` (unlock with a `tw_admin` cookie equal to the token; it shows a setup notice if `ADMIN_TOKEN` isn't set).
-- Confirm citations appear if RAG is configured.
+> Works because the shared "Twinfolio" OAuth App is baked in (device flow, public
+> client id). The token lives only in the owner's browser cookie on their own
+> deploy. *Manual alternative:* the fine-grained-PAT env vars (`CONFIG_STORE=github`
+> + `GITHUB_*`) still work — see `docs/deploy.md` §5a Option B.
 
-## 5. Custom domain (optional)
+## 5 · Verify + hand off
 
-In the Vercel project → **Settings → Domains**, add their domain and follow the
-DNS instructions (A / CNAME records). Once it resolves, update
-`NEXT_PUBLIC_SITE_URL` to the custom domain and redeploy so metadata and the
-powered-by/canonical links are correct. Full steps live in `docs/deploy.md`.
+- Open the deployment URL — chat responds (demo reply if no `OPENROUTER_API_KEY`).
+- Citations appear if RAG is configured.
+- `/admin` is reachable (gated by `ADMIN_TOKEN` in prod) and **Connect GitHub**
+  shows connected.
+- Save something small in the Studio → confirm a commit lands on the repo and a
+  redeploy kicks off.
 
-## 6. Hand off
+Summarize for the user: the **repo**, the **live URL**, which features are lit
+(chat / RAG / connected git-admin), and that **every push to `main` — and every
+Studio save — auto-deploys.**
 
-Summarize: the live URL, which features are lit up (chat / RAG / git-admin), and
-that every future `git push` to `main` auto-deploys.
+## 6 · Custom domain (optional)
+
+Vercel project → **Settings → Domains** → add the domain, follow the DNS records.
+Once it resolves, set `NEXT_PUBLIC_SITE_URL` to it and redeploy so metadata and
+canonical links are right. Full steps in `docs/deploy.md`.
