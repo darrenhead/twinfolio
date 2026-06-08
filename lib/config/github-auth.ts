@@ -53,9 +53,16 @@ export type GhPendingPayload = {
 export const GITHUB_COOKIE_NAME = GH_COOKIE;
 export const GITHUB_PENDING_COOKIE_NAME = GH_PENDING_COOKIE;
 
-/** The shared OAuth App's public client id (set by the maintainer/deployer). */
+/**
+ * The shared "Twinfolio" OAuth App's PUBLIC client id. Baked in so every deploy
+ * gets the one-click Connect button with zero config — the client id is public
+ * by design (GitHub displays it openly; device flow needs no secret). A fork can
+ * point at its own OAuth App by setting GITHUB_OAUTH_CLIENT_ID.
+ */
+const TWINFOLIO_OAUTH_CLIENT_ID = "Ov23li788Ar8747AtUtZ";
+
 export function githubClientId(): string {
-  return process.env.GITHUB_OAUTH_CLIENT_ID ?? "";
+  return process.env.GITHUB_OAUTH_CLIENT_ID || TWINFOLIO_OAUTH_CLIENT_ID;
 }
 
 /** Whether the "Connect GitHub" flow is available on this deploy. */

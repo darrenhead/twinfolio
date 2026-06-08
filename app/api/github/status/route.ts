@@ -3,7 +3,6 @@ import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/auth/admin";
 import { hasGitHubEnv } from "@/lib/config/github-store";
 import {
-  githubAuthFromCookie,
   githubConnectAvailable,
   inferredRepoTarget,
   readGhCookie,
@@ -30,18 +29,23 @@ export async function GET(req: Request): Promise<Response> {
   }
 
   const cookieHeader = req.headers.get("cookie");
-  const auth = githubAuthFromCookie(cookieHeader);
+  // `connected` = a device-flow token exists (the cookie), independent of whether
+  // a commit TARGET is resolvable. owner/repo come from the cookie or the
+  // env/Vercel git vars; they can be empty in local dev (no VERCEL_GIT_*), which
+  // must NOT make a real connection read as disconnected.
   const cookie = readGhCookie(cookieHeader);
   const envMode = process.env.CONFIG_STORE === "github" && hasGitHubEnv();
   const target = inferredRepoTarget();
+  const owner = cookie?.owner || target.owner;
+  const repo = cookie?.repo || target.repo;
 
   const body: GitHubStatus = {
     available: githubConnectAvailable(),
-    connected: Boolean(auth),
+    connected: Boolean(cookie),
     envMode,
     login: cookie?.login,
-    owner: auth?.owner || (envMode ? target.owner : undefined),
-    repo: auth?.repo || (envMode ? target.repo : undefined),
+    owner: owner || undefined,
+    repo: repo || undefined,
   };
   return NextResponse.json(body, { headers: { "cache-control": "no-store" } });
 }
