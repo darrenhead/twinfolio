@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 
-import { isAdminRequest } from "@/lib/auth/admin";
+import { ADMIN_COOKIE_NAME, isAdminRequest } from "@/lib/auth/admin";
 import { isSameOrigin } from "@/lib/auth/same-origin";
 import {
   canWriteEnv,
@@ -76,9 +77,31 @@ export async function POST(req: Request) {
     );
   }
 
+  // Make the freshly-saved keys live in THIS process right away — config + the
+  // AI SDK read process.env, so this avoids the dev-server .env-reload lag that
+  // would otherwise leave a just-saved key (or the admin token) not yet active.
+  for (const [k, v] of Object.entries(updates)) process.env[k] = v;
+
+  // Setting an admin password also enables the gate (isAdminRequest now demands a
+  // matching tw_admin cookie). So LOG THE OWNER IN immediately — drop the same
+  // session cookie /api/admin/login would — otherwise enabling the gate locks
+  // them out of the onboarding flow they're standing in.
+  if (updates.ADMIN_TOKEN) {
+    const jar = await cookies();
+    jar.set(ADMIN_COOKIE_NAME, updates.ADMIN_TOKEN, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 30, // 30 days
+    });
+  }
+
   return NextResponse.json({
     ok: true,
-    note: "Saved to .env.local. A brief dev-server env reload may be needed before the key is live.",
+    note: updates.ADMIN_TOKEN
+      ? "Admin password set — you're signed in. Saved to .env.local."
+      : "Saved to .env.local — live now.",
   });
 }
 
