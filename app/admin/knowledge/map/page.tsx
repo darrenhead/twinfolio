@@ -3,7 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { Sparkles, X } from "lucide-react";
 
 import { config } from "@/lib/config";
-import { listCorpus, readCorpusDocs } from "@/lib/rag/corpus-store";
+import { listCorpus, readCorpusDocs, readCorpusPdfs } from "@/lib/rag/corpus-store";
+import { extractPdfText } from "@/lib/rag/pdf-extract";
 import { buildCorpusGraph } from "@/lib/corpus/graph";
 import { CorpusGraph } from "@/components/admin/corpus-graph";
 
@@ -16,8 +17,20 @@ export const runtime = "nodejs";
  */
 export default async function KnowledgeMapPage() {
   const t = await getTranslations("adminKnowledge");
-  const [files, textDocs] = await Promise.all([listCorpus(), readCorpusDocs()]);
+  const [files, textDocs, pdfs] = await Promise.all([
+    listCorpus(),
+    readCorpusDocs(),
+    readCorpusPdfs(),
+  ]);
   const textByName = new Map(textDocs.map((d) => [d.name, d.text]));
+  // PDFs are corpus content too — extract their text (unpdf) so they're real
+  // nodes (with a summary, and any headings become topics) instead of invisible
+  // binaries. Without this a résumé-only twin shows an empty map.
+  for (const pdf of pdfs) {
+    if (textByName.has(pdf.name)) continue;
+    const text = await extractPdfText(pdf.bytes);
+    if (text) textByName.set(pdf.name, text);
+  }
 
   const graph = buildCorpusGraph({
     ownerName: config.persona.name,
@@ -31,7 +44,10 @@ export default async function KnowledgeMapPage() {
       description: p.description,
     })),
   });
-  const showGraph = graph.nodes.length > 2;
+  // Render once there's the owner plus at least one real content node (a doc or
+  // project), so an early corpus (e.g. one uploaded résumé) shows rather than
+  // looking empty after content was added.
+  const showGraph = graph.nodes.length > 1;
 
   return (
     // No header — the graph fills the entire content area for pure interaction.
