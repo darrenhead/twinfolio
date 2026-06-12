@@ -21,7 +21,9 @@ Single-tenant · config-driven · **no database** · **runs with zero API keys**
 
 <br/>
 
-<img src="docs/assets/hero.png" alt="Twinfolio — chat with an AI version of you, grounded in your real work" width="100%" />
+![Twinfolio demo — a Nikola Tesla twin built from Wikipedia and his 1890s patents, answering with citations in the visitor's language, then publishing to your own repo](docs/assets/demo.gif)
+
+▶ Watch the full 43-second reel at [twinfolio.app](https://twinfolio.app)
 
 <br/>
 
