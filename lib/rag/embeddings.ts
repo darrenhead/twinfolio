@@ -54,10 +54,45 @@ function embeddingModel() {
 const MAX_EMBED_CHARS = 20_000;
 
 /**
- * Embed documents for indexing. `embedMany` batches, retries, and guarantees the
- * output order + length match the input — so no per-item realignment is needed.
- * Inputs beyond {@link MAX_EMBED_CHARS} are clamped (with a warning) rather
- * than allowed to fail the whole batch.
+ * Per-REQUEST budget, in characters. The embeddings endpoint also caps the
+ * whole request at 300K tokens; the OpenRouter model reports no
+ * `maxEmbeddingsPerCall`, so `embedMany` would otherwise send EVERY chunk in
+ * one request — a book-sized corpus (the 300K-token cap is ~1.2MB of text)
+ * fails outright. 600K chars ≈ 150–200K tokens: comfortably under the cap
+ * even for dense text, while still indexing a whole portfolio in 1–3 calls.
+ */
+const MAX_REQUEST_CHARS = 600_000;
+
+/**
+ * Group values into batches whose total size stays under
+ * {@link MAX_REQUEST_CHARS}, preserving order. Exported for tests.
+ */
+export function batchByChars(values: string[], maxChars = MAX_REQUEST_CHARS): string[][] {
+  const batches: string[][] = [];
+  let current: string[] = [];
+  let chars = 0;
+  for (const v of values) {
+    if (current.length > 0 && chars + v.length > maxChars) {
+      batches.push(current);
+      current = [];
+      chars = 0;
+    }
+    current.push(v);
+    chars += v.length;
+  }
+  if (current.length > 0) batches.push(current);
+  return batches;
+}
+
+/**
+ * Embed documents for indexing. Within a batch, `embedMany` retries and
+ * guarantees output order + length match the input; batches are sequential and
+ * concatenated in order, so no per-item realignment is ever needed.
+ *
+ * Two caps are enforced here (both verified the hard way against a real
+ * book-plus-patents corpus): inputs beyond {@link MAX_EMBED_CHARS} are clamped
+ * with a warning, and the value list is split so no single request exceeds
+ * {@link MAX_REQUEST_CHARS}.
  */
 export async function embedDocuments(texts: string[]): Promise<number[][]> {
   if (texts.length === 0) return [];
@@ -68,12 +103,17 @@ export async function embedDocuments(texts: string[]): Promise<number[][]> {
     );
     return t.slice(0, MAX_EMBED_CHARS);
   });
-  const { embeddings } = await embedMany({
-    model: embeddingModel(),
-    values,
-    maxParallelCalls: 4,
-  });
-  return embeddings;
+
+  const out: number[][] = [];
+  for (const batch of batchByChars(values)) {
+    const { embeddings } = await embedMany({
+      model: embeddingModel(),
+      values: batch,
+      maxParallelCalls: 4,
+    });
+    out.push(...embeddings);
+  }
+  return out;
 }
 
 /** Embed a single query for retrieval. */
