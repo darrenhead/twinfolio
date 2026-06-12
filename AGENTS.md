@@ -48,8 +48,10 @@ it covers setup end-to-end without any agent or keys.
 ## npm scripts
 
 `npm run dev` · `npm run build` · `npm run start` · `npm run lint` ·
-`npm run typecheck` · `npm test` · `npm run provision-store` (create + fill a
-Gemini File Search store) · `npm run ingest <path>` (sync one file/dir into it).
+`npm run typecheck` · `npm test` · `npm run embed` (build the default
+local-vectors index — embeds via `OPENROUTER_API_KEY`) · `npm run provision-store`
+(create + fill a Gemini File Search store) · `npm run ingest <path>` (sync one
+file/dir into it).
 
 See [`CLAUDE.md`](CLAUDE.md) for the full architecture (the adapter spine, key
 files, degrade-mode contract) and [`docs/skills.md`](docs/skills.md) for the

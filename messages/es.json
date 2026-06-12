@@ -25,6 +25,13 @@
     "noResults": "Ningún idioma coincide con tu búsqueda."
   },
   "chat": {
+    "demo": {
+      "greeting": "Hola — ¡gracias por probar el chat!",
+      "demoMode": "Ahora mismo funciono en **modo demo**: no hay ninguna clave de modelo conectada, así que esta es una respuesta enlatada, no una respuesta real y fundamentada.",
+      "connectKey": "Para darme vida, abre **/welcome → Modelos** (o **/admin → Modelos**) y pega una clave de API de OpenRouter — funciona al instante, sin reiniciar. Esa única clave alimenta tanto el chat como el índice de memoria local.",
+      "sourcesFound": "También encontré {count, plural, one {1 fuente relevante} other {# fuentes relevantes}} en el corpus RAG para tu pregunta — las verías citadas en cuanto haya una clave de modelo conectada.",
+      "sourcesNone": "RAG aún no encontró fuentes que coincidan con esa pregunta (el índice de recuperación puede estar vacío o sin construir), así que no hay nada que citar por ahora."
+    },
     "composer": {
       "add": "Añadir",
       "voiceInput": "Entrada de voz",
@@ -180,6 +187,8 @@
     "usage": "Uso",
     "welcomeGate": {
       "title": "La incorporación está bloqueada",
+      "lockedBody": "La zona de configuración de este sitio es para el propietario. Para desbloquearla, establece ADMIN_TOKEN en las variables de entorno de tu host y luego inicia sesión en /admin con ese valor como contraseña.",
+      "signIn": "Inicia sesión en /admin →",
       "backToSite": "← Volver al sitio"
     },
     "setupTokenPlaceholder": "una cadena aleatoria larga"
@@ -339,9 +348,14 @@
         "hint": "Añade una clave de OpenRouter para que el chat salga del modo demo."
       },
       "rag": {
-        "label": "RAG configurado (clave de Gemini + nombre del almacén)",
-        "hintProvision": "Ejecuta npm run provision-store y luego establece GEMINI_FILE_SEARCH_STORE_NAME.",
-        "hintNoKey": "Añade una clave de Gemini y luego aprovisiona un almacén de File Search."
+        "labelLocal": "Índice de conocimiento construido",
+        "labelFilesearch": "RAG configurado (clave de Gemini + nombre del almacén)",
+        "labelNone": "Recuperación desactivada",
+        "hintLocalNoKey": "Añade una clave de OpenRouter (también alimenta los embeddings locales) y luego reindexa en Ajustes → Claves y recuperación.",
+        "hintLocalNoIndex": "Reindexa tu conocimiento en Ajustes → Claves y recuperación para construir el índice local.",
+        "hintProvision": "Indexa tu conocimiento desde Ajustes → Claves y recuperación para crear el almacén de File Search.",
+        "hintNoKey": "Añade una clave de Gemini y luego indexa tu conocimiento para crear un almacén de File Search.",
+        "hintOff": "La recuperación está desactivada a propósito — tu twin responde solo a partir de la persona."
       },
       "project": {
         "label": "Al menos un proyecto",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "Error al cargar ({status})",
     "saveFailed": "Error al guardar",
     "saveFailedStatus": "Error al guardar ({status})",
+    "writeFailed": "No se pudo guardar — este despliegue no puede escribir archivos. Abre la pestaña Desplegar y conecta GitHub para que los guardados hagan commit en tu repositorio.",
     "loadingConfig": "Cargando configuración…",
     "saveBar": {
       "saving": "Guardando…",
@@ -638,7 +653,9 @@
       "tagOptional": "opcional",
       "openrouter": {
         "on": "El chat usará modelos en vivo.",
-        "off": "Sin ella, el chat funciona en modo demo."
+        "onLocal": "El chat usará modelos en vivo, y esta clave también incrusta tu índice de conocimiento local.",
+        "off": "Sin ella, el chat funciona en modo demo.",
+        "offLocal": "Sin ella, el chat funciona en modo demo y el índice de conocimiento local no se puede construir."
       },
       "gemini": {
         "label": "Clave de API de Gemini",
@@ -648,16 +665,22 @@
       "store": {
         "off": "Aprovisiona un almacén para habilitar las citas."
       },
+      "blob": {
+        "on": "Las ediciones del corpus en vivo y la reindexación funcionan en el sitio desplegado.",
+        "off": "Sin él, la administración desplegada no puede añadir documentos ni reindexar — los cambios de contenido requieren un redespliegue.",
+        "publicNote": "Nota: los archivos del corpus almacenados en Blob son legibles públicamente en URL imposibles de adivinar."
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (control de acceso de administración)",
-        "on": "El Studio desplegado está protegido: desbloquéalo con una cookie tw_admin coincidente.",
+        "on": "El Studio desplegado está protegido: inicia sesión en /admin con este valor como contraseña.",
         "off": "Establece ADMIN_TOKEN antes de desplegar, o /admin permanecerá bloqueado en producción. (OWNER_EMAIL NO controla el acceso de administración: solo omite los topes de uso.)"
       },
       "gitMode": {
-        "label": "Administración en modo Git (CONFIG_STORE=github + GITHUB_*)",
+        "label": "Administración en modo Git (Conectar GitHub, o CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "Conectado como {login} — los guardados hacen commit en {repo} y redespliegan.",
         "onCommit": "Los guardados harán commit en tu repositorio.",
         "onIncomplete": "CONFIG_STORE=github pero GITHUB_* está incompleto: los guardados recurrirán a archivos locales.",
-        "off": "Opcional: establece CONFIG_STORE=github para editar el sitio desplegado sin una base de datos."
+        "off": "Opcional: haz clic en Conectar GitHub abajo (o establece CONFIG_STORE=github) para editar el sitio desplegado sin una base de datos."
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "No se pudo eliminar el archivo.",
       "removed": "{name} eliminado",
+      "stillCommitted": "{name} está incluido en un commit de tu repositorio, así que volverá a aparecer aquí. Para eliminarlo de forma permanente, bórralo de content/ y haz push (o elimínalo otra vez cuando GitHub esté conectado en la página Desplegar).",
       "networkError": "Error de red: no se pudo eliminar."
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "Error al guardar el tema ({status})",
       "genericError": "Algo salió mal al guardar.",
       "defaultHeroSubtitle": "Pregúntame sobre mi trabajo, mis gustos o lo que estoy creando.",
-      "defaultComposerPlaceholder": "¿Qué te gustaría saber?"
+      "defaultComposerPlaceholder": "¿Qué te gustaría saber?",
+      "defaultTagline": "Chatea con el twin de IA de {name} — pregúntale por su trabajo.",
+      "defaultDescription": "{name} — {role}. Un sitio personal con un twin de IA fundamentado en su historia real.",
+      "defaultDescriptionNoRole": "{name}. Un sitio personal con un twin de IA fundamentado en su historia real.",
+      "nameRequired": "Añade primero tu nombre en el paso Identidad — así el sitio deja de ser la demo y pasa a ser tuyo.",
+      "storyNotSaved": "No se pudo guardar tu historia escrita en el conocimiento de tu twin — todo lo demás se guardó. Añádela de nuevo desde Administración → Conocimiento."
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "Cargando catálogo…",
       "catalogFailed": "No se pudo cargar el catálogo en vivo: introduce un id de modelo de OpenRouter directamente.",
       "pickerPlaceholder": "Selecciona el modelo predeterminado…",
-      "freeNote": "<strong>Los modelos gratuitos funcionan muy bien aquí.</strong> Los modelos de 0 USD de OpenRouter funcionan con la misma API de chat (con límite de frecuencia: aproximadamente 20/min y 50/día, ~1000/día una vez que hayas añadido 10 USD en créditos). La memoria de tu twin funciona con Gemini File Search de cualquier forma, por lo que un modelo gratuito no afecta a la recuperación.",
+      "freeNote": "<strong>Los modelos gratuitos funcionan muy bien aquí.</strong> Los modelos de 0 USD de OpenRouter funcionan con la misma API de chat (con límite de frecuencia: aproximadamente 20/min y 50/día, ~1000/día una vez que hayas añadido 10 USD en créditos). La memoria va aparte: en el backend Local predeterminado se incrusta con esta misma clave de OpenRouter (céntimos), y en Gemini File Search con tu clave de Gemini — así que un modelo de chat gratuito no afecta a la recuperación.",
       "whyKey": "<strong>Tu gemelo piensa a través de OpenRouter.</strong> Una clave desbloquea cientos de modelos — muchos gratuitos (empieza en openrouter.ai/keys). Sin ella, el chat sigue funcionando con una respuesta de demostración amable, pero tu gemelo no puede responder realmente como tú."
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "En tu conocimiento",
         "removeAria": "Eliminar {name}",
         "removed": "Se eliminó «{name}».",
+        "removedStillCommitted": "Se eliminó «{name}» de aquí — pero hay una copia en un commit de tu repositorio, así que aún se distribuye con el sitio. Bórralo de content/ y haz push para eliminarlo definitivamente.",
         "removeFailed": "No se pudo eliminar ese archivo."
       },
       "backend": {
         "title": "¿Dónde debe vivir la memoria?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "Indexa PDF, documentos de Office e imágenes con tu clave de Gemini: la cobertura más completa.",
+        "fileSearchDesc": "Todo lo que maneja Local más documentos de Office (.docx, .pptx…), almacenado en un almacén gestionado de Gemini.",
         "localLabel": "Vectores locales",
-        "localDesc": "Texto e imágenes, incrustados con tu clave de OpenRouter: sin extracción de texto de PDF."
+        "localDesc": "Texto, Markdown, PDF e imágenes, incrustados con tu clave de OpenRouter — el índice se distribuye con tu sitio.",
+        "unlockTitle": "Gemini File Search desbloqueado",
+        "unlockBody": "Tu clave de Gemini habilita File Search, que también lee documentos de Office (.docx, .pptx…). La memoria local sigue funcionando exactamente igual — cambiar es un solo toque, nunca automático.",
+        "unlockSwitch": "Cambiar a File Search",
+        "unlockKeep": "Mantener Local"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "Desplegar en Vercel",
       "deployDesc": "Importa tu nuevo repositorio en Vercel para obtener una URL en vivo.",
       "deployButton": "Abrir importación de Vercel",
-      "doneNote": "Después de que Vercel despliegue, edita tu sitio en vivo cuando quieras desde /admin → Conectar GitHub.",
+      "doneNote": "Después de que Vercel despliegue, añade las variables de entorno de arriba en Vercel y luego abre /admin en tu sitio en vivo → Conectar GitHub para editar en vivo.",
       "admin": {
         "title": "Protege tu administración",
-        "description": "Establece una contraseña para que solo tú puedas abrir /admin en tu sitio en vivo. Sin ella, cualquiera que visite /admin puede editar tu contenido.",
+        "description": "Elige la contraseña que desbloquea /admin. Protege esta máquina de inmediato — tu sitio en vivo necesita la misma contraseña introducida como ADMIN_TOKEN en Vercel (la lista de verificación de abajo la incluye).",
         "label": "Contraseña de administrador",
         "placeholder": "Elige una contraseña segura",
         "save": "Guardar contraseña",
@@ -1510,15 +1544,43 @@
         "saved": "Contraseña establecida",
         "remove": "Quitar",
         "removing": "Quitando…",
-        "note": "Se guarda en tu .env.local local como ADMIN_TOKEN (ignorado por git). En producción, establece ADMIN_TOKEN en las variables de entorno de tu host en su lugar.",
+        "note": "Se guarda en tu .env.local local como ADMIN_TOKEN (ignorado por git) — ese archivo nunca sale de esta máquina, así que también debes introducir la misma contraseña como ADMIN_TOKEN en Vercel (mira la lista de verificación de abajo).",
         "showLabel": "Mostrar contraseña",
         "hideLabel": "Ocultar contraseña"
       },
-      "needAdmin": "Establece primero una contraseña de administrador arriba — de lo contrario, cualquiera puede abrir /admin en tu sitio en vivo.",
-      "needConnectFirst": "Conecta GitHub primero."
+      "needAdmin": "Establece primero una contraseña de administrador arriba — es la que desbloqueará /admin en tu sitio en vivo.",
+      "needConnectFirst": "Conecta GitHub primero.",
+      "finishSetupFirst": "Tu twin aún lleva la persona de ejemplo — vuelve a Revisar y guarda tu configuración; luego publica.",
+      "env": {
+        "title": "Copia tus ajustes a Vercel",
+        "description": "Tus claves y contraseña viven solo en el .env.local de esta máquina — no viajan con el repositorio, así que tu sitio en vivo necesita sus propias copias.",
+        "required": "Obligatorio",
+        "recommended": "Recomendado",
+        "setLocally": "Configurado localmente",
+        "notSet": "Sin configurar",
+        "copyName": "Copiar nombre",
+        "copyValue": "Copiar valor",
+        "copied": "Copiado",
+        "showValue": "Mostrar valor",
+        "hideValue": "Ocultar valor",
+        "adminTokenHint": "La contraseña de administrador que estableciste arriba.",
+        "openRouterHint": "Alimenta el chat y construye tu índice de conocimiento al desplegar.",
+        "geminiHint": "Permite que el sitio en vivo consulte tu almacén de conocimiento de File Search.",
+        "storeNameHint": "El nombre del almacén de File Search donde está indexado tu conocimiento.",
+        "siteUrlHint": "Configúrala después de tu primer despliegue, con tu URL en vivo.",
+        "note": "Pega esto en la sección Environment Variables de la pantalla de importación de Vercel — sin ello, el sitio en vivo funciona en modo demo y /admin queda bloqueado.",
+        "localBuildWarning": "Sin OPENROUTER_API_KEY en Vercel, el sitio en vivo no puede construir su índice de conocimiento y el chat se queda en modo demo.",
+        "vercelPrompt": "Secretos que tu Twinfolio necesita — copia cada valor desde la lista de verificación de publicación."
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "Hola — soy el twin de IA de {name}, y esta es la autoentrevista.",
+      "demoMode": "Ahora mismo funciono en **modo demo**: no hay ninguna clave de modelo conectada, así que esta es una apertura enlatada, no una entrevista real y adaptativa.",
+      "connectKey": "Abre **/welcome → Modelos** (o **/admin → Modelos**) y pega una clave de API de OpenRouter para darme vida — funciona al instante, sin reiniciar.",
+      "kickoff": "Para empezar de verdad en cuanto esté conectado: ¿de qué trabajo estás orgulloso y qué lo hizo importante?"
+    },
     "title": "Entrevista",
     "endAndReview": "Finalizar y revisar",
     "backToSetup": "Volver a la configuración",

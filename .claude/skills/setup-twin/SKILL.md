@@ -6,7 +6,7 @@ description: >-
   just cloned the repo and wants to turn the example owner (Dr. Lena Hoffmann)
   into their own AI portfolio. Walks them through a starting point, identity,
   keys, and first boot — and works end-to-end even with NO keys (demo mode).
-allowed-tools: Read Edit Write Bash(npm run *) Bash(node *) Bash(git status) Bash(git rev-parse *)
+allowed-tools: Read Edit Write Bash(npm run *) Bash(node *) Bash(git status) Bash(git rev-parse *) Bash(rm content/*) Bash(grep *)
 ---
 
 # Set up your Twinfolio
@@ -59,8 +59,8 @@ in `content/` is just a placeholder — the real corpus comes next, from *them*.
 Collect in a single friendly message (all optional — they can skip any):
 
 1. **Persona name** (e.g. "Sam Lee") and **role** (e.g. "Staff Engineer"). Default: keep the example owner.
-2. **OpenRouter API key** — the chat brain. https://openrouter.ai/keys. Without it, chat runs in demo mode (still streams).
-3. **Gemini API key** (optional) — powers RAG retrieval over `content/` **and** the voice self-interview. https://aistudio.google.com/apikey.
+2. **OpenRouter API key** — the chat brain **and** the local-RAG embeddings (one key = chat + grounded answers). https://openrouter.ai/keys. Without it, chat runs in demo mode (still streams).
+3. **Gemini API key** (optional) — powers the Gemini File Search backend **and** the voice self-interview. Not needed for the default local backend. https://aistudio.google.com/apikey.
 4. **Site name** and **public URL** (optional).
 
 Make clear: **nothing is required.** They can hit enter through all of it and still get a working site.
@@ -91,6 +91,19 @@ they supplied): `persona.name`, `persona.role`, `persona.shortBio`,
 valid. Don't touch `models`, `usage`, or `rag` unless asked. Clear `projects` to
 `[]` (the example's projects aren't theirs) unless they want to keep examples.
 
+**Then remove the sample corpus** (mirror what the GUI wizard does on its first
+real save). Once the user has supplied their own name, find and delete every
+file in `content/` tagged with the sample sentinel:
+
+```bash
+grep -rl "twinfolio:sample" content/        # lists the Lena Hoffmann samples
+rm content/<each-listed-file>               # delete exactly those files
+```
+
+The retrieval index already filters these out, but leaving them on disk means
+the example owner's bio ships in the user's published repo. If they kept the
+example identity (no name given), leave the files alone.
+
 ## 5. The real onboarding: build the corpus by talking
 
 This is the point of Twinfolio. Tell them the example `content/` is a placeholder
@@ -99,21 +112,24 @@ and the best way to fill it with *their* story is the **self-interview**:
 - Open `/admin` and start the interview (voice needs a Gemini key; text needs OpenRouter), **or** run `/setup-twin` later.
 - They talk; the twin asks about their work and distills the answers into `content/profile.md`.
 
-Then build the retrieval index (only if a Gemini key is set — embeddings are a
-Gemini feature):
+Then build the retrieval index for their backend:
 
-- **Local vectors (default backend)** — fast, no database:
+- **Local vectors (default backend)** — fast, no database, embeds via the
+  **OpenRouter** key (the same one as chat). Run it whenever that key is set:
   ```bash
   npm run embed          # builds content/.vectors.json
   ```
-- **Gemini File Search (optional)** — set `rag.backend` to `filesearch` first, then:
+- **Gemini File Search (optional)** — needs a **Gemini** key. Set `rag.backend`
+  to `filesearch` first, then:
   ```bash
-  npm run provision-store   # creates a store, prints GEMINI_FILE_SEARCH_STORE_NAME
+  npm run provision-store   # creates a store, ingests content/
   ```
-  Take the printed value and `Edit` `.env.local` to set `GEMINI_FILE_SEARCH_STORE_NAME=<value>`.
+  The store name is saved into `twinfolio.json` (`rag.storeName`), so nothing to
+  paste; the `GEMINI_FILE_SEARCH_STORE_NAME` env var only overrides it.
 
-If no Gemini key: skip indexing and explain RAG is off for now (the twin answers
-from persona only) — they can index later once they add a key.
+If the backend's key is missing (no OpenRouter key on local; no Gemini key on
+File Search): skip indexing and explain RAG is off for now (the twin answers
+from persona only) — they can index later once they add the key.
 
 ## 6. Boot it
 
@@ -124,8 +140,9 @@ npm run dev
 Open **http://localhost:3000**. What they'll see:
 
 - No keys → working site, chat replies in **demo mode** (canned but streamed).
-- OpenRouter key → real chat in their persona's voice.
-- + Gemini key + an index → grounded answers with citations.
+- OpenRouter key → real chat in their persona's voice — and, once indexed,
+  grounded answers with citations (local RAG runs on the same key).
+- + Gemini key → the voice interview, and the File Search backend if chosen.
 
 ## 7. Hand off
 

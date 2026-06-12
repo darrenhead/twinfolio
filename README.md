@@ -31,18 +31,20 @@ Single-tenant · config-driven · **no database** · **runs with zero API keys**
 
 ---
 
-## The wedge
+## What it is
 
-Every other "chat with a personal RAG" project assumes you arrive with a clean corpus
-to upload. Most people don't have one.
+Twinfolio is a portfolio whose chat answers **as you**. Every other "chat with a
+personal RAG" project assumes you arrive with a clean corpus to upload — most
+people don't have one. Twinfolio flips that: a short voice or text
+**self-interview** asks about your work, distills your answers into a grounded
+profile, and your twin answers from it — in your voice, with citations, and a
+graceful "I haven't written about that" when it doesn't know. You can have
+written _nothing_ and still end up with a citeable AI twin in ~10 minutes. You
+own the keys, the content, and the deploy: one person per site, plain files in
+git, no database.
 
-**Twinfolio flips that.** You build your corpus by **talking** — a short voice or text
-self-interview where your twin asks about your work, then distills the conversation into
-a canonical profile it can answer from. Paste a link mid-interview and it reads the page
-for you. You can have written _nothing_ and still end up with a grounded, citeable AI
-twin in ~10 minutes.
-
-The self-interview is the hero, not a footnote.
+> **Stuck on anything?** [HELP.md](HELP.md) is a symptom-first troubleshooting
+> guide — find what you're seeing, get the exact fix.
 
 <table>
 <tr>
@@ -57,14 +59,81 @@ The self-interview is the hero, not a footnote.
 </tr>
 </table>
 
-## Why
+## 60-second quickstart
 
-Static portfolios are read-only. Clients, collaborators, and the curious have questions
-a page can't answer — and your best visitors arrive after hours. Twinfolio turns your
-story into a **conversational twin**: it answers in your voice, stays grounded in what
-_you_ actually said and wrote, cites its sources, and **declines gracefully** when it
-doesn't know ("I haven't written about that") instead of making something up. You own the
-keys, the content, and the deploy.
+```bash
+git clone <your-fork-url> twinfolio
+cd twinfolio
+npm install
+npm run dev
+```
+
+Open **http://localhost:3000**. A fresh clone greets you with the **setup
+wizard** (`/welcome`), which handles everything in one sitting:
+
+1. **Identity** — your name, role, and bio (or skip and interview later).
+2. **Branding & look** — site name, tagline, social links.
+3. **Models & keys** — paste keys, test them, pick a chat model.
+4. **Knowledge** — upload documents, write notes, or run the self-interview;
+   the wizard indexes as you go.
+5. **Go live** — publish to **your own GitHub repo** and deploy to **Vercel**,
+   from inside the wizard, with an env-var checklist and copy buttons.
+
+No keys are required to start — with none, the site runs end-to-end in **demo
+mode** (chat streams a friendly canned reply). Add keys whenever you're ready.
+
+> Prefer an agent? In [Claude Code](https://claude.com/claude-code), run
+> **`/setup-twin`** — the same onboarding, driven by the bundled skill.
+
+## What each key unlocks
+
+| You set | You get |
+| --- | --- |
+| _nothing_ | **Demo mode** — the whole site runs: example persona, streamed canned chat, full admin. Explore before signing up for anything. |
+| `OPENROUTER_API_KEY` | **Real chat as you** (any model), the **text interview**, and **grounded answers with citations** — the default local-RAG backend embeds your corpus with this same key. One key = a complete twin. |
+| `GEMINI_API_KEY` (optional) | The **voice interview** (Gemini Live) and the optional **Gemini File Search** retrieval backend. |
+
+Both keys are yours, from your own accounts, both cheap (see [Cost](#cost)).
+Details and degrade behavior: [`docs/keys.md`](docs/keys.md).
+
+## The RAG fork (pick a retrieval backend)
+
+- **Local vectors (default).** A small JSON index (`content/.vectors.json`), no
+  database, sub-second, embedded with your OpenRouter key. Handles text, PDFs,
+  and images. Zero extra setup to deploy — the build regenerates it.
+- **Gemini File Search (optional).** Google's managed retrieval store. Adds
+  Office docs (Word / PowerPoint / Excel) and scales to large corpora. Needs a
+  Gemini key; the store name is saved into `twinfolio.json` so deploys reuse it.
+- **None.** Persona-only, no citations — the keyless demo, or RAG switched off.
+- **Pick local unless you need Office docs or a big corpus.** Switch anytime in
+  `/admin` → Settings and re-index. Full guide: [`docs/retrieval.md`](docs/retrieval.md).
+
+## Build your twin (the interview)
+
+This is the point of Twinfolio. With an `OPENROUTER_API_KEY` set (text) — and a
+`GEMINI_API_KEY` for voice — open the interview from the wizard or `/admin` and
+just talk. Your twin asks about your work; you answer out loud or by typing;
+share a link and it reads the page. When you're done, it distills everything
+into `content/profile.md` and indexes it. Re-interview anytime — newer answers
+win on conflict, so the profile stays consistent. You can also drop files into
+`content/` directly, or upload them in `/admin` → Knowledge.
+
+## Going live
+
+The wizard's **Go-live** step does this for you: it publishes your site to a new
+GitHub repo you own (re-pointing `origin` there and keeping the original
+Twinfolio repo as `upstream`, so you can pull future updates), shows the env
+vars to copy into Vercel, and opens the Vercel import. Three values matter most:
+
+- `OPENROUTER_API_KEY` — real chat **and** the local-RAG index (the build embeds
+  with it; set it before the first build or redeploy after).
+- `ADMIN_TOKEN` — a long random value; then log in at `/admin` on the live site
+  with it to unlock the Studio.
+- After deploy, click **Connect GitHub** in `/admin` → Deploy (one click, no
+  tokens) so Studio edits commit back to your repo and redeploy.
+
+A keyless deploy works too — that's demo mode, add keys later. Full env table,
+custom domains, and the live-editing model: [`docs/deploy.md`](docs/deploy.md).
 
 ## Product tour
 
@@ -76,7 +145,7 @@ keys, the content, and the deploy.
 </td>
 <td width="50%" valign="top">
 <img src="docs/assets/admin-corpus.png" alt="Corpus admin and twin map" /><br/>
-<sub><b>Corpus Studio</b> — a twin-map of how your memories connect, a table of every document, URL import, and a re-index button.</sub>
+<sub><b>Knowledge Studio</b> — a twin-map of how your memories connect, a table of every document, URL import, and a re-index button.</sub>
 </td>
 </tr>
 <tr>
@@ -91,25 +160,24 @@ keys, the content, and the deploy.
 </tr>
 </table>
 
-## What it is
+## The `/admin` Studio
 
-- **Self-interview → corpus.** Talk (voice via Gemini Live, or text); the transcript is
-  normalized and distilled into a canonical `profile.md` your twin draws on. The primary
-  onboarding path — no writing required.
-- **Bounded RAG chat.** Answers come only from your corpus, with inline citations. Low
-  retrieval confidence → it declines rather than inventing. That's a feature.
-- **Single-tenant, no database.** One deployment = one person. Your corpus lives in flat
-  files / git. Retrieval defaults to **local vectors** (a small JSON index, no DB,
-  sub-second); **Gemini File Search** and a DB backend are swappable options.
-- **Free demo mode, no keys.** Boots and runs end-to-end with zero API keys so a visitor
-  gets the "aha" before anyone touches a dashboard.
-- **Two onboarding ramps.** Developers: config files, CLI, bundled agent skills
-  (first-class in Claude Code, runnable by any coding agent), self-host.
-  Non-technical owners: a no-code `/admin` Studio + guided wizard.
-- **"Git is the database."** `twinfolio.json` and `app/theme.css` are plain files; the
-  deployed admin can commit edits back to GitHub, which redeploys. No DB to run.
-- **Self-distribution.** An optional, tasteful "powered by Twinfolio" badge. fork →
-  deploy → backlink → new forks is the whole growth model.
+Visit **`/admin`** (open in local dev; on a live site, log in with your
+`ADMIN_TOKEN`). A no-code control panel:
+
+- **Identity** — name, role, bio, positioning, guardrails, greeting.
+- **Knowledge** — your **twin map** (a force-directed graph of how your memories
+  connect), every document, uploads, URL import, notes, projects, and the
+  self-interview.
+- **Appearance** — the Theme Studio: a live oklch token editor with dark mode
+  and a WCAG-AA contrast check, plus your brand basics; writes `app/theme.css`.
+- **Settings** — models (OpenRouter catalog, live pricing, fallbacks), API keys,
+  the retrieval backend + re-index, and owner-budget usage caps.
+- **Deploy** — a setup checklist, the env block to copy, and **Connect GitHub**.
+
+With git-mode admin on (one click: **Connect GitHub**), saving in the Studio
+commits `twinfolio.json` / `app/theme.css` straight to your repo — which
+redeploys. That's the whole "no database" trick.
 
 ## What it is NOT
 
@@ -128,82 +196,6 @@ merged:
 - **Not a hosted SaaS.** No paid tier, no billing, no managed hosting here. It's a free
   thing you deploy yourself.
 
-## 60-second quickstart
-
-```bash
-git clone <your-fork-url> twinfolio
-cd twinfolio
-npm install
-npm run dev
-```
-
-Open **http://localhost:3000**. The site is live in **demo mode** with **no keys** — the
-chat streams a friendly canned reply, the example persona renders, and the whole flow
-works so you can explore before configuring.
-
-> Prefer to be walked through it? In [Claude Code](https://claude.com/claude-code), run
-> **`/setup-twin`** — it asks for your name/role and keys, writes `.env.local`, updates
-> `twinfolio.json`, optionally indexes your corpus, and boots the server.
-
-## Build your twin (the interview)
-
-This is the point of Twinfolio. With an `OPENROUTER_API_KEY` set (text) — and a
-`GEMINI_API_KEY` for voice — open the onboarding interview from the admin and just talk.
-Your twin asks about your work; you answer out loud or by typing; share a link and it
-reads the page. When you're done, it distills everything into `content/profile.md` and
-indexes it. Re-interview anytime to add more — newer answers win on conflict, so the
-profile stays consistent.
-
-## Go live (add keys)
-
-```bash
-cp .env.example .env.local
-```
-
-1. **Real chat** — get an [OpenRouter key](https://openrouter.ai/keys) and set
-   `OPENROUTER_API_KEY`. The chat (and the text interview) now answer in your voice with
-   any model you pick. Without it: demo mode.
-
-2. **Grounded answers (RAG)** — get a [Gemini key](https://aistudio.google.com/apikey)
-   and set `GEMINI_API_KEY`. Then build the retrieval index for your chosen backend:
-   - **Local vectors (default)** — fast, no database, ships with your deploy:
-
-     ```bash
-     npm run embed          # builds content/.vectors.json
-     ```
-
-   - **Gemini File Search (optional)** — managed, handles PDFs + large corpora. Set
-     `rag.backend` to `filesearch` in `twinfolio.json`, then:
-
-     ```bash
-     npm run provision-store   # creates a store, prints GEMINI_FILE_SEARCH_STORE_NAME
-     npm run ingest <path>     # add a single file/dir later
-     ```
-
-Put your real story in **`content/`** (markdown / txt / pdf), or — better — just run the
-interview and let it write `profile.md` for you. Re-index after any change (the admin can
-do it for you, or `npm run embed`).
-
-## The `/admin` Studio
-
-Visit **`/admin`** (open in local dev; gated by `ADMIN_TOKEN` + a `tw_admin` cookie in
-production). A no-code control panel:
-
-- **Identity** — name, role, bio, positioning, guardrails, greeting.
-- **Branding** — site name, tagline, logo, social links, powered-by badge.
-- **Theme** — live oklch token editor with dark mode + a WCAG-AA contrast check; writes
-  `app/theme.css`.
-- **Corpus** — your **twin map** (a force-directed graph of how your memories connect), a
-  data table of every document, URL import, and a full-page editor.
-- **Models** — pick a default + cheap/balanced/best presets from OpenRouter, live pricing.
-- **Usage** — owner-budget caps (daily tokens, turns, per-visitor limits).
-- **Settings** — API keys (OpenRouter + Gemini) and the retrieval backend + re-index.
-- **Deploy** — a setup checklist and completeness meter.
-
-With git-mode admin (`CONFIG_STORE=github` + a GitHub PAT), saving in the Studio commits
-`twinfolio.json` / `app/theme.css` straight to your repo — which redeploys. That's the
-whole "no database" trick.
-
 ## Bundled agent skills
 
 First-class slash commands in [Claude Code](https://claude.com/claude-code) — and
@@ -220,20 +212,6 @@ See [`docs/skills.md`](docs/skills.md) for details — running them in other age
 and installing them as a Claude Code plugin across projects.
 _(Skills are prompts — opening the repo runs nothing until you act on them and accept
 workspace trust.)_
-
-## Deploy to Vercel
-
-A standard Next.js app with no database, so deploying is env vars + a push:
-
-1. Push your repo to GitHub.
-2. Import it at [vercel.com/new](https://vercel.com/new) — Next.js auto-detected.
-3. Add env vars (`OPENROUTER_API_KEY`, `GEMINI_API_KEY`, optionally
-   `GEMINI_FILE_SEARCH_STORE_NAME`, `ADMIN_TOKEN`, `USAGE_SALT`). It deploys without them
-   too — that's demo mode.
-4. (Optional) Custom domain + git-mode admin (`CONFIG_STORE=github`) +
-   `BLOB_READ_WRITE_TOKEN` to re-index live without a redeploy.
-
-Full guide — env table, backend choice, git-mode admin — in [`docs/deploy.md`](docs/deploy.md).
 
 ## Architecture
 
@@ -254,7 +232,8 @@ proper-noun pass → distill → write → re-index) is the core.
                                                                               ▼
    Visitor ── chat ──▶ app/api/chat (AI SDK v6) ──▶ OpenRouter (any model, the brain)
                                   │
-                                  └─▶ RagBackend ── Local vectors (default · content/.vectors.json)
+                                  └─▶ RagBackend ── Local vectors (default · content/.vectors.json
+                                                 │                  · embeds via the OpenRouter key)
                                                  ── Gemini File Search (optional)
                                                  ── None (demo)
 
@@ -264,6 +243,17 @@ proper-noun pass → distill → write → re-index) is the core.
 ```
 
 </details>
+
+### Docs
+
+- [`HELP.md`](HELP.md) — symptom-first troubleshooting for owners.
+- [`docs/deploy.md`](docs/deploy.md) — Vercel: env vars, domains, git-mode admin, Blob.
+- [`docs/keys.md`](docs/keys.md) — every key, what it unlocks, how it degrades.
+- [`docs/retrieval.md`](docs/retrieval.md) — the RAG backends in depth.
+- [`docs/self-hosting.md`](docs/self-hosting.md) — any Node host, Docker, persistence model.
+- [`docs/configuration.md`](docs/configuration.md) — the `twinfolio.json` reference.
+- [`docs/skills.md`](docs/skills.md) — the bundled agent skills.
+- [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md) — for coding agents.
 
 ## Cost
 

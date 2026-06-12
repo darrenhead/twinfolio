@@ -237,8 +237,20 @@ export async function DELETE(req: Request) {
   if (!safe) return NextResponse.json({ error: "invalid_name" }, { status: 400 });
 
   try {
-    await deleteCorpusFile(safe);
-    return NextResponse.json({ ok: true, deleted: safe });
+    // `stillCommitted` = a bundled copy survived (the file is committed to the
+    // repo and the deployed fs is read-only) — it will reappear in the list and
+    // keep grounding answers, so tell the owner the truth instead of "Removed".
+    const { stillCommitted } = await deleteCorpusFile(safe);
+    return NextResponse.json({
+      ok: true,
+      deleted: safe,
+      stillCommitted,
+      ...(stillCommitted
+        ? {
+            message: `“${safe}” is committed to your repo, so it can't be fully removed from here — delete it from content/ and push (or remove it via the git-mode admin) to stop it grounding answers.`,
+          }
+        : {}),
+    });
   } catch (err) {
     console.error("[api/corpus/files] delete failed:", err);
     return NextResponse.json(

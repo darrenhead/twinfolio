@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 
 import { cn } from "@/lib/utils";
+import { clearStoredDraft } from "./draft-storage";
 
 /**
  * Subtle "skip the wizard, just show me the demo" escape hatch for the
@@ -31,6 +32,9 @@ export function SkipToDemo({
 
   function skip() {
     document.cookie = "tw_welcomed=1; path=/; max-age=31536000";
+    // Abandoning setup also abandons the autosaved wizard draft — otherwise a
+    // later /welcome visit would restore a half-typed session out of nowhere.
+    clearStoredDraft();
     router.push(to);
   }
 

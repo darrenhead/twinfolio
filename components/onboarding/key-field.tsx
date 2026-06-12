@@ -32,6 +32,10 @@ type KeyFieldProps = {
   present: boolean;
   /** Called after a successful save so the parent can refresh server flags. */
   onSaved?: () => void;
+  /** Called after a successful disconnect. Falls back to `onSaved` when absent
+   *  (legacy parents that just refresh) — but parents that latch an optimistic
+   *  "saved" flag MUST pass this, or the row keeps claiming Connected. */
+  onRemoved?: () => void;
 };
 
 type TestResponse = { ok?: boolean; error?: string };
@@ -45,7 +49,7 @@ type SaveResponse = { ok?: boolean; error?: string; note?: string };
  * refuses and we surface that instruction inline. Keys are never echoed back
  * from the server — the field starts empty even when `present` is true.
  */
-export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldProps) {
+export function KeyField({ provider, label, hint, present, onSaved, onRemoved }: KeyFieldProps) {
   const t = useTranslations("onboarding");
   const [value, setValue] = React.useState("");
   const [show, setShow] = React.useState(false);
@@ -135,7 +139,12 @@ export function KeyField({ provider, label, hint, present, onSaved }: KeyFieldPr
       const json = (await res.json().catch(() => ({}))) as { note?: string; error?: string };
       if (res.ok) {
         toast(json.note || t("keyField.removed", { label }));
-        onSaved?.();
+        // Reset any in-progress replace edit so the row drops cleanly back to
+        // the empty editor once the parent flips `present` off.
+        setReplacing(false);
+        setValue("");
+        setTest({ kind: "idle" });
+        (onRemoved ?? onSaved)?.();
       } else {
         setSaveError(json.error || t("keyField.removeFailed"));
       }

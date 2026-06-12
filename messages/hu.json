@@ -25,6 +25,13 @@
     "noResults": "Egyetlen nyelv sem felel meg a keresésnek."
   },
   "chat": {
+    "demo": {
+      "greeting": "Szia — köszi, hogy kipróbáltad a csevegést!",
+      "demoMode": "Most **demó módban** futok: nincs csatlakoztatva modellkulcs, így ez egy előre megírt válasz, nem valódi, forrásokra támaszkodó felelet.",
+      "connectKey": "Hogy életre kelts, nyisd meg a **/welcome → Modellek** (vagy **/admin → Modellek**) oldalt, és illessz be egy OpenRouter API-kulcsot — azonnal működik, újraindítás nélkül. Ez az egy kulcs hajtja a csevegést és a helyi memóriaindexet is.",
+      "sourcesFound": "Találtam is {count, plural, one {1 releváns forrást} other {# releváns forrást}} a RAG-korpuszban a kérdésedhez — ezeket hivatkozva látnád, amint csatlakozik egy modellkulcs.",
+      "sourcesNone": "A RAG még nem talált egyező forrást ehhez a kérdéshez (a keresési index talán üres, vagy még nem épült fel), így most nincs mit idézni."
+    },
     "composer": {
       "add": "Hozzáadás",
       "voiceInput": "Hangbevitel",
@@ -180,6 +187,8 @@
     "usage": "Használat",
     "welcomeGate": {
       "title": "A bevezetés zárolva van",
+      "lockedBody": "Az oldal beállítási területe a tulajdonosé. A feloldásához állítsd be az ADMIN_TOKEN értékét a tárhelyszolgáltatód környezeti változói között, majd jelentkezz be a /admin oldalon ezzel az értékkel mint jelszóval.",
+      "signIn": "Bejelentkezés a /admin oldalon →",
       "backToSite": "← Vissza az oldalra"
     },
     "setupTokenPlaceholder": "egy hosszú, véletlenszerű karakterlánc"
@@ -339,9 +348,14 @@
         "hint": "Adj hozzá egy OpenRouter kulcsot, hogy a csevegés kilépjen a demó módból."
       },
       "rag": {
-        "label": "RAG beállítva (Gemini kulcs + tárhely neve)",
-        "hintProvision": "Futtasd az npm run provision-store parancsot, majd állítsd be a GEMINI_FILE_SEARCH_STORE_NAME értéket.",
-        "hintNoKey": "Adj hozzá egy Gemini kulcsot, majd hozz létre egy File Search tárhelyet."
+        "labelLocal": "Tudásindex felépítve",
+        "labelFilesearch": "RAG beállítva (Gemini kulcs + tárhely neve)",
+        "labelNone": "Keresés kikapcsolva",
+        "hintLocalNoKey": "Adj hozzá egy OpenRouter kulcsot (ez hajtja a helyi beágyazásokat is), majd indexelj újra a Beállítások → Kulcsok és keresés alatt.",
+        "hintLocalNoIndex": "Indexeld újra a tudásodat a Beállítások → Kulcsok és keresés alatt a helyi index felépítéséhez.",
+        "hintProvision": "Indexeld a tudásodat a Beállítások → Kulcsok és keresés alól a File Search tárhely létrehozásához.",
+        "hintNoKey": "Adj hozzá egy Gemini kulcsot, majd indexeld a tudásodat egy File Search tárhely létrehozásához.",
+        "hintOff": "A keresés szándékosan van kikapcsolva — az ikermásod csak a persona alapján válaszol."
       },
       "project": {
         "label": "Legalább egy projekt",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "A betöltés sikertelen ({status})",
     "saveFailed": "A mentés sikertelen",
     "saveFailedStatus": "A mentés sikertelen ({status})",
+    "writeFailed": "Nem sikerült menteni — ez a telepítés nem tud fájlokat írni. Nyisd meg a Közzététel fület, és csatlakoztasd a GitHubot, hogy a mentések a repódba kommitoljanak.",
     "loadingConfig": "Konfiguráció betöltése…",
     "saveBar": {
       "saving": "Mentés…",
@@ -638,7 +653,9 @@
       "tagOptional": "opcionális",
       "openrouter": {
         "on": "A csevegés élő modelleket fog használni.",
-        "off": "Nélküle a csevegés demó módban fut."
+        "onLocal": "A csevegés élő modelleket fog használni, és ez a kulcs ágyazza be a helyi tudásindexedet is.",
+        "off": "Nélküle a csevegés demó módban fut.",
+        "offLocal": "Nélküle a csevegés demó módban fut, és a helyi tudásindex nem építhető fel."
       },
       "gemini": {
         "label": "Gemini API-kulcs",
@@ -648,16 +665,22 @@
       "store": {
         "off": "Hozz létre egy tárhelyet a hivatkozások engedélyezéséhez."
       },
+      "blob": {
+        "on": "Az élő korpuszszerkesztés és az újraindexelés működik a közzétett oldalon.",
+        "off": "Nélküle a közzétett admin nem tud dokumentumokat hozzáadni vagy újraindexelni — a tartalmi változásokhoz új közzététel kell.",
+        "publicNote": "Megjegyzés: a Blobban tárolt korpuszfájlok nyilvánosan olvashatók kitalálhatatlan URL-eken."
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (admin kapu)",
-        "on": "A közzétett Studio védett — egy egyező tw_admin sütivel oldhatod fel.",
+        "on": "A közzétett Studio védett — jelentkezz be a /admin oldalon ezzel az értékkel mint jelszóval.",
         "off": "Állítsd be az ADMIN_TOKEN értéket a közzététel előtt, különben az /admin zárolva marad éles környezetben. (Az OWNER_EMAIL NEM kapuzza az admint — csak megkerüli a használati korlátokat.)"
       },
       "gitMode": {
-        "label": "Git módú admin (CONFIG_STORE=github + GITHUB_*)",
+        "label": "Git módú admin (GitHub csatlakoztatása, vagy CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "Csatlakoztatva mint {login} — a mentések a(z) {repo} repóba kommitolnak, majd újra közzéteszik az oldalt.",
         "onCommit": "A mentések a repódba kommitolnak.",
         "onIncomplete": "CONFIG_STORE=github, de a GITHUB_* hiányos — a mentések helyi fájlokra esnek vissza.",
-        "off": "Opcionális: állítsd be a CONFIG_STORE=github értéket, hogy adatbázis nélkül szerkeszthesd a közzétett oldalt."
+        "off": "Opcionális: kattints lent a GitHub csatlakoztatása gombra (vagy állítsd be a CONFIG_STORE=github értéket), hogy adatbázis nélkül szerkeszthesd a közzétett oldalt."
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "Nem sikerült törölni a fájlt.",
       "removed": "{name} eltávolítva",
+      "stillCommitted": "A(z) {name} a repódba van kommitolva, ezért újra meg fog jelenni itt. A végleges eltávolításhoz töröld a content/ mappából és pushold (vagy töröld újra, amint a GitHub csatlakoztatva van a Közzététel oldalon).",
       "networkError": "Hálózati hiba — nem sikerült törölni."
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "A téma mentése sikertelen ({status})",
       "genericError": "Valami hiba történt mentés közben.",
       "defaultHeroSubtitle": "Kérdezz a munkámról, az ízlésemről vagy arról, min dolgozom éppen.",
-      "defaultComposerPlaceholder": "Mit szeretnél tudni?"
+      "defaultComposerPlaceholder": "Mit szeretnél tudni?",
+      "defaultTagline": "Csevegj {name} MI-ikermásával — kérdezz a munkájáról.",
+      "defaultDescription": "{name} — {role}. Személyes oldal egy MI-ikermással, amely a valódi történetére épül.",
+      "defaultDescriptionNoRole": "{name}. Személyes oldal egy MI-ikermással, amely a valódi történetére épül.",
+      "nameRequired": "Először add meg a neved az Identitás lépésben — ettől szűnik meg az oldal demó lenni, és lesz a tiéd.",
+      "storyNotSaved": "Nem sikerült a begépelt történetedet az ikermásod tudásába menteni — minden más mentve lett. Add hozzá újra az Admin → Tudás alól."
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "Katalógus betöltése…",
       "catalogFailed": "Nem sikerült betölteni az élő katalógust — add meg közvetlenül egy OpenRouter modell azonosítóját.",
       "pickerPlaceholder": "Válaszd ki az alapértelmezett modellt…",
-      "freeNote": "<strong>Az ingyenes modellek itt remekül működnek.</strong> Az OpenRouter 0 dolláros modelljei ugyanazon a csevegési API-n futnak (sebességkorlátozással — nagyjából 20/perc és 50/nap, ~1000/nap, ha már feltöltöttél 10 dollár kreditet). Az ikermásod emlékezete mindenképp a Gemini File Search-ön fut, így egy ingyenes modell nincs hatással a keresésre.",
+      "freeNote": "<strong>Az ingyenes modellek itt remekül működnek.</strong> Az OpenRouter 0 dolláros modelljei ugyanazon a csevegési API-n futnak (sebességkorlátozással — nagyjából 20/perc és 50/nap, ~1000/nap, ha már feltöltöttél 10 dollár kreditet). A memória különálló: az alapértelmezett Helyi backenden ugyanezen az OpenRouter kulcson keresztül ágyaz be (fillérekért), a Gemini File Search esetén pedig a Gemini kulcsodon át — így egy ingyenes csevegőmodell nincs hatással a keresésre.",
       "whyKey": "<strong>Az ikermásod az OpenRouteren keresztül gondolkodik.</strong> Egyetlen kulcs több száz modellt nyit meg — sok közülük ingyenes (kezdd itt: openrouter.ai/keys). Nélküle a csevegés továbbra is működik egy barátságos demóválasszal, de az ikermásod valójában nem tud a nevedben válaszolni."
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "A tudásodban",
         "removeAria": "{name} eltávolítása",
         "removed": "„{name}” eltávolítva.",
+        "removedStillCommitted": "„{name}” innen eltávolítva — de egy példánya a repódba van kommitolva, így továbbra is az oldallal együtt kerül ki. Töröld a content/ mappából és pushold, hogy végleg eltűnjön.",
         "removeFailed": "Nem sikerült eltávolítani azt a fájlt."
       },
       "backend": {
         "title": "Hol legyen a memória?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "PDF-eket, Office-dokumentumokat és képeket indexel a Gemini kulcsoddal — a legteljesebb lefedettség.",
+        "fileSearchDesc": "Minden, amit a helyi vektorok kezelnek, plusz az Office-dokumentumok (.docx, .pptx…), egy felügyelt Gemini tárhelyen tárolva.",
         "localLabel": "Helyi vektorok",
-        "localDesc": "Szöveg és képek, az OpenRouter kulcsoddal beágyazva — PDF-szövegkinyerés nélkül."
+        "localDesc": "Szöveg, Markdown, PDF-ek és képek, az OpenRouter kulcsoddal beágyazva — az index az oldaladdal együtt kerül ki.",
+        "unlockTitle": "Gemini File Search feloldva",
+        "unlockBody": "A Gemini kulcsod engedélyezi a File Search-öt, amely Office-dokumentumokat (.docx, .pptx…) is olvas. A helyi memória pontosan úgy működik tovább, mint eddig — a váltás egyetlen érintés, és sosem automatikus.",
+        "unlockSwitch": "Váltás File Search-re",
+        "unlockKeep": "Maradjanak a helyi vektorok"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "Telepítés a Vercelre",
       "deployDesc": "Importáld az új tárolódat a Vercelre, hogy élő címet kapj.",
       "deployButton": "Vercel-import megnyitása",
-      "doneNote": "Miután a Vercel telepít, bármikor szerkesztheted az élő oldaladat innen: /admin → GitHub csatlakoztatása.",
+      "doneNote": "Miután a Vercel telepít, add hozzá a fenti környezeti változókat a Vercelen, majd nyisd meg az élő oldaladon a /admin → GitHub csatlakoztatása lehetőséget az élő szerkesztéshez.",
       "admin": {
         "title": "Védd meg az adminfelületed",
-        "description": "Állíts be egy jelszót, hogy csak te tudd megnyitni a /admin felületet az élő oldaladon. Nélküle bárki, aki felkeresi a /admin oldalt, szerkesztheti a tartalmadat.",
+        "description": "Válaszd ki a jelszót, amely feloldja a /admin felületet. Ezt a gépet azonnal védi — az élő oldaladhoz ugyanezt a jelszót kell ADMIN_TOKEN-ként megadnod a Vercelen (a lenti ellenőrzőlista tartalmazza).",
         "label": "Adminjelszó",
         "placeholder": "Válassz egy erős jelszót",
         "save": "Jelszó mentése",
@@ -1510,15 +1544,43 @@
         "saved": "Jelszó beállítva",
         "remove": "Eltávolítás",
         "removing": "Eltávolítás…",
-        "note": "A helyi .env.local fájlodba mentve ADMIN_TOKEN néven (gitignored). Éles környezetben ehelyett állítsd be az ADMIN_TOKEN értékét a tárhelyed környezeti változói között.",
+        "note": "A helyi .env.local fájlodba mentve ADMIN_TOKEN néven (gitignored) — ez a fájl sosem hagyja el ezt a gépet, ezért ugyanezt a jelszót a Vercelen is meg kell adnod ADMIN_TOKEN-ként (lásd a lenti ellenőrzőlistát).",
         "showLabel": "Jelszó megjelenítése",
         "hideLabel": "Jelszó elrejtése"
       },
-      "needAdmin": "Először állíts be fentebb egy adminjelszót — különben bárki megnyithatja a /admin felületet az élő oldaladon.",
-      "needConnectFirst": "Először csatlakoztasd a GitHubot."
+      "needAdmin": "Először állíts be fentebb egy adminjelszót — ez fogja feloldani a /admin felületet az élő oldaladon.",
+      "needConnectFirst": "Először csatlakoztasd a GitHubot.",
+      "finishSetupFirst": "Az ikermásod még a példa-personát viseli — menj vissza az Áttekintéshez, mentsd el a beállításodat, majd tedd közzé.",
+      "env": {
+        "title": "Másold át a beállításaidat a Vercelre",
+        "description": "A kulcsaid és a jelszavad csak ennek a gépnek a .env.local fájljában élnek — nem utaznak a repóval, így az élő oldaladnak saját példányokra van szüksége.",
+        "required": "Kötelező",
+        "recommended": "Ajánlott",
+        "setLocally": "Helyben beállítva",
+        "notSet": "Nincs beállítva",
+        "copyName": "Név másolása",
+        "copyValue": "Érték másolása",
+        "copied": "Másolva",
+        "showValue": "Érték megjelenítése",
+        "hideValue": "Érték elrejtése",
+        "adminTokenHint": "A fent beállított adminjelszó.",
+        "openRouterHint": "A csevegést hajtja, és telepítéskor felépíti a tudásindexedet.",
+        "geminiHint": "Lehetővé teszi, hogy az élő oldal lekérdezze a File Search tudástárhelyedet.",
+        "storeNameHint": "Annak a File Search tárhelynek a neve, amelybe a tudásod indexelve van.",
+        "siteUrlHint": "Az első telepítés után állítsd be az élő URL-edre.",
+        "note": "Illeszd be ezeket a Vercel importképernyőjének Environment Variables szakaszába — nélkülük az élő oldal demó módban fut, és a /admin zárva marad.",
+        "localBuildWarning": "OPENROUTER_API_KEY nélkül a Vercelen az élő oldal nem tudja felépíteni a tudásindexét, és a csevegés demó módban marad.",
+        "vercelPrompt": "A titkok, amikre a Twinfoliódnak szüksége van — másold át az értékeket az élesítési ellenőrzőlistából."
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "Szia — {name} MI-ikermása vagyok, és ez az öninterjú.",
+      "demoMode": "Most **demó módban** futok: nincs csatlakoztatva modellkulcs, így ez egy előre megírt felvezetés, nem valódi, alkalmazkodó interjú.",
+      "connectKey": "Nyisd meg a **/welcome → Modellek** (vagy **/admin → Modellek**) oldalt, és illessz be egy OpenRouter API-kulcsot, hogy életre kelts — azonnal működik, újraindítás nélkül.",
+      "kickoff": "Hogy igazából belevágjunk, amint csatlakoztattak: mesélj egy munkádról, amire büszke vagy — és miért számított?"
+    },
     "title": "Interjú",
     "endAndReview": "Befejezés és áttekintés",
     "backToSetup": "Vissza a beállításhoz",

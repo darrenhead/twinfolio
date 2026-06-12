@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { getTranslations } from "next-intl/server";
 import { nanoid } from "nanoid";
 import {
   convertToModelMessages,
@@ -142,6 +143,17 @@ export async function POST(req: Request): Promise<Response> {
 
   const live = hasOpenRouter();
 
+  // Demo-mode copy, localized like the rest of the UI (next-intl resolves the
+  // NEXT_LOCALE cookie / Accept-Language — see i18n/request.ts). Resolved
+  // BEFORE the stream starts: the request's cookies aren't readable mid-stream.
+  let demoLines: string[] | null = null;
+  if (!live) {
+    const t = await getTranslations("chat.demo");
+    const sourceLine =
+      chunks.length > 0 ? t("sourcesFound", { count: chunks.length }) : t("sourcesNone");
+    demoLines = [`${t("greeting")} `, `${t("demoMode")} `, `${t("connectKey")} `, sourceLine];
+  }
+
   const stream = createUIMessageStream<UIMessage>({
     execute: async ({ writer }) => {
       // Emit citations FIRST so the UI can render the source strip immediately —
@@ -195,20 +207,8 @@ export async function POST(req: Request): Promise<Response> {
 
       // ── Demo path: stream a friendly canned reply (no key needed) ───────────
       const id = nanoid();
-      const sourceLine =
-        chunks.length > 0
-          ? `I also found ${chunks.length} relevant source${chunks.length === 1 ? "" : "s"} in the RAG corpus for your question — you'd see those cited once a model key is connected.`
-          : `RAG found no matching sources for that question yet (the retrieval index may be empty or not built), so there's nothing to cite right now.`;
-
-      const lines = [
-        "Hey — thanks for trying the chat! ",
-        "I'm running in **demo mode** right now: no model key is connected, so this is a canned reply rather than a real, grounded answer. ",
-        "To bring me to life, add an `OPENROUTER_API_KEY` to `.env.local` and reload — that one key powers both chat and the local memory index. ",
-        sourceLine,
-      ];
-
       writer.write({ type: "text-start", id });
-      for (const delta of lines) {
+      for (const delta of demoLines ?? []) {
         writer.write({ type: "text-delta", id, delta });
       }
       writer.write({ type: "text-end", id });

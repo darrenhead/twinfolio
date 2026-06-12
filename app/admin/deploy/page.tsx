@@ -1,8 +1,10 @@
+import { headers } from "next/headers";
 import { CheckCircle2, XCircle, ExternalLink, Globe } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { config } from "@/lib/config";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
 import { getConfigStore } from "@/lib/config/get-store";
+import { githubAuthFromCookie } from "@/lib/config/github-auth";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { GitHubConnect } from "@/components/admin/github-connect";
@@ -12,37 +14,68 @@ export const runtime = "nodejs";
 
 type Pre = { label: string; ok: boolean; required: boolean; detail: string };
 
-export default function DeployPage() {
-  const t = useTranslations("adminDeploy");
+export default async function DeployPage() {
+  const t = await getTranslations("adminDeploy");
+  const backend = config.rag.backend;
   const hasOpenRouter = Boolean(process.env.OPENROUTER_API_KEY);
   const hasGemini = Boolean(resolveGeminiApiKey());
-  const hasStore = config.rag.storeName.trim().length > 0;
+  const storeName = config.rag.storeName.trim();
+  const hasStore = storeName.length > 0;
+  const hasBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
   const isGithub = process.env.CONFIG_STORE === "github";
   const hasGithub = Boolean(
     process.env.GITHUB_TOKEN && process.env.GITHUB_OWNER && process.env.GITHUB_REPO,
   );
   const hasAdminGate = Boolean(process.env.ADMIN_TOKEN);
-  const storeLabel = getConfigStore().label;
+  // Resolve the EFFECTIVE store: a "Connect GitHub" cookie connection beats the
+  // env PAT path beats local files — same resolution the save routes use, so
+  // the header never contradicts the Connect card below it.
+  const auth = githubAuthFromCookie((await headers()).get("cookie"));
+  const storeLabel = getConfigStore(auth).label;
 
+  // The checklist is backend-aware: the shipped default (local vectors) runs on
+  // the OpenRouter key + Blob and needs NO Gemini store; File Search needs the
+  // Gemini key + store name. Blob also carries live corpus edits either way.
   const preflight: Pre[] = [
     {
       label: "OPENROUTER_API_KEY",
       ok: hasOpenRouter,
       required: false,
-      detail: hasOpenRouter ? t("preflight.openrouter.on") : t("preflight.openrouter.off"),
+      detail: hasOpenRouter
+        ? backend === "local"
+          ? t("preflight.openrouter.onLocal")
+          : t("preflight.openrouter.on")
+        : backend === "local"
+          ? t("preflight.openrouter.offLocal")
+          : t("preflight.openrouter.off"),
     },
-    {
-      label: t("preflight.gemini.label"),
-      ok: hasGemini,
-      required: false,
-      detail: hasGemini ? t("preflight.gemini.on") : t("preflight.gemini.off"),
-    },
-    {
-      label: "GEMINI_FILE_SEARCH_STORE_NAME",
-      ok: hasStore,
-      required: false,
-      detail: hasStore ? config.rag.storeName : t("preflight.store.off"),
-    },
+    ...(backend === "filesearch"
+      ? [
+          {
+            label: t("preflight.gemini.label"),
+            ok: hasGemini,
+            required: false,
+            detail: hasGemini ? t("preflight.gemini.on") : t("preflight.gemini.off"),
+          },
+          {
+            label: "GEMINI_FILE_SEARCH_STORE_NAME",
+            ok: hasStore,
+            required: false,
+            detail: hasStore ? storeName : t("preflight.store.off"),
+          },
+        ]
+      : []),
+    ...(backend !== "none"
+      ? [
+          {
+            label: "BLOB_READ_WRITE_TOKEN",
+            ok: hasBlob,
+            required: false,
+            // Always carry the honest disclosure: Blob objects are public-by-URL.
+            detail: `${hasBlob ? t("preflight.blob.on") : t("preflight.blob.off")} ${t("preflight.blob.publicNote")}`,
+          },
+        ]
+      : []),
     {
       label: t("preflight.adminToken.label"),
       ok: hasAdminGate,
@@ -53,39 +86,60 @@ export default function DeployPage() {
     },
     {
       label: t("preflight.gitMode.label"),
-      ok: !isGithub || hasGithub,
+      ok: Boolean(auth) || !isGithub || hasGithub,
       required: false,
-      detail: isGithub
-        ? hasGithub
-          ? t("preflight.gitMode.onCommit")
-          : t("preflight.gitMode.onIncomplete")
-        : t("preflight.gitMode.off"),
+      detail: auth
+        ? t("preflight.gitMode.onConnected", {
+            login: auth.login ?? auth.owner,
+            repo: `${auth.owner}/${auth.repo}`,
+          })
+        : isGithub
+          ? hasGithub
+            ? t("preflight.gitMode.onCommit")
+            : t("preflight.gitMode.onIncomplete")
+          : t("preflight.gitMode.off"),
     },
   ];
 
   const envBlock = [
-    "# Required for live chat",
+    backend === "local"
+      ? "# Required for live chat AND for building the local knowledge index"
+      : "# Required for live chat",
     "OPENROUTER_API_KEY=",
     "",
-    "# RAG (optional but recommended)",
-    "GEMINI_API_KEY=",
-    "GEMINI_FILE_SEARCH_STORE_NAME=",
-    "",
+    ...(backend === "filesearch"
+      ? [
+          "# Retrieval (Gemini File Search)",
+          "GEMINI_API_KEY=",
+          // The store name is not a secret — prefill it when the app knows it.
+          `GEMINI_FILE_SEARCH_STORE_NAME=${storeName}`,
+          "",
+        ]
+      : []),
+    ...(backend !== "none"
+      ? [
+          "# Live corpus edits + re-index on the deployed site (Vercel Blob)",
+          "BLOB_READ_WRITE_TOKEN=",
+          "",
+        ]
+      : []),
     "# Public identity",
     `NEXT_PUBLIC_SITE_NAME=${config.site.name}`,
     `NEXT_PUBLIC_SITE_URL=${config.site.url}`,
     "",
-    "# Admin gate (REQUIRED in production — long random value; unlock via tw_admin cookie)",
+    "# Admin gate (REQUIRED in production — long random value; it's the /admin password)",
     "ADMIN_TOKEN=",
+    "# Anonymizes the usage meter's visitor hashes (recommended — any random string)",
+    "USAGE_SALT=",
     "# Owner usage-cap bypass (optional — NOT admin auth)",
     "OWNER_EMAIL=",
     "",
-    "# Git-mode admin (optional)",
-    "CONFIG_STORE=github",
-    "GITHUB_TOKEN=",
-    "GITHUB_OWNER=",
-    "GITHUB_REPO=",
-    "GITHUB_BRANCH=main",
+    "# Git-mode admin via a PAT — only for the env-var path; skip if you use Connect GitHub",
+    "# CONFIG_STORE=github",
+    "# GITHUB_TOKEN=",
+    "# GITHUB_OWNER=",
+    "# GITHUB_REPO=",
+    "# GITHUB_BRANCH=main",
   ].join("\n");
 
   const requiredMissing = preflight.filter((p) => p.required && !p.ok).length;

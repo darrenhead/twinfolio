@@ -25,6 +25,13 @@
     "noResults": "Nessuna lingua corrisponde alla ricerca."
   },
   "chat": {
+    "demo": {
+      "greeting": "Ehi — grazie per aver provato la chat!",
+      "demoMode": "In questo momento giro in **modalità demo**: nessuna chiave modello è collegata, quindi questa è una risposta preconfezionata, non una risposta vera e fondata.",
+      "connectKey": "Per darmi vita, apri **/welcome → Modelli** (o **/admin → Modelli**) e incolla una chiave API OpenRouter — funziona subito, senza riavvio. Quell'unica chiave alimenta sia la chat sia l'indice di memoria locale.",
+      "sourcesFound": "Per la tua domanda ho anche trovato {count, plural, one {1 fonte rilevante} other {# fonti rilevanti}} nel corpus RAG — le vedresti citate una volta collegata una chiave modello.",
+      "sourcesNone": "Il RAG non ha ancora trovato fonti corrispondenti a quella domanda (l'indice di recupero potrebbe essere vuoto o non ancora costruito), quindi per ora non c'è nulla da citare."
+    },
     "composer": {
       "add": "Aggiungi",
       "voiceInput": "Input vocale",
@@ -180,6 +187,8 @@
     "usage": "Utilizzo",
     "welcomeGate": {
       "title": "L’onboarding è bloccato",
+      "lockedBody": "L'area di configurazione di questo sito è riservata al proprietario. Per sbloccarla, imposta ADMIN_TOKEN nelle variabili d'ambiente del tuo host, poi accedi su /admin usando quel valore come password.",
+      "signIn": "Accedi su /admin →",
       "backToSite": "← Torna al sito"
     },
     "setupTokenPlaceholder": "una lunga stringa casuale"
@@ -339,9 +348,14 @@
         "hint": "Aggiungi una chiave OpenRouter così la chat esce dalla modalità demo."
       },
       "rag": {
-        "label": "RAG configurato (chiave Gemini + nome dello store)",
-        "hintProvision": "Esegui npm run provision-store, poi imposta GEMINI_FILE_SEARCH_STORE_NAME.",
-        "hintNoKey": "Aggiungi una chiave Gemini, poi provisiona uno store File Search."
+        "labelLocal": "Indice della conoscenza costruito",
+        "labelFilesearch": "RAG configurato (chiave Gemini + nome dello store)",
+        "labelNone": "Recupero disattivato",
+        "hintLocalNoKey": "Aggiungi una chiave OpenRouter (alimenta anche gli embedding locali), poi reindicizza in Impostazioni → Chiavi e recupero.",
+        "hintLocalNoIndex": "Reindicizza la tua conoscenza in Impostazioni → Chiavi e recupero per costruire l'indice locale.",
+        "hintProvision": "Indicizza la tua conoscenza da Impostazioni → Chiavi e recupero per creare lo store File Search.",
+        "hintNoKey": "Aggiungi una chiave Gemini, poi indicizza la tua conoscenza per creare uno store File Search.",
+        "hintOff": "Il recupero è disattivato per scelta — il tuo twin risponde solo dalla persona."
       },
       "project": {
         "label": "Almeno un progetto",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "Caricamento fallito ({status})",
     "saveFailed": "Salvataggio fallito",
     "saveFailedStatus": "Salvataggio fallito ({status})",
+    "writeFailed": "Impossibile salvare — questo deploy non può scrivere file. Apri la scheda Deploy e collega GitHub, così i salvataggi vengono committati nel tuo repo.",
     "loadingConfig": "Caricamento della config…",
     "saveBar": {
       "saving": "Salvataggio…",
@@ -638,7 +653,9 @@
       "tagOptional": "opzionale",
       "openrouter": {
         "on": "La chat userà modelli live.",
-        "off": "Senza di esso, la chat gira in modalità demo."
+        "onLocal": "La chat userà modelli live, e questa chiave genera anche gli embedding dell'indice locale della tua conoscenza.",
+        "off": "Senza di esso, la chat gira in modalità demo.",
+        "offLocal": "Senza di esso, la chat gira in modalità demo e l'indice locale della conoscenza non può essere costruito."
       },
       "gemini": {
         "label": "Chiave API Gemini",
@@ -648,16 +665,22 @@
       "store": {
         "off": "Provisiona uno store per abilitare le citazioni."
       },
+      "blob": {
+        "on": "Le modifiche live al corpus e la reindicizzazione funzionano sul sito deployato.",
+        "off": "Senza di esso, l'admin deployato non può aggiungere documenti né reindicizzare — le modifiche ai contenuti richiedono un nuovo deploy.",
+        "publicNote": "Nota: i file del corpus archiviati su Blob sono leggibili pubblicamente a URL non indovinabili."
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (gate dell'admin)",
-        "on": "Lo Studio deployato è protetto — sbloccalo con un cookie tw_admin corrispondente.",
+        "on": "Lo Studio deployato è protetto — accedi su /admin usando questo valore come password.",
         "off": "Imposta ADMIN_TOKEN prima del deploy, altrimenti /admin resta bloccato in produzione. (OWNER_EMAIL NON protegge l'admin — bypassa solo i tetti di utilizzo.)"
       },
       "gitMode": {
-        "label": "Admin in modalità Git (CONFIG_STORE=github + GITHUB_*)",
+        "label": "Admin in modalità Git (Collega GitHub, oppure CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "Connesso come {login} — i salvataggi vengono committati su {repo} e rideployati.",
         "onCommit": "I salvataggi faranno commit sul tuo repo.",
         "onIncomplete": "CONFIG_STORE=github ma GITHUB_* è incompleto — i salvataggi ricadranno sui file locali.",
-        "off": "Opzionale: imposta CONFIG_STORE=github per modificare il sito deployato senza un database."
+        "off": "Opzionale: clicca Collega GitHub qui sotto (o imposta CONFIG_STORE=github) per modificare il sito deployato senza un database."
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "Impossibile eliminare il file.",
       "removed": "Rimosso {name}",
+      "stillCommitted": "{name} è committato nel tuo repo, quindi riapparirà qui. Per rimuoverlo definitivamente, eliminalo da content/ e fai push (oppure eliminalo di nuovo una volta collegato GitHub nella pagina Deploy).",
       "networkError": "Errore di rete — impossibile eliminare."
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "Salvataggio del tema fallito ({status})",
       "genericError": "Qualcosa è andato storto durante il salvataggio.",
       "defaultHeroSubtitle": "Chiedimi del mio lavoro, dei miei gusti o di cosa sto costruendo.",
-      "defaultComposerPlaceholder": "Cosa vuoi sapere?"
+      "defaultComposerPlaceholder": "Cosa vuoi sapere?",
+      "defaultTagline": "Chatta con il twin AI di {name} — chiedi del suo lavoro.",
+      "defaultDescription": "{name} — {role}. Un sito personale con un twin AI fondato sulla sua storia reale.",
+      "defaultDescriptionNoRole": "{name}. Un sito personale con un twin AI fondato sulla sua storia reale.",
+      "nameRequired": "Aggiungi prima il tuo nome nello step Identità — è così che il sito smette di essere la demo e diventa tuo.",
+      "storyNotSaved": "Impossibile salvare la storia che hai scritto nella conoscenza del tuo twin — tutto il resto è stato salvato. Aggiungila di nuovo da Admin → Conoscenza."
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "Caricamento del catalogo…",
       "catalogFailed": "Impossibile caricare il catalogo live — inserisci direttamente un id di modello OpenRouter.",
       "pickerPlaceholder": "Seleziona il modello predefinito…",
-      "freeNote": "<strong>I modelli gratuiti funzionano benissimo qui.</strong> I modelli a $0 di OpenRouter girano sulla stessa API di chat (con limiti di frequenza — all'incirca 20/min e 50/giorno, ~1.000/giorno una volta aggiunti $10 di credito). La memoria del tuo twin gira comunque su Gemini File Search, quindi un modello gratuito non ha alcun effetto sul recupero.",
+      "freeNote": "<strong>I modelli gratuiti funzionano benissimo qui.</strong> I modelli a $0 di OpenRouter girano sulla stessa API di chat (con limiti di frequenza — all'incirca 20/min e 50/giorno, ~1.000/giorno una volta aggiunti $10 di credito). La memoria è separata: con il backend Locale predefinito gli embedding passano da questa stessa chiave OpenRouter (pochi centesimi), e con Gemini File Search dalla tua chiave Gemini — quindi un modello di chat gratuito non ha alcun effetto sul recupero.",
       "whyKey": "<strong>Il tuo gemello ragiona tramite OpenRouter.</strong> Una sola chiave sblocca centinaia di modelli — molti gratuiti (inizia da openrouter.ai/keys). Senza, la chat funziona comunque con una cordiale risposta demo, ma il tuo gemello non può davvero rispondere al posto tuo."
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "Nella tua conoscenza",
         "removeAria": "Rimuovi {name}",
         "removed": "“{name}” rimosso.",
+        "removedStillCommitted": "“{name}” rimosso da qui — ma una copia è committata nel tuo repo, quindi viene ancora distribuita con il sito. Eliminalo da content/ e fai push per rimuoverlo definitivamente.",
         "removeFailed": "Impossibile rimuovere quel file."
       },
       "backend": {
         "title": "Dove archiviare la memoria?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "Indicizza PDF, documenti Office e immagini tramite la tua chiave Gemini: copertura più completa.",
+        "fileSearchDesc": "Tutto ciò che gestisce Locale, più i documenti Office (.docx, .pptx…), archiviati in uno store Gemini gestito.",
         "localLabel": "Vettori locali",
-        "localDesc": "Testo e immagini, incorporati con la tua chiave OpenRouter: nessuna estrazione di testo dai PDF."
+        "localDesc": "Testo, Markdown, PDF e immagini, incorporati con la tua chiave OpenRouter — l'indice viene distribuito insieme al tuo sito.",
+        "unlockTitle": "Gemini File Search sbloccato",
+        "unlockBody": "La tua chiave Gemini abilita File Search, che legge anche i documenti Office (.docx, .pptx…). La memoria locale continua a funzionare esattamente come prima — il passaggio è un tocco, mai automatico.",
+        "unlockSwitch": "Passa a File Search",
+        "unlockKeep": "Mantieni Locale"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "Distribuisci su Vercel",
       "deployDesc": "Importa il tuo nuovo repository su Vercel per ottenere un URL online.",
       "deployButton": "Apri importazione Vercel",
-      "doneNote": "Dopo la distribuzione su Vercel, modifica il tuo sito online in qualsiasi momento da /admin → Collega GitHub.",
+      "doneNote": "Dopo il deploy su Vercel, aggiungi su Vercel le variabili d'ambiente qui sopra, poi apri /admin sul tuo sito live → Collega GitHub per modificarlo live.",
       "admin": {
         "title": "Proteggi il tuo admin",
-        "description": "Imposta una password così solo tu puoi aprire /admin sul tuo sito live. Senza, chiunque visiti /admin può modificare i tuoi contenuti.",
+        "description": "Scegli la password che sblocca /admin. Protegge subito questa macchina — il tuo sito live ha bisogno della stessa password inserita come ADMIN_TOKEN su Vercel (la checklist qui sotto la include).",
         "label": "Password admin",
         "placeholder": "Scegli una password robusta",
         "save": "Salva password",
@@ -1510,15 +1544,43 @@
         "saved": "Password impostata",
         "remove": "Rimuovi",
         "removing": "Rimozione…",
-        "note": "Salvata nel tuo .env.local locale come ADMIN_TOKEN (ignorato da git). In produzione, imposta invece ADMIN_TOKEN nelle variabili d'ambiente del tuo host.",
+        "note": "Salvata nel tuo .env.local locale come ADMIN_TOKEN (ignorato da git) — quel file non lascia mai questa macchina, quindi devi inserire la stessa password come ADMIN_TOKEN anche su Vercel (vedi la checklist qui sotto).",
         "showLabel": "Mostra password",
         "hideLabel": "Nascondi password"
       },
-      "needAdmin": "Imposta prima una password di amministratore qui sopra — altrimenti chiunque può aprire /admin sul tuo sito live.",
-      "needConnectFirst": "Collega prima GitHub."
+      "needAdmin": "Imposta prima una password admin qui sopra — sarà quella a sbloccare /admin sul tuo sito live.",
+      "needConnectFirst": "Collega prima GitHub.",
+      "finishSetupFirst": "Il tuo twin ha ancora la persona di esempio — torna a Revisione e salva la tua configurazione, poi pubblica.",
+      "env": {
+        "title": "Copia le tue impostazioni su Vercel",
+        "description": "Le tue chiavi e la tua password vivono solo nel .env.local di questa macchina — non viaggiano con il repo, quindi il tuo sito live ha bisogno delle proprie copie.",
+        "required": "Richiesto",
+        "recommended": "Consigliato",
+        "setLocally": "Impostato in locale",
+        "notSet": "Non impostato",
+        "copyName": "Copia nome",
+        "copyValue": "Copia valore",
+        "copied": "Copiato",
+        "showValue": "Mostra valore",
+        "hideValue": "Nascondi valore",
+        "adminTokenHint": "La password admin che hai impostato qui sopra.",
+        "openRouterHint": "Alimenta la chat e costruisce l'indice della tua conoscenza al momento del deploy.",
+        "geminiHint": "Permette al sito live di interrogare il tuo store di conoscenza File Search.",
+        "storeNameHint": "Il nome dello store File Search in cui è indicizzata la tua conoscenza.",
+        "siteUrlHint": "Da impostare dopo il primo deploy, con il tuo URL live.",
+        "note": "Incolla questi valori nella sezione Environment Variables della schermata di import di Vercel — senza, il sito live gira in modalità demo e /admin resta bloccato.",
+        "localBuildWarning": "Senza OPENROUTER_API_KEY su Vercel, il sito live non può costruire il suo indice della conoscenza e la chat resta in modalità demo.",
+        "vercelPrompt": "I segreti di cui il tuo Twinfolio ha bisogno — copia ogni valore dalla checklist di go-live."
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "Ciao — sono il twin AI di {name}, e questa è l'auto-intervista.",
+      "demoMode": "In questo momento giro in **modalità demo**: nessuna chiave modello è collegata, quindi questa è un'apertura preconfezionata, non una vera intervista adattiva.",
+      "connectKey": "Apri **/welcome → Modelli** (o **/admin → Modelli**) e incolla una chiave API OpenRouter per darmi vita — funziona subito, senza riavvio.",
+      "kickoff": "Per cominciare sul serio una volta collegato: qual è un lavoro di cui vai orgoglioso, e cosa lo ha reso importante?"
+    },
     "title": "Intervista",
     "endAndReview": "Termina e rivedi",
     "backToSetup": "Torna alla configurazione",

@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 
 import {
   isAdminCookie,
@@ -6,6 +6,7 @@ import {
   ADMIN_COOKIE_NAME,
 } from "@/lib/auth/admin";
 import { getConfigStore } from "@/lib/config/get-store";
+import { githubAuthFromCookie } from "@/lib/config/github-auth";
 import { resolveBrandMark } from "@/lib/brand";
 import { canWriteEnv } from "@/lib/keys/env-file";
 import { uploadAccept } from "@/lib/rag/corpus-formats";
@@ -29,7 +30,10 @@ export default async function AdminLayout({
 
   // Persist sidebar collapse across reloads (same cookie the public shell uses).
   const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false";
-  const store = getConfigStore();
+  // Resolve the EFFECTIVE store (Connect-GitHub cookie > env git-mode > local
+  // files) so the "Saving to" pill matches where saves actually land.
+  const auth = githubAuthFromCookie((await headers()).get("cookie"));
+  const store = getConfigStore(auth);
   const storeLabel = store.label;
   const cfg = await store.readConfig();
   // Gate the New launcher's content actions to a writable corpus (same checks

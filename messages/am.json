@@ -25,6 +25,13 @@
     "noResults": "ከፍለጋዎ ጋር የሚዛመድ ቋንቋ የለም።"
   },
   "chat": {
+    "demo": {
+      "greeting": "ሰላም — ውይይቱን ስለሞከሩ እናመሰግናለን!",
+      "demoMode": "አሁን በ**ማሳያ ሁነታ** እየሠራሁ ነው፦ ምንም የሞዴል ቁልፍ አልተገናኘም፣ ስለዚህ ይህ እውነተኛ እና የተመሠረተ መልስ ሳይሆን አስቀድሞ የተዘጋጀ ምላሽ ነው።",
+      "connectKey": "ሕይወት እንዲኖረኝ፣ **/welcome → ሞዴሎች** (ወይም **/admin → ሞዴሎች**) ይክፈቱና የ OpenRouter API ቁልፍ ይለጥፉ — ወዲያውኑ ይሠራል፣ እንደገና ማስጀመር አያስፈልግም። ያ አንድ ቁልፍ ውይይትንም ሆነ የአካባቢውን የማስታወስ መረጃ ጠቋሚ ያንቀሳቅሳል።",
+      "sourcesFound": "ለጥያቄዎ በ RAG ኮርፐስ ውስጥ {count, plural, one {1 ተዛማጅ ምንጭ} other {# ተዛማጅ ምንጮች}} አግኝቻለሁ — የሞዴል ቁልፍ ከተገናኘ በኋላ እነዚያ ተጠቅሰው ይታዩ ነበር።",
+      "sourcesNone": "ለዚያ ጥያቄ RAG እስካሁን ምንም ተዛማጅ ምንጭ አላገኘም (የመልሶ ማግኘት መረጃ ጠቋሚው ባዶ ሊሆን ወይም ላይገነባ ይችላል)፣ ስለዚህ አሁን የሚጠቀስ ነገር የለም።"
+    },
     "composer": {
       "add": "ጨምር",
       "voiceInput": "የድምፅ ግብዓት",
@@ -180,6 +187,8 @@
     "usage": "አጠቃቀም",
     "welcomeGate": {
       "title": "ማስተዋወቅ ተቆልፏል",
+      "lockedBody": "የዚህ ጣቢያ የማዋቀሪያ ክፍል ለባለቤቱ ነው። ለመክፈት፣ በአስተናጋጅዎ የአካባቢ ተለዋዋጮች ውስጥ ADMIN_TOKEN ያዘጋጁ፣ ከዚያም ያንን እሴት እንደ የይለፍ ቃል በመጠቀም በ /admin ይግቡ።",
+      "signIn": "በ /admin ይግቡ →",
       "backToSite": "← ወደ ጣቢያ ተመለስ"
     },
     "setupTokenPlaceholder": "ረጅም ድንገተኛ ሕብረቁምፊ"
@@ -339,9 +348,14 @@
         "hint": "ውይይት ከማሳያ ሁነታ እንዲወጣ የ OpenRouter ቁልፍ ያክሉ።"
       },
       "rag": {
-        "label": "RAG ተዋቅሯል (Gemini ቁልፍ + የማከማቻ ስም)",
-        "hintProvision": "npm run provision-store ያስኪዱ፣ ከዚያም GEMINI_FILE_SEARCH_STORE_NAME ያዘጋጁ።",
-        "hintNoKey": "Gemini ቁልፍ ያክሉ፣ ከዚያም የ File Search ማከማቻ ያዘጋጁ።"
+        "labelLocal": "የእውቀት መረጃ ጠቋሚ ተገንብቷል",
+        "labelFilesearch": "RAG ተዋቅሯል (Gemini ቁልፍ + የማከማቻ ስም)",
+        "labelNone": "መልሶ ማግኘት ጠፍቷል",
+        "hintLocalNoKey": "የ OpenRouter ቁልፍ ያክሉ (የአካባቢውን embeddings ጭምር ያንቀሳቅሳል)፣ ከዚያም በቅንብሮች → ቁልፎች እና መልሶ ማግኘት ውስጥ እንደገና ኢንዴክስ ያድርጉ።",
+        "hintLocalNoIndex": "የአካባቢውን መረጃ ጠቋሚ ለመገንባት እውቀትዎን በቅንብሮች → ቁልፎች እና መልሶ ማግኘት ውስጥ እንደገና ኢንዴክስ ያድርጉ።",
+        "hintProvision": "የ File Search ማከማቻ ለመፍጠር እውቀትዎን ከቅንብሮች → ቁልፎች እና መልሶ ማግኘት ኢንዴክስ ያድርጉ።",
+        "hintNoKey": "Gemini ቁልፍ ያክሉ፣ ከዚያም የ File Search ማከማቻ ለመፍጠር እውቀትዎን ኢንዴክስ ያድርጉ።",
+        "hintOff": "መልሶ ማግኘት በምርጫ ጠፍቷል — ትዊንዎ ከፐርሶና ብቻ ይመልሳል።"
       },
       "project": {
         "label": "ቢያንስ አንድ ፕሮጀክት",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "መጫን አልተሳካም ({status})",
     "saveFailed": "ማስቀመጥ አልተሳካም",
     "saveFailedStatus": "ማስቀመጥ አልተሳካም ({status})",
+    "writeFailed": "ማስቀመጥ አልተቻለም — ይህ ስምሪት ፋይሎችን መጻፍ አይችልም። ማስቀመጦች ወደ ሪፖዎ እንዲገቡ የአሰማራ ትርን ከፍተው GitHub ያገናኙ።",
     "loadingConfig": "ውቅረት በመጫን ላይ…",
     "saveBar": {
       "saving": "በማስቀመጥ ላይ…",
@@ -638,7 +653,9 @@
       "tagOptional": "አማራጭ",
       "openrouter": {
         "on": "ውይይት ቀጥታ ሞዴሎችን ይጠቀማል።",
-        "off": "ያለ እሱ፣ ውይይት በማሳያ ሁነታ ይሠራል።"
+        "onLocal": "ውይይት ቀጥታ ሞዴሎችን ይጠቀማል፣ ይህ ቁልፍም የአካባቢ የእውቀት መረጃ ጠቋሚዎን embed ያደርጋል።",
+        "off": "ያለ እሱ፣ ውይይት በማሳያ ሁነታ ይሠራል።",
+        "offLocal": "ያለ እሱ፣ ውይይት በማሳያ ሁነታ ይሠራል እና የአካባቢው የእውቀት መረጃ ጠቋሚ ሊገነባ አይችልም።"
       },
       "gemini": {
         "label": "የ Gemini API ቁልፍ",
@@ -648,16 +665,22 @@
       "store": {
         "off": "ጥቅሶችን ለማንቃት ማከማቻ ያዘጋጁ።"
       },
+      "blob": {
+        "on": "በተሰማራው ጣቢያ ላይ የቀጥታ ኮርፐስ ማርትዕ እና እንደገና ኢንዴክስ ማድረግ ይሠራሉ።",
+        "off": "ያለ እሱ፣ የተሰማራው አስተዳዳሪ ሰነዶችን ማከል ወይም እንደገና ኢንዴክስ ማድረግ አይችልም — የይዘት ለውጦች እንደገና ማሰማራት ይፈልጋሉ።",
+        "publicNote": "ማስታወሻ፦ በ Blob የተከማቹ የኮርፐስ ፋይሎች በማይገመቱ URL-ዎች ለሕዝብ ሊነበቡ ይችላሉ።"
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (የአስተዳዳሪ መግቢያ)",
-        "on": "የተሰማራው ስቱዲዮ የተጠበቀ ነው — ከተዛማጅ tw_admin ኩኪ ጋር ይክፈቱት።",
+        "on": "የተሰማራው ስቱዲዮ የተጠበቀ ነው — ይህን እሴት እንደ የይለፍ ቃል በመጠቀም በ /admin ይግቡ።",
         "off": "ከማሰማራትዎ በፊት ADMIN_TOKEN ያዘጋጁ፣ ካልሆነ /admin በምርት ውስጥ ተቆልፎ ይቆያል። (OWNER_EMAIL አስተዳዳሪን አይከለክልም — የአጠቃቀም ጣራዎችን ብቻ ይዘላል።)"
       },
       "gitMode": {
-        "label": "የ Git-ሁነታ አስተዳዳሪ (CONFIG_STORE=github + GITHUB_*)",
+        "label": "የ Git-ሁነታ አስተዳዳሪ (GitHub ያገናኙ፣ ወይም CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "እንደ {login} ተገናኝቷል — ማስቀመጦች ወደ {repo} ይገባሉ እና እንደገና ይሰማራሉ።",
         "onCommit": "ማስቀመጦች ወደ ማከማቻዎ ይገባሉ።",
         "onIncomplete": "CONFIG_STORE=github ግን GITHUB_* ያልተሟላ ነው — ማስቀመጦች ወደ የአካባቢ ፋይሎች ይመለሳሉ።",
-        "off": "አማራጭ፦ የተሰማራውን ጣቢያ ያለ የውሂብ ጎታ ለማርትዕ CONFIG_STORE=github ያዘጋጁ።"
+        "off": "አማራጭ፦ የተሰማራውን ጣቢያ ያለ የውሂብ ጎታ ለማርትዕ ከታች «GitHub ያገናኙ»ን ይጫኑ (ወይም CONFIG_STORE=github ያዘጋጁ)።"
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "ፋይሉን መሰረዝ አልተቻለም።",
       "removed": "{name} ተወግዷል",
+      "stillCommitted": "{name} ወደ ሪፖዎ ተመዝግቧል፣ ስለዚህ እዚህ እንደገና ይታያል። ለዘለቄታው ለማስወገድ፣ ከ content/ ይሰርዙት እና ይግፉ (ወይም GitHub በአሰማራ ገጹ ላይ ከተገናኘ በኋላ እንደገና ይሰርዙት)።",
       "networkError": "የአውታረ መረብ ስህተት — መሰረዝ አልተቻለም።"
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "ገጽታ ማስቀመጥ አልተሳካም ({status})",
       "genericError": "በማስቀመጥ ጊዜ የሆነ ስህተት ተፈጥሯል።",
       "defaultHeroSubtitle": "ስለ ሥራዬ፣ ስለ ምርጫዬ ወይም ስለምሠራው ነገር ጠይቀኝ።",
-      "defaultComposerPlaceholder": "ምን ማወቅ ይፈልጋሉ?"
+      "defaultComposerPlaceholder": "ምን ማወቅ ይፈልጋሉ?",
+      "defaultTagline": "ከ{name} AI ትዊን ጋር ይወያዩ — ስለ ሥራቸው ይጠይቁ።",
+      "defaultDescription": "{name} — {role}። በእውነተኛ ታሪካቸው ላይ የተመሠረተ AI ትዊን ያለው የግል ጣቢያ።",
+      "defaultDescriptionNoRole": "{name}። በእውነተኛ ታሪካቸው ላይ የተመሠረተ AI ትዊን ያለው የግል ጣቢያ።",
+      "nameRequired": "መጀመሪያ በማንነት ደረጃው ላይ ስምዎን ያክሉ — ጣቢያው ማሳያ መሆኑን አቁሞ የእርስዎ የሚሆነው በዚህ ነው።",
+      "storyNotSaved": "የጻፉትን ታሪክ ወደ ትዊንዎ እውቀት ማስቀመጥ አልተቻለም — ሌላው ሁሉ ተቀምጧል። ከአስተዳዳሪ → እውቀት እንደገና ያክሉት።"
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "ካታሎግ በመጫን ላይ…",
       "catalogFailed": "ቀጥታ ካታሎጉን መጫን አልተቻለም — የ OpenRouter ሞዴል መለያ በቀጥታ ያስገቡ።",
       "pickerPlaceholder": "ነባሪ ሞዴል ይምረጡ…",
-      "freeNote": "<strong>ነጻ ሞዴሎች እዚህ በደንብ ይሠራሉ።</strong> የ OpenRouter የ$0 ሞዴሎች በተመሳሳይ የውይይት API ላይ ይሠራሉ (የፍጥነት-ገደብ ያለበት — በግምት 20/ደቂቃ እና 50/ቀን፣ $10 ክሬዲት ካከሉ በኋላ ~1,000/ቀን)። የትዊንዎ ማስታወስ ለማንኛውም በ Gemini File Search ላይ ይሠራል፣ ስለዚህ ነጻ ሞዴል በመልሶ ማግኘት ላይ ምንም ተጽዕኖ የለውም።",
+      "freeNote": "<strong>ነጻ ሞዴሎች እዚህ በደንብ ይሠራሉ።</strong> የ OpenRouter የ$0 ሞዴሎች በተመሳሳይ የውይይት API ላይ ይሠራሉ (የፍጥነት-ገደብ ያለበት — በግምት 20/ደቂቃ እና 50/ቀን፣ $10 ክሬዲት ካከሉ በኋላ ~1,000/ቀን)። ማስታወስ የተለየ ነው፦ በነባሪው የአካባቢ backend ላይ በዚሁ የ OpenRouter ቁልፍ በኩል embed ያደርጋል (በጥቂት ሳንቲሞች)፣ በ Gemini File Search ላይ ደግሞ በ Gemini ቁልፍዎ በኩል — ስለዚህ ነጻ የውይይት ሞዴል በመልሶ ማግኘት ላይ ምንም ተጽዕኖ የለውም።",
       "whyKey": "<strong>ትዊንዎ በ OpenRouter በኩል ያስባል።</strong> አንድ ቁልፍ በመቶዎች የሚቆጠሩ ሞዴሎችን ይከፍታል — ብዙዎቹ ነጻ ናቸው (በ openrouter.ai/keys ይጀምሩ)። ያለ እሱ፣ ውይይት አሁንም በወዳጃዊ የማሳያ ምላሽ ይሠራል፣ ግን ትዊንዎ እንደ እርስዎ በትክክል መመለስ አይችልም።"
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "በእውቀትህ ውስጥ",
         "removeAria": "{name}ን አስወግድ",
         "removed": "“{name}” ተወግዷል።",
+        "removedStillCommitted": "“{name}” ከዚህ ተወግዷል — ግን ቅጂው ወደ ሪፖዎ ተመዝግቧል፣ ስለዚህ አሁንም ከጣቢያው ጋር ይላካል። ለዘለቄታው ለማስወገድ ከ content/ ይሰርዙት እና ይግፉ።",
         "removeFailed": "ያንን ፋይል ማስወገድ አልተቻለም።"
       },
       "backend": {
         "title": "ማስታወሻ የት መኖር አለበት?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "በ Gemini ቁልፍዎ በኩል PDF፣ Office ሰነዶችን እና ምስሎችን ኢንዴክስ ያደርጋል — ሙሉ ሽፋን።",
+        "fileSearchDesc": "የአካባቢው የሚይዘውን ሁሉ በተጨማሪ የ Office ሰነዶች (.docx፣ .pptx…)፣ በሚተዳደር የ Gemini ማከማቻ ውስጥ የተቀመጠ።",
         "localLabel": "የአካባቢ ቬክተሮች",
-        "localDesc": "ጽሑፍ እና ምስሎች፣ በ OpenRouter ቁልፍዎ የተካተቱ — የ PDF ጽሑፍ ማውጣት የለም።"
+        "localDesc": "ጽሑፍ፣ Markdown፣ PDF እና ምስሎች፣ በ OpenRouter ቁልፍዎ የተካተቱ — መረጃ ጠቋሚው ከጣቢያዎ ጋር ይላካል።",
+        "unlockTitle": "Gemini File Search ተከፍቷል",
+        "unlockBody": "የ Gemini ቁልፍዎ File Search ን ያነቃል፣ እሱም የ Office ሰነዶችን (.docx፣ .pptx…) ጭምር ያነባል። የአካባቢ ማስታወስ እንደበፊቱ መሥራቱን ይቀጥላል — መቀየር አንድ ንክኪ ነው፣ በፍጹም በራስ-ሰር አይደለም።",
+        "unlockSwitch": "ወደ File Search ቀይር",
+        "unlockKeep": "የአካባቢውን አቆይ"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "ወደ Vercel ያሰማሩ",
       "deployDesc": "ቀጥታ URL ለማግኘት አዲሱን ሪፖዎን ወደ Vercel ያስገቡ።",
       "deployButton": "የVercel ማስገባትን ይክፈቱ",
-      "doneNote": "Vercel ካሰማራ በኋላ፣ የቀጥታ ጣቢያዎን በማንኛውም ጊዜ ከ /admin → Connect GitHub ያስተካክሉ።",
+      "doneNote": "Vercel ካሰማራ በኋላ፣ ከላይ ያሉትን የአካባቢ ተለዋዋጮች በ Vercel ላይ ያክሉ፣ ከዚያም በቀጥታ ጣቢያዎ ላይ /admin ይክፈቱ → በቀጥታ ለማርትዕ GitHub ያገናኙ።",
       "admin": {
         "title": "አስተዳዳሪዎን ይጠብቁ",
-        "description": "በቀጥታ ጣቢያዎ ላይ /admin ን መክፈት የሚችሉት እርስዎ ብቻ እንዲሆኑ የይለፍ ቃል ያዘጋጁ። ያለ እሱ፣ /admin የሚጎበኝ ማንኛውም ሰው ይዘትዎን ማርትዕ ይችላል።",
+        "description": "/admin ን የሚከፍተውን የይለፍ ቃል ይምረጡ። ይህን ማሽን ወዲያውኑ ይጠብቃል — የቀጥታ ጣቢያዎ ግን ያንኑ የይለፍ ቃል በ Vercel ላይ እንደ ADMIN_TOKEN መግባት ይፈልጋል (ከታች ያለው ዝርዝር ያካትተዋል)።",
         "label": "የአስተዳዳሪ የይለፍ ቃል",
         "placeholder": "ጠንካራ የይለፍ ቃል ይምረጡ",
         "save": "የይለፍ ቃል አስቀምጥ",
@@ -1510,15 +1544,43 @@
         "saved": "የይለፍ ቃል ተዘጋጅቷል",
         "remove": "አስወግድ",
         "removing": "በማስወገድ ላይ…",
-        "note": "በአካባቢዎ .env.local ውስጥ እንደ ADMIN_TOKEN ይቀመጣል (gitignored)። በምርት ውስጥ፣ በምትኩ በአስተናጋጅዎ የአካባቢ ተለዋዋጮች ውስጥ ADMIN_TOKEN ያዘጋጁ።",
+        "note": "በአካባቢዎ .env.local ውስጥ እንደ ADMIN_TOKEN ይቀመጣል (gitignored) — ያ ፋይል ይህን ማሽን በፍጹም አይለቅም፣ ስለዚህ ያንኑ የይለፍ ቃል በ Vercel ላይም እንደ ADMIN_TOKEN ማስገባት አለብዎት (ከታች ያለውን ዝርዝር ይመልከቱ)።",
         "showLabel": "የይለፍ ቃል አሳይ",
         "hideLabel": "የይለፍ ቃል ደብቅ"
       },
-      "needAdmin": "መጀመሪያ ከላይ የአስተዳዳሪ የይለፍ ቃል ያዘጋጁ — ካልሆነ በቀጥታ ጣቢያዎ ላይ ማንኛውም ሰው /admin ሊከፍት ይችላል።",
-      "needConnectFirst": "መጀመሪያ GitHub ያገናኙ።"
+      "needAdmin": "መጀመሪያ ከላይ የአስተዳዳሪ የይለፍ ቃል ያዘጋጁ — በቀጥታ ጣቢያዎ ላይ /admin ን የሚከፍተው እሱ ነው።",
+      "needConnectFirst": "መጀመሪያ GitHub ያገናኙ።",
+      "finishSetupFirst": "ትዊንዎ አሁንም የምሳሌውን ፐርሶና ይዟል — ወደ ግምገማ ተመልሰው ማዋቀርዎን ያስቀምጡ፣ ከዚያም ያትሙ።",
+      "env": {
+        "title": "ቅንብሮችዎን ወደ Vercel ይቅዱ",
+        "description": "ቁልፎችዎ እና የይለፍ ቃልዎ የሚኖሩት በዚህ ማሽን .env.local ውስጥ ብቻ ነው — ከሪፖው ጋር አይጓዙም፣ ስለዚህ የቀጥታ ጣቢያዎ የራሱ ቅጂዎች ያስፈልጉታል።",
+        "required": "የግድ አስፈላጊ",
+        "recommended": "የሚመከር",
+        "setLocally": "በአካባቢ ተዘጋጅቷል",
+        "notSet": "አልተዘጋጀም",
+        "copyName": "ስም ቅዳ",
+        "copyValue": "እሴት ቅዳ",
+        "copied": "ተቀድቷል",
+        "showValue": "እሴት አሳይ",
+        "hideValue": "እሴት ደብቅ",
+        "adminTokenHint": "ከላይ ያዘጋጁት የአስተዳዳሪ የይለፍ ቃል።",
+        "openRouterHint": "ውይይትን ያንቀሳቅሳል እና በስምሪት ጊዜ የእውቀት መረጃ ጠቋሚዎን ይገነባል።",
+        "geminiHint": "የቀጥታ ጣቢያው የ File Search የእውቀት ማከማቻዎን እንዲጠይቅ ያስችላል።",
+        "storeNameHint": "እውቀትዎ የተጠቆመበት የ File Search ማከማቻ ስም።",
+        "siteUrlHint": "ከመጀመሪያው ስምሪትዎ በኋላ ወደ የቀጥታ URL-ዎ ያዘጋጁት።",
+        "note": "እነዚህን በ Vercel የማስገባት ማያ ላይ ባለው Environment Variables ክፍል ውስጥ ይለጥፉ — ያለ እነሱ የቀጥታ ጣቢያው በማሳያ ሁነታ ይሠራል እና /admin ተቆልፎ ይቆያል።",
+        "localBuildWarning": "በ Vercel ላይ OPENROUTER_API_KEY ከሌለ፣ የቀጥታ ጣቢያው የእውቀት መረጃ ጠቋሚውን መገንባት አይችልም እና ውይይት በማሳያ ሁነታ ይቆያል።",
+        "vercelPrompt": "Twinfolio-ዎ የሚፈልጋቸው ሚስጥሮች — እያንዳንዱን እሴት ከ«ይፋ ያድርጉ» ዝርዝር ይቅዱ።"
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "ሰላም — እኔ የ{name} AI ትዊን ነኝ፣ ይህ ደግሞ የራስ-ቃለ መጠይቁ ነው።",
+      "demoMode": "አሁን በ**ማሳያ ሁነታ** እየሠራሁ ነው፦ ምንም የሞዴል ቁልፍ አልተገናኘም፣ ስለዚህ ይህ እውነተኛ እና ተለዋዋጭ ቃለ መጠይቅ ሳይሆን አስቀድሞ የተዘጋጀ መክፈቻ ነው።",
+      "connectKey": "ሕይወት እንዲኖረኝ **/welcome → ሞዴሎች** (ወይም **/admin → ሞዴሎች**) ይክፈቱና የ OpenRouter API ቁልፍ ይለጥፉ — ወዲያውኑ ይሠራል፣ እንደገና ማስጀመር አያስፈልግም።",
+      "kickoff": "ከተገናኘሁ በኋላ በእውነት ለመጀመር፦ የሚኮሩበት ሥራ ምንድን ነው፣ እና አስፈላጊ ያደረገውስ ምንድን ነው?"
+    },
     "title": "ቃለ መጠይቅ",
     "endAndReview": "ጨርስ እና ገምግም",
     "backToSetup": "ወደ ማዋቀር ተመለስ",

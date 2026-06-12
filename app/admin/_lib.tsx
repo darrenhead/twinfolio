@@ -68,6 +68,12 @@ export function useConfigEditor() {
         });
         if (!res.ok) {
           const j = (await res.json().catch(() => ({}))) as { error?: string };
+          // "write_failed" on a deployed site means the serverless filesystem is
+          // read-only — point the owner at the actual fix (Connect GitHub on the
+          // Deploy page) instead of surfacing the raw error code.
+          if (j.error === "write_failed") {
+            throw new Error(t("writeFailed"));
+          }
           throw new Error(j.error ?? t("saveFailedStatus", { status: res.status }));
         }
         setConfig(body);

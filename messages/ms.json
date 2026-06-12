@@ -25,6 +25,13 @@
     "noResults": "Tiada bahasa sepadan dengan carian anda."
   },
   "chat": {
+    "demo": {
+      "greeting": "Hai — terima kasih kerana mencuba sembang ini!",
+      "demoMode": "Saya sedang berjalan dalam **mod demo** sekarang: tiada kunci model disambungkan, jadi ini balasan sedia ada, bukan jawapan sebenar yang berasaskan sumber.",
+      "connectKey": "Untuk menghidupkan saya, buka **/welcome → Model** (atau **/admin → Model**) dan tampal kunci API OpenRouter — ia terus berfungsi, tanpa perlu mula semula. Satu kunci itu menjana kedua-dua sembang dan indeks ingatan setempat.",
+      "sourcesFound": "Saya juga menjumpai {count, plural, one {1 sumber berkaitan} other {# sumber berkaitan}} dalam korpus RAG untuk soalan anda — anda akan melihatnya dipetik setelah kunci model disambungkan.",
+      "sourcesNone": "RAG belum menemui sumber yang sepadan untuk soalan itu (indeks capaian semula mungkin kosong atau belum dibina), jadi tiada apa yang boleh dipetik buat masa ini."
+    },
     "composer": {
       "add": "Tambah",
       "voiceInput": "Input suara",
@@ -180,6 +187,8 @@
     "usage": "Penggunaan",
     "welcomeGate": {
       "title": "Penyediaan dikunci",
+      "lockedBody": "Bahagian penyediaan laman ini untuk pemiliknya. Untuk membukanya, tetapkan ADMIN_TOKEN dalam pemboleh ubah persekitaran hos anda, kemudian log masuk di /admin dengan nilai itu sebagai kata laluan.",
+      "signIn": "Log masuk di /admin →",
       "backToSite": "← Kembali ke laman"
     },
     "setupTokenPlaceholder": "rentetan rawak yang panjang"
@@ -339,9 +348,14 @@
         "hint": "Tambah kunci OpenRouter supaya sembang keluar dari mod demo."
       },
       "rag": {
-        "label": "RAG dikonfigurasikan (kunci Gemini + nama stor)",
-        "hintProvision": "Jalankan npm run provision-store, kemudian tetapkan GEMINI_FILE_SEARCH_STORE_NAME.",
-        "hintNoKey": "Tambah kunci Gemini, kemudian sediakan stor File Search."
+        "labelLocal": "Indeks pengetahuan telah dibina",
+        "labelFilesearch": "RAG dikonfigurasikan (kunci Gemini + nama stor)",
+        "labelNone": "Capaian semula dimatikan",
+        "hintLocalNoKey": "Tambah kunci OpenRouter (ia turut menjana embedding setempat), kemudian indeks semula dalam Tetapan → Kunci & capaian semula.",
+        "hintLocalNoIndex": "Indeks semula pengetahuan anda dalam Tetapan → Kunci & capaian semula untuk membina indeks setempat.",
+        "hintProvision": "Indeks pengetahuan anda dari Tetapan → Kunci & capaian semula untuk mencipta stor File Search.",
+        "hintNoKey": "Tambah kunci Gemini, kemudian indeks pengetahuan anda untuk mencipta stor File Search.",
+        "hintOff": "Capaian semula dimatikan atas pilihan — twin anda menjawab daripada persona sahaja."
       },
       "project": {
         "label": "Sekurang-kurangnya satu projek",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "Muat gagal ({status})",
     "saveFailed": "Simpan gagal",
     "saveFailedStatus": "Simpan gagal ({status})",
+    "writeFailed": "Tidak dapat menyimpan — deploy ini tidak boleh menulis fail. Buka tab Lancarkan dan Sambungkan GitHub supaya penyimpanan dikomit ke repo anda.",
     "loadingConfig": "Memuatkan konfigurasi…",
     "saveBar": {
       "saving": "Menyimpan…",
@@ -638,7 +653,9 @@
       "tagOptional": "pilihan",
       "openrouter": {
         "on": "Sembang akan menggunakan model langsung.",
-        "off": "Tanpanya, sembang berjalan dalam mod demo."
+        "onLocal": "Sembang akan menggunakan model langsung, dan kunci ini turut membenamkan indeks pengetahuan setempat anda.",
+        "off": "Tanpanya, sembang berjalan dalam mod demo.",
+        "offLocal": "Tanpanya, sembang berjalan dalam mod demo dan indeks pengetahuan setempat tidak dapat dibina."
       },
       "gemini": {
         "label": "Kunci API Gemini",
@@ -648,16 +665,22 @@
       "store": {
         "off": "Sediakan stor untuk membolehkan petikan."
       },
+      "blob": {
+        "on": "Suntingan korpus langsung dan pengindeksan semula berfungsi pada laman yang dilancarkan.",
+        "off": "Tanpanya, admin yang dilancarkan tidak boleh menambah dokumen atau mengindeks semula — perubahan kandungan memerlukan deploy semula.",
+        "publicNote": "Nota: Fail korpus yang disimpan dalam Blob boleh dibaca secara awam di URL yang sukar diteka."
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (pagar admin)",
-        "on": "Studio yang dilancarkan dilindungi — buka kuncinya dengan kuki tw_admin yang sepadan.",
+        "on": "Studio yang dilancarkan dilindungi — log masuk di /admin dengan nilai ini sebagai kata laluan.",
         "off": "Tetapkan ADMIN_TOKEN sebelum melancarkan, atau /admin kekal dikunci dalam produksi. (OWNER_EMAIL TIDAK memagar admin — ia hanya memintas had penggunaan.)"
       },
       "gitMode": {
-        "label": "Admin mod git (CONFIG_STORE=github + GITHUB_*)",
+        "label": "Admin mod git (Sambungkan GitHub, atau CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "Disambungkan sebagai {login} — penyimpanan dikomit ke {repo} dan deploy semula dicetuskan.",
         "onCommit": "Penyimpanan akan mengkomit ke repo anda.",
         "onIncomplete": "CONFIG_STORE=github tetapi GITHUB_* tidak lengkap — penyimpanan akan jatuh balik ke fail setempat.",
-        "off": "Pilihan: tetapkan CONFIG_STORE=github untuk menyunting laman yang dilancarkan tanpa pangkalan data."
+        "off": "Pilihan: klik Sambungkan GitHub di bawah (atau tetapkan CONFIG_STORE=github) untuk menyunting laman yang dilancarkan tanpa pangkalan data."
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "Tidak dapat memadam fail.",
       "removed": "Membuang {name}",
+      "stillCommitted": "{name} telah dikomit ke repo anda, jadi ia akan muncul semula di sini. Untuk membuangnya secara kekal, padamkannya daripada content/ dan push (atau padam semula setelah GitHub disambungkan di halaman Lancarkan).",
       "networkError": "Ralat rangkaian — tidak dapat memadam."
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "Menyimpan tema gagal ({status})",
       "genericError": "Sesuatu telah berlaku semasa menyimpan.",
       "defaultHeroSubtitle": "Tanya saya tentang kerja saya, citarasa saya, atau apa yang sedang saya bina.",
-      "defaultComposerPlaceholder": "Apa yang anda ingin tahu?"
+      "defaultComposerPlaceholder": "Apa yang anda ingin tahu?",
+      "defaultTagline": "Bersembang dengan twin AI {name} — tanya tentang kerja mereka.",
+      "defaultDescription": "{name} — {role}. Laman peribadi dengan twin AI yang berasaskan kisah sebenar mereka.",
+      "defaultDescriptionNoRole": "{name}. Laman peribadi dengan twin AI yang berasaskan kisah sebenar mereka.",
+      "nameRequired": "Tambah nama anda di langkah Identiti dahulu — begitulah laman ini berhenti menjadi demo dan menjadi milik anda.",
+      "storyNotSaved": "Tidak dapat menyimpan kisah yang anda taip ke pengetahuan twin anda — yang lain semuanya disimpan. Tambah semula dari Admin → Pengetahuan."
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "Memuatkan katalog…",
       "catalogFailed": "Tidak dapat memuatkan katalog langsung — masukkan id model OpenRouter secara terus.",
       "pickerPlaceholder": "Pilih model lalai…",
-      "freeNote": "<strong>Model percuma berfungsi dengan baik di sini.</strong> Model $0 OpenRouter berjalan melalui API sembang yang sama (dihadkan kadar — lebih kurang 20/min dan 50/hari, ~1,000/hari setelah anda menambah $10 kredit). Ingatan twin anda berjalan pada Gemini File Search dalam apa jua keadaan, jadi model percuma tidak memberi kesan pada capaian semula.",
+      "freeNote": "<strong>Model percuma berfungsi dengan baik di sini.</strong> Model $0 OpenRouter berjalan melalui API sembang yang sama (dihadkan kadar — lebih kurang 20/min dan 50/hari, ~1,000/hari setelah anda menambah $10 kredit). Ingatan adalah berasingan: pada backend Setempat lalai ia dibenamkan melalui kunci OpenRouter yang sama ini (sangat murah), dan pada Gemini File Search melalui kunci Gemini anda — jadi model sembang percuma tidak memberi kesan pada capaian semula.",
       "whyKey": "<strong>Twin anda berfikir melalui OpenRouter.</strong> Satu kunci membuka ratusan model — kebanyakannya percuma (mulakan di openrouter.ai/keys). Tanpanya, sembang masih berfungsi dengan respons demo yang mesra, tetapi twin anda tidak dapat benar-benar menjawab sebagai anda."
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "Dalam pengetahuan anda",
         "removeAria": "Buang {name}",
         "removed": "Membuang “{name}”.",
+        "removedStillCommitted": "“{name}” dibuang di sini — tetapi salinannya telah dikomit ke repo anda, jadi ia masih disertakan bersama laman. Padamkannya daripada content/ dan push untuk membuangnya terus.",
         "removeFailed": "Tidak dapat membuang fail tersebut."
       },
       "backend": {
         "title": "Di mana ingatan harus disimpan?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "Mengindeks PDF, dokumen Office & imej melalui kunci Gemini anda — liputan paling penuh.",
+        "fileSearchDesc": "Semua yang dikendalikan Setempat, ditambah dokumen Office (.docx, .pptx…), disimpan dalam stor terurus Gemini.",
         "localLabel": "Vektor setempat",
-        "localDesc": "Teks & imej, dibenamkan dengan kunci OpenRouter anda — tiada pengekstrakan teks PDF."
+        "localDesc": "Teks, Markdown, PDF & imej, dibenamkan melalui kunci OpenRouter anda — indeks disertakan bersama laman anda.",
+        "unlockTitle": "Gemini File Search dibuka",
+        "unlockBody": "Kunci Gemini anda mendayakan File Search, yang turut membaca dokumen Office (.docx, .pptx…). Ingatan setempat terus berfungsi seperti biasa — pertukaran hanya satu ketukan, tidak pernah automatik.",
+        "unlockSwitch": "Tukar ke File Search",
+        "unlockKeep": "Kekal Setempat"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "Deploy ke Vercel",
       "deployDesc": "Import repo baharu anda di Vercel untuk mendapatkan URL langsung.",
       "deployButton": "Buka import Vercel",
-      "doneNote": "Selepas Vercel selesai deploy, edit laman langsung anda bila-bila masa dari /admin → Sambungkan GitHub.",
+      "doneNote": "Selepas Vercel selesai deploy, tambah pemboleh ubah persekitaran di atas pada Vercel, kemudian buka /admin di laman langsung anda → Sambungkan GitHub untuk menyunting secara langsung.",
       "admin": {
         "title": "Lindungi admin anda",
-        "description": "Tetapkan kata laluan supaya hanya anda boleh membuka /admin pada laman langsung anda. Tanpanya, sesiapa yang melawat /admin boleh menyunting kandungan anda.",
+        "description": "Pilih kata laluan yang membuka /admin. Ia melindungi mesin ini serta-merta — laman langsung anda memerlukan kata laluan yang sama dimasukkan sebagai ADMIN_TOKEN pada Vercel (senarai semak di bawah menyertakannya).",
         "label": "Kata laluan admin",
         "placeholder": "Pilih kata laluan yang kukuh",
         "save": "Simpan kata laluan",
@@ -1510,15 +1544,43 @@
         "saved": "Kata laluan ditetapkan",
         "remove": "Buang",
         "removing": "Membuang…",
-        "note": "Disimpan ke .env.local setempat anda sebagai ADMIN_TOKEN (gitignored). Dalam produksi, tetapkan ADMIN_TOKEN dalam pemboleh ubah persekitaran hos anda sebaliknya.",
+        "note": "Disimpan ke .env.local setempat anda sebagai ADMIN_TOKEN (gitignored) — fail itu tidak pernah meninggalkan mesin ini, jadi anda juga mesti memasukkan kata laluan yang sama sebagai ADMIN_TOKEN pada Vercel (lihat senarai semak di bawah).",
         "showLabel": "Tunjukkan kata laluan",
         "hideLabel": "Sembunyikan kata laluan"
       },
-      "needAdmin": "Tetapkan kata laluan admin di atas dahulu — jika tidak, sesiapa sahaja boleh membuka /admin pada laman langsung anda.",
-      "needConnectFirst": "Sambung GitHub dahulu."
+      "needAdmin": "Tetapkan kata laluan admin di atas dahulu — itulah yang akan membuka /admin di laman langsung anda.",
+      "needConnectFirst": "Sambung GitHub dahulu.",
+      "finishSetupFirst": "Twin anda masih membawa persona contoh — kembali ke Semakan dan simpan penyediaan anda, kemudian terbitkan.",
+      "env": {
+        "title": "Salin tetapan anda ke Vercel",
+        "description": "Kunci dan kata laluan anda hanya wujud dalam .env.local mesin ini — ia tidak ikut bersama repo, jadi laman langsung anda memerlukan salinannya sendiri.",
+        "required": "Diperlukan",
+        "recommended": "Disyorkan",
+        "setLocally": "Ditetapkan setempat",
+        "notSet": "Belum ditetapkan",
+        "copyName": "Salin nama",
+        "copyValue": "Salin nilai",
+        "copied": "Disalin",
+        "showValue": "Tunjukkan nilai",
+        "hideValue": "Sembunyikan nilai",
+        "adminTokenHint": "Kata laluan admin yang anda tetapkan di atas.",
+        "openRouterHint": "Menjana sembang dan membina indeks pengetahuan anda semasa deploy.",
+        "geminiHint": "Membolehkan laman langsung menanyakan stor pengetahuan File Search anda.",
+        "storeNameHint": "Nama stor File Search tempat pengetahuan anda diindeks.",
+        "siteUrlHint": "Ditetapkan selepas deploy pertama anda, kepada URL langsung anda.",
+        "note": "Tampal semuanya ke bahagian Environment Variables pada skrin import Vercel — tanpanya laman langsung berjalan dalam mod demo dan /admin kekal berkunci.",
+        "localBuildWarning": "Tanpa OPENROUTER_API_KEY pada Vercel, laman langsung tidak dapat membina indeks pengetahuannya dan sembang kekal dalam mod demo.",
+        "vercelPrompt": "Rahsia yang diperlukan Twinfolio anda — salin setiap nilai daripada senarai semak Lancarkan."
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "Hai — saya twin AI {name}, dan ini temu bual kendiri.",
+      "demoMode": "Saya sedang berjalan dalam **mod demo** sekarang: tiada kunci model disambungkan, jadi ini pembuka sedia ada, bukan temu bual sebenar yang menyesuaikan diri.",
+      "connectKey": "Buka **/welcome → Model** (atau **/admin → Model**) dan tampal kunci API OpenRouter untuk menghidupkan saya — ia terus berfungsi, tanpa perlu mula semula.",
+      "kickoff": "Untuk bermula dengan sebenar setelah saya disambungkan: apakah satu hasil kerja yang anda banggakan, dan apa yang menjadikannya penting?"
+    },
     "title": "Temu bual",
     "endAndReview": "Tamat & semak",
     "backToSetup": "Kembali ke penyediaan",

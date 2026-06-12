@@ -31,28 +31,27 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
   const localBackend = backend === "local";
   const fileSearchBackend = backend === "filesearch";
   const noneBackend = backend === "none";
-  // File Search (Gemini) is the more capable store — it text-extracts PDFs &
-  // Office docs, which the local (OpenRouter) backend can't. So the FIRST time a
-  // Gemini key is present we move the owner onto it, so a dropped résumé PDF
-  // actually indexes. They can switch back to Local below.
-  const didDefaultBackend = React.useRef(false);
-  React.useEffect(() => {
-    if (!didDefaultBackend.current && hasGemini && draft.rag.backend === "local") {
-      didDefaultBackend.current = true;
-      update("rag", { backend: "filesearch" });
-    }
-  }, [hasGemini, draft.rag.backend, update]);
+  // Optimistic Gemini presence: a Save/Disconnect in this mount overrides the
+  // server-rendered flag until the env reload catches up (the DELETE route
+  // can't clear process.env, so a refresh alone may still claim Connected).
+  const [geminiOverride, setGeminiOverride] = React.useState<boolean | null>(null);
+  const geminiPresent = geminiOverride ?? hasGemini;
+  // When a Gemini key appears while Local memory is selected, OFFER File Search
+  // (it adds Office-doc extraction) instead of silently switching — an auto-flip
+  // strands already-indexed local vectors and changes the production env story.
+  // "Keep Local" / "Switch" both dismiss the callout for this mount.
+  const [unlockDismissed, setUnlockDismissed] = React.useState(false);
   // "store ready" is a File-Search concept — the local backend writes vectors to
   // a file, not a managed Gemini store — so only treat a store as provisioned on
   // the filesearch backend. The index gate mirrors /api/corpus/provision's
   // requirement: local needs OpenRouter, File Search needs Gemini, none is off.
   const storeProvisioned = fileSearchBackend && storeName.trim().length > 0;
-  const canIndex = localBackend ? hasOpenRouter : fileSearchBackend ? hasGemini : false;
+  const canIndex = localBackend ? hasOpenRouter : fileSearchBackend ? geminiPresent : false;
   // The interview PRODUCES corpus content, so it doesn't need a pre-provisioned
   // store. Text mode needs OpenRouter; voice mode needs Gemini — either one lets
   // you start (the interview page offers whichever modes are available).
-  const canInterview = hasOpenRouter || hasGemini;
-  const canVoice = hasGemini;
+  const canInterview = hasOpenRouter || geminiPresent;
+  const canVoice = geminiPresent;
   const seedText = draft.rag.seedText ?? "";
 
   const [provisioning, setProvisioning] = React.useState(false);
@@ -114,15 +113,39 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
           })}
         </p>
         <div className="space-y-2">
-          <KeyField provider="gemini" label={t("corpus.keys.geminiLabel")} present={hasGemini} onSaved={refresh} />
+          <KeyField
+            provider="gemini"
+            label={t("corpus.keys.geminiLabel")}
+            present={geminiPresent}
+            onSaved={() => {
+              setGeminiOverride(true);
+              refresh();
+            }}
+            onRemoved={() => {
+              setGeminiOverride(false);
+              refresh();
+            }}
+          />
         </div>
       </CollapsibleSection>
 
-      {/* Backend choice — only meaningful once Gemini unlocks File Search. File
-          Search text-extracts PDFs/Office docs; Local (OpenRouter) does text +
-          images only. We default Gemini users to File Search above. */}
-      {hasGemini && !noneBackend ? (
-        <BackendChoice value={backend} onChange={(b) => update("rag", { backend: b })} />
+      {/* Backend choice — shown once a Gemini key unlocks File Search. Both
+          backends read text, Markdown, PDFs & images; File Search adds Office
+          docs via the managed Gemini store. The choice stays the owner's: a new
+          Gemini key shows the unlock callout below, never an auto-switch. */}
+      {geminiPresent && !noneBackend ? (
+        <div className="space-y-3">
+          {localBackend && !unlockDismissed ? (
+            <FileSearchUnlockCallout
+              onSwitch={() => {
+                setUnlockDismissed(true);
+                update("rag", { backend: "filesearch" });
+              }}
+              onKeep={() => setUnlockDismissed(true)}
+            />
+          ) : null}
+          <BackendChoice value={backend} onChange={(b) => update("rag", { backend: b })} />
+        </div>
       ) : null}
 
       {/* HERO: the interview — the richest path. The TEXT interview runs on the
@@ -208,7 +231,7 @@ export function CorpusStep({ draft, update, serverFlags, startInterview }: StepP
                   ? hasOpenRouter
                     ? t("corpus.manual.indexHintLocal")
                     : t("corpus.manual.indexNeedKeyLocal")
-                  : hasGemini
+                  : geminiPresent
                     ? t("corpus.manual.indexHint")
                     : t("corpus.manual.indexNeedKey")}
               </p>
@@ -286,12 +309,23 @@ function StoryFiles({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name }),
         });
+        const data = (await res.json().catch(() => null)) as
+          | { ok?: boolean; stillCommitted?: boolean; message?: string; error?: string }
+          | null;
         if (!res.ok) {
-          const data = (await res.json().catch(() => null)) as { message?: string; error?: string } | null;
           toast.error(data?.message ?? data?.error ?? t("corpus.upload.removeFailed"));
           return;
         }
-        toast.success(t("corpus.upload.removed", { name }));
+        if (data?.stillCommitted) {
+          // The uploaded copy is gone, but a committed copy ships with the repo
+          // (read-only in prod) and will keep grounding answers — say so
+          // honestly instead of toasting an unconditional "Removed".
+          toast.warning(t("corpus.upload.removedStillCommitted", { name }), {
+            description: data.message || undefined,
+          });
+        } else {
+          toast.success(t("corpus.upload.removed", { name }));
+        }
         onChanged();
       } catch {
         toast.error(t("corpus.upload.removeFailed"));
@@ -394,9 +428,45 @@ function StoryFiles({
 }
 
 /**
+ * One-time "File Search is unlocked" offer, shown when a Gemini key appears
+ * while Local memory is selected. Switching is an explicit tap — never automatic
+ * — because the flip changes what ships (committed local index vs. managed
+ * store + extra env vars) and would strand any already-indexed local vectors.
+ */
+function FileSearchUnlockCallout({
+  onSwitch,
+  onKeep,
+}: {
+  onSwitch: () => void;
+  onKeep: () => void;
+}) {
+  const t = useTranslations("onboarding");
+  return (
+    <div className="border-primary/30 bg-primary/[0.04] space-y-2 rounded-lg border p-3">
+      <p className="flex items-center gap-1.5 text-sm font-medium">
+        <Sparkles className="size-4 text-primary" aria-hidden />
+        {t("corpus.backend.unlockTitle")}
+      </p>
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        {t("corpus.backend.unlockBody")}
+      </p>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" size="sm" onClick={onSwitch}>
+          {t("corpus.backend.unlockSwitch")}
+        </Button>
+        <Button type="button" size="sm" variant="ghost" onClick={onKeep}>
+          {t("corpus.backend.unlockKeep")}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+/**
  * Two-card chooser for the retrieval backend, shown once a Gemini key unlocks
- * File Search. File Search handles every format (incl. PDFs/Office docs) via the
- * managed Gemini store; Local embeds text + image captions through OpenRouter.
+ * File Search. Both read text, Markdown, PDFs & images; File Search adds Office
+ * docs via the managed Gemini store, while Local embeds through OpenRouter and
+ * ships its index with the site.
  */
 function BackendChoice({
   value,

@@ -36,8 +36,8 @@ gh auth status 2>&1 | head -3                       # is the gh CLI installed + 
 
 Branch on what you find:
 - **Not a git repo** (downloaded as a zip) → `git init && git add -A && git commit -m "Initial Twinfolio"`.
-- **A remote already pointing at the *upstream* Twinfolio** (e.g. `…/twinfolio` you don't own) → rename it so it isn't the push target: `git remote rename origin upstream`. The user's own repo becomes `origin` in step 2.
-- **A remote that's already the user's repo** → skip to step 3 (you're on GitHub already).
+- **A remote already pointing at the *upstream* Twinfolio** (e.g. `…/twinfolio` you don't own) → rename it so it isn't the push target: `git remote rename origin upstream`. The user's own repo becomes `origin` in step 2. (Keeping `upstream` is deliberate — it's how they pull future Twinfolio updates.)
+- **A remote that's already the user's repo** → skip to step 3 (you're on GitHub already). This is also the state the onboarding wizard's **Go-live publish** leaves behind: `origin` → their new repo, `upstream` → the original Twinfolio.
 
 ## 2 · Get it onto GitHub (the step people get stuck on)
 
@@ -83,15 +83,16 @@ auto-detects as Next.js; no build config needed.
 > CLI alternative: `vercel link` then `vercel git connect` to attach the repo,
 > then `vercel --prod`. The dashboard import is simpler and the default.
 
-Set environment variables (full table in `docs/deploy.md`). Essentials:
+Set environment variables (full table in `docs/deploy.md` — the same checklist
+the wizard's Go-live card shows). Essentials:
 
 | Variable | Purpose |
 | --- | --- |
-| `OPENROUTER_API_KEY` | Real chat brain (omit → demo mode) |
-| `GEMINI_API_KEY` | RAG retrieval (omit → no citations) |
-| `GEMINI_FILE_SEARCH_STORE_NAME` | Store name from `npm run provision-store` (run locally; it reads `content/`) |
+| `OPENROUTER_API_KEY` | Real chat brain **+ local-RAG embeddings** — the build's `npm run embed` needs it at build time for citations (omit → demo mode, no index) |
+| `ADMIN_TOKEN` | **Gates `/admin` in production.** Set a long random value; the owner then opens `/admin` on the live site and enters it as the password. Without it, `/admin` is locked in prod. |
+| `GEMINI_API_KEY` | Only for the **File Search** backend + the voice interview (omit on the default local backend) |
+| `GEMINI_FILE_SEARCH_STORE_NAME` | File Search only, and usually unnecessary — provisioning saves the store name into `twinfolio.json`; this env var overrides it |
 | `NEXT_PUBLIC_SITE_NAME` / `NEXT_PUBLIC_SITE_URL` | Public identity (set URL to the live domain) |
-| `ADMIN_TOKEN` | **Gates `/admin` in production.** Set a long random value; unlock by visiting with a `tw_admin` cookie equal to it. Without it, `/admin` is locked in prod. |
 | `USAGE_SALT` | A unique value (rotates visitor quotas) |
 
 Vercel builds + deploys on import. The user now has a **live URL**.
@@ -116,9 +117,10 @@ vars**:
 ## 5 · Verify + hand off
 
 - Open the deployment URL — chat responds (demo reply if no `OPENROUTER_API_KEY`).
-- Citations appear if RAG is configured.
-- `/admin` is reachable (gated by `ADMIN_TOKEN` in prod) and **Connect GitHub**
-  shows connected.
+- Citations appear if RAG is configured (local backend: `OPENROUTER_API_KEY` was
+  set when the build ran — if it was added after, trigger one redeploy).
+- `/admin` unlocks: open it, enter the `ADMIN_TOKEN` value as the password, and
+  **Connect GitHub** shows connected.
 - Save something small in the Studio → confirm a commit lands on the repo and a
   redeploy kicks off.
 

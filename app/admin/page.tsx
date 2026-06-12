@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { CheckCircle2, Circle, ArrowRight, Mic, Plus } from "lucide-react";
 import { config } from "@/lib/config";
+import { isUnconfigured } from "@/lib/config/is-default";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
+import { SAMPLE_SENTINEL } from "@/lib/rag/example-corpus";
+import { vectorsStatus } from "@/lib/rag/vectors-file";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -17,19 +20,37 @@ type Check = {
   href: string;
 };
 
+/**
+ * Does the corpus hold anything the OWNER added? The shipped Lena samples are
+ * sentinel-tagged text files (same check the /welcome wizard uses), so a fresh
+ * clone that only carries the demo docs counts as "no content yet".
+ */
 function contentHasFiles(dir: string): boolean {
   try {
-    const entries = readdirSync(join(process.cwd(), dir), { withFileTypes: true });
-    return entries.some((e) => e.isFile() && /\.(md|mdx|txt|pdf)$/i.test(e.name));
+    const base = join(process.cwd(), dir);
+    const entries = readdirSync(base, { withFileTypes: true });
+    return entries.some((e) => {
+      if (!e.isFile() || !/\.(md|mdx|txt|pdf)$/i.test(e.name)) return false;
+      // Drop demo samples: the sentinel only lives in shipped text files.
+      if (/\.(md|mdx|txt)$/i.test(e.name)) {
+        try {
+          if (readFileSync(join(base, e.name), "utf8").includes(SAMPLE_SENTINEL)) return false;
+        } catch {
+          /* unreadable — count it */
+        }
+      }
+      return true;
+    });
   } catch {
     return false;
   }
 }
 
-export default function AdminDashboardPage() {
-  const t = useTranslations("adminDashboard");
-  const personaEdited =
-    config.persona.name !== "Your Name" && config.persona.name !== "Alex Rivers";
+export default async function AdminDashboardPage() {
+  const t = await getTranslations("adminDashboard");
+  // "Persona written" = no longer the shipped example/placeholder name — the
+  // same detector that drives the first-run /welcome redirect.
+  const personaEdited = !isUnconfigured(config);
   const hasOpenRouter = Boolean(process.env.OPENROUTER_API_KEY);
   const hasGemini = Boolean(resolveGeminiApiKey());
   const hasStoreName = config.rag.storeName.trim().length > 0;
@@ -40,6 +61,34 @@ export default function AdminDashboardPage() {
   // so we treat the presence of a customized site name as the theme touch-point.
   const themeCustomized = config.site.name !== "Twinfolio";
   const hasContent = contentHasFiles(config.rag.contentDir);
+
+  // Retrieval is backend-aware: the shipped default (local vectors) needs an
+  // OpenRouter key (it powers the embeddings) plus a built index; File Search
+  // needs a Gemini key plus a provisioned store; "none" is a deliberate choice,
+  // not an unfinished step.
+  const backend = config.rag.backend;
+  const localIndex = backend === "local" ? await vectorsStatus() : null;
+  const ragCheck: Check =
+    backend === "local"
+      ? {
+          label: t("checks.rag.labelLocal"),
+          done: hasOpenRouter && (localIndex?.chunks ?? 0) > 0,
+          hint: hasOpenRouter ? t("checks.rag.hintLocalNoIndex") : t("checks.rag.hintLocalNoKey"),
+          href: "/admin/settings/keys",
+        }
+      : backend === "filesearch"
+        ? {
+            label: t("checks.rag.labelFilesearch"),
+            done: hasGemini && hasStoreName,
+            hint: hasGemini ? t("checks.rag.hintProvision") : t("checks.rag.hintNoKey"),
+            href: "/admin/settings/keys",
+          }
+        : {
+            label: t("checks.rag.labelNone"),
+            done: true,
+            hint: t("checks.rag.hintOff"),
+            href: "/admin/settings/keys",
+          };
 
   const checks: Check[] = [
     {
@@ -54,14 +103,7 @@ export default function AdminDashboardPage() {
       hint: t("checks.brain.hint"),
       href: "/admin/deploy",
     },
-    {
-      label: t("checks.rag.label"),
-      done: hasGemini && hasStoreName,
-      hint: hasGemini
-        ? t("checks.rag.hintProvision")
-        : t("checks.rag.hintNoKey"),
-      href: "/admin/knowledge",
-    },
+    ragCheck,
     {
       label: t("checks.project.label"),
       done: hasProjects,

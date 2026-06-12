@@ -25,6 +25,13 @@
     "noResults": "Ingen sprog matcher din søgning."
   },
   "chat": {
+    "demo": {
+      "greeting": "Hej — tak fordi du prøver chatten!",
+      "demoMode": "Jeg kører i **demotilstand** lige nu: der er ingen modelnøgle forbundet, så dette er et standardsvar og ikke et rigtigt, vidensbaseret svar.",
+      "connectKey": "For at vække mig til live skal du åbne **/welcome → Modeller** (eller **/admin → Modeller**) og indsætte en OpenRouter API-nøgle — den virker med det samme, ingen genstart nødvendig. Den ene nøgle driver både chatten og det lokale hukommelsesindeks.",
+      "sourcesFound": "Jeg fandt også {count, plural, one {1 relevant kilde} other {# relevante kilder}} i RAG-korpusset til dit spørgsmål — du ville se dem citeret, når en modelnøgle er forbundet.",
+      "sourcesNone": "RAG fandt endnu ingen matchende kilder til det spørgsmål (søgeindekset er måske tomt eller ikke bygget), så der er ikke noget at citere lige nu."
+    },
     "composer": {
       "add": "Tilføj",
       "voiceInput": "Stemmeinput",
@@ -180,6 +187,8 @@
     "usage": "Forbrug",
     "welcomeGate": {
       "title": "Onboarding er låst",
+      "lockedBody": "Dette websteds opsætningsområde er for ejeren. For at låse det op skal du sætte ADMIN_TOKEN i din hosts miljøvariabler og derefter logge ind på /admin med den værdi som adgangskode.",
+      "signIn": "Log ind på /admin →",
       "backToSite": "← Tilbage til siden"
     },
     "setupTokenPlaceholder": "en lang tilfældig streng"
@@ -339,9 +348,14 @@
         "hint": "Tilføj en OpenRouter-nøgle, så chatten forlader demotilstand."
       },
       "rag": {
-        "label": "RAG konfigureret (Gemini-nøgle + butiksnavn)",
-        "hintProvision": "Kør npm run provision-store, og angiv derefter GEMINI_FILE_SEARCH_STORE_NAME.",
-        "hintNoKey": "Tilføj en Gemini-nøgle, og klargør derefter en File Search-butik."
+        "labelLocal": "Vidensindeks bygget",
+        "labelFilesearch": "RAG konfigureret (Gemini-nøgle + butiksnavn)",
+        "labelNone": "Søgning slået fra",
+        "hintLocalNoKey": "Tilføj en OpenRouter-nøgle (den driver også de lokale embeddings), og genindeksér derefter under Indstillinger → Nøgler & søgning.",
+        "hintLocalNoIndex": "Genindeksér din viden under Indstillinger → Nøgler & søgning for at bygge det lokale indeks.",
+        "hintProvision": "Indeksér din viden fra Indstillinger → Nøgler & søgning for at oprette File Search-butikken.",
+        "hintNoKey": "Tilføj en Gemini-nøgle, og indeksér derefter din viden for at oprette en File Search-butik.",
+        "hintOff": "Søgning er slået fra med vilje — din twin svarer kun ud fra persona."
       },
       "project": {
         "label": "Mindst ét projekt",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "Indlæsning mislykkedes ({status})",
     "saveFailed": "Lagring mislykkedes",
     "saveFailedStatus": "Lagring mislykkedes ({status})",
+    "writeFailed": "Kunne ikke gemme — denne udrulning kan ikke skrive filer. Åbn fanen Udrul og forbind GitHub, så lagringer committes til dit repo.",
     "loadingConfig": "Indlæser konfiguration…",
     "saveBar": {
       "saving": "Gemmer…",

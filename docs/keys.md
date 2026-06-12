@@ -10,8 +10,8 @@ accounts, both cheap, both optional:
 
 | Key | Get it from | What it lights up |
 | --- | --- | --- |
-| `OPENROUTER_API_KEY` | [openrouter.ai/keys](https://openrouter.ai/keys) | The chat brain + the **text** self-interview |
-| `GEMINI_API_KEY` | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | RAG retrieval (grounded answers + citations) · the **voice** self-interview · embeddings |
+| `OPENROUTER_API_KEY` | [openrouter.ai/keys](https://openrouter.ai/keys) | The chat brain · the **text** self-interview · **local RAG** (the default backend embeds your corpus with this same key) |
+| `GEMINI_API_KEY` | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | The optional **Gemini File Search** backend · the **voice** self-interview |
 
 You can add the first, both, or neither. Everything degrades — a missing key
 never crashes the app, it just falls back a step (see
@@ -31,11 +31,12 @@ your machine.
 
 ---
 
-## OpenRouter — the chat brain
+## OpenRouter — the chat brain (and your twin's memory)
 
 OpenRouter is one account that gives you every model (Gemini, Claude, GPT, Llama,
 and more) behind a single key. Twinfolio's chat and **text** interview run through
-it.
+it — and so do the **embeddings** for the default local-vectors RAG backend, so
+this one key gives you a fully grounded twin.
 
 1. **Sign up** at [openrouter.ai](https://openrouter.ai).
 2. **Create a key** at [openrouter.ai/keys](https://openrouter.ai/keys). It looks
@@ -51,13 +52,23 @@ it.
    key — do it. A runaway key can't cost more than the limit you set. Twinfolio
    also has its own [usage caps](#one-more-safety-net-usage-caps) on top.
 
+5. **Build your retrieval index.** The default backend is **local vectors** — a
+   small JSON index, no database, embedded with this same key:
+
+   ```bash
+   npm run embed          # builds content/.vectors.json
+   ```
+
+   Re-run it (or hit **Re-index** in the Studio) whenever your corpus changes.
+   On Vercel, every build re-runs it automatically as long as the key is set.
+
 **What it costs.** Roughly **~$0.002 per chat turn** with the efficient default
 model, and a few cents for a full text interview. Indexing a typical corpus is a
 one-time **~$0.02**. You're paying OpenRouter directly, on your own card, at the
 model's list price — Twinfolio takes no cut and adds no markup.
 
 **Without it:** the chat stays in demo mode (a canned reply, still streamed so the
-UI works). Nothing breaks.
+UI works), and the local index isn't built. Nothing breaks.
 
 > **Pick your model in the Studio.** `/admin → Models` lets you choose the default
 > and cheap/balanced/best presets from OpenRouter's live catalog. A cheaper model
@@ -65,11 +76,13 @@ UI works). Nothing breaks.
 
 ---
 
-## Gemini — retrieval, voice, and embeddings
+## Gemini — File Search and the voice interview
 
-A Gemini key (from Google AI Studio) powers three things: turning your corpus into
-something searchable, the realtime **voice** interview, and grounded answers with
-citations.
+A Gemini key (from Google AI Studio) is **optional**. It powers two things: the
+managed **Gemini File Search** retrieval backend (an alternative to the default
+local vectors — useful for Office docs and large corpora) and the realtime
+**voice** interview. It is *not* needed for grounded answers on the default
+backend — that runs on your OpenRouter key.
 
 1. **Sign up** at [aistudio.google.com](https://aistudio.google.com).
 2. **Create a key** at [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
@@ -81,24 +94,16 @@ citations.
    GEMINI_API_KEY=AIza…
    ```
 
-4. **Build your retrieval index.** Twinfolio's default backend is **local vectors**
-   — a small JSON index, no database:
+4. **(Optional) Switch to File Search.** Set `rag.backend` to `filesearch` in
+   `twinfolio.json` (or in `/admin` → Settings) and run `npm run provision-store`
+   — it creates a Gemini File Search store and saves the store name into
+   `twinfolio.json` (`rag.storeName`), so other machines and deploys reuse the
+   same store. Details in [`docs/deploy.md`](deploy.md).
 
-   ```bash
-   npm run embed          # builds content/.vectors.json
-   ```
-
-   Re-run it (or hit re-index in the Studio) whenever your corpus changes.
-
-   Prefer managed retrieval for PDFs or a large corpus? Set `rag.backend` to
-   `filesearch` in `twinfolio.json` and run `npm run provision-store` instead — it
-   creates a Gemini File Search store and prints `GEMINI_FILE_SEARCH_STORE_NAME`
-   to paste into `.env.local`. Details in [`docs/deploy.md`](deploy.md).
-
-**Without it:** the twin still chats (if you have an OpenRouter key) — it just
-answers from your persona and guardrails alone, with no retrieval and no
-citations. RAG returns nothing rather than throwing. The voice interview is
-hidden; the text interview still works.
+**Without it:** the twin still chats *and* still grounds answers with citations
+on the default local backend (OpenRouter key only). You just lose the File
+Search backend option, and the voice interview is hidden — the text interview
+still works. Nothing throws.
 
 > **Want to own your vectors in a database instead?** That's an optional,
 > advanced path — there's no shipped DB backend. The `/add-vector-db` skill
@@ -164,8 +169,9 @@ exposure is bounded on both ends.
 ## TL;DR
 
 - The app **runs with no keys** (demo mode). Nothing is required.
-- **OpenRouter** → real chat + text interview. ~$0.002/turn. Set a spend limit.
-- **Gemini** → grounded answers + citations, voice interview, embeddings.
+- **OpenRouter** → real chat + text interview + grounded answers on the default
+  local backend (it embeds your corpus too). ~$0.002/turn. Set a spend limit.
+- **Gemini** (optional) → the File Search backend + the voice interview.
 - Keys are **server-only**, kept in `.env.local` (dev) or your host's env (prod),
   and **never committed or sent to the browser**.
 - Rotate anytime: regenerate at the provider, **Disconnect** in `/admin`.

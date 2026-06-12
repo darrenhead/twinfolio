@@ -7,8 +7,8 @@ Twinfolio is config-driven. Two files (plus your corpus) define everything:
   the `/admin` Studio.
 - **`app/theme.css`** — the visual design tokens (`:root` + `.dark` oklch blocks).
   Edit by hand, with the `/retheme` skill, or in the Theme Studio.
-- **`content/`** — the RAG corpus (markdown / pdf / txt) indexed into Gemini File
-  Search.
+- **`content/`** — the RAG corpus (markdown / pdf / txt) indexed by the active
+  retrieval backend (local vectors by default, or Gemini File Search).
 
 Precedence, highest wins: **env overrides → `twinfolio.json` → built-in defaults**
 (`DEFAULT_CONFIG` in `lib/config/schema.ts`). A missing or invalid `twinfolio.json`
@@ -80,9 +80,10 @@ Retrieval configuration.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `rag.backend` | `"filesearch" \| "none"` | Retrieval backend. Overridable via `RAG_BACKEND`. |
-| `rag.storeName` | string | Gemini File Search store name. Usually set via env (`GEMINI_FILE_SEARCH_STORE_NAME`) rather than committed. |
-| `rag.retrievalModel` | string | Model used for retrieval/grounding. Overridable via `RAG_RETRIEVAL_MODEL`. |
+| `rag.backend` | `"local" \| "filesearch" \| "none"` | Retrieval backend (default `local`). Overridable via `RAG_BACKEND`. |
+| `rag.storeName` | string | Gemini File Search store name. Saved here automatically when the app provisions a store, so deploys and second machines reuse it; `GEMINI_FILE_SEARCH_STORE_NAME` overrides it. |
+| `rag.embeddingModel` | string | Embedding model for the local backend (an OpenRouter model id; default `openai/text-embedding-3-small`). Changing it requires a re-index. |
+| `rag.retrievalModel` | string | Model used for File Search retrieval/grounding. Overridable via `RAG_RETRIEVAL_MODEL`. |
 | `rag.topK` | number | How many passages to retrieve per query. |
 | `rag.contentDir` | string | Directory holding the corpus (default `content`). |
 
@@ -123,13 +124,17 @@ route handlers, server actions, and scripts — never shipped to the client unle
 | `OPENROUTER_API_KEY` | OpenRouter key. Absent → chat runs in demo mode (canned, streamed). |
 | `OPENROUTER_MODEL` | Override `models.default`. |
 
-### RAG (Gemini File Search)
+### RAG (retrieval)
+
+The default `local` backend embeds via `OPENROUTER_API_KEY` (the chat key) — no
+Gemini key needed. The Gemini variables below only matter for the optional File
+Search backend (and the voice interview).
 
 | Variable | Description |
 | --- | --- |
-| `GEMINI_API_KEY` | Gemini key. Also recognized: `GOOGLE_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY` (see `resolveGeminiApiKey()`). Absent → no retrieval. |
-| `GEMINI_FILE_SEARCH_STORE_NAME` | The store to query; printed by `npm run provision-store`. Maps onto `rag.storeName`. |
-| `RAG_BACKEND` | `filesearch` (default) or `none`. |
+| `GEMINI_API_KEY` | Gemini key — File Search backend + voice interview. Also recognized: `GOOGLE_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY` (see `resolveGeminiApiKey()`). Absent → no File Search retrieval. |
+| `GEMINI_FILE_SEARCH_STORE_NAME` | Overrides `rag.storeName` (which the app fills when it provisions a store). |
+| `RAG_BACKEND` | `local` (default), `filesearch`, or `none`. |
 | `RAG_RETRIEVAL_MODEL` | Override `rag.retrievalModel`. |
 
 ### Public identity (safe to expose)
@@ -151,7 +156,7 @@ route handlers, server actions, and scripts — never shipped to the client unle
 
 | Variable | Description |
 | --- | --- |
-| `ADMIN_TOKEN` | **Gates `/admin` in production.** Set a long random value, then visit the site with a `tw_admin` cookie equal to it to unlock the Studio. Unset → `/admin` is open in local dev (`NODE_ENV=development`) and locked everywhere else. |
+| `ADMIN_TOKEN` | **Gates `/admin` in production.** Set a long random value, then open `/admin` and enter it as the password — the login sets a session cookie for you. Unset → `/admin` is open in local dev (`NODE_ENV=development`) and locked everywhere else. |
 | `OWNER_EMAIL` | Reserved owner identifier / usage-cap bypass. Does **not** gate `/admin`. |
 | `USAGE_LIMIT_ENABLED` | Set to `false` to disable usage caps; anything else (or unset) keeps the config value. |
 | `USAGE_SALT` | Salts visitor-quota keys. Rotate to reset all in-flight quotas (abuse valve). |
@@ -159,9 +164,13 @@ route handlers, server actions, and scripts — never shipped to the client unle
 
 ### Git-mode admin (optional)
 
+The one-click **Connect GitHub** button (`/admin` → Deploy) needs none of these
+— it works with zero config. They exist for the manual PAT path and for forks:
+
 | Variable | Description |
 | --- | --- |
-| `CONFIG_STORE` | `file` (default, local edits) or `github` (commit edits via the GitHub API). |
+| `GITHUB_OAUTH_CLIENT_ID` | Optional override of the baked-in public client id behind **Connect GitHub** (set it to use your own OAuth App). |
+| `CONFIG_STORE` | `file` (default, local edits) or `github` (commit edits via the GitHub API — the PAT path). |
 | `GITHUB_TOKEN` | Fine-grained PAT with **Contents: Read & Write** on the repo. |
 | `GITHUB_OWNER` | Repo owner. |
 | `GITHUB_REPO` | Repo name. |

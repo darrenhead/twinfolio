@@ -25,6 +25,13 @@
     "noResults": "検索条件に一致する言語がありません。"
   },
   "chat": {
+    "demo": {
+      "greeting": "やあ — チャットを試してくれてありがとう！",
+      "demoMode": "今は**デモモード**で動いています。モデルキーが接続されていないため、これは実際の根拠に基づく回答ではなく、定型の返答です。",
+      "connectKey": "本来の姿で動かすには、**/welcome → モデル**（または **/admin → モデル**）を開いてOpenRouter APIキーを貼り付けてください — 再起動不要で、すぐに使えます。その1つのキーでチャットとローカルの記憶インデックスの両方が動きます。",
+      "sourcesFound": "ご質問について、RAGコーパスから{count, plural, other {#件の関連ソース}}も見つかりました — モデルキーを接続すると、それらが引用として表示されます。",
+      "sourcesNone": "その質問に一致するソースはまだRAGで見つかりませんでした（検索インデックスが空か、まだ構築されていない可能性があります）。今のところ引用できるものはありません。"
+    },
     "composer": {
       "add": "追加",
       "voiceInput": "音声入力",
@@ -180,6 +187,8 @@
     "usage": "使用状況",
     "welcomeGate": {
       "title": "オンボーディングはロックされています",
+      "lockedBody": "このサイトのセットアップ領域はオーナー専用です。ロックを解除するには、ホストの環境変数にADMIN_TOKENを設定し、その値をパスワードとして/adminでサインインしてください。",
+      "signIn": "/admin でサインイン →",
       "backToSite": "← サイトに戻る"
     },
     "setupTokenPlaceholder": "長いランダムな文字列"
@@ -339,9 +348,14 @@
         "hint": "OpenRouterのキーを追加して、チャットをデモモードから抜け出させましょう。"
       },
       "rag": {
-        "label": "RAGを設定済み（Geminiキー + ストア名）",
-        "hintProvision": "npm run provision-storeを実行してから、GEMINI_FILE_SEARCH_STORE_NAMEを設定してください。",
-        "hintNoKey": "Geminiキーを追加してから、File Searchストアをプロビジョニングしてください。"
+        "labelLocal": "ナレッジインデックスを構築済み",
+        "labelFilesearch": "RAGを設定済み（Geminiキー + ストア名）",
+        "labelNone": "検索はオフになっています",
+        "hintLocalNoKey": "OpenRouterキーを追加して（ローカルの埋め込みもこのキーで動きます）、設定 → キーと検索で再インデックスしてください。",
+        "hintLocalNoIndex": "設定 → キーと検索でナレッジを再インデックスして、ローカルインデックスを構築してください。",
+        "hintProvision": "設定 → キーと検索からナレッジをインデックスして、File Searchストアを作成してください。",
+        "hintNoKey": "Geminiキーを追加してから、ナレッジをインデックスしてFile Searchストアを作成してください。",
+        "hintOff": "検索は意図的にオフになっています — ツインはペルソナのみから回答します。"
       },
       "project": {
         "label": "プロジェクトが少なくとも1つある",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "読み込みに失敗しました（{status}）",
     "saveFailed": "保存に失敗しました",
     "saveFailedStatus": "保存に失敗しました（{status}）",
+    "writeFailed": "保存できませんでした — このデプロイはファイルを書き込めません。デプロイタブを開いてGitHubを接続すると、保存内容がリポジトリにコミットされるようになります。",
     "loadingConfig": "設定を読み込み中…",
     "saveBar": {
       "saving": "保存中…",
@@ -638,7 +653,9 @@
       "tagOptional": "任意",
       "openrouter": {
         "on": "チャットはライブモデルを使用します。",
-        "off": "これがないと、チャットはデモモードで動作します。"
+        "onLocal": "チャットはライブモデルを使用し、このキーはローカルのナレッジインデックスの埋め込みにも使われます。",
+        "off": "これがないと、チャットはデモモードで動作します。",
+        "offLocal": "これがないと、チャットはデモモードで動作し、ローカルのナレッジインデックスも構築できません。"
       },
       "gemini": {
         "label": "Gemini APIキー",
@@ -648,16 +665,22 @@
       "store": {
         "off": "引用を有効にするにはストアをプロビジョニングしてください。"
       },
+      "blob": {
+        "on": "デプロイされたサイトで、コーパスのライブ編集と再インデックスが使えます。",
+        "off": "これがないと、デプロイ済みの管理画面からドキュメントの追加や再インデックスができません — コンテンツの変更には再デプロイが必要になります。",
+        "publicNote": "注意: Blobに保存されたコーパスファイルは、推測不可能なURLで誰でも閲覧できます。"
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN（管理ゲート）",
-        "on": "デプロイされたスタジオは保護されています — 一致するtw_adminクッキーでロックを解除します。",
+        "on": "デプロイされたスタジオは保護されています — この値をパスワードとして/adminでサインインしてください。",
         "off": "デプロイ前にADMIN_TOKENを設定してください。さもないと本番環境で/adminはロックされたままになります。（OWNER_EMAILは管理画面のゲートにはなりません — 使用上限を回避するだけです。）"
       },
       "gitMode": {
-        "label": "Gitモード管理（CONFIG_STORE=github + GITHUB_*）",
+        "label": "Gitモード管理（GitHubを接続、またはCONFIG_STORE=github + GITHUB_*）",
+        "onConnected": "{login}として接続済み — 保存内容は{repo}にコミットされ、再デプロイされます。",
         "onCommit": "保存内容はリポジトリにコミットされます。",
         "onIncomplete": "CONFIG_STORE=githubですがGITHUB_*が不完全です — 保存はローカルファイルにフォールバックします。",
-        "off": "任意: CONFIG_STORE=githubを設定すると、データベースなしでデプロイ済みサイトを編集できます。"
+        "off": "任意: 下の「GitHubを接続」をクリック（またはCONFIG_STORE=githubを設定）すると、データベースなしでデプロイ済みサイトを編集できます。"
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "ファイルを削除できませんでした。",
       "removed": "{name}を削除しました",
+      "stillCommitted": "{name}はリポジトリにコミットされているため、ここに再表示されます。完全に削除するには、content/から削除してプッシュしてください（またはデプロイページでGitHubを接続してから、もう一度削除してください）。",
       "networkError": "ネットワークエラー — 削除できませんでした。"
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "テーマの保存に失敗しました（{status}）",
       "genericError": "保存中に問題が発生しました。",
       "defaultHeroSubtitle": "私の仕事、好み、今つくっているものについて聞いてください。",
-      "defaultComposerPlaceholder": "何を知りたいですか？"
+      "defaultComposerPlaceholder": "何を知りたいですか？",
+      "defaultTagline": "{name}のAIツインとチャット — 仕事について聞いてみてください。",
+      "defaultDescription": "{name} — {role}。本人の実際のストーリーに根ざしたAIツインのある個人サイト。",
+      "defaultDescriptionNoRole": "{name}。本人の実際のストーリーに根ざしたAIツインのある個人サイト。",
+      "nameRequired": "まずアイデンティティのステップで名前を追加してください — それによってこのサイトはデモではなく、あなた自身のものになります。",
+      "storyNotSaved": "入力したストーリーをツインのナレッジに保存できませんでした — それ以外はすべて保存済みです。管理画面 → ナレッジからもう一度追加してください。"
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "カタログを読み込み中…",
       "catalogFailed": "ライブカタログを読み込めませんでした — OpenRouterのモデルidを直接入力してください。",
       "pickerPlaceholder": "デフォルトモデルを選択…",
-      "freeNote": "<strong>無料モデルでも十分に使えます。</strong>OpenRouterの$0モデルは同じチャットAPI上で動作します（レート制限あり — おおよそ毎分20回・毎日50回、$10分のクレジットを追加すると約1,000回/日）。ツインの記憶はどちらにせよGemini File Searchで動作するため、無料モデルでも検索には影響しません。",
+      "freeNote": "<strong>無料モデルでも十分に使えます。</strong>OpenRouterの$0モデルは同じチャットAPI上で動作します（レート制限あり — おおよそ毎分20回・毎日50回、$10分のクレジットを追加すると約1,000回/日）。記憶は別系統です: デフォルトのローカルバックエンドでは、この同じOpenRouterキーで埋め込みが行われ（ごくわずかな費用）、Gemini File SearchではGeminiキーが使われます — そのため無料のチャットモデルは検索に影響しません。",
       "whyKey": "<strong>あなたのツインは OpenRouter を通じて考えます。</strong>キー1つで数百のモデルが使えるようになり、その多くは無料です（openrouter.ai/keys から始めましょう）。キーがなくてもチャットは親しみやすいデモ返信で動作しますが、ツインがあなたとして実際に答えることはできません。"
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "あなたのナレッジ内",
         "removeAria": "{name}を削除",
         "removed": "「{name}」を削除しました。",
+        "removedStillCommitted": "ここでは「{name}」を削除しました — ただしコピーがリポジトリにコミットされているため、サイトには引き続き含まれます。完全に削除するには、content/から削除してプッシュしてください。",
         "removeFailed": "そのファイルを削除できませんでした。"
       },
       "backend": {
         "title": "メモリの保存先はどこにしますか？",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "Gemini キーで PDF、Office ドキュメント、画像をインデックス化します。最も広い対応範囲です。",
+        "fileSearchDesc": "ローカルで扱えるものすべてに加えて、Office ドキュメント（.docx、.pptx…）にも対応。マネージドの Gemini ストアに保存されます。",
         "localLabel": "ローカルベクトル",
-        "localDesc": "テキストと画像を OpenRouter キーで埋め込みます。PDF からのテキスト抽出はありません。"
+        "localDesc": "テキスト、Markdown、PDF、画像を OpenRouter キーで埋め込みます — インデックスはサイトと一緒に配布されます。",
+        "unlockTitle": "Gemini File Search が使えるようになりました",
+        "unlockBody": "Gemini キーによって File Search が有効になり、Office ドキュメント（.docx、.pptx…）も読めるようになります。ローカルの記憶はこれまでどおり動き続けます — 切り替えはワンタップで、自動では行われません。",
+        "unlockSwitch": "File Search に切り替える",
+        "unlockKeep": "ローカルのまま使う"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "Vercel にデプロイ",
       "deployDesc": "新しいリポジトリを Vercel にインポートして、公開 URL を取得します。",
       "deployButton": "Vercel のインポートを開く",
-      "doneNote": "Vercel のデプロイ後は、/admin →「Connect GitHub」からいつでも公開サイトを編集できます。",
+      "doneNote": "Vercel のデプロイ後は、上の環境変数を Vercel に追加し、公開サイトの /admin →「GitHubを接続」を開くとライブで編集できます。",
       "admin": {
         "title": "管理画面を保護する",
-        "description": "パスワードを設定すれば、公開サイトの /admin を開けるのはあなただけになります。設定しないと、/admin を訪れた誰もがコンテンツを編集できてしまいます。",
+        "description": "/admin のロックを解除するパスワードを決めてください。このマシンはすぐに保護されます — 公開サイトでは、同じパスワードを Vercel の ADMIN_TOKEN として入力する必要があります（下のチェックリストに含まれています）。",
         "label": "管理者パスワード",
         "placeholder": "強力なパスワードを選んでください",
         "save": "パスワードを保存",
@@ -1510,15 +1544,43 @@
         "saved": "パスワードを設定しました",
         "remove": "削除",
         "removing": "削除中…",
-        "note": "ローカルの .env.local に ADMIN_TOKEN として保存されます（git の対象外）。本番環境では、代わりにホストの環境変数で ADMIN_TOKEN を設定してください。",
+        "note": "ローカルの .env.local に ADMIN_TOKEN として保存されます（git の対象外）— このファイルがこのマシンの外に出ることはないため、同じパスワードを Vercel でも ADMIN_TOKEN として入力する必要があります（下のチェックリスト参照）。",
         "showLabel": "パスワードを表示",
         "hideLabel": "パスワードを隠す"
       },
-      "needAdmin": "先に上で管理者パスワードを設定してください — そうしないと、誰でもあなたのライブサイトの /admin を開けてしまいます。",
-      "needConnectFirst": "先に GitHub を接続してください。"
+      "needAdmin": "先に上で管理者パスワードを設定してください — それが公開サイトの /admin のロックを解除するパスワードになります。",
+      "needConnectFirst": "先に GitHub を接続してください。",
+      "finishSetupFirst": "ツインはまだサンプルのペルソナのままです — 確認に戻ってセットアップを保存してから、公開してください。",
+      "env": {
+        "title": "設定を Vercel にコピー",
+        "description": "キーとパスワードはこのマシンの .env.local にのみ保存されています — リポジトリと一緒には移動しないため、公開サイトには独自のコピーが必要です。",
+        "required": "必須",
+        "recommended": "推奨",
+        "setLocally": "ローカルで設定済み",
+        "notSet": "未設定",
+        "copyName": "名前をコピー",
+        "copyValue": "値をコピー",
+        "copied": "コピーしました",
+        "showValue": "値を表示",
+        "hideValue": "値を隠す",
+        "adminTokenHint": "上で設定した管理者パスワードです。",
+        "openRouterHint": "チャットを動かし、デプロイ時にナレッジインデックスを構築します。",
+        "geminiHint": "公開サイトが File Search のナレッジストアに問い合わせられるようにします。",
+        "storeNameHint": "ナレッジがインデックスされている File Search ストアの名前です。",
+        "siteUrlHint": "最初のデプロイ後に、公開 URL を設定してください。",
+        "note": "これらを Vercel のインポート画面の Environment Variables セクションに貼り付けてください — 設定しないと、公開サイトはデモモードで動作し、/admin はロックされたままになります。",
+        "localBuildWarning": "Vercel に OPENROUTER_API_KEY がないと、公開サイトはナレッジインデックスを構築できず、チャットはデモモードのままになります。",
+        "vercelPrompt": "あなたの Twinfolio に必要なシークレット — 公開チェックリストから各値をコピーしてください。"
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "こんにちは — 私は{name}のAIツインです。これはセルフインタビューです。",
+      "demoMode": "今は**デモモード**で動いています。モデルキーが接続されていないため、これは実際の適応型インタビューではなく、定型のオープニングです。",
+      "connectKey": "**/welcome → モデル**（または **/admin → モデル**）を開いて OpenRouter API キーを貼り付けると、本来の姿で動き始めます — 再起動不要で、すぐに使えます。",
+      "kickoff": "接続できたら、本番はこの質問から始めましょう: 誇りに思っている仕事は何ですか？ そして、それが大事だった理由は？"
+    },
     "title": "インタビュー",
     "endAndReview": "終了して確認",
     "backToSetup": "セットアップに戻る",

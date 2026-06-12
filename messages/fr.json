@@ -25,6 +25,13 @@
     "noResults": "Aucune langue ne correspond à votre recherche."
   },
   "chat": {
+    "demo": {
+      "greeting": "Salut — merci d’essayer la discussion !",
+      "demoMode": "Je tourne en **mode démo** pour l’instant : aucune clé de modèle n’est connectée, donc ceci est une réponse préenregistrée plutôt qu’une vraie réponse ancrée dans mes connaissances.",
+      "connectKey": "Pour me donner vie, ouvrez **/welcome → Modèles** (ou **/admin → Modèles**) et collez une clé API OpenRouter — elle fonctionne immédiatement, sans redémarrage. Cette seule clé alimente à la fois la discussion et l’index de mémoire local.",
+      "sourcesFound": "J’ai aussi trouvé {count, plural, one {1 source pertinente} other {# sources pertinentes}} dans le corpus RAG pour votre question — vous les verriez citées une fois une clé de modèle connectée.",
+      "sourcesNone": "Le RAG n’a pas encore trouvé de sources correspondant à cette question (l’index de récupération est peut-être vide ou pas encore construit), il n’y a donc rien à citer pour le moment."
+    },
     "composer": {
       "add": "Ajouter",
       "voiceInput": "Saisie vocale",
@@ -180,6 +187,8 @@
     "usage": "Utilisation",
     "welcomeGate": {
       "title": "L’intégration est verrouillée",
+      "lockedBody": "L’espace de configuration de ce site est réservé à son propriétaire. Pour le déverrouiller, définissez ADMIN_TOKEN dans les variables d’environnement de votre hébergeur, puis connectez-vous sur /admin avec cette valeur comme mot de passe.",
+      "signIn": "Se connecter sur /admin →",
       "backToSite": "← Retour au site"
     },
     "setupTokenPlaceholder": "une longue chaîne aléatoire"
@@ -339,9 +348,14 @@
         "hint": "Ajoutez une clé OpenRouter pour que la discussion quitte le mode démo."
       },
       "rag": {
-        "label": "RAG configuré (clé Gemini + nom du store)",
-        "hintProvision": "Exécutez npm run provision-store, puis définissez GEMINI_FILE_SEARCH_STORE_NAME.",
-        "hintNoKey": "Ajoutez une clé Gemini, puis provisionnez un store File Search."
+        "labelLocal": "Index de connaissances construit",
+        "labelFilesearch": "RAG configuré (clé Gemini + nom du store)",
+        "labelNone": "Récupération désactivée",
+        "hintLocalNoKey": "Ajoutez une clé OpenRouter (elle alimente aussi les embeddings locaux), puis réindexez dans Paramètres → Clés et récupération.",
+        "hintLocalNoIndex": "Réindexez vos connaissances dans Paramètres → Clés et récupération pour construire l’index local.",
+        "hintProvision": "Indexez vos connaissances depuis Paramètres → Clés et récupération pour créer le store File Search.",
+        "hintNoKey": "Ajoutez une clé Gemini, puis indexez vos connaissances pour créer un store File Search.",
+        "hintOff": "La récupération est désactivée par choix — votre jumeau répond uniquement à partir de la persona."
       },
       "project": {
         "label": "Au moins un projet",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "Échec du chargement ({status})",
     "saveFailed": "Échec de l’enregistrement",
     "saveFailedStatus": "Échec de l’enregistrement ({status})",
+    "writeFailed": "Impossible d’enregistrer — ce déploiement ne peut pas écrire de fichiers. Ouvrez l’onglet Déployer et connectez GitHub pour que les enregistrements soient validés dans votre dépôt.",
     "loadingConfig": "Chargement de la configuration…",
     "saveBar": {
       "saving": "Enregistrement…",
@@ -638,7 +653,9 @@
       "tagOptional": "facultatif",
       "openrouter": {
         "on": "La discussion utilisera des modèles en direct.",
-        "off": "Sans elle, la discussion fonctionne en mode démo."
+        "onLocal": "La discussion utilisera des modèles en direct, et cette clé alimente aussi les embeddings de votre index de connaissances local.",
+        "off": "Sans elle, la discussion fonctionne en mode démo.",
+        "offLocal": "Sans elle, la discussion fonctionne en mode démo et l’index de connaissances local ne peut pas être construit."
       },
       "gemini": {
         "label": "Clé API Gemini",
@@ -648,16 +665,22 @@
       "store": {
         "off": "Provisionnez un store pour activer les citations."
       },
+      "blob": {
+        "on": "La modification du corpus et la réindexation en direct fonctionnent sur le site déployé.",
+        "off": "Sans lui, l’admin déployé ne peut ni ajouter de documents ni réindexer — les changements de contenu nécessitent un redéploiement.",
+        "publicNote": "Remarque : les fichiers du corpus stockés dans Blob sont lisibles publiquement via des URL impossibles à deviner."
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (porte d’administration)",
-        "on": "Le Studio déployé est protégé — déverrouillez-le avec un cookie tw_admin correspondant.",
+        "on": "Le Studio déployé est protégé — connectez-vous sur /admin avec cette valeur comme mot de passe.",
         "off": "Définissez ADMIN_TOKEN avant de déployer, sinon /admin reste verrouillé en production. (OWNER_EMAIL ne protège PAS l’administration — il contourne seulement les plafonds d’utilisation.)"
       },
       "gitMode": {
-        "label": "Administration en mode Git (CONFIG_STORE=github + GITHUB_*)",
+        "label": "Administration en mode Git (Connecter GitHub, ou CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "Connecté en tant que {login} — chaque enregistrement crée un commit dans {repo} et redéploie.",
         "onCommit": "Les enregistrements seront validés dans votre dépôt.",
         "onIncomplete": "CONFIG_STORE=github mais GITHUB_* est incomplet — les enregistrements basculeront vers des fichiers locaux.",
-        "off": "Facultatif : définissez CONFIG_STORE=github pour modifier le site déployé sans base de données."
+        "off": "Facultatif : cliquez sur Connecter GitHub ci-dessous (ou définissez CONFIG_STORE=github) pour modifier le site déployé sans base de données."
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "Impossible de supprimer le fichier.",
       "removed": "{name} supprimé",
+      "stillCommitted": "{name} est validé dans votre dépôt, il réapparaîtra donc ici. Pour le retirer définitivement, supprimez-le de content/ et poussez (ou supprimez-le à nouveau une fois GitHub connecté sur la page Déployer).",
       "networkError": "Erreur réseau — suppression impossible."
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "Échec de l’enregistrement du thème ({status})",
       "genericError": "Une erreur s’est produite lors de l’enregistrement.",
       "defaultHeroSubtitle": "Posez-moi des questions sur mon travail, mes goûts, ou ce que je suis en train de construire.",
-      "defaultComposerPlaceholder": "Que souhaitez-vous savoir ?"
+      "defaultComposerPlaceholder": "Que souhaitez-vous savoir ?",
+      "defaultTagline": "Discutez avec le jumeau IA de {name} — posez vos questions sur son travail.",
+      "defaultDescription": "{name} — {role}. Un site personnel avec un jumeau IA ancré dans son histoire réelle.",
+      "defaultDescriptionNoRole": "{name}. Un site personnel avec un jumeau IA ancré dans son histoire réelle.",
+      "nameRequired": "Ajoutez d’abord votre nom à l’étape Identité — c’est ainsi que le site cesse d’être la démo et devient le vôtre.",
+      "storyNotSaved": "Impossible d’enregistrer votre histoire saisie dans les connaissances de votre jumeau — tout le reste a été enregistré. Ajoutez-la à nouveau depuis Admin → Connaissances."
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "Chargement du catalogue…",
       "catalogFailed": "Impossible de charger le catalogue en direct — saisissez directement un identifiant de modèle OpenRouter.",
       "pickerPlaceholder": "Sélectionnez le modèle par défaut…",
-      "freeNote": "<strong>Les modèles gratuits fonctionnent très bien ici.</strong> Les modèles à 0 $ d’OpenRouter passent par la même API de discussion (avec limite de débit — environ 20/min et 50/jour, ~1 000/jour une fois que vous avez ajouté 10 $ de crédits). La mémoire de votre jumeau tourne de toute façon sur Gemini File Search, donc un modèle gratuit n’a aucun effet sur la recherche.",
+      "freeNote": "<strong>Les modèles gratuits fonctionnent très bien ici.</strong> Les modèles à 0 $ d’OpenRouter passent par la même API de discussion (avec limite de débit — environ 20/min et 50/jour, ~1 000/jour une fois que vous avez ajouté 10 $ de crédits). La mémoire est à part : sur le backend local par défaut, elle crée ses embeddings via cette même clé OpenRouter (quelques centimes), et sur Gemini File Search via votre clé Gemini — un modèle de discussion gratuit n’a donc aucun effet sur la récupération.",
       "whyKey": "<strong>Votre jumeau réfléchit via OpenRouter.</strong> Une seule clé débloque des centaines de modèles — beaucoup gratuits (commencez sur openrouter.ai/keys). Sans elle, la discussion fonctionne quand même avec une réponse de démo conviviale, mais votre jumeau ne peut pas vraiment répondre en votre nom."
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "Dans vos connaissances",
         "removeAria": "Supprimer {name}",
         "removed": "« {name} » supprimé.",
+        "removedStillCommitted": "« {name} » retiré ici — mais une copie est validée dans votre dépôt, il est donc toujours livré avec le site. Supprimez-le de content/ et poussez pour le retirer définitivement.",
         "removeFailed": "Impossible de supprimer ce fichier."
       },
       "backend": {
         "title": "Où la mémoire doit-elle résider ?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "Indexe les PDF, documents Office et images via votre clé Gemini — la couverture la plus complète.",
+        "fileSearchDesc": "Tout ce que gèrent les vecteurs locaux, plus les documents Office (.docx, .pptx…), stockés dans un store Gemini géré.",
         "localLabel": "Vecteurs locaux",
-        "localDesc": "Texte et images, intégrés avec votre clé OpenRouter — sans extraction de texte des PDF."
+        "localDesc": "Texte, Markdown, PDF et images, intégrés via votre clé OpenRouter — l’index est livré avec votre site.",
+        "unlockTitle": "Gemini File Search débloqué",
+        "unlockBody": "Votre clé Gemini active File Search, qui lit aussi les documents Office (.docx, .pptx…). La mémoire locale continue de fonctionner exactement comme avant — le changement se fait en un clic, jamais automatiquement.",
+        "unlockSwitch": "Passer à File Search",
+        "unlockKeep": "Garder les vecteurs locaux"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "Déployer sur Vercel",
       "deployDesc": "Importez votre nouveau dépôt sur Vercel pour obtenir une URL en ligne.",
       "deployButton": "Ouvrir l’import Vercel",
-      "doneNote": "Une fois Vercel déployé, modifiez votre site en ligne à tout moment depuis /admin → Connecter GitHub.",
+      "doneNote": "Une fois Vercel déployé, ajoutez les variables d’environnement ci-dessus sur Vercel, puis ouvrez /admin sur votre site en ligne → Connecter GitHub pour modifier en direct.",
       "admin": {
         "title": "Protégez votre administration",
-        "description": "Définissez un mot de passe pour que vous seul puissiez ouvrir /admin sur votre site en ligne. Sans lui, quiconque visite /admin peut modifier votre contenu.",
+        "description": "Choisissez le mot de passe qui déverrouille /admin. Il protège cette machine immédiatement — votre site en ligne a besoin du même mot de passe saisi comme ADMIN_TOKEN sur Vercel (la check-list ci-dessous l’inclut).",
         "label": "Mot de passe administrateur",
         "placeholder": "Choisissez un mot de passe fort",
         "save": "Enregistrer le mot de passe",
@@ -1510,15 +1544,43 @@
         "saved": "Mot de passe défini",
         "remove": "Retirer",
         "removing": "Suppression…",
-        "note": "Enregistré dans votre .env.local local sous ADMIN_TOKEN (gitignored). En production, définissez plutôt ADMIN_TOKEN dans les variables d’environnement de votre hébergeur.",
+        "note": "Enregistré dans votre .env.local local sous ADMIN_TOKEN (gitignored) — ce fichier ne quitte jamais cette machine, vous devez donc aussi saisir le même mot de passe comme ADMIN_TOKEN sur Vercel (voir la check-list ci-dessous).",
         "showLabel": "Afficher le mot de passe",
         "hideLabel": "Masquer le mot de passe"
       },
-      "needAdmin": "Définissez d’abord un mot de passe administrateur ci-dessus — sinon n’importe qui peut ouvrir /admin sur votre site en ligne.",
-      "needConnectFirst": "Connectez d’abord GitHub."
+      "needAdmin": "Définissez d’abord un mot de passe administrateur ci-dessus — c’est lui qui déverrouillera /admin sur votre site en ligne.",
+      "needConnectFirst": "Connectez d’abord GitHub.",
+      "finishSetupFirst": "Votre jumeau porte encore la persona d’exemple — revenez à l’étape Vérification, enregistrez votre configuration, puis publiez.",
+      "env": {
+        "title": "Copiez vos réglages sur Vercel",
+        "description": "Vos clés et votre mot de passe ne vivent que dans le .env.local de cette machine — ils ne voyagent pas avec le dépôt, votre site en ligne a donc besoin de ses propres copies.",
+        "required": "Requis",
+        "recommended": "Recommandé",
+        "setLocally": "Défini en local",
+        "notSet": "Non défini",
+        "copyName": "Copier le nom",
+        "copyValue": "Copier la valeur",
+        "copied": "Copié",
+        "showValue": "Afficher la valeur",
+        "hideValue": "Masquer la valeur",
+        "adminTokenHint": "Le mot de passe administrateur que vous avez défini ci-dessus.",
+        "openRouterHint": "Alimente la discussion et construit votre index de connaissances au moment du déploiement.",
+        "geminiHint": "Permet au site en ligne d’interroger votre store de connaissances File Search.",
+        "storeNameHint": "Le nom du store File Search dans lequel vos connaissances sont indexées.",
+        "siteUrlHint": "À définir après votre premier déploiement, avec votre URL en ligne.",
+        "note": "Collez-les dans la section Environment Variables de l’écran d’import de Vercel — sans elles, le site en ligne tourne en mode démo et /admin reste verrouillé.",
+        "localBuildWarning": "Sans OPENROUTER_API_KEY sur Vercel, le site en ligne ne peut pas construire son index de connaissances et la discussion reste en mode démo.",
+        "vercelPrompt": "Les secrets dont votre Twinfolio a besoin — copiez chaque valeur depuis la check-list de mise en ligne."
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "Bonjour — je suis le jumeau IA de {name}, et voici l’auto-entretien.",
+      "demoMode": "Je tourne en **mode démo** pour l’instant : aucune clé de modèle n’est connectée, donc ceci est une ouverture préenregistrée plutôt qu’un véritable entretien adaptatif.",
+      "connectKey": "Ouvrez **/welcome → Modèles** (ou **/admin → Modèles**) et collez une clé API OpenRouter pour me donner vie — elle fonctionne immédiatement, sans redémarrage.",
+      "kickoff": "Pour vraiment commencer une fois que je serai connecté : parlez-moi d’un travail dont vous êtes fier, et de ce qui le rendait important."
+    },
     "title": "Entretien",
     "endAndReview": "Terminer et vérifier",
     "backToSetup": "Retour à la configuration",

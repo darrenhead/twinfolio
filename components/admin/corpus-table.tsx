@@ -120,12 +120,23 @@ export function CorpusTable({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name }),
         });
-        const data = (await res.json().catch(() => null)) as { message?: string; error?: string } | null;
+        const data = (await res.json().catch(() => null)) as {
+          message?: string;
+          error?: string;
+          stillCommitted?: boolean;
+        } | null;
         if (!res.ok) {
           toast.error(data?.message ?? data?.error ?? t("toast.deleteFailed"));
           return;
         }
-        toast.success(t("toast.removed", { name }));
+        // A file committed to the repo survives delete on a read-only deploy —
+        // the API removed the live (Blob) copy but the bundled original will
+        // resurface. Say so honestly instead of toasting a clean success.
+        if (data?.stillCommitted) {
+          toast.warning(t("toast.stillCommitted", { name }), { duration: 10000 });
+        } else {
+          toast.success(t("toast.removed", { name }));
+        }
         refresh();
       } catch {
         toast.error(t("toast.networkError"));

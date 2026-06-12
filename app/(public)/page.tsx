@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { ChatSurface } from "@/components/chat/chat-surface";
+import { isAdminCookie, ADMIN_COOKIE_NAME } from "@/lib/auth/admin";
 import { config } from "@/lib/config";
 import { isUnconfigured } from "@/lib/config/is-default";
 import {
@@ -31,12 +32,16 @@ export default async function HomePage({
   const { persona } = config;
   const { preview } = await searchParams;
 
-  // Fresh clone, no skip recorded → send the owner into the onboarding wizard.
+  // Fresh clone, no skip recorded → send the OWNER into the onboarding wizard.
   // Only affects "/" (this route), exactly where the welcome nudge belongs.
+  // Gated on admin capability (local dev, or a valid tw_admin cookie): on a
+  // deployed-but-unconfigured site /welcome renders a lock screen, so steering
+  // ordinary visitors there would trap them — they get the demo site instead.
   // Skip when embedded as the admin Theme Studio preview (?preview=1) so that
   // iframe still renders the chat surface, not the wizard.
   const cookieStore = await cookies();
-  if (!preview && isUnconfigured(config) && !cookieStore.has("tw_welcomed")) {
+  const adminCapable = isAdminCookie(cookieStore.get(ADMIN_COOKIE_NAME)?.value);
+  if (!preview && adminCapable && isUnconfigured(config) && !cookieStore.has("tw_welcomed")) {
     redirect("/welcome");
   }
 

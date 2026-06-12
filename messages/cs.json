@@ -25,6 +25,13 @@
     "noResults": "Vašemu hledání neodpovídá žádný jazyk."
   },
   "chat": {
+    "demo": {
+      "greeting": "Ahoj — díky, že zkoušíte chat!",
+      "demoMode": "Právě běžím v **demo režimu**: není připojen žádný klíč modelu, takže tohle je předpřipravená odpověď, ne skutečná odpověď opřená o znalosti.",
+      "connectKey": "Abyste mě probudili k životu, otevřete **/welcome → Modely** (nebo **/admin → Modely**) a vložte API klíč OpenRouter — funguje okamžitě, bez restartu. Tento jediný klíč pohání chat i lokální paměťový index.",
+      "sourcesFound": "K vaší otázce jsem v korpusu RAG našel také {count, plural, one {1 relevantní zdroj} few {# relevantní zdroje} other {# relevantních zdrojů}} — po připojení klíče modelu byste je viděli citované.",
+      "sourcesNone": "RAG zatím k této otázce nenašel žádné odpovídající zdroje (vyhledávací index může být prázdný nebo nesestavený), takže teď není co citovat."
+    },
     "composer": {
       "add": "Přidat",
       "voiceInput": "Hlasový vstup",
@@ -180,6 +187,8 @@
     "usage": "Využití",
     "welcomeGate": {
       "title": "Onboarding je zamčený",
+      "lockedBody": "Sekce nastavení tohoto webu je určena majiteli. Pro odemčení nastavte ADMIN_TOKEN v proměnných prostředí vašeho hostingu a poté se přihlaste na /admin s touto hodnotou jako heslem.",
+      "signIn": "Přihlásit se na /admin →",
       "backToSite": "← Zpět na web"
     },
     "setupTokenPlaceholder": "dlouhý náhodný řetězec"
@@ -339,9 +348,14 @@
         "hint": "Přidejte klíč OpenRouter, aby chat opustil demo režim."
       },
       "rag": {
-        "label": "RAG nakonfigurován (klíč Gemini + název úložiště)",
-        "hintProvision": "Spusťte npm run provision-store, poté nastavte GEMINI_FILE_SEARCH_STORE_NAME.",
-        "hintNoKey": "Přidejte klíč Gemini, poté vytvořte úložiště File Search."
+        "labelLocal": "Index znalostí sestaven",
+        "labelFilesearch": "RAG nakonfigurován (klíč Gemini + název úložiště)",
+        "labelNone": "Vyhledávání vypnuto",
+        "hintLocalNoKey": "Přidejte klíč OpenRouter (pohání i lokální embeddingy) a poté přeindexujte v Nastavení → Klíče a vyhledávání.",
+        "hintLocalNoIndex": "Přeindexujte své znalosti v Nastavení → Klíče a vyhledávání a sestavte lokální index.",
+        "hintProvision": "Zaindexujte své znalosti v Nastavení → Klíče a vyhledávání a vytvořte tak úložiště File Search.",
+        "hintNoKey": "Přidejte klíč Gemini a poté zaindexujte své znalosti, čímž vytvoříte úložiště File Search.",
+        "hintOff": "Vyhledávání je vypnuté záměrně — váš dvojník odpovídá jen z persony."
       },
       "project": {
         "label": "Alespoň jeden projekt",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "Načtení selhalo ({status})",
     "saveFailed": "Uložení selhalo",
     "saveFailedStatus": "Uložení selhalo ({status})",
+    "writeFailed": "Nepodařilo se uložit — toto nasazení nemůže zapisovat soubory. Otevřete kartu Nasadit a připojte GitHub, aby se uložení commitovala do vašeho repozitáře.",
     "loadingConfig": "Načítání konfigurace…",
     "saveBar": {
       "saving": "Ukládání…",
@@ -638,7 +653,9 @@
       "tagOptional": "volitelné",
       "openrouter": {
         "on": "Chat bude používat živé modely.",
-        "off": "Bez něj chat běží v demo režimu."
+        "onLocal": "Chat bude používat živé modely a tento klíč také embeduje váš lokální index znalostí.",
+        "off": "Bez něj chat běží v demo režimu.",
+        "offLocal": "Bez něj chat běží v demo režimu a lokální index znalostí nelze sestavit."
       },
       "gemini": {
         "label": "API klíč Gemini",
@@ -648,16 +665,22 @@
       "store": {
         "off": "Vytvořte úložiště, abyste povolili citace."
       },
+      "blob": {
+        "on": "Živé úpravy korpusu a přeindexování fungují na nasazeném webu.",
+        "off": "Bez něj nasazená administrace nemůže přidávat dokumenty ani přeindexovat — změny obsahu vyžadují nové nasazení.",
+        "publicNote": "Poznámka: Soubory korpusu uložené v Blobu jsou veřejně čitelné na neuhodnutelných URL."
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (brána administrace)",
-        "on": "Nasazené Studio je chráněné — odemkněte ho odpovídající cookie tw_admin.",
+        "on": "Nasazené Studio je chráněné — přihlaste se na /admin s touto hodnotou jako heslem.",
         "off": "Nastavte ADMIN_TOKEN před nasazením, jinak /admin zůstane v produkci zamčený. (OWNER_EMAIL NEbrání administraci — pouze obchází limity používání.)"
       },
       "gitMode": {
-        "label": "Administrace v git režimu (CONFIG_STORE=github + GITHUB_*)",
+        "label": "Administrace v git režimu (Připojit GitHub, nebo CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "Připojeno jako {login} — uložení se commitují do {repo} a znovu nasadí.",
         "onCommit": "Uložení budou commitovat do vašeho repozitáře.",
         "onIncomplete": "CONFIG_STORE=github, ale GITHUB_* je neúplné — uložení se vrátí k lokálním souborům.",
-        "off": "Volitelné: nastavte CONFIG_STORE=github a upravujte nasazený web bez databáze."
+        "off": "Volitelné: klikněte níže na Připojit GitHub (nebo nastavte CONFIG_STORE=github) a upravujte nasazený web bez databáze."
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "Soubor se nepodařilo smazat.",
       "removed": "Odebráno {name}",
+      "stillCommitted": "{name} je commitnutý ve vašem repozitáři, takže se tu znovu objeví. Pro trvalé odstranění ho smažte z content/ a pushněte (nebo ho smažte znovu, jakmile bude na stránce Nasadit připojen GitHub).",
       "networkError": "Chyba sítě — nepodařilo se smazat."
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "Uložení motivu selhalo ({status})",
       "genericError": "Při ukládání se něco pokazilo.",
       "defaultHeroSubtitle": "Zeptejte se mě na mou práci, můj vkus nebo na to, co stavím.",
-      "defaultComposerPlaceholder": "Co byste chtěli vědět?"
+      "defaultComposerPlaceholder": "Co byste chtěli vědět?",
+      "defaultTagline": "Chatujte s AI dvojníkem {name} — ptejte se na jeho práci.",
+      "defaultDescription": "{name} — {role}. Osobní web s AI dvojníkem opřeným o skutečný příběh.",
+      "defaultDescriptionNoRole": "{name}. Osobní web s AI dvojníkem opřeným o skutečný příběh.",
+      "nameRequired": "Nejprve přidejte své jméno v kroku Identita — právě tím web přestane být ukázkou a stane se vaším.",
+      "storyNotSaved": "Váš napsaný příběh se nepodařilo uložit do znalostí dvojníka — vše ostatní bylo uloženo. Přidejte ho znovu v Administrace → Znalosti."
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "Načítání katalogu…",
       "catalogFailed": "Živý katalog se nepodařilo načíst — zadejte id modelu OpenRouter přímo.",
       "pickerPlaceholder": "Vyberte výchozí model…",
-      "freeNote": "<strong>Bezplatné modely zde fungují skvěle.</strong> Modely za $0 od OpenRouteru běží přes stejné chat API (s omezením frekvence — zhruba 20/min a 50/den, ~1 000/den jakmile přidáte $10 kreditu). Paměť vašeho dvojníka běží na Gemini File Search tak jako tak, takže bezplatný model nemá na vyhledávání vliv.",
+      "freeNote": "<strong>Bezplatné modely zde fungují skvěle.</strong> Modely za $0 od OpenRouteru běží přes stejné chat API (s omezením frekvence — zhruba 20/min a 50/den, ~1 000/den jakmile přidáte $10 kreditu). Paměť je oddělená: na výchozím lokálním backendu embeduje přes tentýž klíč OpenRouter (za drobné) a na Gemini File Search přes váš klíč Gemini — bezplatný chatovací model tedy nemá na vyhledávání žádný vliv.",
       "whyKey": "<strong>Váš dvojník přemýšlí přes OpenRouter.</strong> Jeden klíč odemkne stovky modelů — mnoho z nich zdarma (začněte na openrouter.ai/keys). Bez něj chat stále funguje s přátelskou ukázkovou odpovědí, ale váš dvojník nemůže skutečně odpovídat za vás."
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "Ve vašich znalostech",
         "removeAria": "Odebrat {name}",
         "removed": "Soubor „{name}“ byl odebrán.",
+        "removedStillCommitted": "Soubor „{name}“ byl zde odebrán — ale jeho kopie je commitnutá ve vašem repozitáři, takže se s webem stále dodává. Smažte ho z content/ a pushněte, abyste ho odstranili nadobro.",
         "removeFailed": "Tento soubor se nepodařilo odebrat."
       },
       "backend": {
         "title": "Kde má být uložena paměť?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "Indexuje PDF, dokumenty Office a obrázky pomocí vašeho klíče Gemini — nejširší pokrytí.",
+        "fileSearchDesc": "Vše, co zvládá Lokální, plus dokumenty Office (.docx, .pptx…), uložené ve spravovaném úložišti Gemini.",
         "localLabel": "Lokální vektory",
-        "localDesc": "Text a obrázky vložené pomocí vašeho klíče OpenRouter — bez extrakce textu z PDF."
+        "localDesc": "Text, Markdown, PDF a obrázky, embedované vaším klíčem OpenRouter — index se dodává s vaším webem.",
+        "unlockTitle": "Gemini File Search odemčen",
+        "unlockBody": "Váš klíč Gemini aktivuje File Search, který čte i dokumenty Office (.docx, .pptx…). Lokální paměť funguje dál přesně jako dřív — přepnutí je na jedno klepnutí, nikdy automatické.",
+        "unlockSwitch": "Přepnout na File Search",
+        "unlockKeep": "Ponechat Lokální"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "Nasadit na Vercel",
       "deployDesc": "Importujte svůj nový repozitář na Vercel a získejte živou URL.",
       "deployButton": "Otevřít import Vercel",
-      "doneNote": "Po nasazení na Vercel můžete svůj živý web kdykoli upravit přes /admin → Připojit GitHub.",
+      "doneNote": "Po nasazení na Vercel přidejte výše uvedené proměnné prostředí na Vercelu, pak otevřete /admin na svém živém webu → Připojit GitHub a upravujte naživo.",
       "admin": {
         "title": "Ochraňte svého správce",
-        "description": "Nastavte heslo, aby jen vy mohli otevřít /admin na vašem živém webu. Bez něj může váš obsah upravovat kdokoli, kdo navštíví /admin.",
+        "description": "Zvolte heslo, které odemyká /admin. Tento stroj chrání okamžitě — váš živý web potřebuje totéž heslo zadané jako ADMIN_TOKEN na Vercelu (checklist níže ho obsahuje).",
         "label": "Heslo správce",
         "placeholder": "Zvolte silné heslo",
         "save": "Uložit heslo",
@@ -1510,15 +1544,43 @@
         "saved": "Heslo nastaveno",
         "remove": "Odebrat",
         "removing": "Odebírání…",
-        "note": "Uloženo do vašeho místního .env.local jako ADMIN_TOKEN (gitignored). V produkci místo toho nastavte ADMIN_TOKEN v proměnných prostředí vašeho hostingu.",
+        "note": "Uloženo do vašeho místního .env.local jako ADMIN_TOKEN (gitignored) — tento soubor nikdy neopustí tento stroj, takže totéž heslo musíte zadat i jako ADMIN_TOKEN na Vercelu (viz checklist níže).",
         "showLabel": "Zobrazit heslo",
         "hideLabel": "Skrýt heslo"
       },
-      "needAdmin": "Nejprve nastavte heslo administrátora výše — jinak může /admin na vašem živém webu otevřít kdokoli.",
-      "needConnectFirst": "Nejprve připojte GitHub."
+      "needAdmin": "Nejprve nastavte heslo administrátora výše — právě ono odemkne /admin na vašem živém webu.",
+      "needConnectFirst": "Nejprve připojte GitHub.",
+      "finishSetupFirst": "Váš dvojník stále nese ukázkovou personu — vraťte se na Kontrolu, uložte své nastavení a teprve pak publikujte.",
+      "env": {
+        "title": "Zkopírujte svá nastavení na Vercel",
+        "description": "Vaše klíče a heslo žijí jen v .env.local na tomto stroji — s repozitářem necestují, takže váš živý web potřebuje vlastní kopie.",
+        "required": "Povinné",
+        "recommended": "Doporučené",
+        "setLocally": "Nastaveno lokálně",
+        "notSet": "Nenastaveno",
+        "copyName": "Kopírovat název",
+        "copyValue": "Kopírovat hodnotu",
+        "copied": "Zkopírováno",
+        "showValue": "Zobrazit hodnotu",
+        "hideValue": "Skrýt hodnotu",
+        "adminTokenHint": "Heslo administrátora, které jste nastavili výše.",
+        "openRouterHint": "Pohání chat a při nasazení sestavuje váš index znalostí.",
+        "geminiHint": "Umožní živému webu dotazovat se vašeho úložiště znalostí File Search.",
+        "storeNameHint": "Název úložiště File Search, ve kterém jsou vaše znalosti zaindexované.",
+        "siteUrlHint": "Nastavte po prvním nasazení na vaši živou URL.",
+        "note": "Vložte je do sekce Environment Variables na importní obrazovce Vercelu — bez nich živý web běží v demo režimu a /admin zůstává zamčený.",
+        "localBuildWarning": "Bez OPENROUTER_API_KEY na Vercelu nemůže živý web sestavit svůj index znalostí a chat zůstává v demo režimu.",
+        "vercelPrompt": "Tajemství, která váš Twinfolio potřebuje — každou hodnotu zkopírujte z checklistu Spustit naživo."
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "Ahoj — jsem AI dvojník {name} a tohle je rozhovor se sebou samým.",
+      "demoMode": "Právě běžím v **demo režimu**: není připojen žádný klíč modelu, takže tohle je předpřipravený úvod, ne skutečný adaptivní rozhovor.",
+      "connectKey": "Otevřete **/welcome → Modely** (nebo **/admin → Modely**) a vložte API klíč OpenRouter, abyste mě probudili k životu — funguje okamžitě, bez restartu.",
+      "kickoff": "Až budu připojen, začneme doopravdy: na jakou práci jste hrdí a čím byla důležitá?"
+    },
     "title": "Rozhovor",
     "endAndReview": "Ukončit a zkontrolovat",
     "backToSetup": "Zpět na nastavení",

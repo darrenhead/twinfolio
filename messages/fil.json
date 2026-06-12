@@ -25,6 +25,13 @@
     "noResults": "Walang wikang tumutugma sa iyong paghahanap."
   },
   "chat": {
+    "demo": {
+      "greeting": "Hey — salamat sa pagsubok ng chat!",
+      "demoMode": "Tumatakbo ako ngayon sa **demo mode**: walang nakakonektang model key, kaya canned na sagot ito sa halip na totoo at may batayang sagot.",
+      "connectKey": "Para buhayin ako, buksan ang **/welcome → Mga Modelo** (o **/admin → Mga Modelo**) at i-paste ang isang OpenRouter API key — gumagana ito agad, hindi na kailangang mag-restart. Ang iisang key na iyon ang nagpapaandar sa chat at sa lokal na memory index.",
+      "sourcesFound": "Nakahanap din ako ng {count, plural, one {1 kaugnay na source} other {# kaugnay na source}} sa RAG corpus para sa tanong mo — makikita mo ang mga iyon bilang citation kapag nakakonekta na ang model key.",
+      "sourcesNone": "Wala pang nahanap na tumutugmang source ang RAG para sa tanong na iyan (maaaring walang laman o hindi pa nabubuo ang retrieval index), kaya wala pang maisi-cite ngayon."
+    },
     "composer": {
       "add": "Magdagdag",
       "voiceInput": "Boses na input",
@@ -180,6 +187,8 @@
     "usage": "Paggamit",
     "welcomeGate": {
       "title": "Naka-lock ang onboarding",
+      "lockedBody": "Para sa may-ari ang setup area ng site na ito. Para i-unlock, itakda ang ADMIN_TOKEN sa mga environment variable ng iyong host, pagkatapos ay mag-sign in sa /admin gamit ang value na iyon bilang password.",
+      "signIn": "Mag-sign in sa /admin →",
       "backToSite": "← Bumalik sa site"
     },
     "setupTokenPlaceholder": "isang mahaba at random na string"
@@ -339,9 +348,14 @@
         "hint": "Magdagdag ng OpenRouter key para umalis ang chat sa demo mode."
       },
       "rag": {
-        "label": "Naka-configure ang RAG (Gemini key + pangalan ng store)",
-        "hintProvision": "Patakbuhin ang npm run provision-store, pagkatapos ay itakda ang GEMINI_FILE_SEARCH_STORE_NAME.",
-        "hintNoKey": "Magdagdag ng Gemini key, pagkatapos ay mag-provision ng File Search store."
+        "labelLocal": "Nabuo ang knowledge index",
+        "labelFilesearch": "Naka-configure ang RAG (Gemini key + pangalan ng store)",
+        "labelNone": "Naka-off ang pagkuha",
+        "hintLocalNoKey": "Magdagdag ng OpenRouter key (pinapaandar din nito ang mga lokal na embedding), pagkatapos ay mag-re-index sa Mga Setting → Mga Key at pagkuha.",
+        "hintLocalNoIndex": "I-re-index ang iyong kaalaman sa Mga Setting → Mga Key at pagkuha para mabuo ang lokal na index.",
+        "hintProvision": "I-index ang iyong kaalaman mula sa Mga Setting → Mga Key at pagkuha para magawa ang File Search store.",
+        "hintNoKey": "Magdagdag ng Gemini key, pagkatapos ay i-index ang iyong kaalaman para makagawa ng File Search store.",
+        "hintOff": "Sinadyang naka-off ang pagkuha — sumasagot ang iyong twin mula sa persona lamang."
       },
       "project": {
         "label": "Hindi bababa sa isang proyekto",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "Nabigo ang pag-load ({status})",
     "saveFailed": "Nabigo ang pag-save",
     "saveFailedStatus": "Nabigo ang pag-save ({status})",
+    "writeFailed": "Hindi ma-save — hindi makapagsulat ng mga file ang deploy na ito. Buksan ang tab na I-deploy at ikonekta ang GitHub para magko-commit sa iyong repo ang mga pag-save.",
     "loadingConfig": "Naglo-load ng config…",
     "saveBar": {
       "saving": "Nise-save…",
@@ -638,7 +653,9 @@
       "tagOptional": "opsyonal",
       "openrouter": {
         "on": "Gagamit ang chat ng mga live na modelo.",
-        "off": "Kung wala ito, tatakbo ang chat sa demo mode."
+        "onLocal": "Gagamit ang chat ng mga live na modelo, at ine-embed din ng key na ito ang iyong lokal na knowledge index.",
+        "off": "Kung wala ito, tatakbo ang chat sa demo mode.",
+        "offLocal": "Kung wala ito, tatakbo ang chat sa demo mode at hindi mabubuo ang lokal na knowledge index."
       },
       "gemini": {
         "label": "Gemini API key",
@@ -648,16 +665,22 @@
       "store": {
         "off": "Mag-provision ng store para paganahin ang mga citation."
       },
+      "blob": {
+        "on": "Gumagana sa naka-deploy na site ang live na pag-edit ng corpus at muling pag-index.",
+        "off": "Kung wala ito, hindi makakapagdagdag ng mga dokumento o makakapag-re-index ang naka-deploy na admin — kailangan ng redeploy ang mga pagbabago sa nilalaman.",
+        "publicNote": "Tandaan: ang mga corpus file na nakaimbak sa Blob ay publikong nababasa sa mga URL na hindi mahuhulaan."
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (admin gate)",
-        "on": "Protektado ang naka-deploy na Studio — i-unlock ito gamit ang tumutugmang tw_admin cookie.",
+        "on": "Protektado ang naka-deploy na Studio — mag-sign in sa /admin gamit ang value na ito bilang password.",
         "off": "Itakda ang ADMIN_TOKEN bago mag-deploy, o mananatiling naka-lock ang /admin sa produksyon. (Hindi ginagate ng OWNER_EMAIL ang admin — nilalampasan lang nito ang mga limitasyon sa paggamit.)"
       },
       "gitMode": {
-        "label": "Git-mode admin (CONFIG_STORE=github + GITHUB_*)",
+        "label": "Git-mode admin (Ikonekta ang GitHub, o CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "Nakakonekta bilang {login} — nagko-commit sa {repo} ang mga pag-save at nagre-redeploy.",
         "onCommit": "Magko-commit sa iyong repo ang mga pag-save.",
         "onIncomplete": "CONFIG_STORE=github ngunit hindi kumpleto ang GITHUB_* — babalik sa mga lokal na file ang mga pag-save.",
-        "off": "Opsyonal: itakda ang CONFIG_STORE=github para i-edit ang naka-deploy na site nang walang database."
+        "off": "Opsyonal: i-click ang Ikonekta ang GitHub sa ibaba (o itakda ang CONFIG_STORE=github) para i-edit ang naka-deploy na site nang walang database."
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "Hindi ma-delete ang file.",
       "removed": "Inalis ang {name}",
+      "stillCommitted": "Naka-commit ang {name} sa iyong repo, kaya lilitaw itong muli rito. Para permanenteng alisin, i-delete ito mula sa content/ at mag-push (o i-delete itong muli kapag nakakonekta na ang GitHub sa pahina ng I-deploy).",
       "networkError": "Network error — hindi ma-delete."
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "Nabigo ang pag-save ng tema ({status})",
       "genericError": "May nangyaring mali habang nise-save.",
       "defaultHeroSubtitle": "Tanungin mo ako tungkol sa aking gawa, sa aking panlasa, o sa kung ano ang ginagawa ko.",
-      "defaultComposerPlaceholder": "Ano ang gusto mong malaman?"
+      "defaultComposerPlaceholder": "Ano ang gusto mong malaman?",
+      "defaultTagline": "Makipag-chat sa AI twin ni {name} — magtanong tungkol sa kanyang gawa.",
+      "defaultDescription": "{name} — {role}. Isang personal na site na may AI twin na nakabatay sa kanyang totoong kuwento.",
+      "defaultDescriptionNoRole": "{name}. Isang personal na site na may AI twin na nakabatay sa kanyang totoong kuwento.",
+      "nameRequired": "Idagdag muna ang iyong pangalan sa hakbang na Pagkakakilanlan — ito ang paraan para tumigil ang site sa pagiging demo at maging sa iyo.",
+      "storyNotSaved": "Hindi ma-save ang nai-type mong kuwento sa kaalaman ng iyong twin — na-save ang lahat ng iba pa. Idagdag itong muli mula sa Admin → Kaalaman."
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "Naglo-load ng katalogo…",
       "catalogFailed": "Hindi ma-load ang live na katalogo — maglagay ng OpenRouter model id nang direkta.",
       "pickerPlaceholder": "Piliin ang default na modelo…",
-      "freeNote": "<strong>Mahusay gumana ang mga libreng modelo rito.</strong> Ang $0 na mga modelo ng OpenRouter ay tumatakbo sa parehong chat API (may rate-limit — humigit-kumulang 20/min at 50/araw, ~1,000/araw kapag nakadagdag ka na ng $10 sa credits). Tumatakbo ang memorya ng iyong twin sa Gemini File Search alinmang paraan, kaya walang epekto sa pagkuha ang isang libreng modelo.",
+      "freeNote": "<strong>Mahusay gumana ang mga libreng modelo rito.</strong> Ang $0 na mga modelo ng OpenRouter ay tumatakbo sa parehong chat API (may rate-limit — humigit-kumulang 20/min at 50/araw, ~1,000/araw kapag nakadagdag ka na ng $10 sa credits). Hiwalay ang memorya: sa default na Lokal na backend, nag-e-embed ito gamit ang parehong OpenRouter key (barya lang), at sa Gemini File Search gamit ang iyong Gemini key — kaya walang epekto sa pagkuha ang isang libreng chat model.",
       "whyKey": "<strong>Nag-iisip ang iyong twin sa pamamagitan ng OpenRouter.</strong> Isang key ang nagbubukas ng daan-daang modelo — marami sa mga ito ay libre (magsimula sa openrouter.ai/keys). Kung wala nito, gumagana pa rin ang chat na may magiliw na demo na sagot, pero hindi talaga makakasagot ang iyong twin bilang ikaw."
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "Sa iyong kaalaman",
         "removeAria": "Alisin ang {name}",
         "removed": "Inalis ang “{name}”.",
+        "removedStillCommitted": "Inalis ang “{name}” dito — pero may kopyang naka-commit sa iyong repo, kaya kasama pa rin ito sa site. I-delete ito mula sa content/ at mag-push para tuluyan itong maalis.",
         "removeFailed": "Hindi maalis ang file na iyon."
       },
       "backend": {
         "title": "Saan dapat manatili ang memorya?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "Nag-iindex ng mga PDF, dokumento ng Office at larawan gamit ang iyong Gemini key — ang pinakakumpletong saklaw.",
+        "fileSearchDesc": "Lahat ng kaya ng Lokal plus mga dokumento ng Office (.docx, .pptx…), nakaimbak sa managed na Gemini store.",
         "localLabel": "Lokal na vectors",
-        "localDesc": "Teksto at larawan, naka-embed gamit ang iyong OpenRouter key — walang pag-extract ng teksto mula sa PDF."
+        "localDesc": "Teksto, Markdown, mga PDF at larawan, naka-embed gamit ang iyong OpenRouter key — kasama ng iyong site ang index.",
+        "unlockTitle": "Na-unlock ang Gemini File Search",
+        "unlockBody": "Pinapagana ng iyong Gemini key ang File Search, na nagbabasa rin ng mga dokumento ng Office (.docx, .pptx…). Patuloy na gagana ang lokal na memorya gaya ng dati — isang tap lang ang paglipat, hindi kailanman awtomatiko.",
+        "unlockSwitch": "Lumipat sa File Search",
+        "unlockKeep": "Panatilihin ang Lokal"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "I-deploy sa Vercel",
       "deployDesc": "I-import ang iyong bagong repo sa Vercel para makakuha ng live na URL.",
       "deployButton": "Buksan ang Vercel import",
-      "doneNote": "Pagkatapos mag-deploy ng Vercel, i-edit ang iyong live na site anumang oras mula sa /admin → Connect GitHub.",
+      "doneNote": "Pagkatapos mag-deploy ng Vercel, idagdag ang mga environment variable sa itaas sa Vercel, pagkatapos ay buksan ang /admin sa iyong live na site → Connect GitHub para mag-edit nang live.",
       "admin": {
         "title": "Protektahan ang iyong admin",
-        "description": "Magtakda ng password para ikaw lang ang makakabukas ng /admin sa iyong live na site. Kung wala nito, kahit sino na bumisita sa /admin ay maaaring mag-edit ng iyong nilalaman.",
+        "description": "Piliin ang password na magbubukas sa /admin. Pinoprotektahan nito ang makinang ito agad — kailangan ng iyong live na site ang parehong password na inilagay bilang ADMIN_TOKEN sa Vercel (kasama ito sa checklist sa ibaba).",
         "label": "Password ng admin",
         "placeholder": "Pumili ng matibay na password",
         "save": "I-save ang password",
@@ -1510,15 +1544,43 @@
         "saved": "Naitakda ang password",
         "remove": "Alisin",
         "removing": "Inaalis…",
-        "note": "Naka-save sa iyong lokal na .env.local bilang ADMIN_TOKEN (gitignored). Sa production, itakda ang ADMIN_TOKEN sa mga environment variable ng iyong host sa halip.",
+        "note": "Naka-save sa iyong lokal na .env.local bilang ADMIN_TOKEN (gitignored) — hindi kailanman aalis sa makinang ito ang file na iyon, kaya kailangan mo ring ilagay ang parehong password bilang ADMIN_TOKEN sa Vercel (tingnan ang checklist sa ibaba).",
         "showLabel": "Ipakita ang password",
         "hideLabel": "Itago ang password"
       },
-      "needAdmin": "Magtakda muna ng admin password sa itaas — kung hindi, kahit sino ay makakabukas ng /admin sa iyong live na site.",
-      "needConnectFirst": "Ikonekta muna ang GitHub."
+      "needAdmin": "Magtakda muna ng admin password sa itaas — iyon ang magbubukas sa /admin sa iyong live na site.",
+      "needConnectFirst": "Ikonekta muna ang GitHub.",
+      "finishSetupFirst": "Dala pa rin ng iyong twin ang halimbawang persona — bumalik sa Suriin at i-save ang iyong setup, pagkatapos ay mag-publish.",
+      "env": {
+        "title": "Kopyahin ang iyong mga setting sa Vercel",
+        "description": "Ang iyong mga key at password ay nasa .env.local lang ng makinang ito — hindi sila sumasama sa repo, kaya kailangan ng iyong live na site ng sarili nitong mga kopya.",
+        "required": "Kinakailangan",
+        "recommended": "Inirerekomenda",
+        "setLocally": "Nakatakda nang lokal",
+        "notSet": "Hindi nakatakda",
+        "copyName": "Kopyahin ang pangalan",
+        "copyValue": "Kopyahin ang value",
+        "copied": "Nakopya",
+        "showValue": "Ipakita ang value",
+        "hideValue": "Itago ang value",
+        "adminTokenHint": "Ang admin password na itinakda mo sa itaas.",
+        "openRouterHint": "Nagpapaandar sa chat at bumubuo ng iyong knowledge index sa oras ng deploy.",
+        "geminiHint": "Nagpapahintulot sa live na site na i-query ang iyong File Search knowledge store.",
+        "storeNameHint": "Ang pangalan ng File Search store kung saan naka-index ang iyong kaalaman.",
+        "siteUrlHint": "Itakda pagkatapos ng iyong unang deploy, sa iyong live na URL.",
+        "note": "I-paste ang mga ito sa seksyong Environment Variables sa import screen ng Vercel — kung wala ang mga ito, tatakbo sa demo mode ang live na site at mananatiling naka-lock ang /admin.",
+        "localBuildWarning": "Kung walang OPENROUTER_API_KEY sa Vercel, hindi mabubuo ng live na site ang knowledge index nito at mananatili sa demo mode ang chat.",
+        "vercelPrompt": "Mga secret na kailangan ng iyong Twinfolio — kopyahin ang bawat value mula sa Go-live checklist."
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "Hi — ako ang AI twin ni {name}, at ito ang self-interview.",
+      "demoMode": "Tumatakbo ako ngayon sa **demo mode**: walang nakakonektang model key, kaya canned na pambungad ito sa halip na totoo at umaangkop na interview.",
+      "connectKey": "Buksan ang **/welcome → Mga Modelo** (o **/admin → Mga Modelo**) at i-paste ang isang OpenRouter API key para buhayin ako — gumagana ito agad, hindi na kailangang mag-restart.",
+      "kickoff": "Para tunay na makapagsimula kapag nakakonekta na ako: anong gawa ang ipinagmamalaki mo, at bakit ito mahalaga?"
+    },
     "title": "Interbyu",
     "endAndReview": "Tapusin at suriin",
     "backToSetup": "Bumalik sa setup",

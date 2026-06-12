@@ -5,8 +5,11 @@
 // lives depends on the environment:
 //   • Vercel Blob   — when BLOB_READ_WRITE_TOKEN is set. Runtime-writable, so the
 //                     admin can Re-index in PRODUCTION with no redeploy.
-//   • Filesystem    — dev (content/.vectors.json, committable) or as the
-//                     read-only bundled fallback on hosts without Blob.
+//   • Filesystem    — dev (content/.vectors.json — gitignored in this upstream
+//                     repo; the Go-live publish force-adds it to the OWNER'S own
+//                     repo, and `npm run embed` rebuilds it on every Vercel
+//                     build) or the read-only bundled fallback on hosts
+//                     without Blob.
 // Loaded once + cached in memory, keyed by mtime / Blob upload time so updates
 // hot-reload without a restart.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -14,7 +17,7 @@ import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { config } from "@/lib/config";
-import { EMBED_DIM } from "@/lib/rag/embeddings";
+import { EMBED_DIM, resolveEmbedModel } from "@/lib/rag/embeddings";
 
 export const VECTORS_FILENAME = ".vectors.json";
 /** Stable Blob key so reads + writes hit the same object. */
@@ -64,6 +67,18 @@ function parse(raw: string): VectorsFile | null {
     if (typeof d.dim === "number" && d.dim !== EMBED_DIM) {
       console.warn(
         `[rag/vectors] index dim ${d.dim} ≠ expected ${EMBED_DIM} — stale (re-index needed); ignoring.`,
+      );
+      return null;
+    }
+    // Model guard: the dim stamp comes from the EMBED_DIM constant, so it can't
+    // catch a config-level embedding-model change (same dim, different vector
+    // space — dot() would silently compare cross-space garbage). Compare the
+    // stamped model id against the one queries will embed with; a mismatch is
+    // stale too.
+    const expectedModel = resolveEmbedModel();
+    if (typeof d.model === "string" && d.model.trim() && d.model !== expectedModel) {
+      console.warn(
+        `[rag/vectors] index model "${d.model}" ≠ configured "${expectedModel}" — stale (re-index needed); ignoring.`,
       );
       return null;
     }

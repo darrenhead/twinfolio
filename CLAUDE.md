@@ -3,7 +3,9 @@
 **Twinfolio is a deploy-your-own AI portfolio.** A personal site whose chat
 answers *as the owner*, grounded in their real story via RAG. Open-source,
 single-tenant, config-driven, **zero-database by default**. The brain is any
-model via OpenRouter; retrieval is Gemini File Search (managed — no vector DB);
+model via OpenRouter; retrieval defaults to local vectors (a JSON index embedded
+via the same OpenRouter key — no vector DB), with Gemini File Search (managed)
+as the optional alternative;
 editing happens in an `/admin` Studio; onboarding is a GUI wizard **and** the
 bundled agent skills in this repo (first-class in Claude Code, runnable by any
 coding agent — see `AGENTS.md`).
@@ -30,9 +32,10 @@ One Studio UI, swappable adapters behind two seams:
             identity · branding · theme · corpus · models · usage · deploy
                     │                    │                    │
           ConfigStore (persist)   RagBackend (retrieve)   auth: dev | ADMIN_TOKEN
-          ─ FileConfigStore       ─ FileSearchBackend      ─ open in local dev
-          ─ GitHubConfigStore     ─ NoneBackend            ─ ADMIN_TOKEN + tw_admin cookie
-            (octokit commits)       (keyless demo)
+          ─ FileConfigStore       ─ LocalVectorBackend     ─ open in local dev
+          ─ GitHubConfigStore       (default)              ─ ADMIN_TOKEN login at
+            (octokit commits)     ─ FileSearchBackend        /admin sets tw_admin
+                                  ─ NoneBackend (keyless)    cookie
 ```
 
 - **Config = "git is the database."** `twinfolio.json` (repo root) is the editable
@@ -43,9 +46,11 @@ One Studio UI, swappable adapters behind two seams:
   blocks. The Theme Studio (and the `/retheme` skill) write those blocks. The
   `@theme inline` mapping that wires tokens to Tailwind lives in `app/globals.css`
   (do not edit).
-- **RAG corpus** lives in `content/` (markdown / pdf / txt), indexed into a Gemini
-  File Search store. `RagBackend.retrieve()` returns grounding chunks;
-  `FileSearchBackend` queries Gemini, `NoneBackend` returns `[]`.
+- **RAG corpus** lives in `content/` (markdown / pdf / txt), indexed by the
+  active backend. `RagBackend.retrieve()` returns grounding chunks;
+  `LocalVectorBackend` (default) searches `content/.vectors.json` (embedded via
+  the OpenRouter key), `FileSearchBackend` queries a Gemini File Search store,
+  `NoneBackend` returns `[]`.
 - **Brain** is OpenRouter via the AI SDK v6 — any model id, with fallbacks/routing
   set in `providerOptions.openrouter`.
 
@@ -72,9 +77,12 @@ One Studio UI, swappable adapters behind two seams:
 - `npm run dev` — start the dev server (Turbopack) at http://localhost:3000.
 - `npm run build` / `npm run start` — production build / serve.
 - `npm run lint` — ESLint. `npm run typecheck` — `tsc --noEmit`.
+- `npm run embed` — build the local-vectors index (`content/.vectors.json`) from
+  `content/`. Requires `OPENROUTER_API_KEY`; skips cleanly without it. Also runs
+  at deploy build time (`npm run vercel-build`).
 - `npm run provision-store` — create a Gemini File Search store, ingest everything
-  in `content/`, and **print** `GEMINI_FILE_SEARCH_STORE_NAME` (paste it into
-  `.env.local`). Requires a Gemini key.
+  in `content/`, and persist the store name (`rag.storeName` in `twinfolio.json`;
+  `GEMINI_FILE_SEARCH_STORE_NAME` overrides). Requires a Gemini key.
 - `npm run ingest <path>` — add/sync a single file or directory into the store
   (idempotent by content hash).
 
@@ -84,9 +92,11 @@ The app is fully runnable and testable with **zero** keys — this is a hard
 requirement, not a nicety:
 
 - No `OPENROUTER_API_KEY` → `/api/chat` streams a friendly canned "demo mode"
-  reply (still via the AI SDK stream, so the UI works end-to-end).
-- No Gemini key / no `GEMINI_FILE_SEARCH_STORE_NAME` → RAG returns `[]`; the twin
-  answers from persona only, no citations. Never throws.
+  reply (still via the AI SDK stream, so the UI works end-to-end). The local
+  backend also can't embed without it, so RAG returns `[]`.
+- No key for the active RAG backend (OpenRouter for local; Gemini key + store
+  name for File Search) → RAG returns `[]`; the twin answers from persona only,
+  no citations. Never throws.
 - No `ADMIN_TOKEN` → `/admin` is open only in local dev; locked in prod (FileConfigStore
   writes repo files); the deployed admin is gated and shows a setup notice.
 

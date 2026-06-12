@@ -25,9 +25,11 @@ export function ModelsStep({ draft, update, serverFlags }: StepProps) {
   const [models, setModels] = React.useState<ModelOption[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [failed, setFailed] = React.useState(false);
-  // Optimistic "saved" so the field flips to connected without a full reload
-  // (serverFlags is server-rendered and static for this mount).
-  const [savedKey, setSavedKey] = React.useState(false);
+  // Optimistic key presence — Save/Disconnect in this mount overrides the
+  // server-rendered flag (static for this mount) so the row tracks the action
+  // both ways; a one-way "saved" latch left Disconnect showing Connected.
+  const [keyOverride, setKeyOverride] = React.useState<boolean | null>(null);
+  const keyPresent = keyOverride ?? serverFlags.hasOpenRouter;
 
   React.useEffect(() => {
     let active = true;
@@ -109,8 +111,9 @@ export function ModelsStep({ draft, update, serverFlags }: StepProps) {
         <KeyField
           provider="openrouter"
           label={t("corpus.keys.openrouterLabel")}
-          present={serverFlags.hasOpenRouter || savedKey}
-          onSaved={() => setSavedKey(true)}
+          present={keyPresent}
+          onSaved={() => setKeyOverride(true)}
+          onRemoved={() => setKeyOverride(false)}
         />
       </section>
     </div>

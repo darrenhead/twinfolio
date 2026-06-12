@@ -274,8 +274,15 @@ export async function renameCorpusFile(oldName: string, newName: string): Promis
   }
 }
 
-/** Remove a corpus file from Blob (if present) and the dev content dir. */
-export async function deleteCorpusFile(name: string): Promise<void> {
+/**
+ * Remove a corpus file from Blob (if present) and the dev content dir. Returns
+ * whether a bundled filesystem copy SURVIVED the delete: on a read-only deploy
+ * a file committed to content/ can't be unlinked, so it reappears in the merged
+ * list and keeps grounding answers. Callers must surface that honestly — the
+ * file has to be removed from content/ in the repo and pushed (or deleted via
+ * the git-mode admin) to go away for real.
+ */
+export async function deleteCorpusFile(name: string): Promise<{ stillCommitted: boolean }> {
   if (blobEnabled()) {
     try {
       const { list, del } = await import("@vercel/blob");
@@ -286,12 +293,19 @@ export async function deleteCorpusFile(name: string): Promise<void> {
       console.error("[rag/corpus] Blob delete failed:", err);
     }
   }
+  const p = join(contentDir(), name);
   try {
-    const p = join(contentDir(), name);
     if (existsSync(p)) unlinkSync(p);
   } catch {
-    /* ignore */
+    /* read-only fs — detected just below */
   }
+  let stillCommitted = false;
+  try {
+    stillCommitted = existsSync(p);
+  } catch {
+    stillCommitted = false;
+  }
+  return { stillCommitted };
 }
 
 /** Whether corpus files can be written here (Blob anywhere, or dev FS). */

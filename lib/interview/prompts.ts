@@ -1,10 +1,38 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Prompts for the self-interview. The twin INTERVIEWS the owner (text or voice)
 // to capture their story, then a distil pass turns the transcript into durable
-// first-person corpus notes. All pure/synchronous + server-side (reads config).
+// first-person corpus notes. All server-side (reads config); the builders are
+// pure given config + the optional persona-name override below.
 // ─────────────────────────────────────────────────────────────────────────────
+import { AsyncLocalStorage } from "node:async_hooks";
+
 import { config } from "@/lib/config";
 import { END_INTERVIEW_TOOL_NAME, READ_URL_TOOL_NAME, type TranscriptEntry } from "@/lib/interview/types";
+
+/**
+ * Per-call override for the persona NAME the distil/merge/routing/suggest
+ * prompts speak about. On a fresh clone the on-disk config.persona is still the
+ * shipped example ("Dr. Lena Hoffmann") while the owner interviews as
+ * themselves — the save route wraps its distil/merge/classify calls with the
+ * draft name so no prompt ever references the sample identity. AsyncLocalStorage
+ * keeps the override scoped to the wrapped call chain (safe across concurrent
+ * requests); a blank/absent name is a no-op, so existing callers are unchanged.
+ */
+const personaNameStore = new AsyncLocalStorage<string>();
+
+/** Run `fn` with the prompt builders reading `name` instead of config.persona.name. */
+export async function withInterviewPersonaName<T>(
+  name: string | null | undefined,
+  fn: () => Promise<T>,
+): Promise<T> {
+  const trimmed = typeof name === "string" ? name.trim() : "";
+  return trimmed ? personaNameStore.run(trimmed, fn) : fn();
+}
+
+/** The persona name prompts should speak about: the active override, else config. */
+function personaName(): string {
+  return personaNameStore.getStore() ?? config.persona.name;
+}
 
 /** Roughly how many questions the interview should aim for before it offers to
  *  wrap up. Bounded so the session stays substantial but doesn't run forever. */
@@ -136,7 +164,7 @@ export function buildProfileMergeSystemPrompt(opts?: {
   /** Topic of the doc being merged (e.g. a project name). Omit for the profile. */
   docLabel?: string;
 }): string {
-  const { name } = config.persona;
+  const name = personaName();
   const language = opts?.languageName?.trim();
   const docLabel = opts?.docLabel?.trim();
   const subject = docLabel
@@ -172,7 +200,7 @@ OUTPUT
  * project. Output is a tiny JSON object (parsed defensively by the caller).
  */
 export function buildRoutingSystemPrompt(projects: { slug: string; name: string }[]): string {
-  const { name } = config.persona;
+  const name = personaName();
   const list =
     projects.length > 0
       ? projects.map((p) => `- ${p.name} (slug: ${p.slug})`).join("\n")
@@ -204,7 +232,7 @@ export function buildProfileSuggestSystemPrompt(current: {
   role: string;
   shortBio: string;
 }): string {
-  const { name } = config.persona;
+  const name = personaName();
   return `You help keep ${name}'s structured profile in sync with what they say in interviews. Given the interview transcript and ${name}'s CURRENT role and short bio, propose updated values ONLY where the interview clearly and factually warrants a change (e.g. a new title, a materially better bio in ${name}'s own framing).
 
 CURRENT ROLE: ${current.role || "(empty)"}
@@ -235,7 +263,7 @@ export function transcriptToText(transcript: TranscriptEntry[]): string {
  * first-person corpus notes the twin can later retrieve. Output is markdown only.
  */
 export function buildDistillSystemPrompt(opts?: { languageName?: string }): string {
-  const { name } = config.persona;
+  const name = personaName();
   const language = opts?.languageName?.trim();
 
   // "Preserve as spoken": keep each answer in the language ${name} actually used,

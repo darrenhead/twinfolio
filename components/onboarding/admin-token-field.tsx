@@ -13,8 +13,9 @@ import { cn } from "@/lib/utils";
 type AdminTokenFieldProps = {
   /** Whether an admin password is already configured server-side. */
   present: boolean;
-  /** Called after a successful save/remove so the parent can flip its flag. */
-  onSaved?: () => void;
+  /** Called after a successful save (`true`) or remove (`false`) so the parent
+   *  can flip its flag the right way. */
+  onSaved?: (present: boolean) => void;
 };
 
 type SaveResponse = { ok?: boolean; error?: string; note?: string };
@@ -70,7 +71,7 @@ export function AdminTokenField({ present, onSaved }: AdminTokenFieldProps) {
         toast(t("golive.admin.saved"));
         setValue("");
         setReplacing(false);
-        onSaved?.();
+        onSaved?.(true);
       } else {
         // Includes the production-refusal message — surfaced inline.
         setError(json.error || t("keyField.saveFailed"));
@@ -95,7 +96,7 @@ export function AdminTokenField({ present, onSaved }: AdminTokenFieldProps) {
       const json = (await res.json().catch(() => ({}))) as { note?: string; error?: string };
       if (res.ok) {
         toast(json.note || t("keyField.removeFailed"));
-        onSaved?.();
+        onSaved?.(false);
       } else {
         setError(json.error || t("keyField.removeFailed"));
       }

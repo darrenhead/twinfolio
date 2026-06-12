@@ -4,10 +4,11 @@
  * Run with: `npm run embed`
  *
  * Reads content/*.{md,mdx,txt}, chunks + embeds them via OpenRouter
- * (openai/text-embedding-3-small), and writes a single committable vectors file.
- * That file is what the "local" RAG backend searches at chat time (sub-1s, no
- * database). Re-run whenever the corpus changes, and commit content/.vectors.json
- * so it ships with the deploy.
+ * (openai/text-embedding-3-small), and writes the vectors file the "local" RAG
+ * backend searches at chat time (sub-1s, no database). Re-run whenever the
+ * corpus changes. The file is gitignored in this upstream repo — there's no
+ * need to commit it: every Vercel deploy rebuilds it (`vercel-build` runs this
+ * script), and the Go-live publish force-adds it to the owner's own repo.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -51,7 +52,11 @@ try {
     }${imgNote} → ${where} (${(r.bytes / 1024).toFixed(0)} KB)`,
   );
   if (r.where === "fs") {
-    console.log(`[embed] Commit ${fsPath} so it ships with your deploy.`);
+    console.log(
+      `[embed] ${fsPath} is gitignored here — no need to commit it: deploys rebuild it\n` +
+        `[embed] automatically (vercel-build runs npm run embed), and the Go-live publish\n` +
+        `[embed] force-adds it to your own repo.`,
+    );
   }
 } catch (err) {
   console.warn(

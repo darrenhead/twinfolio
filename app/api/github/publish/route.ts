@@ -1,11 +1,14 @@
 import { execFile } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
 
 import { NextResponse } from "next/server";
 
 import { isAdminRequest } from "@/lib/auth/admin";
+import { CONFIG_PATH } from "@/lib/config";
+import { isUnconfigured } from "@/lib/config/is-default";
+import { DEFAULT_CONFIG } from "@/lib/config/schema";
 import { readGhCookie } from "@/lib/config/github-auth";
 
 export const runtime = "nodejs";
@@ -62,6 +65,14 @@ export async function POST(req: Request): Promise<Response> {
   const token = cookie?.token;
   if (!token) {
     return NextResponse.json({ error: "not_connected" }, { status: 400 });
+  }
+
+  // 3b) Refuse to publish the shipped demo. The step switcher lets the owner
+  //     jump straight to Go-live, but `git add -A` would then push a
+  //     twinfolio.json that still carries the example persona — bounce them
+  //     back to the Review step (which saves the draft) first.
+  if (publishedConfigIsUnconfigured()) {
+    return NextResponse.json({ error: "finish_setup_first" }, { status: 409 });
   }
 
   // 4) Parse + validate the requested repo name.
@@ -144,28 +155,25 @@ export async function POST(req: Request): Promise<Response> {
     if (!insideRepo) {
       await git(["init"]);
       await git(["add", "-A"]);
+      await addVectorsIndex();
       await commitIgnoringEmpty(["commit", "-m", "Initial Twinfolio"]);
     } else {
       // Commit any uncommitted onboarding edits. `git add -A` + commit; a clean
       // tree (nothing to commit) is fine and ignored.
       await git(["add", "-A"]);
+      await addVectorsIndex();
       await commitIgnoringEmpty(["commit", "-m", "Twinfolio onboarding edits"]);
-    }
-
-    // Best-effort: set a clean (token-free) origin remote if none exists.
-    let hasOrigin = true;
-    try {
-      await git(["remote", "get-url", "origin"]);
-    } catch {
-      hasOrigin = false;
-    }
-    if (!hasOrigin) {
-      await git(["remote", "add", "origin", `https://github.com/${owner}/${repoName}.git`]).catch(() => {});
     }
 
     // Push to the new repo over an ephemeral token-auth URL (never logged/stored).
     const authUrl = `https://x-access-token:${token}@github.com/${owner}/${repoName}.git`;
     await git(["push", authUrl, "HEAD:refs/heads/main"]);
+
+    // 7) Re-point the local clone at the owner's new repo so plain `git push` /
+    // `git pull` keep working after go-live — a clone's origin points at the
+    // upstream Twinfolio repo otherwise. Best-effort: the repo is already
+    // pushed, so remote bookkeeping must never fail the publish.
+    await repointRemotes(owner, repoName);
   } catch (err) {
     const message = scrub(err instanceof Error ? err.message : "git_failed", token);
     return NextResponse.json({ error: "publish_failed", message }, { status: 500 });
@@ -187,5 +195,87 @@ async function commitIgnoringEmpty(args: string[]): Promise<void> {
     const text = err instanceof Error ? `${err.message}` : String(err);
     if (/nothing to commit|no changes added|working tree clean/i.test(text)) return;
     throw err;
+  }
+}
+
+/** True when the twinfolio.json that would be PUSHED still carries the example
+ *  persona — i.e. the owner never saved the Review step. Reads twinfolio.json
+ *  directly rather than the merged config: the gitignored twinfolio.local.json
+ *  override never ships, so it must not mask an unconfigured committed file.
+ *  A missing/unreadable file counts as unconfigured (publishing it would
+ *  deploy the bundled demo defaults). */
+function publishedConfigIsUnconfigured(): boolean {
+  let name = "";
+  try {
+    const raw = JSON.parse(readFileSync(CONFIG_PATH, "utf-8")) as {
+      persona?: { name?: unknown };
+    };
+    name = typeof raw.persona?.name === "string" ? raw.persona.name : "";
+  } catch {
+    name = "";
+  }
+  return isUnconfigured({
+    ...DEFAULT_CONFIG,
+    persona: { ...DEFAULT_CONFIG.persona, name },
+  });
+}
+
+/** Ship the wizard-built local index with the owner's repo. Upstream gitignores
+ *  content/.vectors.json (so the OSS repo stays clean), but the OWNER's
+ *  published repo should carry it — the deployed site then has knowledge even
+ *  when the build-time embed can't run. `git add -f` makes it tracked in THEIR
+ *  repo from then on; .env.local and the rest stay ignored. Best-effort: a
+ *  failure never blocks the publish (the Vercel build can still re-embed). */
+async function addVectorsIndex(): Promise<void> {
+  try {
+    if (existsSync(join(process.cwd(), "content", ".vectors.json"))) {
+      await git(["add", "-f", "content/.vectors.json"]);
+    }
+  } catch {
+    /* index stays untracked */
+  }
+}
+
+/** After a successful push, make the local clone's `origin` the owner's new
+ *  repo (clean https URL — NO token), preserving a foreign origin (usually the
+ *  upstream Twinfolio repo) as `upstream` when that name is free. Best-effort:
+ *  swallows every git error so remote bookkeeping can't fail the publish. */
+async function repointRemotes(owner: string, repoName: string): Promise<void> {
+  const cleanUrl = `https://github.com/${owner}/${repoName}.git`;
+  try {
+    let originUrl = "";
+    try {
+      originUrl = (await git(["remote", "get-url", "origin"])).stdout.trim();
+    } catch {
+      originUrl = "";
+    }
+    if (!originUrl) {
+      await git(["remote", "add", "origin", cleanUrl]);
+      return;
+    }
+    // Already pointing at the new repo (any scheme, with or without .git)? Done.
+    const stripped = originUrl.replace(/\.git$/, "");
+    if (
+      stripped.endsWith(`github.com/${owner}/${repoName}`) ||
+      stripped.endsWith(`github.com:${owner}/${repoName}`)
+    ) {
+      return;
+    }
+    // origin points elsewhere (the upstream repo, a path clone, …). Keep it
+    // reachable as "upstream" when that name is free; otherwise just re-target.
+    let hasUpstream = true;
+    try {
+      await git(["remote", "get-url", "upstream"]);
+    } catch {
+      hasUpstream = false;
+    }
+    if (!hasUpstream) {
+      await git(["remote", "rename", "origin", "upstream"]);
+      await git(["remote", "add", "origin", cleanUrl]);
+    } else {
+      await git(["remote", "set-url", "origin", cleanUrl]);
+    }
+  } catch {
+    /* leave the remotes as they were */
   }
 }

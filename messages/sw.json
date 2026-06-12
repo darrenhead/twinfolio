@@ -25,6 +25,13 @@
     "noResults": "Hakuna lugha zinazolingana na utafutaji wako."
   },
   "chat": {
+    "demo": {
+      "greeting": "Habari — asante kwa kujaribu gumzo!",
+      "demoMode": "Kwa sasa ninaendeshwa katika **hali ya onyesho**: hakuna ufunguo wa modeli uliounganishwa, kwa hivyo hili ni jibu lililotayarishwa awali, si jibu halisi lenye msingi wa vyanzo.",
+      "connectKey": "Ili kunipa uhai, fungua **/welcome → Modeli** (au **/admin → Modeli**) na ubandike ufunguo wa API wa OpenRouter — unafanya kazi mara moja, bila kuanzisha upya. Ufunguo huo mmoja huendesha gumzo na pia faharasa ya kumbukumbu ya ndani.",
+      "sourcesFound": "Pia nimepata {count, plural, one {chanzo # kinachohusiana} other {vyanzo # vinavyohusiana}} katika korasi ya RAG kwa swali lako — ungeviona vikinukuliwa mara ufunguo wa modeli utakapounganishwa.",
+      "sourcesNone": "RAG haijapata vyanzo vinavyolingana na swali hilo bado (faharasa ya upataji huenda iko tupu au haijajengwa), kwa hivyo hakuna cha kunukuu kwa sasa."
+    },
     "composer": {
       "add": "Ongeza",
       "voiceInput": "Ingizo la sauti",
@@ -180,6 +187,8 @@
     "usage": "Matumizi",
     "welcomeGate": {
       "title": "Uanzishaji umefungwa",
+      "lockedBody": "Eneo la usanidi la tovuti hii ni la mmiliki. Ili kulifungua, weka ADMIN_TOKEN katika viambajengo vya mazingira vya mwenyeji wako, kisha uingie kwenye /admin ukitumia thamani hiyo kama nenosiri.",
+      "signIn": "Ingia kwenye /admin →",
       "backToSite": "← Rudi kwenye tovuti"
     },
     "setupTokenPlaceholder": "mfuatano mrefu wa nasibu"
@@ -339,9 +348,14 @@
         "hint": "Ongeza ufunguo wa OpenRouter ili gumzo litoke kwenye hali ya onyesho."
       },
       "rag": {
-        "label": "RAG imesanidiwa (ufunguo wa Gemini + jina la hifadhi)",
-        "hintProvision": "Endesha npm run provision-store, kisha weka GEMINI_FILE_SEARCH_STORE_NAME.",
-        "hintNoKey": "Ongeza ufunguo wa Gemini, kisha andaa hifadhi ya File Search."
+        "labelLocal": "Faharasa ya maarifa imejengwa",
+        "labelFilesearch": "RAG imesanidiwa (ufunguo wa Gemini + jina la hifadhi)",
+        "labelNone": "Upataji umezimwa",
+        "hintLocalNoKey": "Ongeza ufunguo wa OpenRouter (huendesha pia upachikaji wa ndani), kisha orodhesha upya katika Mipangilio → Funguo na upataji.",
+        "hintLocalNoIndex": "Orodhesha upya maarifa yako katika Mipangilio → Funguo na upataji ili kujenga faharasa ya ndani.",
+        "hintProvision": "Orodhesha maarifa yako kutoka Mipangilio → Funguo na upataji ili kuunda hifadhi ya File Search.",
+        "hintNoKey": "Ongeza ufunguo wa Gemini, kisha orodhesha maarifa yako ili kuunda hifadhi ya File Search.",
+        "hintOff": "Upataji umezimwa kwa hiari — kasha lako hujibu kutoka kwa persona pekee."
       },
       "project": {
         "label": "Angalau mradi mmoja",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "Upakiaji umeshindwa ({status})",
     "saveFailed": "Uhifadhi umeshindwa",
     "saveFailedStatus": "Uhifadhi umeshindwa ({status})",
+    "writeFailed": "Imeshindwa kuhifadhi — usambazaji huu hauwezi kuandika faili. Fungua kichupo cha Sambaza na uunganishe GitHub ili uhifadhi ufanye commit kwenye hazina yako.",
     "loadingConfig": "Inapakia usanidi…",
     "saveBar": {
       "saving": "Inahifadhi…",
@@ -638,7 +653,9 @@
       "tagOptional": "ya hiari",
       "openrouter": {
         "on": "Gumzo litatumia modeli hai.",
-        "off": "Bila hiyo, gumzo huendeshwa katika hali ya onyesho."
+        "onLocal": "Gumzo litatumia modeli hai, na ufunguo huu pia hupachika faharasa yako ya maarifa ya ndani.",
+        "off": "Bila hiyo, gumzo huendeshwa katika hali ya onyesho.",
+        "offLocal": "Bila hiyo, gumzo huendeshwa katika hali ya onyesho na faharasa ya maarifa ya ndani haiwezi kujengwa."
       },
       "gemini": {
         "label": "Ufunguo wa API wa Gemini",
@@ -648,16 +665,22 @@
       "store": {
         "off": "Andaa hifadhi ili kuwezesha manukuu."
       },
+      "blob": {
+        "on": "Uhariri wa moja kwa moja wa korasi na uorodheshaji upya hufanya kazi kwenye tovuti iliyosambazwa.",
+        "off": "Bila hiyo, msimamizi aliyesambazwa hawezi kuongeza hati au kuorodhesha upya — mabadiliko ya maudhui yanahitaji usambazaji mpya.",
+        "publicNote": "Kumbuka: faili za korasi zilizohifadhiwa kwenye Blob zinasomeka hadharani kupitia URL zisizoweza kubashiriwa."
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (lango la msimamizi)",
-        "on": "Studio iliyosambazwa imelindwa — ifungue kwa kuki ya tw_admin inayolingana.",
+        "on": "Studio iliyosambazwa imelindwa — ingia kwenye /admin ukitumia thamani hii kama nenosiri.",
         "off": "Weka ADMIN_TOKEN kabla ya kusambaza, vinginevyo /admin inabaki imefungwa katika uzalishaji. (OWNER_EMAIL HAILINDI msimamizi — inakwepa tu vikomo vya matumizi.)"
       },
       "gitMode": {
-        "label": "Msimamizi wa hali ya git (CONFIG_STORE=github + GITHUB_*)",
+        "label": "Msimamizi wa hali ya git (Unganisha GitHub, au CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "Imeunganishwa kama {login} — uhifadhi hufanya commit kwenye {repo} na kusambaza upya.",
         "onCommit": "Uhifadhi utafanya commit kwenye hazina yako.",
         "onIncomplete": "CONFIG_STORE=github lakini GITHUB_* haijakamilika — uhifadhi utarudi kwa faili za kifaani.",
-        "off": "Ya hiari: weka CONFIG_STORE=github ili kuhariri tovuti iliyosambazwa bila hifadhidata."
+        "off": "Ya hiari: bofya Unganisha GitHub hapa chini (au weka CONFIG_STORE=github) ili kuhariri tovuti iliyosambazwa bila hifadhidata."
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "Imeshindwa kufuta faili.",
       "removed": "Imeondolewa {name}",
+      "stillCommitted": "{name} imefanyiwa commit kwenye hazina yako, kwa hivyo itaonekana hapa tena. Ili kuiondoa kabisa, ifute kutoka content/ na ufanye push (au uifute tena GitHub itakapounganishwa kwenye ukurasa wa Sambaza).",
       "networkError": "Hitilafu ya mtandao — imeshindwa kufuta."
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "Kuhifadhi mandhari kumeshindwa ({status})",
       "genericError": "Kuna hitilafu imetokea wakati wa kuhifadhi.",
       "defaultHeroSubtitle": "Niulize kuhusu kazi yangu, ladha yangu, au kile ninachokijenga.",
-      "defaultComposerPlaceholder": "Ungependa kujua nini?"
+      "defaultComposerPlaceholder": "Ungependa kujua nini?",
+      "defaultTagline": "Zungumza na kasha la AI la {name} — uliza kuhusu kazi yake.",
+      "defaultDescription": "{name} — {role}. Tovuti binafsi yenye kasha la AI lenye msingi wa hadithi yake halisi.",
+      "defaultDescriptionNoRole": "{name}. Tovuti binafsi yenye kasha la AI lenye msingi wa hadithi yake halisi.",
+      "nameRequired": "Ongeza jina lako kwenye hatua ya Utambulisho kwanza — ndivyo tovuti inavyoacha kuwa onyesho na kuwa yako.",
+      "storyNotSaved": "Imeshindwa kuhifadhi hadithi uliyoandika kwenye maarifa ya kasha lako — kila kitu kingine kimehifadhiwa. Iongeze tena kutoka Msimamizi → Maarifa."
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "Inapakia katalogi…",
       "catalogFailed": "Imeshindwa kupakia katalogi hai — ingiza kitambulisho cha modeli ya OpenRouter moja kwa moja.",
       "pickerPlaceholder": "Chagua modeli chaguo-msingi…",
-      "freeNote": "<strong>Modeli za bure hufanya kazi vizuri hapa.</strong> Modeli za $0 za OpenRouter huendeshwa kupitia API ile ile ya gumzo (zenye kikomo cha kasi — takriban 20/dakika na 50/siku, ~1,000/siku ukishaongeza mkopo wa $10). Kumbukumbu ya kasha lako huendeshwa kwenye Gemini File Search hata hivyo, hivyo modeli ya bure haina athari kwa upataji.",
+      "freeNote": "<strong>Modeli za bure hufanya kazi vizuri hapa.</strong> Modeli za $0 za OpenRouter huendeshwa kupitia API ile ile ya gumzo (zenye kikomo cha kasi — takriban 20/dakika na 50/siku, ~1,000/siku ukishaongeza mkopo wa $10). Kumbukumbu iko tofauti: kwenye mfumo wa ndani wa chaguo-msingi hupachikwa kupitia ufunguo huu huu wa OpenRouter (senti chache), na kwenye Gemini File Search kupitia ufunguo wako wa Gemini — kwa hivyo modeli ya bure ya gumzo haina athari kwa upataji.",
       "whyKey": "<strong>Kasha lako linafikiri kupitia OpenRouter.</strong> Ufunguo mmoja unafungua mamia ya modeli — nyingi ni bure (anza kwenye openrouter.ai/keys). Bila huo, gumzo bado linafanya kazi kwa jibu la onyesho la urafiki, lakini kasha lako haliwezi kweli kujibu kama wewe."
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "Katika maarifa yako",
         "removeAria": "Ondoa {name}",
         "removed": "“{name}” imeondolewa.",
+        "removedStillCommitted": "“{name}” imeondolewa hapa — lakini nakala imefanyiwa commit kwenye hazina yako, kwa hivyo bado inasafirishwa na tovuti. Ifute kutoka content/ na ufanye push ili kuiondoa kabisa.",
         "removeFailed": "Imeshindwa kuondoa faili hiyo."
       },
       "backend": {
         "title": "Kumbukumbu inapaswa kuhifadhiwa wapi?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "Huorodhesha PDF, hati za Office na picha kwa kutumia ufunguo wako wa Gemini — ufikiaji kamili zaidi.",
+        "fileSearchDesc": "Kila kitu ambacho mfumo wa ndani hushughulikia pamoja na hati za Office (.docx, .pptx…), zikihifadhiwa katika hifadhi ya Gemini inayosimamiwa.",
         "localLabel": "Vekta za ndani",
-        "localDesc": "Maandishi na picha, zilizopachikwa kwa ufunguo wako wa OpenRouter — bila kutoa maandishi kutoka PDF."
+        "localDesc": "Maandishi, Markdown, PDF na picha, zilizopachikwa kwa ufunguo wako wa OpenRouter — faharasa husafirishwa na tovuti yako.",
+        "unlockTitle": "Gemini File Search imefunguliwa",
+        "unlockBody": "Ufunguo wako wa Gemini huwezesha File Search, ambayo pia husoma hati za Office (.docx, .pptx…). Kumbukumbu ya ndani inaendelea kufanya kazi kama awali — kubadilisha ni mguso mmoja, kamwe si kiotomatiki.",
+        "unlockSwitch": "Badilisha kwenda File Search",
+        "unlockKeep": "Baki na ya Ndani"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "Peleka kwenye Vercel",
       "deployDesc": "Leta hazina yako mpya kwenye Vercel ili upate URL ya moja kwa moja.",
       "deployButton": "Fungua uingizaji wa Vercel",
-      "doneNote": "Baada ya Vercel kupeleka, hariri tovuti yako wakati wowote kutoka /admin → Connect GitHub.",
+      "doneNote": "Baada ya Vercel kusambaza, ongeza viambajengo vya mazingira vilivyo hapo juu kwenye Vercel, kisha fungua /admin kwenye tovuti yako iliyo hewani → Unganisha GitHub ili kuhariri moja kwa moja.",
       "admin": {
         "title": "Linda usimamizi wako",
-        "description": "Weka nenosiri ili wewe pekee uweze kufungua /admin kwenye tovuti yako iliyo hewani. Bila hilo, mtu yeyote anayetembelea /admin anaweza kuhariri maudhui yako.",
+        "description": "Chagua nenosiri linalofungua /admin. Linalinda mashine hii mara moja — tovuti yako iliyo hewani inahitaji nenosiri lile lile likiwekwa kama ADMIN_TOKEN kwenye Vercel (orodha hakiki iliyo hapa chini inalijumuisha).",
         "label": "Nenosiri la msimamizi",
         "placeholder": "Chagua nenosiri imara",
         "save": "Hifadhi nenosiri",
@@ -1510,15 +1544,43 @@
         "saved": "Nenosiri limewekwa",
         "remove": "Ondoa",
         "removing": "Inaondoa…",
-        "note": "Imehifadhiwa katika .env.local yako ya ndani kama ADMIN_TOKEN (imepuuzwa na git). Katika uzalishaji, weka ADMIN_TOKEN katika viambajengo vya mazingira vya mwenyeji wako badala yake.",
+        "note": "Imehifadhiwa katika .env.local yako ya ndani kama ADMIN_TOKEN (imepuuzwa na git) — faili hiyo haitoki kamwe kwenye mashine hii, kwa hivyo lazima pia uweke nenosiri lile lile kama ADMIN_TOKEN kwenye Vercel (angalia orodha hakiki hapa chini).",
         "showLabel": "Onyesha nenosiri",
         "hideLabel": "Ficha nenosiri"
       },
-      "needAdmin": "Weka nenosiri la msimamizi hapo juu kwanza — vinginevyo mtu yeyote anaweza kufungua /admin kwenye tovuti yako ya moja kwa moja.",
-      "needConnectFirst": "Unganisha GitHub kwanza."
+      "needAdmin": "Weka nenosiri la msimamizi hapo juu kwanza — ndilo litakalofungua /admin kwenye tovuti yako iliyo hewani.",
+      "needConnectFirst": "Unganisha GitHub kwanza.",
+      "finishSetupFirst": "Kasha lako bado lina persona ya mfano — rudi kwenye Pitia na uhifadhi usanidi wako, kisha uchapishe.",
+      "env": {
+        "title": "Nakili mipangilio yako kwenda Vercel",
+        "description": "Funguo zako na nenosiri vinaishi tu katika .env.local ya mashine hii — havisafiri na hazina, kwa hivyo tovuti yako iliyo hewani inahitaji nakala zake mwenyewe.",
+        "required": "Inahitajika",
+        "recommended": "Inapendekezwa",
+        "setLocally": "Imewekwa ndani",
+        "notSet": "Haijawekwa",
+        "copyName": "Nakili jina",
+        "copyValue": "Nakili thamani",
+        "copied": "Imenakiliwa",
+        "showValue": "Onyesha thamani",
+        "hideValue": "Ficha thamani",
+        "adminTokenHint": "Nenosiri la msimamizi uliloweka hapo juu.",
+        "openRouterHint": "Huendesha gumzo na hujenga faharasa yako ya maarifa wakati wa kusambaza.",
+        "geminiHint": "Huruhusu tovuti iliyo hewani kuuliza hifadhi yako ya maarifa ya File Search.",
+        "storeNameHint": "Jina la hifadhi ya File Search ambamo maarifa yako yameorodheshwa.",
+        "siteUrlHint": "Weka baada ya usambazaji wako wa kwanza, kwa URL yako ya tovuti hewani.",
+        "note": "Bandika hivi katika sehemu ya Environment Variables kwenye skrini ya kuleta ya Vercel — bila hivyo tovuti iliyo hewani huendeshwa katika hali ya onyesho na /admin hubaki imefungwa.",
+        "localBuildWarning": "Bila OPENROUTER_API_KEY kwenye Vercel, tovuti iliyo hewani haiwezi kujenga faharasa yake ya maarifa na gumzo hubaki katika hali ya onyesho.",
+        "vercelPrompt": "Siri ambazo Twinfolio yako inahitaji — nakili kila thamani kutoka orodha hakiki ya Toa mtandaoni."
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "Habari — mimi ni kasha la AI la {name}, na haya ni mahojiano ya kibinafsi.",
+      "demoMode": "Kwa sasa ninaendeshwa katika **hali ya onyesho**: hakuna ufunguo wa modeli uliounganishwa, kwa hivyo huu ni ufunguzi uliotayarishwa awali, si mahojiano halisi yanayojirekebisha.",
+      "connectKey": "Fungua **/welcome → Modeli** (au **/admin → Modeli**) na ubandike ufunguo wa API wa OpenRouter ili kunipa uhai — unafanya kazi mara moja, bila kuanzisha upya.",
+      "kickoff": "Ili kuanza kwa kweli nitakapounganishwa: ni kazi gani unayojivunia, na ni nini kilichoifanya kuwa muhimu?"
+    },
     "title": "Mahojiano",
     "endAndReview": "Maliza na upitie",
     "backToSetup": "Rudi kwenye usanidi",

@@ -14,6 +14,7 @@
 //   POST body:  { messages: UIMessage[] }
 //   Response:   a UIMessage stream (createUIMessageStreamResponse / toUIMessageStreamResponse)
 // ─────────────────────────────────────────────────────────────────────────────
+import { getTranslations } from "next-intl/server";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import {
@@ -153,17 +154,20 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   // ── Demo path: no model key — stream a single canned opener so the page still
-  //    demonstrates the interview flow without an OPENROUTER_API_KEY. ───────────
+  //    demonstrates the interview flow without an OPENROUTER_API_KEY. Localized
+  //    via next-intl (owner's NEXT_LOCALE cookie), resolved BEFORE the stream
+  //    starts (cookies aren't readable mid-stream). The greeting prefers the
+  //    onboarding draft name so a fresh clone never opens as the example owner.
+  const t = await getTranslations("interview.demo");
+  const lines = [
+    `${t("greeting", { name: draftPersona?.name.trim() || config.persona.name })} `,
+    `${t("demoMode")} `,
+    `${t("connectKey")} `,
+    t("kickoff"),
+  ];
   const stream = createUIMessageStream<UIMessage>({
     execute: ({ writer }) => {
       const id = nanoid();
-      const lines = [
-        `Hi — I'm ${config.persona.name}'s AI twin, and this is the self-interview. `,
-        "I'm running in **demo mode** right now: no model key is connected, so this is a canned opener rather than a real, adaptive interview. ",
-        "Add an `OPENROUTER_API_KEY` to `.env.local` and reload to bring me to life. ",
-        "To kick things off for real once I'm connected: what's a piece of work you're proud of, and what made it matter?",
-      ];
-
       writer.write({ type: "text-start", id });
       for (const delta of lines) {
         writer.write({ type: "text-delta", id, delta });

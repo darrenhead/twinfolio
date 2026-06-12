@@ -8,6 +8,9 @@ New here? Run **`/setup-twin`** in [Claude Code](https://claude.com/claude-code)
 or follow the [60-second quickstart](../README.md#60-second-quickstart). Then
 come back for the details below.
 
+Something not working? **[HELP.md](../HELP.md)** is the symptom-first
+troubleshooting guide — find what you're seeing, get the exact fix.
+
 ## Guides
 
 - **[deploy.md](deploy.md)** — ship to Vercel: import, env vars, custom domain, git-mode admin.

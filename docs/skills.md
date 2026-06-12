@@ -18,9 +18,10 @@ are agent-agnostic: **any coding agent can run them** (open the relevant
 ### `/setup-twin`
 
 The flagship onboarding (Door A). It reads `twinfolio.json` and `.env.example`,
-asks for your persona name/role and optional keys (OpenRouter, Gemini), writes
-`.env.local`, updates `twinfolio.json` with your identity, optionally runs
-`npm run provision-store` to index the example corpus, and boots `npm run dev`.
+asks for your persona name/role and optional keys (OpenRouter for chat + local
+RAG, Gemini for File Search + voice), writes `.env.local`, updates
+`twinfolio.json` with your identity, removes the sample corpus, optionally
+builds the retrieval index (`npm run embed`), and boots `npm run dev`.
 **Works with no keys** — drops you into demo mode end-to-end.
 
 > Run this first in a fresh clone.
@@ -28,9 +29,10 @@ asks for your persona name/role and optional keys (OpenRouter, Gemini), writes
 ### `/add-to-corpus`
 
 Hand it a file path, a URL, or a block of text. It lands the material as a clean
-file in `content/`, runs `npm run ingest <path>` to re-index it (idempotent by
-content hash), and confirms what the twin now knows. If RAG isn't configured yet,
-it saves the file for later.
+file in `content/`, re-indexes it for your backend (`npm run embed` for local
+vectors, `npm run ingest <path>` for File Search — that script skips unchanged
+files by hash), and confirms what the twin now knows. If RAG isn't configured
+yet, it saves the file for later.
 
 ### `/retheme`
 

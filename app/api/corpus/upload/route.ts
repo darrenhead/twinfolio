@@ -6,10 +6,17 @@ import { GoogleGenAI } from "@google/genai";
 import { isAdminRequest } from "@/lib/auth/admin";
 import { isSameOrigin } from "@/lib/auth/same-origin";
 import { config } from "@/lib/config";
-import { canWriteEnv, setEnvLocalKeys } from "@/lib/keys/env-file";
+import { githubAuthFromCookie, type GitHubAuth } from "@/lib/config/github-auth";
+import { canWriteEnv } from "@/lib/keys/env-file";
 import { CORPUS_EXTS, isIndexable, isRichExt } from "@/lib/rag/corpus-formats";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
-import { getOrCreateStore, uploadFilesToStore } from "@/lib/rag/file-search-index";
+import {
+  corpusDisplayName,
+  deleteDocsByDisplayNames,
+  getOrCreateStore,
+  persistStoreName,
+  uploadFilesToStore,
+} from "@/lib/rag/file-search-index";
 import { buildLocalIndex } from "@/lib/rag/local-index";
 import { blobEnabled, canWriteVectors } from "@/lib/rag/vectors-file";
 import { writeCorpusFile } from "@/lib/rag/corpus-store";
@@ -24,55 +31,80 @@ const MAX_BYTES = 20 * 1024 * 1024; // 20MB per file
 const MAX_FILES = 25;
 const MAX_TOTAL_BYTES = 100 * 1024 * 1024; // 100MB aggregate
 
+/** What auto-indexing actually did — `reason` explains a false `indexed`, so
+ *  the upload toast never renders a silent indexing failure as plain success. */
+type AutoIndexResult = { indexed: boolean; reason?: string };
+
 /**
  * Re-index the corpus right after an upload so the twin's memory reflects the new
  * files immediately — no separate "Re-index in Settings" trip. Returns whether
- * anything was actually re-indexed. Best-effort: the caller swallows failures so
- * a flaky index never fails the upload itself.
+ * anything was actually re-indexed, plus a human reason when it wasn't. Best-
+ * effort: the caller catches throws so a flaky index never fails the upload.
  *
  *   • local backend      → rebuild the embeddings index (reads FS + Blob).
- *   • filesearch backend → upload JUST the new files into the EXISTING store
- *     (incremental — never re-pushes the whole corpus, so no duplicate chunks).
- *     With no store yet, indexing is left to the explicit Settings provision (it
- *     creates the store), so an upload can't race a second store before the env
- *     reload picks up the first. File Search reads local paths, so the text-only
- *     Blob path (prod) can't incrementally index here.
- *   • none backend / no key / read-only → nothing to do.
+ *   • filesearch backend → upload JUST the new files into the store (replace-
+ *     by-displayName first, so a re-upload never stacks duplicate chunks),
+ *     auto-provisioning a store on the first upload. File Search reads local
+ *     paths, so the text-only Blob path (prod) can't incrementally index here.
+ *   • none backend / no key / read-only → nothing to do (reason explains why).
  */
 async function autoIndex(
   newFilePaths: string[],
   useBlob: boolean,
   backend: "local" | "filesearch" | "none",
-): Promise<boolean> {
+  auth: GitHubAuth | null,
+): Promise<AutoIndexResult> {
   if (backend === "local") {
-    if (!canWriteVectors()) return false;
+    if (!canWriteVectors()) {
+      return {
+        indexed: false,
+        reason: "Indexing is read-only on this host — the index rebuilds on the next deploy.",
+      };
+    }
     await buildLocalIndex();
-    return true;
+    return { indexed: true };
   }
   if (backend === "filesearch") {
     const apiKey = resolveGeminiApiKey();
-    if (!apiKey || useBlob || newFilePaths.length === 0) return false;
+    if (!apiKey) {
+      return {
+        indexed: false,
+        reason: "File Search needs a Gemini API key — add one under Models, then Re-index.",
+      };
+    }
+    if (useBlob || newFilePaths.length === 0) {
+      return {
+        indexed: false,
+        reason:
+          "File Search can't index Blob-stored uploads — commit the files to content/ in your repo, or switch retrieval to Local vectors.",
+      };
+    }
     const ai = new GoogleGenAI({ apiKey });
     // Auto-provision on the FIRST upload so a dropped PDF/doc indexes with no
     // separate "Re-index" trip. getOrCreateStore reuses the configured store
-    // when present and creates one otherwise; we persist the name AND set it on
-    // process.env so the running dev server uses it immediately (config.rag
-    // reads env), which also prevents a second upload from leaking a duplicate
-    // store before an .env reload. Persistence is dev-only (read-only fs in prod).
+    // when present and creates one otherwise; persistStoreName makes a new one
+    // live in this process + .env.local (dev) + twinfolio.json, which also
+    // prevents a second upload from leaking a duplicate store before an .env
+    // reload.
     let storeName = config.rag.storeName.trim();
-    if (!storeName) {
+    const hadStore = storeName.length > 0;
+    if (!hadStore) {
       const created = await getOrCreateStore(ai, `${config.site.name}-corpus`, "");
       storeName = created.storeName.trim();
-      if (storeName && canWriteEnv()) {
-        setEnvLocalKeys({ GEMINI_FILE_SEARCH_STORE_NAME: storeName });
-        process.env.GEMINI_FILE_SEARCH_STORE_NAME = storeName;
-      }
+      if (storeName) await persistStoreName(storeName, auth);
     }
-    if (!storeName) return false;
+    if (!storeName) {
+      return { indexed: false, reason: "The File Search store was created but returned no name." };
+    }
+    // Replace-by-name: a re-upload of an existing file must replace its store
+    // document, not pile a duplicate on top (uploads are purely additive).
+    if (hadStore) {
+      await deleteDocsByDisplayNames(ai, storeName, newFilePaths.map(corpusDisplayName));
+    }
     await uploadFilesToStore(ai, storeName, newFilePaths);
-    return true;
+    return { indexed: true };
   }
-  return false;
+  return { indexed: false };
 }
 
 /** Make a filename safe to join under content/ (no slashes, no traversal). */
@@ -184,15 +216,36 @@ export async function POST(req: Request) {
     // (the Blob path stores text only and yields no local path).
     const writtenPaths: string[] = [];
     const skipped: string[] = [];
+    // Per-file skip reasons ("name (over 20MB)") + whether every skip was a
+    // rich file rejected by the text-only Blob corpus — that case deserves an
+    // honest, prod-specific message instead of the generic format one.
+    const skipDetails: string[] = [];
+    let blobRichSkips = 0;
+    const skip = (name: string, reason: string) => {
+      skipped.push(name);
+      skipDetails.push(`${name} (${reason})`);
+    };
     for (const file of files) {
       const ext = extname(file.name).toLowerCase();
-      if (!ALLOWED.has(ext) || file.size > MAX_BYTES || file.size === 0) {
-        skipped.push(file.name);
+      if (!ALLOWED.has(ext)) {
+        skip(file.name, "unsupported format");
+        continue;
+      }
+      if (file.size > MAX_BYTES) {
+        skip(file.name, "over 20MB");
+        continue;
+      }
+      if (file.size === 0) {
+        skip(file.name, "empty");
         continue;
       }
       const buf = Buffer.from(await file.arrayBuffer());
-      if (buf.length === 0 || buf.length > MAX_BYTES) {
-        skipped.push(file.name);
+      if (buf.length === 0) {
+        skip(file.name, "empty");
+        continue;
+      }
+      if (buf.length > MAX_BYTES) {
+        skip(file.name, "over 20MB");
         continue;
       }
       // Project uploads get a `project-<slug>-` prefix so the project page can
@@ -202,7 +255,8 @@ export async function POST(req: Request) {
         // The Blob corpus is text-only (the local index reads text); rich formats
         // (PDF, Office, images) need File Search or committing to the repo.
         if (isRichExt(file.name)) {
-          skipped.push(file.name);
+          skip(file.name, "deployed uploads are text-only");
+          blobRichSkips += 1;
           continue;
         }
         await writeCorpusFile(named, buf.toString("utf8"));
@@ -215,29 +269,51 @@ export async function POST(req: Request) {
       }
     }
     if (written.length === 0) {
+      // Honest rejection: on a Blob-backed deploy, rich files aren't "unsupported"
+      // — they just can't be stored here. Say so instead of re-listing formats
+      // the request actually matched.
+      const allBlobRich = blobRichSkips > 0 && blobRichSkips === skipped.length;
       return NextResponse.json(
         {
           error: "unsupported",
-          message: "Unsupported or oversized files. Accepts text, PDF, Office docs, and PNG/JPEG images under 20MB.",
+          skipped,
+          message: allBlobRich
+            ? "PDFs, Office docs, and images can't be uploaded on a deployed site — the Blob corpus stores text only. Commit them to content/ in your repo and push, or upload .md/.txt files here."
+            : `Nothing was saved — ${skipDetails.join(", ")}. Accepts text, PDF, Office docs, and PNG/JPEG images under 20MB.`,
         },
         { status: 400 },
       );
     }
     // Refresh the twin's memory immediately (best-effort — never fail the upload).
-    const indexed = await autoIndex(writtenPaths, useBlob, effectiveBackend).catch((err) => {
-      console.warn("[api/corpus/upload] auto-index failed:", err);
-      return false;
-    });
+    const auth = githubAuthFromCookie(req.headers.get("cookie"));
+    const indexResult = await autoIndex(writtenPaths, useBlob, effectiveBackend, auth).catch(
+      (err): AutoIndexResult => {
+        console.warn("[api/corpus/upload] auto-index failed:", err);
+        return {
+          indexed: false,
+          reason: `Saved, but indexing failed — your twin can't search these yet (${
+            err instanceof Error ? err.message : String(err)
+          }). Retry from Settings → Re-index.`,
+        };
+      },
+    );
+    const indexed = indexResult.indexed;
     // Honesty: which just-saved files won't actually GROUND on the current backend
-    // (e.g. a PDF on the Local backend)? The client surfaces these + a nudge so the
-    // success toast never claims a file is in memory when it isn't.
+    // (e.g. a Word doc on the Local backend)? Combined with any per-file skips and
+    // the auto-index failure reason, so the toast never renders a silent indexing
+    // failure (bad key, quota, upload error) as plain success.
     const unindexable = written.filter((n) => !isIndexable(n, effectiveBackend));
-    const unindexableNote =
+    const formatNote =
       unindexable.length === 0
         ? undefined
         : effectiveBackend === "none"
           ? "Retrieval is off — turn on Local or File Search in Settings to ground your corpus."
           : "Local memory grounds text, PDFs & images. Word/PowerPoint/Excel docs need the File Search backend.";
+    const skipNote = skipDetails.length > 0 ? `Skipped: ${skipDetails.join(", ")}.` : undefined;
+    const noteParts = [formatNote, indexed ? undefined : indexResult.reason, skipNote].filter(
+      (n): n is string => Boolean(n),
+    );
+    const unindexableNote = noteParts.length > 0 ? noteParts.join(" ") : undefined;
     return NextResponse.json({
       ok: true,
       written,

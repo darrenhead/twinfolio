@@ -25,6 +25,13 @@
     "noResults": "Geen talen komen overeen met je zoekopdracht."
   },
   "chat": {
+    "demo": {
+      "greeting": "Hoi — bedankt dat je de chat probeert!",
+      "demoMode": "Ik draai nu in **demomodus**: er is geen modelsleutel gekoppeld, dus dit is een standaardantwoord en geen echt, onderbouwd antwoord.",
+      "connectKey": "Om mij tot leven te brengen open je **/welcome → Modellen** (of **/admin → Modellen**) en plak je een OpenRouter API-sleutel — werkt meteen, herstarten is niet nodig. Die ene sleutel drijft zowel de chat als de lokale geheugenindex aan.",
+      "sourcesFound": "Ik vond ook {count, plural, one {1 relevante bron} other {# relevante bronnen}} in het RAG-corpus voor je vraag — die zou je geciteerd zien zodra er een modelsleutel is gekoppeld.",
+      "sourcesNone": "RAG vond nog geen passende bronnen voor die vraag (de zoekindex is mogelijk leeg of niet gebouwd), dus er valt nu niets te citeren."
+    },
     "composer": {
       "add": "Toevoegen",
       "voiceInput": "Spraakinvoer",
@@ -180,6 +187,8 @@
     "usage": "Gebruik",
     "welcomeGate": {
       "title": "Onboarding is vergrendeld",
+      "lockedBody": "Het instelgedeelte van deze site is voor de eigenaar. Stel om het te ontgrendelen ADMIN_TOKEN in bij de omgevingsvariabelen van je host en meld je daarna aan op /admin met die waarde als wachtwoord.",
+      "signIn": "Aanmelden op /admin →",
       "backToSite": "← Terug naar site"
     },
     "setupTokenPlaceholder": "een lange willekeurige reeks"
@@ -339,9 +348,14 @@
         "hint": "Voeg een OpenRouter-sleutel toe zodat de chat de demomodus verlaat."
       },
       "rag": {
-        "label": "RAG geconfigureerd (Gemini-sleutel + storenaam)",
-        "hintProvision": "Voer npm run provision-store uit en stel daarna GEMINI_FILE_SEARCH_STORE_NAME in.",
-        "hintNoKey": "Voeg een Gemini-sleutel toe en richt daarna een File Search-store in."
+        "labelLocal": "Kennisindex gebouwd",
+        "labelFilesearch": "RAG geconfigureerd (Gemini-sleutel + storenaam)",
+        "labelNone": "Ophalen uitgeschakeld",
+        "hintLocalNoKey": "Voeg een OpenRouter-sleutel toe (die drijft ook de lokale embeddings aan) en herindexeer daarna via Instellingen → Sleutels & ophalen.",
+        "hintLocalNoIndex": "Herindexeer je kennis via Instellingen → Sleutels & ophalen om de lokale index te bouwen.",
+        "hintProvision": "Indexeer je kennis via Instellingen → Sleutels & ophalen om de File Search-store aan te maken.",
+        "hintNoKey": "Voeg een Gemini-sleutel toe en indexeer daarna je kennis om een File Search-store aan te maken.",
+        "hintOff": "Ophalen staat bewust uit — je twin antwoordt alleen vanuit de persona."
       },
       "project": {
         "label": "Minstens één project",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "Laden mislukt ({status})",
     "saveFailed": "Opslaan mislukt",
     "saveFailedStatus": "Opslaan mislukt ({status})",
+    "writeFailed": "Opslaan mislukt — deze deploy kan geen bestanden schrijven. Open het tabblad Implementeren en verbind GitHub zodat opslagacties naar je repo worden gecommit.",
     "loadingConfig": "Configuratie laden…",
     "saveBar": {
       "saving": "Opslaan…",
@@ -638,7 +653,9 @@
       "tagOptional": "optioneel",
       "openrouter": {
         "on": "De chat gebruikt live modellen.",
-        "off": "Zonder dit draait de chat in demomodus."
+        "onLocal": "De chat gebruikt live modellen, en deze sleutel embedt ook je lokale kennisindex.",
+        "off": "Zonder dit draait de chat in demomodus.",
+        "offLocal": "Zonder dit draait de chat in demomodus en kan de lokale kennisindex niet worden gebouwd."
       },
       "gemini": {
         "label": "Gemini API-sleutel",
@@ -648,16 +665,22 @@
       "store": {
         "off": "Richt een store in om bronvermeldingen in te schakelen."
       },
+      "blob": {
+        "on": "Live corpusbewerkingen en herindexeren werken op de geïmplementeerde site.",
+        "off": "Zonder dit kan het geïmplementeerde beheer geen documenten toevoegen of herindexeren — inhoudswijzigingen vereisen een redeploy.",
+        "publicNote": "Let op: corpusbestanden in Blob zijn openbaar leesbaar via onraadbare URL's."
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (beheerderspoort)",
-        "on": "De geïmplementeerde Studio is beschermd — ontgrendel hem met een overeenkomende tw_admin-cookie.",
+        "on": "De geïmplementeerde Studio is beschermd — meld je aan op /admin met deze waarde als wachtwoord.",
         "off": "Stel ADMIN_TOKEN in vóór de implementatie, anders blijft /admin vergrendeld in productie. (OWNER_EMAIL beveiligt het beheer NIET — het omzeilt alleen de gebruikslimieten.)"
       },
       "gitMode": {
-        "label": "Git-modus-beheer (CONFIG_STORE=github + GITHUB_*)",
+        "label": "Git-modus-beheer (GitHub verbinden, of CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "Verbonden als {login} — opslagacties committen naar {repo} en redeployen.",
         "onCommit": "Opslagacties worden naar je repo gecommit.",
         "onIncomplete": "CONFIG_STORE=github maar GITHUB_* is onvolledig — opslagacties vallen terug op lokale bestanden.",
-        "off": "Optioneel: stel CONFIG_STORE=github in om de geïmplementeerde site zonder database te bewerken."
+        "off": "Optioneel: klik hieronder op GitHub verbinden (of stel CONFIG_STORE=github in) om de geïmplementeerde site zonder database te bewerken."
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "Kon het bestand niet verwijderen.",
       "removed": "{name} verwijderd",
+      "stillCommitted": "{name} is gecommit in je repo en verschijnt hier dus opnieuw. Wil je het definitief verwijderen, haal het dan uit content/ en push (of verwijder het opnieuw zodra GitHub is verbonden op de pagina Implementeren).",
       "networkError": "Netwerkfout — verwijderen mislukt."
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "Opslaan van thema mislukt ({status})",
       "genericError": "Er is iets misgegaan tijdens het opslaan.",
       "defaultHeroSubtitle": "Vraag me over mijn werk, mijn smaak, of waar ik aan bouw.",
-      "defaultComposerPlaceholder": "Wat zou je willen weten?"
+      "defaultComposerPlaceholder": "Wat zou je willen weten?",
+      "defaultTagline": "Chat met de AI-twin van {name} — vraag naar hun werk.",
+      "defaultDescription": "{name} — {role}. Een persoonlijke site met een AI-twin, geworteld in hun echte verhaal.",
+      "defaultDescriptionNoRole": "{name}. Een persoonlijke site met een AI-twin, geworteld in hun echte verhaal.",
+      "nameRequired": "Voeg eerst je naam toe bij de stap Identiteit — zo houdt de site op een demo te zijn en wordt hij van jou.",
+      "storyNotSaved": "Je getypte verhaal kon niet bij de kennis van je twin worden opgeslagen — al het andere is wel opgeslagen. Voeg het opnieuw toe via Beheer → Kennis."
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "Catalogus laden…",
       "catalogFailed": "Kon de live catalogus niet laden — voer direct een OpenRouter-model-id in.",
       "pickerPlaceholder": "Selecteer het standaardmodel…",
-      "freeNote": "<strong>Gratis modellen werken hier uitstekend.</strong> De $0-modellen van OpenRouter draaien via dezelfde chat-API (met snelheidslimiet — ongeveer 20/min en 50/dag, ~1.000/dag zodra je $10 aan krediet hebt toegevoegd). Het geheugen van je twin draait hoe dan ook op Gemini File Search, dus een gratis model heeft geen effect op het ophalen.",
+      "freeNote": "<strong>Gratis modellen werken hier uitstekend.</strong> De $0-modellen van OpenRouter draaien via dezelfde chat-API (met snelheidslimiet — ongeveer 20/min en 50/dag, ~1.000/dag zodra je $10 aan krediet hebt toegevoegd). Geheugen staat hier los van: op de standaard lokale backend wordt het via dezelfde OpenRouter-sleutel ge-embed (centenwerk), en op Gemini File Search via je Gemini-sleutel — een gratis chatmodel heeft dus geen effect op het ophalen.",
       "whyKey": "<strong>Je twin denkt via OpenRouter.</strong> Eén sleutel ontgrendelt honderden modellen — veel gratis (begin op openrouter.ai/keys). Zonder die sleutel werkt de chat nog steeds met een vriendelijk demo-antwoord, maar je twin kan niet echt als jou antwoorden."
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "In je kennis",
         "removeAria": "{name} verwijderen",
         "removed": "“{name}” verwijderd.",
+        "removedStillCommitted": "“{name}” is hier verwijderd — maar er staat een kopie gecommit in je repo, dus het wordt nog met de site meegeleverd. Haal het uit content/ en push om het definitief te verwijderen.",
         "removeFailed": "Kon dat bestand niet verwijderen."
       },
       "backend": {
         "title": "Waar moet het geheugen wonen?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "Indexeert pdf's, Office-documenten en afbeeldingen via je Gemini-sleutel — de volledigste dekking.",
+        "fileSearchDesc": "Alles wat Lokaal aankan, plus Office-documenten (.docx, .pptx…), opgeslagen in een beheerde Gemini-store.",
         "localLabel": "Lokale vectoren",
-        "localDesc": "Tekst en afbeeldingen, ingebed met je OpenRouter-sleutel — geen PDF-tekstextractie."
+        "localDesc": "Tekst, Markdown, pdf's en afbeeldingen, ge-embed via je OpenRouter-sleutel — de index wordt met je site meegeleverd.",
+        "unlockTitle": "Gemini File Search ontgrendeld",
+        "unlockBody": "Je Gemini-sleutel schakelt File Search in, dat ook Office-documenten (.docx, .pptx…) leest. Het lokale geheugen blijft precies zo werken als voorheen — wisselen is één tik, nooit automatisch.",
+        "unlockSwitch": "Overstappen op File Search",
+        "unlockKeep": "Lokaal houden"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "Deployen naar Vercel",
       "deployDesc": "Importeer je nieuwe repository op Vercel om een live-URL te krijgen.",
       "deployButton": "Vercel-import openen",
-      "doneNote": "Nadat Vercel heeft gedeployd, kun je je live-site op elk moment bewerken via /admin → GitHub verbinden.",
+      "doneNote": "Nadat Vercel heeft gedeployd, voeg je de bovenstaande omgevingsvariabelen toe op Vercel en open je /admin op je live site → GitHub verbinden om live te bewerken.",
       "admin": {
         "title": "Bescherm je beheer",
-        "description": "Stel een wachtwoord in zodat alleen jij /admin op je live site kunt openen. Zonder wachtwoord kan iedereen die /admin bezoekt je inhoud bewerken.",
+        "description": "Kies het wachtwoord dat /admin ontgrendelt. Het beschermt deze machine meteen — je live site heeft hetzelfde wachtwoord nodig, ingevoerd als ADMIN_TOKEN op Vercel (de checklist hieronder bevat het).",
         "label": "Beheerderswachtwoord",
         "placeholder": "Kies een sterk wachtwoord",
         "save": "Wachtwoord opslaan",
@@ -1510,15 +1544,43 @@
         "saved": "Wachtwoord ingesteld",
         "remove": "Verwijderen",
         "removing": "Verwijderen…",
-        "note": "Opgeslagen in je lokale .env.local als ADMIN_TOKEN (gitignored). Stel in productie in plaats daarvan ADMIN_TOKEN in bij de omgevingsvariabelen van je host.",
+        "note": "Opgeslagen in je lokale .env.local als ADMIN_TOKEN (gitignored) — dat bestand verlaat deze machine nooit, dus je moet hetzelfde wachtwoord óók als ADMIN_TOKEN op Vercel invoeren (zie de checklist hieronder).",
         "showLabel": "Wachtwoord tonen",
         "hideLabel": "Wachtwoord verbergen"
       },
-      "needAdmin": "Stel eerst hierboven een beheerderswachtwoord in — anders kan iedereen /admin op je live site openen.",
-      "needConnectFirst": "Verbind eerst GitHub."
+      "needAdmin": "Stel eerst hierboven een beheerderswachtwoord in — daarmee ontgrendel je /admin op je live site.",
+      "needConnectFirst": "Verbind eerst GitHub.",
+      "finishSetupFirst": "Je twin draagt nog de voorbeeldpersona — ga terug naar Controle, sla je instellingen op en publiceer daarna.",
+      "env": {
+        "title": "Kopieer je instellingen naar Vercel",
+        "description": "Je sleutels en wachtwoord staan alleen in de .env.local van deze machine — ze reizen niet mee met de repo, dus je live site heeft eigen kopieën nodig.",
+        "required": "Vereist",
+        "recommended": "Aanbevolen",
+        "setLocally": "Lokaal ingesteld",
+        "notSet": "Niet ingesteld",
+        "copyName": "Naam kopiëren",
+        "copyValue": "Waarde kopiëren",
+        "copied": "Gekopieerd",
+        "showValue": "Waarde tonen",
+        "hideValue": "Waarde verbergen",
+        "adminTokenHint": "Het beheerderswachtwoord dat je hierboven hebt ingesteld.",
+        "openRouterHint": "Drijft de chat aan en bouwt je kennisindex tijdens de deploy.",
+        "geminiHint": "Laat de live site je File Search-kennisstore bevragen.",
+        "storeNameHint": "De naam van de File Search-store waarin je kennis is geïndexeerd.",
+        "siteUrlHint": "Stel je in na je eerste deploy, op je live URL.",
+        "note": "Plak deze in de sectie Environment Variables op het importscherm van Vercel — zonder draait de live site in demomodus en blijft /admin vergrendeld.",
+        "localBuildWarning": "Zonder OPENROUTER_API_KEY op Vercel kan de live site zijn kennisindex niet bouwen en blijft de chat in demomodus.",
+        "vercelPrompt": "Geheimen die je Twinfolio nodig heeft — kopieer elke waarde uit de checklist bij Live gaan."
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "Hoi — ik ben de AI-twin van {name}, en dit is het zelfinterview.",
+      "demoMode": "Ik draai nu in **demomodus**: er is geen modelsleutel gekoppeld, dus dit is een standaardopening en geen echt, zich aanpassend interview.",
+      "connectKey": "Open **/welcome → Modellen** (of **/admin → Modellen**) en plak een OpenRouter API-sleutel om mij tot leven te brengen — werkt meteen, herstarten is niet nodig.",
+      "kickoff": "Om echt van start te gaan zodra ik gekoppeld ben: op welk stuk werk ben je trots, en waarom deed het ertoe?"
+    },
     "title": "Interview",
     "endAndReview": "Beëindigen & controleren",
     "backToSetup": "Terug naar setup",

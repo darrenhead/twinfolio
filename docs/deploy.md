@@ -13,28 +13,35 @@ keep a live site updatable** without ever redeploying by hand.
 ## TL;DR
 
 ```
-1. Push your repo to GitHub.
+1. Push your repo to GitHub. (The onboarding wizard's Go-live step does this for you.)
 2. Import it at vercel.com/new → Deploy. (Works with no env vars → demo mode.)
-3. Add keys when ready: OPENROUTER_API_KEY (chat) + GEMINI_API_KEY (RAG).
+3. Add keys when ready: OPENROUTER_API_KEY (chat + the default local RAG)
+   + ADMIN_TOKEN (unlocks /admin) + GEMINI_API_KEY (only for File Search / voice).
 4. To edit the live site with no database, pick one (or both):
-     • Git-mode admin  → CONFIG_STORE=github + a GitHub PAT  (edits config, commits, redeploys)
-     • Vercel Blob     → BLOB_READ_WRITE_TOKEN                (live corpus + re-index, NO redeploy)
+     • Git-mode admin  → click "Connect GitHub" in /admin → Deploy (zero config;
+       a PAT is the manual fallback)                       (config edits commit + redeploy)
+     • Vercel Blob     → BLOB_READ_WRITE_TOKEN              (live corpus + re-index, NO redeploy)
 5. Lock /admin in prod → set ADMIN_TOKEN, then log in at /admin.
 ```
 
-> **⚠️ The Studio is read-only in production unless you enable git-mode admin.**
+> **⚠️ The Studio is read-only in production until you enable git-mode admin.**
 > A serverless host (Vercel) can't write its filesystem at runtime, so saving the
-> **theme or any config** in `/admin` only persists when you set
-> **`CONFIG_STORE=github` + the `GITHUB_*` vars** (§5a). Each save then **commits
-> `app/theme.css` / `twinfolio.json` to your repo and redeploys** (≈30–60s to go
-> live) — "git is the database." Without those vars, saves don't stick. (Local
-> `npm run dev` writes the files directly, so this only affects deployed sites.)
+> **theme or any config** in `/admin` only persists once git-mode is on. Turning
+> it on is **one click — "Connect GitHub" in `/admin` → Deploy** (no tokens, no
+> env vars; §5a Option A). Each save then **commits `app/theme.css` /
+> `twinfolio.json` to your repo and redeploys** (≈30–60s to go live) — "git is
+> the database." A fine-grained PAT (`CONFIG_STORE=github` + `GITHUB_*`, §5a
+> Option B) is the manual fallback. (Local `npm run dev` writes the files
+> directly, so this only affects deployed sites.)
 
 ---
 
 ## 1 · Push to GitHub
 
-Vercel deploys from a git repo, so first get yours on GitHub.
+Vercel deploys from a git repo, so first get yours on GitHub. If you finished
+the onboarding wizard, its **Go-live** step already did this — it creates your
+repo, pushes, re-points `origin` at it, and keeps the original Twinfolio repo as
+the `upstream` remote (handy for pulling future updates). Otherwise:
 
 ```bash
 git remote -v           # confirm your fork's origin (or `gh repo create`)
@@ -51,9 +58,13 @@ Vercel, never in the repo.** (See the env table in §3.)
 1. Go to **[vercel.com/new](https://vercel.com/new)** and pick your repo.
 2. Vercel **auto-detects Next.js** — there are no build settings to change. The
    project's build command (`npm run vercel-build`) runs `npm run embed` to build
-   the local vectors index, then `next build`.
+   the local vectors index, then `next build`. **The embed step needs
+   `OPENROUTER_API_KEY` present at build time** — without it the build still
+   succeeds, but the index is skipped and the twin has no citations until you
+   add the key and redeploy.
 3. (Optional) Add environment variables now — see the [table below](#3--environment-variables).
-   **You can skip them all** and add them later.
+   **You can skip them all** and add them later. (If you came from the wizard's
+   Go-live step, it showed you this exact checklist with copy buttons.)
 4. Click **Deploy**.
 
 Every future push to your production branch (`main`) redeploys automatically.
@@ -67,6 +78,13 @@ vercel --prod          # production deploy
 vercel env add <NAME>  # add an env var (or use the dashboard)
 vercel env pull .env.local   # pull prod vars down for local parity
 ```
+
+> **⚠️ `vercel env pull` and Blob:** if your project has Blob enabled (§5b),
+> pulling brings `BLOB_READ_WRITE_TOKEN` into your local `.env.local` — and from
+> then on local `npm run dev` reads **and writes** your **production** Blob
+> corpus and index (uploads, deletes, Re-index, `npm run embed`). If you want
+> local experiments isolated from the live site, delete that line from the
+> pulled `.env.local`.
 
 Any Node host works too: `npm run build` then `npm run start` behind your own
 process manager, with the same env vars.
@@ -88,10 +106,10 @@ exactly. Set them in **Vercel → Settings → Environment Variables** (or `verc
 
 | Variable | What it does | Required? | Where to get it |
 | --- | --- | --- | --- |
-| `OPENROUTER_API_KEY` | The chat brain. Set it and the twin answers in your voice via OpenRouter. Absent → **demo mode** (a friendly canned reply, still streamed). | For real chat | [openrouter.ai/keys](https://openrouter.ai/keys) |
+| `OPENROUTER_API_KEY` | The chat brain — **and the embeddings for the default local RAG backend** (the build's `npm run embed` and the live Re-index both use it). Absent → **demo mode** chat (a friendly canned reply, still streamed) and no local index. | For real chat + local RAG | [openrouter.ai/keys](https://openrouter.ai/keys) |
 | `OPENROUTER_MODEL` | Overrides the default model id (any OpenRouter model). Absent → `models.default` from `twinfolio.json`. | Optional | An [OpenRouter model id](https://openrouter.ai/models) |
-| `GEMINI_API_KEY` | Powers retrieval (RAG) — embeddings for the local backend, or Gemini File Search. Also unlocks the voice interview. Absent → no retrieval; the twin answers from persona only, no citations. | For RAG / voice | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
-| `GEMINI_FILE_SEARCH_STORE_NAME` | The Gemini File Search store to query. **Only needed for the File Search backend.** Printed by `npm run provision-store`. Absent → no File Search retrieval. | For File Search RAG | Output of `npm run provision-store` |
+| `GEMINI_API_KEY` | Powers the **Gemini File Search** backend and the **voice** interview. **Not needed for the default local backend** — that embeds via `OPENROUTER_API_KEY`. Absent → no File Search retrieval, no voice; local RAG and the text interview are unaffected. | For File Search / voice | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+| `GEMINI_FILE_SEARCH_STORE_NAME` | Overrides the Gemini File Search store to query. **Only relevant to the File Search backend** — and usually unnecessary: when the app (wizard, admin, or `npm run provision-store`) provisions a store, it saves the name into `twinfolio.json` (`rag.storeName`), which deploys and second machines reuse automatically. | Optional (File Search override) | Saved in `twinfolio.json`, or printed by `npm run provision-store` |
 | `RAG_BACKEND` | Overrides `rag.backend` from `twinfolio.json` — `local` (default), `filesearch`, or `none`. Usually you set this in `twinfolio.json`, not here. | Optional | You choose: `local` \| `filesearch` \| `none` |
 | `RAG_RETRIEVAL_MODEL` | Overrides the File Search retrieval model. Absent → `rag.retrievalModel` from `twinfolio.json`. | Optional | A Gemini model id |
 | `NEXT_PUBLIC_SITE_NAME` | Public site name (safe to expose to the browser). Absent → `site.name` from `twinfolio.json`. | Optional | You choose |
@@ -101,7 +119,7 @@ exactly. Set them in **Vercel → Settings → Environment Variables** (or `verc
 | `USAGE_SALT` | Salts per-visitor quota keys. Rotate it to reset all in-flight visitor quotas (abuse valve). Absent → falls back to the dev default. | Recommended | Any long random string |
 | `USAGE_BYPASS_IPS` | Comma-separated IPs that skip visitor caps. **Leave empty in production** — `x-forwarded-for` is spoofable on some hosts. | Optional (dev) | Trusted local/NAT IPs |
 | `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` | Make usage counts **persistent and shared across instances** (§5c) so visitor caps actually hold on serverless. Set **both**. Absent → counts live per serverless instance (reset on cold start, approximate). | For accurate caps | [Upstash](https://upstash.com) or Vercel → Storage → Upstash |
-| `GITHUB_OAUTH_CLIENT_ID` | Public client id of a shared "Twinfolio" GitHub OAuth App — powers the one-click **"Connect GitHub"** button (device flow) for git-mode admin, with no PAT (§5a, Option A). Safe to expose. Absent → the Connect button shows a setup note; use the PAT path instead. | For 1-click git-mode | Register an OAuth App once (§5a) |
+| `GITHUB_OAUTH_CLIENT_ID` | **Optional override.** The one-click **"Connect GitHub"** button (§5a, Option A) works with zero config — a public client id for the shared "Twinfolio" OAuth App is baked into the app. Set this only to point at your **own** OAuth App instead. Safe to expose. | Optional | Register your own OAuth App (§5a) |
 | `CONFIG_STORE` | `github` makes the deployed `/admin` commit edits back to your repo (git-mode admin via the **PAT** path, §5a Option B). Not needed for the Connect-GitHub path. Absent / `file` → local file writes (dev only). | For PAT git-mode | You set: `github` |
 | `GITHUB_TOKEN` | Fine-grained GitHub PAT with **Contents: Read & Write** on the repo. Required for the PAT path (`CONFIG_STORE=github`); not needed if you use Connect GitHub. | For PAT git-mode | [GitHub → Settings → Developer settings](https://github.com/settings/tokens?type=beta) |
 | `GITHUB_OWNER` | Repo owner (your username or org). | For git-mode admin | Your GitHub handle |
@@ -121,9 +139,11 @@ exactly. Set them in **Vercel → Settings → Environment Variables** (or `verc
 A zero-key deploy is fully functional and is the intended first step:
 
 - **No `OPENROUTER_API_KEY`** → `/api/chat` streams a friendly canned "demo mode"
-  reply (still via the real stream, so the UI works end to end).
-- **No `GEMINI_API_KEY`** (or no index / store) → retrieval returns nothing; the
-  twin answers from the persona only, with no citations. Never throws.
+  reply (still via the real stream, so the UI works end to end) — and the build
+  skips the local-vectors index, so there are no citations either.
+- **No `GEMINI_API_KEY`** (File Search backend) or no store → File Search
+  retrieval returns nothing; the twin answers from the persona only, with no
+  citations. Never throws.
 - **No `ADMIN_TOKEN`** → `/admin` is locked in production (open only in `npm run dev`).
 
 So you can import, deploy, share the URL, and _then_ add keys when you're ready.
@@ -150,31 +170,24 @@ commits `twinfolio.json` and/or `app/theme.css` straight to your repo via the
 GitHub API, and Vercel redeploys from that commit. There are **two ways** to turn
 it on — pick one.
 
-#### Option A — Connect GitHub (recommended, no token)
+#### Option A — Connect GitHub (recommended — zero config)
 
 The Studio's **Deploy** tab has a **"Connect GitHub"** button (GitHub *Device
 Flow*): click it, open `github.com/login/device`, enter the shown code, authorize
 — done. The token is stored only in **your browser cookie on your own deploy**
 (never in env, never in a database), `owner`/`repo`/`branch` are auto-detected
 from Vercel's git env, and saves start committing immediately. A non-technical
-owner can do this themselves; no PAT, no env vars.
+owner can do this themselves; **no PAT, no env vars, nothing to register** — the
+shared "Twinfolio" OAuth App's public client id is baked into the app.
 
-It needs **one** thing set on the deploy — a shared OAuth App's **public** client
-id (no secret):
-
-```
-GITHUB_OAUTH_CLIENT_ID=<the Twinfolio OAuth App client id>
-```
-
-> **Maintainer / first deployer — register the shared OAuth App once (≈5 min):**
-> GitHub → **Settings → Developer settings → OAuth Apps → New OAuth App**. Name it
-> "Twinfolio", set any Homepage URL (a callback URL is *not used* by device flow,
-> so put anything, e.g. your site). Create it, then on the app's page **enable
-> "Device Flow"** and copy the **Client ID**. That client id is public and safe to
-> share — set it as `GITHUB_OAUTH_CLIENT_ID` on every deploy (or bake it in as the
-> repo's default). One app serves all your sites. *(It's also the seed for a future
-> hosted version.)* The classic-OAuth token it issues carries `repo` scope; a
-> GitHub App would scope per-repo — a heavier future upgrade.
+> **Want your own OAuth App instead?** (forks, or if you'd rather not route the
+> device flow through the shared app): GitHub → **Settings → Developer settings →
+> OAuth Apps → New OAuth App**. Name it, set any Homepage URL (device flow uses
+> no callback), create it, **enable "Device Flow"**, and copy the **Client ID**.
+> Set it as `GITHUB_OAUTH_CLIENT_ID` on your deploy — it overrides the baked-in
+> default. The client id is public and safe to share. The classic-OAuth token it
+> issues carries `repo` scope; a GitHub App would scope per-repo — a heavier
+> future upgrade.
 
 #### Option B — Fine-grained PAT (manual fallback)
 
@@ -197,9 +210,13 @@ No OAuth App to register, but you create + paste a token and set owner/repo:
 
 - **Set `ADMIN_TOKEN`** (§6) so only you can reach the Studio in production.
 - Redeploy. Now every save in the Studio commits the file and Vercel rebuilds —
-  no database, no server state. If neither path is configured, the store degrades
-  safely to local file writes (a no-op on serverless) rather than crashing the
-  admin — saves just won't persist until you connect.
+  no database, no server state. If neither path is configured, a deployed save
+  **fails** (the serverless filesystem is read-only) — the admin stays up and
+  points you at Connect GitHub, but the edit doesn't persist until you connect.
+- **Mind the redeploy window.** Each save commits from the running build's
+  config snapshot, and the commit takes ~1 minute to redeploy. Save one section,
+  let the redeploy finish, then save the next — two saves racing inside the same
+  window can overwrite each other.
 
 ### 5b · Vercel Blob (live corpus + re-index, no redeploy)
 
@@ -216,9 +233,15 @@ documents and re-index a production site instantly, with no redeploy**.
 
 After that, the deployed admin's **Re-index** button rebuilds the index in place,
 and newly added corpus files merge with your committed baseline (Blob wins by
-name). Without a Blob token, the deployed corpus and index stay read-only — your
-committed `content/` and `content/.vectors.json` baseline — and you'd re-index by
-committing locally and pushing.
+name). Without a Blob token, the deployed corpus and index stay read-only — the
+baseline the build produced from your committed `content/` — and you'd update
+them by editing `content/` locally and pushing (the next build re-embeds).
+
+> **Privacy note:** files stored in Vercel Blob are served at **public,
+> unguessable URLs** — anyone who has (or discovers) the exact URL can read
+> them, with no auth. Your corpus is semi-public by nature (the twin quotes it),
+> but don't put anything in the live corpus you wouldn't want readable outside
+> the chat.
 
 > **Most owners want both:** git-mode admin so identity/theme/model edits stick,
 > and Blob so the interview and corpus uploads work live. Local vectors (the
@@ -304,13 +327,17 @@ The backend is set by `rag.backend` in `twinfolio.json` (or overridden by the
 `RAG_BACKEND` env var). Three options:
 
 - **`local` (default)** — a small embeddings index in `content/.vectors.json`.
-  No database, sub-second, ships with your deploy. Build it with `npm run embed`
-  (the Vercel build does this automatically). Needs a `GEMINI_API_KEY` to embed.
-  Re-index live via Blob (§5b), or commit a fresh `.vectors.json` and push.
-- **`filesearch`** — managed Gemini File Search; great for PDFs and large corpora.
-  Run `npm run provision-store` (prints `GEMINI_FILE_SEARCH_STORE_NAME` — paste it
-  into your env). The store lives on Google's side, so production only needs the
-  key + the store name; nothing to host, no Blob required.
+  No database, sub-second. Needs only your **`OPENROUTER_API_KEY`** (the same
+  key as chat) to embed — every Vercel build runs `npm run embed` automatically
+  and regenerates the index from your committed `content/`, so make sure that
+  key is set at build time. Re-index live via Blob (§5b), or just push a corpus
+  change and let the build rebuild it.
+- **`filesearch`** — managed Gemini File Search; adds Office docs and scales to
+  large corpora. Run `npm run provision-store` (or index from the wizard/admin)
+  — the store name is saved into `twinfolio.json` (`rag.storeName`) and reused
+  by every deploy; `GEMINI_FILE_SEARCH_STORE_NAME` overrides it. The store lives
+  on Google's side, so production only needs the `GEMINI_API_KEY` (+ the store
+  name); nothing to host, no Blob required.
 - **`none`** — no retrieval. The twin answers from persona + guardrails only, no
   citations. Useful for a pure-personality demo or before you've written anything.
 
@@ -327,10 +354,12 @@ The backend is set by `rag.backend` in `twinfolio.json` (or overridden by the
 
 - [ ] Site loads on the deployment URL.
 - [ ] Chat responds (demo mode if no `OPENROUTER_API_KEY` — that's expected).
-- [ ] If RAG is configured, answers include citations.
+- [ ] If RAG is configured, answers include citations (local backend: was
+      `OPENROUTER_API_KEY` set when the build ran?).
 - [ ] `NEXT_PUBLIC_SITE_URL` matches the live domain.
 - [ ] `ADMIN_TOKEN` is set, and you can log in at `/admin` in production.
-- [ ] For live config edits: `CONFIG_STORE=github` + `GITHUB_*` set (§5a).
+- [ ] For live config edits: **Connect GitHub** clicked in `/admin` → Deploy
+      (or the PAT fallback: `CONFIG_STORE=github` + `GITHUB_*`, §5a).
 - [ ] For live corpus + re-index: `BLOB_READ_WRITE_TOKEN` set (§5b).
 - [ ] For accurate usage caps: `UPSTASH_REDIS_REST_URL` + `_TOKEN` set (§5c, optional).
 - [ ] `USAGE_SALT` is a unique value (not the dev default).

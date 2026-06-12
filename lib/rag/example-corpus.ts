@@ -27,6 +27,22 @@ import { VECTORS_FILENAME } from "@/lib/rag/vectors-file";
 export const SAMPLE_SENTINEL = "<!-- twinfolio:sample -->";
 
 /**
+ * A shipped DEMO sample (sentinel-marked) — excluded from indexing so the
+ * example owner's bio never grounds a real twin. Shared by the in-app provision
+ * route AND scripts/provision-store.ts so the two never disagree about what
+ * counts as sample content. Text files only (the sentinel is an HTML comment,
+ * so it can only appear in text formats); never throws.
+ */
+export function isSampleFile(path: string): boolean {
+  if (!/\.(md|mdx|txt)$/i.test(path)) return false;
+  try {
+    return readFileSync(path, "utf8").includes(SAMPLE_SENTINEL);
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Delete the shipped example corpus (sentinel-tagged files in the content dir)
  * plus the stale local vectors index, so the owner's freshly-saved identity
  * isn't shadowed by Lena's bio. Returns the relative paths that were removed.

@@ -9,25 +9,23 @@
 // newer statements winning on conflict (see lib/interview/distill mergeIntoProfile).
 // The raw per-session notes are archived to a NON-indexed dir so nothing is lost.
 //
-// Mirrors app/api/corpus/provision/route.ts: same poll helper (2s/5-min), store
-// reuse-vs-create logic, and dev-write-to-contentDir vs prod-stage-to-tmpdir()
-// pattern (prod fs is read-only, so we stage to tmp and index THAT, returning the
-// markdown so the client can commit it).
+// Mirrors app/api/corpus/provision/route.ts: shared poll/store helpers from
+// lib/rag/file-search-index (2s/5-min poll, multimodal store create/reuse,
+// persistStoreName), and dev-write-to-contentDir vs prod-stage-to-tmpdir()
+// pattern (prod fs is read-only, so we stage to tmp and index THAT, returning
+// the markdown so the client can commit it).
 // ─────────────────────────────────────────────────────────────────────────────
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, resolve, sep } from "node:path";
 import { NextResponse } from "next/server";
-import {
-  GoogleGenAI,
-  type Operation,
-  type UploadToFileSearchStoreResponse,
-} from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
 
 import { isAdminRequest } from "@/lib/auth/admin";
 import { isSameOrigin } from "@/lib/auth/same-origin";
 import { config } from "@/lib/config";
 import { getConfigStore } from "@/lib/config/get-store";
+import { githubAuthFromCookie } from "@/lib/config/github-auth";
 import {
   classifyTarget,
   distillTranscript,
@@ -37,6 +35,7 @@ import {
 import { buildGlossary, normalizeProperNouns } from "@/lib/interview/glossary";
 import { isValidLanguageCode, languageNameForCode } from "@/lib/interview/languages";
 import { enrichmentCost } from "@/lib/interview/pricing";
+import { withInterviewPersonaName } from "@/lib/interview/prompts";
 import type {
   RoutePlan,
   RouteProject,
@@ -44,8 +43,17 @@ import type {
   SaveRequest,
   SaveResult,
 } from "@/lib/interview/types";
-import { canWriteEnv, setEnvLocalKeys } from "@/lib/keys/env-file";
-import { mimeTypeForPath, resolveGeminiApiKey } from "@/lib/rag/types";
+import { canWriteEnv } from "@/lib/keys/env-file";
+import { mimeTypeForPath } from "@/lib/rag/corpus-formats";
+import { resolveGeminiApiKey } from "@/lib/rag/types";
+import { SAMPLE_SENTINEL } from "@/lib/rag/example-corpus";
+import {
+  corpusDisplayName,
+  deleteDocsByDisplayNames,
+  getOrCreateStore,
+  persistStoreName,
+  waitForOperation,
+} from "@/lib/rag/file-search-index";
 import { buildLocalIndex } from "@/lib/rag/local-index";
 import { canWriteVectors } from "@/lib/rag/vectors-file";
 import { corpusFileExists, readCorpusFile, writeCorpusFile } from "@/lib/rag/corpus-store";
@@ -58,34 +66,11 @@ const PROFILE_FILENAME = "profile.md";
 const ARCHIVE_DIR = ".interview-history";
 
 // Distil → write → index can run long (the upload op is polled). Keep parity
-// with the provision route's runtime budget.
+// with the provision route's runtime budget. The poll/store/de-dup helpers are
+// the SHARED ones from lib/rag/file-search-index (same code path as provision
+// and upload — so a store created here gets the multimodal embedding model too).
 export const runtime = "nodejs";
 export const maxDuration = 300;
-
-type UploadOperation = Operation<UploadToFileSearchStoreResponse>;
-
-const POLL_INTERVAL_MS = 2000;
-const POLL_TIMEOUT_MS = 5 * 60 * 1000;
-
-function sleep(ms: number): Promise<void> {
-  return new Promise((r) => setTimeout(r, ms));
-}
-
-/** Poll a long-running upload operation until it's done (or times out). */
-async function waitForOperation(ai: GoogleGenAI, operation: UploadOperation): Promise<void> {
-  let op: UploadOperation = operation;
-  const deadline = Date.now() + POLL_TIMEOUT_MS;
-  while (!op.done) {
-    if (Date.now() > deadline) {
-      throw new Error("Timed out waiting for the upload operation to finish.");
-    }
-    await sleep(POLL_INTERVAL_MS);
-    op = await ai.operations.get({ operation: op });
-  }
-  if (op.error) {
-    throw new Error(`Upload operation failed: ${JSON.stringify(op.error)}`);
-  }
-}
 
 /**
  * Pull a plain-text title from the distilled markdown's first H1 ("# …"). The
@@ -148,36 +133,21 @@ function archiveSession(contentDir: string, title: string, notes: string): void 
 }
 
 /**
- * Delete every document in the store whose displayName matches — so re-uploading
- * the canonical profile REPLACES it instead of leaving stale duplicates (File
- * Search uploads are otherwise purely additive). Best-effort; logs and continues.
+ * Existing projects (slug + name) the interview can route to. Sentinel-tagged
+ * example projects — their `project-<slug>.md` still carries the shipped DEMO
+ * marker — are excluded, so a fresh clone never offers Lena's sample projects
+ * ("The Predictive Mind", …) as save targets. Best-effort.
  */
-async function deleteDocsByDisplayName(
-  ai: GoogleGenAI,
-  storeName: string,
-  displayName: string,
-): Promise<void> {
-  try {
-    const pager = await ai.fileSearchStores.documents.list({ parent: storeName });
-    for await (const doc of pager) {
-      if (doc.displayName === displayName && doc.name) {
-        try {
-          await ai.fileSearchStores.documents.delete({ name: doc.name });
-        } catch (err) {
-          console.warn("[api/interview/save] stale doc delete failed:", err);
-        }
-      }
-    }
-  } catch (err) {
-    console.warn("[api/interview/save] doc list for de-dup failed:", err);
-  }
-}
-
-/** Existing projects (slug + name) the interview can route to. Best-effort. */
 async function readRouteProjects(): Promise<RouteProject[]> {
   try {
     const cfg = await getConfigStore().readConfig();
-    return cfg.projects.map((p) => ({ slug: p.slug, name: p.name }));
+    const out: RouteProject[] = [];
+    for (const p of cfg.projects) {
+      const doc = await readCorpusFile(`project-${p.slug}.md`).catch(() => null);
+      if (doc && doc.includes(SAMPLE_SENTINEL)) continue;
+      out.push({ slug: p.slug, name: p.name });
+    }
+    return out;
   } catch (err) {
     console.warn("[api/interview/save] couldn't read projects:", err);
     return [];
@@ -280,6 +250,24 @@ export async function POST(req: Request): Promise<NextResponse> {
         ? config.projects.find((p) => p.slug === body.projectScope?.slug)
         : undefined;
 
+    // Optional owner-supplied DRAFT identity. Onboarding runs the interview
+    // BEFORE the first real save, while config.persona is still the shipped
+    // example ("Dr. Lena Hoffmann") — so when the request carries the owner's
+    // draft name (either a flat `personaName` or the `persona.name` shape the
+    // turn/token routes already accept), every distill/merge/classify prompt
+    // speaks about the real owner instead of the sample identity. Owner-gated +
+    // same-origin, so honoring it is safe; absent → config.persona.name as before.
+    const rawPersona = body as Partial<SaveRequest> & {
+      personaName?: unknown;
+      persona?: { name?: unknown };
+    };
+    const draftName =
+      typeof rawPersona.personaName === "string" && rawPersona.personaName.trim()
+        ? rawPersona.personaName.trim()
+        : typeof rawPersona.persona?.name === "string" && rawPersona.persona.name.trim()
+          ? rawPersona.persona.name.trim()
+          : "";
+
     // Dry run: classify only (no distill, no write) so the review screen can
     // preselect where to save, list the projects, and surface optional identity
     // updates (role/bio) for the owner to confirm. A project-scoped interview
@@ -297,22 +285,28 @@ export async function POST(req: Request): Promise<NextResponse> {
         return NextResponse.json(plan);
       }
       const projects = await readRouteProjects();
-      const [suggestion, profileSuggestions] = await Promise.all([
-        classifyTarget(transcript, projects),
-        suggestProfileUpdates(transcript, {
-          role: config.persona.role,
-          shortBio: config.persona.shortBio,
-        }),
-      ]);
+      const [suggestion, profileSuggestions] = await withInterviewPersonaName(draftName, () =>
+        Promise.all([
+          classifyTarget(transcript, projects),
+          suggestProfileUpdates(transcript, {
+            role: config.persona.role,
+            shortBio: config.persona.shortBio,
+          }),
+        ]),
+      );
       const plan: RoutePlan = { ok: true, suggestion, projects, profileSuggestions };
       return NextResponse.json(plan);
     }
 
     // Distil this session in the language it was conducted in (voice carries a
     // BCP-47 code; text passes "" → the model keeps the transcript's language).
+    // The draft-persona wrap keeps the distil prompt speaking about the real
+    // owner, not the pre-save example persona.
     const rawLang = typeof body.language === "string" ? body.language.trim() : "";
     const languageName = isValidLanguageCode(rawLang) ? languageNameForCode(rawLang) : "";
-    const { markdown: newNotes } = await distillTranscript(transcript, { languageName });
+    const { markdown: newNotes } = await withInterviewPersonaName(draftName, () =>
+      distillTranscript(transcript, { languageName }),
+    );
 
     // Per-session topic — used for the archive name and the standalone fallback.
     const title = (body.title ?? "").trim() || titleFromMarkdown(newNotes);
@@ -349,12 +343,23 @@ export async function POST(req: Request): Promise<NextResponse> {
     // never holds contradictory answers. If not, these notes seed it. If the
     // merge can't run (no brain / error), fall back to a standalone descriptive
     // file rather than clobber the existing doc.
-    const existingDoc = await readCorpusFile(targetFile);
+    //
+    // A sentinel-tagged target is treated as NON-EXISTENT: on a fresh clone
+    // profile.md is still the shipped example ("Dr. Lena Hoffmann"), and merging
+    // the owner's first interview INTO it would blend her fictional bio into
+    // their canonical profile — and strip the sentinel the first-save cleanup
+    // needs to delete the sample. Skipping the merge writes the distilled notes
+    // as a fresh document instead (the sample file is removed on the first real
+    // config save).
+    const readDoc = await readCorpusFile(targetFile);
+    const existingDoc = readDoc && readDoc.includes(SAMPLE_SENTINEL) ? null : readDoc;
     let outFile = targetFile;
     let outMarkdown = newNotes;
     let merged = false;
     if (existingDoc && existingDoc.trim().length > 0) {
-      const res = await mergeIntoProfile(existingDoc, newNotes, { languageName, docLabel });
+      const res = await withInterviewPersonaName(draftName, () =>
+        mergeIntoProfile(existingDoc, newNotes, { languageName, docLabel }),
+      );
       if (res) {
         outMarkdown = res.markdown;
         merged = true;
@@ -367,7 +372,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     // their config (e.g. a product "Autousers" the model split into "Auto Users")
     // BEFORE these notes become the corpus. Deterministic, no model.
     const glossary = buildGlossary({
-      ownerName: config.persona.name,
+      ownerName: draftName || config.persona.name,
       projects: config.projects.map((p) => ({ name: p.name, slug: p.slug, tags: p.tags ?? [] })),
       corpus: existingDoc ?? "",
     });
@@ -416,7 +421,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         return NextResponse.json({
           ...base,
           indexed: false,
-          note: "Saved. Add Vercel Blob (set BLOB_READ_WRITE_TOKEN) to index without a redeploy, or run `npm run embed` locally and commit it.",
+          note: "Saved the notes, but this host can't write the index. Add Vercel Blob (set BLOB_READ_WRITE_TOKEN) to index without a redeploy, or commit the returned markdown to content/ — the index rebuilds automatically at deploy time.",
         });
       }
       try {
@@ -490,34 +495,42 @@ export async function POST(req: Request): Promise<NextResponse> {
       const ai = new GoogleGenAI({ apiKey });
 
       // Reuse an already-provisioned store so repeat saves index into it instead
-      // of leaking fresh, orphaned, billable stores (mirrors provision route).
-      const existing = config.rag.storeName.trim();
-      let storeName = existing;
-      const reused = existing.length > 0;
+      // of leaking fresh, orphaned, billable stores. getOrCreateStore is the
+      // SAME helper the provision/upload routes use — a new store gets the
+      // multimodal embedding model (so images ground later, not text-only
+      // forever) — and persistStoreName makes it live in this process plus
+      // .env.local (dev) and twinfolio.json (so a retry or an upload right
+      // after this save can't race a duplicate store into existence).
+      const { storeName, created } = await getOrCreateStore(
+        ai,
+        `${config.site.name}-corpus`,
+        config.rag.storeName,
+      );
       if (!storeName) {
-        const displayName = `${config.site.name}-corpus`;
-        const store = await ai.fileSearchStores.create({ config: { displayName } });
-        storeName = store.name ?? "";
-        if (!storeName) {
-          throw new Error("The File Search store was created but returned no name.");
-        }
-        // Dev only: persist the new store so it's wired up with no restart.
-        if (canWriteEnv()) {
-          setEnvLocalKeys({ GEMINI_FILE_SEARCH_STORE_NAME: storeName });
-        }
+        throw new Error("The File Search store was created but returned no name.");
+      }
+      const reused = !created;
+      if (created) {
+        await persistStoreName(storeName, githubAuthFromCookie(req.headers.get("cookie")));
       }
 
-      // Canonical re-upload: drop the previous profile doc first so the store
-      // keeps ONE copy. File Search uploads are additive, so without this the
-      // profile would pile up duplicate, increasingly-stale versions.
+      // Upload under the SAME displayName a full provision would use for this
+      // file (repo-relative when it lives in content/), so replace-by-name
+      // de-dups across both paths; tmp-staged prod files keep the bare name.
+      const displayName = writable ? corpusDisplayName(absPath) : outFile;
+
+      // Canonical re-upload: drop the previous doc first (under both the
+      // current and the legacy bare displayName) so the store keeps ONE copy.
+      // File Search uploads are additive, so without this the profile would
+      // pile up duplicate, increasingly-stale versions.
       if (canonical && reused) {
-        await deleteDocsByDisplayName(ai, storeName, outFile);
+        await deleteDocsByDisplayNames(ai, storeName, [...new Set([outFile, displayName])]);
       }
 
       const op = await ai.fileSearchStores.uploadToFileSearchStore({
         fileSearchStoreName: storeName,
         file: absPath,
-        config: { displayName: outFile, mimeType: mimeTypeForPath(absPath) },
+        config: { displayName, mimeType: mimeTypeForPath(absPath) },
       });
       await waitForOperation(ai, op);
 

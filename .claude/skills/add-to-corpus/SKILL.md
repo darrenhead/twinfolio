@@ -4,15 +4,18 @@ description: >-
   Add new knowledge to the twin. Use when the user says "/add-to-corpus", "teach
   my twin about X", "add this to my corpus", "index this file/url", or hands you
   a document, link, or block of text they want the AI portfolio to know. Places
-  the material into content/ and re-indexes it into the Gemini File Search store.
-allowed-tools: Read Write Edit Bash(npm run ingest *) Bash(git status)
+  the material into content/ and re-indexes it for the configured retrieval
+  backend (local vectors by default, or Gemini File Search).
+allowed-tools: Read Write Edit Bash(npm run ingest *) Bash(npm run embed) Bash(git status)
 ---
 
 # Add to corpus
 
 The twin answers from a **RAG corpus** stored as files in `content/` and indexed
-into a Gemini File Search store. Your job: take whatever the user gives you,
-land it as a clean file under `content/`, and re-index it.
+by the configured backend — **local vectors** by default (`content/.vectors.json`,
+embedded via the OpenRouter key) or **Gemini File Search**. Your job: take
+whatever the user gives you, land it as a clean file under `content/`, and
+re-index it.
 
 ## 1. Identify the source
 
@@ -23,9 +26,10 @@ The user will provide one of:
 - **Raw text** — pasted bio, project notes, a talk transcript.
 
 Confirm `Read twinfolio.json` to learn `rag.contentDir` (default `content`) and
-`rag.backend`. If `rag.backend` is `"none"` or no Gemini key is set, tell the
-user the file will be saved but **not** indexed until RAG is enabled (run
-`/setup-twin` to add a key). Saving is still useful — it's there for later.
+`rag.backend`. If the backend's key is missing (`local` needs `OPENROUTER_API_KEY`;
+`filesearch` needs a Gemini key) or `rag.backend` is `"none"`, tell the user the
+file will be saved but **not** indexed until RAG is enabled (run `/setup-twin`
+to add a key). Saving is still useful — it's there for later.
 
 ## 2. Land it in `content/`
 
@@ -40,21 +44,26 @@ works better with coherent chunks.
 
 ## 3. Re-index
 
-Run ingest on the new/changed path (the script is idempotent — it skips
-unchanged files by hash):
+The command depends on `rag.backend`:
 
-```bash
-npm run ingest content/<the-file-or-dir>.md
-```
+- **`local` (default)** — rebuild the vectors index (embeds via the OpenRouter
+  key):
 
-You can also re-index the whole directory:
+  ```bash
+  npm run embed
+  ```
 
-```bash
-npm run ingest content
-```
+- **`filesearch`** — ingest the new/changed path into the File Search store
+  (the script is idempotent — it skips unchanged files by hash):
 
-If the command reports no Gemini key / no store, that's the degraded path — the
-file is saved and will be picked up next time the store is provisioned.
+  ```bash
+  npm run ingest content/<the-file-or-dir>.md
+  # or the whole directory:
+  npm run ingest content
+  ```
+
+If the command reports a missing key / store, that's the degraded path — the
+file is saved and will be picked up the next time the index is built.
 
 ## 4. Confirm what the twin now knows
 

@@ -25,6 +25,17 @@ export function hasOpenRouter(): boolean {
 export const MAX_OUTPUT_TOKENS = 8192;
 
 /**
+ * Normalize a configured model id before it goes on the wire: trim whitespace
+ * and strip a leading "~" marker (a catalog-pin prefix that has leaked into
+ * saved configs). Ids are persisted unvalidated, and with allow_fallbacks=false
+ * a malformed id means chat fails with no rescue chain — so sanitize here, at
+ * the single choke point every model id passes through.
+ */
+export function normalizeModelId(id: string): string {
+  return id.trim().replace(/^~+/, "").trim();
+}
+
+/**
  * Resolve a chat model from OpenRouter. Identity (Referer/Title) is sourced
  * from the site config so OpenRouter can attribute traffic to this deployment.
  */
@@ -36,7 +47,7 @@ export function getChatModel(modelId?: string) {
       "X-Title": config.site.name,
     },
   });
-  return openrouter.chat(modelId ?? config.models.default);
+  return openrouter.chat(normalizeModelId(modelId ?? config.models.default));
 }
 
 /**
@@ -61,10 +72,11 @@ export function openrouterProviderOptions(): Record<
   // `models` is OpenRouter's routing chain — set EXPLICITLY so the billing intent
   // is on the wire, never left to implicit defaults. Off → only the chosen model
   // (no paid fallback reachable); on → default first, then fallbacks. See
-  // resolveModelChain (unit-tested) for the rule.
+  // resolveModelChain (unit-tested) for the rule. Ids are normalized so a
+  // marker-prefixed saved id never reaches OpenRouter raw.
   const models = resolveModelChain(
-    config.models.default,
-    config.models.fallbacks,
+    normalizeModelId(config.models.default),
+    config.models.fallbacks.map(normalizeModelId),
     r.allow_fallbacks,
   );
   if (models) openrouter.models = models;

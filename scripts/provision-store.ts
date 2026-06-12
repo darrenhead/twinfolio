@@ -28,6 +28,7 @@ import {
 import { config } from "@/lib/config";
 import { resolveGeminiApiKey } from "@/lib/rag/types";
 import { CORPUS_EXTS, MULTIMODAL_EMBEDDING_MODEL, mimeTypeForPath } from "@/lib/rag/corpus-formats";
+import { isSampleFile } from "@/lib/rag/example-corpus";
 
 type UploadOperation = Operation<UploadToFileSearchStoreResponse>;
 
@@ -145,11 +146,20 @@ async function main(): Promise<void> {
   }
 
   const contentDir = resolve(ROOT, config.rag.contentDir);
-  const files = walk(contentDir);
+  // Exclude the shipped sample corpus (sentinel-tagged demo files) exactly like
+  // the in-app provision route — the example owner's bio must never land in a
+  // real store. isSampleFile is the SAME shared check the route uses.
+  const all = walk(contentDir);
+  const files = all.filter((f) => !isSampleFile(f));
+  const sampleCount = all.length - files.length;
+  if (sampleCount > 0) {
+    console.log(`Skipping ${sampleCount} shipped sample file(s) (sentinel-tagged demo content).`);
+  }
   if (files.length === 0) {
     console.error(
-      `\n✗ No corpus files found in "${config.rag.contentDir}".\n` +
-        "  Add documents (.md / .txt / .pdf / .docx / images …) there, then re-run.\n",
+      `\n✗ No corpus files found in "${config.rag.contentDir}"` +
+        (sampleCount > 0 ? " (the shipped demo samples are excluded)" : "") +
+        ".\n  Add documents (.md / .txt / .pdf / .docx / images …) there, then re-run.\n",
     );
     process.exit(1);
   }
@@ -157,10 +167,23 @@ async function main(): Promise<void> {
   const ai = new GoogleGenAI({ apiKey });
   const manifest = loadManifest();
 
-  // Reuse an existing store from the manifest if present; otherwise create one.
-  let storeName = manifest.storeName;
+  // Resolve an existing store BEFORE ever creating one — matching the in-app
+  // route's + scripts/ingest.ts's precedence: env var, then config
+  // (twinfolio.json), then the machine-local manifest. Prevents a second
+  // machine (or a wiped .env.local) from silently provisioning a duplicate,
+  // billable store when the app already created one.
+  let storeName =
+    process.env.GEMINI_FILE_SEARCH_STORE_NAME || config.rag.storeName || manifest.storeName;
   if (storeName) {
     console.log(`Using existing File Search store: ${storeName}`);
+    // Keep the manifest's store pointer in sync with the store we're using.
+    // A pointer CHANGE also invalidates the recorded hashes — they describe
+    // what was ingested into the OLD store, so everything must re-upload.
+    if (manifest.storeName !== storeName) {
+      manifest.storeName = storeName;
+      manifest.files = {};
+      saveManifest(manifest);
+    }
   } else {
     const displayName = `${config.site.name}-corpus`;
     console.log(`Creating File Search store "${displayName}"…`);

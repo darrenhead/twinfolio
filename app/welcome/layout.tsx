@@ -3,11 +3,7 @@ import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { Lock } from "lucide-react";
 
-import {
-  isAdminCookie,
-  adminGateMessage,
-  ADMIN_COOKIE_NAME,
-} from "@/lib/auth/admin";
+import { isAdminCookie, ADMIN_COOKIE_NAME } from "@/lib/auth/admin";
 
 export const runtime = "nodejs";
 
@@ -35,11 +31,18 @@ export default async function WelcomeLayout({
         </div>
         <h1 className="text-xl font-semibold">{t("welcomeGate.title")}</h1>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          {adminGateMessage}
+          {t("welcomeGate.lockedBody")}
         </p>
+        {/* Primary action goes to the real login form — "/" can't unlock anything. */}
+        <Link
+          href="/admin"
+          className="text-primary mt-2 text-sm font-medium underline-offset-4 hover:underline"
+        >
+          {t("welcomeGate.signIn")}
+        </Link>
         <Link
           href="/"
-          className="text-primary mt-2 text-sm font-medium underline-offset-4 hover:underline"
+          className="text-muted-foreground text-sm font-medium underline-offset-4 hover:underline"
         >
           {t("welcomeGate.backToSite")}
         </Link>

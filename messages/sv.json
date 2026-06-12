@@ -25,6 +25,13 @@
     "noResults": "Inga språk matchar din sökning."
   },
   "chat": {
+    "demo": {
+      "greeting": "Hej — kul att du testar chatten!",
+      "demoMode": "Jag kör i **demoläge** just nu: ingen modellnyckel är ansluten, så det här är ett förberett svar snarare än ett riktigt, källgrundat svar.",
+      "connectKey": "För att väcka mig till liv, öppna **/welcome → Modeller** (eller **/admin → Modeller**) och klistra in en OpenRouter-API-nyckel — den fungerar direkt, ingen omstart behövs. Samma nyckel driver både chatten och det lokala minnesindexet.",
+      "sourcesFound": "Jag hittade också {count, plural, one {1 relevant källa} other {# relevanta källor}} i RAG-korpusen för din fråga — de skulle visas som källhänvisningar när en modellnyckel är ansluten.",
+      "sourcesNone": "RAG hittade inga matchande källor för den frågan ännu (hämtningsindexet kan vara tomt eller inte byggt), så det finns inget att citera just nu."
+    },
     "composer": {
       "add": "Lägg till",
       "voiceInput": "Röstinmatning",
@@ -180,6 +187,8 @@
     "usage": "Användning",
     "welcomeGate": {
       "title": "Introduktionen är låst",
+      "lockedBody": "Den här webbplatsens konfigurationsyta är till för ägaren. För att låsa upp den, ställ in ADMIN_TOKEN i din värds miljövariabler och logga sedan in på /admin med det värdet som lösenord.",
+      "signIn": "Logga in på /admin →",
       "backToSite": "← Tillbaka till webbplatsen"
     },
     "setupTokenPlaceholder": "en lång slumpmässig sträng"
@@ -339,9 +348,14 @@
         "hint": "Lägg till en OpenRouter-nyckel så att chatten lämnar demoläget."
       },
       "rag": {
-        "label": "RAG konfigurerad (Gemini-nyckel + butiksnamn)",
-        "hintProvision": "Kör npm run provision-store och ställ sedan in GEMINI_FILE_SEARCH_STORE_NAME.",
-        "hintNoKey": "Lägg till en Gemini-nyckel och tillhandahåll sedan en File Search-butik."
+        "labelLocal": "Kunskapsindex byggt",
+        "labelFilesearch": "RAG konfigurerad (Gemini-nyckel + butiksnamn)",
+        "labelNone": "Hämtning avstängd",
+        "hintLocalNoKey": "Lägg till en OpenRouter-nyckel (den driver även de lokala inbäddningarna) och indexera sedan om i Inställningar → Nycklar och hämtning.",
+        "hintLocalNoIndex": "Indexera om din kunskap i Inställningar → Nycklar och hämtning för att bygga det lokala indexet.",
+        "hintProvision": "Indexera din kunskap från Inställningar → Nycklar och hämtning för att skapa File Search-butiken.",
+        "hintNoKey": "Lägg till en Gemini-nyckel och indexera sedan din kunskap för att skapa en File Search-butik.",
+        "hintOff": "Hämtningen är avstängd med flit — din tvilling svarar enbart utifrån personan."
       },
       "project": {
         "label": "Minst ett projekt",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "Inläsning misslyckades ({status})",
     "saveFailed": "Sparning misslyckades",
     "saveFailedStatus": "Sparning misslyckades ({status})",
+    "writeFailed": "Kunde inte spara — den här driftsättningen kan inte skriva filer. Öppna fliken Driftsätt och anslut GitHub så att sparningar committas till ditt repo.",
     "loadingConfig": "Laddar konfiguration…",
     "saveBar": {
       "saving": "Sparar…",
@@ -638,7 +653,9 @@
       "tagOptional": "valfri",
       "openrouter": {
         "on": "Chatten kommer att använda live-modeller.",
-        "off": "Utan den körs chatten i demoläge."
+        "onLocal": "Chatten kommer att använda live-modeller, och den här nyckeln bäddar även in ditt lokala kunskapsindex.",
+        "off": "Utan den körs chatten i demoläge.",
+        "offLocal": "Utan den körs chatten i demoläge och det lokala kunskapsindexet kan inte byggas."
       },
       "gemini": {
         "label": "Gemini API-nyckel",
@@ -648,16 +665,22 @@
       "store": {
         "off": "Tillhandahåll en butik för att aktivera källhänvisningar."
       },
+      "blob": {
+        "on": "Live-redigering av korpusen och omindexering fungerar på den driftsatta webbplatsen.",
+        "off": "Utan den kan den driftsatta adminpanelen inte lägga till dokument eller indexera om — innehållsändringar kräver en ny driftsättning.",
+        "publicNote": "Obs: korpusfiler lagrade i Blob är publikt läsbara via svårgissade URL:er."
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (admingrind)",
-        "on": "Den driftsatta Studion är skyddad — lås upp den med en matchande tw_admin-cookie.",
+        "on": "Den driftsatta Studion är skyddad — logga in på /admin med det här värdet som lösenord.",
         "off": "Ställ in ADMIN_TOKEN innan driftsättning, annars förblir /admin låst i produktion. (OWNER_EMAIL grindar INTE admin — den förbigår endast användningstak.)"
       },
       "gitMode": {
-        "label": "Git-läge för admin (CONFIG_STORE=github + GITHUB_*)",
+        "label": "Git-läge för admin (Anslut GitHub, eller CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "Ansluten som {login} — sparningar committas till {repo} och driftsätts på nytt.",
         "onCommit": "Sparningar kommer att committas till ditt repo.",
         "onIncomplete": "CONFIG_STORE=github men GITHUB_* är ofullständig — sparningar faller tillbaka till lokala filer.",
-        "off": "Valfritt: ställ in CONFIG_STORE=github för att redigera den driftsatta webbplatsen utan en databas."
+        "off": "Valfritt: klicka på Anslut GitHub nedan (eller ställ in CONFIG_STORE=github) för att redigera den driftsatta webbplatsen utan en databas."
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "Kunde inte ta bort filen.",
       "removed": "Tog bort {name}",
+      "stillCommitted": "{name} är committad till ditt repo, så den dyker upp här igen. För att ta bort den permanent, radera den från content/ och pusha (eller ta bort den igen när GitHub är anslutet på Driftsätt-sidan).",
       "networkError": "Nätverksfel — kunde inte ta bort."
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "Sparning av tema misslyckades ({status})",
       "genericError": "Något gick fel vid sparning.",
       "defaultHeroSubtitle": "Fråga mig om mitt arbete, min smak eller vad jag bygger.",
-      "defaultComposerPlaceholder": "Vad vill du veta?"
+      "defaultComposerPlaceholder": "Vad vill du veta?",
+      "defaultTagline": "Chatta med {name}s AI-tvilling — fråga om deras arbete.",
+      "defaultDescription": "{name} — {role}. En personlig webbplats med en AI-tvilling förankrad i deras verkliga berättelse.",
+      "defaultDescriptionNoRole": "{name}. En personlig webbplats med en AI-tvilling förankrad i deras verkliga berättelse.",
+      "nameRequired": "Lägg till ditt namn i steget Identitet först — det är så webbplatsen slutar vara demon och blir din.",
+      "storyNotSaved": "Kunde inte spara din skrivna berättelse till din tvillings kunskap — allt annat sparades. Lägg till den igen via Admin → Kunskap."
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "Laddar katalog…",
       "catalogFailed": "Kunde inte läsa in den live-katalogen — ange ett OpenRouter-modell-id direkt.",
       "pickerPlaceholder": "Välj standardmodellen…",
-      "freeNote": "<strong>Gratismodeller fungerar utmärkt här.</strong> OpenRouters $0-modeller körs över samma chatt-API (hastighetsbegränsade — ungefär 20/min och 50/dag, ~1 000/dag när du har lagt till $10 i krediter). Din tvillings minne körs på Gemini File Search oavsett, så en gratismodell har ingen effekt på hämtningen.",
+      "freeNote": "<strong>Gratismodeller fungerar utmärkt här.</strong> OpenRouters $0-modeller körs över samma chatt-API (hastighetsbegränsade — ungefär 20/min och 50/dag, ~1 000/dag när du har lagt till $10 i krediter). Minnet är separat: på standardbackenden Lokal bäddas det in via samma OpenRouter-nyckel (öresbelopp), och på Gemini File Search via din Gemini-nyckel — så en gratis chattmodell har ingen effekt på hämtningen.",
       "whyKey": "<strong>Din tvilling tänker via OpenRouter.</strong> En nyckel låser upp hundratals modeller — många gratis (börja på openrouter.ai/keys). Utan den fungerar chatten ändå med ett vänligt demosvar, men din tvilling kan inte faktiskt svara som dig."
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "I din kunskap",
         "removeAria": "Ta bort {name}",
         "removed": "Tog bort ”{name}”.",
+        "removedStillCommitted": "Tog bort ”{name}” här — men en kopia är committad till ditt repo, så den följer fortfarande med webbplatsen. Radera den från content/ och pusha för att ta bort den för gott.",
         "removeFailed": "Kunde inte ta bort den filen."
       },
       "backend": {
         "title": "Var ska minnet lagras?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "Indexerar PDF, Office-dokument och bilder med din Gemini-nyckel — bredast täckning.",
+        "fileSearchDesc": "Allt som Lokal hanterar plus Office-dokument (.docx, .pptx…), lagrat i en hanterad Gemini-butik.",
         "localLabel": "Lokala vektorer",
-        "localDesc": "Text och bilder, inbäddade med din OpenRouter-nyckel — ingen textextrahering från PDF."
+        "localDesc": "Text, Markdown, PDF:er och bilder, inbäddade via din OpenRouter-nyckel — indexet följer med din webbplats.",
+        "unlockTitle": "Gemini File Search upplåst",
+        "unlockBody": "Din Gemini-nyckel aktiverar File Search, som även läser Office-dokument (.docx, .pptx…). Det lokala minnet fortsätter fungera precis som förut — att byta är ett tryck, aldrig automatiskt.",
+        "unlockSwitch": "Byt till File Search",
+        "unlockKeep": "Behåll Lokal"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "Distribuera till Vercel",
       "deployDesc": "Importera ditt nya repository på Vercel för att få en live-URL.",
       "deployButton": "Öppna Vercel-import",
-      "doneNote": "När Vercel har distribuerat kan du redigera din live-webbplats när som helst via /admin → Anslut GitHub.",
+      "doneNote": "När Vercel har driftsatt, lägg till miljövariablerna ovan på Vercel och öppna sedan /admin på din live-webbplats → Anslut GitHub för att redigera live.",
       "admin": {
         "title": "Skydda din administration",
-        "description": "Ange ett lösenord så att bara du kan öppna /admin på din liveplats. Utan det kan vem som helst som besöker /admin redigera ditt innehåll.",
+        "description": "Välj lösenordet som låser upp /admin. Det skyddar den här datorn direkt — din live-webbplats behöver samma lösenord angivet som ADMIN_TOKEN på Vercel (checklistan nedan inkluderar det).",
         "label": "Administratörslösenord",
         "placeholder": "Välj ett starkt lösenord",
         "save": "Spara lösenord",
@@ -1510,15 +1544,43 @@
         "saved": "Lösenord angivet",
         "remove": "Ta bort",
         "removing": "Tar bort…",
-        "note": "Sparas i din lokala .env.local som ADMIN_TOKEN (ignoreras av git). I produktion anger du ADMIN_TOKEN i din värds miljövariabler i stället.",
+        "note": "Sparas i din lokala .env.local som ADMIN_TOKEN (ignoreras av git) — den filen lämnar aldrig den här datorn, så du måste även ange samma lösenord som ADMIN_TOKEN på Vercel (se checklistan nedan).",
         "showLabel": "Visa lösenord",
         "hideLabel": "Dölj lösenord"
       },
-      "needAdmin": "Ange ett administratörslösenord ovan först — annars kan vem som helst öppna /admin på din live-webbplats.",
-      "needConnectFirst": "Anslut GitHub först."
+      "needAdmin": "Ange ett administratörslösenord ovan först — det är det som låser upp /admin på din live-webbplats.",
+      "needConnectFirst": "Anslut GitHub först.",
+      "finishSetupFirst": "Din tvilling bär fortfarande exempelpersonan — gå tillbaka till Granska och spara din konfiguration, publicera sedan.",
+      "env": {
+        "title": "Kopiera dina inställningar till Vercel",
+        "description": "Dina nycklar och ditt lösenord finns bara i den här datorns .env.local — de följer inte med repot, så din live-webbplats behöver egna kopior.",
+        "required": "Krävs",
+        "recommended": "Rekommenderas",
+        "setLocally": "Inställd lokalt",
+        "notSet": "Inte inställd",
+        "copyName": "Kopiera namn",
+        "copyValue": "Kopiera värde",
+        "copied": "Kopierat",
+        "showValue": "Visa värde",
+        "hideValue": "Dölj värde",
+        "adminTokenHint": "Administratörslösenordet du angav ovan.",
+        "openRouterHint": "Driver chatten och bygger ditt kunskapsindex vid driftsättning.",
+        "geminiHint": "Låter live-webbplatsen söka i din File Search-kunskapsbutik.",
+        "storeNameHint": "Namnet på File Search-butiken där din kunskap är indexerad.",
+        "siteUrlHint": "Ställ in efter din första driftsättning, till din live-URL.",
+        "note": "Klistra in dessa i avsnittet Environment Variables på Vercels importskärm — utan dem körs live-webbplatsen i demoläge och /admin förblir låst.",
+        "localBuildWarning": "Utan OPENROUTER_API_KEY på Vercel kan live-webbplatsen inte bygga sitt kunskapsindex och chatten stannar i demoläge.",
+        "vercelPrompt": "Hemligheter din Twinfolio behöver — kopiera varje värde från Gå live-checklistan."
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "Hej — jag är {name}s AI-tvilling, och det här är självintervjun.",
+      "demoMode": "Jag kör i **demoläge** just nu: ingen modellnyckel är ansluten, så det här är en förberedd öppning snarare än en riktig, adaptiv intervju.",
+      "connectKey": "Öppna **/welcome → Modeller** (eller **/admin → Modeller**) och klistra in en OpenRouter-API-nyckel för att väcka mig till liv — den fungerar direkt, ingen omstart behövs.",
+      "kickoff": "För att börja på riktigt när jag är ansluten: vilket arbete är du stolt över, och vad gjorde det betydelsefullt?"
+    },
     "title": "Intervju",
     "endAndReview": "Avsluta och granska",
     "backToSetup": "Tillbaka till konfigurationen",

@@ -5,7 +5,10 @@ import { getConfigStore, storePublishes } from "@/lib/config/get-store";
 import { githubAuthFromCookie } from "@/lib/config/github-auth";
 import { isUnconfigured } from "@/lib/config/is-default";
 import { canWriteEnv } from "@/lib/keys/env-file";
+import { hasOpenRouter } from "@/lib/ai/openrouter";
 import { removeExampleCorpus } from "@/lib/rag/example-corpus";
+import { buildLocalIndex } from "@/lib/rag/local-index";
+import { canWriteVectors } from "@/lib/rag/vectors-file";
 
 export const runtime = "nodejs";
 
@@ -70,12 +73,28 @@ export async function PUT(req: Request) {
     // never on a GitHub-publishing store or in production) — NOT on ordinary
     // admin edits, which already carry a real persona (isUnconfigured(current)
     // is false). canWriteEnv() also guards inside removeExampleCorpus().
-    let removedSample: string[] | undefined;
+    let removedSample = false;
+    let reindexed = false;
     if (current && isUnconfigured(current) && !isUnconfigured(parsed.data) && canWriteEnv()) {
-      removedSample = removeExampleCorpus().removed;
+      removedSample = removeExampleCorpus().removed.length > 0;
+      // The cleanup above also dropped content/.vectors.json — which, by this
+      // point in onboarding, may be the OWNER'S freshly built index (the corpus
+      // step indexes BEFORE this first real save). Rebuild it right away so
+      // retrieval never silently goes to zero the moment setup finishes:
+      // buildLocalIndex's sentinel filter already excludes the example files,
+      // so the rebuilt index is exactly the owner's own content. Best-effort —
+      // a failed rebuild logs a warning and never fails the save.
+      if (parsed.data.rag.backend === "local" && hasOpenRouter() && canWriteVectors()) {
+        try {
+          await buildLocalIndex();
+          reindexed = true;
+        } catch (err) {
+          console.warn("[api/config] post-cleanup re-index failed:", err);
+        }
+      }
     }
 
-    return NextResponse.json({ ok: true, store: store.label, ...(removedSample ? { removedSample } : {}) });
+    return NextResponse.json({ ok: true, store: store.label, removedSample, reindexed });
   } catch (err) {
     return NextResponse.json(
       { error: "write_failed", message: err instanceof Error ? err.message : String(err) },

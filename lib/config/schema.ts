@@ -185,7 +185,7 @@ export const DEFAULT_CONFIG: TwinfolioConfig = {
     backend: "local",
     storeName: "",
     retrievalModel: "gemini-flash-lite-latest",
-    embeddingModel: "gemini-embedding-001",
+    embeddingModel: "openai/text-embedding-3-small",
     topK: 8,
     contentDir: "content",
     seedText: "",

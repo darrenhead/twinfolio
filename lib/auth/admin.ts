@@ -83,6 +83,6 @@ export function adminTokenValue(): string | undefined {
 export const adminGateMessage =
   "Admin is locked. The Studio is open automatically in local development (npm run dev). " +
   "To unlock it on a deployed site, set the ADMIN_TOKEN environment variable to a long random " +
-  "value, then visit this site with a `tw_admin` cookie whose value matches that token.";
+  "value, then sign in at /admin with that value as the password.";
 
 export const ADMIN_COOKIE_NAME = ADMIN_COOKIE;

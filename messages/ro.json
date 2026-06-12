@@ -25,6 +25,13 @@
     "noResults": "Nicio limbă nu corespunde căutării."
   },
   "chat": {
+    "demo": {
+      "greeting": "Salut — mulțumesc că încerci conversația!",
+      "demoMode": "Rulez acum în **mod demo**: nicio cheie de model nu este conectată, așa că acesta este un răspuns prestabilit, nu unul real, bazat pe surse.",
+      "connectKey": "Ca să mă aduci la viață, deschide **/welcome → Modele** (sau **/admin → Modele**) și lipește o cheie API OpenRouter — funcționează imediat, fără repornire. Aceeași cheie alimentează atât conversația, cât și indexul local de memorie.",
+      "sourcesFound": "Am găsit și {count, plural, one {1 sursă relevantă} few {# surse relevante} other {# de surse relevante}} în corpusul RAG pentru întrebarea ta — le-ai vedea citate odată ce o cheie de model este conectată.",
+      "sourcesNone": "RAG nu a găsit încă surse potrivite pentru această întrebare (indexul de regăsire poate fi gol sau neconstruit), deci nu există nimic de citat momentan."
+    },
     "composer": {
       "add": "Adaugă",
       "voiceInput": "Intrare vocală",
@@ -180,6 +187,8 @@
     "usage": "Utilizare",
     "welcomeGate": {
       "title": "Configurarea inițială este blocată",
+      "lockedBody": "Zona de configurare a acestui site este pentru proprietar. Pentru a o debloca, setează ADMIN_TOKEN în variabilele de mediu ale gazdei tale, apoi autentifică-te la /admin cu acea valoare ca parolă.",
+      "signIn": "Autentifică-te la /admin →",
       "backToSite": "← Înapoi la site"
     },
     "setupTokenPlaceholder": "un șir aleatoriu lung"
@@ -339,9 +348,14 @@
         "hint": "Adaugă o cheie OpenRouter pentru ca conversația să iasă din modul demo."
       },
       "rag": {
-        "label": "RAG configurat (cheie Gemini + nume magazin)",
-        "hintProvision": "Rulează npm run provision-store, apoi setează GEMINI_FILE_SEARCH_STORE_NAME.",
-        "hintNoKey": "Adaugă o cheie Gemini, apoi provizionează un magazin File Search."
+        "labelLocal": "Index de cunoștințe construit",
+        "labelFilesearch": "RAG configurat (cheie Gemini + nume magazin)",
+        "labelNone": "Regăsire dezactivată",
+        "hintLocalNoKey": "Adaugă o cheie OpenRouter (alimentează și încorporările locale), apoi reindexează din Setări → Chei și regăsire.",
+        "hintLocalNoIndex": "Reindexează-ți cunoștințele din Setări → Chei și regăsire pentru a construi indexul local.",
+        "hintProvision": "Indexează-ți cunoștințele din Setări → Chei și regăsire pentru a crea magazinul File Search.",
+        "hintNoKey": "Adaugă o cheie Gemini, apoi indexează-ți cunoștințele pentru a crea un magazin File Search.",
+        "hintOff": "Regăsirea este oprită prin alegere — geamănul tău răspunde doar din persona."
       },
       "project": {
         "label": "Cel puțin un proiect",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "Încărcare eșuată ({status})",
     "saveFailed": "Salvare eșuată",
     "saveFailedStatus": "Salvare eșuată ({status})",
+    "writeFailed": "Nu s-a putut salva — acest deploy nu poate scrie fișiere. Deschide fila Publicare și conectează GitHub pentru ca salvările să facă commit în repozitoriul tău.",
     "loadingConfig": "Se încarcă configurația…",
     "saveBar": {
       "saving": "Se salvează…",
@@ -638,7 +653,9 @@
       "tagOptional": "opțional",
       "openrouter": {
         "on": "Conversația va folosi modele live.",
-        "off": "Fără ea, conversația rulează în mod demo."
+        "onLocal": "Conversația va folosi modele live, iar această cheie încorporează și indexul tău local de cunoștințe.",
+        "off": "Fără ea, conversația rulează în mod demo.",
+        "offLocal": "Fără ea, conversația rulează în mod demo, iar indexul local de cunoștințe nu poate fi construit."
       },
       "gemini": {
         "label": "Cheie API Gemini",
@@ -648,16 +665,22 @@
       "store": {
         "off": "Provizionează un magazin pentru a activa citările."
       },
+      "blob": {
+        "on": "Editările live ale corpusului și reindexarea funcționează pe site-ul publicat.",
+        "off": "Fără el, administrarea publicată nu poate adăuga documente sau reindexa — modificările de conținut necesită o nouă publicare.",
+        "publicNote": "Notă: fișierele corpusului stocate în Blob pot fi citite public la URL-uri imposibil de ghicit."
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (poarta de administrare)",
-        "on": "Studio-ul publicat este protejat — deblochează-l cu un cookie tw_admin potrivit.",
+        "on": "Studio-ul publicat este protejat — autentifică-te la /admin cu această valoare ca parolă.",
         "off": "Setează ADMIN_TOKEN înainte de publicare, altfel /admin rămâne blocat în producție. (OWNER_EMAIL NU restricționează administrarea — doar ocolește plafoanele de utilizare.)"
       },
       "gitMode": {
-        "label": "Administrare în mod git (CONFIG_STORE=github + GITHUB_*)",
+        "label": "Administrare în mod git (Conectează GitHub, sau CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "Conectat ca {login} — salvările fac commit în {repo} și republică site-ul.",
         "onCommit": "Salvările vor face commit în repozitoriul tău.",
         "onIncomplete": "CONFIG_STORE=github, dar GITHUB_* este incomplet — salvările vor reveni la fișiere locale.",
-        "off": "Opțional: setează CONFIG_STORE=github pentru a edita site-ul publicat fără o bază de date."
+        "off": "Opțional: apasă Conectează GitHub mai jos (sau setează CONFIG_STORE=github) pentru a edita site-ul publicat fără o bază de date."
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "Nu s-a putut șterge fișierul.",
       "removed": "{name} eliminat",
+      "stillCommitted": "{name} are deja un commit în repozitoriul tău, așa că va reapărea aici. Ca să-l elimini definitiv, șterge-l din content/ și fă push (sau șterge-l din nou după ce GitHub este conectat în pagina Publicare).",
       "networkError": "Eroare de rețea — nu s-a putut șterge."
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "Salvarea temei a eșuat ({status})",
       "genericError": "Ceva nu a mers bine în timpul salvării.",
       "defaultHeroSubtitle": "Întreabă-mă despre munca mea, despre gusturile mele sau despre ce construiesc.",
-      "defaultComposerPlaceholder": "Ce ai vrea să afli?"
+      "defaultComposerPlaceholder": "Ce ai vrea să afli?",
+      "defaultTagline": "Discută cu geamănul AI al lui {name} — întreabă despre munca sa.",
+      "defaultDescription": "{name} — {role}. Un site personal cu un geamăn AI ancorat în povestea sa reală.",
+      "defaultDescriptionNoRole": "{name}. Un site personal cu un geamăn AI ancorat în povestea sa reală.",
+      "nameRequired": "Adaugă-ți mai întâi numele la pasul Identitate — așa site-ul încetează să fie demo și devine al tău.",
+      "storyNotSaved": "Nu s-a putut salva povestea scrisă de tine în cunoștințele geamănului tău — restul a fost salvat. Adaug-o din nou din Admin → Cunoștințe."
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "Se încarcă catalogul…",
       "catalogFailed": "Nu s-a putut încărca catalogul live — introdu direct un id de model OpenRouter.",
       "pickerPlaceholder": "Selectează modelul implicit…",
-      "freeNote": "<strong>Modelele gratuite funcționează excelent aici.</strong> Modelele de 0 $ ale OpenRouter rulează prin același API de conversație (cu limită de rată — aproximativ 20/min și 50/zi, ~1.000/zi după ce ai adăugat 10 $ în credite). Memoria geamănului tău rulează oricum pe Gemini File Search, deci un model gratuit nu are niciun efect asupra regăsirii.",
+      "freeNote": "<strong>Modelele gratuite funcționează excelent aici.</strong> Modelele de 0 $ ale OpenRouter rulează prin același API de conversație (cu limită de rată — aproximativ 20/min și 50/zi, ~1.000/zi după ce ai adăugat 10 $ în credite). Memoria este separată: pe backend-ul Local implicit, încorporează prin aceeași cheie OpenRouter (câțiva bănuți), iar pe Gemini File Search prin cheia ta Gemini — deci un model de conversație gratuit nu are niciun efect asupra regăsirii.",
       "whyKey": "<strong>Geamănul tău gândește prin OpenRouter.</strong> O singură cheie deblochează sute de modele — multe gratuite (începe la openrouter.ai/keys). Fără ea, chatul funcționează totuși cu un răspuns prietenos de demonstrație, dar geamănul tău nu poate răspunde cu adevărat în numele tău."
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "În cunoștințele tale",
         "removeAria": "Elimină {name}",
         "removed": "„{name}” eliminat.",
+        "removedStillCommitted": "„{name}” a fost eliminat de aici — dar o copie are deja un commit în repozitoriul tău, așa că încă se livrează cu site-ul. Șterge-l din content/ și fă push pentru a-l elimina definitiv.",
         "removeFailed": "Nu s-a putut elimina acel fișier."
       },
       "backend": {
         "title": "Unde ar trebui să fie stocată memoria?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "Indexează PDF-uri, documente Office și imagini cu cheia ta Gemini — acoperirea cea mai completă.",
+        "fileSearchDesc": "Tot ce acoperă Local, plus documente Office (.docx, .pptx…), stocate într-un magazin Gemini gestionat.",
         "localLabel": "Vectori locali",
-        "localDesc": "Text și imagini, încorporate cu cheia ta OpenRouter — fără extragerea textului din PDF."
+        "localDesc": "Text, Markdown, PDF-uri și imagini, încorporate cu cheia ta OpenRouter — indexul se livrează împreună cu site-ul tău.",
+        "unlockTitle": "Gemini File Search deblocat",
+        "unlockBody": "Cheia ta Gemini activează File Search, care citește și documente Office (.docx, .pptx…). Memoria locală continuă să funcționeze exact ca înainte — comutarea e o singură apăsare, niciodată automată.",
+        "unlockSwitch": "Comută la File Search",
+        "unlockKeep": "Păstrează Local"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "Publică pe Vercel",
       "deployDesc": "Importă-ți noul depozit pe Vercel ca să obții un link live.",
       "deployButton": "Deschide importul Vercel",
-      "doneNote": "După ce Vercel publică, îți poți edita site-ul live oricând din /admin → Conectează GitHub.",
+      "doneNote": "După ce Vercel publică, adaugă variabilele de mediu de mai sus pe Vercel, apoi deschide /admin pe site-ul tău live → Conectează GitHub pentru a edita live.",
       "admin": {
         "title": "Protejează-ți zona de administrare",
-        "description": "Setează o parolă astfel încât doar tu să poți deschide /admin pe site-ul tău live. Fără ea, oricine vizitează /admin îți poate edita conținutul.",
+        "description": "Alege parola care deblochează /admin. Protejează imediat această mașină — site-ul tău live are nevoie de aceeași parolă introdusă ca ADMIN_TOKEN pe Vercel (lista de verificare de mai jos o include).",
         "label": "Parolă de administrator",
         "placeholder": "Alege o parolă puternică",
         "save": "Salvează parola",
@@ -1510,15 +1544,43 @@
         "saved": "Parolă setată",
         "remove": "Elimină",
         "removing": "Se elimină…",
-        "note": "Salvat în .env.local local ca ADMIN_TOKEN (ignorat de git). În producție, setează ADMIN_TOKEN în variabilele de mediu ale gazdei tale.",
+        "note": "Salvat în .env.local local ca ADMIN_TOKEN (ignorat de git) — acel fișier nu părăsește niciodată această mașină, deci trebuie să introduci aceeași parolă și ca ADMIN_TOKEN pe Vercel (vezi lista de verificare de mai jos).",
         "showLabel": "Arată parola",
         "hideLabel": "Ascunde parola"
       },
-      "needAdmin": "Setează mai întâi o parolă de administrator mai sus — altfel oricine poate deschide /admin pe site-ul tău live.",
-      "needConnectFirst": "Conectează mai întâi GitHub."
+      "needAdmin": "Setează mai întâi o parolă de administrator mai sus — ea este cea care va debloca /admin pe site-ul tău live.",
+      "needConnectFirst": "Conectează mai întâi GitHub.",
+      "finishSetupFirst": "Geamănul tău poartă încă persona de exemplu — întoarce-te la Revizuire și salvează-ți configurarea, apoi publică.",
+      "env": {
+        "title": "Copiază-ți setările pe Vercel",
+        "description": "Cheile și parola ta există doar în .env.local de pe această mașină — nu călătoresc cu repozitoriul, așa că site-ul tău live are nevoie de propriile copii.",
+        "required": "Obligatoriu",
+        "recommended": "Recomandat",
+        "setLocally": "Setat local",
+        "notSet": "Nesetat",
+        "copyName": "Copiază numele",
+        "copyValue": "Copiază valoarea",
+        "copied": "Copiat",
+        "showValue": "Arată valoarea",
+        "hideValue": "Ascunde valoarea",
+        "adminTokenHint": "Parola de administrator pe care ai setat-o mai sus.",
+        "openRouterHint": "Alimentează conversația și construiește indexul tău de cunoștințe la publicare.",
+        "geminiHint": "Permite site-ului live să interogheze magazinul tău de cunoștințe File Search.",
+        "storeNameHint": "Numele magazinului File Search în care sunt indexate cunoștințele tale.",
+        "siteUrlHint": "Setează după prima publicare, cu URL-ul tău live.",
+        "note": "Lipește-le în secțiunea Environment Variables din ecranul de import al Vercel — fără ele, site-ul live rulează în mod demo, iar /admin rămâne blocat.",
+        "localBuildWarning": "Fără OPENROUTER_API_KEY pe Vercel, site-ul live nu-și poate construi indexul de cunoștințe, iar conversația rămâne în mod demo.",
+        "vercelPrompt": "Secretele de care are nevoie Twinfolio-ul tău — copiază fiecare valoare din lista de verificare pentru lansare."
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "Salut — sunt geamănul AI al lui {name}, iar acesta este auto-interviul.",
+      "demoMode": "Rulez acum în **mod demo**: nicio cheie de model nu este conectată, așa că aceasta este o deschidere prestabilită, nu un interviu real, adaptiv.",
+      "connectKey": "Deschide **/welcome → Modele** (sau **/admin → Modele**) și lipește o cheie API OpenRouter ca să mă aduci la viață — funcționează imediat, fără repornire.",
+      "kickoff": "Ca să începem cu adevărat odată ce sunt conectat: care este o lucrare de care ești mândru și ce a făcut-o să conteze?"
+    },
     "title": "Interviu",
     "endAndReview": "Încheie și revizuiește",
     "backToSetup": "Înapoi la configurare",

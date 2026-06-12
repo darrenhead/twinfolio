@@ -37,10 +37,13 @@ To light up real chat and grounded answers, copy the env template and add keys:
 cp .env.example .env.local
 ```
 
-- `OPENROUTER_API_KEY` → real chat in your persona's voice (any model id).
-- `GEMINI_API_KEY` → embeddings/retrieval, plus the voice interview.
+- `OPENROUTER_API_KEY` → real chat in your persona's voice (any model id) —
+  **and** the embeddings for the default local-vectors backend.
+- `GEMINI_API_KEY` (optional) → the Gemini File Search backend + the voice
+  interview.
 
-Then build the retrieval index for the default local-vectors backend:
+Then build the retrieval index for the default local-vectors backend (it embeds
+through your OpenRouter key):
 
 ```bash
 npm run embed          # writes content/.vectors.json
@@ -74,9 +77,9 @@ a real twin you'll typically set:
 
 | Variable | Why |
 | --- | --- |
-| `OPENROUTER_API_KEY` | Real chat (otherwise demo mode). |
-| `GEMINI_API_KEY` | Retrieval + voice interview. |
-| `ADMIN_TOKEN` | **Required to reach `/admin` in production.** Long random value; unlock by visiting the site with a `tw_admin` cookie equal to it. Without it, `/admin` is locked in prod. |
+| `OPENROUTER_API_KEY` | Real chat (otherwise demo mode) + local-RAG embeddings (`npm run embed`). |
+| `GEMINI_API_KEY` | Only for the Gemini File Search backend + the voice interview. |
+| `ADMIN_TOKEN` | **Required to reach `/admin` in production.** Long random value; then open `/admin` and enter it as the password (the login sets a session cookie). Without it, `/admin` is locked in prod. |
 | `NEXT_PUBLIC_SITE_URL` | Your real domain, so canonical URLs and metadata are correct. |
 | `USAGE_SALT` | Unique value (not the dev default) — salts visitor quota keys. |
 
@@ -87,9 +90,9 @@ in [`docs/deploy.md`](deploy.md#environment-variables); names must match exactly
 
 > **Build with the index baked in.** If you ship local vectors with your build,
 > run `npm run embed` before `npm run build` (or use the bundled
-> `npm run vercel-build`, which does `embed && next build`). `embed` is
-> build-safe: with no Gemini key it warns and exits 0 rather than failing the
-> build.
+> `npm run vercel-build`, which does `embed && next build`) — with
+> `OPENROUTER_API_KEY` available at build time. `embed` is build-safe: with no
+> OpenRouter key it warns and exits 0 rather than failing the build.
 
 ---
 
@@ -131,16 +134,20 @@ How the **deployed** admin changes it depends on your store
 ### Corpus → flat files in `content/` + `content/.vectors.json`
 
 Your knowledge is plain files in `content/` (markdown / txt / pdf). With the
-default **local-vectors** backend, `npm run embed` chunks and embeds them into a
-single committable JSON index, `content/.vectors.json`. At chat time the backend
-loads that index and runs an in-memory cosine top-K — sub-second, no DB, no LLM
-in the retrieval path.
+default **local-vectors** backend, `npm run embed` chunks and embeds them (via
+your OpenRouter key) into a single JSON index, `content/.vectors.json`. At chat
+time the backend loads that index and runs an in-memory cosine top-K —
+sub-second, no DB, no LLM in the retrieval path.
 
 Two ways to persist corpus changes on a deployed site:
 
-- **Commit them.** Edit `content/`, run `npm run embed`, and commit both your
-  docs **and** `content/.vectors.json`. They ship with the build. This is the
-  zero-extra-service path and works on any host.
+- **Commit the docs, rebuild the index at build time.** Edit `content/`, commit,
+  and run `npm run embed` as part of your build (with `OPENROUTER_API_KEY` set)
+  so the index regenerates from the committed docs. This is the
+  zero-extra-service path and works on any host. (`content/.vectors.json` is
+  gitignored in the upstream repo — sites published via the onboarding wizard
+  track it as a baseline; if you want it in git from a direct clone, use
+  `git add -f content/.vectors.json` once, after which it stays tracked.)
 - **Vercel Blob for runtime writes.** Set `BLOB_READ_WRITE_TOKEN` and the corpus
   store + vectors store move to Blob ([`lib/rag/vectors-file.ts`](../lib/rag/vectors-file.ts),
   [`lib/rag/corpus-store.ts`](../lib/rag/corpus-store.ts)). The deployed admin can
@@ -189,11 +196,13 @@ Twinfolio runs in a container like any Next.js app. Two things to get right:
    `server.js`.
 
 2. **Env at runtime, content with the image.** Pass secrets as runtime env (not
-   baked into layers). Ship `content/` and `content/.vectors.json` **in the
-   image** (commit + `npm run embed` before build), or **mount a volume** for
-   `content/` if you want to edit on the host. For runtime corpus writes without
-   a redeploy, set `BLOB_READ_WRITE_TOKEN` instead of relying on the container
-   filesystem (containers are usually ephemeral).
+   baked into layers). Ship `content/` **in the image** and build the index
+   during the image build — the sketch below runs `npm run embed` in the build
+   stage, which needs `OPENROUTER_API_KEY` available then (a build secret or
+   `--build-arg`; without it the image ships index-less but still boots). Or
+   **mount a volume** for `content/` if you want to edit on the host. For
+   runtime corpus writes without a redeploy, set `BLOB_READ_WRITE_TOKEN` instead
+   of relying on the container filesystem (containers are usually ephemeral).
 
 Sketch:
 
@@ -236,12 +245,12 @@ degrades to a sensible default:
 
 | Missing | Behavior |
 | --- | --- |
-| `OPENROUTER_API_KEY` | **Demo mode** — chat streams a friendly canned reply (still through the real stream, so the UI works end-to-end). No real model calls. |
-| `GEMINI_API_KEY` (and/or no index) | RAG returns nothing — the twin answers **from persona only**, no citations. Never throws. The voice interview (Gemini Live) and `npm run embed` are unavailable until a key is set. |
-| `GEMINI_FILE_SEARCH_STORE_NAME` (File Search backend) | No store to query → no retrieval, no citations. |
+| `OPENROUTER_API_KEY` | **Demo mode** — chat streams a friendly canned reply (still through the real stream, so the UI works end-to-end). No real model calls, and `npm run embed` skips the local index (no citations) until the key is set. |
+| `GEMINI_API_KEY` (File Search backend) | File Search retrieval returns nothing — the twin answers **from persona only**, no citations. Never throws. The voice interview (Gemini Live) is hidden until a key is set; local RAG is unaffected. |
+| Store name (File Search backend — `rag.storeName` empty and no `GEMINI_FILE_SEARCH_STORE_NAME`) | No store to query → no retrieval, no citations. |
 | `ADMIN_TOKEN` (production) | `/admin` is **locked** in production. (In local dev it's open without a token.) |
 | `CONFIG_STORE` / `GITHUB_*` | Git-mode admin off → deployed config edits go through the repo + redeploy. |
-| `BLOB_READ_WRITE_TOKEN` | No runtime corpus/vectors writes → commit `content/` + `content/.vectors.json` and redeploy to change them. |
+| `BLOB_READ_WRITE_TOKEN` | No runtime corpus/vectors writes → change `content/` in the repo and rebuild (the build re-embeds the index). |
 | `USAGE_SALT` | Falls back to the dev default (set a unique value in production). |
 
 You can stand the whole site up with **zero** of these, confirm it works, then
@@ -256,7 +265,7 @@ add keys one at a time.
 | [`twinfolio.json`](../twinfolio.json) | Editable config (persona, site, models, usage, projects). |
 | [`app/theme.css`](../app/theme.css) | Theme tokens — written by the Theme Studio / `/retheme`. |
 | [`content/`](../content) | Your corpus (markdown / txt / pdf). |
-| `content/.vectors.json` | Local-vectors index (built by `npm run embed`; commit it). |
+| `content/.vectors.json` | Local-vectors index — built by `npm run embed` (OpenRouter key), regenerated at build time. Gitignored upstream; tracked in wizard-published repos. |
 | [`.env.example`](../.env.example) | Every env var, annotated. Copy to `.env.local` in dev. |
 | [`lib/rag/`](../lib/rag) | The `RagBackend` seam: `local-vector`, `file-search`, `none`. |
 | [`lib/config/`](../lib/config) | The `ConfigStore` seam: file vs. GitHub. |

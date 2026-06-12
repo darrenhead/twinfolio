@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 import {
   Check,
   ChevronLeft,
@@ -42,6 +43,7 @@ import { GoLiveStep } from "./steps/golive-step";
 import { OnboardingPreview } from "./onboarding-preview";
 import { StepSwitcher } from "./step-switcher";
 import { SkipToDemo } from "./skip-to-demo";
+import { clearStoredDraft, loadStoredDraft, storeDraft } from "./draft-storage";
 import { isUnconfigured } from "@/lib/config/is-default";
 
 type StepDef = {
@@ -135,13 +137,16 @@ export function OnboardingWizard({
   const t = useTranslations("onboarding");
 
   // Fresh clone (still the bundled example persona) → start the wizard BLANK so
-  // the owner enters THEIR identity rather than editing the demo's. Keep
-  // structural fields (guardrails); clear only the example's display text — both
-  // the persona copy AND the brand/org + links so Step 1's "Representing an
-  // organization?" and "Where to find you" expanders open empty (save() re-
-  // derives site.name from persona.name when it's left blank, so this is safe).
+  // the owner enters THEIR identity rather than editing the demo's. Clear the
+  // example's display text — both the persona copy AND the brand/org + links so
+  // Step 1's "Representing an organization?" and "Where to find you" expanders
+  // open empty (save() re-derives site.name from persona.name when it's left
+  // blank, so this is safe). Guardrails reset to the generic schema defaults:
+  // the shipped example's carry Lena-specific wording ("outside my research or
+  // courses") that would otherwise steer every chat turn of the new owner's twin.
+  const startedBlank = isUnconfigured(initialConfig);
   const [draft, setDraft] = React.useState<TwinfolioConfig>(() =>
-    isUnconfigured(initialConfig)
+    startedBlank
       ? {
           ...initialConfig,
           persona: {
@@ -156,6 +161,7 @@ export function OnboardingWizard({
             subheadline: "",
             heroSubtitle: "",
             composerPlaceholder: "",
+            guardrails: [...DEFAULT_CONFIG.persona.guardrails],
           },
           site: {
             ...initialConfig.site,
@@ -163,6 +169,10 @@ export function OnboardingWizard({
             logo: "",
             logoStyle: "wordmark",
             social: {},
+            // The example's tagline + meta description must never ship on the
+            // new owner's site — save() derives fresh ones from name + role.
+            tagline: "",
+            description: "",
           },
           // Drop the shipped example projects ("The Predictive Mind", …) so a
           // from-scratch twin starts with none, matching the cleared corpus.
@@ -184,6 +194,25 @@ export function OnboardingWizard({
   // name/role auto-derivation never clobbers a hand-written greeting/headline.
   const [touched, setTouched] = React.useState<ReadonlySet<string>>(() => new Set());
 
+  // ── Draft autosave (sessionStorage) ──────────────────────────────────────
+  // Restore once on mount (an effect, not the useState initializer — reading
+  // storage during render would mismatch the server-rendered HTML), then mirror
+  // every change back, debounced. Cleared on a successful save / skip-to-demo.
+  const restoredRef = React.useRef(false);
+  React.useEffect(() => {
+    if (restoredRef.current) return;
+    restoredRef.current = true;
+    const stored = loadStoredDraft();
+    if (!stored) return;
+    setDraft(stored.draft);
+    if (STEPS.some((s) => s.id === stored.stepId)) setStepId(stored.stepId);
+    if (stored.themePayload) setThemePayload(stored.themePayload);
+  }, []);
+  React.useEffect(() => {
+    const id = window.setTimeout(() => storeDraft({ draft, stepId, themePayload }), 500);
+    return () => window.clearTimeout(id);
+  }, [draft, stepId, themePayload]);
+
   const update = React.useCallback(
     <K extends keyof TwinfolioConfig>(section: K, patch: Partial<TwinfolioConfig[K]>) => {
       setDraft((d) => ({ ...d, [section]: { ...d[section], ...patch } }));
@@ -198,6 +227,49 @@ export function OnboardingWizard({
   const startInterview = React.useCallback((mode: InterviewMode) => {
     setInterviewMode(mode);
   }, []);
+
+  // The in-wizard interview writes to the config store behind the draft's back
+  // (scaffolded project records, owner-approved role/bio updates). On close,
+  // re-fetch the config and fold those server-side changes into the draft so
+  // the Review step's whole-file save doesn't silently revert them. Degrades
+  // silently — an offline/gated fetch just leaves the draft untouched.
+  const closeInterview = React.useCallback(async () => {
+    setInterviewMode(null);
+    try {
+      const res = await fetch("/api/config");
+      if (!res.ok) return;
+      const data = (await res.json().catch(() => null)) as { config?: TwinfolioConfig } | null;
+      const server = data?.config;
+      if (!server) return;
+      // Adopt server role/bio only when the interview actually changed them
+      // (differs from the mount-time config) AND the owner hasn't typed their
+      // own; mark adopted fields touched so name/role derivation keeps them.
+      const adoptRole =
+        !touched.has("role") && server.persona.role !== initialConfig.persona.role;
+      const adoptBio =
+        !touched.has("shortBio") && server.persona.shortBio !== initialConfig.persona.shortBio;
+      if (adoptRole) markTouched("role");
+      if (adoptBio) markTouched("shortBio");
+      // The blank-start deliberately cleared the demo projects — don't let them
+      // ride back in on the server copy; adopt only what the example never had.
+      const exampleSlugs = new Set(initialConfig.projects.map((p) => p.slug));
+      const serverProjects = startedBlank
+        ? server.projects.filter((p) => !exampleSlugs.has(p.slug))
+        : server.projects;
+      setDraft((d) => ({
+        ...d,
+        projects: serverProjects,
+        persona: {
+          ...d.persona,
+          role: adoptRole ? server.persona.role : d.persona.role,
+          shortBio: adoptBio ? server.persona.shortBio : d.persona.shortBio,
+        },
+      }));
+    } catch {
+      // Network hiccup — keep the draft as-is; the saved config still wins for
+      // anything the owner doesn't re-edit before Review.
+    }
+  }, [initialConfig, touched, markTouched, startedBlank]);
 
   // Preview mode: light / dark / system (follows the OS). Lets the owner check
   // their theme in both modes without leaving setup.
@@ -270,24 +342,78 @@ export function OnboardingWizard({
   // navigates to the live site.
   const save = React.useCallback(
     async (onSuccess: "advance" | "site") => {
+    const personaName = draft.persona.name.trim();
+    // A blank name would persist a config isUnconfigured() still treats as the
+    // demo — Finish would then bounce the owner straight back into an EMPTY
+    // wizard, looking like their work was erased. Block the save and walk them
+    // to the Identity step instead.
+    if (!personaName) {
+      setSaveState("error");
+      setSaveError(t("save.nameRequired"));
+      goTo("identity");
+      return;
+    }
     setSaveState("saving");
     setSaveError(null);
+    // The typed "Your story" only ever reaches disk via /api/corpus/provision
+    // (it writes content/your-story.md) — and the config save below blanks it.
+    // So flush it FIRST: index when the chosen backend's key is present, else
+    // saveOnly (a keyless write the owner can index later). Non-blocking — a
+    // provision hiccup warns but never stops the config save.
+    const seedText = draft.rag.seedText?.trim() ?? "";
+    if (seedText) {
+      const backend = draft.rag.backend;
+      const canIndexSeed =
+        backend === "local"
+          ? serverFlags.hasOpenRouter
+          : backend === "filesearch"
+            ? serverFlags.hasGemini
+            : false;
+      try {
+        const seedRes = await fetch("/api/corpus/provision", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(
+            canIndexSeed ? { seedText, backend } : { seedText, backend, saveOnly: true },
+          ),
+        });
+        if (!seedRes.ok) {
+          toast.warning(t("save.storyNotSaved"));
+        } else {
+          // Flushed to content/your-story.md — clear the local copy so the
+          // Go-live re-save doesn't provision (and re-index) it a second time.
+          setDraft((d) => ({ ...d, rag: { ...d.rag, seedText: "" } }));
+        }
+      } catch {
+        toast.warning(t("save.storyNotSaved"));
+      }
+    }
     // Default the site name to the persona name when the owner never set one.
     // The shipped default ("Twinfolio") is treated as unset — otherwise the
     // first-run fallback never fires and the literal default leaks as the title.
     const trimmedSite = draft.site.name?.trim() ?? "";
-    const personaName = draft.persona.name.trim();
     const siteName =
-      (!trimmedSite || trimmedSite === DEFAULT_CONFIG.site.name) && personaName
-        ? personaName
-        : trimmedSite || DEFAULT_CONFIG.site.name;
-    // heroSubtitle / composerPlaceholder are generic visitor-facing copy that
-    // isn't derived per-keystroke; seed sensible defaults only when still blank.
+      !trimmedSite || trimmedSite === DEFAULT_CONFIG.site.name ? personaName : trimmedSite;
+    // tagline / description / heroSubtitle / composerPlaceholder are generic
+    // visitor-facing copy that isn't derived per-keystroke; seed sensible
+    // defaults only when still blank (the blank-start cleared the example's, so
+    // an untouched run would otherwise ship an empty meta description).
+    const personaRole = draft.persona.role.trim();
     const finalDraft: TwinfolioConfig = {
       ...draft,
-      site: { ...draft.site, name: siteName },
+      site: {
+        ...draft.site,
+        name: siteName,
+        tagline: draft.site.tagline?.trim() || t("save.defaultTagline", { name: personaName }),
+        description:
+          draft.site.description?.trim() ||
+          (personaRole
+            ? t("save.defaultDescription", { name: personaName, role: personaRole })
+            : t("save.defaultDescriptionNoRole", { name: personaName })),
+      },
       // seedText is a transient onboarding→provision channel (it seeds
-      // content/your-story.md); don't bake the bio into git-tracked config.
+      // content/your-story.md, flushed above); don't bake the bio into
+      // git-tracked config.
       rag: { ...draft.rag, seedText: "" },
       persona: {
         ...draft.persona,
@@ -321,6 +447,9 @@ export function OnboardingWizard({
       }
 
       setSaveState("saved");
+      // The draft is on disk now — drop the sessionStorage mirror so a later
+      // visit never restores a stale copy over fresher admin edits.
+      clearStoredDraft();
       router.refresh();
       if (onSuccess === "site") {
         router.push("/");
@@ -335,7 +464,7 @@ export function OnboardingWizard({
       setSaveError(err instanceof Error ? err.message : t("save.genericError"));
     }
     },
-    [draft, themePayload, router, t, goTo],
+    [draft, themePayload, router, t, goTo, serverFlags],
   );
 
   const StepComponent = current.Component;
@@ -363,7 +492,7 @@ export function OnboardingWizard({
           voiceLanguage={draft.interview.voiceLanguage}
           avatarUrl={draft.persona.avatar}
           defaultMode={interviewMode}
-          onClose={() => setInterviewMode(null)}
+          onClose={() => void closeInterview()}
         />
       ) : (
         <>

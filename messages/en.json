@@ -25,6 +25,13 @@
     "noResults": "No languages match your search."
   },
   "chat": {
+    "demo": {
+      "greeting": "Hey — thanks for trying the chat!",
+      "demoMode": "I'm running in **demo mode** right now: no model key is connected, so this is a canned reply rather than a real, grounded answer.",
+      "connectKey": "To bring me to life, open **/welcome → Models** (or **/admin → Models**) and paste an OpenRouter API key — it works right away, no restart needed. That one key powers both chat and the local memory index.",
+      "sourcesFound": "I also found {count, plural, one {1 relevant source} other {# relevant sources}} in the RAG corpus for your question — you'd see those cited once a model key is connected.",
+      "sourcesNone": "RAG found no matching sources for that question yet (the retrieval index may be empty or not built), so there's nothing to cite right now."
+    },
     "composer": {
       "add": "Add",
       "voiceInput": "Voice input",
@@ -180,6 +187,8 @@
     "usage": "Usage",
     "welcomeGate": {
       "title": "Onboarding is locked",
+      "lockedBody": "This site's setup area is for the owner. To unlock it, set ADMIN_TOKEN in your host's environment variables, then sign in at /admin with that value as the password.",
+      "signIn": "Sign in at /admin →",
       "backToSite": "← Back to site"
     },
     "setupTokenPlaceholder": "a long random string"
@@ -339,9 +348,14 @@
         "hint": "Add an OpenRouter key so chat leaves demo mode."
       },
       "rag": {
-        "label": "RAG configured (Gemini key + store name)",
-        "hintProvision": "Run npm run provision-store, then set GEMINI_FILE_SEARCH_STORE_NAME.",
-        "hintNoKey": "Add a Gemini key, then provision a File Search store."
+        "labelLocal": "Knowledge index built",
+        "labelFilesearch": "RAG configured (Gemini key + store name)",
+        "labelNone": "Retrieval switched off",
+        "hintLocalNoKey": "Add an OpenRouter key (it powers the local embeddings too), then re-index in Settings → Keys & retrieval.",
+        "hintLocalNoIndex": "Re-index your knowledge in Settings → Keys & retrieval to build the local index.",
+        "hintProvision": "Index your knowledge from Settings → Keys & retrieval to create the File Search store.",
+        "hintNoKey": "Add a Gemini key, then index your knowledge to create a File Search store.",
+        "hintOff": "Retrieval is off by choice — your twin answers from persona only."
       },
       "project": {
         "label": "At least one project",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "Load failed ({status})",
     "saveFailed": "Save failed",
     "saveFailedStatus": "Save failed ({status})",
+    "writeFailed": "Couldn't save — this deploy can't write files. Open the Deploy tab and Connect GitHub so saves commit to your repo.",
     "loadingConfig": "Loading config…",
     "saveBar": {
       "saving": "Saving…",
@@ -638,7 +653,9 @@
       "tagOptional": "optional",
       "openrouter": {
         "on": "Chat will use live models.",
-        "off": "Without it, chat runs in demo mode."
+        "onLocal": "Chat will use live models, and this key also embeds your local knowledge index.",
+        "off": "Without it, chat runs in demo mode.",
+        "offLocal": "Without it, chat runs in demo mode and the local knowledge index can't be built."
       },
       "gemini": {
         "label": "Gemini API key",
@@ -648,16 +665,22 @@
       "store": {
         "off": "Provision a store to enable citations."
       },
+      "blob": {
+        "on": "Live corpus edits and re-indexing work on the deployed site.",
+        "off": "Without it, the deployed admin can't add documents or re-index — content changes need a redeploy.",
+        "publicNote": "Note: Blob-stored corpus files are publicly readable at unguessable URLs."
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (admin gate)",
-        "on": "The deployed Studio is protected — unlock it with a matching tw_admin cookie.",
+        "on": "The deployed Studio is protected — sign in at /admin with this value as the password.",
         "off": "Set ADMIN_TOKEN before deploying, or /admin stays locked in production. (OWNER_EMAIL does NOT gate admin — it only bypasses usage caps.)"
       },
       "gitMode": {
-        "label": "Git-mode admin (CONFIG_STORE=github + GITHUB_*)",
+        "label": "Git-mode admin (Connect GitHub, or CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "Connected as {login} — saves commit to {repo} and redeploy.",
         "onCommit": "Saves will commit to your repo.",
         "onIncomplete": "CONFIG_STORE=github but GITHUB_* is incomplete — saves will fall back to local files.",
-        "off": "Optional: set CONFIG_STORE=github to edit the deployed site without a database."
+        "off": "Optional: click Connect GitHub below (or set CONFIG_STORE=github) to edit the deployed site without a database."
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "Couldn't delete the file.",
       "removed": "Removed {name}",
+      "stillCommitted": "{name} is committed to your repo, so it will reappear here. To remove it permanently, delete it from content/ and push (or delete it again once GitHub is connected on the Deploy page).",
       "networkError": "Network error — couldn't delete."
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "Saving theme failed ({status})",
       "genericError": "Something went wrong while saving.",
       "defaultHeroSubtitle": "Ask me about my work, my taste, or what I'm building.",
-      "defaultComposerPlaceholder": "What would you like to know?"
+      "defaultComposerPlaceholder": "What would you like to know?",
+      "defaultTagline": "Chat with {name}'s AI twin — ask about their work.",
+      "defaultDescription": "{name} — {role}. A personal site with an AI twin grounded in their real story.",
+      "defaultDescriptionNoRole": "{name}. A personal site with an AI twin grounded in their real story.",
+      "nameRequired": "Add your name on the Identity step first — it's how the site stops being the demo and becomes yours.",
+      "storyNotSaved": "Couldn't save your typed story to your twin's knowledge — everything else was saved. Add it again from Admin → Knowledge."
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "Loading catalog…",
       "catalogFailed": "Couldn't load the live catalog — enter an OpenRouter model id directly.",
       "pickerPlaceholder": "Select the default model…",
-      "freeNote": "<strong>Free models work great here.</strong> OpenRouter's $0 models run over the same chat API (rate-limited — roughly 20/min and 50/day, ~1,000/day once you've added $10 in credits). Your twin's memory runs on Gemini File Search either way, so a free model has no effect on retrieval.",
+      "freeNote": "<strong>Free models work great here.</strong> OpenRouter's $0 models run over the same chat API (rate-limited — roughly 20/min and 50/day, ~1,000/day once you've added $10 in credits). Memory is separate: on the default Local backend it embeds through this same OpenRouter key (pennies), and on Gemini File Search through your Gemini key — so a free chat model has no effect on retrieval.",
       "whyKey": "<strong>Your twin thinks through OpenRouter.</strong> One key unlocks hundreds of models — many free (start at openrouter.ai/keys). Without it, chat still works with a friendly demo reply, but your twin can't actually answer as you."
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "In your knowledge",
         "removeAria": "Remove {name}",
         "removed": "Removed “{name}”.",
+        "removedStillCommitted": "Removed “{name}” here — but a copy is committed to your repo, so it still ships with the site. Delete it from content/ and push to remove it for good.",
         "removeFailed": "Couldn’t remove that file."
       },
       "backend": {
         "title": "Where should memory live?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "Indexes PDFs, Office docs & images via your Gemini key — fullest coverage.",
+        "fileSearchDesc": "Everything Local handles plus Office docs (.docx, .pptx…), stored in a managed Gemini store.",
         "localLabel": "Local vectors",
-        "localDesc": "Text & images, embedded with your OpenRouter key — no PDF text extraction."
+        "localDesc": "Text, Markdown, PDFs & images, embedded via your OpenRouter key — the index ships with your site.",
+        "unlockTitle": "Gemini File Search unlocked",
+        "unlockBody": "Your Gemini key enables File Search, which also reads Office docs (.docx, .pptx…). Local memory keeps working exactly as before — switching is one tap, never automatic.",
+        "unlockSwitch": "Switch to File Search",
+        "unlockKeep": "Keep Local"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "Deploy to Vercel",
       "deployDesc": "Import your new repo on Vercel to get a live URL.",
       "deployButton": "Open Vercel import",
-      "doneNote": "After Vercel deploys, edit your live site any time from /admin → Connect GitHub.",
+      "doneNote": "After Vercel deploys, add the environment variables above on Vercel, then open /admin on your live site → Connect GitHub to edit live.",
       "admin": {
         "title": "Protect your admin",
-        "description": "Set a password so only you can open /admin on your live site. Without it, anyone who visits /admin can edit your content.",
+        "description": "Choose the password that unlocks /admin. It protects this machine right away — your live site needs the same password entered as ADMIN_TOKEN on Vercel (the checklist below includes it).",
         "label": "Admin password",
         "placeholder": "Choose a strong password",
         "save": "Save password",
@@ -1510,15 +1544,43 @@
         "saved": "Password set",
         "remove": "Remove",
         "removing": "Removing…",
-        "note": "Saved to your local .env.local as ADMIN_TOKEN (gitignored). In production, set ADMIN_TOKEN in your host's environment variables instead.",
+        "note": "Saved to your local .env.local as ADMIN_TOKEN (gitignored) — that file never leaves this machine, so you must also enter the same password as ADMIN_TOKEN on Vercel (see the checklist below).",
         "showLabel": "Show password",
         "hideLabel": "Hide password"
       },
-      "needAdmin": "Set an admin password above first — otherwise anyone can open /admin on your live site.",
-      "needConnectFirst": "Connect GitHub first."
+      "needAdmin": "Set an admin password above first — it's what will unlock /admin on your live site.",
+      "needConnectFirst": "Connect GitHub first.",
+      "finishSetupFirst": "Your twin still carries the example persona — go back to Review and save your setup, then publish.",
+      "env": {
+        "title": "Copy your settings to Vercel",
+        "description": "Your keys and password live only in this machine's .env.local — they don't travel with the repo, so your live site needs its own copies.",
+        "required": "Required",
+        "recommended": "Recommended",
+        "setLocally": "Set locally",
+        "notSet": "Not set",
+        "copyName": "Copy name",
+        "copyValue": "Copy value",
+        "copied": "Copied",
+        "showValue": "Show value",
+        "hideValue": "Hide value",
+        "adminTokenHint": "The admin password you set above.",
+        "openRouterHint": "Powers chat and builds your knowledge index at deploy time.",
+        "geminiHint": "Lets the live site query your File Search knowledge store.",
+        "storeNameHint": "The name of the File Search store your knowledge is indexed in.",
+        "siteUrlHint": "Set after your first deploy, to your live URL.",
+        "note": "Paste these into the Environment Variables section on Vercel's import screen — without them the live site runs in demo mode and /admin stays locked.",
+        "localBuildWarning": "Without OPENROUTER_API_KEY on Vercel, the live site can't build its knowledge index and chat stays in demo mode.",
+        "vercelPrompt": "Secrets your Twinfolio needs — copy each value from the Go-live checklist."
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "Hi — I'm {name}'s AI twin, and this is the self-interview.",
+      "demoMode": "I'm running in **demo mode** right now: no model key is connected, so this is a canned opener rather than a real, adaptive interview.",
+      "connectKey": "Open **/welcome → Models** (or **/admin → Models**) and paste an OpenRouter API key to bring me to life — it works right away, no restart needed.",
+      "kickoff": "To kick things off for real once I'm connected: what's a piece of work you're proud of, and what made it matter?"
+    },
     "title": "Interview",
     "endAndReview": "End & review",
     "backToSetup": "Back to setup",

@@ -25,6 +25,13 @@
     "noResults": "검색과 일치하는 언어가 없습니다."
   },
   "chat": {
+    "demo": {
+      "greeting": "안녕하세요 — 채팅을 사용해 주셔서 감사합니다!",
+      "demoMode": "지금은 **데모 모드**로 실행 중입니다. 모델 키가 연결되어 있지 않아서, 이것은 실제 근거에 기반한 답변이 아니라 미리 준비된 답변입니다.",
+      "connectKey": "저를 제대로 작동시키려면 **/welcome → 모델**(또는 **/admin → 모델**)을 열고 OpenRouter API 키를 붙여넣으세요 — 재시작 없이 바로 작동합니다. 그 키 하나로 채팅과 로컬 메모리 색인이 모두 작동합니다.",
+      "sourcesFound": "질문과 관련해 RAG 코퍼스에서 {count, plural, other {관련 소스 #개}}도 찾았습니다 — 모델 키를 연결하면 인용으로 표시됩니다.",
+      "sourcesNone": "RAG가 그 질문과 일치하는 소스를 아직 찾지 못했습니다(검색 색인이 비어 있거나 아직 만들어지지 않았을 수 있습니다). 지금은 인용할 것이 없습니다."
+    },
     "composer": {
       "add": "추가",
       "voiceInput": "음성 입력",
@@ -180,6 +187,8 @@
     "usage": "사용량",
     "welcomeGate": {
       "title": "온보딩이 잠겨 있습니다",
+      "lockedBody": "이 사이트의 설정 영역은 소유자 전용입니다. 잠금을 해제하려면 호스트의 환경 변수에 ADMIN_TOKEN을 설정한 뒤, 그 값을 비밀번호로 사용해 /admin에서 로그인하세요.",
+      "signIn": "/admin에서 로그인 →",
       "backToSite": "← 사이트로 돌아가기"
     },
     "setupTokenPlaceholder": "길고 무작위한 문자열"
@@ -339,9 +348,14 @@
         "hint": "채팅이 데모 모드에서 벗어나도록 OpenRouter 키를 추가하세요."
       },
       "rag": {
-        "label": "RAG 구성됨 (Gemini 키 + 스토어 이름)",
-        "hintProvision": "npm run provision-store를 실행한 다음 GEMINI_FILE_SEARCH_STORE_NAME을 설정하세요.",
-        "hintNoKey": "Gemini 키를 추가한 다음 File Search 스토어를 프로비저닝하세요."
+        "labelLocal": "지식 색인 구축됨",
+        "labelFilesearch": "RAG 구성됨 (Gemini 키 + 스토어 이름)",
+        "labelNone": "검색이 꺼져 있음",
+        "hintLocalNoKey": "OpenRouter 키를 추가한 다음(로컬 임베딩도 이 키로 작동합니다) 설정 → 키 및 검색에서 다시 색인하세요.",
+        "hintLocalNoIndex": "설정 → 키 및 검색에서 지식을 다시 색인해 로컬 색인을 구축하세요.",
+        "hintProvision": "설정 → 키 및 검색에서 지식을 색인해 File Search 스토어를 만드세요.",
+        "hintNoKey": "Gemini 키를 추가한 다음 지식을 색인해 File Search 스토어를 만드세요.",
+        "hintOff": "검색이 의도적으로 꺼져 있습니다 — 트윈이 페르소나만으로 답합니다."
       },
       "project": {
         "label": "프로젝트 하나 이상",
@@ -385,6 +399,7 @@
     "loadFailedStatus": "불러오기 실패 ({status})",
     "saveFailed": "저장 실패",
     "saveFailedStatus": "저장 실패 ({status})",
+    "writeFailed": "저장할 수 없습니다 — 이 배포는 파일을 쓸 수 없습니다. 배포 탭을 열고 GitHub를 연결하면 저장 내용이 저장소에 커밋됩니다.",
     "loadingConfig": "설정을 불러오는 중…",
     "saveBar": {
       "saving": "저장 중…",
@@ -638,7 +653,9 @@
       "tagOptional": "선택",
       "openrouter": {
         "on": "채팅이 실시간 모델을 사용합니다.",
-        "off": "없으면 채팅이 데모 모드로 실행됩니다."
+        "onLocal": "채팅이 실시간 모델을 사용하며, 이 키는 로컬 지식 색인의 임베딩에도 사용됩니다.",
+        "off": "없으면 채팅이 데모 모드로 실행됩니다.",
+        "offLocal": "없으면 채팅이 데모 모드로 실행되고 로컬 지식 색인도 만들 수 없습니다."
       },
       "gemini": {
         "label": "Gemini API 키",
@@ -648,16 +665,22 @@
       "store": {
         "off": "인용을 활성화하려면 스토어를 프로비저닝하세요."
       },
+      "blob": {
+        "on": "배포된 사이트에서 코퍼스 실시간 편집과 재색인이 작동합니다.",
+        "off": "없으면 배포된 관리자에서 문서 추가나 재색인을 할 수 없습니다 — 콘텐츠 변경에 재배포가 필요합니다.",
+        "publicNote": "참고: Blob에 저장된 코퍼스 파일은 추측 불가능한 URL에서 누구나 읽을 수 있습니다."
+      },
       "adminToken": {
         "label": "ADMIN_TOKEN (관리자 게이트)",
-        "on": "배포된 스튜디오가 보호됩니다 — 일치하는 tw_admin 쿠키로 잠금을 해제하세요.",
+        "on": "배포된 스튜디오가 보호됩니다 — 이 값을 비밀번호로 사용해 /admin에서 로그인하세요.",
         "off": "배포 전에 ADMIN_TOKEN을 설정하지 않으면 프로덕션에서 /admin이 잠긴 상태로 유지됩니다. (OWNER_EMAIL은 관리자를 게이트하지 않습니다 — 사용량 한도만 우회합니다.)"
       },
       "gitMode": {
-        "label": "Git 모드 관리자 (CONFIG_STORE=github + GITHUB_*)",
+        "label": "Git 모드 관리자 (GitHub 연결, 또는 CONFIG_STORE=github + GITHUB_*)",
+        "onConnected": "{login}(으)로 연결됨 — 저장 내용이 {repo}에 커밋되고 재배포됩니다.",
         "onCommit": "저장 시 저장소에 커밋됩니다.",
         "onIncomplete": "CONFIG_STORE=github이지만 GITHUB_*이 불완전합니다 — 저장이 로컬 파일로 폴백됩니다.",
-        "off": "선택: 데이터베이스 없이 배포된 사이트를 편집하려면 CONFIG_STORE=github을 설정하세요."
+        "off": "선택: 아래의 GitHub 연결을 클릭하거나 CONFIG_STORE=github을 설정하면 데이터베이스 없이 배포된 사이트를 편집할 수 있습니다."
       }
     },
     "vercel": {
@@ -738,6 +761,7 @@
     "toast": {
       "deleteFailed": "파일을 삭제할 수 없습니다.",
       "removed": "{name} 제거됨",
+      "stillCommitted": "{name}은(는) 저장소에 커밋되어 있어 여기에 다시 나타납니다. 영구적으로 제거하려면 content/에서 삭제하고 푸시하세요(또는 배포 페이지에서 GitHub를 연결한 뒤 다시 삭제하세요).",
       "networkError": "네트워크 오류 — 삭제할 수 없습니다."
     },
     "addMenu": {
@@ -1181,7 +1205,12 @@
       "themeFailed": "테마 저장 실패 ({status})",
       "genericError": "저장 중 문제가 발생했습니다.",
       "defaultHeroSubtitle": "제 일이나 취향, 제가 만들고 있는 것에 대해 물어보세요.",
-      "defaultComposerPlaceholder": "무엇이 궁금하신가요?"
+      "defaultComposerPlaceholder": "무엇이 궁금하신가요?",
+      "defaultTagline": "{name}의 AI 트윈과 대화해 보세요 — 그의 일에 대해 물어보세요.",
+      "defaultDescription": "{name} — {role}. 본인의 실제 이야기에 기반한 AI 트윈이 있는 개인 사이트.",
+      "defaultDescriptionNoRole": "{name}. 본인의 실제 이야기에 기반한 AI 트윈이 있는 개인 사이트.",
+      "nameRequired": "먼저 정체성 단계에서 이름을 추가하세요 — 그래야 사이트가 데모에서 벗어나 당신의 것이 됩니다.",
+      "storyNotSaved": "입력한 이야기를 트윈의 지식에 저장하지 못했습니다 — 나머지는 모두 저장되었습니다. 관리자 → 지식에서 다시 추가하세요."
     },
     "steps": {
       "identity": {
@@ -1304,7 +1333,7 @@
       "loadingCatalog": "카탈로그를 불러오는 중…",
       "catalogFailed": "실시간 카탈로그를 불러올 수 없습니다 — OpenRouter 모델 id를 직접 입력하세요.",
       "pickerPlaceholder": "기본 모델을 선택하세요…",
-      "freeNote": "<strong>무료 모델도 여기서 훌륭하게 작동합니다.</strong> OpenRouter의 $0 모델은 동일한 채팅 API를 통해 실행됩니다(속도 제한 있음 — 대략 분당 20회, 일당 50회, $10 크레딧을 추가하면 일당 약 1,000회). 트윈의 기억은 어느 쪽이든 Gemini File Search에서 실행되므로, 무료 모델은 검색에 영향을 주지 않습니다.",
+      "freeNote": "<strong>무료 모델도 여기서 훌륭하게 작동합니다.</strong> OpenRouter의 $0 모델은 동일한 채팅 API를 통해 실행됩니다(속도 제한 있음 — 대략 분당 20회, 일당 50회, $10 크레딧을 추가하면 일당 약 1,000회). 기억은 별개입니다: 기본 로컬 백엔드에서는 이 동일한 OpenRouter 키로 임베딩되고(아주 적은 비용), Gemini File Search에서는 Gemini 키를 사용합니다 — 그래서 무료 채팅 모델은 검색에 영향을 주지 않습니다.",
       "whyKey": "<strong>당신의 트윈은 OpenRouter를 통해 생각합니다.</strong> 키 하나로 수백 개의 모델이 열립니다 — 상당수가 무료입니다(openrouter.ai/keys에서 시작하세요). 키가 없어도 채팅은 친근한 데모 응답으로 작동하지만, 트윈이 실제로 당신처럼 답할 수는 없습니다."
     },
     "usage": {
@@ -1392,14 +1421,19 @@
         "listTitle": "내 지식",
         "removeAria": "{name} 제거",
         "removed": "“{name}”을(를) 제거했습니다.",
+        "removedStillCommitted": "여기서는 “{name}”을(를) 제거했지만, 사본이 저장소에 커밋되어 있어 사이트와 함께 계속 배포됩니다. 완전히 제거하려면 content/에서 삭제하고 푸시하세요.",
         "removeFailed": "해당 파일을 제거할 수 없습니다."
       },
       "backend": {
         "title": "메모리를 어디에 저장할까요?",
         "fileSearchLabel": "Gemini File Search",
-        "fileSearchDesc": "Gemini 키로 PDF, Office 문서, 이미지를 색인합니다 — 가장 폭넓은 범위를 지원합니다.",
+        "fileSearchDesc": "로컬이 처리하는 모든 것에 더해 Office 문서(.docx, .pptx…)까지 — 관리형 Gemini 스토어에 저장됩니다.",
         "localLabel": "로컬 벡터",
-        "localDesc": "텍스트와 이미지를 OpenRouter 키로 임베딩합니다 — PDF 텍스트 추출은 없습니다."
+        "localDesc": "텍스트, Markdown, PDF, 이미지를 OpenRouter 키로 임베딩합니다 — 색인은 사이트와 함께 배포됩니다.",
+        "unlockTitle": "Gemini File Search 잠금 해제됨",
+        "unlockBody": "Gemini 키로 File Search가 활성화되어 Office 문서(.docx, .pptx…)도 읽을 수 있습니다. 로컬 메모리는 이전과 똑같이 계속 작동합니다 — 전환은 한 번의 탭이며, 자동으로 바뀌지 않습니다.",
+        "unlockSwitch": "File Search로 전환",
+        "unlockKeep": "로컬 유지"
       }
     },
     "review": {
@@ -1499,10 +1533,10 @@
       "deployTitle": "Vercel에 배포",
       "deployDesc": "새 저장소를 Vercel에 가져와 실제 URL을 받으세요.",
       "deployButton": "Vercel 가져오기 열기",
-      "doneNote": "Vercel 배포 후에는 /admin → Connect GitHub에서 언제든지 사이트를 수정할 수 있습니다.",
+      "doneNote": "Vercel 배포 후, 위의 환경 변수를 Vercel에 추가한 다음 라이브 사이트의 /admin → GitHub 연결을 열면 실시간으로 편집할 수 있습니다.",
       "admin": {
         "title": "관리자 보호",
-        "description": "비밀번호를 설정하면 라이브 사이트에서 당신만 /admin을 열 수 있습니다. 설정하지 않으면 /admin에 접속하는 누구나 콘텐츠를 편집할 수 있습니다.",
+        "description": "/admin을 여는 비밀번호를 정하세요. 이 컴퓨터는 즉시 보호됩니다 — 라이브 사이트에서는 같은 비밀번호를 Vercel의 ADMIN_TOKEN으로 입력해야 합니다(아래 체크리스트에 포함되어 있습니다).",
         "label": "관리자 비밀번호",
         "placeholder": "강력한 비밀번호를 선택하세요",
         "save": "비밀번호 저장",
@@ -1510,15 +1544,43 @@
         "saved": "비밀번호 설정됨",
         "remove": "제거",
         "removing": "제거 중…",
-        "note": "로컬 .env.local에 ADMIN_TOKEN으로 저장됩니다(git에서 제외됨). 프로덕션에서는 대신 호스트의 환경 변수에 ADMIN_TOKEN을 설정하세요.",
+        "note": "로컬 .env.local에 ADMIN_TOKEN으로 저장됩니다(git에서 제외됨) — 이 파일은 이 컴퓨터를 벗어나지 않으므로, 같은 비밀번호를 Vercel에도 ADMIN_TOKEN으로 입력해야 합니다(아래 체크리스트 참고).",
         "showLabel": "비밀번호 표시",
         "hideLabel": "비밀번호 숨기기"
       },
-      "needAdmin": "먼저 위에서 관리자 비밀번호를 설정하세요 — 그렇지 않으면 누구나 라이브 사이트의 /admin을 열 수 있습니다.",
-      "needConnectFirst": "먼저 GitHub를 연결하세요."
+      "needAdmin": "먼저 위에서 관리자 비밀번호를 설정하세요 — 그것이 라이브 사이트의 /admin을 여는 비밀번호가 됩니다.",
+      "needConnectFirst": "먼저 GitHub를 연결하세요.",
+      "finishSetupFirst": "트윈이 아직 예시 페르소나를 사용하고 있습니다 — 검토로 돌아가 설정을 저장한 다음 게시하세요.",
+      "env": {
+        "title": "설정을 Vercel로 복사",
+        "description": "키와 비밀번호는 이 컴퓨터의 .env.local에만 있습니다 — 저장소와 함께 이동하지 않으므로, 라이브 사이트에는 별도의 사본이 필요합니다.",
+        "required": "필수",
+        "recommended": "권장",
+        "setLocally": "로컬에 설정됨",
+        "notSet": "설정되지 않음",
+        "copyName": "이름 복사",
+        "copyValue": "값 복사",
+        "copied": "복사됨",
+        "showValue": "값 표시",
+        "hideValue": "값 숨기기",
+        "adminTokenHint": "위에서 설정한 관리자 비밀번호입니다.",
+        "openRouterHint": "채팅을 작동시키고 배포 시 지식 색인을 구축합니다.",
+        "geminiHint": "라이브 사이트가 File Search 지식 스토어를 조회할 수 있게 합니다.",
+        "storeNameHint": "지식이 색인된 File Search 스토어의 이름입니다.",
+        "siteUrlHint": "첫 배포 후 라이브 URL로 설정하세요.",
+        "note": "이 값들을 Vercel 가져오기 화면의 Environment Variables 섹션에 붙여넣으세요 — 없으면 라이브 사이트가 데모 모드로 실행되고 /admin은 잠긴 상태로 유지됩니다.",
+        "localBuildWarning": "Vercel에 OPENROUTER_API_KEY가 없으면 라이브 사이트가 지식 색인을 구축할 수 없고 채팅은 데모 모드에 머뭅니다.",
+        "vercelPrompt": "Twinfolio에 필요한 시크릿 — 각 값을 게시 체크리스트에서 복사하세요."
+      }
     }
   },
   "interview": {
+    "demo": {
+      "greeting": "안녕하세요 — 저는 {name}의 AI 트윈이고, 이것은 셀프 인터뷰입니다.",
+      "demoMode": "지금은 **데모 모드**로 실행 중입니다. 모델 키가 연결되어 있지 않아서, 이것은 실제 적응형 인터뷰가 아니라 미리 준비된 오프닝입니다.",
+      "connectKey": "**/welcome → 모델**(또는 **/admin → 모델**)을 열고 OpenRouter API 키를 붙여넣으면 제가 제대로 작동합니다 — 재시작 없이 바로 작동합니다.",
+      "kickoff": "연결되면 본격적으로 시작해 볼까요: 자랑스러운 작업 하나는 무엇이고, 그것이 왜 중요했나요?"
+    },
     "title": "인터뷰",
     "endAndReview": "종료 및 검토",
     "backToSetup": "설정으로 돌아가기",
