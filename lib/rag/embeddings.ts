@@ -44,14 +44,33 @@ function embeddingModel() {
 }
 
 /**
+ * Hard per-input ceiling, in characters. text-embedding-3-small rejects inputs
+ * over 8192 tokens; at a conservative ~3 chars/token this stays safely under
+ * that. The chunker targets ~1.4K chars, so in practice this never fires — it
+ * is the last line of defence so ONE oversized input (a pathological PDF
+ * extract, a future chunker regression) degrades to a truncated embedding
+ * instead of an HTTP 400 that kills the entire index build.
+ */
+const MAX_EMBED_CHARS = 20_000;
+
+/**
  * Embed documents for indexing. `embedMany` batches, retries, and guarantees the
  * output order + length match the input — so no per-item realignment is needed.
+ * Inputs beyond {@link MAX_EMBED_CHARS} are clamped (with a warning) rather
+ * than allowed to fail the whole batch.
  */
 export async function embedDocuments(texts: string[]): Promise<number[][]> {
   if (texts.length === 0) return [];
+  const values = texts.map((t, i) => {
+    if (t.length <= MAX_EMBED_CHARS) return t;
+    console.warn(
+      `[embeddings] input ${i} is ${t.length} chars — clamping to ${MAX_EMBED_CHARS} (the chunker should have split this)`,
+    );
+    return t.slice(0, MAX_EMBED_CHARS);
+  });
   const { embeddings } = await embedMany({
     model: embeddingModel(),
-    values: texts,
+    values,
     maxParallelCalls: 4,
   });
   return embeddings;
